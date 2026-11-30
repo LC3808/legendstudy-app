@@ -1,0 +1,290 @@
+# 학생 활성화 UI/UX — 통합 알림센터 · 배지 디자인 시스템, 2026-11-30
+
+상태 **DESIGNED(UI/UX 명세) / NOT_IMPLEMENTED**. Claude(UI/UX lead) 설계 산출물이며 운영 DB·배지 지급·소급 실행·빌드·배포·스토어 제출은 0건이다. 기존 Owner 확정 Catalog 25개·조건·등급·브랜드 토큰을 재사용하고 배지 정책을 임의로 변경하지 않는다. 신규 Catalog·배지 종류·색을 추가하지 않는다. APP88 및 기존 APP89 산출물은 보존하며, 통합센터·배지는 **별도 신규 릴리스**(버전/빌드 미정)다.
+
+근거·선행: [학습 배지 v1 설계](study-badge-system-v1-design.md) · [알림 로딩/통합 계획](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기) · [공통 공지사항](notices-system.md) · [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md) · [디자인 시스템](design-system.md). 코드: `lib/core/theme/app_theme.dart`, `lib/features/notifications/*`, `lib/features/notices/notices.dart`, `lib/features/home/customization/home_registry.dart`.
+
+**시각 레퍼런스(Claude·Owner 검토 / Codex 구현용):** [배지 디자인 시스템 & 화면 명세 HTML](student-activation-ui-20261130/badge-design-system.html). 이 문서는 텍스트 명세, HTML은 시각 명세다. 자산 바이트 산출물이 아니다.
+
+## 목적과 범위
+
+고1·고2의 학습 동기·재방문·장기 이용을 위한 (1) 통합 알림센터와 (2) 학습 배지 UI/UX. 단순 기능 추가가 아니라 성취 경험 개선이 목적이다. 배지가 리텐션을 개선했다는 효과는 아직 측정되지 않았다(기존 설계 전제 유지). 별도 경쟁·랭킹·하단 탭·과도한 게임화·연속학습 압박을 만들지 않는다.
+
+이번 범위는 UI/UX 설계와 Wiki 기록이다. 다음은 명시적으로 **범위 밖**이다: 운영 DB 변경, 배지 지급/소급 실행, 운영 배포, 스토어 제출, APP89 출시 후보 변경, 신규 Catalog 추가, Claude 최종 아트 자산의 코드화·전송, 지급 엔진/RPC 구현.
+
+## 보존 검토 — 7개 질문 (요약; 전문은 선행 문서)
+
+[배지 설계](study-badge-system-v1-design.md#저장-선택-전-일곱-보존-질문)와 [알림 통합](notification-loading-fix-20261111.md)에서 이미 답한 7항을 UI 관점으로 재확인한다.
+
+1. **사실 vs 파생**: 알림=운영 공지/개인 이벤트, 배지=완료 세션·완료 첨삭의 파생 판정. UI는 progress/진행률을 파생값으로 표시하고 성적처럼 보이게 하지 않는다. achieved_at/awarded_at를 혼동 표기하지 않는다.
+2. **식별/재현**: 안정 ID(`notice:id`/`personal:id`/`badge_key`) 사용, 원본 복제 없음.
+3. **UPDATE 의미**: 읽음·progress는 갱신 가능 projection, 지급/취소 사건은 append-only. UI는 "읽음"과 "획득"을 서로 다른 사건으로 표현한다.
+4. **동일 주체**: 기존 auth.users UID 하나에 연결. 학교 변경이 소유자를 바꾸지 않는다.
+5. **Learning vs Outcome**: 공부량·알림은 Behaviour/커뮤니케이션. 입시 Outcome·합격 예측과 섞지 않는다. 학생에게 rank·성적 예측 미표시.
+6. **권한/삭제**: 본인 데이터만 조회, 공유 기본 비활성, 계정 삭제 정책 우선.
+7. **파생값 표시**: unread·진행률·캐시는 파생값임을 UI에서 구분(동기화 대기/이전 내용 등).
+
+---
+
+## 결과물 1 — 통합 알림센터 UI/UX
+
+### 현재와 개선
+
+현재 `notifications_page.dart`는 상단에 "공지사항" ListTile(추가 클릭) + 그 아래 개인 알림 피드다. 개선: **최초 진입에 서비스 소식(공지)과 개인 알림을 직접 표시**한다. 공지를 보려고 한 번 더 들어가지 않는다.
+
+### 필터
+
+상단 세그먼트 `[전체] [서비스 소식] [나의 알림]`. 기본 `전체`. 공지=서비스 소식 채널, 개인 알림=나의 알림. 두 원천을 병렬·독립 구독(`noticeFeedProvider` + `notificationFeedProvider`)하고, 출처키 `notice:id`/`personal:id`로 합친 목록에서 중복·누락을 검사한다. 공지 본문을 개인 알림 행으로 복제하지 않는다.
+
+### 목록 항목 표시
+
+- **서비스 업데이트는 제목 + 핵심 변경 내용을 목록에서 바로** 2줄까지 노출(공지 본문 앞부분, 서버 승인 내용). 추가 클릭 없이 요약 확인.
+- 출처 라벨 chip(서비스 소식=info 톤, 나의 알림=success 톤) + 카테고리.
+- **중요 공지 상단 고정**: `is_pinned` 공지는 "고정" 뱃지와 함께 최상단, 각 필터에서도 고정 유지. 고정·일반 중복 노출 규칙은 고정 영역 1회만.
+- **읽지 않음 표시**: 좌측 unread dot(danger) + 제목 w700. 읽으면 dot 제거·w500. 서버 read 상태를 신뢰(`is_read` OR `read_at`).
+- **화면 이동**: 허용 target만 딥링크. 기존 개인 target 6종(`inquiry→/my/feedback`, essay/math/credit/payment/essay_lab→`/lab`)과 공지 상세(`/notices/:id`). badge/study/material/admissions 경로는 **서버·앱 양측 허용 승인 후** 추가하며 임의 URL 조립 금지. `unknown` target은 네비게이션 없음(fail-safe).
+- **모두 읽음**: 현재 개인 RPC만 존재. 통합 버튼은 대상(개인/공지/전체)과 서버 cutoff·버전 보호를 정의한 뒤 추가. 화면에 보이는 건수와 서버 unread를 혼동하지 않는다(공지 모두읽음 RPC 부재 시 범위를 개인으로 한정 표기).
+- **페이지네이션**: 출처별 next-page 상태를 독립 유지. 개인 최대 50/offset, 공지 20/페이지. 합친 목록에서 경계 중복은 ID dedupe/재조회. 안정 cursor 확장은 별도 후속.
+
+### 상태별 설계 (핵심)
+
+| 상태 | 조건 | 표시 |
+|---|---|---|
+| 정상 0건 | 두 원천 모두 성공 + 0건 | 전체 Empty("새로운 소식이 도착하면 이곳에서 확인할 수 있어요.") |
+| 정상 | 1건 이상 | 목록·읽음·이동 |
+| **부분 실패** | 한 원천만 실패 | 성공 원천은 계속 표시 + 실패 원천 배너 + **그 원천만 재시도**. 개인 알림 오류가 공지 노출을 막지 않는다 |
+| 전체 실패 | 모든 원천 실패·캐시 없음 | 오류 + 다시 시도 |
+| **캐시 표시** | 성공 캐시만 있음 | 계정+채널별 마지막 성공, "이전 내용"·마지막 갱신시각 표시. 최신 성공으로 표기하지 않음. logout/계정전환 시 즉시 분리·폐기 |
+
+> 핵심 요구: **개인 알림 오류가 발생해도 정상 조회된 공지는 표시한다.** 현재 개인 알림 RPC는 운영 미설치로 실제 기대 화면이 Error다([근거](notification-loading-fix-20261111.md)); 서버 소비 계약 복구는 별도 승인(P0-B). UI는 서버 복구 여부와 독립적으로 부분 실패를 견딘다.
+
+### 고려 콘텐츠 (출처는 기존 사실만)
+
+서비스 업데이트·신규 학습자료·운영 공지 → 기존 공지(update/general)로 등록. 배지 획득·개인 학습 성과·논술 첨삭 완료 → 기존 완료 이벤트 기반 개인 알림. 입시 일정 → 기존 공식 일정. 이번 단계 **데이터 복제·발송 0**. 신규 자료 자동 수집·자료 deep-link는 별도 후속. "논술 첨삭 완료" 알림 문구는 지원 대학 제한 등 홍보성 제한 문구를 넣지 않는다([marketing 제한 문구 금지 메모](study-badge-system-v1-design.md) 취지 준수).
+
+---
+
+## 결과물 2 — 배지 디자인 시스템
+
+### 원칙: 등급=형태, 분류=심볼 (색만 바꾸지 않는다)
+
+동일 원형의 색만 바꾸는 방식을 지양한다. **등급 5단계는 외곽 프레임 형태**, **분류 6종은 중앙 심볼**로 구분하여 성취 의미가 시각적으로 드러나고 색각 이상·흑백에서도 식별된다.
+
+- 등급 프레임: Bronze=원형 · Silver=둥근 사각 · Gold=방패 · Platinum=육각 · Legend=8각 성형(월계). 변 수 증가 + 금속 광택 강화 + 하단 등급 라벨.
+- 분류 심볼: 시작=새싹 · 누적=쌓이는 층(산) · 연속=불꽃 · 일간=태양 · 월간=달력 · 논술=펜촉.
+- 금속 팔레트는 배지 전용으로만 추가(브론즈/실버/골드/플래티넘/레전드 2색 그라데이션). 브랜드 `#FFA300`은 강조·진행률 링·대표 하이라이트에만, 과도한 오렌지 금지.
+
+### 상태
+
+획득 / 미획득(desaturate + 자물쇠, 카탈로그 공개) / 진행 중(브랜드 진행률 링) / 동기화 대기(기기 완료·서버 미반영) / 계산 대기 / 소급 인정 / 정정 대기 / 보류(HOLD). **진행률 100%가 서버 획득 확정을 대신하지 않는다.**
+
+### 접근성
+
+색+형태+텍스트 3중 구분. 터치 타깃 ≥44/48px. 큰 글자 2× 줄바꿈 허용(긴 이름 ellipsize 대신 wrap). 스크린리더 라벨(`분류 등급 배지 [미획득/보류]`). `prefers-reduced-motion` 시 축하 애니메이션 정지. 작은 화면 44px에서도 심볼 단색 실루엣 가독.
+
+### 자산·Flutter 적용 제안
+
+- **원본**: 분류 심볼·등급 프레임을 개별 SVG 원본(`assets/badges/source/`)으로 관리. 25개는 심볼×등급 2축 조합이므로 25개 완성 PNG가 아니라 **파라메트릭 SVG** 권장(심볼 6 + 프레임 5 + 상태 레이어).
+- **Flutter**: `flutter_svg` 기반 단일 `BadgeView(category, grade, state, progress)` 위젯. 번들 자산 소수 → 앱 용량·렌더 효율 양호.
+- **래스터**: 축하/공유 고정 씬만 2x/3x PNG 파생. 원본 바이트 보존·덮어쓰기 금지([brand README 규칙](../assets/brand/README.md)).
+
+---
+
+## 결과물 3 — Catalog 25개 배지 디자인
+
+기존 Owner 확정 25개 ID/명칭/분류/등급을 그대로 적용(신규 추가 0). 전체 시각은 [HTML §03](student-activation-ui-20261130/badge-design-system.html) 참조.
+
+| 분류 | 배지 (ID · 명칭 · 등급) |
+|---|---|
+| 시작 | `start_first` 첫걸음 · B / `start_hour` 학습의 시작 · B |
+| 누적 | `total_10` 작은 성취 · B / `total_30` 꾸준한 노력 · S / `total_50` 성장하는 나 · S / `total_100` 100시간의 기록 · G / `total_300` 노력의 증명 · G / `total_500` 학습 마스터 · P / `total_1000` 레전드 스터디 · L |
+| 연속 | `streak_3` 작심삼일 돌파 · B / `streak_7` 일주일의 약속 · S / `streak_14` 습관의 시작 · S / `streak_30` 한 달의 성장 · G / `streak_60` 꾸준함의 힘 · P / `streak_100` 100일의 기적 · L |
+| 일간 | `day_1` 집중의 시간 · B / `day_3` 오늘도 성장 · S / `day_5` 몰입의 하루 · G / `day_8` 한계 돌파 · P |
+| 월간 | `month_30` 성실한 한 달 · S / `month_60` 성장하는 한 달 · G / `month_100` 빛나는 한 달 · P |
+| 논술 | `essay_first` 첫 논술 도전 · B / `essay_revision` 다시 쓰는 힘 · S / `essay_growth` 논술 성장 기록 · **HOLD** |
+
+`essay_growth`는 비교 근거 계약 미확정 → HOLD 전용 상태로 표시하며 시간/LLM 추정으로 지급하지 않는다. 명칭·수치 조건·30분·최초1회/반복·테스트 계정 제외·정정 회수 방식은 **Owner 승인 대기 후보**(이번에 확정하지 않음). "성장하는 나"·"오늘도 성장" 명칭이 시간만으로 성적 향상을 암시하지 않는지 Owner 검토 유지.
+
+---
+
+## 결과물 4 — MY 배지 컬렉션 화면
+
+대표 배지 1 + 획득 수 + 전체(25) + 진행 중 수 요약. 카테고리 필터(전체/누적/연속/일간/월간/논술). 최근 획득 섹션. 카테고리별 그리드(획득/미획득, 미획득은 카탈로그 공개로 다음 목표 가시화). 각 항목에서 상세 진입. 개인정보 공유 기본 비활성, 대표 배지는 본인 획득 ACTIVE 중에서만 선택(승인 전 임의 대표 편집 UI 추가 금지 — 11/25 provisional).
+
+MY 레이아웃은 기존 MY 카드 밀도(space16 가로/space8 세로)와 `LsCard` major 그룹 규칙을 따른다. 배지함은 신규 메뉴가 아니라 MY 내 섹션/하위 화면으로 추가하며, 실제 Catalog+Backend 승인 이후에만 노출(빈 speculative 메뉴 금지).
+
+## 결과물 5 — 배지 상세 및 진행률 화면
+
+배지 대형 렌더(+진행 중이면 진행률 링) · 명칭 · 분류/등급 · **획득 조건**(예: "30일 연속 각 30분 이상") · **현재값/목표**(예: 18/30일) · 진행률 바 · 획득일(achieved_at; 소급으로 불명확하면 `historical_qualification` 표시, 날조 금지) · 상태 chip. "오늘 미달이어도 어제까지 연속기록을 즉시 실패로 처리하지 않음", "서버 동기화된 완료 기록 기준" 설명을 명시한다.
+
+## 결과물 6 — 배지 획득 축하 UI
+
+공부 타이머 종료·실제 학습 완료 **저장 완료 후 획득이 확정되면 한 번의 비차단 안내**(바텀시트/토스트). 구분:
+
+- **신규 1개**: 배지 + 명칭 + 다음 목표 1줄 + [확인][배지함].
+- **여러 개 동시**: "배지 N개 획득!" 1회 묶음, 개별 반복 팝업 금지.
+- **소급(과거 기록 인정)**: "이전 학습 기록에서 N개" 1회 요약, 배지마다 반복 노출 금지.
+- **다음 목표 안내**: 압박 없는 1개만. 8시간/100일 강요·스트릭 손실 벌칙 금지.
+
+화면 전환·타이머 종료를 막지 않는다. 동기화 지연 시 종료 차단·반복 팝업 금지. `prefers-reduced-motion` 시 정적 표시. 첫 두 배지를 한 세션에서 얻어도 알림 1개로 묶는다.
+
+## 결과물 7 — 홈 화면 연계
+
+기존 홈 카드 레지스트리(`home_registry.dart`)에 **`availability:'release-hold'` 신규 카드 1장** 추가. 기존 D-Day·공부시간 구조 유지, 기본 노출은 그 아래. 카드 내용: 최근 획득 배지 1 + 다음 목표 진행률 1(접을 수 있는 작은 영역) + "전체 보기" 링크. **실제 데이터 없으면 미노출**(빈 홍보 카드 금지).
+
+| 후보 | 권장 | 사유 |
+|---|---|---|
+| 최근 획득 배지 | 채택 | 성취 즉시 피드백, 데이터 1건이면 노출 |
+| 다음 목표 진행률 | 채택 | 재방문 동기, 압박 없는 1개 |
+| 나의 배지 바로가기 | 카드 푸터 링크 | 별도 카드 대신 |
+| 학습 성취 요약(숫자) | 보류 | 홈 복잡도 증가, MY에 집중 |
+
+홈을 불필요하게 복잡하게 만들지 않는다.
+
+## 결과물 8 — 상태별 UI 및 접근성 명세
+
+알림: 정상 0건/정상/부분 실패/전체 실패/캐시(결과물 1 표). 배지: 획득/미획득/진행 중/동기화 대기/계산 대기/소급 인정/정정 대기/HOLD(결과물 2). 공통 접근성: 색+형태+텍스트, ≥44/48px, 2× wrap, 스크린리더, reduce-motion, rank·성적예측 미표시.
+
+## 결과물 9 — Codex 구현용 명세
+
+- **화면/위젯**: 통합 알림센터(`notifications_page.dart` 확장: 세그먼트 필터, 공지 직접 표시, 부분 실패 배너, 출처별 페이지네이션), `BadgeView` 위젯, MY 배지함 섹션+하위 화면, 배지 상세, 축하 바텀시트, 홈 배지 카드(`release-hold`).
+- **데이터 계약**: 알림은 기존 `noticeFeedProvider`+`notificationFeedProvider` 병렬. 배지는 서버 동기화된 완료 기록만 확정; projection 조회만, AI API 0. 진행률은 파생 cache.
+- **인터랙션**: 탭 시 읽음 기록(렌더 아님), 허용 target만 이동, 축하는 저장 완료 후 1회·비차단.
+- **구현 경계**: 운영 DB·지급·소급·배포·스토어 0. 신규 Catalog·배지 종류·색 추가 0. APP88/89 보존. badge/study 딥링크는 서버·앱 양측 승인 Migration 후. 공지 본문 개인 복제 금지. [P0-A/B 운영 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30)와 독립.
+
+---
+
+## 정책 확정/미확정 정리 (재승인 불요 vs Owner 승인 대상)
+
+### 이미 확정된 원칙 (재승인하지 않음)
+
+[배지 설계](study-badge-system-v1-design.md#p0-개발-준비--2026-11-30-신규-릴리스-전용)에서 Owner가 확정한 사항. 이 문서는 이를 변경하지 않는다.
+
+- 실제 행동 기반 + 확인된 성장 분리, 공부량은 Behaviour이며 성적 증거 아님.
+- **로그인·광고·합격 예측 배지 금지.**
+- 과거 실제 학습 기록 **소급 인정**, 중복 지급 방지, 획득 이력·시점 보존.
+- 기존 ID/명칭/분류/등급 체계 재사용, 신규 Catalog·배지 종류 추가 0.
+
+### 미확정 후보 (Owner 승인 대상 — 이번에 확정하지 않음)
+
+| 항목 | 현재 후보값 | Claude 권장안 | 근거 |
+|---|---|---|---|
+| 명칭 | 기존 25개 명칭 | "성장하는 나"·"오늘도 성장"만 재검토 | 시간만으로 성적 향상 암시 우려; 나머지는 유지 |
+| 등급 매핑 | B/S/G/P/L 5단계 | 유지 | 형태+금속+라벨 3중 구분으로 UI상 문제 없음 |
+| 연속 임계 | 각 30분/일 | 유지 | 과도한 압박 없는 최소 유효 세션 기준 |
+| 지급 방식 | 최초 1회 | v1은 최초 1회 | 알림·보관량·자격취소 복잡도 최소화 |
+| 반복 획득 | daily/monthly 재획득 | **달성 이력 별도 표시**(배지 재지급 X) | period_key 반복은 복잡도↑; 이력 표기로 동기 유지 |
+| 소급 범위 | 전체 동기화 기록 | dry-run 승인 후 backfill | 도달 시각 복원 가능하면 achieved_at, 불가면 `historical_qualification` |
+| 테스트 계정 제외 | 미확정 | 구현 전 규칙 확정 | 관리자/검증 학습 제외 규칙 |
+| 정정 회수 UI | 미확정 | RETRACTED 사건 기록, 자동 회수 금지 | 임계 상향이 기존 지급 자동 회수하지 않음 |
+| `essay_growth` | HOLD | HOLD 유지 | 동일 시험·기준 비교 근거 계약 미확정 |
+
+### Catalog별 조건·지급 요약 (분류 단위, 확정값 + 후보 표기)
+
+per-ID 수치·명칭·등급은 위 [결과물 3 Catalog 표](#결과물-3--catalog-25개-배지-디자인) 참조. 아래는 지급 정책 차원 요약.
+
+| 분류 (ID 범위) | 조건·수치 | 최초1회 (후보) | 반복 (후보) | 소급 | 미확정 | 권장·근거 |
+|---|---|---|---|---|---|---|
+| 시작 `start_first/start_hour` | 첫 유효 세션 / 누적 1h | ○ | × | 가능 | 테스트 계정 제외 규칙 | 유지. 유효 완료 세션 KST union |
+| 누적 `total_10…1000` | 누적 10/30/50/100/300/500/1000h | ○ | × | 가능 | 명칭 2종 재검토 | 유지. cumulative union 집계 |
+| 연속 `streak_3…100` | 3/7/14/30/60/100일 각 30분↑ | ○ | × | 가능(과거 최장 인정) | 30분 임계 | 오늘 미달이 어제까지 연속을 즉시 실패시키지 않음 |
+| 일간 `day_1/3/5/8` | 한 KST일 1/3/5/8h | ○ | **이력 표기** | 가능 | 반복 지급 여부 | 재지급 대신 달성 이력. 8h 강요 메시지 금지 |
+| 월간 `month_30/60/100` | KST월 30/60/100h | ○ | **이력 표기** | 가능 | 반복 지급 여부 | 재지급 대신 달성 이력 |
+| 논술 `essay_first/revision` | 첫 completed / 부모 연결 재첨삭 completed | ○ | × | 가능(관계 입증시) | parent 관계 부재 추측 금지 | 실제 completed만, R은 검증된 부모관계만 |
+| 논술 `essay_growth` | 동일 시험·기준 개선 판정 | — | — | HOLD | 비교 근거 계약 | **HOLD** — 시간/LLM 추정 지급 금지 |
+
+## Codex 구현 인계 — 재설계 불요 기준
+
+Codex가 별도 재설계 없이 구현을 시작할 수 있도록 확정한다. 브랜드 색은 실제 `lib/core/theme/app_theme.dart`의 `AppTokens` 공식 토큰 기준이다.
+
+### 배지 자산 생성 방식
+
+- **원본**: 심볼 6개 + 프레임 5개 + 상태 레이어(lock/ring/desaturate)를 개별 벡터로 `assets/badges/source/`에 보존. 25개 완성 래스터가 아니라 **파라메트릭 조합**. 원본 바이트 보존·덮어쓰기 금지([brand README](../assets/brand/README.md)).
+- **런타임**: `flutter_svg`로 코드 내 조합. 축하/공유 고정 씬만 2x/3x PNG 파생.
+
+### SVG 프레임·심볼 규격
+
+레퍼런스 [HTML](student-activation-ui-20261130/badge-design-system.html) `badgeSVG()` 구현을 Flutter로 포팅.
+
+- 캔버스 `viewBox 0 0 100 100`, 중심 (50,50).
+- 프레임 경로(등급): bronze=원(r40) · silver=rect(12,12,76,76,rx22) · gold=방패 path · platinum=육각 path · legend=16점 성형 path(외 r42/내 r30).
+- 금속 그라데이션: 세로 2-stop(아래 표 금속 토큰), frame stroke `#00000022` 1.5.
+- 심볼(분류): stroke-width 3, round cap/join, 흰색 ink. 채움 심볼 = 시작/연속, 선형 심볼 = 누적/일간/월간/논술.
+- 진행률 링: r46, track `#EDF0F3` 4px, 진행 `AppTokens.primary(#FFA300)` 4px round, -90° 회전, dashoffset = 둘레×(1−progress).
+- 미획득: frame `#D7DCE3`, 심볼 `#AEB6C1`, 우하단 자물쇠. HOLD: frame `#E8ECF1`, 심볼 `#9AA3B0`.
+
+### BadgeView 위젯 계약
+
+```dart
+enum BadgeCategory { start, total, streak, daily, monthly, essay }
+enum BadgeGrade { bronze, silver, gold, platinum, legend }
+enum BadgeState { earned, locked, progress, syncing, hold }
+
+class BadgeView extends StatelessWidget {
+  const BadgeView({
+    required this.category,
+    required this.grade,
+    this.state = BadgeState.earned,
+    this.progress,   // 0.0–1.0, state==progress일 때만 링 렌더
+    this.size = 92,
+    super.key,
+  });
+  // Semantics label: "<분류> <등급> 배지[ 미획득/보류]"
+}
+```
+
+progress 100%가 서버 획득 확정을 대신하지 않는다(상태는 서버 데이터로 결정, 진행률은 표시만).
+
+### 디자인 토큰 (app_theme.dart 공식값)
+
+| 역할 | 토큰 | 값 |
+|---|---|---|
+| 브랜드/강조/링 | `AppTokens.primary` / `brand` | `#FFA300` |
+| 소형 텍스트 오렌지 ink | `AppTokens.primaryInk` | `#A94B00` |
+| 본문/제목 | `AppTokens.textPrimary` (navy) | `#1B2A4A` |
+| 보조 텍스트 | `textSecondary` / `textTertiary` | `#5B6472` / `#8A93A3` |
+| 페이지/카드 | `background` / `surface` | `#F4F6F8` / `#FFFFFF` |
+| major 테두리/그림자 | `majorSurfaceBorder` / `majorSurfaceShadow` | `#C4CCD7` / navy 5% (0,2,4) |
+| 성공/정보/위험 ink | `success`/`info`/`dangerInk` | `#1F9D57`/`#2563A8`/`#B42332` |
+| 라운드/간격 | `radiusMd` / `space16` | 14 / 16 |
+| 금속(배지 전용 신규) | bronze/silver/gold/plat/legend | HTML `:root` 참조 |
+
+### 화면별 컴포넌트
+
+- 통합 알림센터: `notifications_page.dart` 확장 — 세그먼트 필터, 공지 직접 표시 타일(제목+2줄), 고정 영역, unread dot, 부분 실패 배너, 출처별 페이지네이션, 모두 읽음.
+- `BadgeView`(위), MY 배지함 섹션+하위 화면, 배지 상세(링+조건+현재값+획득일), 축하 바텀시트(1개/N개 묶음/소급 요약), 홈 배지 카드(`home_registry.dart`에 `availability:'release-hold'` 1장).
+
+### 화면 상태·전환
+
+- 알림: 로딩→정상0건/정상/부분실패/전체실패/캐시. 탭 시 읽음 기록(렌더 아님)→허용 target 이동.
+- 배지: earned/locked/progress/syncing/계산대기/소급/정정대기/HOLD. 저장 완료 후 획득 확정 시 1회 비차단 축하(화면 전환·타이머 종료 차단 금지).
+
+### 접근성 기준
+
+색+형태+텍스트 3중, 터치 ≥44/48px, 큰 글자 2× wrap, 스크린리더 라벨, `prefers-reduced-motion` 시 축하 애니메이션 정지, rank·성적예측 미표시.
+
+### API·DB 의존성
+
+| 영역 | 상태 | 비고 |
+|---|---|---|
+| 공지 `notice_list/detail/mark_read` | 운영 존재 | 그대로 사용 |
+| 개인 알림 `user_notifications_list` 외 3 | **미설치** | [P0-B 소비 계약 설치](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30) 승인 후 |
+| 배지 `my_badges`/`set_representative_badge`/`recompute_user_badges` | **미구현** | 설치 차단 설계 초안만 |
+| 배지 테이블 catalog/awards/events/progress/profile/jobs | **NOT_DEPLOYED** | 운영 테이블 0 |
+| badge/study 딥링크 target | 미허용 | 서버·앱 양측 승인 Migration 후 |
+
+UI는 projection 조회만, AI API 0, 알림 발송 0.
+
+### HOLD 상태 기능 노출 정책
+
+`essay_growth`(논술 성장 기록)는 **카탈로그에 HOLD 상태로만** 표시하고 진행률 계산·지급을 하지 않는다. 비교 근거 계약 확정 전에는 상세에서 "준비 중" 안내만 노출하거나, Owner 선택 시 전체 미노출도 가능. 시간/LLM 추정으로 지급 상태를 만들지 않는다.
+
+## 단계·승인 경계
+
+- PHASE(UI): 이번 Claude 설계 완료. Flutter 구현·실기기 QA는 별도 개발일(기존 PHASE B 추정 4~6일은 정책 확정 이후 추정이며 출시 약속 아님).
+- **Owner 결정 필요**(변경 없음, 기존 후보 유지): 명칭/등급, 일 30분, 최초1회 vs 반복, 소급 범위, 정정 회수 방식, 성장배지 HOLD. **Claude 결정 영역**(이 문서에서 설계): 알림 첫화면 정보량·필터·부분 실패/캐시 표현, 배지 등급 형태 체계·미획득/진행률 표현·묶음 축하·접근성·알림 피로 완화.
+- 운영 DB·backfill·지급·출시는 각각 승인 전 금지.
+
+## 검증·한계
+
+이번 산출물은 UI/UX 설계 문서 + 시각 레퍼런스 HTML이다. Flutter 구현·단위 테스트·실기기 QA는 수행하지 않았다(NOT_IMPLEMENTED). HTML 레퍼런스는 브라우저 렌더 확인만 했고 Flutter 픽셀 일치를 보장하지 않는다. 운영 데이터·실계정·배지 지급·알림 발송은 0건.

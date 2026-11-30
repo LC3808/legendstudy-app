@@ -4,7 +4,7 @@
 
 ## 2026-11-30 학생 활성화 P0 적용 준비
 
-[Owner A/B 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30): ACK terminal 보호·멱등성·8회 제한 재시도와 개인알림 소비 계약을 독립 구현/격리 검증 PASS. pending8건 모두 sink 영수증 대조, 일괄 ACK 없음. A/B 원복 독립·기록보존 PASS. Flutter47PASS/analyze PASS. 운영 설치 APPROVAL_PENDING·실제 APP88 복구/비용감소 NOT_TESTED. [배지 Catalog25/엔진](study-badge-system-v1-design.md) 설계 확장, 지급0. 통합센터·배지는 별도 신규릴리스(번호미정), APP88/89보존. DB쓰기/배포0. 다음:Owner 승인 후 A/B 개별 적용·15분/1h/24h 관측→센터 UI/배지조건 확정·dry-run.
+[Owner A/B 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30): ACK terminal 보호·멱등성·8회 제한 재시도와 개인알림 소비 계약을 독립 구현/격리 검증 PASS. pending8건 모두 sink 영수증 대조, 일괄 ACK 없음. A/B 원복 독립·기록보존 PASS. Flutter47PASS/analyze PASS. 운영 설치 APPROVAL_PENDING·실제 APP88 복구/비용감소 NOT_TESTED. [배지 Catalog25/엔진](study-badge-system-v1-design.md) 설계 확장, 지급0. 통합센터·배지는 별도 신규릴리스(번호미정), APP88/89보존. DB쓰기/배포0. 다음:Owner 승인 후 A/B 개별 적용·15분/1h/24h 관측→센터 UI/배지조건 확정·dry-run. Claude [학생 활성화 UI/UX 설계](student-activation-ui-20261130.md) 완료(통합 알림센터·배지 디자인 시스템·Catalog25 화면·MY/상세/축하/홈·상태/접근성·Codex 명세 9종, [시각 레퍼런스 HTML](student-activation-ui-20261130/badge-design-system.html)); 정책·수치·색 변경0, Flutter 구현/QA NOT_IMPLEMENTED.
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 

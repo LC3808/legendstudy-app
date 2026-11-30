@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegendStudy 학생 활성화 — 배지 디자인 시스템 & 화면 명세 (DESIGN / 2026-11-30)</title>
+<style>
+  :root{
+    --page:#F4F6F8; --surface:#FFFFFF; --brand:#FFA300; --brandInk:#A94B00;
+    --navy:#1B2A4A; --t2:#5B6472; --t3:#8A93A3; --divider:#EDF0F3;
+    --cardBorder:#E6E9EE; --majorBorder:#C4CCD7; --success:#1F9D57; --info:#2563A8;
+    --danger:#B42332; --radius:14px;
+    --bronze1:#C98A5E; --bronze2:#9A5E39;
+    --silver1:#C9D2DC; --silver2:#8E9AAA;
+    --gold1:#FFD66B; --gold2:#E0A128;
+    --plat1:#DDEAF2; --plat2:#9FB8CC;
+    --legend1:#FFB14E; --legend2:#C0632B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px;}
+  header.top{padding:24px;background:var(--surface);border:1px solid var(--majorBorder);
+    border-radius:var(--radius);box-shadow:0 2px 4px #0D1B2A0D;margin-bottom:24px;}
+  header.top h1{font-size:22px;margin:0 0 6px;font-weight:800;letter-spacing:-.2px;}
+  header.top p{margin:4px 0;color:var(--t2);font-size:14px;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:#FFF3DC;color:var(--brandInk);margin-right:6px;vertical-align:middle;}
+  .tag.warn{background:#FDECEC;color:var(--danger);}
+  .tag.ok{background:#E7F5EE;color:var(--success);}
+  .tag.info{background:#E8F0FA;color:var(--info);}
+  section{background:var(--surface);border:1px solid var(--majorBorder);border-radius:var(--radius);
+    box-shadow:0 2px 4px #0D1B2A0D;padding:22px;margin-bottom:22px;}
+  h2{font-size:18px;font-weight:800;margin:0 0 4px;letter-spacing:-.2px;}
+  h2 .n{color:var(--brandInk);font-size:13px;font-weight:700;margin-right:8px;}
+  .sub{color:var(--t2);font-size:13.5px;margin:0 0 18px;}
+  h3{font-size:14.5px;font-weight:700;margin:22px 0 10px;color:var(--navy);}
+  .note{font-size:12.5px;color:var(--t2);background:var(--page);border:1px solid var(--cardBorder);
+    border-radius:10px;padding:10px 12px;margin:12px 0;}
+  .tokens{display:flex;flex-wrap:wrap;gap:10px;}
+  .tok{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);
+    border:1px solid var(--cardBorder);border-radius:10px;padding:6px 10px;background:var(--surface);}
+  .sw{width:18px;height:18px;border-radius:5px;border:1px solid #0001;}
+  /* badge grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;}
+  .bcell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;
+    padding:12px 8px;border:1px solid var(--cardBorder);border-radius:12px;background:var(--surface);}
+  .bname{font-size:12.5px;font-weight:700;line-height:1.3;}
+  .bmeta{font-size:11px;color:var(--t3);}
+  .gradeRow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;}
+  .gradeItem{display:flex;flex-direction:column;align-items:center;gap:6px;width:108px;text-align:center;}
+  .gradeItem .lbl{font-size:12px;font-weight:700;}
+  .gradeItem .desc{font-size:10.5px;color:var(--t3);line-height:1.3;}
+  /* phone mock */
+  .phones{display:flex;flex-wrap:wrap;gap:20px;}
+  .phone{width:300px;border:1px solid var(--majorBorder);border-radius:26px;overflow:hidden;
+    background:var(--page);box-shadow:0 6px 18px #1B2A4A14;}
+  .phone .bar{height:34px;background:var(--surface);display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--t3);border-bottom:1px solid var(--divider);}
+  .phone .screen{padding:12px;min-height:200px;}
+  .pcap{font-size:12px;color:var(--t2);margin:8px 2px 0;text-align:center;}
+  .card{background:var(--surface);border:1px solid var(--majorBorder);border-radius:14px;
+    box-shadow:0 2px 4px #0D1B2A0D;padding:12px;margin-bottom:10px;}
+  .row{display:flex;align-items:center;gap:10px;}
+  .mini{font-size:11.5px;color:var(--t2);}
+  .chipbar{display:flex;gap:6px;margin-bottom:10px;}
+  .chip{font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--cardBorder);
+    background:var(--surface);color:var(--t2);}
+  .chip.on{background:#FFF3DC;border-color:#FFE0A8;color:var(--brandInk);font-weight:700;}
+  .nitem{display:flex;gap:9px;padding:9px 4px;border-bottom:1px solid var(--divider);}
+  .ndot{width:7px;height:7px;border-radius:50%;background:var(--danger);margin-top:6px;flex:none;}
+  .ndot.read{background:transparent;}
+  .pin{font-size:10px;font-weight:700;color:var(--brandInk);background:#FFF3DC;border-radius:5px;padding:1px 5px;}
+  .src{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;}
+  .src.svc{background:#E8F0FA;color:var(--info);}
+  .src.me{background:#E7F5EE;color:var(--success);}
+  .ntitle{font-size:12.5px;font-weight:700;line-height:1.35;}
+  .nbody{font-size:11.5px;color:var(--t2);line-height:1.4;margin-top:2px;}
+  .ntime{font-size:10.5px;color:var(--t3);margin-top:3px;}
+  .banner{font-size:11px;background:#FDF4E3;border:1px solid #F3DDB0;color:var(--brandInk);
+    border-radius:9px;padding:7px 9px;margin-bottom:9px;display:flex;justify-content:space-between;gap:8px;}
+  .banner a{color:var(--brandInk);font-weight:700;text-decoration:none;}
+  .progwrap{height:7px;border-radius:999px;background:var(--divider);overflow:hidden;}
+  .progbar{height:100%;background:var(--brand);border-radius:999px;}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+  th,td{border:1px solid var(--cardBorder);padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:var(--page);font-weight:700;}
+  .legend-states{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+  .stateCell{border:1px solid var(--cardBorder);border-radius:12px;padding:12px;text-align:center;}
+  .stateCell .st{font-size:12px;font-weight:700;margin-top:8px;}
+  .stateCell .sd{font-size:10.5px;color:var(--t3);margin-top:3px;line-height:1.3;}
+  .celebrate{width:260px;border-radius:18px;background:linear-gradient(180deg,#FFFDF7,#FFF4E0);
+    border:1px solid #F3DDB0;padding:20px 18px;text-align:center;margin:0 auto;}
+  .celebrate .ttl{font-size:15px;font-weight:800;margin:12px 0 2px;}
+  .celebrate .dsc{font-size:12px;color:var(--t2);}
+  .cta{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;font-size:12.5px;
+    font-weight:700;padding:9px 18px;border-radius:10px;}
+  .cta.ghost{background:var(--surface);color:var(--navy);border:1px solid var(--cardBorder);margin-left:6px;}
+  footer{color:var(--t3);font-size:12px;text-align:center;margin-top:30px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:560px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>학생 활성화 UI/UX — 배지 디자인 시스템 &amp; 화면 명세</h1>
+  <p><span class="tag">DESIGN / 2026-11-30</span><span class="tag warn">NOT_IMPLEMENTED</span><span class="tag info">신규 릴리스(버전 미정)</span></p>
+  <p>고1·고2 장기 학습·재방문을 위한 통합 알림센터와 학습 배지의 Claude 설계안입니다. 기존 Owner 확정 Catalog 25개·조건·등급·브랜드(#FFA300)를 재사용하며, 배지 정책·운영 DB·지급·배포는 변경하지 않습니다. 이 페이지는 Claude·Owner 검토 및 Codex 구현용 <b>시각 레퍼런스</b>이며 자산 산출물·빌드가 아닙니다.</p>
+  <p class="mini">근거: <code>study-badge-system-v1-design.md</code> · <code>notification-loading-fix-20261111.md</code> · <code>notices-system.md</code> · <code>longitudinal-learning-admissions-data-strategy.md</code> · 코드 <code>lib/core/theme/app_theme.dart</code></p>
+</header>
+
+<!-- 1. TOKENS -->
+<section>
+  <h2><span class="n">01</span>디자인 토큰 (기존 재사용)</h2>
+  <p class="sub">신규 색을 만들지 않습니다. 등급 금속 팔레트만 배지 전용으로 추가하며, 과도한 오렌지 사용은 피합니다.</p>
+  <div class="tokens">
+    <div class="tok"><span class="sw" style="background:#FFA300"></span>brand #FFA300</div>
+    <div class="tok"><span class="sw" style="background:#A94B00"></span>brandInk #A94B00</div>
+    <div class="tok"><span class="sw" style="background:#1B2A4A"></span>navy #1B2A4A</div>
+    <div class="tok"><span class="sw" style="background:#F4F6F8"></span>page #F4F6F8</div>
+    <div class="tok"><span class="sw" style="background:#FFFFFF;border-color:#ccc"></span>surface #FFFFFF</div>
+    <div class="tok"><span class="sw" style="background:#C4CCD7"></span>majorBorder</div>
+    <div class="tok"><span class="sw" style="background:#1F9D57"></span>success</div>
+    <div class="tok"><span class="sw" style="background:#2563A8"></span>info</div>
+  </div>
+  <div class="note"><b>접근성 원칙</b> — 등급은 <b>색 + 프레임 형태 + 텍스트 라벨</b> 3중으로 구분하여 색각 이상·흑백에서도 식별됩니다. 터치 타깃 ≥48px, 큰 글자 2× 줄바꿈 허용, 스크린리더 라벨 제공, <code>prefers-reduced-motion</code> 시 축하 애니메이션 정지. 학생에게 rank·성적 예측은 표시하지 않습니다.</div>
+</section>
+
+<!-- 2. ANATOMY + GRADE -->
+<section>
+  <h2><span class="n">02</span>배지 구조 — 등급 = 프레임 형태, 분류 = 심볼</h2>
+  <p class="sub">단순히 동일한 원형의 색만 바꾸지 않습니다. 등급마다 외곽 프레임 <b>형태</b>가 다르고, 분류마다 중앙 <b>심볼</b>이 다릅니다. 같은 분류의 다른 등급은 성취 단계가 형태로 드러납니다.</p>
+  <h3>등급 5단계 (형태 + 금속 + 라벨)</h3>
+  <div class="gradeRow" id="gradeRow"></div>
+  <div class="note">Bronze 원형 → Silver 둥근 사각 → Gold 방패 → Platinum 육각 → Legend 8각 성형(월계). 등급 상승 = 변(邊) 수 증가 + 금속 광택 강화 + 하단 라벨. 형태만으로도 위계가 읽힙니다.</div>
+  <h3>분류 6종 심볼</h3>
+  <div class="cat-grid" id="catRow"></div>
+  <div class="note">시작=새싹, 누적=쌓이는 층(산), 연속=불꽃, 일간=태양, 월간=달력, 논술=펜촉. 심볼은 단색 실루엣으로 작은 화면(44px)에서도 가독성을 유지합니다.</div>
+</section>
+
+<!-- 3. CATALOG 25 -->
+<section>
+  <h2><span class="n">03</span>Catalog 25개 배지 디자인</h2>
+  <p class="sub">기존 Owner 확정 25개 ID·명칭·분류·등급을 그대로 적용. 아래는 모두 <b>획득 상태</b> 렌더입니다. 명칭·수치 조건은 Owner 승인 대기 후보입니다.</p>
+  <h3>시작 · 누적</h3><div class="grid" id="grid-total"></div>
+  <h3 style="margin-top:20px">연속</h3><div class="grid" id="grid-streak"></div>
+  <h3 style="margin-top:20px">일간 · 월간</h3><div class="grid" id="grid-daymonth"></div>
+  <h3 style="margin-top:20px">논술</h3><div class="grid" id="grid-essay"></div>
+  <div class="note">논술 성장(<code>essay_growth</code>)은 비교 근거 계약 미확정 — <span class="tag warn" style="margin:0">HOLD</span> 전용 상태로 표시하며 시간/LLM 추정으로 지급하지 않습니다.</div>
+</section>
+
+<!-- 4. STATES -->
+<section>
+  <h2><span class="n">04</span>상태별 UI</h2>
+  <p class="sub">진행률 100%가 서버 획득 확정을 대신하지 않습니다. 동기화 대기·계산 대기·소급·정정 상태를 구분합니다.</p>
+  <div class="legend-states" id="states"></div>
+</section>
+
+<!-- 5. MY COLLECTION + DETAIL -->
+<section>
+  <h2><span class="n">05</span>MY 배지 컬렉션 · 상세 · 진행률</h2>
+  <p class="sub">대표 배지 1 + 획득 수 + 배지함. 카테고리 필터, 획득/미획득, 조건·현재값·획득일. 개인정보 공유는 기본 비활성.</p>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="bar">MY · 배지함</div><div class="screen" id="my-screen"></div></div>
+      <div class="pcap">MY 배지 컬렉션 — 대표·요약·카테고리별 그리드</div>
+    </div>
+    <div>
+      <div class="phone"><div class="bar">배지 상세</div><div class="screen" id="detail-screen"></div></div>
+      <div class="pcap">배지 상세 — 조건·현재값·진행률·획득일</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CELEBRATION -->
+<section>
+  <h2><span class="n">06</span>배지 획득 축하 UI</h2>
+  <p class="sub">타이머 종료·학습 완료 후 저장이 끝나고 획득이 확정되면 <b>한 번의 비차단 안내</b>. 여러 개는 묶어서, 소급은 반복 팝업 없이. 화면 전환·타이머 종료를 막지 않습니다.</p>
+  <div class="two">
+    <div>
+      <div class="celebrate" id="celebrate-one"></div>
+      <div class="pcap">신규 1개 — 가벼운 바텀시트/토스트</div>
+    </div>
+    <div>
+      <div class="celebrate" id="celebrate-many"></div>
+      <div class="pcap">동시 여러 개 / 소급 — "배지 N개" 1회 묶음</div>
+    </div>
+  </div>
+  <div class="note"><code>prefers-reduced-motion</code>에서는 등장 애니메이션을 생략하고 정적 표시. 소급(과거 기록 인정)은 배지마다 팝업을 반복하지 않고 "이전 학습 기록에서 N개"로 한 번만 요약합니다.</div>
+</section>
+
+<!-- 7. HOME -->
+<section>
+  <h2><span class="n">07</span>홈 화면 연계</h2>
+  <p class="sub">기존 홈 카드 레지스트리(<code>home_registry.dart</code>)에 <b>release-hold</b> 신규 카드 1개로 추가. 최근 획득 1 + 다음 목표 진행률 1의 접을 수 있는 작은 영역. 실제 데이터 없으면 미노출(빈 홍보 카드 금지).</p>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="bar">홈</div><div class="screen" id="home-screen"></div></div>
+      <div class="pcap">기존 D-Day·공부시간 구조 유지 + 배지 카드 1장</div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <h3 style="margin-top:0">후보 비교</h3>
+      <table>
+        <tr><th>후보</th><th>권장</th><th>사유</th></tr>
+        <tr><td>최근 획득 배지</td><td class="tag ok" style="display:inline-block">채택</td><td>성취 즉시 피드백, 데이터 1건이면 노출</td></tr>
+        <tr><td>다음 목표 진행률</td><td class="tag ok" style="display:inline-block">채택</td><td>재방문 동기, 압박 없는 1개만</td></tr>
+        <tr><td>나의 배지 바로가기</td><td>카드 내 링크</td><td>별도 카드 대신 카드 푸터 링크</td></tr>
+        <tr><td>학습 성취 요약(숫자)</td><td>보류</td><td>홈 복잡도 증가, MY에 집중</td></tr>
+      </table>
+      <div class="note">홈을 불필요하게 복잡하게 만들지 않습니다. 기본 노출 순서는 D-Day·공부시간 아래. 카드 1장, 접기 가능.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. NOTIFICATION CENTER -->
+<section>
+  <h2><span class="n">08</span>통합 알림센터</h2>
+  <p class="sub">최초 진입에 서비스 소식과 개인 알림을 <b>직접</b> 표시(현재는 공지사항이 추가 클릭 뒤에 있음). <code>[전체][서비스 소식][나의 알림]</code> 필터. 업데이트는 제목 + 핵심 변경 내용을 목록에서 바로. 중요 공지 상단 고정, 읽지 않음 표시, 화면 이동, 모두 읽음, 페이지네이션.</p>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="bar">알림</div><div class="screen" id="notif-screen"></div></div>
+      <div class="pcap">정상 — 공지 직접 표시 + 세 필터</div>
+    </div>
+    <div>
+      <div class="phone"><div class="bar">알림 · 부분 실패</div><div class="screen" id="notif-partial"></div></div>
+      <div class="pcap">부분 실패 — 공지는 표시, 개인만 재시도</div>
+    </div>
+  </div>
+  <div class="note"><b>상태 설계</b> — 정상 0건(두 원천 모두 성공·0건일 때만 전체 Empty) / 부분 실패(성공 원천 계속 표시 + 실패 배너·그 원천만 재시도) / 전체 실패(오류+재시도) / 캐시(계정·채널별 마지막 성공, "이전 내용" 표시). <b>개인 알림 오류가 공지 노출을 막지 않습니다.</b> 출처키 <code>notice:id</code>/<code>personal:id</code>, 출처별 next-page 독립, 합친 목록 중복·누락 검사.</div>
+</section>
+
+<!-- 9. HANDOFF -->
+<section>
+  <h2><span class="n">09</span>Codex 구현 경계 &amp; 접근성 체크</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">자산 관리 제안</h3>
+      <table>
+        <tr><th>방식</th><th>내용</th></tr>
+        <tr><td>원본</td><td>분류 심볼·등급 프레임을 개별 SVG 원본으로 관리(<code>assets/badges/source/</code>). 25개는 2축(심볼×등급) 조합이라 개별 완성 PNG가 아닌 <b>파라메트릭 SVG</b> 권장.</td></tr>
+        <tr><td>Flutter</td><td><code>flutter_svg</code>로 단일 <code>BadgeView(category, grade, state, progress)</code> 위젯. 심볼 24종 미만·프레임 5종만 번들 → 앱 용량·렌더 효율 양호.</td></tr>
+        <tr><td>래스터</td><td>축하/공유 등 고정 씬만 2x/3x PNG 파생. 원본 바이트 보존, 덮어쓰기 금지(brand README 규칙 준수).</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">반드시 지킬 경계</h3>
+      <ul style="font-size:12.5px;color:var(--t2);padding-left:18px;line-height:1.7;margin:0">
+        <li>운영 DB·배지 지급·소급 실행·배포·스토어 제출 <b>0</b></li>
+        <li>APP88 / 기존 APP89 산출물 보존 — 통합센터·배지는 별도 신규 릴리스</li>
+        <li>로그인·광고·합격 예측 배지 금지, 공부량은 행동이지 성적 증거 아님</li>
+        <li>신규 Catalog·배지 종류 추가 0 (기존 25개 재사용)</li>
+        <li>공지 본문을 개인 알림 행으로 복제하지 않음</li>
+        <li>딥링크는 허용 target만(badge/study 경로는 승인 후), 임의 URL 금지</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">인터랙션 명세·진행률 계약·상태표는 <code>wiki/student-activation-ui-20261130.md</code> 참조. 이 페이지는 시각 명세, 해당 문서는 텍스트 명세입니다.</div>
+</section>
+
+<footer>LegendStudy · Claude(UI/UX lead) 설계 레퍼런스 · 2026-11-30 · DESIGNED / NOT_IMPLEMENTED</footer>
+</div>
+
+<script>
+const GRADES = {
+  bronze:{lbl:'Bronze',g1:'var(--bronze1)',g2:'var(--bronze2)',sides:'원형',desc:'시작·첫 단계'},
+  silver:{lbl:'Silver',g1:'var(--silver1)',g2:'var(--silver2)',sides:'둥근 사각',desc:'꾸준함 형성'},
+  gold:{lbl:'Gold',g1:'var(--gold1)',g2:'var(--gold2)',sides:'방패',desc:'뚜렷한 성취'},
+  platinum:{lbl:'Platinum',g1:'var(--plat1)',g2:'var(--plat2)',sides:'육각',desc:'높은 몰입'},
+  legend:{lbl:'Legend',g1:'var(--legend1)',g2:'var(--legend2)',sides:'성형·월계',desc:'최상위 기록'}
+};
+// frame path generators (centered 0..100)
+function framePath(grade){
+  switch(grade){
+    case 'bronze': return '<circle cx="50" cy="50" r="40"/>';
+    case 'silver': return '<rect x="12" y="12" width="76" height="76" rx="22"/>';
+    case 'gold':   return '<path d="M50 10 L86 24 V54 Q86 78 50 90 Q14 78 14 54 V24 Z"/>';
+    case 'platinum':return '<path d="M50 8 L85 29 V71 L50 92 L15 71 V29 Z"/>';
+    case 'legend': {
+      let p='';const cx=50,cy=50,o=42,i=30;
+      for(let k=0;k<16;k++){const a=Math.PI/8*k-Math.PI/2;const r=k%2?i:o;
+        p+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)+' ';}
+      return '<path d="'+p+'Z"/>';
+    }
+  }
+}
+const SYMBOLS = {
+  start:'<path d="M50 72 V50 M50 50 C50 40 42 34 32 36 C34 46 42 52 50 50 Z M50 50 C50 40 58 34 68 36 C66 46 58 52 50 50 Z"/>',
+  total:'<path d="M30 68 h40 M34 68 v-8 h32 v8 M39 60 v-9 h22 v9 M44 51 v-10 h12 v10"/>',
+  streak:'<path d="M50 30 C44 40 38 44 38 54 a12 12 0 0 0 24 0 c0-6-3-9-6-13 c-1 6-4 7-6 5 c3-7 0-13 0-16 Z"/>',
+  daily:'<circle cx="50" cy="50" r="12"/><g>'+Array.from({length:8},(_,k)=>{const a=Math.PI/4*k;return '<line x1="'+(50+18*Math.cos(a)).toFixed(1)+'" y1="'+(50+18*Math.sin(a)).toFixed(1)+'" x2="'+(50+24*Math.cos(a)).toFixed(1)+'" y2="'+(50+24*Math.sin(a)).toFixed(1)+'"/>';}).join('')+'</g>',
+  monthly:'<rect x="32" y="34" width="36" height="32" rx="4"/><line x1="32" y1="44" x2="68" y2="44"/><line x1="42" y1="30" x2="42" y2="38"/><line x1="58" y1="30" x2="58" y2="38"/><circle cx="43" cy="54" r="2.5"/><circle cx="50" cy="54" r="2.5"/><circle cx="57" cy="54" r="2.5"/>',
+  essay:'<path d="M58 30 l12 12 l-26 26 l-14 2 l2 -14 Z M54 34 l12 12"/><line x1="36" y1="72" x2="64" y2="72"/>'
+};
+const CAT_LABEL={start:'시작',total:'누적',streak:'연속',daily:'일간',monthly:'월간',essay:'논술'};
+const SYM_FILL={start:true,streak:true,monthly:false,daily:false,total:false,essay:false};
+
+function badgeSVG(cat,grade,opts={}){
+  const size=opts.size||92;const g=GRADES[grade]||GRADES.bronze;
+  const locked=opts.state==='locked';const hold=opts.state==='hold';
+  const prog=opts.progress; // 0..1 for ring
+  const id='g'+Math.random().toString(36).slice(2,8);
+  const frameFill = locked?'#D7DCE3': hold?'#E8ECF1' : `url(#${id})`;
+  const symStroke = locked?'#AEB6C1': hold?'#9AA3B0':'#FFFFFF';
+  const symFill = SYM_FILL[cat]? symStroke:'none';
+  let ring='';
+  if(prog!=null){const r=46,c=2*Math.PI*r,off=c*(1-prog);
+    ring=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#EDF0F3" stroke-width="4"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--brand)" stroke-width="4"
+      stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"
+      transform="rotate(-90 50 50)"/>`;}
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img"
+    aria-label="${CAT_LABEL[cat]} ${g.lbl} 배지${locked?' 미획득':hold?' 보류':''}">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${g.g1}"/><stop offset="1" stop-color="${g.g2}"/></linearGradient></defs>
+    ${ring}
+    <g stroke="${locked?'#C2C9D2':'#00000022'}" stroke-width="1.5">
+      <g fill="${frameFill}">${framePath(grade)}</g>
+    </g>
+    <g fill="${symFill}" stroke="${symStroke}" stroke-width="3" stroke-linjoin="round"
+      stroke-linecap="round" opacity="${locked?0.8:1}">${SYMBOLS[cat]}</g>
+    ${locked?'<g transform="translate(62,60)"><rect x="0" y="6" width="16" height="12" rx="2" fill="#6B7482"/><path d="M3 6 V3 a5 5 0 0 1 10 0 V6" fill="none" stroke="#6B7482" stroke-width="2.5"/></g>':''}
+  </svg>`;
+}
+
+// grade row
+document.getElementById('gradeRow').innerHTML = Object.keys(GRADES).map(k=>{
+  const g=GRADES[k];
+  return `<div class="gradeItem">${badgeSVG('total',k,{size:76})}
+    <div class="lbl">${g.lbl}</div><div class="desc">${g.sides} · ${g.desc}</div></div>`;
+}).join('');
+// category row
+document.getElementById('catRow').innerHTML = Object.keys(SYMBOLS).map(c=>
+  `<div class="bcell">${badgeSVG(c,'gold',{size:72})}<div class="bname">${CAT_LABEL[c]}</div></div>`
+).join('');
+
+// full catalog
+const CAT = [
+  ['start_first','첫걸음','start','bronze','total'],['start_hour','학습의 시작','start','bronze','total'],
+  ['total_10','작은 성취','total','bronze','total'],['total_30','꾸준한 노력','total','silver','total'],
+  ['total_50','성장하는 나','total','silver','total'],['total_100','100시간의 기록','total','gold','total'],
+  ['total_300','노력의 증명','total','gold','total'],['total_500','학습 마스터','total','platinum','total'],
+  ['total_1000','레전드 스터디','total','legend','total'],
+  ['streak_3','작심삼일 돌파','streak','bronze','streak'],['streak_7','일주일의 약속','streak','silver','streak'],
+  ['streak_14','습관의 시작','streak','silver','streak'],['streak_30','한 달의 성장','streak','gold','streak'],
+  ['streak_60','꾸준함의 힘','streak','platinum','streak'],['streak_100','100일의 기적','streak','legend','streak'],
+  ['day_1','집중의 시간','daily','bronze','daymonth'],['day_3','오늘도 성장','daily','silver','daymonth'],
+  ['day_5','몰입의 하루','daily','gold','daymonth'],['day_8','한계 돌파','daily','platinum','daymonth'],
+  ['month_30','성실한 한 달','monthly','silver','daymonth'],['month_60','성장하는 한 달','monthly','gold','daymonth'],
+  ['month_100','빛나는 한 달','monthly','platinum','daymonth'],
+  ['essay_first','첫 논술 도전','essay','bronze','essay'],['essay_revision','다시 쓰는 힘','essay','silver','essay'],
+  ['essay_growth','논술 성장 기록','essay','gold','essay']
+];
+const gradeKo={bronze:'Bronze',silver:'Silver',gold:'Gold',platinum:'Platinum',legend:'Legend'};
+for(const [id,name,cat,grade,bucket] of CAT){
+  const hold = id==='essay_growth';
+  const cell=`<div class="bcell">${badgeSVG(cat,grade,{size:80,state:hold?'hold':'earned'})}
+    <div class="bname">${name}</div><div class="bmeta">${CAT_LABEL[cat]} · ${hold?'HOLD':gradeKo[grade]}</div></div>`;
+  document.getElementById('grid-'+bucket).insertAdjacentHTML('beforeend',cell);
+}
+
+// states
+document.getElementById('states').innerHTML = [
+  ['earned','획득','조건 충족·서버 확정','total','gold',{}],
+  ['locked','미획득','조건·카탈로그 공개','total','gold',{state:'locked'}],
+  ['progress','진행 중','다음 목표 진행률 링','streak','gold',{progress:0.62}],
+  ['sync','동기화 대기','기기 완료·서버 미반영','daily','silver',{state:'locked'}],
+  ['hold','보류(HOLD)','근거 계약 미확정','essay','gold',{state:'hold'}]
+].map(([k,st,sd,cat,grade,o])=>
+  `<div class="stateCell">${badgeSVG(cat,grade,Object.assign({size:76},o))}
+   <div class="st">${st}</div><div class="sd">${sd}</div></div>`
+).join('');
+
+// MY screen
+document.getElementById('my-screen').innerHTML = `
+  <div class="card" style="text-align:center">
+    ${badgeSVG('total','gold',{size:68})}
+    <div style="font-weight:800;font-size:13px;margin-top:6px">100시간의 기록</div>
+    <div class="mini">대표 배지 · 2026-11-20 획득</div>
+    <div class="row" style="justify-content:center;gap:16px;margin-top:8px">
+      <div><b style="font-size:16px">12</b><div class="mini">획득</div></div>
+      <div><b style="font-size:16px">25</b><div class="mini">전체</div></div>
+      <div><b style="font-size:16px">3</b><div class="mini">진행중</div></div>
+    </div>
+  </div>
+  <div class="chipbar"><span class="chip on">전체</span><span class="chip">누적</span><span class="chip">연속</span><span class="chip">논술</span></div>
+  <div class="card"><div class="mini" style="margin-bottom:8px">최근 획득</div>
+   <div class="row" style="gap:12px;justify-content:space-around">
+     ${badgeSVG('streak','gold',{size:50})}${badgeSVG('daily','silver',{size:50})}${badgeSVG('total','gold',{size:50})}
+   </div></div>
+  <div class="card"><div class="mini" style="margin-bottom:8px">누적</div>
+   <div class="row" style="gap:10px;justify-content:space-around">
+     ${badgeSVG('total','bronze',{size:44})}${badgeSVG('total','silver',{size:44})}${badgeSVG('total','gold',{size:44})}${badgeSVG('total','platinum',{size:44,state:'locked'})}${badgeSVG('total','legend',{size:44,state:'locked'})}
+   </div></div>`;
+
+// detail screen
+document.getElementById('detail-screen').innerHTML = `
+  <div style="text-align:center;padding:8px 0">${badgeSVG('streak','gold',{size:92,progress:0.62})}</div>
+  <div style="text-align:center;font-weight:800;font-size:15px">한 달의 성장</div>
+  <div class="mini" style="text-align:center">연속 · Gold</div>
+  <div class="card" style="margin-top:12px">
+    <div class="mini">획득 조건</div>
+    <div style="font-size:12.5px;font-weight:600;margin:3px 0 10px">30일 연속 각 30분 이상 공부</div>
+    <div class="row" style="justify-content:space-between"><span class="mini">현재 연속</span><b style="font-size:13px">18 / 30일</b></div>
+    <div class="progwrap" style="margin-top:6px"><div class="progbar" style="width:62%"></div></div>
+    <div class="mini" style="margin-top:6px">서버 동기화된 완료 기록 기준 · 오늘 미달이어도 즉시 실패 아님</div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between">
+    <span class="mini">상태</span><span class="src me">진행 중</span></div></div>`;
+
+// celebration
+document.getElementById('celebrate-one').innerHTML =
+  badgeSVG('total','gold',{size:96})+
+  `<div class="ttl">배지 획득!</div><div class="dsc">100시간의 기록 · 누적 Gold</div>
+   <div class="dsc" style="margin-top:6px;font-size:11px">다음 목표: 노력의 증명 (300시간)</div>
+   <div><span class="cta">확인</span><span class="cta ghost">배지함</span></div>`;
+document.getElementById('celebrate-many').innerHTML =
+  `<div class="row" style="justify-content:center;gap:-10px">
+     ${badgeSVG('total','silver',{size:62})}${badgeSVG('streak','bronze',{size:74})}${badgeSVG('daily','silver',{size:62})}</div>
+   <div class="ttl">배지 3개 획득!</div>
+   <div class="dsc">이전 학습 기록에서 함께 인정되었어요</div>
+   <div><span class="cta">모아 보기</span></div>`;
+
+// home screen
+document.getElementById('home-screen').innerHTML = `
+  <div class="card"><div class="row" style="justify-content:space-between">
+    <div class="row"><span style="font-size:18px">📌</span><b style="font-size:13px">수능 D-180</b></div>
+    <span class="mini">11.30</span></div></div>
+  <div class="card"><div class="mini">나의 공부 시간</div>
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      <b style="font-size:15px">오늘 2시간 10분</b><span class="src svc">학습 시작</span></div></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <b style="font-size:13px">나의 배지</b><span class="mini">전체 보기 ›</span></div>
+    <div class="row" style="gap:12px">
+      ${badgeSVG('total','gold',{size:52})}
+      <div style="flex:1">
+        <div class="mini">최근 획득</div>
+        <div style="font-size:12.5px;font-weight:700">100시간의 기록</div>
+      </div></div>
+    <div style="border-top:1px solid var(--divider);margin:10px -2px;padding-top:10px">
+      <div class="row" style="justify-content:space-between"><span class="mini">다음 목표 · 꾸준함의 힘</span><span class="mini">18/60일</span></div>
+      <div class="progwrap" style="margin-top:5px"><div class="progbar" style="width:30%"></div></div>
+    </div>`;
+
+// notification normal
+document.getElementById('notif-screen').innerHTML = `
+  <div class="chipbar"><span class="chip on">전체</span><span class="chip">서비스 소식</span><span class="chip">나의 알림</span></div>
+  <div class="row" style="justify-content:flex-end;margin-bottom:4px"><span class="mini" style="color:var(--brandInk);font-weight:700">모두 읽음</span></div>
+  <div class="nitem"><div class="ndot"></div><div>
+    <div class="row" style="gap:6px"><span class="pin">고정</span><span class="src svc">서비스 소식</span></div>
+    <div class="ntitle">v1.5 업데이트 — 통합 알림센터 추가</div>
+    <div class="nbody">공지와 개인 알림을 한 화면에서 · 세 가지 필터</div>
+    <div class="ntime">2시간 전</div></div></div>
+  <div class="nitem"><div class="ndot"></div><div>
+    <span class="src me">나의 알림</span>
+    <div class="ntitle">배지 획득 · 100시간의 기록</div>
+    <div class="nbody">누적 공부 100시간을 달성했어요</div>
+    <div class="ntime">어제</div></div></div>
+  <div class="nitem"><div class="ndot read"></div><div>
+    <span class="src svc">서비스 소식</span>
+    <div class="ntitle">신규 학습자료 — 2025 수능 해설</div>
+    <div class="ntime">2일 전</div></div></div>
+  <div class="nitem"><div class="ndot read"></div><div>
+    <span class="src me">나의 알림</span>
+    <div class="ntitle">논술 첨삭 완료</div>
+    <div class="nbody">제출한 첨삭 결과가 도착했어요</div>
+    <div class="ntime">3일 전</div></div></div>`;
+
+// notification partial fail
+document.getElementById('notif-partial').innerHTML = `
+  <div class="chipbar"><span class="chip on">전체</span><span class="chip">서비스 소식</span><span class="chip">나의 알림</span></div>
+  <div class="banner"><span>나의 알림을 불러오지 못했어요</span><a href="#">다시 시도</a></div>
+  <div class="nitem"><div class="ndot"></div><div>
+    <div class="row" style="gap:6px"><span class="pin">고정</span><span class="src svc">서비스 소식</span></div>
+    <div class="ntitle">v1.5 업데이트 — 통합 알림센터 추가</div>
+    <div class="nbody">공지와 개인 알림을 한 화면에서</div>
+    <div class="ntime">2시간 전</div></div></div>
+  <div class="nitem"><div class="ndot read"></div><div>
+    <span class="src svc">서비스 소식</span>
+    <div class="ntitle">서비스 점검 안내 (12/02 02:00)</div>
+    <div class="ntime">1일 전</div></div></div>
+  <div class="note" style="margin:10px 0 0">공지(서비스 소식)는 정상 표시됩니다. 개인 알림만 실패 배너 + 해당 원천만 재시도.</div>`;
+</script>
+</body>
+</html>

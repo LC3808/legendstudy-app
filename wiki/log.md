@@ -1,3 +1,7 @@
+## 2026-11-30 — 학생 활성화 UI/UX 설계 (Claude)
+
+고1·고2 배지·통합 알림센터 UI/UX 9개 결과물 설계. 등급=프레임 형태·분류=심볼 배지 디자인 시스템, Catalog25 화면, MY 컬렉션·상세·진행률·비차단 묶음 축하·홈 release-hold 카드, 알림 세 필터·공지 직접표시·부분실패/캐시 상태, 접근성·Codex 명세. 기존 Owner Catalog·조건·등급·색·정책 변경0, 운영DB·지급·배포0, 88/89보존. [명세](student-activation-ui-20261130.md)·[시각 HTML](student-activation-ui-20261130/badge-design-system.html). DESIGNED/NOT_IMPLEMENTED.
+
 ## 2026-11-30 — 학생 활성화 P0 A/B 구현·격리 검증
 
 기준0dc2162. ACK 보호 예외·claim/backoff 및 기존 inbox 소비 SQL을 별도 준비, terminal 변조/동시성/독립원복 PASS, Flutter47PASS·analyze PASS. 기존8건 sink 수신 확인/운영 변경0. 배지25개 원천·승인상태 및 지급 엔진/Claude 계약을 기존 Wiki에 통합. 별도 신규릴리스,88/89보존. [적용 패키지와 검증](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30).
