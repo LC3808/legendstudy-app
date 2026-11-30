@@ -1,3 +1,7 @@
+## 2026-11-30 — ACK 최종 경계 검토: A 적용 HOLD
+
+새 claim 뒤 지연 ACK 결함 추가 격리 재현. 기존 검사 누락 정정, 토큰 fencing·소진 감시/재처리·기록 보존 재적용 필요. 운영 변경/배포0. [근거](notification-loading-fix-20261111.md#2026-11-30-a-최종-경계-검토--apply-hold).
+
 ## 2026-11-30 — 학생 활성화 UI/UX 설계 (Claude)
 
 고1·고2 배지·통합 알림센터 UI/UX 9개 결과물 설계. 등급=프레임 형태·분류=심볼 배지 디자인 시스템, Catalog25 화면, MY 컬렉션·상세·진행률·비차단 묶음 축하·홈 release-hold 카드, 알림 세 필터·공지 직접표시·부분실패/캐시 상태, 접근성·Codex 명세. 기존 Owner Catalog·조건·등급·색·정책 변경0, 운영DB·지급·배포0, 88/89보존. [명세](student-activation-ui-20261130.md)·[시각 HTML](student-activation-ui-20261130/badge-design-system.html). DESIGNED/NOT_IMPLEMENTED.

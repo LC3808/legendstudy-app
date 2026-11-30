@@ -213,3 +213,28 @@ backoff/jitter·영속오류계수·같은request/event멱등receipt는후속으
 ### 통합 알림센터 Claude UI/UX 설계 — 2026-11-30
 
 위 독립 feed·부분 실패·캐시·페이지네이션·딥링크 계약을 Claude가 UI/UX로 구체화했다. 최초 진입 공지 직접 표시 + `[전체][서비스 소식][나의 알림]` 필터, 서비스 업데이트 제목+핵심 변경 2줄, 상단 고정·읽지않음·모두 읽음(대상/서버 cutoff 정의), 정상0건/부분실패(공지는 표시·개인만 재시도)/전체실패/캐시 상태, 긴 제목·큰 글자·스크린리더·허용 target 딥링크를 포함한다. 서버 소비 RPC 복구 여부와 독립적으로 부분 실패를 견디는 UI다. 운영 변경·발송·배포 0. [학생 활성화 UI/UX 명세](student-activation-ui-20261130.md#결과물-1--통합-알림센터-uiux). DESIGNED / NOT_IMPLEMENTED.
+
+
+## 2026-11-30 A 최종 경계 검토 — APPLY HOLD
+
+**앞 절 504f8e8의 A 적용 준비 완료 판정을 철회한다. A-2는 운영 적용하지 않는다.** B는 독립 계약이나 Owner 지정 순서에 따라 A 완료 후 진행한다. 운영 DB 변경·배포·전체 진단 재실행 없음.
+
+### 지연 ACK / 신규 claim 경쟁: 운영 적용 차단 결함
+
+기존 worker.ts118~128은 notify(event) 성공 뒤 ACK에 request_id만 보낸다. 단일 dispatch 안에서 순차 await하지만 dispatch 전체를 직렬화하는 전역 lease는 없다. 기존 삭제 작업 lease는 알림 수신까지 잠그지 않으며 알림 SELECT의 행 잠금은 DB transaction 종료 시 해제된다. 매분 실행과 외부 HTTP 요청·상태 전이 사이의 동시 실행을 배제하지 못한다. 10초 timeout은 요청 취소 경계이지 DB 이벤트 버전 fencing이 아니다. 후보 list는 fingerprint가 바뀌면 기존 대기시간과 무관하게 새 claim을 허용한다.
+
+격리 추가 시나리오 하나: E1 claim → 같은 ID state 변경(E2) → E2 claim → E1의 p_id-only ACK → E2 pending=false. **결함 재현됨.** 새 이벤트 수신 없이 ACK된다. [재현 SQL](../supabase/candidates/account_notification_ack_recovery/delayed_ack_defect_test.sql). 기존 local_test는 E2 claim **전** stale ACK만 검증했고 concurrent test는 같은 이벤트 claim 중복만 확인했다. 과거 PASS는 이 경계를 보증하지 않으며 정정한다. 기존 ERASED8건 자체는 terminal이어서 상태변경 경로가 제한되지만 같은 RPC가 진행 중 요청에도 적용되므로 전체 안전성 근거가 될 수 없다.
+
+최소 수정안(미구현): sidecar claim_token UUID를 매 claim마다 갱신, list 응답에 반환, Worker는 수신 성공한 event의 token을 ACK로 돌려보낸다. DB는 token·현재 fingerprint·pending을 함께 검사하고 불일치는 no-op. 같은 fingerprint로 되돌아오는 ABA도 토큰으로 차단한다. legacy p_id-only ACK는 이행 중 안전 no-op으로 유지하고 token 인자를 받는 ACK 계약을 추가한다. Worker는 token 없는 응답을 새 전송 대상으로 취급하지 않는다. DB 계약 선적용 → Worker token 전달 배포 → 정상 claim/수신/ACK 확인 순서이며 이행 중 pending 보존. 원복도 Worker/DB 버전 조합과 in-flight drain을 포함해야 한다. “Worker 재배포 불필요”는 이 수정안에 더 이상 해당하지 않는다. 실제 코드/SQL 수정·배포 및 수정 후 검증은 아직 하지 않았다.
+
+### 재시도 소진 인지·재처리
+
+needs_operator_review는 verify.sql의 SELECT 별칭일 뿐 알림/관리자 이벤트가 아니다. 후보 패키지에 관리자 경고 연결·자동 감시·재처리 RPC 없음. 기존 essay 운영 경고는 essay 비용/실패/지연 규칙이고 Finance 패널은 인증 상태 대상이며 이 새 sidecar를 조회하지 않는다. 따라서 기존 경고에서 자동 인지된다고 보장할 수 없다. 기존 Wiki도 외부 push/자동 background 경고 미구현을 명시한다. 운영 관리자 UI 실로그인 검증은 NOT_TESTED.
+
+무인 운영 전 소진 건 가시성 또는 명시적 수동 점검 담당/주기를 확보해야 한다. 최소 보완안은 기존 관리자 경고 체계에 notification delivery exhausted 규칙을 연결하고 request/event 단위 중복을 막는 것(유료 인프라 없음). 수동 임시 점검은 기존 verify SELECT로 가능하나 자동 경보와 같지 않다. 안전 재처리안: 원인·수신영수증 확인 → 서버 관리자 권한 → 대상 request/token/version 일치 및 pending=true/ack 없음 재확인·행 잠금 → 기존 시도 이력을 append-only 보관 → 새 retry cycle/token 발급. pending=false 강제 변경·전체 attempts 초기화 금지. 현재 해당 재처리 실행 SQL/RPC는 준비되지 않았으므로 완료로 주장하지 않는다.
+
+### 원복 이후 재적용
+
+A-4는 metadata를 남기고 A-2는 존재시 중단한다. **현재 패키지에는 기록 보존 재적용 절차가 구현되어 있지 않다.** 테이블 DROP이나 존재 guard 제거로 우회하지 않는다. 기존 원본 함수 해시·sidecar 정확 schema/제약/RLS/권한 확인 후 기존 metadata/ACK 상태를 보존하며 함수만 재설치하는 별도 reapply 경로가 필요하다. 토큰 수정안에서는 원복 전/중 in-flight 토큰 무효화·세대 관리와 성공 ACK 유지도 포함한다. 첫 적용 자체의 실행 오류는 아니지만 운영 복구 패키지 완결성의 차단 항목으로 분류한다.
+
+판정: A BLOCKED(수정 필요), 운영 적용0. 필수 선행은 token fencing 수정·추가 경계 검증, 소진 감시/안전 재처리 운영안, 기록 보존 재적용 검증. 자동 push/고급 대시보드·jitter는 후속 개선 가능. B와 배지·APP 배포 범위는 변경하지 않는다.
