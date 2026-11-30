@@ -19,6 +19,8 @@ not an inferred promotion of a whole roadmap. Current is not historical evidence
 
 ## Task Routing Map
 
+11/30 개발재개: [Finance·Registry 유효성/첨삭2건/무비용감시안](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증), [APP89 보존·SDK·QA잔여](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증). PITR보류·운영변경0.
+
 Mac 개발 환경·디스크 정리: [11/28 최종 누적 확보180.95GB·보존 검증·정리 종료](development-storage-cleanup-20261128.md). 운영/제품 소스 변경 없음.
 
 P0 운영 진입 장애 복구 DONE(11/26 Owner 확인): [Registry JWT 갱신·보존 재배포·정상 작동 확인·재발 방지 후속](finance-auth-renewal-20261117.md).

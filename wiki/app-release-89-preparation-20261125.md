@@ -49,3 +49,14 @@ IPA SHA256 `28bf4601491e0f5f0f35785e2240960a9fd10f970b1d643cc13e80cbe0c68e5d`.
 정책적용전에는무료2개가현재지급된다는문구를게시하지않는다. 심사설명은‘New eligible users receive two complimentary essay credits after the policy rollout; existing balances remain unchanged. Official admissions events can be dismissed and restored.’로제안하며실제적용상태에맞춰최종검토.
 
 업로드·TestFlight배포·Play트랙등록·심사제출모두0. Owner승인전금지. 실기기QA0.5~1일+발견결함수정,스토어심사시간은보장하지않는다.
+
+
+## 2026-11-30 재개 준비 재검증
+
+**PARTIAL / 기존 BUILT·UNRELEASED 유지.** 후보branch codex/operations-commercial-20261113, 현재HEAD b894ffb4e224cbc5def68e0c9920a8999649660f, tracked/untracked clean. 빌드source76cc405028308ceddcc76dca77285e6795346640와 현재HEAD를 구분한다. 출시88 source08345b69의 ancestry PASS. 빌드source 이후 변경은 Wiki/AGENTS/검사도구이며 lib·pubspec·플랫폼 제품 변경없음.
+
+기존 checkout IPA34,496,265bytes SHA25628bf4601491e0f5f0f35785e2240960a9fd10f970b1d643cc13e80cbe0c68e5d 및 AAB101,997,636bytes SHA256ec01a477de470036da208352dfd0b140b324c1d442ed6c06148bfb6a05c87567 재계산일치 PASS. 재사용가능, 신규빌드0. 이번 서명재검증/스토어콘솔최신확인/실기기QA는 NOT_TESTED.
+
+tool/flutterw와store-release는 FVM3.47.6을명시선택하며 SDK실체·version metadata 존재, iOS FLUTTER_ROOT와Android flutter.sdk도3.47.6. 후보checkout에 .fvm/flutter_sdk는없으므로 임의fvm/PATH호출로대체하지않는다. 전역development/flutter→FVM3.32.0호환링크는정상이며 APP89용SDK가아니다. 통합후실행/빌드재시험없이 경로·버전파일만확인. 생성된iOS xcconfig의FLUTTER_TARGET은과거test listener이고Android buildMode도debug이므로 향후빌드는기존store-release가설정을재생성하는정상절차를따른다. 이것은보존된서명산출물의변경이나해시불일치가아니다.
+
+자동D-Day 기존59단위/양OS합성23검사씩·2655전체PASS 기록재사용; 오늘재실행아님. 실제학생동기화·88→89업데이트/세션·초안·다운로드·수동일정보존 및 접근성/소셜로그인/PDF/타이머 QA는미완료. 무료2helper는운영조회에없고 기존signup3/v1계약유지. 따라서현재89의무료2안내는DB정책적용/WEB정합성승인후출시해야한다. 무료2미적용상태로89출시완료선언금지. 코드수정이필요해지면그때재빌드한다.

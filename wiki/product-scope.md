@@ -148,3 +148,8 @@ Data preservation/context/provenance must inform future designs now; full person
 history, Application/Outcome, cohort, consulting and predictive models advance by
 their separate scope/data/privacy/statistical/evidence gates. Existing excluded
 features and meaningful Guest/free access remain. This update implements nothing.
+
+
+## 2026-11-30 Owner 우선순위
+
+[최신결정](decisions.md#2026-11-30--고1고2-학습-강화-및-매출-전-운영비-억제): 고1·고2 학습서비스 강화/장기유료전환, 매출전운영비억제, PITR보류. 현 단계는 P0운영안정성 확인과기존APP89 QA준비이며 신규제품·운영변경승인은아니다. 가입추세와매출보고는실제계측과구분한다.

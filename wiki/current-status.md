@@ -1,6 +1,6 @@
 # Current Status
 
-공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-26 마지막 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
+공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 
@@ -8,6 +8,14 @@
 - 기존 원인은 Pages Registry JWT 만료에 따른 discovery/availability503이다. Finance 설정 변경 없음. 이번 주 신규 요청0·마지막 정상 요청11/22 17:53 KST는 당시 Owner 보고이며 장애 시작/영향 건수 산정 근거로 확대하지 않는다.
 - Owner 확인에 기기·계정·실제 제출 여부의 개별 명시는 없다. 별도 학생 API HTTP200 계측, 양OS 실기기 전수 검증, 실제 첨삭 제출/완료까지 PASS로 확대하지 않는다. 에이전트의 실제 제출·기존 요청 재실행·이용권/원장 변경0.
 - 로그 기반 영향 분석과 Registry 자동 갱신·감시는 후속 과제다. 이번 정상 복구 확인은 신규 기능·운영 자동화·기존 학생 요청 재실행의 추가 승인이 아니다.
+
+## 2026-11-30 개발 재개 검증
+
+- **Finance PASS(갱신토큰·운영읽기)**: 자연주기전환11/29 01:00:35 KST, active만료12/6 01:00:35. 오늘19:00 읽기probe유효. Cloudflare관리인증401로내부실패로그전수/배포최신성 NOT_TESTED. 상태호출·인증강제갱신0.
+- **Registry/LAB PARTIAL**: 수락된essay_worker JWT만료12/26 23:26:04 KST. Owner로그인 discovery/서강availability 정상UI 및하위RPC200. 일반학생·양OS·Pages503전체집계 NOT_TESTED.
+- **첨삭2건 대조 PASS**: 복구후11/27한양·11/28외대각1건completed/result존재. 전체60완료/10실패/2reserved(보관1포함), 신규실패0. [운영근거·인증후속](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증).
+- **APP89 PARTIAL**: 현재후보HEAD b894ffb4, 빌드source76cc4050; 출시88 ancestry/IPA·AAB해시/SDK3.47.6경로확인. 기존산출물재사용, 실기기QA·무료2정책게이트잔여. [재개검증](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증).
+- Owner보고: 유료실적0, 가입둔화·고1/고2꾸준한가입. 계측과구분. 고1/고2학습·장기전환/매출전비용억제, **PITR보류**, Mac정리CLOSED. 신규기능·운영변경0.
 
 ## APP 실제 출시와 다음 후보
 
@@ -20,7 +28,7 @@
 - WEB: 동일 소스 `513e641f`/Pages `6ac93a1b` Secret 저장 후 재배포, 기존 품질V1 및 정적3207경로 보존. [배포·검증](quality-console-v1-20261125.md). 후속 문서 HEAD를 배포 소스와 혼동하지 않는다.
 - Essay Worker: `29f4f6cc-433f-4e8e-8da4-9ca5710f2e71`,11/22 배포·11/25 확인. 관리자 복구/정확 인용 보정 운영, 부분 재생성·신규 상한은 비활성. [런타임](admin-recovery-runtime-fix-20261122.md).
 - DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은 승인 대기. 모든 migration이 적용됐다는 뜻은 아니다.
-- 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/23 10:30:35 자연주기 갱신 성공**,active 만료11/30 10:30:35 KST를 기존 로그에서 확인. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
+- 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
 
 ## 진행·미완료·승인·다음 작업
 
@@ -56,7 +64,7 @@
 ```json
 {
   "wiki_branch": "main",
-  "last_verified": "2026-11-26",
+  "last_verified": "2026-11-30",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": {
     "version": "1.0.7",
@@ -84,7 +92,7 @@
   },
   "db": "D-Day/관리자 복구 APPLIED; 무료2 APPROVAL_PENDING; 전체 migration 전수 인증 아님",
   "payment": "Toss LIVE 유지,이번 변경0",
-  "finance": "11/23 10:30:35 갱신 성공;active 만료11/30 10:30:35 KST",
+  "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
   "development": {
     "app": "codex/operations-commercial-20261113",
     "backend": "codex/material-service-app-20261022",
@@ -95,7 +103,7 @@
     "품질 콘솔 Q15/Owner 집계 미완료"
   ],
   "blocked": [
-    "None"
+    "Cloudflare 관리로그 접근401; 운영Finance/LAB실패와구분"
   ],
   "approval": [
     "q1 실제 복구",

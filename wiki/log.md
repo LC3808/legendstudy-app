@@ -6090,3 +6090,8 @@ Simulator5·iOS27·구 DeviceSupport2 정리, Flutter3.47.7 중복2개 통합(�
 
 ## 2026-11-28 — Flutter3.32 중복 최종 통합·CLOSED 유지
 Owner 한정승인으로 development/flutter 실체→FVM3.32 호환링크 전환. 2,005미추적파일 복원성·Git25이력·플랫폼757/IDE64파일 보존, 삭제 전 기존경로/PATH3.32 실행PASS. 참조40파일·SDK36경로·개인checkout 불일치0. 실제 추가2.85GB·누적180.95GB·여유194.81GB, SDK실체4개. 제품/개인파일변경·재빌드·Docker실행0. [기존 보고서 최종 추가](development-storage-cleanup-20261128.md#flutter3320-중복-sdk-최종-통합--2026-11-28-closed).
+
+
+## 2026-11-30 — P0 운영 검증 및 APP89 재개 준비
+
+운영변경0. [Finance/Registry·첨삭2건](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증): Finance11/29 01:00:35 갱신토큰→12/6 01:00:35 만료/오늘읽기성공, Registry12/26 23:26:04 만료/정상UI·RPC200, 복구후2건completed 일치. Cloudflare관리인증401로내부로그전수NOT_TESTED, 일반학생/양OS도미검수. [APP89](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증) 기존IPA/AAB해시·88ancestry·SDK경로PASS, 무료2미적용·실기기QA잔여. Owner고1/고2·운영비·PITR보류결정통합, Mac정리CLOSED유지. 신규문서/빌드/배포/결제/첨삭/인증갱신0.

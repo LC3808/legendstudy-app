@@ -284,3 +284,8 @@ SDK 실체 삭제 전 용량4.709GB와 APFS 확보량은 다르다. 필요한 �
 기존 경로 `flutter --version --machine` 및 PATH 실행3.32.0 PASS. FVM4.1.0 및 현재 service-app의 `fvm flutter --version --machine`3.47.7 PASS. 참조·설정40파일 해시, 기존SDK참조36개, 개인Documents checkout HEAD/dirty 상태 불일치0. 기준 SDK tracked 변경0, 추가 untracked0. 지원/IDE 파일821개 해시 대조PASS. 이번에는 승인 SDK 범위와 기존 참조만 검증했으며 제품 전체 재조사를 수행했다고 주장하지 않는다.
 
 전체 앱 재빌드·실기기 검증은 NOT_TESTED. 다음 정상 APP 개발에서 통합 후 빌드를 확인한다. Docker 재실행0; 다음 로컬 Supabase 개발에서 PostgreSQL 정상 기동·데이터 상태 확인이라는 기존 잔여 조건을 유지한다. 본 항목의 추가 Owner 판단 사항 없음. CLOSED 유지.
+
+
+## 2026-11-30 APP89 재개 확인
+
+CLOSED 유지, 추가정리0. development/flutter→fvm/versions/3.32.0 및fvm/default3.32.0링크해석정상. APP89는tool/flutterw의명시적FVM3.47.6과iOS/Android생성설정경로가일치하며SDK실체·version metadata존재. FVM3.47.7도보존. APP89 IPA/AAB해시재확인PASS. [후보재개검증](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증). SDK실행/새빌드/Docker기동시험은이번하지않았다.
