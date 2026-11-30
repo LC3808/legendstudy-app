@@ -218,3 +218,8 @@ PRIVACY_ANALYTICS_RETENTION_DESIGN remains separate and unimplemented.
 5. Lifecycle intent/execution is operational data, not a score, Learning metric or analytics event.
 6. No copied content; finite receipt and minimal keyed facts, never FK-null-as-anonymization.
 7. Status/alerts derive from lifecycle facts; analytics does not own deletion truth.
+
+
+## 2026-11-30 운영 알림 ACK 충돌 읽기 진단
+
+운영account_deletion_notification_ack는pending=false UPDATE,guard_request는terminal행전체변경을23514로거절해충돌. ERASED8행pending유지,매분worker재전송. 합성격리재현PASS. 삭제완료상태·사용자데이터수정/ACK재시도0. [원인·24시간부하·정확수정경계](notification-loading-fix-20261111.md#2026-11-30-p0-추가-조사--삭제-ack와-요청량). 과거패키지PASS를이운영결함의부재보증으로사용하지않는다. 다음구현은notification_pending true→false만예외허용/그외terminal불변·ACK멱등·원복preimage 검증뒤별도Owner승인. 삭제cron중단/guard전체해제금지.

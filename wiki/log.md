@@ -6098,3 +6098,6 @@ Owner 한정승인으로 development/flutter 실체→FVM3.32 호환링크 전�
 
 ## 2026-11-30 — 학생 활성화 읽기 조사
 공식main/Wiki·APP88/89·운영DB/API를대조. 개인알림RPC미설치404/공지3건200,과거backend e2b9b61 복원. 소비SQL검토안·격리권한/원복PASS,Flutter46PASS. 기존배지문서에DESIGNED/미구현과Owner소급요구기록. 운영쓰기/배포/지급/Provider0,실학생재현NT. [기존문서](notification-loading-fix-20261111.md).
+
+## 2026-11-30 — 학생 활성화 P0 ACK·비용 추가 진단
+운영read-only로ACK terminal guard23514/ERASED8 pending확인,격리합성재현PASS.11/29 edge36,254중ACK8,744·앱개인/공지224,월100만비중외삽안함.기존문서에Cloudflare관리재인증Owner단계·Registry12/19·23·25경보안기록. DB쓰기/배포/자동화/지급0. [상세](notification-loading-fix-20261111.md).

@@ -4,7 +4,7 @@
 
 ## 2026-11-30 학생 활성화 사전 진단
 
-[알림/통합계획](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기): 개인RPC4/저장소부재·HTTP404,공지200/3건. APP88/89알림동일. 관련46PASS·소비SQL격리PASS/운영미적용. [배지](study-badge-system-v1-design.md)는DESIGNED/지급미구현. 고1·고2우선순위·소급인정Owner확정,조건25개승인대기. 실학생재현NT,DB쓰기/배포/지급0. 다음:Owner범위검토→센터/배지단계구현;89산출물보존.
+[알림/통합계획](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기): 개인RPC4/저장소부재·HTTP404,공지200/3건. APP88/89알림동일. 관련46PASS·소비SQL격리PASS/운영미적용. [배지](study-badge-system-v1-design.md)는DESIGNED/지급미구현. 고1·고2우선순위·소급인정Owner확정,조건25개승인대기. 실학생재현NT,DB쓰기/배포/지급0. 삭제ACK는terminal guard23514 별개결함:11/29 ACK8,744/전체36,254(24.12%),앱알림·공지224(0.62%). 월비중미확정. 다음:ACK수정안/소비계약별도승인→센터/배지;89보존.
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 

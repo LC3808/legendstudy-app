@@ -105,3 +105,43 @@ APP89현산출물보존: IPA28bf4601…/AABec01a477… SHA256재계산일치. Ar
 Claude검토: 첫화면공지직접노출/세필터·고정공지중복규칙, 부분실패/캐시/읽음범위, 긴제목·큰글자·스크린리더·44/48터치, 배지미획득/진행률/동기화대기·묶음획득안내, 과도한연속학습압박·성적향상암시금지. Claude에게 메시지전송/검수실행은 이번에하지 않았다.
 
 보존7항: 원천공지/학습사실유지; source ID·rule version추적; 읽음projection과획득사건구분; 기존auth UID; Behaviour와Outcome분리; 본인권한·계정삭제정책준수; 캐시/진행률은파생값표시. [기존배지설계](study-badge-system-v1-design.md)와 [공지운영상태](notices-system.md)의동일문서후속절 참조.
+
+
+## 2026-11-30 P0 추가 조사 — 삭제 ACK와 요청량
+
+Owner재개기준90fdec6에앞선동일날조사70e3f8e가공식main으로추가되어그결과를재사용했다. 배지/통합센터가신규기능최우선이며Mac정리CLOSED,Finance/Registry정상판정을유지한다. 기존제품재개발/인증갱신/재배포0.
+
+**APP개인알림404와탈퇴운영ACK400은서로다른원인이다.** 전자는소비RPC4개미설치. 후자는존재하는 account_deletion_notification_ack가 notification_pending=false UPDATE할때 account_private.guard_request가ERASED/CANCELLED terminal행의모든변경을23514로거절한다. DB로그 context는 guard_request line4→account_deletion_notification_ack statement1. 현재ERASED8행 notification_pending=true,DELETION_PENDING4행false. ACK실패가삭제작업실패/개인알림삭제실패라는뜻은아니다. 일반앱은이ACK를호출하지않고개인알림삭제버튼/RPC도없다.
+
+매분cron legendstudy_account_deletion_dispatch_worker가알림목록→운영sink수신→ACK순서로진행한다. ACK실패는catch후다음주기재시도이고알림별backoff/ACK실패횟수영속화없음. pending이남아동일내용이반복전송된다. sink는사람에게보내는push가아니라sha256/크기/시각영수증을account_ops_record에INSERT하는endpoint다. 따라서앱의8초timeout/수동재시도를고쳐도이루프는해결되지않는다. 권한오류401/42501이아니며23514가실제원인이다. 운영ACK호출/재실행/플래그수정0.
+
+현재guard본문과동일한격리PostgreSQL17 fixture에서ERASED행ACK UPDATE→23514 terminal request·pending유지재현PASS,transaction ROLLBACK. 운영사용자행은복사/수정하지않았다.
+
+### 11/29 완료된 KST 하루 관측
+
+범위2026-11-29 00:00:00~11/30 00:00:00 KST(UTC11/28 15:00~11/29 15:00), Supabase unified edge_logs 집계. 로그보존/수집누락가능성이있으므로과금대시보드월총량과동일분모로주장하지않는다.
+
+|경로|요청수|상태/전체36,254 대비|
+|---|---:|---|
+|관측edge전체|36,254|100%|
+|앱개인목록|11|모두404|
+|앱미읽음|77|모두404|
+|공지목록/상세/읽음|136|130+3+3,모두200|
+|개인+공지|224|0.62%|
+|탈퇴운영ACK|8,744|400실패8,743/204성공1,24.12%|
+|탈퇴알림목록|1,437|별도운영조회|
+|account_ops_record|10,161|28.03%;checkpoint도포함,모두알림으로분류금지|
+
+독립DB영수증집계:동일기간notification8,767행/고유payload digest8개,checkpoint1,443행/고유4개. API로그와DB건수는수집원/실행경계가달라동일성주장안함. PostgreSQL23514로그8,766건도HTTP8,743과별도집계다. 반복알림영수증확인은개인정보원문이나실제운영자수신확인이아니다.
+
+**월100만요청중알림정확비중은NOT_TESTED**:월전체usage동일정의/기간로그전수미확보. 하루표본을월비중으로외삽하지않는다. 그래도앱공지polling보다탈퇴ACK재시도가큰관측부하임은명확하다.
+
+### 수정 검토 범위와 우선순위
+
+ACK수정은학생inbox설치와분리한다. 권장최소안:terminal행의notification_pending true→false만허용하고그필드를제외한to_jsonb(old/new)가완전히같을때만통과. ID/주체/기한/상태/phase/삭제완료·보존기한은계속불변. ACK는where notification_pending로멱등no-op하고현재worker권한만유지한다. 단순트리거disable/terminal전체허용/알림목록에서terminal숨김/삭제cron중단으로고치지않는다. 다음구현단계exact guard-hash/preimage/설치·원복SQL과동시성/차단계정/terminal기한보존검증을준비한뒤Owner승인;이번에는수정안만기록하고운영미적용. 원복은함수정의만이전버전복구하고이미수신확인된플래그·영수증·삭제기록을되감지않는다.
+
+backoff/jitter·영속오류계수·같은request/event멱등receipt는후속으로검토하되삭제기한준수작업과분리한다. 수신성공/ACK실패는재전달가능하므로운영sink멱등키또는receipt참조계약을먼저정의한다. 로그원문/전체학생자료를새로그에저장하지않는다.
+
+배경복귀/중복호출:개인feed는auth identity변경·재진입·수동refresh,refresh동시요청합치기,defaultretry없음. 별도주기polling없음. 개인unread오류는종표시0으로만처리하며목록오류는유지. 공지60초timer와WEBfocus조회는현재존재하므로통합센터에서는화면가시성·전경복귀·짧은TTL/공유요청을검토. 아직cache/부분실패통합UI는구현하지않음. Flutter46PASS는직전70e3f8e 조사실행결과재사용(이번중복실행없음).
+
+권장순서보완: **ACK반복부하수정안검증·승인**과학생소비RPC복구안을각각P0검토→통합센터NativeUI→기존배지조건확정/저비용이벤트집계→소급dry-run→별도승인후지급. ACK수정이기존개인알림RPC부재를해결한다고보고하지않는다. [인증관리·만료감시안](finance-auth-renewal-20261117.md#2026-11-30-cloudflare-관리-인증과-registry-만료-감시-제안)·[기존배지상태](study-badge-system-v1-design.md).

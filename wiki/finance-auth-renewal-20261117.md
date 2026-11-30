@@ -292,3 +292,13 @@ Owner의 유료결제실적0은 사업보고로 보존. 별도DB조회는 paid_a
 추가 유료서비스 없이 기존관리화면/로그와 기존CI 실행예산을 재사용하는 작은감시를 제안: 인증별exp·최종성공·마지막probe·안전오류코드만 기록, Registry D-7/D-3/D-1/6시간, Finance 갱신실패·만료임박·스케줄누락 감지. 15~60분 간격 최소호출·중복억제; 현재관리자전용상태조회가갱신을유발한다는특성 명시. 독립CI는 기존무료잔여한도 안에서만 운영하며 새서명키/서비스롤을 배포하지 않는다. 알림수신자/채널·권한·실행예산·운영적용은 별도승인. Registry 다음D-7은12/19 23:26 KST이므로 그전 교체준비. 현 Finance 다음20%임계는12/4 15:24:35 KST(기존스케줄유지시다음cron관측). 이시각은 예상이며 미래성공보장아님.
 
 PITR월$100은 최신Owner결정으로보류. 이전백업점검에서확인한 삭제알림ACK23514 반복과 독립DB/Storage·삭제복원기록 공백은 별도후속안으로유지하며 이번변경0. 신규기능·추가디스크정리·실제복구자동화실행 없음.
+
+
+## 2026-11-30 Cloudflare 관리 인증과 Registry 만료 감시 제안
+
+Finance/Registry정상운영판정을유지하고이번token/status/갱신/Secret수정/배포0. 관리Dashboard로그인/CLI401은학생APIJWT만료와별개다. Owner조치: 기존LegendStudy Cloudflare계정으로Dashboard재로그인. CLI관리작업이필요할때만기존Wrangler `login` OAuth승인후 `whoami`로계정확인. 브라우저로그인만으로CLI자격이자동복구되지는않는다. 여전히403이면Pages/Worker관측권한을확인하고전체권한확대·Finance/Registry토큰교체로대체하지않는다. 비밀번호/토큰을채팅으로보내지않는다. [Cloudflare 공식 login/whoami](https://developers.cloudflare.com/workers/wrangler/commands/general/). 이번로그인flow시작0.
+
+Registry현재만료12/26 23:26:04 KST 기준D-7 **12/19 23:26:04**,D-3 **12/23 23:26:04**,D-1 **12/25 23:26:04**. 실제secret갱신시새exp로재계산하며하드코딩일정만믿지않는다.
+무료범위후보:기존CI 또는기존Worker의스케줄을재사용해1시간마다expiry metadata/마지막성공시각만확인(대략월720회). credential원문을CI/공지/로그로복사하지않고공개가능exp·안전상태만보관. 단계별dedupe키=credential generation+threshold,3단계각1회알림. 두주기heartbeat누락/읽기실패는검사실패로표시하고정상으로간주하지않음. 필요하다면하루1회기존부작용없는조회probe만실행;갱신을유발하는Finance상태endpoint대체금지. 기존CI무료잔여한도/권한·알림채널·수신자확정후별도승인. 외부유료모니터링/자동토큰갱신/Pages재배포는범위아님. 스케줄지연가능하므로정각도착보장안함. 자동화설치·cron변경·테스트메시지전송0.
+
+탈퇴ACK반복은이번운영SQL/로그에서별도진단했다. [앱알림과다른23514원인·요청량](notification-loading-fix-20261111.md#2026-11-30-p0-추가-조사--삭제-ack와-요청량). Mac정리CLOSED/PITR보류유지.
