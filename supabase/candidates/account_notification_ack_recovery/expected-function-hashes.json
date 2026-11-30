@@ -1,0 +1,14 @@
+[
+  {
+    "signature": "account_deletion_notifications(integer)",
+    "hash": "a556ad89f5f000cb1d59898ddab59edc"
+  },
+  {
+    "signature": "account_deletion_notification_ack(uuid)",
+    "hash": "2216da598ffe219bfd32150f08f36ac0"
+  },
+  {
+    "signature": "account_private.guard_request()",
+    "hash": "ab2d5125e6490b20152eed688925903b"
+  }
+]

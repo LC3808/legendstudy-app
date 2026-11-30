@@ -24,33 +24,33 @@
 
 공통: 유효 완료 세션, KST 달력, union milliseconds를 먼저 집계하고 마지막에 초로 내림. 초기 시간 조건은 아래와 같으며 별도 초과 보상 없음.
 
-|코드|이름|조건|등급 후보|
-|---|---|---|---|
-|start_first|첫걸음|첫 유효 완료 공부 기록(1초 이상)|Bronze|
-|start_hour|학습의 시작|누적1시간|Bronze|
-|total_10|작은 성취|누적10시간|Bronze|
-|total_30|꾸준한 노력|누적30시간|Silver|
-|total_50|성장하는 나|누적50시간|Silver|
-|total_100|100시간의 기록|누적100시간|Gold|
-|total_300|노력의 증명|누적300시간|Gold|
-|total_500|학습 마스터|누적500시간|Platinum|
-|total_1000|레전드 스터디|누적1,000시간|Legend|
-|streak_3|작심삼일 돌파|3일 연속 각30분 이상|Bronze|
-|streak_7|일주일의 약속|7일 연속 각30분 이상|Silver|
-|streak_14|습관의 시작|14일 연속 각30분 이상|Silver|
-|streak_30|한 달의 성장|30일 연속 각30분 이상|Gold|
-|streak_60|꾸준함의 힘|60일 연속 각30분 이상|Platinum|
-|streak_100|100일의 기적|100일 연속 각30분 이상|Legend|
-|day_1|집중의 시간|한 KST일1시간|Bronze|
-|day_3|오늘도 성장|한 KST일3시간|Silver|
-|day_5|몰입의 하루|한 KST일5시간|Gold|
-|day_8|한계 돌파|한 KST일8시간|Platinum|
-|month_30|성실한 한 달|KST달력월30시간|Silver|
-|month_60|성장하는 한 달|KST달력월60시간|Gold|
-|month_100|빛나는 한 달|KST달력월100시간|Platinum|
-|essay_first|첫 논술 도전|실제 첫 첨삭 completed|Bronze|
-|essay_revision|다시 쓰는 힘|부모 결과와 연결된 실제 재첨삭 completed|Silver|
-|essay_growth|논술 성장 기록|동일 시험·기준의 신뢰할 수 있는 개선 판정|HOLD|
+| 기존 ID | 명칭 | 분류/기존 등급 후보 | 획득 조건 후보 | 데이터 원천 | 소급 인정 | 진행률 | 지급 시점 | Owner 승인 | 구현 상태 |
+|---|---|---|---|---|---|---|---|---|---|
+| `start_first` | 첫걸음 | 시작/행동 / Bronze | 첫 유효 완료 공부 기록(1초 이상) | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 유효 완료 기록 0/1 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `start_hour` | 학습의 시작 | 시작/행동 / Bronze | 누적1시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_10` | 작은 성취 | 누적/행동 / Bronze | 누적10시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_30` | 꾸준한 노력 | 누적/행동 / Silver | 누적30시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_50` | 성장하는 나 | 누적/행동 / Silver | 누적50시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_100` | 100시간의 기록 | 누적/행동 / Gold | 누적100시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_300` | 노력의 증명 | 누적/행동 / Gold | 누적300시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_500` | 학습 마스터 | 누적/행동 / Platinum | 누적500시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `total_1000` | 레전드 스터디 | 누적/행동 / Legend | 누적1,000시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `streak_3` | 작심삼일 돌파 | 연속/행동 / Bronze | 3일 연속 각30분 이상 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 유효 연속일/목표일; 지급은 과거최장도 인정 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `streak_7` | 일주일의 약속 | 연속/행동 / Silver | 7일 연속 각30분 이상 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 유효 연속일/목표일; 지급은 과거최장도 인정 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `streak_14` | 습관의 시작 | 연속/행동 / Silver | 14일 연속 각30분 이상 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 유효 연속일/목표일; 지급은 과거최장도 인정 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `streak_30` | 한 달의 성장 | 연속/행동 / Gold | 30일 연속 각30분 이상 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 유효 연속일/목표일; 지급은 과거최장도 인정 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `streak_60` | 꾸준함의 힘 | 연속/행동 / Platinum | 60일 연속 각30분 이상 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 유효 연속일/목표일; 지급은 과거최장도 인정 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `streak_100` | 100일의 기적 | 연속/행동 / Legend | 100일 연속 각30분 이상 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 유효 연속일/목표일; 지급은 과거최장도 인정 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `day_1` | 집중의 시간 | 일간/행동 / Bronze | 한 KST일1시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 오늘 KST union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `day_3` | 오늘도 성장 | 일간/행동 / Silver | 한 KST일3시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 오늘 KST union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `day_5` | 몰입의 하루 | 일간/행동 / Gold | 한 KST일5시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 오늘 KST union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `day_8` | 한계 돌파 | 일간/행동 / Platinum | 한 KST일8시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 오늘 KST union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `month_30` | 성실한 한 달 | 월간/행동 / Silver | KST달력월30시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 KST월 union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `month_60` | 성장하는 한 달 | 월간/행동 / Gold | KST달력월60시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 KST월 union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `month_100` | 빛나는 한 달 | 월간/행동 / Platinum | KST달력월100시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 현재 KST월 union초/목표초; 과거달성 별도 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `essay_first` | 첫 논술 도전 | 논술/행동 / Bronze | 실제 첫 첨삭 completed | E: 기존 실제 completed 첨삭 | 가능: 유효 원본 존재시 | 유효 completed 0/1 | 완료 사건 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `essay_revision` | 다시 쓰는 힘 | 논술/행동 / Silver | 부모 결과와 연결된 실제 재첨삭 completed | R: 부모 결과와 연결된 completed 재첨삭 | 조건부: 기존 부모관계 입증 | 검증된 재첨삭 0/1 | 완료 사건 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `essay_growth` | 논술 성장 기록 | 논술/성장 / HOLD | 동일 시험·기준의 신뢰할 수 있는 개선 판정 | G: 동일시험·기준의 검증된 성적변화 | HOLD: 비교 근거 계약 미확정 | 미확정, 시간/LLM추정으로 대체금지 | HOLD | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
 
 성장하는 나/오늘도 성장이라는 후보 이름도 시간만으로 성적 향상을 암시하지 않는지 Claude·Owner 검토. 8시간·100일을 강요하는 메시지/스트릭 손실 벌칙 금지. 첫 두 배지를 한 세션에서 얻어도 알림은 하나로 묶는다. 현재 과거 기록을 인정하는 방향을 권장하되 관리자/검증 테스트 학습을 제외하는 규칙은 구현 전에 확정한다.
 
@@ -127,3 +127,26 @@ Owner 결정 필요: 후보25개/이름/등급, 일30분, 최초1회vs반복, �
 ### P0 재개 범위 확인 — 2026-11-30
 
 Owner가배지/통합알림을신규기능최우선으로확정했다. 기존25개후보/공식Wiki/미구현표를그대로재사용하며새Catalog·지급·자산을만들지않음. reward/학습성취/공부시간/연속학습관련기존결정은실제행동기반과과거기록인정방향이고,30분threshold·반복지급·관리자테스트제외·정정회수방식은별도승인후보다. Claude최종배지아트·획득축하컴포넌트의구현/운영근거는확보되지않았으므로DESIGNED방향과IMPLEMENTED를구분한다. 관련과거소스검토로색/등급/빈카드규칙을재설계하지않는다.
+
+
+## P0 개발 준비 — 2026-11-30, 신규 릴리스 전용
+
+위25행은기존ID/명칭/조건/등급을그대로확장한표다. ID가생산DB에등록됐다는뜻이아니다. 실제활동/과거기록인정/중복방지/이력보존/로그인·광고·합격예측제외는확정, 각threshold·명칭·등급·연속일30분·최초1회/기간반복·테스트계정제외·정정회수UI는미확정이다. 이항목만Owner판단대상이며확정원칙을다시승인요청하지않는다.
+
+### 기존 엔진 구조의 구체화 (설계, 지급 구현/운영 아님)
+
+1. Source: 기존유효완료 Study 원본과 실제completed 첨삭만사용. 기기active/미동기화/게스트를임의계정에귀속하지않음. Study include_in_study_total=false 제외,기기겹침은interval union. 논술재첨삭은기존parent관계가확인된경우만R이며관계부재를추측하지않음.
+2. Trigger/event adapter는학습저장성공후사용자+변경일자dirty 범위만합친다. 계산실패가Study 저장을rollback시키지않도록durable수집과계산분리. DB트랜잭션outbox를채택할경우짧은삽입만허용하며전체집계trigger금지. 구체adapter는기존저장RPC/원본경로확인후구현한다.
+3. 사용자별job 잠금+일별 union projection→누적/달력월/연속일파생. 오프라인역순입력은변경일·연결된streak양옆구간재계산. 단순duration누산금지. source_revision/cutoff 비교후현재job만publish. UI는projection조회만,AI API0.
+4. 최초1회후보시unique(user_id,badge_key,award_key=lifetime),rule_version은unique에넣지않아version업중복지급방지. 사용자advisory lock/행잠금순서고정,INSERT ON CONFLICT DO NOTHING. award와award_event·알림outbox는한트랜잭션;개인알림은award UUID로멱등. 기존consumer의type/target에는badge가없으므로별도승인Migration·신규APP target 허용이필요하며이번P0-B에몰래추가하지않는다.
+5. 정의는version별불변,기존award의rule/evidence/achieved_at/awarded_at는보존. 임계변경으로기존지급자동회수금지. 원본정정/삭제후유효근거유무계산→별도정정사건기록. RETRACTED/복구정책은Owner판단까지자동실행하지않는다. 개인정보삭제는기존retention우선.
+6. 재처리: source revision과같은실패job만재시도,지수backoff·상한·운영확인큐. 다른사용자진행차단금지. 재실행해도기존award/알림중복0. 실제배지재시도값은구현승인시확정(ACK운영8회정책을배지정책으로복사하지않음).
+7. 소급dry-run: 안정user cursor+cutoff로배치,서버원본만읽고예상award/조건version/증거충족/도달시각확실성/기존award중복/제외사유를산출. 학생별상세는Owner권한영역,공식Wiki는집계만. 지급RPC/개인알림emit 호출0. 같은cutoff두번계산동일·일반실시간계산과합의검증후승인된commit 단계에만동일멱등키적용. 최신source_revision달라지면재평가.
+8. 정확한최초도달시각을원본segment로입증가능하면achieved_at,불가능하면null+historical_qualification. awarded_at는실제지급시각. 과거기록을인정하되획득날짜를날조하지않는다.
+
+보존7질문답변은문서앞기존절을유지한다. 검증행렬: KST자정/월말/윤년,두기기중복/중복UUID,오프라인역순,제외mock,원본삭제/정정,동시실시간+backfill,version상향,학생간격리,지급실패재처리,알림중복,소급시각unknown. 지금운영dry-run/지급은실행하지않았다.
+
+### Claude 자료와 출시 경계
+
+기존25Catalog표·본원천/진행률계약·홈/학습/MY 명세를사용한다. 필수검토상태:획득/미획득/계산대기/동기화대기/오류/소급인정/정정대기,진행률100%가서버획득확정을대신하지않음. 획득여러개는한번묶어서안내하고화면전환/타이머종료차단금지. 성장명칭·8시간/100일압박,긴텍스트·큰글자·스크린리더·reduce-motion 검토. 최종디자인자산/화면코드개발·Claude전송은이번단계수행하지않음.
+APP88/기존89는보존. 통합센터/배지는별도신규릴리스이며버전/빌드번호미정. [P0-A/B 운영 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30)와독립적이다.

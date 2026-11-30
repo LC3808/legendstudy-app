@@ -76,7 +76,7 @@ APP88→89 notification/notices 디렉터리 diff0. 89후속HEAD도 lib/ios/andr
 
 서버에서 기존 notification-v1 4RPC/저장소를 승인·설치하면 **APP88/89의 목록 조회 계약은 바이너리 변경 없이 복구 가능**하다. 그러나 저장소 설치만으로 이벤트가 생기지는 않는다. 실제0행이면 진짜Empty이며, 개인 학습/배지/일정/논술 알림 서비스 활성화와 별도다. 공지사항을 추가 클릭 없이 통합하는 Native UI는 APP 수정이 필요하다.
 
-[소비 계약 설치 검토안](../supabase/candidates/notification_consumer_recovery/install.review.sql), [검증SQL](../supabase/candidates/notification_consumer_recovery/verify.sql), [원복](../supabase/candidates/notification_consumer_recovery/rollback.review.sql), [격리시험](../supabase/candidates/notification_consumer_recovery/local_test.sql).
+[소비 계약 설치 검토안](../supabase/candidates/notification_consumer_recovery/20261130113342_personal_notification_consumer.sql), [검증SQL](../supabase/candidates/notification_consumer_recovery/verify.sql), [원복](../supabase/candidates/notification_consumer_recovery/rollback.review.sql), [격리시험](../supabase/candidates/notification_consumer_recovery/local_test.sql).
 기존e2b9b61의 테이블·4소비함수를 재사용하되 auth.uid/account_private.allowed로 현재 탈퇴대기·삭제중 guard를 연결하고 clock_timestamp 사용. 옛 SQL의 Credit/결제/문의/첨삭 trigger·daily producer·emit을 통째 적용하지 않는다. 후보는 producer 없는 저장소/읽음 계약만, 기존 객체가 하나라도 있으면 abort한다. 신규 배지 종류/지급조건 추가 없음.
 
 임시PostgreSQL17 합성 fixture 검증 PASS: 실제0건/1건, A/B격리, 중복키, 단일/모두읽음·멱등성, 인증없음, 차단계정, 직접테이블/anon권한, rollback후행보존. 운영RLS/Auth E2E·트래픽부하·동시성은 NOT_TESTED; 설치 승인 전 추가 gate다. 원복은 새RPC권한 회수만; 사용자행/공지함수/학습/Credit 보존. 그때 구버전APP은 다시Error로 표시될 수 있다. SQL원복을 운영에서 시험하지 않았다.
@@ -145,3 +145,67 @@ backoff/jitter·영속오류계수·같은request/event멱등receipt는후속으
 배경복귀/중복호출:개인feed는auth identity변경·재진입·수동refresh,refresh동시요청합치기,defaultretry없음. 별도주기polling없음. 개인unread오류는종표시0으로만처리하며목록오류는유지. 공지60초timer와WEBfocus조회는현재존재하므로통합센터에서는화면가시성·전경복귀·짧은TTL/공유요청을검토. 아직cache/부분실패통합UI는구현하지않음. Flutter46PASS는직전70e3f8e 조사실행결과재사용(이번중복실행없음).
 
 권장순서보완: **ACK반복부하수정안검증·승인**과학생소비RPC복구안을각각P0검토→통합센터NativeUI→기존배지조건확정/저비용이벤트집계→소급dry-run→별도승인후지급. ACK수정이기존개인알림RPC부재를해결한다고보고하지않는다. [인증관리·만료감시안](finance-auth-renewal-20261117.md#2026-11-30-cloudflare-관리-인증과-registry-만료-감시-제안)·[기존배지상태](study-badge-system-v1-design.md).
+
+
+## P0-A/B Owner 적용 패키지 — 2026-11-30
+
+기준 공식 main `0dc2162`. **수정안 구현·격리 검증 DONE / 운영 적용 APPROVAL_PENDING / 실제 APP88 복구 NOT_TESTED**. 앞 절의 “다음 구현 단계”를 이번 패키지로 대체한다. 운영 SQL 실행·플래그 변경·배포·배지 지급·Provider 호출은 0건이다.
+
+### A — 삭제 알림 ACK 및 제한 재시도
+
+[Migration](../supabase/candidates/account_notification_ack_recovery/20261130113340_account_notification_ack_recovery.sql) · [사전 SELECT](../supabase/candidates/account_notification_ack_recovery/preflight.sql) · [사후 SELECT](../supabase/candidates/account_notification_ack_recovery/verify.sql) · [원복](../supabase/candidates/account_notification_ack_recovery/rollback.sql) · [설치 후 함수 해시](../supabase/candidates/account_notification_ack_recovery/expected-function-hashes.json).
+
+변경 범위는 기존 guard/list/ACK 함수 3개와 비공개 retry metadata 테이블 `account_private.notification_delivery` 1개다. 새 RPC·Worker 배포는 없다. terminal 행은 `notification_pending=true→false` 단독 변경만 추가 허용한다. 나머지 모든 필드는 JSON 전체 비교로 보호하며 상태 재활성화·기한·phase·완료일·신원 변경과 혼합 UPDATE를 차단한다. 기존 subject 삭제 시 분리 예외는 그대로 유지한다. 동일 ACK/없는 ID는 no-op이다.
+
+무한 재시도 방지: 기존 list 호출을 **전달 claim**으로 사용한다. 최대 5건, 행 잠금/SKIP LOCKED, 이벤트 fingerprint별 최대 8회, 대기 2/4/8/16/32/60/60/60분. 네트워크 실패·Worker 중단도 claim을 소비한다. 상한 이후 pending은 true로 보존하고 `needs_operator_review`로 남긴다. 정상 일시 오류는 다음 예약시각에 재시도하며 실제 이벤트 내용이 바뀌면 새 버전으로 재시작한다. sidecar 직접 접근은 서비스/Worker를 포함해 회수하고 기존 SECURITY DEFINER RPC만 사용한다. ACK는 claim의 이벤트와 현재 이벤트가 같을 때만 처리한다. 설치 직전 Worker의 미등록 claim ACK는 no-op 후 다음 주기 정상 처리한다.
+
+**설치 후 list RPC를 진단 조회로 호출하지 않는다.** 재시도 횟수를 소비한다. 사후 조회는 verify.sql의 직접 SELECT만 사용한다. 최대 8회 소진 시 수신 로그·현재 이벤트·실패 원인을 검토한 뒤 해당 건만 별도 승인으로 재개한다. 일괄 초기화/일괄 pending=false SQL은 제공하지 않는다. 수신 저장소 자체의 중복 영수증 제거는 이번 범위가 아니다.
+
+설치 시 기존 함수 정의 해시와 앱/익명 권한, sidecar 부재를 확인하고 불일치면 transaction 전체 중단한다. 기존 Worker/service_role 실행 권한을 유지한다. 원복도 수정 후 함수 해시를 확인하고 원본 3함수만 복원한다. 이미 ACK된 플래그·영수증·retry metadata·탈퇴 기록은 되감거나 삭제하지 않는다. 원복하면 종전 반복 전송 결함이 돌아오므로 장애 대응 전용이다.
+
+### 기존 pending 8건 수신 확인
+
+2026-11-30 **20:34 KST** 읽기 스냅샷에서 ERASED/pending 8건의 현재 payload를 기존 Worker와 같은 직렬화로 SHA256 대조했다. 8/8 모두 운영 sink의 동일 payload 영수증이 있었다. 건별 누적 영수증 수는 익명 순서로 14,411 / 11,938 / 11,516 / 4,521 / 3,514 / 3,185 / 1,361 / 159, 최신 수신시각은 모두 20:34:00~02 KST다. 이는 **sink 저장 성공** 근거이며 사람의 열람/푸시 수신을 뜻하지 않는다. 실제 ID·원문은 Wiki/Git에 저장하지 않는다.
+
+운영 적용 직전 현재 pending과 영수증을 재조회한다. A 설치 자체는 8건을 변경하지 않는다. 기존 Worker가 다음 주기에 새 수신 성공 응답을 받은 뒤 ACK하도록 둔다. 한 번에 최대 5건이므로 8건은 최소 두 주기가 필요하다. 수신 실패 건은 pending 유지·backoff 대상이며 확인 없이 완료 처리하지 않는다.
+
+### B — 기존 notification-v1 소비 계약 설치
+
+[Migration](../supabase/candidates/notification_consumer_recovery/20261130113342_personal_notification_consumer.sql) · [사전 SELECT](../supabase/candidates/notification_consumer_recovery/preflight.sql) · [사후 SELECT](../supabase/candidates/notification_consumer_recovery/verify.sql) · [원복](../supabase/candidates/notification_consumer_recovery/rollback.review.sql).
+
+기존 소스 `e2b9b61`의 `public.user_notifications`, private 인증 guard 및 소비 RPC 4개를 복원한다. list(limit/offset/unread_only)→notification-v1 객체(items 배열·unread·페이지 메타데이터), unread_count→정수, mark_read→boolean, mark_all_read→정수(앱은 반환값을 사용하지 않음). 새 중복 inbox/RPC를 만들지 않는다. 과거 원본의 Credit/결제 producer trigger는 포함하지 않는다. 기존 notice 함수·본문·읽음 데이터는 변경하지 않는다.
+
+인증 UID와 기존 account_private.allowed를 사용한다. RLS로 본인 데이터만 조회, 직접 쓰기 차단, 다른 사용자 ID 읽음 처리 false, 탈퇴 차단·미인증 거절, 0건 []/0 정상 응답을 검증했다. 신규 알림 생성/배지 알림 발행은 이번 소비 복구와 별도다. 설치만으로 실제 학생 알림이 생성됐다고 보고하지 않는다. 원복은 신규 소비 RPC 실행 권한만 회수하고 table·기존 수신/읽음 이력을 보존한다. APP88/89는 재빌드 없이 서버 계약 복구 가능하나 실제 단말 성공은 설치 후 확인해야 한다.
+
+### Owner 적용 순서와 중단 기준
+
+1. A/B 각각 승인 여부를 구분하고 대상 프로젝트 `stlhijzpjfgwwdgunlsd`를 확인한다. 전체 migration push/과거 producer SQL 실행 금지.
+2. 먼저 해당 preflight SELECT 결과와 함수 정의/ACL·기존 데이터 스냅샷을 비공개로 보관한다. A 원본 3함수 해시 일치·sidecar 없음, B table/4함수 없음·기존 auth/allowed 있음이 조건이다. 기존 데이터나 정의가 바뀌었으면 적용 중단 후 차이 확인.
+3. 승인된 파일 **하나만** transaction으로 실행한다. 권장 A→관측→B지만 두 변경은 의존하지 않으며 별도 적용·원복 가능하다. 적용 시각/파일 해시/실행 결과를 이 문서에 기록하고 migration 이력도 해당 버전만 정합화한다.
+4. 각 verify SELECT로 함수/권한/상태·기존 공지 해시를 비교한다. A는 원본 삭제 사실 보존, 정상 Worker ACK만 pending 변경. B는 본인 테스트 계정으로 list/count/읽음/0건 확인; 운영 일반 사용자 데이터를 테스트 목적으로 수정하지 않는다.
+5. 검증 실패 시 추가 적용 중단. A는 hash-guard 원복, B는 revoke 원복을 독립 실행한다. 함수 drift 시 원복도 멈추고 현재 정의를 검토한다. 기존 자료 DROP/DELETE 또는 성공 ACK 역전 금지.
+
+### 검증 결과 및 운영 관측 계획
+
+|검증|결과|범위/한계|
+|---|---|---|
+|A 기존 23514 재현→수정|PASS|격리 PostgreSQL17, 합성 ERASED/CANCELLED/진행 요청|
+|A 보호·권한·멱등성|PASS|terminal 9종 변조 거절, 동일/없는 ACK, 미claim/이벤트변경 ACK, 원본 사실 보존|
+|A 재시도·동시성|PASS|8회 상한/pending 보존, 같은 이벤트 동시 claim 1회, 변경 이벤트 재시작|
+|B 격리 소비 계약|PASS|0건·본인/타계정·미인증·탈퇴 차단·읽음·중복키·공지 sentinel 보존|
+|A/B 독립 적용·원복|PASS|동시 설치 후 각각 원복, 상대 함수 해시/기록 보존|
+|Flutter 알림·공지|**47 PASS**|4개 test 파일, APP88/89 4RPC DTO/파라미터 HTTP mock 포함|
+|변경 테스트 정적 분석|PASS|notification_repository_test.dart, No issues found|
+|운영 설치·실제 학생/단말·부하 감소|NOT TESTED|별도 승인 대기, 운영 수정 0|
+
+재현 소스: A [local_test](../supabase/candidates/account_notification_ack_recovery/local_test.sql), [baseline](../supabase/candidates/account_notification_ack_recovery/baseline.fixture.sql), [동시성/독립 원복](../supabase/candidates/account_notification_ack_recovery/cross_package_test.py); B [local_test](../supabase/candidates/notification_consumer_recovery/local_test.sql). 모두 빈 격리 DB 전용이다. 운영 데이터 복제 없이 실행했고 local socket 접근은 sandbox 권한 확장으로 수행했다.
+
+승인 적용 후 15분/1시간/완료된 24시간의 동일 edge 경로·분모로 ACK 400/23514, pending/attempts, notification 수신·checkpoint 별도 건수, 전체 요청을 비교한다. 설치 전 실행 중 요청은 따로 구분한다. 기대는 후속 ACK23514=0, 성공 수신된 기존8건 pending 해소, 같은 이벤트 반복 영수증 감소다. 공지200·APP88 목록200/빈 상태·로그인/계정격리도 확인한다. 비용 절감이나 월100만 대비 절감률은 관측 전 DONE으로 보고하지 않는다. 장애/상한 건은 운영자 조회 대상이며 감시 자동화 추가 배포는 없다.
+
+### 통합 센터·배지 후속 인계와 릴리스
+
+위 독립 feed/부분 실패/캐시/페이지네이션 계약과 기존 notices-system 관리자 기능을 Claude 검토 입력으로 사용한다. 첫 진입에 서비스 소식과 개인 알림을 직접 보여주고 [전체][서비스 소식][나의 알림] 제공. 서비스 업데이트 요약은 기존 공지의 서버 승인 내용으로 표시하고 사용자별 본문 복제 금지. 개인 알림 실패가 공지 노출을 막지 않게 한다. 읽음 버튼의 대상, 서버 기준 미읽음 수, 출처별 next-page, 계정별 캐시 및 로그아웃 폐기, 긴 제목/큰 글자/접근성, 허용 딥링크를 검토한다. 별도 검수 서비스·중복 인계문서·Claude 메시지 전송은 만들지 않았다.
+
+[기존 배지 Catalog25 및 엔진 설계](study-badge-system-v1-design.md)에 ID별 원천·소급·진행률·지급 시점·승인/구현 상태를 확장했다. 기존 확정 원칙은 유지하고 수치 조건/일부 예외 정책만 Owner 판단 대상으로 구분했다. 지급 엔진·소급 dry-run은 설계이며 실제 지급/AI 판정은 하지 않았다.
+
+**Owner 결정: 통합 알림센터·배지는 별도 신규 릴리스, 버전/빌드 추후 결정.** APP88 및 APP89 기존 산출물은 변경하지 않는다. 앞 절의 “89 포함 가능 권장안”은 이 결정으로 대체한다. 이번 변경은 SQL 후보·테스트·Wiki이며 lib/네이티브/IPA/AAB/Archive 변경·빌드·배포 없음.

@@ -2,9 +2,9 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-## 2026-11-30 학생 활성화 사전 진단
+## 2026-11-30 학생 활성화 P0 적용 준비
 
-[알림/통합계획](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기): 개인RPC4/저장소부재·HTTP404,공지200/3건. APP88/89알림동일. 관련46PASS·소비SQL격리PASS/운영미적용. [배지](study-badge-system-v1-design.md)는DESIGNED/지급미구현. 고1·고2우선순위·소급인정Owner확정,조건25개승인대기. 실학생재현NT,DB쓰기/배포/지급0. 삭제ACK는terminal guard23514 별개결함:11/29 ACK8,744/전체36,254(24.12%),앱알림·공지224(0.62%). 월비중미확정. 다음:ACK수정안/소비계약별도승인→센터/배지;89보존.
+[Owner A/B 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30): ACK terminal 보호·멱등성·8회 제한 재시도와 개인알림 소비 계약을 독립 구현/격리 검증 PASS. pending8건 모두 sink 영수증 대조, 일괄 ACK 없음. A/B 원복 독립·기록보존 PASS. Flutter47PASS/analyze PASS. 운영 설치 APPROVAL_PENDING·실제 APP88 복구/비용감소 NOT_TESTED. [배지 Catalog25/엔진](study-badge-system-v1-design.md) 설계 확장, 지급0. 통합센터·배지는 별도 신규릴리스(번호미정), APP88/89보존. DB쓰기/배포0. 다음:Owner 승인 후 A/B 개별 적용·15분/1h/24h 관측→센터 UI/배지조건 확정·dry-run.
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 

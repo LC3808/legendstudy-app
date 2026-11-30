@@ -30,6 +30,57 @@ void main() {
     return SupabaseNotificationRepository(client);
   }
 
+  test('APP88/89 four RPC response types and parameters stay compatible', () async {
+    final calls = <String>[];
+    final client = SupabaseClient(
+      'https://example.invalid',
+      'fixture-key',
+      httpClient: MockClient((request) async {
+        final name = request.url.path.split('/').last;
+        calls.add(name);
+        Object response;
+        switch (name) {
+          case 'user_notifications_list':
+            expect(jsonDecode(request.body), {
+              'p_limit': 50,
+              'p_offset': 0,
+              'p_unread_only': false,
+            });
+            response = {
+              'dto_version': 'notification-v1',
+              'limit': 50,
+              'offset': 0,
+              'unread': 2,
+              'items': <Object>[],
+            };
+          case 'user_notifications_unread_count':
+            response = 2;
+          case 'user_notification_mark_read':
+            expect(jsonDecode(request.body), {'p_id': 'fixture-id'});
+            response = true;
+          case 'user_notifications_mark_all_read':
+            response = 2;
+          default:
+            throw StateError(name);
+        }
+        return http.Response(
+          jsonEncode(response),
+          200,
+          request: request,
+          headers: {'content-type': 'application/json'},
+        );
+      }),
+    );
+    addTearDown(client.dispose);
+    final api = SupabaseNotificationRepository(client);
+    expect((await api.list()).items, isEmpty);
+    expect(await api.unreadCount(), 2);
+    expect(await api.markRead('fixture-id'), isTrue);
+    await api
+        .markAllRead(); // Existing void consumer accepts the SQL integer count.
+    expect(calls.length, 4);
+  });
+
   test(
     'existing RPC contract accepts successful empty and nonempty results',
     () async {

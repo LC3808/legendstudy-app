@@ -1,3 +1,7 @@
+## 2026-11-30 — 학생 활성화 P0 A/B 구현·격리 검증
+
+기준0dc2162. ACK 보호 예외·claim/backoff 및 기존 inbox 소비 SQL을 별도 준비, terminal 변조/동시성/독립원복 PASS, Flutter47PASS·analyze PASS. 기존8건 sink 수신 확인/운영 변경0. 배지25개 원천·승인상태 및 지급 엔진/Claude 계약을 기존 Wiki에 통합. 별도 신규릴리스,88/89보존. [적용 패키지와 검증](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30).
+
 ## 2026-11-26 — 학생 첨삭 진입 P0 원인 확정
 
 QA 학생 잔액95 조회 정상/서강 availability503 재현. Registry JWT EXPIRED를 안전한 진단 로그로 확정, Finance와 구분. WEB513e641f/Pages5fd50a21 진단만 배포, 정적3207경로·설정 보존. 관련79검증·타입검사 PASS. 실제 제출/차감0, Owner credential 갱신 대기. [근거 및 복구 절차](finance-auth-renewal-20261117.md).

@@ -223,3 +223,8 @@ PRIVACY_ANALYTICS_RETENTION_DESIGN remains separate and unimplemented.
 ## 2026-11-30 운영 알림 ACK 충돌 읽기 진단
 
 운영account_deletion_notification_ack는pending=false UPDATE,guard_request는terminal행전체변경을23514로거절해충돌. ERASED8행pending유지,매분worker재전송. 합성격리재현PASS. 삭제완료상태·사용자데이터수정/ACK재시도0. [원인·24시간부하·정확수정경계](notification-loading-fix-20261111.md#2026-11-30-p0-추가-조사--삭제-ack와-요청량). 과거패키지PASS를이운영결함의부재보증으로사용하지않는다. 다음구현은notification_pending true→false만예외허용/그외terminal불변·ACK멱등·원복preimage 검증뒤별도Owner승인. 삭제cron중단/guard전체해제금지.
+
+
+## 2026-11-30 ACK 복구 구현 — 운영 승인 대기
+
+[독립 A 적용/검증/원복 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30)를 준비했다. terminal 사실을 보존하는 pending true→false 예외, 기존 list/ACK 계약의 claim·bounded retry, 비공개 전달 메타데이터를 격리 검증했다. 기존8건 sink 영수증 확인, 일괄 ACK/운영 쓰기 없음. 설치 후 list는 claim이므로 진단 호출 금지. 운영 적용·요청 감소는 APPROVAL_PENDING/NOT_TESTED.
