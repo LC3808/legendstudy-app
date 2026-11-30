@@ -2,6 +2,10 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
+## 2026-11-30 학생 활성화 사전 진단
+
+[알림/통합계획](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기): 개인RPC4/저장소부재·HTTP404,공지200/3건. APP88/89알림동일. 관련46PASS·소비SQL격리PASS/운영미적용. [배지](study-badge-system-v1-design.md)는DESIGNED/지급미구현. 고1·고2우선순위·소급인정Owner확정,조건25개승인대기. 실학생재현NT,DB쓰기/배포/지급0. 다음:Owner범위검토→센터/배지단계구현;89산출물보존.
+
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 
 - **DONE — Owner 정상 작동 확인.** `ESSAY_REGISTRY_WORKER_JWT` 저장 후 23:39:58 KST Production `6ac93a1b` 재배포 성공. 정적3207경로·Functions 라우팅·Production/Preview 설정 동일. 이후 Owner가 “확인 완료, 정상 작동.”으로 복구를 확인했다. [배포·Owner 확인](finance-auth-renewal-20261117.md#owner-정상-작동-확인--2026-11-26).

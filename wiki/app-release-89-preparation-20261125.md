@@ -60,3 +60,6 @@ IPA SHA256 `28bf4601491e0f5f0f35785e2240960a9fd10f970b1d643cc13e80cbe0c68e5d`.
 tool/flutterw와store-release는 FVM3.47.6을명시선택하며 SDK실체·version metadata 존재, iOS FLUTTER_ROOT와Android flutter.sdk도3.47.6. 후보checkout에 .fvm/flutter_sdk는없으므로 임의fvm/PATH호출로대체하지않는다. 전역development/flutter→FVM3.32.0호환링크는정상이며 APP89용SDK가아니다. 통합후실행/빌드재시험없이 경로·버전파일만확인. 생성된iOS xcconfig의FLUTTER_TARGET은과거test listener이고Android buildMode도debug이므로 향후빌드는기존store-release가설정을재생성하는정상절차를따른다. 이것은보존된서명산출물의변경이나해시불일치가아니다.
 
 자동D-Day 기존59단위/양OS합성23검사씩·2655전체PASS 기록재사용; 오늘재실행아님. 실제학생동기화·88→89업데이트/세션·초안·다운로드·수동일정보존 및 접근성/소셜로그인/PDF/타이머 QA는미완료. 무료2helper는운영조회에없고 기존signup3/v1계약유지. 따라서현재89의무료2안내는DB정책적용/WEB정합성승인후출시해야한다. 무료2미적용상태로89출시완료선언금지. 코드수정이필요해지면그때재빌드한다.
+
+## 2026-11-30 알림센터 조사에 따른 범위 판단
+APP88→89 알림/공지 코드diff0, 기존개인RPC부재404라89업데이트만으로복구되지않음. IPA/AAB해시재확인일치,새빌드·Archive변경0. 서버소비계약복구는OwnerSQL승인후구버전호환가능; 통합Native센터·배지는다음릴리스분리권장.89편입결정시새산출물경로/재QA필수. [진단·검토안](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기).

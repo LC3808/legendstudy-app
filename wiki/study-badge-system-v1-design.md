@@ -97,3 +97,28 @@ PHASE A 이번 설계 완료. B 시작/누적/연속+컬렉션 4~6개발일, C �
 필수 tests: 23:50~00:20·pause·월/연도경계·윤년, 겹친두기기union, 중복UUID·동시job, 제외mock, offline역순, 계정전환, 삭제후자격재계산, ruleversion변경중복방지, 타인RPC차단, 소급날짜unknown, 대표취소, 계산실패에도세션보존, 1/30/1000시간 경계와 전체재계산대조. 운영 데이터 테스트 금지.
 
 Owner 결정 필요: 후보25개/이름/등급, 일30분, 최초1회vs반복, 소급범위, 잘못된기록취소안내, 성장배지HOLD. Claude: 홈정보량·미획득표현·배지5등급·긴이름·접근성·알림피로. 운영 DB·backfill·출시는 각각 승인 전 금지.
+
+
+## 2026-11-30 Owner 우선순위 상향 및 현황 재검증
+
+고1·고2 장기학습·재방문을 위한 배지/통합알림 우선순위를 상향했다. 이번범위는조사·계획이며 지급/DB설치0. **과거실제학습기록소급인정, 중복지급방지, 획득이력·시점보존은이번Owner요구로확정**. 위25개이름/등급/30분·최초1회·테스트계정제외·정정회수방식은여전히후보이며새로확정하지않았다. 대표배지선택은11/25후보,9/23최신획득표시정책은provisional: 승인전임의대표편집UI추가금지.
+
+|항목|확인 상태|
+|---|---|
+|실제행동/확인된성장분리·로그인/광고/합격예측배지금지|DESIGNED, 기존Owner확정|
+|25개Catalog·조건·등급·미획득/진행률·비차단묶음안내|DESIGNED, 조건승인대기|
+|배지디자인·Native UI명세|DESIGNED; 최종아트/Claude검수 NOT_IMPLEMENTED|
+|서버Study완료원본·기존타이머/outbox·KST집계|IMPLEMENTED/TESTED/DEPLOYED/ACTIVE; 11/30 저장111세션44명 확인, 이번학생기기재현NT|
+|배지용연속일/일별union cache·누적판정·dirty job|DESIGNED, NOT_IMPLEMENTED|
+|badge Catalog/awards/events/progress/profile/jobs DB|설치차단설계초안만; 운영테이블0, NOT_IMPLEMENTED/NOT_DEPLOYED|
+|지급·중복방지·소급·정정엔진|DESIGNED, NOT_IMPLEMENTED; 기존획득이력확인0|
+|my_badges/대표선택/재계산RPC|운영0, NOT_IMPLEMENTED|
+|MY배지함·홈최근획득·다음목표|DESIGNED, NOT_IMPLEMENTED|
+|관리자배지조회·정정감사·알림연계|DESIGNED 수준, NOT_IMPLEMENTED|
+|배지실제활성화|BLOCKED: Catalog조건승인+구현+DB/소급승인+QA필요|
+
+앱 ContentTypeBadge, 미읽음숫자, D-Day자동일정표식, 첨삭상태chip은 Achievement 지급구현이아니다. 기존자료확보와실제지급을혼동하지않는다. 신규조건제안은위25개를재사용하고이번에새종류추가0.
+
+이벤트기반 사용자/일자 dirty범위 집계·기존과거원본페이지backfill을재사용할계획. 출석성로그인/AI API/화면진입전체재계산/추가유료인프라 금지. 합성데이터로KST·overlap·늦은동기화·동시backfill·규칙version·삭제정정검증후Owner dry-run목록검토→별도지급승인. 정확히복원되지않는과거도달시각은null/소급표시, 지급시각을과거로날조하지않는다.
+
+[알림오류·통합계획/출시판단](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기). 기존PHASE B추정4~6개발일은정책확정이후추정이며출시약속아님.

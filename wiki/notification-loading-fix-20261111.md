@@ -56,3 +56,52 @@ Future.timeout은 화면 대기와 결과 반영을 제한하며 기존 SDK의 �
 
 알림 생성·푸시·DB provisioning을 재설계하지 않았다. 운영 DB/RPC/Auth/WEB 변경0, 릴리스 병합/스토어 제출0.
 운영 개인 알림 제공은 별도 계약/배포 검토가 필요하며 이번 승인으로 SQL을 적용하지 않는다.
+
+
+## 2026-11-30 학생 활성화 재진단 — READ-ONLY / 개선 승인 대기
+
+복원 기준 APP 공식 origin/main 90fdec6, 출시88 08345b69, 후보89 빌드76cc4050/후속문서b894ffb. WEB 운영작업checkout 513e641을 읽었다. 제품코드 변경·빌드·운영 DB 쓰기·배포·배지 지급·Provider 호출0. 본 절은 기존 알림 문서의 현황 갱신이며 새 인수인계 체계가 아니다.
+
+### 원인: 설치되지 않은 개인 알림 계약
+
+11/30 재조회에서 public.user_notifications 및 notification_private schema 없음. 소비 RPC4개(user_notifications_list/user_notifications_unread_count/user_notification_mark_read/user_notifications_mark_all_read) 모두 없음. 따라서 해당 함수의 실행권한이나 RLS를 고치는 문제 이전에 객체 자체가 부재한다. 운영 anon HTTP 목록 요청은404/PGRST202, 인자 p_limit/p_offset/p_unread_only 함수 미발견. 동일 환경 공지 notice_list(app,0,20)는200/3건. 네트워크 연결/전체 Supabase 장애/정상0건/JSON 파싱 오류가 이 재현의 원인은 아니다.
+
+실제 학생 JWT·Owner 오류 순간 로그를 수집하지 않았으므로 **실학생 계정 재현·해당 순간 Auth 세션 상태는 NOT_TESTED**. 이 한계를 DB 객체 부재 확인과 구분한다. 기존46개 Flutter 테스트는 11/30 공식main에서 재실행 PASS(0/유효목록·network/Auth404·bad JSON·timeout·dispose·계정전환·공지 이동 포함). 실제 학생 데이터/읽음 변경 없음.
+
+APP88→89 notification/notices 디렉터리 diff0. 89후속HEAD도 lib/ios/android/pubspec 변경0. 따라서 기존89 IPA로 업데이트만 해도 이 서버 계약 누락은 해결되지 않는다. 현재 오류 문구는11/11 무한 로딩 수정 후의 올바른 Error 상태다. 이를 Empty로 치환하면 안 된다.
+
+### 기존 구현 복원과 서버만 복구 가능한 범위
+
+과거 APP commit02cf12c/e2b9b61에 user_notification_center SQL과 검증70건 기록이 존재한다. WEB66a3533에도 공유센터 consumer 구현이 있으나 현재 WEB513e641 ancestry가 아니며 현 운영 경로와 혼동하지 않는다. 옛 docs/APP_NOTIFICATION_HANDOFF의 ‘이미 쌓이는 알림’ 문구는 현재 DB로 입증되지 않아 운영 사실로 채택하지 않는다.
+
+서버에서 기존 notification-v1 4RPC/저장소를 승인·설치하면 **APP88/89의 목록 조회 계약은 바이너리 변경 없이 복구 가능**하다. 그러나 저장소 설치만으로 이벤트가 생기지는 않는다. 실제0행이면 진짜Empty이며, 개인 학습/배지/일정/논술 알림 서비스 활성화와 별도다. 공지사항을 추가 클릭 없이 통합하는 Native UI는 APP 수정이 필요하다.
+
+[소비 계약 설치 검토안](../supabase/candidates/notification_consumer_recovery/install.review.sql), [검증SQL](../supabase/candidates/notification_consumer_recovery/verify.sql), [원복](../supabase/candidates/notification_consumer_recovery/rollback.review.sql), [격리시험](../supabase/candidates/notification_consumer_recovery/local_test.sql).
+기존e2b9b61의 테이블·4소비함수를 재사용하되 auth.uid/account_private.allowed로 현재 탈퇴대기·삭제중 guard를 연결하고 clock_timestamp 사용. 옛 SQL의 Credit/결제/문의/첨삭 trigger·daily producer·emit을 통째 적용하지 않는다. 후보는 producer 없는 저장소/읽음 계약만, 기존 객체가 하나라도 있으면 abort한다. 신규 배지 종류/지급조건 추가 없음.
+
+임시PostgreSQL17 합성 fixture 검증 PASS: 실제0건/1건, A/B격리, 중복키, 단일/모두읽음·멱등성, 인증없음, 차단계정, 직접테이블/anon권한, rollback후행보존. 운영RLS/Auth E2E·트래픽부하·동시성은 NOT_TESTED; 설치 승인 전 추가 gate다. 원복은 새RPC권한 회수만; 사용자행/공지함수/학습/Credit 보존. 그때 구버전APP은 다시Error로 표시될 수 있다. SQL원복을 운영에서 시험하지 않았다.
+
+운영 순서 제안: exact object/guard/권한 baseline 재확인→격리 부하/실제Supabase 계약 검증→Owner SQL 승인→migration 승격/설치→실제 검수계정 조회·격리→별도 producer 범위 승인. 이번 승인 요청은 문서 검토이며 설치를 자동 실행하지 않는다.
+
+### 통합 Native UI 구현 계획
+
+기존 noticeFeedProvider와 notificationFeedProvider를 병렬·독립 구독한다. 공지 본문은 notice_private에 유지하고 개인별 공지 복제행을 생성하지 않는다. 출처키 notice:id / personal:id, 서버 정렬정보를 유지하며 [전체][서비스 소식][나의 알림] 제공. 각 원천의 다음페이지 상태를 별도로 유지하고 합친목록에서 중복·누락을 검사한다. 기존개인 offset 계약은 보존하되 신규이벤트 삽입 중 경계 중복은 ID dedupe/재조회; 안정cursor확장은 별도 후속이다.
+
+- 정상0건: 두 원천 모두 성공하고0건일 때만 전체Empty.
+- 부분실패: 성공 원천은 계속 표시, 실패 원천 배너+그 원천만재시도.
+- 전체실패: 사용 가능한 성공 결과/캐시 없으면 오류와재시도.
+- 캐시: 계정+채널별 기존성공응답만, 마지막갱신시각/‘이전내용’ 표시. logout/A→B 즉시분리·폐기. 캐시를최신성공으로표시하지 않음. 현재 명시stale캐시는 미구현.
+- 모두읽음: 현재개인RPC만 있음. 공지 모두읽음은 없으므로 통합버튼의대상/서버cutoff·버전보호 정의 후 추가. 전체50건중보이는건수와서버unread를혼동하지 않음.
+- 이동: 현재개인 target6종만허용, 문의는/my/feedback, 나머지는/lab이며 target_id별결과직행아님. badge/study/material/admissions 허용경로·권한검사 추가필요. 서버임의URL 탐색금지.
+- 신규학습자료는 기존자료·공식게시사실, 입시일정은 기존공식일정, LAB은 실제완료이벤트만 참조한다. 이번단계 데이터복제/발송 없음.
+
+### 성능·비용 및 출시 판단
+
+현재개인목록 최대50/offset인자는 있으나 Flutter다음페이지UI 없음. 공지는20개페이지/최대50, notice_feed 인덱스와 reads PK 사용. 종/공지화면60초timer는 기존구현이며 통합시 foreground·복귀·수동refresh 중심으로 요청공유/짧은TTL 검토. N분마다 전체학습기록을읽거나AI판정하지 않는다. 현재Study111세션/44사용자는 저장량이며DAU/요청량이 아니다. 신규유료인프라0, 비용액/절감률은 실측 전 산정하지 않는다. 개인알림량은수신이벤트수, badge는dirty-user/day 작업량에 비례하도록 설계한다.
+
+권장: ①승인 후 서버소비계약복구 ②공지직접표시+부분실패UI ③Owner후보Catalog확정 ④기존학습집계기반배지/소급dry-run ⑤승인후지급·개인알림연결. 별도고급엔진/푸시구축은 선행조건 아님.
+APP89현산출물보존: IPA28bf4601…/AABec01a477… SHA256재계산일치. Archive쓰기/재빌드0. **권장 다음APP릴리스에 통합센터·배지를 분리**해89 D-Day/무료2정책gate에섞지 않는다. Owner가긴급센터만89에포함하기로결정하면 새산출물경로로재빌드·88→후보QA가필요하며현IPA덮어쓰기금지. 배지는Policy/DB/소급/QA미완료이므로89기존포함기능으로표시하지 않는다.
+
+Claude검토: 첫화면공지직접노출/세필터·고정공지중복규칙, 부분실패/캐시/읽음범위, 긴제목·큰글자·스크린리더·44/48터치, 배지미획득/진행률/동기화대기·묶음획득안내, 과도한연속학습압박·성적향상암시금지. Claude에게 메시지전송/검수실행은 이번에하지 않았다.
+
+보존7항: 원천공지/학습사실유지; source ID·rule version추적; 읽음projection과획득사건구분; 기존auth UID; Behaviour와Outcome분리; 본인권한·계정삭제정책준수; 캐시/진행률은파생값표시. [기존배지설계](study-badge-system-v1-design.md)와 [공지운영상태](notices-system.md)의동일문서후속절 참조.

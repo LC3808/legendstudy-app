@@ -163,3 +163,11 @@ WEB source `8a3afe3420c362806794d571db487c5507225c37`; Cloudflare `legendstudy-l
 Full WEB suite1572 PASS/4 SKIP; TypeScript/build PASS, lint0 errors/5 existing warnings. Actual desktop production browser PASS; mobile viewport override did not take effect (1495px remained), so mobile visual acceptance NOT_TESTED. APP41 remains plain-text/image-description compatible; native image rendering is not part of this release. Signed links can survive hiding for120s. No payment, Credit, Provider, APP binary or login change.
 
 Rollback: restore Cloudflare deployment `e2021b03-eccb-47b0-8993-cfd0ffd35945`; if necessary use the existing notice-rich rollback SQL to revoke editor writes while preserving content/media/revisions. Private baseline DB definitions, notices/revisions, policies, deployment manifest/config/compiled Functions are under `/Users/woojinchang/.codex/legendstudy-backups/notice-school-20261102` (not Git). WEB deploy script `scripts/deployment/notice-school-preserved.mjs` checks the exact baseline and rejects collisions.
+
+
+## 2026-11-30 통합 알림센터 사전 조사
+
+현재운영 notice_private.notices/reads/revisions3개RLS ON,직접클라이언트접근차단/RPC소유자검증구조유지. public정책0은private schema의default-deny이며미설치로해석하지않음. notice_list권한anon/auth,notice_mark_read는auth+account_private.allowed/현재version검사. HTTP anon app목록200/3개; 전체8행중published3(update/general/beta각1),archived5. 개인알림RPC0과구분.
+
+관리자 /admin/notices 기존화면·rich기능을재사용한다. category/공개·회원/APP·WEB대상/게시시작·종료/상단고정/수정이력은IMPLEMENTED·DEPLOYED. 학년별대상/임의관련화면target/통합읽음통계·노출/클릭analytics/선택푸시기능은현재계약없음. reads는최신확인projection으로열람이벤트원장이아니며CTR로바로해석하지않음.
+서비스업데이트는기존update로등록가능. 신규자료안내는기존general게시가능하나자동수집·자료deep-link는별도후속. 공지본문을개인별알림행으로복제하지않는다. 이번실제관리자편집·발행·학생읽음기록은0. [통합UI/SQL검토](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기).

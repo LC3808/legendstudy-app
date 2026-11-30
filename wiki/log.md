@@ -6095,3 +6095,6 @@ Owner 한정승인으로 development/flutter 실체→FVM3.32 호환링크 전�
 ## 2026-11-30 — P0 운영 검증 및 APP89 재개 준비
 
 운영변경0. [Finance/Registry·첨삭2건](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증): Finance11/29 01:00:35 갱신토큰→12/6 01:00:35 만료/오늘읽기성공, Registry12/26 23:26:04 만료/정상UI·RPC200, 복구후2건completed 일치. Cloudflare관리인증401로내부로그전수NOT_TESTED, 일반학생/양OS도미검수. [APP89](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증) 기존IPA/AAB해시·88ancestry·SDK경로PASS, 무료2미적용·실기기QA잔여. Owner고1/고2·운영비·PITR보류결정통합, Mac정리CLOSED유지. 신규문서/빌드/배포/결제/첨삭/인증갱신0.
+
+## 2026-11-30 — 학생 활성화 읽기 조사
+공식main/Wiki·APP88/89·운영DB/API를대조. 개인알림RPC미설치404/공지3건200,과거backend e2b9b61 복원. 소비SQL검토안·격리권한/원복PASS,Flutter46PASS. 기존배지문서에DESIGNED/미구현과Owner소급요구기록. 운영쓰기/배포/지급/Provider0,실학생재현NT. [기존문서](notification-loading-fix-20261111.md).
