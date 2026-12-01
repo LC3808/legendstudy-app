@@ -333,3 +333,5 @@ PR #11(6544a14)은 Wiki Markdown·HTML 2파일만 변경했다. 동일 A~F 내�
 기존 [Neon HTML](student-activation-ui-20261130/badge-neon-concept.html)을 로컬 Chrome headless에서 실제 렌더링했다. A 등급5종, B 상태3종, C 진행률4종, D MY 컬렉션, E 라이트/다크, F 획득 연출, G 80/56/40/28px, H 플랫/Neon 비교를 각 PNG로 캡처해 Owner에게 제출했다. JavaScript 오류0, 390px viewport/document 폭 모두390(가로 넘침0). F 재생 후 최종 심볼 opacity=1, reduced-motion에서도 최종 심볼 opacity=1 확인. 작은 28px 심볼의 실제 앱 가독성 및 접근성 대비 전수 측정은 별도 검수 대상이다. Flutter·iOS·Android 실기기 NOT_TESTED.
 
 APP 코드·APP89·운영 DB·배지 지급·배포·스토어 제출 변경0. 공식 검사 결과는 구조/Git 정합성 범위이며 디자인 승인이나 제품 구현 완료를 뜻하지 않는다.
+
+Git 병합 SHA는 `51629f4aef17dec0a4de8eb8eb2ad6201ca9696d`이며 부모는 최신 main `a0ebf03`과 PR HEAD `6544a14`다. 원격 main 일치 및 `check_wiki_handoff.py --official` PASS 확인. 단 GitHub 이벤트상 PR은 병합 Push 전 2026-12-01 14:51:52 KST에 별도로 CLOSED됐고, API merged=false/merge_commit_sha=null이다. 재열기는 GitHub에서 거부됐다. 따라서 **Git 공식 main 통합 완료 / GitHub PR UI는 CLOSED(MERGED 아님)**으로 구분한다. CI 미구성을 PASS로 기록하지 않는다.
