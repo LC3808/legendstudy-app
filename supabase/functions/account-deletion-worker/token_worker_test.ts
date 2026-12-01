@@ -111,3 +111,22 @@ Deno.test("sink JSON serialization preserves legacy key order and strips interna
   assert(await deliverNotifications(f.p));
   assert(JSON.stringify(f.sent[0]) === JSON.stringify(legacy));
 });
+
+Deno.test("production v38 benefit diagnostic aggregates survive token ACK integration", async () => {
+  const { dispatch } = await import("./worker.ts");
+  const { BenefitFailure, RemoteFailure } = await import(
+    "./benefit-diagnostics.ts"
+  );
+  const p = {
+    rpc: async (name: string) =>
+      name === "account_benefit_candidates" ? ["synthetic"] : [],
+    checkpointManifest: async () => {},
+    claimVerifiedBenefit: async () => {
+      throw new BenefitFailure("CLAIM", new RemoteFailure(400, "23514"));
+    },
+  } as unknown as Ports;
+  const result = await dispatch(p);
+  assert(result.benefits.attempted === 1 && result.benefits.failed === 1);
+  assert(result.benefits.failures.CLAIM_HTTP_400_23514 === 1);
+  assert(result.notification_retryable === 0);
+});
