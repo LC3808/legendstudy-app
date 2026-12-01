@@ -156,7 +156,7 @@ MY 레이아웃은 기존 MY 카드 밀도(space16 가로/space8 세로)와 `LsC
 
 ## 배지 Neon Energy 시각 리스타일 — 2026-12-01 (OWNER 승인 대기)
 
-상태 **DESIGNED / OWNER 승인 대기**. Owner 디자인 방향(Future · Achievement · Neon Energy, 미래지향·차콜 메탈릭·외곽 네온)을 배지에 적용한 **시각 개선안**이다. 기존 Catalog 25·ID·등급·획득 조건·**등급별 프레임 형태·분류별 심볼·데이터 계약·BadgeView 구조**를 변경하지 않는다. 렌더만 교체(차콜 fill + 네온 stroke + glow filter). 전체 25개 적용 전 **대표 5개(등급별)**로 검수한다. 시각 레퍼런스: [Neon 콘셉트 HTML](student-activation-ui-20261130/badge-neon-concept.html).
+상태 **DESIGNED / OWNER_APPROVAL_PENDING / NOT_IMPLEMENTED**. Owner 디자인 방향(Future · Achievement · Neon Energy, 미래지향·차콜 메탈릭·외곽 네온)을 배지에 적용한 **시각 개선안**이다. 기존 Catalog 25·ID·등급·획득 조건·**등급별 프레임 형태·분류별 심볼·데이터 계약·BadgeView 구조**를 변경하지 않는다. 렌더만 교체(차콜 fill + 네온 stroke + glow filter). 전체 25개 적용 전 **대표 5개(등급별)**로 검수한다. 시각 레퍼런스: [Neon 콘셉트 HTML](student-activation-ui-20261130/badge-neon-concept.html).
 
 경계: Muselry 코드·자산·위키 미반입(디자인 방향만 차용, AGENTS §1 분리 유지), 테슬라 로고·고유 자산 비복제, 추가 API·유료 인프라 0, 평상시 지속 애니메이션 없음, APP89·운영 DB·지급·배포 변경 0.
 
@@ -322,3 +322,14 @@ UI는 projection 조회만, AI API 0, 알림 발송 0.
 ## 검증·한계
 
 이번 산출물은 UI/UX 설계 문서 + 시각 레퍼런스 HTML이다. Flutter 구현·단위 테스트·실기기 QA는 수행하지 않았다(NOT_IMPLEMENTED). HTML 레퍼런스는 브라우저 렌더 확인만 했고 Flutter 픽셀 일치를 보장하지 않는다. 운영 데이터·실계정·배지 지급·알림 발송은 0건.
+
+
+## 2026-12-01 PR #11 공식 통합 및 A~H 렌더 검수
+
+Owner의 PR 병합 승인은 디자인 최종 승인과 구분한다. Neon 상태는 **DESIGNED / OWNER_APPROVAL_PENDING / NOT_IMPLEMENTED**. Catalog 25개 전체 리스타일은 승인 전 진행하지 않는다.
+
+PR #11(6544a14)은 Wiki Markdown·HTML 2파일만 변경했다. 동일 A~F 내용은 main의 9757166에 선행 반영됐고 8790a70에서 G·H가 추가됐다. add/add 충돌은 최신 main HTML을 바이트 동일하게 유지하여 해결했다. 기존 9종 설계·통합센터·ACK 운영 패키지 및 다른 작업자의 변경을 보존했다. CI check 등록 0건으로 CI PASS가 아니라 NOT_CONFIGURED다.
+
+기존 [Neon HTML](student-activation-ui-20261130/badge-neon-concept.html)을 로컬 Chrome headless에서 실제 렌더링했다. A 등급5종, B 상태3종, C 진행률4종, D MY 컬렉션, E 라이트/다크, F 획득 연출, G 80/56/40/28px, H 플랫/Neon 비교를 각 PNG로 캡처해 Owner에게 제출했다. JavaScript 오류0, 390px viewport/document 폭 모두390(가로 넘침0). F 재생 후 최종 심볼 opacity=1, reduced-motion에서도 최종 심볼 opacity=1 확인. 작은 28px 심볼의 실제 앱 가독성 및 접근성 대비 전수 측정은 별도 검수 대상이다. Flutter·iOS·Android 실기기 NOT_TESTED.
+
+APP 코드·APP89·운영 DB·배지 지급·배포·스토어 제출 변경0. 공식 검사 결과는 구조/Git 정합성 범위이며 디자인 승인이나 제품 구현 완료를 뜻하지 않는다.

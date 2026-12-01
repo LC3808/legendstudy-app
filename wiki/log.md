@@ -6121,3 +6121,8 @@ Owner 한정승인으로 development/flutter 실체→FVM3.32 호환링크 전�
 
 ## 2026-11-30 — 학생 활성화 P0 ACK·비용 추가 진단
 운영read-only로ACK terminal guard23514/ERASED8 pending확인,격리합성재현PASS.11/29 edge36,254중ACK8,744·앱개인/공지224,월100만비중외삽안함.기존문서에Cloudflare관리재인증Owner단계·Registry12/19·23·25경보안기록. DB쓰기/배포/자동화/지급0. [상세](notification-loading-fix-20261111.md).
+
+
+## 2026-12-01 — PR #11 공식 Wiki 통합
+
+Owner 승인으로 PR #11 문서·HTML을 main에 통합. 선행 A~F 및 후속 G·H 보존, add/add 충돌은 최신 HTML 유지. A~H Chrome 렌더 캡처 제출, JS오류0·390px 넘침0. CI NOT_CONFIGURED. Neon DESIGNED/OWNER_APPROVAL_PENDING/NOT_IMPLEMENTED, Catalog25 전체 리스타일 미실행. [상세](student-activation-ui-20261130.md#2026-12-01-pr-11-공식-통합-및-ah-렌더-검수).

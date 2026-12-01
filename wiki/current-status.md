@@ -2,6 +2,10 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
+## 2026-12-01 Neon Badge PR #11
+
+[공식 통합·A~H 렌더 검수](student-activation-ui-20261130.md#2026-12-01-pr-11-공식-통합-및-ah-렌더-검수): 최신 G·H와 기존 설계 보존. DESIGNED / OWNER_APPROVAL_PENDING / NOT_IMPLEMENTED. HTML 렌더 오류0·390px 넘침0, 실기기 NOT_TESTED, CI NOT_CONFIGURED. Owner 디자인 승인 전 Catalog25 전체 리스타일 금지.
+
 ## 2026-12-01 알림 복구·A 전환 준비
 
 [B 조회복구 DONE·Owner14:21 KST 확인/A 최종실행원문](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지): B 객체/권한·개인RPC200·공지9개기존계약일치,Migration이력미등록 PARTIAL(재적용금지). A 실제대상Supabase Edge v38; Cloudflare403은별도. 운영진단보존후보710f400/Worker63PASS,SQL A01–18재사용. 운영DB/Worker/스케줄 변경0·승인대기. [Claude네온/센터](student-activation-ui-20261130.md)·APP89보존/PITRHOLD. 다음:B이력보완승인;A 유지보수창승인·원문순서적용후15분/1h/24h관측. 양OS전수·생성기능·비용절감 NOT_TESTED.
