@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "account_private.guard_request()": "ab2d5125e6490b20152eed688925903b",
+    "public.account_deletion_notifications(integer)": "7f4717b359a092095bd42fcd77bb45cd",
+    "public.account_deletion_notification_ack(uuid)": "ca61f5917678e879ab3eb53144a12263",
+    "public.account_deletion_notifications_v2(integer)": "49c18d14fd641ba6359c92ae906116d5",
+    "public.account_deletion_notification_ack_v2(uuid,uuid)": "641196d74a0d8847a93560138c1b3eef",
+    "account_private.notification_retry_v2(uuid,uuid,text)": "81a18e587eda199800623ceb76738395",
+    "account_private.notification_control_v2(boolean,text)": "7b79a453fb900d4d1ce181f0d62ee7ee",
+    "account_private.notification_event_v2(public.account_deletion_requests)": "b2e36ea45e30b9db62f5ad7386087cab"
+  },
+  "schema": "66c88fa3bbf7528363543c479e005b62"
+}

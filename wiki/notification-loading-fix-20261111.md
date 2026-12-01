@@ -238,3 +238,88 @@ needs_operator_review는 verify.sql의 SELECT 별칭일 뿐 알림/관리자 이
 A-4는 metadata를 남기고 A-2는 존재시 중단한다. **현재 패키지에는 기록 보존 재적용 절차가 구현되어 있지 않다.** 테이블 DROP이나 존재 guard 제거로 우회하지 않는다. 기존 원본 함수 해시·sidecar 정확 schema/제약/RLS/권한 확인 후 기존 metadata/ACK 상태를 보존하며 함수만 재설치하는 별도 reapply 경로가 필요하다. 토큰 수정안에서는 원복 전/중 in-flight 토큰 무효화·세대 관리와 성공 ACK 유지도 포함한다. 첫 적용 자체의 실행 오류는 아니지만 운영 복구 패키지 완결성의 차단 항목으로 분류한다.
 
 판정: A BLOCKED(수정 필요), 운영 적용0. 필수 선행은 token fencing 수정·추가 경계 검증, 소진 감시/안전 재처리 운영안, 기록 보존 재적용 검증. 자동 push/고급 대시보드·jitter는 후속 개선 가능. B와 배지·APP 배포 범위는 변경하지 않는다.
+
+
+## 2026-12-01 토큰 ACK 구현 및 독립 B 제출
+
+**A 코드·격리 계약 검증 DONE / 운영 적용·Worker 배포 APPROVAL_PENDING / 운영 효과 NOT_TESTED.** `f94150a`의 결함을 수정한 개발 소스는 `codex/ack-token-recovery-20261201` / **5f7dfa7**. 공식 main에는 검토용 SQL 후보·DB 테스트·이 문서만 선택 게시하고 Worker 제품 코드는 병합하지 않았다. 기존 Claude 설계·APP88·APP89 및 산출물 보존, DB/스케줄/배포/지급/Provider 변경0. 기존 11/30 A Migration은 계속 사용 금지이며 아래 token_v2만 신규 검토 대상이다.
+
+### 계약과 Worker 변경
+
+- `account_deletion_notifications_v2(p_limit default 5)`가 실제 claim마다 새 UUID token을 반환한다. request 행 잠금/SKIP LOCKED와 gate 공유 잠금으로 동시 claim/관리 전환을 조정한다. 동일 이벤트 재시도도 token이 바뀌며 최대8회/backoff 유지.
+- `account_deletion_notification_ack_v2(p_id,p_token)`는 gate·pending·token·현재 fingerprint 일치를 검사한다. 이전/잘못된 token·중복 ACK는 no-op. 현재 이벤트 canonical payload의 UTC fingerprint도 함께 확인한다.
+- legacy list는 `[]`, legacy ID-only ACK는 no-op. 구 Worker는 신 DB에서 전송/claim/시도 소진을 일으키지 않는다. 신 Worker가 구 DB를 만나면 v2 조회 실패를 기록 가능한 dispatch `notification_retryable=1`로 반환하고 legacy fallback 없이 기존 삭제/유지보수 흐름은 계속한다.
+- Worker는 v2 조회/ACK만 변경한다. sink에 보내는 필드는 기존 request_id/deadline/state/error_code로 한정하고 원래 key 순서를 유지한다. token/내부 부가필드는 전송하지 않는다. JSON bytes 순서까지 검증했다. sink 실패 시 ACK 없음, ACK 실패 시 즉시 반복하지 않고 다음 예약 claim으로 재처리한다.
+- terminal guard는 pending true→false **단독 변경**만 추가 허용한다. 기존 ID·상태·기한·신원 보호와 Auth 삭제에 따른 기존 subject 분리 예외 유지.
+
+[Worker 소스](https://github.com/LC3808/legendstudy-app/blob/5f7dfa7/supabase/functions/account-deletion-worker/worker.ts) · [토큰 전송 테스트](https://github.com/LC3808/legendstudy-app/blob/5f7dfa7/supabase/functions/account-deletion-worker/token_worker_test.ts).
+
+### Owner A 운영 패키지
+
+|단계|파일/의미|
+|---|---|
+|사전 확인|[preflight.sql](../supabase/candidates/account_notification_ack_recovery/token_v2/preflight.sql): 원본 함수/트리거·권한·pending·기존/new table 부재|
+|정지 상태 설치|[20261201042231 Migration](../supabase/candidates/account_notification_ack_recovery/token_v2/20261201042231_account_notification_token_recovery.sql): gate=false, 기존 pending 변경 없음|
+|배포 후 활성화|[activate.sql](../supabase/candidates/account_notification_ack_recovery/token_v2/activate.sql): 검증된 신 Worker 배포 확인 후 Owner만 실행|
+|조회·소진 확인|[verify.sql](../supabase/candidates/account_notification_ack_recovery/token_v2/verify.sql): gate/상태/감사집계 및 소진 request·cycle·token·cooldown|
+|개별 재처리|[retry-one.sql](../supabase/candidates/account_notification_ack_recovery/token_v2/retry-one.sql): Owner가 조회된 request/token과 비민감 원인근거를 입력; 기본 zero UUID는 변경0|
+|안전 원복|[rollback.sql](../supabase/candidates/account_notification_ack_recovery/token_v2/rollback.sql): 전달 정지·in-flight token 무효화, 기록/성공 ACK 보존|
+|보존 재적용|[reapply.sql](../supabase/candidates/account_notification_ack_recovery/token_v2/reapply.sql): 신 Worker 확인 뒤 기존 설치 재활성화, 테이블 재생성/횟수 초기화 없음|
+|drift 기준|[expected-manifest.json](../supabase/candidates/account_notification_ack_recovery/token_v2/expected-manifest.json): 함수 정의와 schema fingerprint|
+
+activate/retry/rollback/reapply는 함수 hash·table column/default/constraint·RLS·ACL 검사 후 실행하며 다르면 transaction 중단한다. **원복은 원래 결함 함수로 되돌리는 DDL 삭제가 아니라 비파괴적인 전달 중지**다. gate/sidecar/감사/수정 guard/legacy no-op 함수는 유지한다. 이 상태에서 구 Worker로 원복해도 알림 전송/시도 소진이 없다. 원래 ID-only ACK와 무제한 list를 되살리는 전면 원복은 제공하지 않는다. fresh Migration 재실행은 의도적으로 거절하며 재적용에는 reapply.sql을 사용한다.
+
+설치 baseline은 기존 11/30 A 미적용 상태다. 옛 notification_delivery가 이미 생겼거나 함수/권한이 달라졌다면 자동 업그레이드하지 않고 중단한다. 코드/SQL만으로 운영 배포 완료를 주장하지 않는다.
+
+### 전환 절차와 실패 경계
+
+**구 DB+구 Worker는 이미 알려진23514/반복전송 결함 상태**다. 새 패키지를 설치하기 전에는 이를 해결했다고 주장할 수 없다. 초기 전환 중 DB 적용 자체가 실패해도 종전 반복전송을 방치하지 않으려면 다음 짧은 유지보수 절차를 별도 승인받는다.
+
+1. Owner가 기존 `legendstudy_account_deletion_dispatch_worker` 스케줄·활성 상태와 배포 버전을 기록한다. 해당 dispatch cron을 잠시 정지하는 조치는 **별도 승인 후에만** 수행한다. 이는 알림뿐 아니라 삭제 dispatch도 멈추므로 짧은 유지보수 창으로 관리한다. 이번 작업에서는 실행0.
+2. 구 Worker 실행 중 요청의 종료를 실제 로그로 확인한다. 단순10초대기/cron HTTP 응답만으로 전체 dispatch 종료로 판단하지 않는다. 5분 내 종료·작업 진행이 안 되면 Owner에게 중단 원인과 삭제 처리 지연을 보고하며 무기한 무인 정지하지 않는다.
+3. 사전 SELECT 일치 시 새 Migration 적용(gate=false). 오류 시 전체 transaction rollback. 아직 변경이 없다면 구 DB/Worker의 알려진 결함도 그대로이므로 실패 복구 판단 없이 cron을 자동 재개하지 않는다.
+4. 개발소스5f7dfa7의 Worker만 기존 배포 절차로 배포하고 버전·진입점 확인. 실패하면 gate=false 유지, 정상적인 삭제 처리 재개를 위해 기존 Worker를 **신 DB**에 되돌릴 수 있다(legacy list []). 알림 pending은 보존되고 전달 시도는 소비되지 않는다.
+5. Worker 배포 성공/원복 선택 확인 후 cron을 원래 스케줄로 재개한다. gate=false에서 삭제/유지보수 흐름·알림0전송을 확인한다. 신 Worker가 확인된 경우에만 activate 실행.
+6. 기존8건은 다음 정상 claim→sink 성공→token ACK로 처리한다. 설치/검증 SQL이 강제 ACK하지 않는다. 5건씩이므로 최소2주기이며 실제 완료시각은 운영 로그로 확인한다.
+7. 이상 발생 시 rollback으로 먼저 전달을 정지한 뒤 Worker 원복 가능. reapply는 신 Worker 준비/manifest 일치/기존 기록 보존 확인 후 실행. 구 토큰은 재활성화 후에도 유효해지지 않는다.
+
+동일 이벤트의 sink 성공 후 ACK 실패/프로세스 중단은 **at-least-once 전달**이므로 같은 이벤트 재수신이 가능하다. exactly-once 외부 수신을 보장하지 않는다. token fencing으로 새 이벤트 오ACK를 막고, backoff/최대8회로 무한전송을 막는다. 전환 중 gate=false/legacy no-op은 전달 시도를 소비하지 않는다. 실제 cron 정지·배포·drain 시간 측정은 NOT_TESTED이며 mock/격리 결과와 구분한다.
+
+### 소진 점검 및 안전한 재처리
+
+초기에는 Owner의 명시적 수동 점검을 사용한다. activate 후15분/1시간, 첫24시간 매시간, 안정화 이후 매일 verify.sql 확인을 운영 체크리스트로 제안한다. 자동 관리자 경고·외부 push는 구현하지 않았다. 기존 관리자 체계에 연결 가능한 후보지만 별도 UI/경고 기능을 이번 복구에 추가하지 않는다. 추가 유료 인프라0.
+
+소진 행의 request_id+cycle+claim_token으로 사건을 식별한다. 마지막 시도 cooldown이 지난 뒤 수신영수증/실패원인 확인→원인 해결→해당 건의 expected token과 비민감 사유로 retry-one 실행. `true`는 새 cycle 1개, `false`는 변경0이므로 상태 재확인하며 무작정 반복하지 않는다. 함수는 pending/미ACK/attempts=8/동일 fingerprint/token/cooldown을 검증하고 행 잠금으로 관리자 중복 재처리를 차단한다. 이전시도8개와 retry 사유는 private 감사 이력에 보존, cycle 증가·새 token 생성, 실제 claim 때 token 재발급. 일반사용자·Worker·service_role은 제어/재처리/감사 조회 권한 없음. postgres SQL 운영자 전용이다.
+
+기존 데이터 보존7항: ①claim·ACK·retry 발생시각 분리 ②삭제 원본 사실 유지 ③시도/재처리 append 감사로 과거 소실 방지 ④기존 request/auth ID 변경 없음 ⑤수신 사건을 학생 행동·성과로 오인하지 않음 ⑥private 권한·원 요청 retention 종료 시 FK cascade 동반정리 ⑦pending/attempts는 파생 전달 상태, 원문 payload/토큰을 외부 로그로 확대하지 않음. 토큰은 private 감사에만 보관하며 원본 학생 답안·Credit·결제 변경0.
+
+### 검증 매트릭스
+
+|ID|격리/Mock 검증|결과|
+|---|---|---|
+|A01|정상 claim→token ACK|PASS|
+|A02|같은 token 중복 ACK·감사 중복 없음|PASS|
+|A03|잘못된 token|PASS(no-op)|
+|A04|E1 claim→E2 변경→E1 ACK|PASS(no-op)|
+|A05|E1→E2 변경→E2 claim→E1 ACK, legacy ACK|PASS(no-op)|
+|A06|E2 정상 ACK|PASS|
+|A07|같은 이벤트의 이전 재시도 token|PASS(no-op)|
+|A08|두 DB 세션 동시 claim|PASS(단일 claim)|
+|A09|수신 성공 뒤 ACK transaction 실패→재시도|PASS|
+|A10|Worker 중단 모델·대기 후 새 token|PASS|
+|A11|8회 소진·pending 유지·즉시 reset 차단|PASS|
+|A12|운영자 한 건 재처리·두 운영자 CAS|PASS(한 번만 true)|
+|A13|기존8회·재처리·후속 ACK 이력|PASS|
+|A14|terminal 상태·ID보호 관련 기존 필드 변경 차단|PASS(검사한 mutation 범위)|
+|A15|일반계정 차단·Worker/service_role 운영자기능 차단|PASS|
+|A16|원본DB 원본Worker baseline, 신규DB 구Worker/정지, 신규Worker 구DB 실패, DB mid-DDL 실패 atomic|PASS(계약); 실제 배포·스케줄 NOT_TESTED|
+|A17|전달 정지 원복·in-flight 무효화, B 설치/원복 독립|PASS|
+|A18|이력 보존 재적용·성공ACK 유지·ACL/schema drift 거절|PASS|
+
+추가: gate row 누락 시 fail-closed PASS. Worker 전체 **62 PASS / 0 FAIL**, `deno check .../index.ts` PASS. sink 네 필드·key 순서·내부 token 제거·수신 실패 시 미ACK 검증 PASS. [격리 재현 스크립트](../supabase/candidates/account_notification_ack_recovery/token_v2/test_contract.py)는 PostgreSQL17 로컬 소켓의 **새 빈 DB 전용**이며 baseline.fixture 후설치한다. 시간 경과는 합성 metadata로 모델링, 실제 8회 대기시간 실측이 아니다. 운영 학생/실기기·실제 sink/Worker 배포·운영 요청량 감소는 NOT_TESTED.
+
+### 독립 B 상태 및 관측
+
+Owner에게 기존 B-1~4 **SQL 원문을 변경 없이 먼저 제출**했다. [B package](../supabase/candidates/notification_consumer_recovery/20261130113342_personal_notification_consumer.sql)는 A 완료와 무관하게 Owner 적용 가능하다. 이번에 B 운영 SQL은 실행하지 않았으며 새 승인 전에 직접 적용하지 않는다. B 실행 결과 수신 후APP88/89 인증 RPC·0건·계정격리·공지 hash/조회 보존을 확인한다. 이번 A에 Flutter 변경/재빌드 없음; 이전47PASS를 최신 실기기 PASS로 확대하지 않는다.
+
+A 운영 활성화 이후15분/1h/24h 동일 경로 로그로 ACK23514,기존8건 pending/수신영수증,새 tokenACK 성공,claim/ops_record 요청량을 비교한다. 구 11/29 일별36,254/ACK8,744 기준과 다른 날짜·분모의 차이를 구분한다. 소비 B의404복구와 A의반복전송 감소는 독립 집계한다. 관측 전 비용절감 DONE 금지.

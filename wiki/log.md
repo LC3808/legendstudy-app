@@ -1,3 +1,7 @@
+## 2026-12-01 — ACK 토큰 수정·독립 B SQL 제출
+
+A01–18격리/Mock PASS, Worker62PASS/check PASS. 토큰fencing·sink계약보존·개별재처리/감사·정지원복/재적용. Worker는개발브랜치5f7dfa7, 공식main은후보SQL·검증·Wiki만. B 원문변경없이제출. 운영/배포/스케줄/지급0. [전환절차·한계](notification-loading-fix-20261111.md#2026-12-01-토큰-ack-구현-및-독립-b-제출).
+
 ## 2026-11-30 — ACK 최종 경계 검토: A 적용 HOLD
 
 새 claim 뒤 지연 ACK 결함 추가 격리 재현. 기존 검사 누락 정정, 토큰 fencing·소진 감시/재처리·기록 보존 재적용 필요. 운영 변경/배포0. [근거](notification-loading-fix-20261111.md#2026-11-30-a-최종-경계-검토--apply-hold).

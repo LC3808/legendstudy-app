@@ -228,3 +228,8 @@ PRIVACY_ANALYTICS_RETENTION_DESIGN remains separate and unimplemented.
 ## 2026-11-30 ACK 복구 구현 — 운영 승인 대기
 
 [독립 A 적용/검증/원복 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30)를 준비했다. terminal 사실을 보존하는 pending true→false 예외, 기존 list/ACK 계약의 claim·bounded retry, 비공개 전달 메타데이터를 격리 검증했다. 기존8건 sink 영수증 확인, 일괄 ACK/운영 쓰기 없음. 설치 후 list는 claim이므로 진단 호출 금지. 운영 적용·요청 감소는 APPROVAL_PENDING/NOT_TESTED.
+
+
+## 2026-12-01 토큰 ACK 후보 — 운영 미적용
+
+[새 패키지·전환 계약](notification-loading-fix-20261111.md#2026-12-01-토큰-ack-구현-및-독립-b-제출). 기존 11/30 ID-only 후보는 사용 금지. v2 claim token을 Worker가 ACK로 전달하고 sink에는 기존 payload만 전달한다. 기본정지 gate와 legacy no-op으로 버전 공존, 소진 건 Owner 개별재처리·감사, 이력 보존 정지원복/재적용. A01–18격리·Worker62PASS; 운영 전환/배포/스케줄 별도승인, 실제검증 NOT_TESTED.

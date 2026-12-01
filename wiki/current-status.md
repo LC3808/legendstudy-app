@@ -2,11 +2,9 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-## 2026-11-30 학생 활성화 P0 적용 준비
+## 2026-12-01 학생 활성화 P0 준비
 
-**A 적용 HOLD:** 새 claim 후 이전 p_id-only ACK가 새 이벤트를 완료시키는 결함을 추가 격리 시나리오에서 재현. [최종 경계 검토](notification-loading-fix-20261111.md#2026-11-30-a-최종-경계-검토--apply-hold). 기존 A 준비 완료 판정 철회. token fencing/Worker 연동·소진 감시/재처리·기록 보존 재적용 보완 필요. 운영 변경0. 아래 PASS는 기존 검사 범위만 의미한다.
-
-[Owner A/B 패키지](notification-loading-fix-20261111.md#p0-ab-owner-적용-패키지--2026-11-30): ACK terminal 보호·멱등성·8회 제한 재시도와 개인알림 소비 계약을 독립 구현/격리 검증 PASS. pending8건 모두 sink 영수증 대조, 일괄 ACK 없음. A/B 원복 독립·기록보존 PASS. Flutter47PASS/analyze PASS. 운영 설치 APPROVAL_PENDING·실제 APP88 복구/비용감소 NOT_TESTED. [배지 Catalog25/엔진](study-badge-system-v1-design.md) 설계 확장, 지급0. 통합센터·배지는 별도 신규릴리스(번호미정), APP88/89보존. DB쓰기/배포0. 다음:Owner 승인 후 A/B 개별 적용·15분/1h/24h 관측→센터 UI/배지조건 확정·dry-run. Claude [학생 활성화 UI/UX 설계](student-activation-ui-20261130.md) 완료(통합 알림센터·배지 디자인 시스템·Catalog25 화면·MY/상세/축하/홈·상태/접근성·Codex 명세 9종, [시각 레퍼런스 HTML](student-activation-ui-20261130/badge-design-system.html)); 정책·수치·색 변경0, Flutter 구현/QA NOT_IMPLEMENTED.
+[A 토큰 ACK 구현·B 독립 제출](notification-loading-fix-20261111.md#2026-12-01-토큰-ack-구현-및-독립-b-제출): 개발브랜치5f7dfa7, A01–18격리/Mock PASS·Worker62PASS/check PASS. legacy no-op·기본정지gate·8회소진개별재처리·감사보존·정지원복/재적용 구현. 옛11/30 A Migration 사용금지. **운영DB/Worker/스케줄 승인대기**, 실제전환/비용감소 NOT_TESTED. B 원문 제출/운영미적용, A와독립. [Claude UI](student-activation-ui-20261130.md)·[Catalog25](study-badge-system-v1-design.md)·APP88/89보존, 신규릴리스별도. 지급/배포0. 다음:Owner B 실행결과확인; A 유지보수창·Worker배포·활성화 승인 후15분/1h/24h관측.
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 

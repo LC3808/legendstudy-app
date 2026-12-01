@@ -1,0 +1,41 @@
+{
+  "date_kst": "2026-12-01",
+  "source_commit": "5f7dfa7",
+  "environment": "isolated PostgreSQL17 + Deno mocked Ports",
+  "cases": {
+    "A01": "PASS",
+    "A02": "PASS",
+    "A03": "PASS",
+    "A04": "PASS",
+    "A05": "PASS",
+    "A06": "PASS",
+    "A07": "PASS",
+    "A08": "PASS",
+    "A09": "PASS",
+    "A10": "PASS",
+    "A11": "PASS",
+    "A12": "PASS",
+    "A13": "PASS",
+    "A14": "PASS",
+    "A15": "PASS",
+    "A16": "PASS (contract; A16 physical deployment NOT_TESTED)",
+    "A17": "PASS",
+    "A18": "PASS"
+  },
+  "worker_tests": {
+    "pass": 62,
+    "fail": 0
+  },
+  "worker_typecheck": "PASS",
+  "production_applied": false,
+  "worker_deployed": false,
+  "schedule_changed": false,
+  "provider_calls": 0,
+  "app_artifacts_changed": false,
+  "limitations": [
+    "Real Worker deployment, cron pause/drain/resume, sink delivery and traffic reduction NOT_TESTED",
+    "Rollback parks transport; does not restore unsafe original ID-only functions",
+    "Manual exhausted-event checks; no automatic admin alert",
+    "At-least-once sink delivery; duplicate receipt after ACK failure remains possible"
+  ]
+}
