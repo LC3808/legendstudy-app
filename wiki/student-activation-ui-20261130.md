@@ -1,5 +1,7 @@
 # 학생 활성화 UI/UX — 통합 알림센터 · 배지 디자인 시스템, 2026-11-30
 
+> **2026-12-01 Owner 최종 구현 지시 우선:** 기존 선형 아이콘/Glow안은 DESIGN_REJECTED. ChatGPT 제공 Concept A — Precision Neon은 DESIGN_DIRECTION_APPROVED, 개별 25자산은 OWNER_REVIEW_PENDING. 본문 과거 프레임 형태·고유 심볼 원칙은 최신 원형 메달·숫자 중심 지시로 대체됐다. 학생 활성화 프로젝트 한정으로 ChatGPT=기획/아트 디렉션, Codex=자산·엔진·Native 구현, Claude=사용성·구현정합성·코드 검토. 프로젝트 전체 AGENTS 역할을 변경하는 결정은 아니다.
+
 상태 **DESIGNED(UI/UX 명세) / NOT_IMPLEMENTED**. Claude(UI/UX lead) 설계 산출물이며 운영 DB·배지 지급·소급 실행·빌드·배포·스토어 제출은 0건이다. 기존 Owner 확정 Catalog 25개·조건·등급·브랜드 토큰을 재사용하고 배지 정책을 임의로 변경하지 않는다. 신규 Catalog·배지 종류·색을 추가하지 않는다. APP88 및 기존 APP89 산출물은 보존하며, 통합센터·배지는 **별도 신규 릴리스**(버전/빌드 미정)다.
 
 근거·선행: [학습 배지 v1 설계](study-badge-system-v1-design.md) · [알림 로딩/통합 계획](notification-loading-fix-20261111.md#2026-11-30-학생-활성화-재진단--read-only--개선-승인-대기) · [공통 공지사항](notices-system.md) · [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md) · [디자인 시스템](design-system.md). 코드: `lib/core/theme/app_theme.dart`, `lib/features/notifications/*`, `lib/features/notices/notices.dart`, `lib/features/home/customization/home_registry.dart`.
@@ -351,3 +353,42 @@ PR #11(6544a14)은 Wiki Markdown·HTML 2파일만 변경했다. 동일 A~F 내�
 APP 코드·APP89·운영 DB·배지 지급·배포·스토어 제출 변경0. 공식 검사 결과는 구조/Git 정합성 범위이며 디자인 승인이나 제품 구현 완료를 뜻하지 않는다.
 
 Git 병합 SHA는 `51629f4aef17dec0a4de8eb8eb2ad6201ca9696d`이며 부모는 최신 main `a0ebf03`과 PR HEAD `6544a14`다. 원격 main 일치 및 `check_wiki_handoff.py --official` PASS 확인. 단 GitHub 이벤트상 PR은 병합 Push 전 2026-12-01 14:51:52 KST에 별도로 CLOSED됐고, API merged=false/merge_commit_sha=null이다. 재열기는 GitHub에서 거부됐다. 따라서 **Git 공식 main 통합 완료 / GitHub PR UI는 CLOSED(MERGED 아님)**으로 구분한다. CI 미구성을 PASS로 기록하지 않는다.
+
+
+## 2026-12-01 Precision Neon PHASE 1 실제 구현
+
+Owner가 우선 요청한 PHASE 1의 구현·검수 후보를 제출했다. 공식 main 4b6e8dd에서 분리한 `codex/student-activation-precision-neon` 개발 브랜치이며 APP88 소스 기준에 추가 위젯/검수만 구현했다. APP89 b894ffb 및 IPA/AAB/Archive는 변경하지 않았다. 향후 신규 릴리스 통합 시 APP89 포함 기능을 별도 대조해야 하며 현재 main 기반 샘플을 신규 출시 후보로 표시하지 않는다.
+
+### 실제 산출물
+
+- [기존 25개 검수판](student-activation-ui-20261130/badge-review-board.html)을 실제 Flutter PNG로 갱신. 각 번호/ID/이름/분류/등급/조건/원천/소급/미확정/구현/Owner 상태 제공. 별도 인수인계 문서 생성 없음.
+- [대표7개 Native 렌더](student-activation-ui-20261130/precision-neon-flutter/representatives.png), [동일 등급 상태·28/40/56/80px·라이트](student-activation-ui-20261130/precision-neon-flutter/states-and-sizes.png). 개별 512×512 투명 PNG50장+검수판2장. 25번은 양쪽 모두 HOLD로 표시하며 획득 가능 표현 금지.
+- [Owner 제공 Concept A 원본](student-activation-ui-20261130/precision-neon-reference/concept-a.png), [25개 방향 이미지](student-activation-ui-20261130/precision-neon-reference/catalog-direction.png)는 디자인 참고만. 숫자·등급·조건을 데이터로 수입하지 않음.
+- 개발 코드 `lib/features/badges/badge_catalog.dart`, `badge_view.dart`, `assets/badges/metadata/catalog-review-v1.json`, `test/badge_precision_neon_test.dart`. 기존 제품 진입점/라우터/pubspec/타이머/알림 API 변경0. Native Canvas·번들 Pretendard 재사용, 이미지 API/네트워크0.
+- 정적 PNG 방식과 비교해 숫자 정확성·동적 진행률·오프라인·용량을 위해 해상도 독립 Native Painter를 우선 구현했다. PNG는 동일 Flutter 위젯의 검수 출력이며 앱에 번들하지 않는다. 승인되면 같은 위젯을 실제 Native UI에서 사용 가능. **원화와 동등한 아트 품질 또는 최종 자산 승인으로 판정하지 않는다.** 필요시 승인된 고해상도 소재층으로 교체 가능한 후보이며 낮은 품질을 최종 완료 처리하지 않음.
+- 원형 메달, 다크 내부, 절제된 금속 테두리, 숫자 중심 표기. grade는색 외 하단 각인1~5/월계/왕관 및 Semantics 라벨로 구분. 1회900ms 점등·reduced-motion즉시완료·진행률clamp·NaN보호. 100%progress는earned로변환하지 않음. HOLD 우선.
+
+### Catalog 정합성 및 미확정 정책
+
+25/25 ID·명칭·등급·조건은 [공식 Catalog 표](study-badge-system-v1-design.md#초기-catalog-25개-후보)와 테스트로 일치. 누적10/30/50/100/300/500/1000시간, 일간1/3/5/8시간, 월간30/60/100시간. 이미지의750시간·일간2시간·월간일수·논술3회는 반영하지 않음. 공식 표의100시간은Gold,첫논술은Bronze,등급을이미지에맞춰변경하지않음.
+
+확정 원칙: 실제 학습 기반, 과거 유효 기록 소급 인정, 중복 방지·이력/시점 보존, 로그인/광고/합격예측 제외, essay_growth HOLD. 재승인 요청하지 않는다. 기존 공식 Wiki에 미확정으로 남은 아래 항목만 판단 필요:
+
+1. Catalog25 기재 이름·등급·수치 조건의 개별 최종 승인 상태. 현재값을 임의 변경하거나 승인됐다고 소급표시하지 않음.
+2. 연속일 각30분, 첫 유효 기록1초 후보. 일/월은KST시간 union 계약을 재사용하며기록의유효성·제외규칙승인필요.
+3. 최초1회 vs 일간/월간 반복 지급.
+4. 소급인정원칙은확정, 관리자/테스트/비정상기록 제외범위 미확정.
+5. 기록수정/삭제시회수·안내와조건version변경시기존획득보존처리.
+6. 실제completed·부모연결재첨삭조건최종승인. 성장판정근거는HOLD유지.
+
+### 검증 결과와 범위
+
+- Flutter3.47.6: 배지6검사 PASS. Catalog25, metadata매핑, HOLD강제, progress100%비승격, NaN, Semantics, 신규점등1회, reduced-motion, 25×5상태·28px·라이트/다크·2배텍스트, 실제PNG렌더. 초기테스트의Semantics해제시점/캡처runAsync 문제는테스트하네스에서수정후재실행완료.
+- 변경범위 analyze: No issues found. 기존알림·학습홈·MY 회귀36검사 PASS. 전체앱테스트/실기기/iOS·Android빌드 NOT_TESTED.
+- 검수HTML Chrome: 카드25/이미지52 정상로딩, JS오류0, 1100/390px가로넘침0.
+- 검수PNG9,808,902bytes(약9.36MiB)는Wiki전용,앱PNG추가0bytes. 실제APP패키지증가/AOT크기/기기GPU·배터리측정 NOT_TESTED. 작은28px 단위텍스트는 확대상세·접근성라벨이필요하며실기기가독성승인미완료.
+- PHASE1 코드/검수자료 IMPLEMENTED·TESTED, 개별디자인 OWNER_REVIEW_PENDING. 엔진/RPC/실제지급/소급dry-run/MY·홈진입/통합센터새UI는후속PHASE2~4 NOT_IMPLEMENTED. B소비복구는기존DONE을유지하며재적용/진단반복0. 이번운영DB조회·변경/ACK작업/배포/지급/스토어0.
+
+보존7질문은 기존 [배지 설계](study-badge-system-v1-design.md#저장-선택-전-일곱-보존-질문) 답변을 재사용했다. 이번 코드는 표시전용 정의와 위젯이고 학생 원본·집계·지급 저장소를 새로 선택하지 않는다. 실제생산backend 계약을검증했다고확대하지않는다.
+
+구현 Git: [`1587f3d`](https://github.com/LC3808/legendstudy-app/commit/1587f3d), `codex/student-activation-precision-neon` Push 완료. 공식 main에는 Wiki/검수자료만 선택 게시하고 제품 코드/APP89 릴리스는 통합하지 않았다. 재현: 해당 개발 브랜치에서 `./tool/flutterw test --no-pub test/badge_precision_neon_test.dart --dart-define=BADGE_RENDER_DIR=wiki/student-activation-ui-20261130/precision-neon-flutter`. [Catalog 메타데이터](https://github.com/LC3808/legendstudy-app/blob/1587f3d/assets/badges/metadata/catalog-review-v1.json).

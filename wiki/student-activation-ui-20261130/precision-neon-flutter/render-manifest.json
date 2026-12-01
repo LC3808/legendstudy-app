@@ -1,0 +1,267 @@
+{
+  "renderer": "Flutter 3.47.6 flutter_test engine",
+  "reviewOnly": true,
+  "productionBundlePngBytes": 0,
+  "images": [
+    {
+      "path": "precision-neon-flutter/earned/day_1.png",
+      "bytes": 186688,
+      "sha256": "e4cf006988a248ada4dc828c013262e3147baadb76e46ba4fb872a9036f28d9b"
+    },
+    {
+      "path": "precision-neon-flutter/earned/day_3.png",
+      "bytes": 192994,
+      "sha256": "eb94649ee331115bc8a70fbffda9b8aa556254bd9e2ef8d4f47123883c72975d"
+    },
+    {
+      "path": "precision-neon-flutter/earned/day_5.png",
+      "bytes": 197947,
+      "sha256": "49706bd992696eeab05cdf885147018d29c8aac85f2eb4c2d6254a3dd0566171"
+    },
+    {
+      "path": "precision-neon-flutter/earned/day_8.png",
+      "bytes": 199005,
+      "sha256": "d15b0783a883942d2ef9175649c3b7a2cbc9d8ef8cd084dae0ed27736bb6eb1f"
+    },
+    {
+      "path": "precision-neon-flutter/earned/essay_first.png",
+      "bytes": 192712,
+      "sha256": "064718af4de563f3b9e7a8e9d2822cdd36edc921dee3ad3ed68136ef1bdb0232"
+    },
+    {
+      "path": "precision-neon-flutter/earned/essay_growth.png",
+      "bytes": 151511,
+      "sha256": "d9b274dc5709fb72aa256b3f0a00493b8edb96037a8e7d8892483fa1b08948d1"
+    },
+    {
+      "path": "precision-neon-flutter/earned/essay_revision.png",
+      "bytes": 198835,
+      "sha256": "6a723b5380700cf5dc44a1ece2720d5f362f63d812cfe18866dd5183f2d4c031"
+    },
+    {
+      "path": "precision-neon-flutter/earned/month_100.png",
+      "bytes": 198063,
+      "sha256": "6fc004688460a0435d8b914644b3a10f131d123f767245c9925e7f51e73aea63"
+    },
+    {
+      "path": "precision-neon-flutter/earned/month_30.png",
+      "bytes": 193124,
+      "sha256": "4f80bbae555cf29109f59b455d906ce102df5eeb535c336b60bff66dd381dfe7"
+    },
+    {
+      "path": "precision-neon-flutter/earned/month_60.png",
+      "bytes": 199056,
+      "sha256": "8d3b51c2354ac53a0c62c4ac4f05cd131e439ed2d683fa4f3a5eb8c1a6555587"
+    },
+    {
+      "path": "precision-neon-flutter/earned/start_first.png",
+      "bytes": 189562,
+      "sha256": "79a51da93e5392c5524a8a522eab23f2e3503cc186aff2eed47b080d985d0b70"
+    },
+    {
+      "path": "precision-neon-flutter/earned/start_hour.png",
+      "bytes": 185342,
+      "sha256": "24c9eead15762f0b9213dee4a2eb3b39076d16c97edc1e0a88b363a22fcbe14e"
+    },
+    {
+      "path": "precision-neon-flutter/earned/streak_100.png",
+      "bytes": 197883,
+      "sha256": "3b7f6795dd0b296c0cf95a2e0f2c1433e7e199ed2a63f288be82152c1f0d2727"
+    },
+    {
+      "path": "precision-neon-flutter/earned/streak_14.png",
+      "bytes": 189269,
+      "sha256": "3b2c1f94c708870e401dac03fa31c3a517ef9a81f5c6bc8c80c5e8b6e5b841a2"
+    },
+    {
+      "path": "precision-neon-flutter/earned/streak_3.png",
+      "bytes": 187792,
+      "sha256": "741d2cdb80f9fbdab7d83aeda1d76206049208a3166ad9ed4ef69f8408c6541e"
+    },
+    {
+      "path": "precision-neon-flutter/earned/streak_30.png",
+      "bytes": 198783,
+      "sha256": "7765f7d8cce91758d0f57e28200fa4219e57244b54bdc47a89ac008b80e03325"
+    },
+    {
+      "path": "precision-neon-flutter/earned/streak_60.png",
+      "bytes": 199007,
+      "sha256": "8bc36e4bebb07f84ed30ca3d0303232e210cc2e5939bda651aee925c7f7a54f5"
+    },
+    {
+      "path": "precision-neon-flutter/earned/streak_7.png",
+      "bytes": 189220,
+      "sha256": "81f34b670e3c349e08c481e9ee0a44a0cf304ff33dec2042c12888a62651c751"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_10.png",
+      "bytes": 188118,
+      "sha256": "b50fea712e417a5aece46e4aea484b9aefb07f2a1fb7c49597a0c434bb3ad528"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_100.png",
+      "bytes": 198820,
+      "sha256": "b55006de40a8fed5c3c3d7b44276d9e2fabf90a18bb063b6f7799e783a7a7498"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_1000.png",
+      "bytes": 198894,
+      "sha256": "0943995fe7863c633f6a1449086d9ea731dce3f2b57fad1c2b2fcc83d7f4fd3a"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_30.png",
+      "bytes": 193774,
+      "sha256": "f01e9c9949bd7966838da446e09f67c11f29135bf90eed6b50e287c501c20d95"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_300.png",
+      "bytes": 200495,
+      "sha256": "ce06e5a09f20d4703140383fe4fcfc592133e5535d68de361443111159df74f1"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_50.png",
+      "bytes": 193202,
+      "sha256": "df966ea628ffb47051bd5884af30e6f8f64477e387f98229f5126a021e0ee5a3"
+    },
+    {
+      "path": "precision-neon-flutter/earned/total_500.png",
+      "bytes": 199832,
+      "sha256": "5c2bfa006c8c2d64ccb243b33abc3551f2c942d6a686bdf0694713ed66ed4f16"
+    },
+    {
+      "path": "precision-neon-flutter/locked/day_1.png",
+      "bytes": 145746,
+      "sha256": "c72db97796381b57f0f943bc024512b3da5e8cbe70327ee09e1b1baef3163764"
+    },
+    {
+      "path": "precision-neon-flutter/locked/day_3.png",
+      "bytes": 148327,
+      "sha256": "f82073305e35a946be525ba6755cd29dcde7e5566ffe1a8e852c7c49781c5508"
+    },
+    {
+      "path": "precision-neon-flutter/locked/day_5.png",
+      "bytes": 150800,
+      "sha256": "43f02ff2a8e286a7f81b48a2bfb16b546f332ff3961329b8807c89c78cacd668"
+    },
+    {
+      "path": "precision-neon-flutter/locked/day_8.png",
+      "bytes": 152136,
+      "sha256": "cf6f704e8adccf5351be9db14b07996a6479878a55214dc9aaaae6adcbd68c69"
+    },
+    {
+      "path": "precision-neon-flutter/locked/essay_first.png",
+      "bytes": 151486,
+      "sha256": "b80093a8f64f9a8461fe63db5bb22bbaead37aa95b4ef4554b869cec4cad49b1"
+    },
+    {
+      "path": "precision-neon-flutter/locked/essay_growth.png",
+      "bytes": 151511,
+      "sha256": "d9b274dc5709fb72aa256b3f0a00493b8edb96037a8e7d8892483fa1b08948d1"
+    },
+    {
+      "path": "precision-neon-flutter/locked/essay_revision.png",
+      "bytes": 153306,
+      "sha256": "5954a4e3ebea9e0bfe2ea8a5f2e5fa12da4908bfcb0e4dad44071f560f9c0e9b"
+    },
+    {
+      "path": "precision-neon-flutter/locked/month_100.png",
+      "bytes": 151771,
+      "sha256": "ec2d576141a8ce5c5ad36ada40ea27eb90f0a53cf5ada14cfeaf3dabc8543700"
+    },
+    {
+      "path": "precision-neon-flutter/locked/month_30.png",
+      "bytes": 148881,
+      "sha256": "8ca15b4c8886758e3a9feefe98d3049b2bc825946de5c6fee3fabb98fef367be"
+    },
+    {
+      "path": "precision-neon-flutter/locked/month_60.png",
+      "bytes": 152548,
+      "sha256": "2e330099db9331df117002efe71692376195ce8a4d0576202ef36ed90d21897c"
+    },
+    {
+      "path": "precision-neon-flutter/locked/start_first.png",
+      "bytes": 149140,
+      "sha256": "b929928a62869f6b5e90c328a0f239ec4aed0c4d3b22c077a1e016e77b6ea9fe"
+    },
+    {
+      "path": "precision-neon-flutter/locked/start_hour.png",
+      "bytes": 145106,
+      "sha256": "6509f7538761059b5501ca8943b453265031897eed2f532aa1ae1a224b19feef"
+    },
+    {
+      "path": "precision-neon-flutter/locked/streak_100.png",
+      "bytes": 150056,
+      "sha256": "efb8c54c7ce161ec9ec1f3740586dec11d450d9ea6581adcb6f602e74d03bfd7"
+    },
+    {
+      "path": "precision-neon-flutter/locked/streak_14.png",
+      "bytes": 145796,
+      "sha256": "168d4b9acde6f2d179a05d7d7f9890e01126a01c64de740a234ea24c05a58e0e"
+    },
+    {
+      "path": "precision-neon-flutter/locked/streak_3.png",
+      "bytes": 147132,
+      "sha256": "2a39f1c1640c798ee407e288c0722de2578ad30dc75d473fd0b8d23446adf5ef"
+    },
+    {
+      "path": "precision-neon-flutter/locked/streak_30.png",
+      "bytes": 152297,
+      "sha256": "67cf246c2bae66d06ffede6f91828fe6755a1bfe9d2119a6f26a3e9169332696"
+    },
+    {
+      "path": "precision-neon-flutter/locked/streak_60.png",
+      "bytes": 152644,
+      "sha256": "5f1f74d8638b2809f0099790166a3eb2ccec84874dc5e0500b555465174a0271"
+    },
+    {
+      "path": "precision-neon-flutter/locked/streak_7.png",
+      "bytes": 145695,
+      "sha256": "d869198a8d1ef61b1802d72c278a47da785b657d266b73e5f07b8aff421d89de"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_10.png",
+      "bytes": 147364,
+      "sha256": "0da02d47b7f2d77048edb2c24fb92406762b3951d701416307dc25f033311cc5"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_100.png",
+      "bytes": 152218,
+      "sha256": "abbc25706d5e2e5db4bc30e46e24375c7bfe3b31c1ae2df81274827077fc9fa2"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_1000.png",
+      "bytes": 150976,
+      "sha256": "5ce27f017c9043766c2b34cdfcfd846d7e66e6b377e9f2f508716bcfcc006fab"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_30.png",
+      "bytes": 149542,
+      "sha256": "b1dfd9f5b71a23307ab77f4178044c3bfdb2ac13ae531969d54542aed8a18059"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_300.png",
+      "bytes": 153798,
+      "sha256": "fe8969c4834dd743fa4d06364b0d60aa8545ea070489b1a8a8899d746a07e90a"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_50.png",
+      "bytes": 148907,
+      "sha256": "7e04ac355de57542b39271dc0462019c261a7a8fbec6ac30bf580478cc4f00b9"
+    },
+    {
+      "path": "precision-neon-flutter/locked/total_500.png",
+      "bytes": 153078,
+      "sha256": "83c9e35956d7d1c025f86373c53f9d7be53a5845e52ace8b11892de3e3dbbb83"
+    },
+    {
+      "path": "precision-neon-flutter/representatives.png",
+      "bytes": 707829,
+      "sha256": "9a79ef8f98572a164a1f1e04a33c9ab37ffc2f990b1739236a3f2de11c2425c0"
+    },
+    {
+      "path": "precision-neon-flutter/states-and-sizes.png",
+      "bytes": 530884,
+      "sha256": "bf38469c3e92c6c53b9ebc36b1b34a890794b0a7b6fd1705f86ecc6ed18d6a6c"
+    }
+  ]
+}
