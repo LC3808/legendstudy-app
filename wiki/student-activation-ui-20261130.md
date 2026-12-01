@@ -154,9 +154,19 @@ MY 레이아웃은 기존 MY 카드 밀도(space16 가로/space8 세로)와 `LsC
 
 ---
 
-## 배지 Neon Energy 시각 리스타일 — 2026-12-01 (OWNER 승인 대기)
+## 배지 Premium Neon 재설계 — 2026-12-01 (콘셉트 3종 · OWNER 승인 대기)
 
-상태 **DESIGNED / OWNER_APPROVAL_PENDING / NOT_IMPLEMENTED**. Owner 디자인 방향(Future · Achievement · Neon Energy, 미래지향·차콜 메탈릭·외곽 네온)을 배지에 적용한 **시각 개선안**이다. 기존 Catalog 25·ID·등급·획득 조건·**등급별 프레임 형태·분류별 심볼·데이터 계약·BadgeView 구조**를 변경하지 않는다. 렌더만 교체(차콜 fill + 네온 stroke + glow filter). 전체 25개 적용 전 **대표 5개(등급별)**로 검수한다. 시각 레퍼런스: [Neon 콘셉트 HTML](student-activation-ui-20261130/badge-neon-concept.html).
+> **2026-12-01 Owner 검수 결과: 아래 Neon Energy(선형 심볼+Glow) 및 25개 개별 심볼 디자인은 DESIGN_REJECTED.** 의미 전달 부족·발광 탁함·수집 욕구 부족. 전면 재설계로 **숫자 중심(30 DAYS·100 HOURS) + 프리미엄 금속 + 정밀 LED 네온**을 채택하고, 대표 배지로 **콘셉트 3종(A Precision Neon / B Black Titanium / C Future Collectible)**을 먼저 검수한다(STEP 1). 상태 **DESIGNED / OWNER_APPROVAL_PENDING**. 시각: [Premium 콘셉트 HTML](student-activation-ui-20261130/badge-premium-concepts.html).
+>
+> **제작 한계(정직 보고)**: 이 세션에 이미지 생성 AI 도구가 없어 AI 래스터 아트는 불가. 위 콘셉트는 고급 SVG/CSS 렌더(다층 LED·금속 그라데이션·숫자 타이포)이며 사진형 이미지로 포장하지 않는다. Owner가 포토리얼 자산을 원하면 별도 이미지 생성 도구 필요.
+>
+> 기존 Catalog·ID·등급·조건·정책·소급·HOLD는 변경 0. 숫자 중심이라 "모든 배지 고유 추상 심볼" 원칙은 폐기하고, 숫자화 불가 성취(첫걸음·논술)만 직관적 심볼. 승인 후 STEP 2~ 진행(대표 확장→25 전체→구현). APP89·운영 DB·지급·배포 0.
+>
+> 아래 Neon Energy / 개별 심볼 절은 **반려된 이전 방향의 기록**으로 보존한다.
+
+### [REJECTED] Neon Energy 시각 리스타일 — 2026-12-01
+
+상태 **DESIGN_REJECTED**(2026-12-01 Owner). Owner 디자인 방향(Future · Achievement · Neon Energy, 미래지향·차콜 메탈릭·외곽 네온)을 배지에 적용한 **시각 개선안**이었다. 기존 Catalog 25·ID·등급·획득 조건·**등급별 프레임 형태·분류별 심볼·데이터 계약·BadgeView 구조**를 변경하지 않는다. 렌더만 교체(차콜 fill + 네온 stroke + glow filter). 전체 25개 적용 전 **대표 5개(등급별)**로 검수한다. 시각 레퍼런스: [Neon 콘셉트 HTML](student-activation-ui-20261130/badge-neon-concept.html).
 
 경계: Muselry 코드·자산·위키 미반입(디자인 방향만 차용, AGENTS §1 분리 유지), 테슬라 로고·고유 자산 비복제, 추가 API·유료 인프라 0, 평상시 지속 애니메이션 없음, APP89·운영 DB·지급·배포 변경 0.
 
@@ -188,7 +198,7 @@ MY 레이아웃은 기존 MY 카드 밀도(space16 가로/space8 세로)와 `LsC
 
 A 등급별 대표 5개 · B 미획득/진행중/획득 · C 진행률 25/50/75/100% · D MY 컬렉션 적용 · E 라이트/다크 · F 획득 애니메이션 콘셉트를 [Neon 콘셉트 HTML](student-activation-ui-20261130/badge-neon-concept.html)로 제시. **Owner 디자인 승인 후** Catalog 25개 전체에 적용하고 기존 [배지 디자인 시스템 HTML](student-activation-ui-20261130/badge-design-system.html)을 네온 버전으로 확장한다. 승인 전에는 기존 플랫 금속 버전과 네온 버전을 병존 기록한다.
 
-### Catalog 25 개별 디자인 검수판 — 2026-12-01
+### [REJECTED] Catalog 25 개별 디자인 검수판 — 2026-12-01
 
 Owner가 배지 25개 **각각**의 명칭·조건·등급·디자인을 번호로 검토·지시할 수 있도록 개별 디자인 초안을 제작했다. 각 배지는 의미별 **고유 심볼**(동일 심볼 색만 변경 지양) + 등급별 네온 프레임, 획득(네온 ON)/미획득(네온 OFF) 쌍으로 제시한다. 기존 Catalog·ID·등급·조건·정책은 변경 0. 상태 **DESIGN 초안 / OWNER 검수 대기**(최종 확정 아님).
 

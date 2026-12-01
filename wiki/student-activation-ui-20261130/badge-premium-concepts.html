@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegendStudy — Premium Neon Achievement Collection · 콘셉트 3종 (2026-12-01)</title>
+<style>
+  :root{--page:#F4F6F8;--surface:#FFFFFF;--navy:#1B2A4A;--t2:#5B6472;--t3:#8A93A3;
+    --brand:#FFA300;--brandInk:#A94B00;--cardBorder:#E6E9EE;--majorBorder:#C4CCD7;--radius:14px;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 18px 90px;}
+  header.top{padding:22px;background:var(--surface);border:1px solid var(--majorBorder);border-radius:var(--radius);box-shadow:0 2px 4px #0D1B2A0D;margin-bottom:20px;}
+  header.top h1{font-size:21px;margin:0 0 6px;font-weight:800;}
+  header.top p{margin:4px 0;color:var(--t2);font-size:13px;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#FFF3DC;color:var(--brandInk);margin-right:6px;}
+  .tag.warn{background:#FDECEC;color:#B42332;}.tag.ok{background:#E7F5EE;color:#1F9D57;}.tag.rej{background:#F3E8E8;color:#8A2B2B;}
+  .limit{background:#FFF7E8;border:1px solid #F0D79A;border-radius:10px;padding:11px 13px;font-size:12.5px;color:#6A4E12;margin-top:12px;}
+  section{background:var(--surface);border:1px solid var(--majorBorder);border-radius:var(--radius);box-shadow:0 2px 4px #0D1B2A0D;padding:20px;margin-bottom:20px;}
+  h2{font-size:18px;font-weight:800;margin:0 0 3px;}
+  h2 .n{color:var(--brandInk);font-size:12.5px;font-weight:700;margin-right:8px;}
+  .sub{color:var(--t2);font-size:13px;margin:0 0 16px;}
+  h3{font-size:15px;font-weight:800;margin:20px 0 10px;}
+  .stage{background:radial-gradient(130% 120% at 50% 0%,#12161F 0%,#07090D 72%);border-radius:16px;padding:20px 14px;border:1px solid #1A212C;}
+  .stage.light{background:linear-gradient(180deg,#FBFCFE,#E9EDF1);border:1px solid var(--cardBorder);}
+  .grid{display:grid;gap:18px;}
+  .cc{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;}
+  .cc .nm{font-size:11px;color:#C7D2DF;}.stage.light .cc .nm{color:var(--t2);}
+  .cc .no{font-size:10px;font-weight:800;color:var(--brand);}
+  .clabel{font-size:12px;font-weight:800;color:#EAF0F8;letter-spacing:.5px;}
+  .clabel small{display:block;font-weight:600;color:#8CA0B8;font-size:10.5px;letter-spacing:0;margin-top:2px;}
+  .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-start;}
+  .concepthdr{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;}
+  .concepthdr b{font-size:16px;}.concepthdr span{font-size:12px;color:var(--t2);}
+  .note{font-size:12.5px;color:var(--t2);background:var(--page);border:1px solid var(--cardBorder);border-radius:10px;padding:10px 12px;margin:12px 0 0;}
+  .bignum{font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-0.04em;}
+  .unit{font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:0.22em;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}@media(max-width:620px){.two{grid-template-columns:1fr}}
+  .modecap{font-size:12px;color:var(--t2);text-align:center;margin-top:8px;}
+  .phone{width:300px;border:1px solid var(--majorBorder);border-radius:26px;overflow:hidden;background:var(--page);box-shadow:0 6px 18px #1B2A4A14;margin:0 auto;}
+  .phone .bar{height:34px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--t3);border-bottom:1px solid #EDF0F3;}
+  .phone .screen{padding:12px;}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--cardBorder);border-radius:12px;overflow:hidden;max-width:520px;margin:0 auto;}
+  .cmp .h{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 8px;}
+  .cmp .h.old{background:#FBFCFE;}.cmp .h.new{background:radial-gradient(120% 120% at 50% 0%,#12161F,#07090D);}
+  .cmp .h .l{font-size:10.5px;color:var(--t3);}.cmp .h.new .l{color:#8CA0B8;}
+  footer{color:var(--t3);font-size:12px;text-align:center;margin-top:26px;}
+  .u{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .u .cap{font-size:11px;color:#9FB1C6;}.stage.light .u .cap{color:var(--t2);}
+</style>
+</head>
+<body>
+<!-- shared defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="blurBig" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter>
+  <filter id="blurMed" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>
+  <filter id="blurSm" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.7"/></filter>
+</defs></svg>
+
+<div class="wrap">
+<header class="top">
+  <h1>Premium Neon Achievement Collection — 대표 배지 콘셉트 3종</h1>
+  <p><span class="tag rej">기존 디자인 DESIGN_REJECTED</span><span class="tag">신규 DESIGNED / OWNER_APPROVAL_PENDING</span></p>
+  <p>Owner 검수 결과 기존(선형 심볼+Glow) 디자인을 폐기하고, <b>숫자 중심 · 프리미엄 금속 · 정밀 LED 네온</b>으로 전면 재설계했습니다. 테슬라 조명 디자인의 <b>철학·표현 방식만</b> 차용하며 로고·고유 자산은 복제하지 않고, Muselry 코드·자산은 반입하지 않습니다. 기존 Catalog·ID·등급·조건·정책은 변경하지 않았습니다.</p>
+  <div class="limit"><b>제작 방식 — 정직한 한계 보고.</b> 이 세션에는 <b>이미지 생성 AI 도구가 없습니다</b>(DALL·E류 미제공). 따라서 AI 생성 래스터 아트는 만들 수 없습니다. 아래는 <b>고급 SVG/CSS 렌더</b>로, 다층 LED(코어+글로우+halo) · 금속 그라데이션·베벨 · 숫자 타이포를 사용해 "선형 아이콘+단일 Glow"와 질적으로 다른 방향을 제시합니다. 이를 고품질 사진형 이미지로 포장하지 않습니다. Owner가 AI 생성/포토리얼 자산을 원하시면 별도 이미지 생성 도구가 필요하며, 승인된 콘셉트를 그 입력(아트 디렉션)으로 전달할 수 있습니다.</div>
+</header>
+
+<section>
+  <h2><span class="n">A</span>콘셉트 3종 비교 (동일 대표 배지)</h2>
+  <p class="sub">같은 배지(30 DAYS · 100 HOURS · 첫걸음)를 세 콘셉트로 렌더해 방향 차이를 직접 비교합니다. 색만 다른 동일 디자인이 아니라 프레임 구조·소재·발광·숫자 처리가 다릅니다.</p>
+  <div class="stage"><div id="compare"></div></div>
+  <div class="note">CONCEPT A <b>Precision Neon</b> — 얇고 정밀한 LED 링 + 미니멀 · CONCEPT B <b>Black Titanium</b> — 가공 금속 플레이트 + 각인 숫자 + 인셋 네온 · CONCEPT C <b>Future Collectible</b> — 이중 프레임 메달 + 등급 소재·발광 차별 + 엠블럼.</div>
+</section>
+
+<section>
+  <h2><span class="n">B·D·E</span>대표 배지 · 콘셉트별 전개 (숫자 시리즈 + 심볼)</h2>
+  <p class="sub">대표 성취 7종: 첫걸음 · 3/7/30 DAYS(연속) · 100/1000 HOURS(누적) · 첫 논술. 숫자 중심 + 심볼형(첫걸음·논술) 모두 검증. 수치는 기존 Catalog 조건 기준.</p>
+  <div id="concepts"></div>
+</section>
+
+<section>
+  <h2><span class="n">C</span>획득 상태 — 미획득 / 진행 중 / 획득 / 신규</h2>
+  <p class="sub">전원이 들어오는 듯한 차이. 미획득=네온 OFF·저채도, 진행 중=외곽 부분 점등+%, 획득=전체 점등, 신규=점등 연출(1회성).</p>
+  <div class="stage"><div class="row" id="states"></div></div>
+</section>
+
+<section>
+  <h2><span class="n">F·G</span>라이트 / 다크 모드</h2>
+  <p class="sub">배지는 동일한 다크 메달. 주변 배경만 테마에 맞춰 바뀝니다.</p>
+  <div class="two">
+    <div><div class="stage light"><div class="row" id="light"></div></div><div class="modecap">라이트 모드</div></div>
+    <div><div class="stage"><div class="row" id="dark"></div></div><div class="modecap">다크 모드</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">H·I</span>MY 컬렉션 적용 · 작은 크기 가독성</h2>
+  <div class="two">
+    <div><div class="phone"><div class="bar">MY · 배지함</div><div class="screen" id="myScreen"></div></div></div>
+    <div>
+      <h3 style="margin-top:0">작은 크기 (96/64/44/32px)</h3>
+      <div class="stage"><div class="row" id="small"></div></div>
+      <div class="note">숫자 중심이라 작은 크기에서도 "무엇을 달성했는지"가 바로 읽힙니다.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">J</span>기존(REJECTED) ↔ 신규 비교</h2>
+  <p class="sub">왼쪽 = 기존 선형 심볼+Glow(폐기) · 오른쪽 = 신규 숫자 중심 프리미엄 네온.</p>
+  <div class="cmp" id="oldnew"></div>
+  <div class="note">기존은 중앙 추상 심볼이라 의미 파악이 어렵고 발광이 탁했습니다. 신규는 숫자로 성취를 직접 전달하고 외곽 LED를 선명하게 분리했습니다.</div>
+</section>
+
+<section>
+  <h2><span class="n">▸</span>다음 단계</h2>
+  <div class="note" style="margin-top:0">STEP 1 콘셉트 3종(이 문서) → <b>STEP 2 Owner/ChatGPT 검수</b> → STEP 3 방향 선택 → STEP 4~5 대표 배지 확장·검수 → STEP 6 Catalog 25 전체 초안 → … Owner 승인 전 25개 전체 재제작·최종 확정·구현 없음. 운영 DB·지급·APP89·배포 0.</div>
+</section>
+
+<footer>LegendStudy · Claude(UI/UX lead) · Premium Neon Achievement Collection 콘셉트 · 2026-12-01 · SVG/CSS 렌더(비 AI) · OWNER_APPROVAL_PENDING</footer>
+</div>
+
+<script>
+const G={
+  bronze:{m:['#6E5636','#241A10'],n:'#E8A85E',c:'#FFE6C2',label:'Bronze',mat:'다크 브론즈'},
+  silver:{m:['#8893A2','#2C333C'],n:'#CFE6FF',c:'#FFFFFF',label:'Silver',mat:'티타늄'},
+  gold:{m:['#5E4E26','#1C160C'],n:'#FFC24A',c:'#FFECB3',label:'Gold',mat:'블랙+골드'},
+  platinum:{m:['#5A6670','#1E242A'],n:'#7FE9F2',c:'#DCFBFF',label:'Platinum',mat:'다크 크롬'},
+  legend:{m:['#32353D','#0A0C10'],n:'#FFA300',n2:'#FFD36B',c:'#FFE6BE',label:'Legend',mat:'블랙 티타늄'}
+};
+let _k=0;const uid=()=>'k'+(_k++);
+// path helpers (viewBox 0 0 120 120, center 60,60)
+function pCircle(r){return `M ${60-r} 60 a ${r} ${r} 0 1 0 ${2*r} 0 a ${r} ${r} 0 1 0 ${-2*r} 0 Z`;}
+function pRound(x,y,w,h,r){return `M ${x+r} ${y} h ${w-2*r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h-2*r} a ${r} ${r} 0 0 1 ${-r} ${r} h ${-(w-2*r)} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h-2*r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;}
+function pOct(R){let p='';for(let k=0;k<8;k++){const a=Math.PI/4*k-Math.PI/8;p+=(k?'L':'M')+(60+R*Math.cos(a)).toFixed(1)+' '+(60+R*Math.sin(a)).toFixed(1)+' ';}return p+'Z';}
+
+// layered LED neon on a path
+function neon(d,g,{on=true,dash=null,dual=false,w=1}={}){
+  if(!on) return `<path d="${d}" fill="none" stroke="#3A414C" stroke-width="${2.2*w}" opacity="0.8"/>`;
+  const da = dash!=null? `pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100*(1-dash)).toFixed(1)}" stroke-linecap="round"`:'';
+  return `${dual?`<path d="${d}" fill="none" stroke="${g.n2}" stroke-width="${10*w}" opacity="0.16" filter="url(#blurBig)"/>`:''}
+    <path d="${d}" fill="none" stroke="${g.n}" stroke-width="${6.5*w}" opacity="0.30" filter="url(#blurBig)" ${da}/>
+    <path d="${d}" fill="none" stroke="${g.n}" stroke-width="${3.2*w}" opacity="0.9" filter="url(#blurMed)" ${da}/>
+    <path d="${d}" fill="none" stroke="${g.c}" stroke-width="${1.3*w}" opacity="1" filter="url(#blurSm)" ${da}/>
+    <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${0.5*w}" opacity="0.85" ${da}/>`;
+}
+// metal medallion (rim + dark interior) for a given outer path + inner path
+function medallion(outerD,innerD,g,id){
+  return `
+    <linearGradient id="mg${id}" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="${g.m[0]}"/><stop offset="0.5" stop-color="${g.m[1]}"/><stop offset="1" stop-color="${g.m[0]}"/></linearGradient>
+    <radialGradient id="ig${id}" cx="0.5" cy="0.34" r="0.8">
+      <stop offset="0" stop-color="#20252E"/><stop offset="0.6" stop-color="#12161D"/><stop offset="1" stop-color="#090B0F"/></radialGradient>`;
+}
+function metalBody(outerD,innerD,id){
+  return `<path d="${outerD}" fill="url(#mg${id})" stroke="#00000055" stroke-width="1"/>
+    <path d="${outerD}" fill="none" stroke="#FFFFFF" stroke-width="0.8" opacity="0.14"/>
+    <path d="${innerD}" fill="url(#ig${id})" stroke="#000000" stroke-width="1" opacity="0.6"/>`;
+}
+// number / symbol center
+function centerNumber(big,unit,g,{neonNum=false,emboss=false,bright=false,dim=false}){
+  const len=(''+big).length;
+  const fs = len>=4?30: len==3?40: big.length>3?26:50;
+  const col = dim? '#5B6676' : (bright? g.c : '#E9F0F8');
+  if(neonNum){
+    return `<text x="60" y="64" text-anchor="middle" class="bignum" font-size="${fs}"
+       fill="#0D1116" stroke="${dim?'#4A5560':g.n}" stroke-width="1.1" style="filter:${dim?'none':'drop-shadow(0 0 3px '+g.n+'88)'}">${big}</text>
+      <text x="60" y="82" text-anchor="middle" class="unit" font-size="11" fill="${dim?'#4A5560':g.n}" opacity="0.95">${unit||''}</text>`;
+  }
+  if(emboss){
+    return `<text x="60" y="65.5" text-anchor="middle" class="bignum" font-size="${fs}" fill="#000000" opacity="0.55">${big}</text>
+      <text x="60" y="63.5" text-anchor="middle" class="bignum" font-size="${fs}" fill="#FFFFFF" opacity="0.10">${big}</text>
+      <text x="60" y="64" text-anchor="middle" class="bignum" font-size="${fs}" fill="url(#numMetal)">${big}</text>
+      <text x="60" y="82" text-anchor="middle" class="unit" font-size="11" fill="#AEB7C2">${unit||''}</text>`;
+  }
+  return `<text x="60" y="64" text-anchor="middle" class="bignum" font-size="${fs}" fill="${col}">${big}</text>
+    <text x="60" y="82" text-anchor="middle" class="unit" font-size="11" fill="${dim?'#4A5560':g.n}">${unit||''}</text>`;
+}
+const SYMG={
+  step:`<path d="M46 70 h9 v-9 h9 v-9 h9" fill="none"/><circle cx="46" cy="70" r="2.6"/>`,
+  pen:`<path d="M60 40 L70 58 L60 64 L50 58 Z"/><line x1="60" y1="58" x2="60" y2="64"/>`
+};
+function centerSymbol(sym,label,g,{dim=false}){
+  const col=dim?'#5B6676':g.c;
+  return `<g transform="translate(0,-4)" fill="none" stroke="${col}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" style="filter:${dim?'none':'drop-shadow(0 0 2px '+g.n+'66)'}">${SYMG[sym]}</g>
+    <text x="60" y="86" text-anchor="middle" class="unit" font-size="10.5" fill="${dim?'#4A5560':g.n}">${label}</text>`;
+}
+
+function render(concept,rep,{size=150,state='earned'}={}){
+  const g=G[rep.grade];const id=uid();const on=state==='earned'||state==='progress'||state==='new';
+  const dim=state==='locked';const dash=state==='progress'?0.62:null;const dual=rep.grade==='legend'&&on;
+  let outerD,innerD,neonD,ticks='',inner2='';
+  if(concept==='A'){ outerD=pCircle(52); innerD=pCircle(45); neonD=pCircle(52);
+    // precision tick marks
+    for(let k=0;k<12;k++){const a=Math.PI/6*k;const r1=46,r2=49;
+      ticks+=`<line x1="${(60+r1*Math.cos(a)).toFixed(1)}" y1="${(60+r1*Math.sin(a)).toFixed(1)}" x2="${(60+r2*Math.cos(a)).toFixed(1)}" y2="${(60+r2*Math.sin(a)).toFixed(1)}" stroke="${on?g.n:'#3A414C'}" stroke-width="1.4" opacity="${on?0.75:0.5}"/>`;}
+  } else if(concept==='B'){ outerD=pRound(10,10,100,100,26); innerD=pRound(20,20,80,80,18); neonD=pRound(18,18,84,84,20);
+  } else { outerD=pOct(54); innerD=pOct(44); neonD=pOct(54); inner2=neon(pOct(40),g,{on,dual:false,w:0.7});
+  }
+  const center = rep.k==='sym'
+    ? centerSymbol(rep.sym,rep.big,g,{dim})
+    : (concept==='A'? centerNumber(rep.big,rep.unit,g,{neonNum:true,dim})
+      : concept==='B'? centerNumber(rep.big,rep.unit,g,{emboss:true,dim})
+      : centerNumber(rep.big,rep.unit,g,{bright:true,dim}));
+  const emblem = (concept==='C'&&rep.grade==='legend'&&on)? `<path d="M52 40 L56 46 L60 39 L64 46 L68 40 L68 48 L52 48 Z" fill="${g.c}" opacity="0.9" transform="translate(0,-2)"/>`:'';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${concept} ${rep.name} ${g.label} ${dim?'미획득':'획득'}">
+    <defs>${medallion(outerD,innerD,g,id)}
+      <linearGradient id="numMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F5F9"/><stop offset="0.5" stop-color="#AEB8C5"/><stop offset="1" stop-color="#6E7886"/></linearGradient></defs>
+    ${metalBody(outerD,innerD,id)}
+    ${ticks}
+    ${neon(neonD,g,{on,dash,dual})}
+    ${inner2}
+    ${emblem}
+    ${center}
+    ${dim?`<g transform="translate(70,88)"><rect x="0" y="5" width="13" height="10" rx="2" fill="#4A5566"/><path d="M2.5 5 V3 a4 4 0 0 1 8 0 V5" fill="none" stroke="#4A5566" stroke-width="2"/></g>`:''}
+    ${state==='progress'?`<text x="60" y="100" text-anchor="middle" class="unit" font-size="9" fill="${g.n}">62%</text>`:''}
+  </svg>`;
+}
+
+// representative badges (기존 Catalog 조건 기준)
+const REP=[
+ {k:'sym',sym:'step',big:'START',grade:'bronze',name:'첫걸음',id:'start_first',no:1,cond:'첫 유효 완료 기록'},
+ {k:'num',big:'3',unit:'DAYS',grade:'bronze',name:'작심삼일 돌파',id:'streak_3',no:10,cond:'3일 연속'},
+ {k:'num',big:'7',unit:'DAYS',grade:'silver',name:'일주일의 약속',id:'streak_7',no:11,cond:'7일 연속'},
+ {k:'num',big:'30',unit:'DAYS',grade:'gold',name:'한 달의 성장',id:'streak_30',no:13,cond:'30일 연속'},
+ {k:'num',big:'100',unit:'HOURS',grade:'gold',name:'100시간의 기록',id:'total_100',no:6,cond:'누적 100시간'},
+ {k:'num',big:'1000',unit:'HOURS',grade:'legend',name:'레전드 스터디',id:'total_1000',no:9,cond:'누적 1,000시간'},
+ {k:'sym',sym:'pen',big:'ESSAY',grade:'bronze',name:'첫 논술 도전',id:'essay_first',no:23,cond:'첫 첨삭 완료'}
+];
+const CNAME={A:['CONCEPT A','Precision Neon'],B:['CONCEPT B','Black Titanium'],C:['CONCEPT C','Future Collectible']};
+
+// A: compare 3 concepts x 3 badges
+const cmpReps=[REP[3],REP[4],REP[0]]; // 30 DAYS, 1000H, 첫걸음
+let cmp=`<div class="grid" style="grid-template-columns:120px repeat(3,1fr);align-items:center">`;
+cmp+=`<div></div>`+cmpReps.map(r=>`<div class="cc"><div class="clabel" style="font-size:11px">${r.name}</div></div>`).join('');
+for(const c of ['A','B','C']){
+  cmp+=`<div class="clabel">${CNAME[c][0]}<small>${CNAME[c][1]}</small></div>`;
+  cmp+=cmpReps.map(r=>`<div class="cc">${render(c,r,{size:132})}</div>`).join('');
+}
+cmp+=`</div>`;
+document.getElementById('compare').innerHTML=cmp;
+
+// B/D/E: each concept x 7 reps
+let cs='';
+for(const c of ['A','B','C']){
+  cs+=`<div class="concepthdr"><b>${CNAME[c][0]} · ${CNAME[c][1]}</b><span>${c==='A'?'얇은 정밀 LED·미니멀':c==='B'?'가공 금속 플레이트·각인 숫자':'이중 프레임 메달·엠블럼'}</span></div>`;
+  cs+=`<div class="stage" style="margin-bottom:16px"><div class="row">`;
+  cs+=REP.map(r=>`<div class="cc">${render(c,r,{size:118})}<div class="no">${r.no}</div><div class="nm">${r.name}</div></div>`).join('');
+  cs+=`</div></div>`;
+}
+document.getElementById('concepts').innerHTML=cs;
+
+// C: states (Concept B, 30 DAYS)
+document.getElementById('states').innerHTML=[
+ ['locked','미획득'],['progress','진행 중'],['earned','획득'],['new','신규 획득']
+].map(([st,cap])=>`<div class="u">${render('B',REP[3],{size:120,state:st})}<div class="cap">${cap}</div></div>`).join('');
+
+// F/G light/dark (Concept C, 3 reps)
+const ld=[REP[2],REP[4],REP[5]].map(r=>`<div class="u">${render('C',r,{size:108})}<div class="cap">${r.name}</div></div>`).join('');
+document.getElementById('light').innerHTML=ld;
+document.getElementById('dark').innerHTML=ld;
+
+// H MY collection (Concept B)
+document.getElementById('myScreen').innerHTML=`
+  <div class="card" style="text-align:center;background:linear-gradient(180deg,#141A24,#0B0E15);border:1px solid #242E3C;border-radius:14px;padding:12px">
+    ${render('B',REP[4],{size:100})}
+    <div style="font-weight:800;font-size:13px;margin-top:4px;color:#EAF0F8">100시간의 기록</div>
+    <div style="font-size:11px;color:#8CA0B8">대표 배지 · Gold</div>
+  </div>
+  <div style="background:#fff;border:1px solid var(--majorBorder);border-radius:14px;padding:12px;margin-top:10px">
+    <div style="font-size:11.5px;color:var(--t2);margin-bottom:8px">누적 시간</div>
+    <div style="display:flex;gap:6px;justify-content:space-around;align-items:flex-end">
+      ${render('B',{k:'num',big:'10',unit:'H',grade:'bronze',name:'',no:3},{size:56})}
+      ${render('B',{k:'num',big:'50',unit:'H',grade:'silver',name:'',no:5},{size:56})}
+      ${render('B',REP[4],{size:56})}
+      ${render('B',{k:'num',big:'500',unit:'H',grade:'platinum',name:'',no:8},{size:56,state:'locked'})}
+      ${render('B',REP[5],{size:56,state:'locked'})}
+    </div>
+  </div>`;
+
+// I small sizes (Concept B, 30 DAYS)
+document.getElementById('small').innerHTML=[96,64,44,32].map(s=>
+  `<div class="u">${render('B',REP[3],{size:s})}<div class="cap">${s}px</div></div>`).join('');
+
+// J old vs new (flat symbol vs new number) — 30 DAYS
+function oldFlat(){ // previous style: flat gold shield + abstract calendar+flame, muted glow
+  return `<svg width="120" height="120" viewBox="-6 -6 112 112">
+    <defs><linearGradient id="of" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset="1" stop-color="#E0A128"/></linearGradient></defs>
+    <path d="M50 10 L86 24 V54 Q86 78 50 90 Q14 78 14 54 V24 Z" fill="url(#of)" stroke="#00000022" stroke-width="1.5" filter="url(#blurMed)" opacity="0.9"/>
+    <path d="M50 10 L86 24 V54 Q86 78 50 90 Q14 78 14 54 V24 Z" fill="url(#of)" stroke="#00000022" stroke-width="1.5"/>
+    <g fill="none" stroke="#fff" stroke-width="3"><rect x="31" y="38" width="38" height="30" rx="3"/><line x1="31" y1="47" x2="69" y2="47"/><path d="M50 52 C47 56 45 58 45 62 a5 5 0 0 0 10 0 c0-3-2-4-3-6 Z"/></g>
+  </svg>`;
+}
+document.getElementById('oldnew').innerHTML=`
+  <div class="h old">${oldFlat()}<div class="l">기존 · 선형 심볼+Glow (REJECTED)</div></div>
+  <div class="h new">${render('B',REP[3],{size:120})}<div class="l">신규 · 숫자 중심 프리미엄 네온</div></div>`;
+</script>
+</body>
+</html>
