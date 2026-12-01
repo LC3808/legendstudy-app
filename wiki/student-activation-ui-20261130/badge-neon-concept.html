@@ -62,6 +62,13 @@
   table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;}
   th,td{border:1px solid var(--cardBorder);padding:7px 9px;text-align:left;vertical-align:top;}
   th{background:var(--page);font-weight:700;}
+  .cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+  .cmpRow{border:1px solid var(--cardBorder);border-radius:12px;overflow:hidden;}
+  .cmpRow .gl{font-size:11.5px;font-weight:700;text-align:center;padding:6px;background:var(--page);border-bottom:1px solid var(--cardBorder);}
+  .cmpRow .pair{display:flex;}
+  .cmpRow .half{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;}
+  .cmpRow .half.flat{background:#FBFCFE;} .cmpRow .half.neon{background:radial-gradient(120% 120% at 50% 0%,#161D2A,#0C0F16);}
+  .cmpRow .lab{font-size:10.5px;color:var(--t3);} .cmpRow .half.neon .lab{color:#8CA0B8;}
   footer{color:var(--t3);font-size:12px;text-align:center;margin-top:26px;}
 </style>
 </head>
@@ -127,6 +134,22 @@
     <div style="text-align:center;margin-top:16px"><button class="btn" id="replay">다시 재생 ▸</button></div>
   </div>
   <div class="note">구현: Flutter는 CustomPainter + <code>Path.computeMetrics()</code>로 외곽 점등(dash), 발광은 <code>MaskFilter.blur</code>/그림자로 표현. 1회성 트리거(획득 확정 시)만 재생하고 idle 루프는 없음. 축하 바텀시트는 기존 비차단 1회 안내 계약을 그대로 사용.</div>
+</section>
+
+<!-- G -->
+<section>
+  <h2><span class="n">G</span>작은 아이콘 크기 가독성</h2>
+  <p class="sub">동일 배지를 80 / 56 / 40 / 28px로 축소. 외곽 네온은 작아지며 절제되고, 중앙 심볼은 작은 크기에서도 형태가 유지되는지 확인.</p>
+  <div class="stage"><div class="row" id="repG"></div></div>
+  <div class="note">앱 내 리스트·칩·축소 썸네일에서도 분류 심볼이 읽혀야 합니다. 작은 크기에서는 glow stdDeviation을 비례 축소해 번짐을 억제합니다.</div>
+</section>
+
+<!-- H -->
+<section>
+  <h2><span class="n">H</span>기존 디자인 ↔ Neon 디자인 비교</h2>
+  <p class="sub">왼쪽 = 기존 플랫 금속(현 <code>badge-design-system.html</code>) · 오른쪽 = Neon 리스타일. 프레임 형태·분류 심볼·등급 체계는 동일하며, 내부 질감과 외곽 처리만 달라집니다.</p>
+  <div class="cmp" id="repH"></div>
+  <div class="note">두 버전 모두 같은 파라메트릭 SVG·<code>BadgeView</code> 구조를 씁니다. Neon은 렌더 레이어만 교체(차콜 fill + 네온 stroke + glow). Owner가 방향을 고르면 해당 렌더로 25개를 일괄 생성합니다.</div>
 </section>
 
 <section>
@@ -267,6 +290,29 @@ document.getElementById('myScreen').innerHTML = `
 const eReps = ['silver','gold','legend'].map(k=>`<div class="u">${neonBadge('total',k,{size:104})}<div class="cap">${NEON[k].label}</div></div>`).join('');
 document.getElementById('repLight').innerHTML = eReps;
 document.getElementById('repDark').innerHTML = eReps;
+
+// G: small-size legibility (gold shield)
+document.getElementById('repG').innerHTML = [80,56,40,28].map(s=>
+  `<div class="u">${neonBadge('streak','gold',{size:s})}<div class="cap">${s}px</div></div>`).join('');
+
+// H: flat (existing) vs neon comparison
+const METAL={bronze:['#C98A5E','#9A5E39'],silver:['#C9D2DC','#8E9AAA'],gold:['#FFD66B','#E0A128'],
+  platinum:['#DDEAF2','#9FB8CC'],legend:['#FFB14E','#C0632B']};
+function flatBadge(cat,grade,size=86){
+  const id=uid();const path=framePath(grade);const m=METAL[grade];
+  const symFill=(cat==='start'||cat==='streak')?'#FFFFFF':'none';
+  return `<svg width="${size}" height="${size}" viewBox="-6 -6 112 112" role="img" aria-label="${CAT_LABEL[cat]} ${NEON[grade].label} 기존 배지">
+    <defs><linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${m[0]}"/><stop offset="1" stop-color="${m[1]}"/></linearGradient></defs>
+    <path d="${path}" fill="url(#f${id})" stroke="#00000022" stroke-width="1.5"/>
+    <g fill="${symFill}" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${SYMBOLS[cat]}</g>
+  </svg>`;
+}
+document.getElementById('repH').innerHTML = ['silver','gold','legend'].map(g=>
+  `<div class="cmpRow"><div class="gl">${NEON[g].label} · ${CAT_LABEL.total}</div><div class="pair">
+     <div class="half flat">${flatBadge('total',g,86)}<div class="lab">기존 플랫</div></div>
+     <div class="half neon">${neonBadge('total',g,{size:86})}<div class="lab">Neon</div></div>
+   </div></div>`).join('');
 
 // F: acquisition animation (one-shot)
 function animBadge(cat,grade,{size=130,legend=false}={}){
