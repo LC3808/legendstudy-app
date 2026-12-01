@@ -2,9 +2,9 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-## 2026-12-01 Neon Badge PR #11
+## 2026-12-01 Precision Neon PHASE 1
 
-[공식 통합·A~H 렌더 검수](student-activation-ui-20261130.md#2026-12-01-pr-11-공식-통합-및-ah-렌더-검수): 최신 G·H와 기존 설계 보존. DESIGNED / OWNER_APPROVAL_PENDING / NOT_IMPLEMENTED. HTML 렌더 오류0·390px 넘침0, 실기기 NOT_TESTED, CI NOT_CONFIGURED. Owner 디자인 승인 전 Catalog25 전체 리스타일 금지.
+[실제 Flutter 렌더·Catalog25 검수](student-activation-ui-20261130.md#2026-12-01-precision-neon-phase-1-실제-구현): 기존 선형안 DESIGN_REJECTED, Concept A DESIGN_DIRECTION_APPROVED. 개별자산 OWNER_REVIEW_PENDING. Native 후보·검수PNG52장, 배지6/기존회귀36 PASS·analyze무경고. 엔진/새센터UI 후속미구현, 실기기 NOT_TESTED. APP89/ACK/운영DB/지급/배포변경0.
 
 ## 2026-12-01 알림 복구·A 전환 준비
 

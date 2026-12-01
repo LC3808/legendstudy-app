@@ -154,3 +154,8 @@ APP88/기존89는보존. 통합센터/배지는별도신규릴리스이며버전
 ### Claude UI/UX 설계 산출물 — 2026-11-30
 
 위 25개 Catalog·조건·등급·원천·진행률 계약을 재사용하여 Claude가 배지 디자인 시스템과 화면 UI/UX를 설계했다. 등급=프레임 형태·분류=심볼 체계(색만 바꾸지 않음), 획득/미획득/진행/동기화대기/소급/정정/HOLD 상태, MY 컬렉션·상세·진행률·비차단 묶음 축하·홈 release-hold 카드, 접근성(색+형태+텍스트·44/48px·2×·스크린리더·reduce-motion)을 포함한다. 배지 정책·수치 조건·명칭·등급은 변경하지 않았고 운영 DB·지급·소급·배포·신규 Catalog는 0이다. [학생 활성화 UI/UX 명세](student-activation-ui-20261130.md) · [시각 레퍼런스 HTML](student-activation-ui-20261130/badge-design-system.html). DESIGNED / NOT_IMPLEMENTED, 최종 아트 자산 코드화·전송은 미수행.
+
+
+## 2026-12-01 PHASE 1 구현 및 최신 디자인 결정
+
+Owner는 Concept A Precision Neon 방향만 승인했고 기존 선형 아이콘안은 DESIGN_REJECTED다. 원형 메달·숫자 중심의 실제 Flutter BadgeView 후보와25개 검수판을 구현했다. Catalog ID/명칭/등급/조건은 위 표 그대로 유지. 배지 조건 미확정 항목을 자동 승인하지 않는다. 지급엔진/운영설치/소급지급은 아직 미실행. [실제 렌더·정책 판단 목록·검증](student-activation-ui-20261130.md#2026-12-01-precision-neon-phase-1-실제-구현). 개별 아트 승인과 방향 승인은 분리한다.
