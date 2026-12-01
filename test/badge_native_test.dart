@@ -267,6 +267,7 @@ void main() {
   }) async {
     await t.pumpWidget(
       ProviderScope(
+        key: ObjectKey(controller),
         overrides: [
           badgesReleaseProvider.overrideWithValue(release),
           badgeControllerProvider.overrideWith((ref) => controller),
@@ -440,18 +441,33 @@ void main() {
           ),
           c,
         );
-        await t.runAsync(() async {
-          final image =
-              await (key.currentContext!.findRenderObject()!
-                      as RenderRepaintBoundary)
-                  .toImage(pixelRatio: 2);
-          final data = await image.toByteData(format: ui.ImageByteFormat.png);
-          final dir = Directory('/private/tmp/activation-badge-ui-renders')
-            ..createSync(recursive: true);
-          File('${dir.path}/$screen.png')
-              .writeAsBytesSync(data!.buffer.asUint8List());
-          image.dispose();
-        });
+        Future<void> capture(String name) async {
+          await t.runAsync(() async {
+            final image =
+                await (key.currentContext!.findRenderObject()!
+                        as RenderRepaintBoundary)
+                    .toImage(pixelRatio: 2);
+            final data = await image.toByteData(format: ui.ImageByteFormat.png);
+            final dir = Directory('/private/tmp/activation-badge-ui-renders')
+              ..createSync(recursive: true);
+            File('${dir.path}/$name.png')
+                .writeAsBytesSync(data!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+
+        if (screen == 'celebration') {
+          expect(find.text('이전 학습 기록으로 배지 2개를 인정받았어요.'), findsOneWidget);
+          expect(find.byType(BadgeCelebrationBanner), findsOneWidget);
+          await capture(screen);
+          await t.tap(find.text('확인'));
+          await t.pumpAndSettle();
+          expect(find.byType(BadgeCelebrationBanner), findsNothing);
+          expect(c.feed!.celebrations, isEmpty);
+          await capture('celebration-acknowledged');
+        } else {
+          await capture(screen);
+        }
       }
     });
   }
