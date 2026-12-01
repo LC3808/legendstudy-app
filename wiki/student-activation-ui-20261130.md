@@ -188,6 +188,12 @@ MY 레이아웃은 기존 MY 카드 밀도(space16 가로/space8 세로)와 `LsC
 
 A 등급별 대표 5개 · B 미획득/진행중/획득 · C 진행률 25/50/75/100% · D MY 컬렉션 적용 · E 라이트/다크 · F 획득 애니메이션 콘셉트를 [Neon 콘셉트 HTML](student-activation-ui-20261130/badge-neon-concept.html)로 제시. **Owner 디자인 승인 후** Catalog 25개 전체에 적용하고 기존 [배지 디자인 시스템 HTML](student-activation-ui-20261130/badge-design-system.html)을 네온 버전으로 확장한다. 승인 전에는 기존 플랫 금속 버전과 네온 버전을 병존 기록한다.
 
+### Catalog 25 개별 디자인 검수판 — 2026-12-01
+
+Owner가 배지 25개 **각각**의 명칭·조건·등급·디자인을 번호로 검토·지시할 수 있도록 개별 디자인 초안을 제작했다. 각 배지는 의미별 **고유 심볼**(동일 심볼 색만 변경 지양) + 등급별 네온 프레임, 획득(네온 ON)/미획득(네온 OFF) 쌍으로 제시한다. 기존 Catalog·ID·등급·조건·정책은 변경 0. 상태 **DESIGN 초안 / OWNER 검수 대기**(최종 확정 아님).
+
+[Badge Design Review Board HTML](student-activation-ui-20261130/badge-review-board.html): B 전체 25개 컬렉션(번호별), A·E Catalog 번호·ID·명칭·카테고리·등급·조건·난이도·소급 표, C·D 카테고리별 검수 카드(획득/미획득·의도·심볼·프레임·네온·미확정·검수상태), F Owner 판단 미확정 사항. 번호(1~25)로 수정 지시 가능. `essay_growth`(25)는 HOLD.
+
 ## 정책 확정/미확정 정리 (재승인 불요 vs Owner 승인 대상)
 
 ### 이미 확정된 원칙 (재승인하지 않음)

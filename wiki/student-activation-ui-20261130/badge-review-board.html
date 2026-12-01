@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegendStudy Badge Design Review Board — Catalog 25 개별 검수 (2026-12-01)</title>
+<style>
+  :root{
+    --page:#F4F6F8;--surface:#FFFFFF;--brand:#FFA300;--brandInk:#A94B00;--navy:#1B2A4A;
+    --t2:#5B6472;--t3:#8A93A3;--cardBorder:#E6E9EE;--majorBorder:#C4CCD7;
+    --dark:#0C0F16;--darkT2:#9AA7B8;--radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 18px 90px;}
+  header.top{padding:22px;background:var(--surface);border:1px solid var(--majorBorder);border-radius:var(--radius);
+    box-shadow:0 2px 4px #0D1B2A0D;margin-bottom:20px;}
+  header.top h1{font-size:21px;margin:0 0 6px;font-weight:800;}
+  header.top p{margin:4px 0;color:var(--t2);font-size:13px;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#FFF3DC;color:var(--brandInk);margin-right:6px;}
+  .tag.warn{background:#FDECEC;color:#B42332;}.tag.ok{background:#E7F5EE;color:#1F9D57;}
+  section{background:var(--surface);border:1px solid var(--majorBorder);border-radius:var(--radius);
+    box-shadow:0 2px 4px #0D1B2A0D;padding:20px;margin-bottom:20px;}
+  h2{font-size:18px;font-weight:800;margin:0 0 3px;}
+  h2 .n{color:var(--brandInk);font-size:12.5px;font-weight:700;margin-right:8px;}
+  .sub{color:var(--t2);font-size:13px;margin:0 0 16px;}
+  h3{font-size:15px;font-weight:800;margin:24px 0 12px;padding-left:10px;border-left:3px solid var(--brand);}
+  .note{font-size:12.5px;color:var(--t2);background:var(--page);border:1px solid var(--cardBorder);border-radius:10px;padding:10px 12px;margin:12px 0 0;}
+  /* overview */
+  .ov{background:radial-gradient(130% 120% at 50% 0%,#161D2A,#0A0D13);border-radius:14px;padding:18px 12px;}
+  .ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;}
+  .ovc{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;}
+  .ovc .no{font-size:10px;font-weight:800;color:var(--brand);}
+  .ovc .nm{font-size:10.5px;color:#D6E0EC;line-height:1.25;}
+  .ovcat{font-size:11px;font-weight:700;color:#8CA0B8;margin:14px 0 6px;letter-spacing:.5px;}
+  /* review cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;}
+  .bc{border:1px solid var(--cardBorder);border-radius:14px;overflow:hidden;background:var(--surface);}
+  .bc .imgs{display:flex;background:radial-gradient(120% 120% at 50% 0%,#161D2A,#0B0E15);}
+  .bc .imghalf{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 6px 12px;}
+  .bc .imghalf .st{font-size:10px;font-weight:700;color:#8CA0B8;}
+  .bc .body{padding:13px 14px 15px;}
+  .bc .top{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .bc .num{font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:2px 8px;}
+  .bc .nm{font-size:15px;font-weight:800;}
+  .bc .idc{font-size:11px;color:var(--t3);font-family:ui-monospace,monospace;}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;margin:0 4px 4px 0;}
+  .g-bronze{background:#F3E6D8;color:#8A5A33}.g-silver{background:#E8EDF2;color:#5B6472}
+  .g-gold{background:#FFF0CC;color:#9A6B00}.g-platinum{background:#E2F2F7;color:#2E6E82}.g-legend{background:#FFE3BE;color:#B4560E}
+  .d0{background:#E7F5EE;color:#1F9D57}.d1{background:#E8F0FA;color:#2563A8}.d2{background:#FFF3DC;color:#A6700F}
+  .d3{background:#FDECE0;color:#B4560E}.d4{background:#FDECEC;color:#B42332}.dhold{background:#EEF0F3;color:#5B6472}
+  .bc dl{margin:8px 0 0;font-size:12px;display:grid;grid-template-columns:62px 1fr;gap:4px 8px;}
+  .bc dt{color:var(--t3);font-weight:600}.bc dd{margin:0;color:var(--navy)}
+  .bc .rev{margin-top:10px;font-size:11px;font-weight:700;color:var(--brandInk);background:#FFF3DC;border-radius:7px;padding:5px 9px;text-align:center;}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px;}
+  th,td{border:1px solid var(--cardBorder);padding:6px 8px;text-align:left;vertical-align:top;}
+  th{background:var(--page);font-weight:700;position:sticky;top:0;}
+  td.c{text-align:center;white-space:nowrap;}
+  .udl{font-size:12.5px;color:var(--t2);line-height:1.7;padding-left:18px;margin:0;}
+  footer{color:var(--t3);font-size:12px;text-align:center;margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Badge Design Review Board — Catalog 25 개별 검수</h1>
+  <p><span class="tag">DESIGN 초안 / 2026-12-01</span><span class="tag warn">OWNER 검수 대기</span><span class="tag ok">최종 확정 아님</span></p>
+  <p>Owner가 배지 <b>25개 각각</b>의 명칭·조건·등급·디자인을 번호로 검토·지시할 수 있도록 개별 디자인 초안을 Neon Energy 스타일로 제작했습니다. 각 배지는 <b>고유 심볼</b>(동일 심볼 색만 변경 지양) + 등급별 네온 프레임. 기존 Catalog·ID·등급·조건·정책은 변경하지 않았습니다.</p>
+  <p style="font-size:12px;color:var(--t3)">경계: 디자인 초안·검수용. 최종 자산 확정·배지 지급·Flutter 구현·일괄 지급·운영 DB·APP89·배포 0. 번호(①~㉕)로 수정 지시 가능.</p>
+</header>
+
+<!-- B: overview -->
+<section>
+  <h2><span class="n">B</span>25개 전체 디자인 (획득 상태 · 번호별)</h2>
+  <p class="sub">카테고리별 전체 컬렉션을 한눈에. 번호는 아래 검수 카드·표와 동일합니다.</p>
+  <div class="ov" id="overview"></div>
+</section>
+
+<!-- A+E: catalog table -->
+<section>
+  <h2><span class="n">A · E</span>Catalog 25 목록 · 조건 · 등급 표</h2>
+  <p class="sub">번호로 지시하세요. 명칭·조건·등급·난이도·소급은 Owner 승인 대기 후보이며 기존 확정 원칙과 구분됩니다.</p>
+  <div style="overflow:auto"><table id="catalog"></table></div>
+</section>
+
+<!-- C+D: per-category review cards -->
+<section>
+  <h2><span class="n">C · D</span>개별 배지 검수 카드 (카테고리별 · 획득/미획득)</h2>
+  <p class="sub">각 카드: 획득/미획득 디자인, 번호·ID·명칭·등급·조건·난이도·소급·디자인 의도·심볼·프레임·네온·미확정·검수 상태.</p>
+  <div id="board"></div>
+</section>
+
+<!-- F: undetermined -->
+<section>
+  <h2><span class="n">F</span>Owner 판단이 필요한 미확정 사항</h2>
+  <div class="note" style="margin-top:0"><b>이미 확정(재승인 불요)</b>: 실제 행동 기반·확인된 성장 분리, 로그인/광고/합격예측 배지 금지, 과거 기록 소급 인정·중복 방지·이력 보존, 기존 ID/명칭/분류/등급 체계·신규 Catalog 0.</div>
+  <ul class="udl" id="undetermined"></ul>
+</section>
+
+<footer>LegendStudy · Claude(UI/UX lead) · Badge Design Review Board · 2026-12-01 · DESIGN 초안 / Owner 검수 대기</footer>
+</div>
+
+<script>
+function framePath(grade){
+  switch(grade){
+    case 'bronze': return 'M50 10 a40 40 0 1 0 0.01 0 Z';
+    case 'silver': return 'M34 12 h32 a22 22 0 0 1 22 22 v32 a22 22 0 0 1 -22 22 h-32 a22 22 0 0 1 -22 -22 v-32 a22 22 0 0 1 22 -22 Z';
+    case 'gold': return 'M50 10 L86 24 V54 Q86 78 50 90 Q14 78 14 54 V24 Z';
+    case 'platinum': return 'M50 8 L85 29 V71 L50 92 L15 71 V29 Z';
+    case 'legend': {let p='';const o=42,i=30;for(let k=0;k<16;k++){const a=Math.PI/8*k-Math.PI/2;const r=k%2?i:o;p+=(k?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+' ';}return p+'Z';}
+  }
+}
+const NEON={bronze:{c:'#D7A06A',i:0.6,w:3,label:'Bronze',shape:'원형',neon:'웜 앰버'},
+  silver:{c:'#A6C9E6',i:0.72,w:3,label:'Silver',shape:'둥근 사각',neon:'쿨 스틸'},
+  gold:{c:'#FFB024',i:0.9,w:3.3,label:'Gold',shape:'방패',neon:'브랜드 앰버'},
+  platinum:{c:'#8FE9F2',i:1,w:3.3,label:'Platinum',shape:'육각',neon:'아이스 시안'},
+  legend:{c:'#FFC24A',c2:'#FFE08A',i:1,w:3.6,label:'Legend',shape:'이중 성형',neon:'골드·앰버(이중)'}};
+let _id=0;const uid=()=>'b'+(_id++);
+
+// 25 unique central symbols (stroke-based; some filled dots/stars)
+const F='#E6EEF8';
+const SYM={
+  start_first:`<ellipse cx="50" cy="50" rx="8" ry="11"/><ellipse cx="50" cy="65" rx="6" ry="4.5"/><circle cx="44" cy="37" r="2" fill="${F}"/><circle cx="50" cy="35" r="2.2" fill="${F}"/><circle cx="56" cy="37" r="2" fill="${F}"/>`,
+  start_hour:`<path d="M30 60 Q40 55 50 58 Q60 55 70 60 L70 47 Q60 42 50 45 Q40 42 30 47 Z"/><line x1="50" y1="45" x2="50" y2="58"/><path d="M50 28 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 Z" fill="${F}"/>`,
+  total_10:`<circle cx="43" cy="60" r="6"/><circle cx="57" cy="60" r="6"/><circle cx="50" cy="49" r="6"/>`,
+  total_30:`<rect x="33" y="57" width="34" height="7" rx="1.5"/><rect x="36" y="48" width="28" height="7" rx="1.5"/><rect x="31" y="39" width="31" height="7" rx="1.5"/>`,
+  total_50:`<rect x="34" y="52" width="7" height="14"/><rect x="46" y="44" width="7" height="22"/><rect x="58" y="36" width="7" height="30"/><path d="M60 40 L65 34 L70 40" fill="none"/>`,
+  total_100:`<circle cx="50" cy="50" r="15"/><line x1="50" y1="50" x2="50" y2="40"/><line x1="50" y1="50" x2="58" y2="53"/><path d="M50 35 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="${F}" transform="translate(16,-14)"/>`,
+  total_300:`<circle cx="50" cy="45" r="11"/><path d="M44 54 L40 68 L47 63 L50 70 L53 63 L60 68 L56 54" fill="none"/><circle cx="50" cy="45" r="4" fill="${F}"/>`,
+  total_500:`<path d="M28 48 L50 39 L72 48 L50 57 Z"/><path d="M42 53 V62 Q50 68 58 62 V53" fill="none"/><path d="M72 48 V60" fill="none"/><circle cx="72" cy="61" r="2.2" fill="${F}"/>`,
+  total_1000:`<path d="M33 62 L33 43 L42 52 L50 39 L58 52 L67 43 L67 62 Z"/><line x1="33" y1="62" x2="67" y2="62"/><circle cx="50" cy="48" r="2.2" fill="${F}"/>`,
+  streak_3:`<path d="M50 38 C45 45 41 48 41 55 a9 9 0 0 0 18 0 c0-5-2-7-5-10 c-1 5-3 5-4 4 c3-6 0-9 0-13 Z"/><circle cx="40" cy="68" r="2" fill="${F}"/><circle cx="50" cy="70" r="2" fill="${F}"/><circle cx="60" cy="68" r="2" fill="${F}"/>`,
+  streak_7:`<rect x="29" y="44" width="42" height="14" rx="3"/><line x1="35" y1="44" x2="35" y2="58"/><line x1="41" y1="44" x2="41" y2="58"/><line x1="47" y1="44" x2="47" y2="58"/><line x1="53" y1="44" x2="53" y2="58"/><line x1="59" y1="44" x2="59" y2="58"/><line x1="65" y1="44" x2="65" y2="58"/><path d="M31 51 L33 54 L37 48" fill="none"/>`,
+  streak_14:`<path d="M63 41 A15 15 0 1 0 67 54" fill="none"/><path d="M63 34 L64 42 L56 43" fill="none"/><circle cx="50" cy="50" r="2.4" fill="${F}"/>`,
+  streak_30:`<rect x="31" y="38" width="38" height="30" rx="3"/><line x1="31" y1="47" x2="69" y2="47"/><path d="M50 52 C47 56 45 58 45 62 a5 5 0 0 0 10 0 c0-3-2-4-3-6 c-1 3-2 3-2 2 Z"/>`,
+  streak_60:`<path d="M43 40 C39 47 36 50 36 57 a8 8 0 0 0 16 0 c0-4-2-6-4-9 c-1 4-3 4-4 3 Z"/><path d="M58 44 C55 49 53 51 53 56 a6 6 0 0 0 12 0 c0-3-2-5-3-7 c-1 3-2 3-3 2 Z"/><line x1="34" y1="70" x2="66" y2="70"/>`,
+  streak_100:`<path d="M58 36 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 Z" fill="${F}"/><path d="M52 44 L34 62 M49 49 L37 61 M54 52 L44 62" fill="none"/>`,
+  day_1:`<circle cx="50" cy="50" r="15"/><circle cx="50" cy="50" r="5" fill="${F}"/><line x1="50" y1="31" x2="50" y2="37"/><line x1="50" y1="63" x2="50" y2="69"/><line x1="31" y1="50" x2="37" y2="50"/><line x1="63" y1="50" x2="69" y2="50"/>`,
+  day_3:`<circle cx="50" cy="43" r="7"/><g>${Array.from({length:8},(_,k)=>{const a=Math.PI/4*k;return `<line x1="${(50+10*Math.cos(a)).toFixed(1)}" y1="${(43+10*Math.sin(a)).toFixed(1)}" x2="${(50+14*Math.cos(a)).toFixed(1)}" y2="${(43+14*Math.sin(a)).toFixed(1)}"/>`;}).join('')}</g><path d="M50 58 V70 M50 63 c-4 0 -7 -3 -7 -7 c4 0 7 3 7 7 Z M50 63 c4 0 7 -3 7 -7 c-4 0 -7 3 -7 7 Z"/>`,
+  day_5:`<path d="M50 34 C44 44 38 48 38 57 a12 12 0 0 0 24 0 c0-6-3-10-6-14 Z" fill="none"/><path d="M42 56 Q50 50 58 56" fill="none"/><path d="M45 62 Q50 58 55 62" fill="none"/>`,
+  day_8:`<line x1="31" y1="42" x2="69" y2="42" stroke-dasharray="4 3"/><path d="M50 68 V38 M41 47 L50 36 L59 47" fill="none"/>`,
+  month_30:`<rect x="31" y="38" width="38" height="30" rx="3"/><line x1="31" y1="47" x2="69" y2="47"/><line x1="40" y1="34" x2="40" y2="41"/><line x1="60" y1="34" x2="60" y2="41"/><path d="M41 57 L48 63 L60 51" fill="none"/>`,
+  month_60:`<rect x="31" y="38" width="38" height="30" rx="3"/><line x1="31" y1="47" x2="69" y2="47"/><rect x="39" y="57" width="5" height="7" fill="${F}"/><rect x="48" y="53" width="5" height="11" fill="${F}"/><rect x="57" y="50" width="5" height="14" fill="${F}"/>`,
+  month_100:`<rect x="31" y="38" width="38" height="30" rx="3"/><line x1="31" y1="47" x2="69" y2="47"/><path d="M50 51 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 Z" fill="${F}"/>`,
+  essay_first:`<path d="M50 32 L58 54 L50 60 L42 54 Z"/><line x1="50" y1="54" x2="50" y2="60"/><line x1="38" y1="70" x2="62" y2="70"/>`,
+  essay_revision:`<path d="M42 44 L58 60 L54 64 L38 48 Z"/><path d="M54 40 L60 46" /><path d="M63 42 A13 13 0 1 0 60 35" fill="none"/><path d="M63 33 L64 41 L56 41" fill="none"/>`,
+  essay_growth:`<line x1="32" y1="66" x2="32" y2="38"/><line x1="32" y1="66" x2="68" y2="66"/><path d="M34 62 L44 54 L52 58 L66 40" fill="none"/><path d="M60 40 L66 40 L66 46" fill="none"/>`
+};
+
+function badge(e,{size=104,state='earned',progress=null}={}){
+  const g=NEON[e.grade];const id=uid();const path=framePath(e.grade);
+  const lit = state!=='locked' && state!=='hold';
+  const dim = state==='locked';
+  const hold = state==='hold';
+  const neonC = dim? '#333C49' : hold? '#4A5566' : g.c;
+  const glow = size*0.028 + g.i*1.5;
+  const symColor = dim? '#5A6577' : hold? '#8792A2' : F;
+  let dash='';
+  if(state==='progress' && progress!=null) dash=`pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100*(1-progress)).toFixed(1)}" stroke-linecap="round"`;
+  const legIn = (e.grade==='legend' && lit)? `<path d="${path}" transform="translate(50,50) scale(0.78) translate(-50,-50)" fill="none" stroke="${g.c2}" stroke-width="2" opacity="0.9" filter="url(#gl${id})"/>`:'';
+  return `<svg width="${size}" height="${size}" viewBox="-6 -6 112 112" role="img" aria-label="${e.no}번 ${e.name} ${g.label} ${dim?'미획득':hold?'보류':'획득'}">
+    <defs>
+      <radialGradient id="fl${id}" cx="0.5" cy="0.32" r="0.85"><stop offset="0" stop-color="#232C3B"/><stop offset="0.6" stop-color="#171D28"/><stop offset="1" stop-color="#0E131C"/></radialGradient>
+      <filter id="gl${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${glow.toFixed(2)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="mt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4556"/><stop offset="1" stop-color="#1B222E"/></linearGradient>
+    </defs>
+    <path d="${path}" fill="url(#fl${id})" stroke="url(#mt${id})" stroke-width="1.4"/>
+    <path d="${path}" fill="none" stroke="#2B3442" stroke-width="${g.w}" opacity="0.9"/>
+    ${dim||hold? (hold?`<path d="${path}" fill="none" stroke="${neonC}" stroke-width="${g.w}" opacity="0.5"/>`:'') : `<path d="${path}" fill="none" stroke="${neonC}" stroke-width="${g.w}" opacity="${g.i}" ${dash} filter="url(#gl${id})"/>`}
+    ${legIn}
+    <g fill="none" stroke="${symColor}" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.8:1}">${SYM[e.id]}</g>
+    ${dim? `<g transform="translate(60,63)"><rect x="0" y="6" width="15" height="11" rx="2" fill="#4A5566"/><path d="M3 6 V3.5 a4.5 4.5 0 0 1 9 0 V6" fill="none" stroke="#4A5566" stroke-width="2.3"/></g>`:''}
+  </svg>`;
+}
+
+const DIFF={0:['입문','d0'],1:['쉬움','d0'],2:['보통','d1'],3:['어려움','d2'],4:['매우 어려움','d3'],5:['최고난도','d4'],9:['HOLD','dhold']};
+// Catalog 25 (기존 Owner 확정 ID/명칭/분류/등급 재사용)
+const DATA=[
+ {no:1,id:'start_first',name:'첫걸음',cat:'시작',grade:'bronze',cond:'첫 유효 완료 공부 기록(1초 이상)',diff:0,retro:'가능(유효 원본)',intent:'학습 여정의 첫 발자국',sym:'발자국'},
+ {no:2,id:'start_hour',name:'학습의 시작',cat:'시작',grade:'bronze',cond:'누적 1시간',diff:0,retro:'가능(유효 원본)',intent:'책을 펼친 순간의 작은 빛',sym:'펼친 책 + 스파크'},
+ {no:3,id:'total_10',name:'작은 성취',cat:'누적',grade:'bronze',cond:'누적 10시간',diff:1,retro:'가능(유효 원본)',intent:'처음 쌓인 작은 더미',sym:'3개 더미'},
+ {no:4,id:'total_30',name:'꾸준한 노력',cat:'누적',grade:'silver',cond:'누적 30시간',diff:2,retro:'가능(유효 원본)',intent:'쌓여가는 학습의 층',sym:'쌓인 책'},
+ {no:5,id:'total_50',name:'성장하는 나',cat:'누적',grade:'silver',cond:'누적 50시간',diff:2,retro:'가능(유효 원본)',intent:'상승하는 막대 + 화살표',sym:'성장 막대'},
+ {no:6,id:'total_100',name:'100시간의 기록',cat:'누적',grade:'gold',cond:'누적 100시간',diff:3,retro:'가능(유효 원본)',intent:'시간의 한 바퀴를 채운 기록',sym:'시계 + 스파크'},
+ {no:7,id:'total_300',name:'노력의 증명',cat:'누적',grade:'gold',cond:'누적 300시간',diff:3,retro:'가능(유효 원본)',intent:'리본 달린 메달 — 노력의 증거',sym:'메달 + 리본'},
+ {no:8,id:'total_500',name:'학습 마스터',cat:'누적',grade:'platinum',cond:'누적 500시간',diff:4,retro:'가능(유효 원본)',intent:'숙련의 학사모',sym:'학사모'},
+ {no:9,id:'total_1000',name:'레전드 스터디',cat:'누적',grade:'legend',cond:'누적 1,000시간',diff:5,retro:'가능(유효 원본)',intent:'정점의 왕관',sym:'왕관'},
+ {no:10,id:'streak_3',name:'작심삼일 돌파',cat:'연속',grade:'bronze',cond:'3일 연속 각 30분↑',diff:1,retro:'가능(과거 최장 인정)',intent:'3일의 벽을 넘는 불꽃',sym:'불꽃 + 3점'},
+ {no:11,id:'streak_7',name:'일주일의 약속',cat:'연속',grade:'silver',cond:'7일 연속 각 30분↑',diff:2,retro:'가능(과거 최장 인정)',intent:'한 주를 채운 7칸',sym:'주간 7칸'},
+ {no:12,id:'streak_14',name:'습관의 시작',cat:'연속',grade:'silver',cond:'14일 연속 각 30분↑',diff:2,retro:'가능(과거 최장 인정)',intent:'반복되는 습관의 고리',sym:'습관 루프'},
+ {no:13,id:'streak_30',name:'한 달의 성장',cat:'연속',grade:'gold',cond:'30일 연속 각 30분↑',diff:3,retro:'가능(과거 최장 인정)',intent:'한 달 달력 속 불씨',sym:'달력 + 불꽃'},
+ {no:14,id:'streak_60',name:'꾸준함의 힘',cat:'연속',grade:'platinum',cond:'60일 연속 각 30분↑',diff:4,retro:'가능(과거 최장 인정)',intent:'두 배로 타오르는 꾸준함',sym:'이중 불꽃'},
+ {no:15,id:'streak_100',name:'100일의 기적',cat:'연속',grade:'legend',cond:'100일 연속 각 30분↑',diff:5,retro:'가능(과거 최장 인정)',intent:'긴 꼬리의 유성',sym:'유성'},
+ {no:16,id:'day_1',name:'집중의 시간',cat:'일간',grade:'bronze',cond:'하루(KST) 1시간',diff:1,retro:'가능(과거 달성 별도)',intent:'과녁 중심의 몰입',sym:'집중 과녁'},
+ {no:17,id:'day_3',name:'오늘도 성장',cat:'일간',grade:'silver',cond:'하루(KST) 3시간',diff:2,retro:'가능(과거 달성 별도)',intent:'해와 새싹 — 오늘의 성장',sym:'태양 + 새싹'},
+ {no:18,id:'day_5',name:'몰입의 하루',cat:'일간',grade:'gold',cond:'하루(KST) 5시간',diff:3,retro:'가능(과거 달성 별도)',intent:'물방울과 파문 — 깊은 몰입',sym:'몰입 물결'},
+ {no:19,id:'day_8',name:'한계 돌파',cat:'일간',grade:'platinum',cond:'하루(KST) 8시간',diff:4,retro:'가능(과거 달성 별도)',intent:'천장을 뚫는 화살',sym:'한계 돌파 화살'},
+ {no:20,id:'month_30',name:'성실한 한 달',cat:'월간',grade:'silver',cond:'한 달(KST) 30시간',diff:2,retro:'가능(과거 달성 별도)',intent:'체크된 성실한 달력',sym:'달력 + 체크'},
+ {no:21,id:'month_60',name:'성장하는 한 달',cat:'월간',grade:'gold',cond:'한 달(KST) 60시간',diff:3,retro:'가능(과거 달성 별도)',intent:'상승 막대가 담긴 달력',sym:'달력 + 성장 막대'},
+ {no:22,id:'month_100',name:'빛나는 한 달',cat:'월간',grade:'platinum',cond:'한 달(KST) 100시간',diff:4,retro:'가능(과거 달성 별도)',intent:'빛나는 별이 담긴 달력',sym:'달력 + 별'},
+ {no:23,id:'essay_first',name:'첫 논술 도전',cat:'논술',grade:'bronze',cond:'실제 첫 첨삭 completed',diff:0,retro:'가능(유효 completed)',intent:'첫 펜촉 — 첫 도전',sym:'펜촉'},
+ {no:24,id:'essay_revision',name:'다시 쓰는 힘',cat:'논술',grade:'silver',cond:'부모 결과와 연결된 재첨삭 completed',diff:2,retro:'조건부(부모 관계 입증)',intent:'다시 쓰는 펜 + 순환 화살',sym:'펜 + 재작성 화살'},
+ {no:25,id:'essay_growth',name:'논술 성장 기록',cat:'논술',grade:'gold',cond:'동일 시험·기준의 신뢰 가능한 개선',diff:9,retro:'HOLD(비교 근거 계약 미확정)',intent:'상승하는 성장 곡선 + 펜',sym:'성장 곡선',hold:true}
+];
+const CATS=['시작','누적','연속','일간','월간','논술'];
+// per-badge undetermined policy
+function undet(e){
+  if(e.hold) return 'HOLD — 비교 근거 계약 미확정(시간/LLM 추정 지급 금지)';
+  let u=[];
+  if(['성장하는 나','오늘도 성장'].includes(e.name)) u.push('명칭이 시간만으로 성적 향상 암시하는지 재검토');
+  if(e.cat==='연속') u.push('30분/일 임계');
+  if(e.cat==='일간'||e.cat==='월간') u.push('반복 획득 vs 이력 표기');
+  u.push('최초1회/소급 범위·테스트 계정 제외·정정 회수');
+  return u.join(' · ');
+}
+
+// B overview
+let ov='';
+for(const c of CATS){ ov+=`<div class="ovcat">${c}</div><div class="ovgrid">`;
+  for(const e of DATA.filter(x=>x.cat===c)) ov+=`<div class="ovc">${badge(e,{size:84,state:e.hold?'hold':'earned'})}<div class="no">${e.no}</div><div class="nm">${e.name}</div></div>`;
+  ov+='</div>'; }
+document.getElementById('overview').innerHTML=ov;
+
+// A+E catalog table
+let th=`<tr><th>번호</th><th>ID</th><th>명칭</th><th>카테고리</th><th>등급</th><th>획득 조건</th><th>난이도</th><th>소급</th><th>확정/미확정</th></tr>`;
+let tr=DATA.map(e=>`<tr><td class="c">${e.no}</td><td class="idc">${e.id}</td><td>${e.name}</td><td class="c">${e.cat}</td>
+  <td class="c"><span class="pill g-${e.grade}">${NEON[e.grade].label}</span></td><td>${e.cond}</td>
+  <td class="c"><span class="pill ${DIFF[e.diff][1]}">${DIFF[e.diff][0]}</span></td><td>${e.retro}</td>
+  <td>${e.hold?'HOLD':'원칙 확정 · 수치/명칭 후보'}</td></tr>`).join('');
+document.getElementById('catalog').innerHTML=th+tr;
+
+// C+D review board
+let bd='';
+for(const c of CATS){ bd+=`<h3>${c} (${DATA.filter(x=>x.cat===c).length})</h3><div class="cards">`;
+  for(const e of DATA.filter(x=>x.cat===c)){
+    const g=NEON[e.grade];
+    bd+=`<div class="bc">
+      <div class="imgs">
+        <div class="imghalf">${badge(e,{size:112,state:e.hold?'hold':'earned'})}<div class="st">${e.hold?'보류(HOLD)':'획득 (네온 ON)'}</div></div>
+        <div class="imghalf">${badge(e,{size:112,state:'locked'})}<div class="st">미획득 (네온 OFF)</div></div>
+      </div>
+      <div class="body">
+        <div class="top"><span class="num">${e.no}</span><span class="nm">${e.name}</span></div>
+        <div class="idc">${e.id}</div>
+        <div style="margin-top:7px"><span class="pill g-${e.grade}">${g.label}</span><span class="pill ${DIFF[e.diff][1]}">${DIFF[e.diff][0]}</span></div>
+        <dl>
+          <dt>조건</dt><dd>${e.cond}</dd>
+          <dt>소급</dt><dd>${e.retro}</dd>
+          <dt>디자인</dt><dd>${e.intent}</dd>
+          <dt>심볼</dt><dd>${e.sym}</dd>
+          <dt>프레임</dt><dd>${g.shape}</dd>
+          <dt>네온</dt><dd>${g.neon}</dd>
+          <dt>미확정</dt><dd>${undet(e)}</dd>
+        </dl>
+        <div class="rev">Owner 검수 상태 · 대기 (번호 ${e.no}로 지시)</div>
+      </div></div>`;
+  }
+  bd+='</div>'; }
+document.getElementById('board').innerHTML=bd;
+
+// F undetermined
+document.getElementById('undetermined').innerHTML=[
+ '명칭·등급·수치 임계: 기존 후보 유지, 번호별 수정 지시 가능(특히 6·7·9 명칭, 연속 30분).',
+ '지급 방식: 최초 1회 vs 일간/월간(16~22) 반복 획득 — 권장: 재지급 대신 달성 이력 표기.',
+ '소급 인정 범위: 동기화된 과거 기록 dry-run 승인 후 backfill, 도달 시각 불명확 시 historical_qualification.',
+ '테스트/관리자 계정 제외 규칙: 구현 전 확정.',
+ '정정 회수 UI: RETRACTED 사건 기록, 임계 상향이 기존 지급 자동 회수하지 않음.',
+ '25번 논술 성장(essay_growth): HOLD 유지 — 비교 근거 계약 확정 전 지급/진행률 계산 없음.'
+].map(x=>`<li>${x}</li>`).join('');
+</script>
+</body>
+</html>
