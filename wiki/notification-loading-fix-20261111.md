@@ -323,3 +323,531 @@ activate/retry/rollback/reapply는 함수 hash·table column/default/constraint�
 Owner에게 기존 B-1~4 **SQL 원문을 변경 없이 먼저 제출**했다. [B package](../supabase/candidates/notification_consumer_recovery/20261130113342_personal_notification_consumer.sql)는 A 완료와 무관하게 Owner 적용 가능하다. 이번에 B 운영 SQL은 실행하지 않았으며 새 승인 전에 직접 적용하지 않는다. B 실행 결과 수신 후APP88/89 인증 RPC·0건·계정격리·공지 hash/조회 보존을 확인한다. 이번 A에 Flutter 변경/재빌드 없음; 이전47PASS를 최신 실기기 PASS로 확대하지 않는다.
 
 A 운영 활성화 이후15분/1h/24h 동일 경로 로그로 ACK23514,기존8건 pending/수신영수증,새 tokenACK 성공,claim/ops_record 요청량을 비교한다. 구 11/29 일별36,254/ACK8,744 기준과 다른 날짜·분모의 차이를 구분한다. 소비 B의404복구와 A의반복전송 감소는 독립 집계한다. 관측 전 비용절감 DONE 금지.
+
+
+## 2026-12-01 B 운영 복구 종료 및 A 최종 전환 패키지
+
+**B 개인 알림 조회 복구 DONE — Owner 14:21 KST 실제 APP 정상 확인.** Owner가 B-2를 SQL Editor에서 직접 실행했다. 에이전트는 재실행/운영 쓰기0. 14:25~후속 SELECT: 테이블/RLS/소비4RPC/definer/빈search_path/인증실행true·익명/service실행false/직접테이블권한0 일치. 현재inbox0행, 공지공개3건. 14:15–14:25 KST 운영로그: list200 1건,unread200 1건,notice_list200 13건,해당경로non200 0. 개인PGRST202/404가 이 관측구간에서 해소된 근거이며 월전체/양OS전수/알림생성완료가 아니다. 실제iOS client 요청 확인; 빌드번호와 Android 전수검증 NOT_TESTED.
+
+공지9함수 해시·권한은 **기존 계약과 일치**. 5개는11/2 보관DB정의, media2개는rich-v1, editor2개는WEB519f22a(11/7)의notice-editor-v2 소스를 격리PostgreSQL에서정규화한해시와대조했다. v1에만비교하면editor2개는차이가나므로v2정식변경을반영했다. 권한은기존GRANT계약과일치. 직전B-1실행의원시결과를Owner에게받았다는뜻은아니다. [9개해시/관측기록](../supabase/candidates/notification_consumer_recovery/production-verification-20261201.json).
+
+**B Migration 이력 정합성 PARTIAL:** 실제객체는설치됐으나 `20261130113342` 또는동일소비계약의schema_migrations행은없다. SQL Editor실행은이력자동기록을보장하지않는다. 아래metadata repair는별도Owner승인/실행대상이며B-2재적용금지. 조회복구DONE과관리이력잔여를분리한다. 알림생성producer/배지발행은별도미구현.
+
+### 실제 운영 Worker 및 인증 정정
+
+A dispatch는 **Supabase Edge Function** `account-deletion-worker`다. cronjob2→`https://stlhijzpjfgwwdgunlsd.supabase.co/functions/v1/account-deletion-worker/dispatch`, 매분active=true. Worker ACTIVE v38, verify_jwt=false, bundle SHA256 `fad74e88a2b5308f19b165e33759bf28b71818d67ba3b4853e55266a452f86a6`. sink도Supabase `account-ops-sink` v29다. CloudflareWorker에배포하지않는다.
+
+Supabase CLI2.114.0 관리조회 PASS. Cloudflare 기존OAuth의read-only user조회 **HTTP403**,재인증/토큰교체0. Cloudflare는별도관리문제이며이번A의필수배포인증이아니다. 필요시Owner `npx wrangler whoami`,실패시`npx wrangler login`후재확인. Finance/RegistrySecret/배포변경금지. [공식Wrangler명령](https://developers.cloudflare.com/workers/wrangler/commands/general/).
+
+**배포 소스 정정: 5f7dfa7 그대로 배포 금지 → 710f400 사용.** 실제v38에는혜택실패진단(server.ts/benefit-diagnostics.ts/worker.ts)이있어옛후보로덮어쓰면그진단이사라진다. v38을기준으로token ACK만통합했다. 운영11개파일중10개byte-identical,worker.ts만알림계약·notification_retryable필드변경. 혜택정책/지급로직변경0. [파일manifest](../supabase/candidates/account_notification_ack_recovery/token_v2/rollout/worker-manifest.json). 기존62검사+운영혜택진단보존회귀1=**63PASS**,타입검사PASS. DB SQL/A01–18은동일하므로전체재진단재실행없음.
+
+### 1. 적용 전 확인 SQL
+
+운영변경은아직승인전이다. 아래순서를통째로자동실행하지않고단계마다결과를확인한다. 원본3함수해시일치,옛sidecar/v2table부재,보호트리거활성,현재pending8건을확인했다. 직전실행시다시조회하고drift면중단.
+
+```sql
+-- READ ONLY: do not invoke notifications() after install: it claims a delivery attempt.
+select p.oid::regprocedure signature,md5(pg_get_functiondef(p.oid)) hash,p.proacl from pg_proc p where p.oid in ('account_private.guard_request()'::regprocedure,'public.account_deletion_notifications(integer)'::regprocedure,'public.account_deletion_notification_ack(uuid)'::regprocedure);
+select to_regclass('account_private.notification_delivery') delivery_must_be_null;
+select state,notification_pending,count(*) from public.account_deletion_requests group by state,notification_pending;
+select jobname,schedule,active from cron.job where jobname='legendstudy_account_deletion_dispatch_worker';
+-- Expected original hashes: guard ec2b8f8ffcb86b30a001265563b0d16d; list ec59befb802d9fff30caee85ab73d3c1; ACK 1ad4b8b75e09962770107b96c62871a8.
+
+select to_regclass('account_private.notification_gate_v2'),to_regclass('account_private.notification_delivery_v2'),to_regclass('account_private.notification_audit_v2');
+select tgname,tgenabled,pg_get_triggerdef(oid) from pg_trigger where tgrelid='public.account_deletion_requests'::regclass and not tgisinternal;
+```
+
+### 2. 인증·배포 전 소스 보관 명령
+
+다음은조회/로컬준비만한다. Downloads의새임시폴더에보관하여APP89/기존checkout을덮어쓰지않는다. CLI인증실패시`supabase login`을Owner가직접수행한다. 비밀번호/토큰채팅전달금지. download또는manifest불일치면cron정지전에중단. [Supabase공식배포](https://supabase.com/docs/guides/functions/deploy).
+
+```sh
+ACK_REPO=/Users/woojinchang/.codex/worktrees/app-release-rc-20261113/legendstudy-app
+ACK_RUN=$(mktemp -d /Users/woojinchang/Downloads/legendstudy-ack-20261201.XXXXXX)
+mkdir -p "$ACK_RUN/candidate" "$ACK_RUN/before/supabase" "$ACK_RUN/after/supabase"
+git -C "$ACK_REPO" fetch origin codex/ack-token-recovery-20261201
+git -C "$ACK_REPO" archive 710f400 supabase/config.toml supabase/functions/account-deletion-worker | tar -x -C "$ACK_RUN/candidate"
+cp "$ACK_RUN/candidate/supabase/config.toml" "$ACK_RUN/before/supabase/config.toml"
+cp "$ACK_RUN/candidate/supabase/config.toml" "$ACK_RUN/after/supabase/config.toml"
+supabase functions list --project-ref stlhijzpjfgwwdgunlsd --output json
+supabase functions download account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$ACK_RUN/before"
+python3 "$ACK_REPO/supabase/candidates/account_notification_ack_recovery/token_v2/rollout/verify_worker.py" before "$ACK_RUN/before/supabase/functions/account-deletion-worker"
+python3 "$ACK_REPO/supabase/candidates/account_notification_ack_recovery/token_v2/rollout/verify_worker.py" after "$ACK_RUN/candidate/supabase/functions/account-deletion-worker"
+```
+
+### 3. 기존 스케줄 정지 — 별도 승인 후
+
+job2·매분·command해시·현재active=true일때만정지한다. command/secret/schedule수정0. 성공후active=false,나머지값동일이어야한다. 실제운영실행NOT_TESTED.
+
+```sql
+-- Owner approval required. Only the existing job's active flag changes.
+begin;
+set local lock_timeout='5s';
+do $$ declare j record;begin
+ select jobid,schedule,active,md5(command) command_hash into strict j
+ from cron.job where jobname='legendstudy_account_deletion_dispatch_worker' for update;
+ if j.jobid<>2 or j.schedule<>'* * * * *' or j.command_hash<>'6be7fb9e0541eea0c0644bffb35a0fbf' or j.active is distinct from true
+ then raise exception 'CRON_STATE_DRIFT_STOP';end if;
+ perform cron.alter_job(j.jobid,active:=false);
+end $$;
+commit;
+select jobid,jobname,schedule,active,md5(command) command_hash
+from cron.job where jobname='legendstudy_account_deletion_dispatch_worker';
+```
+
+### 4. 기존 Worker 종료 확인
+
+cron succeeded는비동기HTTP enqueue성공이지Worker완료가아니다. 아래queue0 + activefalse를확인하고SupabaseLogs Explorer의function_edge_logs에서function_id=`7d3e6584-dbea-4624-a328-57d4ddcb53f3`,pathname끝`/dispatch`의마지막실행종료/상태를확인한다. 정상200반환은handler가dispatch를await한결과다. timeout/종료불명확시진행하지않는다.
+
+종전“5분내”는drain완료보증으로사용하지않는다. [공식상한](https://supabase.com/docs/guides/functions/limits)은유료planwallclock400초이므로보수적유지보수창10분을확보하고queue가빈시점과마지막발견된호출중늦은시점부터최소420초+로그종료확인을사용한다. 새로운요청이계속되거나종료를입증하지못하면계속정지한채Owner에게알리고임의Migration/활성화금지. 실제drain은NOT_TESTED,이번대기/정지실행0. 삭제dispatch도함께정지되므로무기한방치하지않는다.
+
+```sql
+-- Read-only. Cron success means enqueue, NOT Worker completion.
+select now() at time zone 'Asia/Seoul' checked_kst,jobid,schedule,active
+from cron.job where jobname='legendstudy_account_deletion_dispatch_worker';
+select count(*) as queued_dispatch_requests from net.http_request_queue
+where url='https://stlhijzpjfgwwdgunlsd.supabase.co/functions/v1/account-deletion-worker/dispatch';
+select runid,status,start_time,end_time from cron.job_run_details
+where jobid=2 order by start_time desc limit 10;
+-- Also check Edge Function invocation completion. Empty queue alone is insufficient.
+```
+
+### 5. 전달 정지 상태 DB Migration
+
+정상은COMMIT/gate=false/기존8건pending보존이다. hash/ACL/table충돌오류면부분재실행금지. Worker는아직배포하지않는다.
+
+```sql
+-- Owner approval required. A only. No pending rows are acknowledged by installation.
+begin;
+set local lock_timeout='5s';
+do $$ begin
+ if md5(pg_get_functiondef('public.account_deletion_notifications(integer)'::regprocedure))<>'ec59befb802d9fff30caee85ab73d3c1' then raise exception 'BASELINE_DRIFT_account_deletion_notifications';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack(uuid)'::regprocedure))<>'1ad4b8b75e09962770107b96c62871a8' then raise exception 'BASELINE_DRIFT_account_deletion_notification_ack';end if;
+ if md5(pg_get_functiondef('account_private.guard_request()'::regprocedure))<>'ec2b8f8ffcb86b30a001265563b0d16d' then raise exception 'BASELINE_DRIFT_guard_request';end if;
+ if has_function_privilege('authenticated','public.account_deletion_notification_ack(uuid)','EXECUTE') or has_function_privilege('anon','public.account_deletion_notifications(integer)','EXECUTE') then raise exception 'BASELINE_ACL_DRIFT';end if;
+ if to_regclass('account_private.notification_delivery') is not null then raise exception 'DELIVERY_TABLE_EXISTS';end if;
+ if to_regclass('account_private.notification_delivery_v2') is not null then raise exception 'V2_ALREADY_INSTALLED_USE_REAPPLY';end if;
+end $$;
+CREATE OR REPLACE FUNCTION account_private.guard_request()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$begin
+ if new.requested_at<>old.requested_at or new.scheduled_deletion_at<>old.scheduled_deletion_at or new.id<>old.id then raise exception 'immutable deadline' using errcode='23514';end if;
+ if old.subject_id is not null and new.subject_id is null and not exists(select 1 from auth.users where id=old.subject_id) and (to_jsonb(old)-'subject_id')=(to_jsonb(new)-'subject_id') then return new;end if;
+ if old.notification_pending is true and new.notification_pending is false
+ and (to_jsonb(old)-'notification_pending')=(to_jsonb(new)-'notification_pending') then return new;end if;
+ if old.state in ('ERASED','CANCELLED') then raise exception 'terminal request' using errcode='23514';end if;
+ if old.subject_id is distinct from new.subject_id and not(new.subject_id is null and not exists(select 1 from auth.users where id=old.subject_id)) then raise exception 'invalid subject detach' using errcode='23514';end if;
+ return new;
+end$function$;
+
+
+-- No delivery until the Owner enables the verified v2 Worker.
+create table account_private.notification_gate_v2 (
+ singleton boolean primary key default true check(singleton), enabled boolean not null default false
+);
+insert into account_private.notification_gate_v2 values(true,false);
+create table account_private.notification_delivery_v2 (
+ request_id uuid primary key references public.account_deletion_requests(id) on delete cascade,
+ fingerprint text not null, cycle integer not null default 1 check(cycle>0),
+ attempts integer not null default 0 check(attempts between 0 and 8),
+ claim_token uuid not null, next_attempt_at timestamptz not null,
+ acknowledged_at timestamptz
+);
+-- Append-only through the authorized functions; follows request retention.
+create table account_private.notification_audit_v2 (
+ id bigint generated always as identity primary key,
+ request_id uuid references public.account_deletion_requests(id) on delete cascade,
+ action text not null check(action in ('claim','ack','retry','pause','enable')),
+ cycle integer, attempt integer, token uuid, fingerprint text,
+ reason text, actor text not null default session_user,
+ recorded_at timestamptz not null default clock_timestamp()
+);
+do $$declare t text;begin
+ foreach t in array array['notification_gate_v2','notification_delivery_v2','notification_audit_v2'] loop
+ execute format('alter table account_private.%I enable row level security',t);
+ execute format('revoke all on account_private.%I from public,anon,authenticated,service_role,account_lifecycle_worker',t);
+ end loop;
+end$$;
+revoke all on sequence account_private.notification_audit_v2_id_seq from public,anon,authenticated,service_role,account_lifecycle_worker;
+create function account_private.notification_event_v2(r public.account_deletion_requests)
+returns jsonb language sql stable set search_path='' set timezone='UTC' as $$
+ select jsonb_build_object('request_id',r.id,'deadline',r.scheduled_deletion_at,'state',r.state,'error_code',r.error_code)
+$$;
+revoke all on function account_private.notification_event_v2(public.account_deletion_requests) from public,anon,authenticated,service_role,account_lifecycle_worker;
+-- Legacy Worker is harmless with new DB: no claim, no delivery, no spent attempts.
+create or replace function public.account_deletion_notifications(p_limit integer default 20)
+returns jsonb language sql security definer set search_path='' as $$select '[]'::jsonb$$;
+create or replace function public.account_deletion_notification_ack(p_id uuid)
+returns void language plpgsql security definer set search_path='' as $$begin return;end$$;
+create function public.account_deletion_notifications_v2(p_limit integer default 5)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare r public.account_deletion_requests;d account_private.notification_delivery_v2;
+ e jsonb; fp text; enabled_ boolean; now_ timestamptz:=clock_timestamp(); result jsonb:='[]';
+begin
+ select enabled into enabled_ from account_private.notification_gate_v2 where singleton for share;
+ if enabled_ is distinct from true then return result;end if;
+ if p_limit is null or p_limit not between 1 and 5 then raise invalid_parameter_value;end if;
+ for r in select q.* from public.account_deletion_requests q
+ left join account_private.notification_delivery_v2 m on m.request_id=q.id
+ where q.notification_pending and (m.request_id is null or
+ m.fingerprint is distinct from md5(account_private.notification_event_v2(q)::text) or
+ (m.attempts<8 and m.next_attempt_at<=now_))
+ order by q.requested_at,q.id limit p_limit for update of q skip locked
+ loop
+ e:=account_private.notification_event_v2(r);fp:=md5(e::text);
+ insert into account_private.notification_delivery_v2(request_id,fingerprint,claim_token,next_attempt_at)
+ values(r.id,fp,gen_random_uuid(),now_) on conflict do nothing;
+ select * into d from account_private.notification_delivery_v2 where request_id=r.id for update;
+ if d.fingerprint is distinct from fp then
+ update account_private.notification_delivery_v2 set fingerprint=fp,cycle=cycle+1,attempts=0,
+ claim_token=gen_random_uuid(),next_attempt_at=now_,acknowledged_at=null where request_id=r.id returning * into d;
+ end if;
+ if d.attempts>=8 or d.next_attempt_at>now_ then continue;end if;
+ update account_private.notification_delivery_v2 set attempts=attempts+1,claim_token=gen_random_uuid(),
+ next_attempt_at=now_+make_interval(secs=>least(120*power(2,d.attempts)::integer,3600))
+ where request_id=r.id returning * into d;
+ insert into account_private.notification_audit_v2(request_id,action,cycle,attempt,token,fingerprint)
+ values(r.id,'claim',d.cycle,d.attempts,d.claim_token,fp);
+ result:=result||jsonb_build_array(e||jsonb_build_object('claim_token',d.claim_token));
+ end loop;return result;
+end$$;
+create function public.account_deletion_notification_ack_v2(p_id uuid,p_token uuid)
+returns void language plpgsql security definer set search_path='' as $$
+declare r public.account_deletion_requests;d account_private.notification_delivery_v2;enabled_ boolean;
+begin
+ select enabled into enabled_ from account_private.notification_gate_v2 where singleton for share;
+ if enabled_ is distinct from true then return;end if;
+ select * into r from public.account_deletion_requests where id=p_id for update;
+ if not found or not r.notification_pending then return;end if;
+ select * into d from account_private.notification_delivery_v2 where request_id=p_id for update;
+ if not found or p_token is null or d.claim_token is distinct from p_token or d.attempts=0 or
+ d.fingerprint is distinct from md5(account_private.notification_event_v2(r)::text) then return;end if;
+ update public.account_deletion_requests set notification_pending=false where id=p_id;
+ update account_private.notification_delivery_v2 set acknowledged_at=clock_timestamp() where request_id=p_id;
+ insert into account_private.notification_audit_v2(request_id,action,cycle,attempt,token,fingerprint)
+ values(p_id,'ack',d.cycle,d.attempts,p_token,d.fingerprint);
+end$$;
+-- Operator ONLY (postgres): compare-and-set, no force ACK and no bulk reset.
+create function account_private.notification_retry_v2(p_id uuid,p_expected_token uuid,p_reason text)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare r public.account_deletion_requests;d account_private.notification_delivery_v2;
+begin
+ perform 1 from account_private.notification_gate_v2 where singleton for share;
+ if p_reason is null or length(trim(p_reason)) not between 5 and 200 then raise invalid_parameter_value;end if;
+ select * into r from public.account_deletion_requests where id=p_id for update;
+ if not found or not r.notification_pending then return false;end if;
+ select * into d from account_private.notification_delivery_v2 where request_id=p_id for update;
+ if not found or p_expected_token is null or d.claim_token is distinct from p_expected_token or
+ d.attempts<>8 or d.acknowledged_at is not null or d.next_attempt_at>clock_timestamp() or
+ d.fingerprint is distinct from md5(account_private.notification_event_v2(r)::text) then return false;end if;
+ insert into account_private.notification_audit_v2(request_id,action,cycle,attempt,token,fingerprint,reason)
+ values(p_id,'retry',d.cycle,d.attempts,d.claim_token,d.fingerprint,p_reason);
+ update account_private.notification_delivery_v2 set cycle=cycle+1,attempts=0,claim_token=gen_random_uuid(),
+ next_attempt_at=clock_timestamp() where request_id=p_id;
+ return true;
+end$$;
+-- Safe rollback/reapply: pause invalidates in-flight tokens, keeps attempts and history.
+create function account_private.notification_control_v2(p_enabled boolean,p_reason text)
+returns void language plpgsql security definer set search_path='' as $$
+declare current_ boolean;
+begin
+ if p_enabled is null or p_reason is null or length(trim(p_reason)) not between 5 and 200 then raise invalid_parameter_value;end if;
+ select enabled into current_ from account_private.notification_gate_v2 where singleton for update;
+ if not found then raise exception 'GATE_MISSING';end if;
+ if current_=p_enabled then return;end if;
+ update account_private.notification_gate_v2 set enabled=p_enabled where singleton;
+ if not p_enabled then update account_private.notification_delivery_v2 set claim_token=gen_random_uuid() where acknowledged_at is null;end if;
+ insert into account_private.notification_audit_v2(action,reason) values(case when p_enabled then 'enable' else 'pause' end,p_reason);
+end$$;
+revoke all on function account_private.notification_retry_v2(uuid,uuid,text),account_private.notification_control_v2(boolean,text)
+ from public,anon,authenticated,service_role,account_lifecycle_worker;
+revoke all on function public.account_deletion_notifications_v2(integer),public.account_deletion_notification_ack_v2(uuid,uuid)
+ from public,anon,authenticated,service_role,account_lifecycle_worker;
+grant execute on function public.account_deletion_notifications_v2(integer),public.account_deletion_notification_ack_v2(uuid,uuid)
+ to service_role,account_lifecycle_worker;
+-- Retain old execution grants but no-op semantics during transition.
+commit;
+```
+
+### 6. 신규 Worker 배포 명령 — Owner 승인 후
+
+SQL설치성공·gate=false·구실행종료후한함수만배포한다. no-verify-jwt는기존설정을보존하며handler의dispatch secret검사를유지한다. secret설정명령/전체함수deploy/prune없음.
+
+```sh
+supabase functions deploy account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --no-verify-jwt --use-api --workdir "$ACK_RUN/candidate"
+```
+
+### 7. 신규 버전·계약 확인
+
+ACTIVE·같은function ID·verify_jwt=false·새version·파일11개after일치를확인한다. 버전이정확히39일것이라고가정하지않는다. 새source확인전에스케줄복원/활성화금지. 소스10개보존과token RPC사용이manifest에포함된다.
+
+```sh
+supabase functions list --project-ref stlhijzpjfgwwdgunlsd --output json
+supabase functions download account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$ACK_RUN/after"
+python3 "$ACK_REPO/supabase/candidates/account_notification_ack_recovery/token_v2/rollout/verify_worker.py" after "$ACK_RUN/after/supabase/functions/account-deletion-worker"
+```
+
+### 8. 기존 스케줄 복원
+
+gate=false인상태에서원래매분스케줄만재개한다. 1회정상dispatch응답·notification_retryable=0·v2claim결과없음/전달시도미소비를확인한뒤활성화한다. 일반운영dispatch를검증목적으로수동호출하지않는다(삭제/혜택처리를실행하기때문).
+
+```sql
+-- Owner approval required. Only the existing job's active flag changes.
+begin;
+set local lock_timeout='5s';
+do $$ declare j record;begin
+ select jobid,schedule,active,md5(command) command_hash into strict j
+ from cron.job where jobname='legendstudy_account_deletion_dispatch_worker' for update;
+ if j.jobid<>2 or j.schedule<>'* * * * *' or j.command_hash<>'6be7fb9e0541eea0c0644bffb35a0fbf' or j.active is distinct from false
+ then raise exception 'CRON_STATE_DRIFT_STOP';end if;
+ perform cron.alter_job(j.jobid,active:=true);
+end $$;
+commit;
+select jobid,jobname,schedule,active,md5(command) command_hash
+from cron.job where jobname='legendstudy_account_deletion_dispatch_worker';
+```
+
+### 9. 전달 활성화
+
+manifest/권한/RLS일치시에만gate=true. 기존8건은이후정상수신+tokenACK로처리,강제ACK없음. 5건씩최소2주기. 신규claimRPC를확인용으로직접호출금지.
+
+```sql
+-- Owner only. Never automatically executed. Data and successful ACKs are retained.
+begin;
+set local lock_timeout='5s';
+do $check$ declare schema_hash text; n text; role_ text; begin
+ if md5(pg_get_functiondef('account_private.guard_request()'::regprocedure))<>'ab2d5125e6490b20152eed688925903b' then raise exception 'DEFINITION_DRIFT: account_private.guard_request()';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications(integer)'::regprocedure))<>'7f4717b359a092095bd42fcd77bb45cd' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack(uuid)'::regprocedure))<>'ca61f5917678e879ab3eb53144a12263' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack(uuid)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications_v2(integer)'::regprocedure))<>'49c18d14fd641ba6359c92ae906116d5' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications_v2(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack_v2(uuid,uuid)'::regprocedure))<>'641196d74a0d8847a93560138c1b3eef' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack_v2(uuid,uuid)';end if;
+ if md5(pg_get_functiondef('account_private.notification_retry_v2(uuid,uuid,text)'::regprocedure))<>'81a18e587eda199800623ceb76738395' then raise exception 'DEFINITION_DRIFT: account_private.notification_retry_v2(uuid,uuid,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_control_v2(boolean,text)'::regprocedure))<>'7b79a453fb900d4d1ce181f0d62ee7ee' then raise exception 'DEFINITION_DRIFT: account_private.notification_control_v2(boolean,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_event_v2(public.account_deletion_requests)'::regprocedure))<>'b2e36ea45e30b9db62f5ad7386087cab' then raise exception 'DEFINITION_DRIFT: account_private.notification_event_v2(public.account_deletion_requests)';end if;
+select md5(coalesce(string_agg(piece,'|' order by piece),'')) into schema_hash from (
+select c.relname||':'||a.attname||':'||format_type(a.atttypid,a.atttypmod)||':'||a.attnotnull::text||':'||a.attidentity::text||':'||coalesce(pg_get_expr(d.adbin,d.adrelid),'') piece
+from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid
+left join pg_attrdef d on d.adrelid=c.oid and d.adnum=a.attnum
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2') and a.attnum>0 and not a.attisdropped
+union all select c.relname||':'||pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2')) x;
+ if schema_hash<>'66c88fa3bbf7528363543c479e005b62' then raise exception 'SCHEMA_DRIFT';end if;
+ if (select count(*) from account_private.notification_gate_v2)<>1 then raise exception 'GATE_MISSING';end if;
+ foreach n in array array['notification_gate_v2','notification_delivery_v2','notification_audit_v2'] loop
+ if not (select relrowsecurity from pg_class where oid=('account_private.'||n)::regclass) then raise exception 'RLS_DRIFT';end if;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_table_privilege(role_,'account_private.'||n,'SELECT,INSERT,UPDATE,DELETE') then raise exception 'TABLE_ACL_DRIFT';end if;
+ end loop;end loop;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_function_privilege(role_,'account_private.notification_retry_v2(uuid,uuid,text)','EXECUTE') or has_function_privilege(role_,'account_private.notification_control_v2(boolean,text)','EXECUTE') then raise exception 'CONTROL_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['anon','authenticated'] loop
+ if has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'CLIENT_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['service_role','account_lifecycle_worker'] loop
+ if not has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or not has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'WORKER_ACL_DRIFT';end if;
+ end loop;
+end $check$;
+select account_private.notification_control_v2(true,'Owner verified v2 Worker deployment');
+commit;
+```
+
+### 10. 적용 후 검증
+
+pending감소·ack감사발생·소진0·권한/RLS보존확인. 실제sink수신로그와대조하며SQL상pendingfalse만으로수신완료를추정하지않는다. activate후15분/1h/완료24h에동일경로/기간의HTTP400·23514·ACK수·ops_record수와전체분모를비교한다. 실제요청량감소/비용절감NOT_TESTED.
+
+```sql
+-- Read only. Never invoke a claim for diagnostics.
+select * from account_private.notification_gate_v2;
+select state,notification_pending,count(*) from public.account_deletion_requests group by state,notification_pending;
+select action,count(*) from account_private.notification_audit_v2 group by action;
+select d.request_id,d.cycle,d.attempts,d.claim_token,d.next_attempt_at,
+ d.next_attempt_at<=clock_timestamp() as retry_window_elapsed
+from account_private.notification_delivery_v2 d join public.account_deletion_requests r on r.id=d.request_id
+where r.notification_pending and d.attempts=8 and d.acknowledged_at is null;
+select p.oid::regprocedure,p.proacl,p.proconfig from pg_proc p where proname in
+('account_deletion_notifications_v2','account_deletion_notification_ack_v2','notification_control_v2','notification_retry_v2');
+select relname,relrowsecurity from pg_class where oid in
+('account_private.notification_gate_v2'::regclass,'account_private.notification_delivery_v2'::regclass,'account_private.notification_audit_v2'::regclass);
+```
+
+다음관측문은PostgreSQL SQL Editor가아닌**Supabase Unified Logs Explorer**용이다. UI에서각관측기간을명시한다.
+
+```sql
+-- Supabase unified Logs Explorer, NOT PostgreSQL SQL Editor.
+-- Select an explicit observation window: 15m / 1h / completed 24h.
+select log_attributes['request.path'] path,
+       log_attributes['response.status_code'] status,count(*) requests
+from logs where source='edge_logs' and
+(log_attributes['request.path'] like '/rest/v1/rpc/account_deletion_notification%'
+ or log_attributes['request.path']='/rest/v1/rpc/account_ops_record')
+group by path,status order by path,status;
+-- Last completed invocations; time range selected in Logs Explorer.
+select timestamp,log_attributes['version'] version,
+ log_attributes['response.status_code'] status,
+ log_attributes['execution_time_ms'] execution_ms
+from logs where source='function_edge_logs'
+ and log_attributes['function_id']='7d3e6584-dbea-4624-a328-57d4ddcb53f3'
+ and log_attributes['request.pathname'] like '%/dispatch'
+order by timestamp desc limit 20;
+```
+
+### 11. 소진 점검·개별 재처리
+
+최초24h매시간/안정화후매일Owner수동점검. 자동경고미구현. verify의소진행request/token과수신실패근거확인,마지막cooldown경과후아래zero UUID둘을해당값으로교체한다. 개인정보/secret을사유에쓰지않는다. true=한건수락,false=변경0. 무작정반복/일괄초기화금지.
+
+```sql
+-- Owner SQL Editor only. Replace the two UUID placeholders and the reason.
+-- Obtain expected_token from verify.sql for this exhausted event. Never guess it.
+-- The all-zero placeholders intentionally match no production request.
+begin;
+set local lock_timeout='5s';
+do $check$ declare schema_hash text; n text; role_ text; begin
+ if md5(pg_get_functiondef('account_private.guard_request()'::regprocedure))<>'ab2d5125e6490b20152eed688925903b' then raise exception 'DEFINITION_DRIFT: account_private.guard_request()';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications(integer)'::regprocedure))<>'7f4717b359a092095bd42fcd77bb45cd' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack(uuid)'::regprocedure))<>'ca61f5917678e879ab3eb53144a12263' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack(uuid)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications_v2(integer)'::regprocedure))<>'49c18d14fd641ba6359c92ae906116d5' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications_v2(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack_v2(uuid,uuid)'::regprocedure))<>'641196d74a0d8847a93560138c1b3eef' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack_v2(uuid,uuid)';end if;
+ if md5(pg_get_functiondef('account_private.notification_retry_v2(uuid,uuid,text)'::regprocedure))<>'81a18e587eda199800623ceb76738395' then raise exception 'DEFINITION_DRIFT: account_private.notification_retry_v2(uuid,uuid,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_control_v2(boolean,text)'::regprocedure))<>'7b79a453fb900d4d1ce181f0d62ee7ee' then raise exception 'DEFINITION_DRIFT: account_private.notification_control_v2(boolean,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_event_v2(public.account_deletion_requests)'::regprocedure))<>'b2e36ea45e30b9db62f5ad7386087cab' then raise exception 'DEFINITION_DRIFT: account_private.notification_event_v2(public.account_deletion_requests)';end if;
+select md5(coalesce(string_agg(piece,'|' order by piece),'')) into schema_hash from (
+select c.relname||':'||a.attname||':'||format_type(a.atttypid,a.atttypmod)||':'||a.attnotnull::text||':'||a.attidentity::text||':'||coalesce(pg_get_expr(d.adbin,d.adrelid),'') piece
+from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid
+left join pg_attrdef d on d.adrelid=c.oid and d.adnum=a.attnum
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2') and a.attnum>0 and not a.attisdropped
+union all select c.relname||':'||pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2')) x;
+ if schema_hash<>'66c88fa3bbf7528363543c479e005b62' then raise exception 'SCHEMA_DRIFT';end if;
+ if (select count(*) from account_private.notification_gate_v2)<>1 then raise exception 'GATE_MISSING';end if;
+ foreach n in array array['notification_gate_v2','notification_delivery_v2','notification_audit_v2'] loop
+ if not (select relrowsecurity from pg_class where oid=('account_private.'||n)::regclass) then raise exception 'RLS_DRIFT';end if;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_table_privilege(role_,'account_private.'||n,'SELECT,INSERT,UPDATE,DELETE') then raise exception 'TABLE_ACL_DRIFT';end if;
+ end loop;end loop;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_function_privilege(role_,'account_private.notification_retry_v2(uuid,uuid,text)','EXECUTE') or has_function_privilege(role_,'account_private.notification_control_v2(boolean,text)','EXECUTE') then raise exception 'CONTROL_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['anon','authenticated'] loop
+ if has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'CLIENT_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['service_role','account_lifecycle_worker'] loop
+ if not has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or not has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'WORKER_ACL_DRIFT';end if;
+ end loop;
+end $check$;
+select account_private.notification_retry_v2(
+ '00000000-0000-0000-0000-000000000000'::uuid,
+ '00000000-0000-0000-0000-000000000000'::uuid,
+ 'REPLACE: verified failure cause and recovery evidence'
+) as retry_accepted;
+commit;
+-- true: exactly one new retry cycle. false: no mutation; re-read state, do not loop.
+-- Final attempt cooldown must elapse first. No forced ACK, no bulk resets.
+```
+
+### 12. 안전 원복·재적용
+
+DB원복은전달정지+구token무효화이며원본위험계약을되살리지않는다. 데이터·시도이력·성공ACK보존. 먼저아래rollback,그뒤필요시Worker를보관소스로원복한다. 정지된v2 DB에서구Worker list는[]이므로알림무한전송/시도소진없음. Migration실패로v2 DB가없다면이원복SQL을실행하지말고스케줄정지를유지한채원인확인한다.
+
+```sql
+-- Owner only. Never automatically executed. Data and successful ACKs are retained.
+begin;
+set local lock_timeout='5s';
+do $check$ declare schema_hash text; n text; role_ text; begin
+ if md5(pg_get_functiondef('account_private.guard_request()'::regprocedure))<>'ab2d5125e6490b20152eed688925903b' then raise exception 'DEFINITION_DRIFT: account_private.guard_request()';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications(integer)'::regprocedure))<>'7f4717b359a092095bd42fcd77bb45cd' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack(uuid)'::regprocedure))<>'ca61f5917678e879ab3eb53144a12263' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack(uuid)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications_v2(integer)'::regprocedure))<>'49c18d14fd641ba6359c92ae906116d5' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications_v2(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack_v2(uuid,uuid)'::regprocedure))<>'641196d74a0d8847a93560138c1b3eef' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack_v2(uuid,uuid)';end if;
+ if md5(pg_get_functiondef('account_private.notification_retry_v2(uuid,uuid,text)'::regprocedure))<>'81a18e587eda199800623ceb76738395' then raise exception 'DEFINITION_DRIFT: account_private.notification_retry_v2(uuid,uuid,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_control_v2(boolean,text)'::regprocedure))<>'7b79a453fb900d4d1ce181f0d62ee7ee' then raise exception 'DEFINITION_DRIFT: account_private.notification_control_v2(boolean,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_event_v2(public.account_deletion_requests)'::regprocedure))<>'b2e36ea45e30b9db62f5ad7386087cab' then raise exception 'DEFINITION_DRIFT: account_private.notification_event_v2(public.account_deletion_requests)';end if;
+select md5(coalesce(string_agg(piece,'|' order by piece),'')) into schema_hash from (
+select c.relname||':'||a.attname||':'||format_type(a.atttypid,a.atttypmod)||':'||a.attnotnull::text||':'||a.attidentity::text||':'||coalesce(pg_get_expr(d.adbin,d.adrelid),'') piece
+from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid
+left join pg_attrdef d on d.adrelid=c.oid and d.adnum=a.attnum
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2') and a.attnum>0 and not a.attisdropped
+union all select c.relname||':'||pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2')) x;
+ if schema_hash<>'66c88fa3bbf7528363543c479e005b62' then raise exception 'SCHEMA_DRIFT';end if;
+ if (select count(*) from account_private.notification_gate_v2)<>1 then raise exception 'GATE_MISSING';end if;
+ foreach n in array array['notification_gate_v2','notification_delivery_v2','notification_audit_v2'] loop
+ if not (select relrowsecurity from pg_class where oid=('account_private.'||n)::regclass) then raise exception 'RLS_DRIFT';end if;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_table_privilege(role_,'account_private.'||n,'SELECT,INSERT,UPDATE,DELETE') then raise exception 'TABLE_ACL_DRIFT';end if;
+ end loop;end loop;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_function_privilege(role_,'account_private.notification_retry_v2(uuid,uuid,text)','EXECUTE') or has_function_privilege(role_,'account_private.notification_control_v2(boolean,text)','EXECUTE') then raise exception 'CONTROL_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['anon','authenticated'] loop
+ if has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'CLIENT_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['service_role','account_lifecycle_worker'] loop
+ if not has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or not has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'WORKER_ACL_DRIFT';end if;
+ end loop;
+end $check$;
+select account_private.notification_control_v2(false,'Owner safe rollback: stop notification transport');
+commit;
+```
+
+```sh
+supabase functions deploy account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --no-verify-jwt --use-api --workdir "$ACK_RUN/before"
+```
+
+재적용은710f400소스재배포·after manifest일치확인후아래실행. Migration재실행/테이블삭제/횟수초기화금지. 실제스케줄/배포/원복은아직NOT_TESTED.
+
+```sql
+-- Owner only. Never automatically executed. Data and successful ACKs are retained.
+begin;
+set local lock_timeout='5s';
+do $check$ declare schema_hash text; n text; role_ text; begin
+ if md5(pg_get_functiondef('account_private.guard_request()'::regprocedure))<>'ab2d5125e6490b20152eed688925903b' then raise exception 'DEFINITION_DRIFT: account_private.guard_request()';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications(integer)'::regprocedure))<>'7f4717b359a092095bd42fcd77bb45cd' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack(uuid)'::regprocedure))<>'ca61f5917678e879ab3eb53144a12263' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack(uuid)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notifications_v2(integer)'::regprocedure))<>'49c18d14fd641ba6359c92ae906116d5' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notifications_v2(integer)';end if;
+ if md5(pg_get_functiondef('public.account_deletion_notification_ack_v2(uuid,uuid)'::regprocedure))<>'641196d74a0d8847a93560138c1b3eef' then raise exception 'DEFINITION_DRIFT: public.account_deletion_notification_ack_v2(uuid,uuid)';end if;
+ if md5(pg_get_functiondef('account_private.notification_retry_v2(uuid,uuid,text)'::regprocedure))<>'81a18e587eda199800623ceb76738395' then raise exception 'DEFINITION_DRIFT: account_private.notification_retry_v2(uuid,uuid,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_control_v2(boolean,text)'::regprocedure))<>'7b79a453fb900d4d1ce181f0d62ee7ee' then raise exception 'DEFINITION_DRIFT: account_private.notification_control_v2(boolean,text)';end if;
+ if md5(pg_get_functiondef('account_private.notification_event_v2(public.account_deletion_requests)'::regprocedure))<>'b2e36ea45e30b9db62f5ad7386087cab' then raise exception 'DEFINITION_DRIFT: account_private.notification_event_v2(public.account_deletion_requests)';end if;
+select md5(coalesce(string_agg(piece,'|' order by piece),'')) into schema_hash from (
+select c.relname||':'||a.attname||':'||format_type(a.atttypid,a.atttypmod)||':'||a.attnotnull::text||':'||a.attidentity::text||':'||coalesce(pg_get_expr(d.adbin,d.adrelid),'') piece
+from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_attribute a on a.attrelid=c.oid
+left join pg_attrdef d on d.adrelid=c.oid and d.adnum=a.attnum
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2') and a.attnum>0 and not a.attisdropped
+union all select c.relname||':'||pg_get_constraintdef(k.oid) from pg_constraint k join pg_class c on c.oid=k.conrelid join pg_namespace n on n.oid=c.relnamespace
+where n.nspname='account_private' and c.relname in ('notification_gate_v2','notification_delivery_v2','notification_audit_v2')) x;
+ if schema_hash<>'66c88fa3bbf7528363543c479e005b62' then raise exception 'SCHEMA_DRIFT';end if;
+ if (select count(*) from account_private.notification_gate_v2)<>1 then raise exception 'GATE_MISSING';end if;
+ foreach n in array array['notification_gate_v2','notification_delivery_v2','notification_audit_v2'] loop
+ if not (select relrowsecurity from pg_class where oid=('account_private.'||n)::regclass) then raise exception 'RLS_DRIFT';end if;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_table_privilege(role_,'account_private.'||n,'SELECT,INSERT,UPDATE,DELETE') then raise exception 'TABLE_ACL_DRIFT';end if;
+ end loop;end loop;
+ foreach role_ in array array['anon','authenticated','service_role','account_lifecycle_worker'] loop
+ if has_function_privilege(role_,'account_private.notification_retry_v2(uuid,uuid,text)','EXECUTE') or has_function_privilege(role_,'account_private.notification_control_v2(boolean,text)','EXECUTE') then raise exception 'CONTROL_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['anon','authenticated'] loop
+ if has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'CLIENT_ACL_DRIFT';end if;
+ end loop;
+ foreach role_ in array array['service_role','account_lifecycle_worker'] loop
+ if not has_function_privilege(role_,'public.account_deletion_notifications_v2(integer)','EXECUTE') or not has_function_privilege(role_,'public.account_deletion_notification_ack_v2(uuid,uuid)','EXECUTE') then raise exception 'WORKER_ACL_DRIFT';end if;
+ end loop;
+end $check$;
+select account_private.notification_control_v2(true,'Owner verified v2 Worker before reactivation');
+commit;
+```
+
+### Migration 이력 보완 — 실행 승인 별도
+
+B는기존객체/함수정의일치확인후**이력만**보완한다. SQL을재실행하지않는다. 아래는Owner용으로CLI help문법확인했으나실행하지않았다. 완료후schema_migrations의version/name/statements와실제DB를다시조회한다.
+
+```sh
+mkdir -p "$ACK_RUN/b-history/supabase/migrations"
+cp "$ACK_RUN/candidate/supabase/config.toml" "$ACK_RUN/b-history/supabase/config.toml"
+cp "$ACK_REPO/supabase/candidates/notification_consumer_recovery/20261130113342_personal_notification_consumer.sql" "$ACK_RUN/b-history/supabase/migrations/"
+supabase migration repair 20261130113342 --status applied --project-ref stlhijzpjfgwwdgunlsd --workdir "$ACK_RUN/b-history"
+```
+
+A도Owner가SQL Editor로설치한뒤에만해당버전이력정합화를한다. 아직미적용인A를applied로표시하지않는다. B복구완료와이력잔여를구분하고,알림생성/양OS전수검증/자동경고/운영비절감완료로확대하지않는다. Claude네온G/H·APP89·통합센터설계보존/PITRHOLD/유료인프라추가0.

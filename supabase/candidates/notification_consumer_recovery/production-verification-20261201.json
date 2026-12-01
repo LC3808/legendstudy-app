@@ -1,0 +1,37 @@
+{
+  "date_kst": "2026-12-01",
+  "owner_confirmed_kst": "14:21",
+  "database_checked_kst": "14:25",
+  "status": "READ_RECOVERY_DONE",
+  "table_rows": 0,
+  "rls": true,
+  "consumer_rpc_count": 4,
+  "consumer_acl": "authenticated execute only (plus postgres owner); no direct client table access",
+  "notices_reference": "5 hashes from 2026-11-02 db-before snapshot; 4 reconstructed from approved rich-v1 and WEB 519f22a notice-editor-v2 source in isolated PostgreSQL; ACL matches original grants",
+  "notice_hashes": {
+    "notice_admin_list(integer)": "2afbca7bb3c8d8761ee3fb4dbb890651",
+    "notice_admin_save(jsonb)": "d28fcae4ef35b592fea0f2da73ca2c32",
+    "notice_admin_save_rich(jsonb)": "4d16210a58e09ef8c33dec2781bf551f",
+    "notice_detail(uuid,text)": "105f597e799770bd006dfce97bec425f",
+    "notice_editor_capability()": "d14ff59477d221cc09f4d13d5cefa137",
+    "notice_list(text,integer,integer)": "b8227d9bfef505c825f04a5148edf839",
+    "notice_mark_read(uuid,text,timestamp with time zone)": "4bb102835bbf578ddc0308a7f59a4e93",
+    "notice_media_admin()": "791d004f8326b7590966d44f8229dbfc",
+    "notice_media_read(text)": "85b008c374c38de0f17339135091df5e"
+  },
+  "notice_visible_count": 3,
+  "log_window_kst": [
+    "14:15",
+    "14:25"
+  ],
+  "log_counts": {
+    "user_notifications_list_200": 1,
+    "user_notifications_unread_count_200": 1,
+    "notice_list_200": 13,
+    "selected_routes_non200": 0
+  },
+  "migration_history": "20261130113342 missing; metadata repair approval pending; do not reapply SQL",
+  "user_notification_generation": "NOT_IMPLEMENTED by this package",
+  "android_full_e2e": "NOT_TESTED",
+  "operator_writes_this_task": 0
+}

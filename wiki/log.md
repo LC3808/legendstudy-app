@@ -1,3 +1,7 @@
+## 2026-12-01 — B 운영조회 복구 확인·A 실제 배포 경로 정정
+
+Owner14:21 정상확인,개인list/count200·공지9개기존계약일치·B Migration이력잔여. A는Supabase Edge v38이며기존혜택진단보존후보710f400/63PASS 준비. Cloudflare403별도,운영변경0. [Owner SQL원문·배포명령·전환절차](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지).
+
 ## 2026-12-01 — ACK 토큰 수정·독립 B SQL 제출
 
 A01–18격리/Mock PASS, Worker62PASS/check PASS. 토큰fencing·sink계약보존·개별재처리/감사·정지원복/재적용. Worker는개발브랜치5f7dfa7, 공식main은후보SQL·검증·Wiki만. B 원문변경없이제출. 운영/배포/스케줄/지급0. [전환절차·한계](notification-loading-fix-20261111.md#2026-12-01-토큰-ack-구현-및-독립-b-제출).
