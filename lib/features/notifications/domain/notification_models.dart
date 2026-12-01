@@ -14,10 +14,13 @@ enum NotificationTarget {
   paymentOrder,
   creditHistory,
   essayLab,
+  badge,
   unknown;
 
   static NotificationTarget fromServer(String? raw) {
     switch (raw) {
+      case 'badge':
+        return NotificationTarget.badge;
       case 'inquiry':
         return NotificationTarget.inquiry;
       case 'essay_evaluation':
@@ -42,6 +45,8 @@ enum NotificationTarget {
   /// server-provided target id.
   String? get route {
     switch (this) {
+      case NotificationTarget.badge:
+        return '/my/badges';
       case NotificationTarget.inquiry:
         return '/my/feedback';
       case NotificationTarget.essayEvaluation:
@@ -89,7 +94,9 @@ class UserNotification {
       body: (json['body'] as String?) ?? '',
       target: NotificationTarget.fromServer(json['target_type'] as String?),
       targetId: json['target_id'] as String?,
-      createdAt: created is String ? DateTime.tryParse(created)?.toLocal() : null,
+      createdAt: created is String
+          ? DateTime.tryParse(created)?.toLocal()
+          : null,
       // Trust the server read state; is_read OR a present read_at means read.
       isRead: json['is_read'] == true || readAt != null,
     );

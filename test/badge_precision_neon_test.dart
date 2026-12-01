@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'support/precision_neon_v1.dart' as baseline;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -171,7 +173,9 @@ void main() {
           });
         }
 
-        for (final b in badgeReviewCatalog) {
+        for (final b in badgeReviewCatalog.where(
+          (b) => PrecisionMedalPainter.revisedIds.contains(b.id),
+        )) {
           for (final state in [
             BadgeVisualState.earned,
             BadgeVisualState.locked,
@@ -191,6 +195,59 @@ void main() {
           'total_1000',
           'essay_first',
         ];
+        for (final id in ids) {
+          final b = byId[id]!;
+          await capture(
+            'compare-$id.png',
+            Container(
+              width: 960,
+              padding: const EdgeInsets.all(20),
+              color: const Color(0xff101721),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${b.number}. ${b.name} · ${b.grade.name.toUpperCase()}',
+                    style: const TextStyle(color: Colors.white, fontSize: 22),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      for (final state in [
+                        BadgeVisualState.earned,
+                        BadgeVisualState.locked,
+                      ])
+                        for (final before in [true, false])
+                          Column(
+                            children: [
+                              before
+                                  ? baseline.BadgeView(
+                                      badge: b,
+                                      state: baseline.BadgeVisualState.values
+                                          .byName(state.name),
+                                      size: 210,
+                                    )
+                                  : BadgeView(
+                                      badge: b,
+                                      state: state,
+                                      size: 210,
+                                    ),
+                              Text(
+                                '${before ? '이전' : '수정'} · ${state == BadgeVisualState.earned ? '획득' : '미획득'}',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
         await capture(
           'representatives.png',
           Container(
@@ -292,7 +349,7 @@ void main() {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    for (final size in [80.0, 56.0, 40.0, 28.0])
+                    for (final size in [96.0, 64.0, 44.0, 32.0])
                       Column(
                         children: [
                           BadgeView(

@@ -1,3 +1,4 @@
+import '../../badges/badge_pages.dart';
 import '../../applications/applications_page.dart';
 import '../../credits/credit_balance.dart';
 import '../../lab/score_summary.dart';
@@ -143,6 +144,7 @@ class ProfilePage extends ConsumerWidget {
               );
             },
           ),
+          const MyBadgeEntry(),
           const SectionHeader('LAB'),
           const LsCard(padding: _myCardPadding, child: MyScoreSummary()),
           const SectionHeader('관심 대학·학과'),

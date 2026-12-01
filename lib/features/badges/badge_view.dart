@@ -73,6 +73,94 @@ class PrecisionMedalPainter extends CustomPainter {
   final BadgeVisualState state;
   final double progress, illumination;
   static const center = Offset(100, 100);
+  // Owner requested only these seven representatives before whole-Catalog restyle.
+  static const revisedIds = {
+    'start_first',
+    'total_100',
+    'total_1000',
+    'streak_3',
+    'streak_7',
+    'streak_30',
+    'essay_first',
+  };
+  bool get revised => revisedIds.contains(badge.id);
+  Color get lightColor => switch (badge.grade) {
+    BadgeGrade.bronze => const Color(0xffffbe7c),
+    BadgeGrade.silver => const Color(0xffd6efff),
+    BadgeGrade.gold => const Color(0xffffdf91),
+    BadgeGrade.platinum => const Color(0xffa0e5ff),
+    BadgeGrade.legend => const Color(0xffffd57c),
+    BadgeGrade.hold => const Color(0xff69747c),
+  };
+
+  Paint _polished(Color base, Rect bounds) => Paint()
+    ..shader = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        base.withValues(alpha: .7),
+        Color.lerp(base, Colors.white, .72)!,
+        base,
+        Color.lerp(base, Colors.black, .45)!,
+        base,
+      ],
+      stops: const [0, .24, .43, .73, 1],
+    ).createShader(bounds);
+
+  Paint _numberMetal(Rect bounds) => Paint()
+    ..shader = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Color.lerp(metal, Colors.white, .85)!,
+        Color.lerp(metal, Colors.white, .45)!,
+        Color.lerp(metal, Colors.white, .88)!,
+      ],
+      stops: const [0, .55, 1],
+    ).createShader(bounds);
+
+  void _lightRing(Canvas c, double radius, double fraction, double strength) {
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    void ring(Paint paint) =>
+        c.drawArc(rect, -math.pi / 2, 2 * math.pi * fraction, false, paint);
+    ring(
+      Paint()
+        ..color = lightColor.withValues(alpha: .22 * strength)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.6
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.0),
+    );
+    ring(
+      Paint()
+        ..color = lightColor.withValues(alpha: .65 * strength)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.1
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, .75),
+    );
+    ring(
+      Paint()
+        ..color = Color.lerp(
+          lightColor,
+          Colors.white,
+          .74,
+        )!.withValues(alpha: strength)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .8
+        ..strokeCap = StrokeCap.round,
+    );
+    // Narrow reflected light on the metal next to, not replacing, the core.
+    c.drawArc(
+      Rect.fromCircle(center: center, radius: radius - 1.6),
+      -math.pi / 2,
+      2 * math.pi * fraction,
+      false,
+      Paint()
+        ..color = lightColor.withValues(alpha: .19 * strength)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .55,
+    );
+  }
+
   bool get lit =>
       state == BadgeVisualState.earned || state == BadgeVisualState.newlyEarned;
   Color get metal => switch (badge.grade) {
@@ -170,7 +258,26 @@ class PrecisionMedalPainter extends CustomPainter {
           ..strokeWidth = 1,
       );
     }
-    if (lit) {
+    if (revised && lit) {
+      _lightRing(canvas, 85.1, 1, illumination);
+      if (badge.grade == BadgeGrade.legend) {
+        // Separate inner bezel gives Legend its own silhouette/detail in grayscale.
+        circle(canvas, 78.6, metal.withValues(alpha: .75), 1.4);
+        _lightRing(canvas, 77.3, 1, .48 * illumination);
+        for (final a in [-.75, .75, math.pi - .75, math.pi + .75]) {
+          canvas.drawArc(
+            Rect.fromCircle(center: center, radius: 80.3),
+            a,
+            .13,
+            false,
+            Paint()
+              ..color = metal
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.4,
+          );
+        }
+      }
+    } else if (lit) {
       final glow = Paint()
         ..color = metal.withValues(alpha: .30 * illumination)
         ..style = PaintingStyle.stroke
@@ -203,6 +310,8 @@ class PrecisionMedalPainter extends CustomPainter {
             ..strokeWidth = 1.1,
         );
       }
+    } else if (revised && state == BadgeVisualState.progress && progress > 0) {
+      _lightRing(canvas, 91, progress, 1);
     } else if (state == BadgeVisualState.progress && progress > 0) {
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: 91),
@@ -285,7 +394,12 @@ class PrecisionMedalPainter extends CustomPainter {
           fontSize: fontSize,
           fontWeight: weight,
           letterSpacing: spacing,
-          color: color,
+          color: revised && lit && fontSize >= 40 ? null : color,
+          foreground: revised && lit && fontSize >= 40
+              ? _numberMetal(
+                  Rect.fromLTWH(0, 0, fontSize * text.length, fontSize),
+                )
+              : null,
           height: 1,
         ),
       ),
@@ -369,8 +483,20 @@ class PrecisionMedalPainter extends CustomPainter {
         ..lineTo(127, 62)
         ..quadraticBezierTo(120, 58, 113, 63)
         ..close(),
-      Paint()..color = color,
+      revised && lit
+          ? _polished(color, const Rect.fromLTWH(112, 50, 19, 13))
+          : (Paint()..color = color),
     );
+    if (revised && lit) {
+      c.drawLine(
+        const Offset(114, 53),
+        const Offset(126, 53),
+        Paint()
+          ..color = lightColor.withValues(alpha: .45 * illumination)
+          ..strokeWidth = .8
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.3),
+      );
+    }
   }
 
   void _essay(Canvas c, Color color) {
@@ -390,6 +516,17 @@ class PrecisionMedalPainter extends CustomPainter {
       pen,
     );
     c.drawLine(const Offset(100, 85), const Offset(100, 117), pen);
+    if (revised) {
+      for (var i = 0; i < 3; i++) {
+        c.drawLine(
+          Offset(70, 89.0 + i * 6),
+          Offset(91, 92.0 + i * 6),
+          Paint()
+            ..color = color.withValues(alpha: .35)
+            ..strokeWidth = .6,
+        );
+      }
+    }
     final nib = Path()
       ..moveTo(103, 103)
       ..lineTo(111, 78)
@@ -411,6 +548,20 @@ class PrecisionMedalPainter extends CustomPainter {
         ..color = const Color(0xff25303a)
         ..strokeWidth = 1,
     );
+    if (revised) {
+      c.drawLine(
+        const Offset(113, 79),
+        const Offset(134, 60),
+        Paint()
+          ..color = lit ? const Color(0xffffedca) : color
+          ..strokeWidth = .7,
+      );
+      c.drawCircle(
+        const Offset(124, 77),
+        1.5,
+        Paint()..color = const Color(0xff26313b),
+      );
+    }
     if (badge.id == 'essay_revision') {
       c.drawArc(const Rect.fromLTWH(60, 52, 60, 60), 3.6, 1.9, false, pen);
       c.drawPath(
@@ -434,7 +585,9 @@ class PrecisionMedalPainter extends CustomPainter {
         ..lineTo(120, 47)
         ..lineTo(116, 62)
         ..close(),
-      Paint()..color = color,
+      revised && lit
+          ? _polished(color, const Rect.fromLTWH(80, 41, 40, 24))
+          : (Paint()..color = color),
     );
     c.drawLine(
       const Offset(86, 65),
@@ -458,8 +611,21 @@ class PrecisionMedalPainter extends CustomPainter {
             ..moveTo(0, 0)
             ..quadraticBezierTo(-7, -6, -3, -13)
             ..quadraticBezierTo(5, -7, 0, 0),
-          Paint()..color = color,
+          revised && lit
+              ? _polished(color, const Rect.fromLTWH(-7, -13, 12, 13))
+              : (Paint()..color = color),
         );
+        if (revised) {
+          c.drawLine(
+            const Offset(0, -1),
+            const Offset(-2, -10),
+            Paint()
+              ..color = (lit ? const Color(0xfffff4d6) : color).withValues(
+                alpha: .35,
+              )
+              ..strokeWidth = .45,
+          );
+        }
         c.restore();
       }
     }

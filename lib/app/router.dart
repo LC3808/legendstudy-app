@@ -1,3 +1,4 @@
+import '../features/badges/badge_pages.dart';
 import '../features/learning/learning_widgets.dart';
 import '../features/analytics/usage_tracking.dart';
 import '../features/notices/notices.dart';
@@ -264,6 +265,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/my',
                 builder: (context, state) => const ProfilePage(),
                 routes: [
+                  GoRoute(
+                    path: 'badges',
+                    builder: (_, _) => const NestedPage(
+                      title: '나의 배지',
+                      child: BadgeCollectionPage(),
+                    ),
+                  ),
                   GoRoute(
                     path: 'credits',
                     builder: (_, _) => const NestedPage(

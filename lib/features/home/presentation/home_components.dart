@@ -1,3 +1,5 @@
+import '../../badges/badge_pages.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -74,7 +76,10 @@ class HomeStudyCard extends ConsumerWidget {
       title: '나의 공부 시간',
       accentColor: AppTokens.info,
       icon: Icons.timer_outlined,
-      body: body,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [body, const HomeBadgeSummary()],
+      ),
       action: TextButton(
         onPressed: () => context.go('/study'),
         child: const Text('학습으로 이동'),
