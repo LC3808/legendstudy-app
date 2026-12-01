@@ -391,4 +391,37 @@ Owner가 우선 요청한 PHASE 1의 구현·검수 후보를 제출했다. 공�
 
 보존7질문은 기존 [배지 설계](study-badge-system-v1-design.md#저장-선택-전-일곱-보존-질문) 답변을 재사용했다. 이번 코드는 표시전용 정의와 위젯이고 학생 원본·집계·지급 저장소를 새로 선택하지 않는다. 실제생산backend 계약을검증했다고확대하지않는다.
 
-구현 Git: [`1587f3d`](https://github.com/LC3808/legendstudy-app/commit/1587f3d), `codex/student-activation-precision-neon` Push 완료. 공식 main에는 Wiki/검수자료만 선택 게시하고 제품 코드/APP89 릴리스는 통합하지 않았다. 재현: 해당 개발 브랜치에서 `./tool/flutterw test --no-pub test/badge_precision_neon_test.dart --dart-define=BADGE_RENDER_DIR=wiki/student-activation-ui-20261130/precision-neon-flutter`. [Catalog 메타데이터](https://github.com/LC3808/legendstudy-app/blob/1587f3d/assets/badges/metadata/catalog-review-v1.json).
+
+## 2026-12-01 PHASE 1 개선 및 PHASE 2~4 구현
+
+**PARTIAL — 개발 코드·격리/Flutter 검증 완료, 디자인·정책·운영 활성화·신규 출시 승인 대기.** 소스 `8cf93f0`부터 개발 브랜치에 보존. 공식 main에는 Wiki/검수화면만 선택 게시하며 제품 코드를 병합하지 않는다.
+
+### 실제 디자인·Native 화면
+
+- [기존 검수판의 대표7개 전후 비교](student-activation-ui-20261130/badge-review-board.html#revision), [수정7개 실제Flutter](student-activation-ui-20261130/precision-neon-v2/representatives.png), [96/64/44/32px·상태·배경](student-activation-ui-20261130/precision-neon-v2/states-and-sizes.png). 이전 획득/수정 획득/이전 미획득/수정 미획득 순서. 기존1587f3d painter를 test-only fixture로 보존해 동일 엔진/크기로 렌더했다.
+- 얇은 광원core/확산/금속반사, 선명한숫자, 깃발·펜촉·월계수 소재, Legend 이중bezel/왕관 보강. 지정7개만 수정. 기존18개·Catalog25 유지, 전체25 추가 리스타일 승인 대기. DESIGN_DIRECTION_APPROVED / INDIVIDUAL_ASSET_REVIEW_PENDING.
+- [MY 컬렉션](student-activation-ui-20261130/precision-neon-v2/badge-collection.png), [상세](student-activation-ui-20261130/precision-neon-v2/badge-detail.png), [홈요약](student-activation-ui-20261130/precision-neon-v2/badge-home.png), [묶음축하](student-activation-ui-20261130/precision-neon-v2/badge-celebration.png)는 **앱테마·실제 Flutter 위젯+합성fixture 화면**, 실제학생/실기기/운영지급 증거가 아니다.
+- Native 컬렉션6분류, 조건·단위·현재값·다음목표·별도 달성/등록날짜, HOLD25번 목표분모제외, 신규900ms1회점등/reduced-motion. 정확한 과거날짜 불명 안내. 본인 실제 서버값만 표시하고 null은 갱신대기. 획득·현재progress를 혼동하지 않음.
+- MY 진입·기존 공부시간 카드 내부 작은 홈요약·/my/badges 추가. HomeRegistry/default/설정ID 불변. BADGES_RELEASE_ENABLED 기본false+서버APPROVED/enabled 이중gate. 비활성 시 새 메뉴/RPC요청 없음. Study 저장 완료와 Badge 조회를 결합하지 않고 synced기록 변경 후1회refresh. 중복조회·8초timeout·계정별초기화·지연응답/ACK경합 차단.
+- 묶음축하는 서버ACK 성공 이후 제거. 실패·재시도 유지, 확인한ID는 늦은조회로 부활하지 않음. 소급팝업폭탄 없음. 현재cache는 계정별메모리이며 재실행오프라인에서는 서버획득이력을 만들어내지 않고 오류/재시도. Painter 자체는 offline렌더.
+
+### 통합 알림센터
+
+[전체](student-activation-ui-20261130/precision-neon-v2/notification-center-all.png) · [부분실패/캐시](student-activation-ui-20261130/precision-neon-v2/notification-center-partial-cache.png). 기존NoticeApi·개인NotificationApi 재사용, 공지본문 복제/신규공지DB/관리자재개발 없음. 최초진입직접공지·업데이트요약2~3줄, 전체/서비스소식/나의알림, 고정우선+날짜정렬. 공지20/개인50 pagination 및 출처별더보기. 두source 독립조회·8초timeout·각영역retry, 정상0건/부분/전체실패/cache 구분. 인증대기 중에도 공개공지 조회를 먼저 시작한다. 계정전환시캐시비움·이전응답폐기. '나의 알림 모두 읽음'은 기존 개인RPC만 적용, 공지읽음기록과 분리. 기존공지상세 진입 보존.
+
+신규 badge_earned/badge 소비 및 /my/badges 경로 준비. 기존 APP88/89 unknown type 안전fallback을 유지하고 실제 badge 개인알림생성은 별도 DB후보승인 전0. 임의입시/학습/신규자료 알림생성기를 추가했다고 보고하지 않는다.
+
+### 검증 및 릴리스 경계
+
+- 배지(디자인5+Native15) **20 PASS**, 실제DB JSON→Flutter parser 포함. 별도디자인렌더6/Native렌더1 PASS(중복테스트 합산하지 않음).
+- 통합센터+기존알림/공지/repository **66 PASS**. 별도렌더포함실행20 PASS. 학습core/repository/focus/home·MY회귀 **72 PASS**. 합계서로다른범위158 PASS. 신규통합코드 정적분석 No issues. 전체repository테스트 PASS 주장 아님.
+- DB41격리PASS 및 승인후적용순서는 [엔진실제구현](study-badge-system-v1-design.md#2026-12-01-phase-2-구현). 미승인정책을 test fixture에서만 활성화했다.
+- Android debug APK 빌드 PASS,233820775bytes(약223MiB,멀티ABI debug). PNG 배지asset0개. 변경 전 동등build를 만들지 않아 용량증가/AOT release차이/GPU·배터리실측 NOT_TESTED. 검수PNG는Wiki전용이며 앱번들아님. 기존Gradle/AGP/Kotlin의향후지원종료경고가있으나이번업그레이드범위아님.
+- iOS Simulator debug 빌드 PASS(서명/설치 없음, Xcode73.2초). iPhone12ProMax unavailable, Android연결0으로 양OS 실기기·로그인/실제획득/운영알림 NOT_TESTED. 설치·APP89IPA/AAB/Archive변경0. 기존 사용자데이터·Credit/결제/ACK·Provider·운영배포/지급0.
+- 신규릴리스 번호미정. 현재개발branch는출시88기반이며 APP89 b894ffb 후보포함기능을검증후선택통합해야함. 이번debug산출물은스토어후보아님. 최종25디자인·정책·운영DB·소급·APP출시는별도Owner승인.
+
+### Owner 판단 범위
+
+대표7개디자인→승인후전체25. 첫걸음최소시간(기존1초/권장5분),연속일30분,최초1회/반복성취노출,증거기반테스트제외,정정삭제시획득보존/부정무효화,day_8명칭후보,최종Catalog조건. 소급인정·KST union·실제학습기반·기존이력보존·성장HOLD 원칙은이미확정으로재승인요구하지않는다. 정책결정후운영dry-run·실기기·실행자활성화및신규릴리스검수로진행한다.
+
+최종 검수 보완: `be3470e`에서 렌더fixture의 ProviderScope 재사용을 분리하고 실제 묶음축하 표시→확인→제거를 검증했다. [확인 이후 화면](student-activation-ui-20261130/precision-neon-v2/badge-celebration-acknowledged.png). 기존52PNG hash동일,검수판67PNG참조/압축데이터정합PASS. 이미지표시증거를 실제지급으로 확대하지 않는다.

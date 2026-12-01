@@ -851,3 +851,8 @@ supabase migration repair 20261130113342 --status applied --project-ref stlhijzp
 ```
 
 A도Owner가SQL Editor로설치한뒤에만해당버전이력정합화를한다. 아직미적용인A를applied로표시하지않는다. B복구완료와이력잔여를구분하고,알림생성/양OS전수검증/자동경고/운영비절감완료로확대하지않는다. Claude네온G/H·APP89·통합센터설계보존/PITRHOLD/유료인프라추가0.
+
+
+## 2026-12-01 통합 알림센터 개발
+
+기존 B 운영소비복구 DONE 유지·재설치0. [실제 구현·화면·66개 검사](student-activation-ui-20261130.md#2026-12-01-phase-1-개선-및-phase-24-구현)를 추가했다. 공지와 개인알림 독립조회, 최초공지직접노출,3필터,상태분리,계정cache격리,개인만모두읽음. 제품코드는개발branch 미배포. 배지알림enum/outbox는격리검증후보이며 운영생성0. A ACK 전환·Worker·스케줄은이번변경에포함하지않음.

@@ -1,6 +1,6 @@
 # 학습 배지 v1 — PHASE A 설계, 2026-11-25
 
-상태 **DONE(설계 초안) / PLANNED(구현)**. Catalog·조건·등급은 Owner 검토 전 후보다. 운영 DB 설치·지급·이미지 제작 없음. 기존 [Achievement 결정](roadmap-academic-analytics.md#9-achievement--badge-engine), [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md), [Study 계약](study-v1.md)을 재사용한다. 로그인/광고/합격 예측 배지는 금지한다. 공부량은 Behaviour이며 성적 성장의 증거가 아니다.
+최신 상태는 하단 **2026-12-01 PHASE 2 구현**을 참조한다. 다음은 보존한 초기 설계 이력이다. 상태 **DONE(설계 초안) / PLANNED(당시 구현)**. Catalog·조건·등급은 Owner 검토 전 후보다. 운영 DB 설치·지급·이미지 제작 없음. 기존 [Achievement 결정](roadmap-academic-analytics.md#9-achievement--badge-engine), [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md), [Study 계약](study-v1.md)을 재사용한다. 로그인/광고/합격 예측 배지는 금지한다. 공부량은 Behaviour이며 성적 성장의 증거가 아니다.
 
 ## 목적과 기존 구조
 
@@ -159,3 +159,43 @@ APP88/기존89는보존. 통합센터/배지는별도신규릴리스이며버전
 ## 2026-12-01 PHASE 1 구현 및 최신 디자인 결정
 
 Owner는 Concept A Precision Neon 방향만 승인했고 기존 선형 아이콘안은 DESIGN_REJECTED다. 원형 메달·숫자 중심의 실제 Flutter BadgeView 후보와25개 검수판을 구현했다. Catalog ID/명칭/등급/조건은 위 표 그대로 유지. 배지 조건 미확정 항목을 자동 승인하지 않는다. 지급엔진/운영설치/소급지급은 아직 미실행. [실제 렌더·정책 판단 목록·검증](student-activation-ui-20261130.md#2026-12-01-precision-neon-phase-1-실제-구현). 개별 아트 승인과 방향 승인은 분리한다.
+
+
+## 2026-12-01 PHASE 2 구현
+
+**IMPLEMENTED / TESTED(격리) / POLICY_APPROVAL_PENDING / NOT_DEPLOYED / NOT_ACTIVE**. 소스 `8cf93f0`. 상단 초기 설계의 미구현 표시는 당시 이력이며 현재 구현은 이 절을 기준으로 한다. 기존 일곱 보존 질문의 답변을 재사용한다: 원본 Study/Essay 불변, 파생 daily/progress만 갱신, award 및 별도 무효화 사건 보존, 사용자 UUID 유지, 학습행동과 성적성장 구분, 본인 접근·탈퇴차단, 버전·cutoff·digest 재현.
+
+### 실제 구현 및 정책 경계
+
+- [검증한 후보 패키지](https://github.com/LC3808/legendstudy-app/tree/8cf93f0/supabase/candidates/study_badges_v1): `20261201130901_badge_engine_candidate.sql`은 별도 Owner 승인 후 설치할 SQL이며 이번 운영 실행0. 예전 `design.sql`은 실행 차단된 설계 이력이다.
+- `badge_private`: Catalog25, 정책버전, 명시적 제외근거, source event, 사용자별 job, 일별 union 집계, progress, award/event, celebration, notification outbox. 일반 사용자·anon·service_role 직접 접근 차단/RLS. 공개 소비RPC는 본인 `my_badges()` 및 `badge_celebration_ack(uuid)` 두 개뿐. SECURITY DEFINER+빈 search_path+기존 account_private.allowed 재사용.
+- Catalog ID·이름·등급 유지. essay_growth 지급 제외. 설치 시 enabled/notifications_enabled=false, 정책 approved=false. Flutter `BADGES_RELEASE_ENABLED=false`와 서버 enabled+APPROVED 이중 게이트. 설치만으로 지급·메뉴 노출·스케줄이 활성화되지 않음.
+- KST·완료된 서버 active_segments(milliseconds)·기기간 중복 range union. 첫 사용자만 유효 과거 범위 집계, 다음 job은 변경 날짜만 재집계. 현재/과거 최장 연속·일/월 최대 달성 구분. 연속 중단으로 기존 award 회수하지 않음.
+- 별도 attach-events 후보가 기존 source insert/update/delete를 짧은 dirty queue 쓰기로 연결. 계산 실패는 원본 학습 저장을 롤백하지 않고 서버로그/재처리 대상으로 남김. 사용자별 잠금·event/award unique·bounded retry(5회). `process_ready`는 bounded executor 함수이고 실제 신뢰된 실행자·스케줄은 미배포다.
+- immutable 조건 정의는 신규 버전으로만 추가. v1 테스트 후보는 첫 유효1초·연속일30분·최초1회·정정후획득보존이다. **Owner의 최종 승인이 아니며 5분 권장값을 몰래 채택하지 않았다.** day_8 한계 돌파 유지. 반복 일/월 달성은 daily projection에서 계산 가능하나 별도 저장·노출은 정책 승인 전 미구현.
+- 탈퇴 접근차단, 사용자 인자 없는 본인 조회, 알림·획득 소유자검사. 정확한 역사적 threshold crossing을 입증하지 못하면 achieved_at=null, 실제 등록시각 awarded_at 구분. 과거 지급시각을 날조하지 않음.
+- 알림은 여러 획득을 celebration 1건으로 묶고 기존 user_notifications에 outbox/dedupe 연계. 알림 실패가 award를 중복 생성하지 않음. 기존 enum에는 badge_earned/badge가 없어 별도 원본 constraint hash guard가 있는 `notification-extension.sql`을 준비했다. 이번 미적용. 강제 push 없음.
+
+### 격리 검증 및 dry-run
+
+PostgreSQL17 로컬 일회용 fixture **41 시나리오 PASS**. [실행 결과·필수25개 매핑](https://github.com/LC3808/legendstudy-app/tree/8cf93f0/supabase/candidates/study_badges_v1/isolation-results.json), `run_isolation.py --port 55453`이 생성한 자체 DB만 삭제한다. 원본 fixture/B 소비계약+candidate를 설치해 정상획득·반복/동시event·다중획득·시간union·자정월경계·현재/최장연속·소급중복·명시QA제외·정정삭제·버전·무효화·retry·타인차단·HOLD·부모연결essay·실패취소제외·알림실패를 검증했다. 별도 원복/재적용 시 award hash 동일·gate OFF 검증. 운영 함수·데이터 보존을 실제 운영 적용 후 검증했다는 뜻이 아니다.
+
+`dry_run`은 고정 cutoff/version+UUID keyset 최대100명씩 읽기 전용. `summarize_dry_run.py`로 예상사용자·배지/등급분포·기지급·시점미상·제외·미완료·비정상 source를 합산한다. 격리9사용자 표본: 신규예상2, 기존12, 시점미상1, malformed1. 이는 **실제 학생 수/운영 예상 지급량이 아니다**. 운영 dry-run NOT_TESTED, 운영 소급지급0.
+
+### Owner 적용 후보 순서 및 원복
+
+1. 정책/명칭/제외·정정·반복 저장 방식 확정. 원본과 UUID·권한·기존함수/공지 계약 baseline 보관.
+2. `preflight.sql`로 source columns·기존RPC 정의/권한/constraint hashes·신규객체 부재 확인. 달라지면 중단.
+3. 초기 Migration 설치(gate OFF) 후 `verify.sql`로Catalog25/RLS/ACL/소비계약확인. 명시승인 없이는 실행하지 않음.
+4. 알림 enum 확장은 독립검토/별도 `notification-extension.sql`; 기존타입 유지. 승인된 version에만 정책 true 설정하고 production dry-run을 먼저 검수.
+5. 신규 APP 코드 검수·출시 승인 및 APP89 기능 포함 대조. 그 후 별도 승인된 trusted executor/원천event attach/활성화. 기존 APP88/89는 알 수 없는 badge target을 안전하게 처리하지만 배지 UI는 없음.
+6. 소급 지급은 고정 cutoff·작은 batch·사용자별 요약으로 별도 승인 후 수행. 실패 job/outbox를 점검하고 원인 해소 후 해당 event만 재처리. 일괄 강제 지급 금지.
+7. 장애시 실행자/스케줄을 먼저 정지하고 `rollback.sql`로 gate OFF·원천trigger분리·private권한회수. award/history/알림행 삭제 없음, my_badges는 disabled 응답 유지.
+8. `reapply.sql`은 보존schema에서 계약/Catalog확인 후 소비권한만 복원. 초기 CREATE Migration을 재실행하지 않는다. 정책·event·실행자·활성화는 독립 승인·검증한다. 알림enum 축소는 기존행을 깨뜨릴 수 있어 원복에서 삭제/축소하지 않음.
+
+### 남은 범위와 비용
+
+- 운영 설치/권한·실제 사용자계정·운영분포/EXPLAIN 부하·실제 전달·trusted executor 연결 NOT_TESTED. 정책·운영DB·소급·출시 승인 대기.
+- Essay는 검증한 essay_exam_private.runs completed/result/동일시험·동일계정 parent만 연결. 다른 과거 논술 저장소 어댑터는 미연결이며 소급 전 대상범위 확정 필요.
+- 날짜가 바뀌고 아직 job 갱신 전인 일/월/연속 progress는 null/갱신대기로 표시. 화면진입 때 source 전체 재계산하지 않는다. 실제 운영 executor 주기/latency는 미측정.
+- AI/추가유료인프라/polling0. source_events 및 projection의 실제 성장량·보관기간/성능은 운영 dry-run 검수 항목. PITR HOLD 유지. 과도한 보관을 줄이는 정리 정책은 학생 원본을 삭제하는 작업으로 대체하지 않는다.
