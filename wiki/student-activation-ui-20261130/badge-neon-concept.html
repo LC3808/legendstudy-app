@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegendStudy 배지 — Neon Energy 리스타일 콘셉트 (대표 5개 검수 / 2026-12-01)</title>
+<style>
+  :root{
+    --page:#F4F6F8; --surface:#FFFFFF; --brand:#FFA300; --brandInk:#A94B00;
+    --navy:#1B2A4A; --t2:#5B6472; --t3:#8A93A3; --cardBorder:#E6E9EE; --majorBorder:#C4CCD7;
+    --radius:14px; --dark:#0C0F16; --darkCard:#141A24; --darkBorder:#262E3B; --darkT2:#9AA7B8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px;}
+  header.top{padding:24px;background:var(--surface);border:1px solid var(--majorBorder);
+    border-radius:var(--radius);box-shadow:0 2px 4px #0D1B2A0D;margin-bottom:22px;}
+  header.top h1{font-size:21px;margin:0 0 6px;font-weight:800;letter-spacing:-.2px;}
+  header.top p{margin:4px 0;color:var(--t2);font-size:13.5px;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:#FFF3DC;color:var(--brandInk);margin-right:6px;}
+  .tag.warn{background:#FDECEC;color:#B42332;} .tag.ok{background:#E7F5EE;color:#1F9D57;}
+  section{background:var(--surface);border:1px solid var(--majorBorder);border-radius:var(--radius);
+    box-shadow:0 2px 4px #0D1B2A0D;padding:22px;margin-bottom:22px;}
+  h2{font-size:17.5px;font-weight:800;margin:0 0 4px;}
+  h2 .n{color:var(--brandInk);font-size:12.5px;font-weight:700;margin-right:8px;}
+  .sub{color:var(--t2);font-size:13px;margin:0 0 16px;}
+  .note{font-size:12.5px;color:var(--t2);background:var(--page);border:1px solid var(--cardBorder);
+    border-radius:10px;padding:10px 12px;margin:12px 0 0;}
+  /* dark stage for neon badges */
+  .stage{background:radial-gradient(130% 130% at 50% 0%,#161D2A 0%,var(--dark) 70%);
+    border-radius:16px;padding:22px 16px;border:1px solid #1E2735;}
+  .stage.light{background:linear-gradient(180deg,#FBFCFE,#EEF1F5);border:1px solid var(--cardBorder);}
+  .reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+  .rep{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
+  .rep .nm{font-size:13px;font-weight:700;color:#EAF0F8;}
+  .rep .mt{font-size:11px;color:#8CA0B8;}
+  .stage.light .rep .nm{color:var(--navy);} .stage.light .rep .mt{color:var(--t3);}
+  .row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-end;}
+  .u{display:flex;flex-direction:column;align-items:center;gap:7px;}
+  .u .cap{font-size:11.5px;color:#9FB1C6;} .stage.light .u .cap{color:var(--t2);}
+  .u .pct{font-size:12px;font-weight:700;color:#EAF0F8;} .stage.light .u .pct{color:var(--navy);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:620px){.two{grid-template-columns:1fr}}
+  .modecap{font-size:12px;color:var(--t2);text-align:center;margin-top:8px;}
+  .phone{width:300px;border:1px solid var(--majorBorder);border-radius:26px;overflow:hidden;
+    background:var(--page);box-shadow:0 6px 18px #1B2A4A14;margin:0 auto;}
+  .phone .bar{height:34px;background:var(--surface);display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--t3);border-bottom:1px solid #EDF0F3;}
+  .phone .screen{padding:12px;}
+  .card{background:var(--surface);border:1px solid var(--majorBorder);border-radius:14px;
+    box-shadow:0 2px 4px #0D1B2A0D;padding:12px;margin-bottom:10px;}
+  .mini{font-size:11.5px;color:var(--t2);}
+  .btn{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;
+    padding:8px 16px;border-radius:9px;border:none;cursor:pointer;}
+  .legendkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .kk{font-size:11px;color:var(--t2);border:1px solid var(--cardBorder);border-radius:8px;padding:5px 9px;
+    display:flex;align-items:center;gap:7px;background:var(--surface);}
+  .dot{width:12px;height:12px;border-radius:50%;}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;}
+  th,td{border:1px solid var(--cardBorder);padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:var(--page);font-weight:700;}
+  footer{color:var(--t3);font-size:12px;text-align:center;margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>배지 Neon Energy 리스타일 — 대표 5개 검수 콘셉트</h1>
+  <p><span class="tag">DESIGN / 2026-12-01</span><span class="tag warn">OWNER 승인 대기</span><span class="tag ok">전체 25개 적용 전</span></p>
+  <p>콘셉트: <b>Future · Achievement · Neon Energy</b> — 미래지향 미니멀, 차콜 메탈릭 내부, 외곽 프레임 네온 발광. 시각 디자인 개선만 수행하며 기존 Catalog 25·ID·등급·획득 조건·<b>등급별 프레임 형태·분류별 심볼·데이터 계약</b>을 그대로 유지합니다.</p>
+  <p class="mini">경계: Muselry 코드·자산·위키 미반입(디자인 방향만 차용), 테슬라 로고·고유 자산 비복제, 추가 API·유료 인프라 0, APP89·운영 DB 미변경. 평상시 지속 애니메이션 없음. 기존 파라메트릭 SVG · <code>BadgeView(category,grade,state,progress)</code> 구조 유지. 근거: [student-activation-ui-20261130.md], <code>app_theme.dart</code>.</p>
+</header>
+
+<!-- A -->
+<section>
+  <h2><span class="n">A</span>등급별 대표 배지 5개 (획득 상태)</h2>
+  <p class="sub">등급은 <b>프레임 형태(유지) + 네온 색·강도 + 텍스트 라벨</b>로 구분. 차콜 내부 + 간결한 중앙 심볼. 최상위(Legend)는 브랜드 골드·앰버 이중 프레임.</p>
+  <div class="stage"><div class="reps" id="repA"></div></div>
+  <div class="legendkey" id="key"></div>
+  <div class="note">과도한 Glow를 쓰지 않습니다(단일 blur, 절제된 강도). 색만으로 구분하지 않도록 프레임 형태·점등 유무·라벨을 병행합니다. 대표 심볼은 누적(산)으로 통일해 등급 형태 차이를 보여줍니다.</div>
+</section>
+
+<!-- B -->
+<section>
+  <h2><span class="n">B</span>상태 — 미획득 / 진행 중 / 획득</h2>
+  <p class="sub">미획득=네온 OFF·저채도·자물쇠 · 진행 중=외곽 네온 라인 부분 점등 · 획득=전체 프레임 점등. 상태도 색이 아니라 점등 범위·형태로 읽힙니다.</p>
+  <div class="stage"><div class="row" id="repB"></div></div>
+</section>
+
+<!-- C -->
+<section>
+  <h2><span class="n">C</span>진행률 25 / 50 / 75 / 100%</h2>
+  <p class="sub">진행률에 따라 외곽 프레임을 따라 네온 라인이 점등. 100%는 서버 획득 확정의 표시이지 지급 자체가 아닙니다(진행률 ≠ 지급 확정).</p>
+  <div class="stage"><div class="row" id="repC"></div></div>
+</section>
+
+<!-- D -->
+<section>
+  <h2><span class="n">D</span>MY 배지 컬렉션 적용</h2>
+  <p class="sub">차콜 메탈릭 메달이 라이트 MY 카드 위에 올라간 모습. 배지 자체는 다크 메달이라 라이트/다크 어느 배경에서도 심볼이 명확합니다.</p>
+  <div class="phone"><div class="bar">MY · 배지함</div><div class="screen" id="myScreen"></div></div>
+</section>
+
+<!-- E -->
+<section>
+  <h2><span class="n">E</span>라이트 모드 / 다크 모드</h2>
+  <p class="sub">배지는 동일한 차콜 메달. 주변 배경만 테마에 따라 바뀌며, 네온 강도는 배경 대비에 맞춰 읽히도록 조정합니다.</p>
+  <div class="two">
+    <div><div class="stage light"><div class="row" id="repLight"></div></div><div class="modecap">라이트 모드 (페이지 #F4F6F8)</div></div>
+    <div><div class="stage"><div class="row" id="repDark"></div></div><div class="modecap">다크 모드</div></div>
+  </div>
+</section>
+
+<!-- F -->
+<section>
+  <h2><span class="n">F</span>배지 획득 애니메이션 콘셉트 (1회성)</h2>
+  <p class="sub">신규 획득: 외곽을 따라 빛이 한 바퀴 이동 → 전체 프레임·중앙 심볼 활성화. <b>1회성</b>이며 평상시 반복 애니메이션은 없습니다. <code>prefers-reduced-motion</code>에서는 애니메이션 없이 최종 점등 상태로 표시합니다.</p>
+  <div class="stage">
+    <div class="row">
+      <div class="u"><div id="animHost"></div><div class="cap">신규 획득 1회 연출</div></div>
+      <div class="u"><div id="animLegend"></div><div class="cap">Legend — 이중 프레임 점등</div></div>
+    </div>
+    <div style="text-align:center;margin-top:16px"><button class="btn" id="replay">다시 재생 ▸</button></div>
+  </div>
+  <div class="note">구현: Flutter는 CustomPainter + <code>Path.computeMetrics()</code>로 외곽 점등(dash), 발광은 <code>MaskFilter.blur</code>/그림자로 표현. 1회성 트리거(획득 확정 시)만 재생하고 idle 루프는 없음. 축하 바텀시트는 기존 비차단 1회 안내 계약을 그대로 사용.</div>
+</section>
+
+<section>
+  <h2><span class="n">▸</span>적용 범위 / 다음 단계</h2>
+  <table>
+    <tr><th>항목</th><th>상태</th></tr>
+    <tr><td>대표 5개(등급별) 네온 리스타일</td><td>이 콘셉트에서 제시 · <b>Owner 승인 대기</b></td></tr>
+    <tr><td>Catalog 25개 전체 적용</td><td>Owner 디자인 승인 후 진행</td></tr>
+    <tr><td>기존 Catalog·ID·등급·조건·프레임 형태·심볼</td><td>변경 0 (보존)</td></tr>
+    <tr><td>BadgeView 계약 · 파라메트릭 SVG 구조</td><td>유지 (렌더만 교체: 차콜 fill + 네온 stroke + glow filter)</td></tr>
+    <tr><td>APP89 · 운영 DB · 지급 · 배포</td><td>변경 0</td></tr>
+  </table>
+</section>
+
+<footer>LegendStudy · Claude(UI/UX lead) · Neon Energy 콘셉트 · 2026-12-01 · DESIGNED / OWNER 승인 대기</footer>
+</div>
+
+<script>
+// ---- geometry (frame shapes PRESERVED from base system) ----
+function framePath(grade){
+  switch(grade){
+    case 'bronze': return 'M50 10 a40 40 0 1 0 0.01 0 Z';
+    case 'silver': return 'M34 12 h32 a22 22 0 0 1 22 22 v32 a22 22 0 0 1 -22 22 h-32 a22 22 0 0 1 -22 -22 v-32 a22 22 0 0 1 22 -22 Z';
+    case 'gold':   return 'M50 10 L86 24 V54 Q86 78 50 90 Q14 78 14 54 V24 Z';
+    case 'platinum':return 'M50 8 L85 29 V71 L50 92 L15 71 V29 Z';
+    case 'legend': {
+      let p='';const cx=50,cy=50,o=42,i=30;
+      for(let k=0;k<16;k++){const a=Math.PI/8*k-Math.PI/2;const r=k%2?i:o;
+        p+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)+' ';}
+      return p+'Z';
+    }
+  }
+}
+const SYMBOLS = {
+  start:'<path d="M50 72 V50 M50 50 C50 40 42 34 32 36 C34 46 42 52 50 50 Z M50 50 C50 40 58 34 68 36 C66 46 58 52 50 50 Z"/>',
+  total:'<path d="M30 68 h40 M34 68 v-8 h32 v8 M39 60 v-9 h22 v9 M44 51 v-10 h12 v10"/>',
+  streak:'<path d="M50 30 C44 40 38 44 38 54 a12 12 0 0 0 24 0 c0-6-3-9-6-13 c-1 6-4 7-6 5 c3-7 0-13 0-16 Z"/>',
+  daily:'<circle cx="50" cy="50" r="12"/>'+Array.from({length:8},(_,k)=>{const a=Math.PI/4*k;return '<line x1="'+(50+18*Math.cos(a)).toFixed(1)+'" y1="'+(50+18*Math.sin(a)).toFixed(1)+'" x2="'+(50+24*Math.cos(a)).toFixed(1)+'" y2="'+(50+24*Math.sin(a)).toFixed(1)+'"/>';}).join(''),
+  monthly:'<rect x="32" y="34" width="36" height="32" rx="4"/><line x1="32" y1="44" x2="68" y2="44"/><line x1="42" y1="30" x2="42" y2="38"/><line x1="58" y1="30" x2="58" y2="38"/><circle cx="43" cy="54" r="2.3"/><circle cx="50" cy="54" r="2.3"/><circle cx="57" cy="54" r="2.3"/>',
+  essay:'<path d="M58 30 l12 12 l-26 26 l-14 2 l2 -14 Z M54 34 l12 12"/><line x1="36" y1="72" x2="64" y2="72"/>'
+};
+const CAT_LABEL={start:'시작',total:'누적',streak:'연속',daily:'일간',monthly:'월간',essay:'논술'};
+// neon accent per grade (shape already differentiates; color/intensity secondary)
+const NEON={
+  bronze:{c:'#D7A06A',i:0.55,w:3,label:'Bronze',shape:'원형'},
+  silver:{c:'#A6C9E6',i:0.7,w:3,label:'Silver',shape:'둥근 사각'},
+  gold:{c:'#FFB024',i:0.9,w:3.4,label:'Gold',shape:'방패'},
+  platinum:{c:'#8FE9F2',i:1.0,w:3.4,label:'Platinum',shape:'육각'},
+  legend:{c:'#FFC24A',c2:'#FFE08A',i:1.0,w:3.8,label:'Legend',shape:'이중 성형'}
+};
+let _id=0;const uid=()=>'n'+(_id++);
+
+// state: 'earned' | 'locked' | 'progress'(use progress) ; anim handled separately
+function neonBadge(cat,grade,{size=120,state='earned',progress=null}={}){
+  const g=NEON[grade];const id=uid();const path=framePath(grade);
+  const lit = state==='earned' || state==='progress';
+  const dim = state==='locked';
+  const neonC = dim? '#3A4453' : g.c;
+  const glow = size*0.03 + (g.i*1.6);
+  const symColor = dim? '#5A6577' : '#DCE6F2';
+  // progress dash
+  let dashAttr='';
+  if(state==='progress' && progress!=null){
+    dashAttr=`pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100*(1-progress)).toFixed(1)}" stroke-linecap="round"`;
+  }
+  const legendInner = (grade==='legend' && lit)
+    ? `<g transform="translate(50,50) scale(0.78) translate(-50,-50)">
+         <path d="${path}" fill="none" stroke="${g.c2}" stroke-width="2" opacity="0.9" filter="url(#glow${id})"/>
+       </g>` : '';
+  return `<svg width="${size}" height="${size}" viewBox="-6 -6 112 112" role="img"
+    aria-label="${CAT_LABEL[cat]} ${g.label} 배지${dim?' 미획득':state==='progress'?' 진행 중':''}">
+    <defs>
+      <radialGradient id="fill${id}" cx="0.5" cy="0.32" r="0.85">
+        <stop offset="0" stop-color="#232C3B"/><stop offset="0.6" stop-color="#171D28"/><stop offset="1" stop-color="#0E131C"/>
+      </radialGradient>
+      <filter id="glow${id}" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="${glow.toFixed(2)}" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="metal${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3A4556"/><stop offset="1" stop-color="#1B222E"/>
+      </linearGradient>
+    </defs>
+    <!-- charcoal medallion -->
+    <path d="${path}" fill="url(#fill${id})" stroke="url(#metal${id})" stroke-width="1.4"/>
+    <!-- dim track -->
+    <path d="${path}" fill="none" stroke="#2B3442" stroke-width="${g.w}" opacity="0.9"/>
+    <!-- neon frame -->
+    ${dim? '' : `<path d="${path}" fill="none" stroke="${neonC}" stroke-width="${g.w}"
+      opacity="${g.i}" ${dashAttr} filter="url(#glow${id})"/>`}
+    ${legendInner}
+    <!-- symbol -->
+    <g fill="${(cat==='start'||cat==='streak')? symColor:'none'}" stroke="${symColor}"
+       stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+       opacity="${dim?0.75:1}">${SYMBOLS[cat]}</g>
+    ${dim? `<g transform="translate(60,62)"><rect x="0" y="6" width="15" height="11" rx="2" fill="#4A5566"/>
+      <path d="M3 6 V3.5 a4.5 4.5 0 0 1 9 0 V6" fill="none" stroke="#4A5566" stroke-width="2.3"/></g>`:''}
+  </svg>`;
+}
+
+// A: 5 grade reps (same category = total, to show shape/grade)
+document.getElementById('repA').innerHTML = Object.keys(NEON).map(k=>
+  `<div class="rep">${neonBadge('total',k,{size:122})}
+   <div class="nm">${NEON[k].label}</div><div class="mt">${NEON[k].shape}</div></div>`).join('');
+document.getElementById('key').innerHTML = Object.keys(NEON).map(k=>
+  `<span class="kk"><span class="dot" style="background:${NEON[k].c};box-shadow:0 0 6px ${NEON[k].c}"></span>${NEON[k].label}</span>`).join('')
+  + `<span class="kk">형태+네온+라벨 3중 구분</span>`;
+
+// B: states (streak / gold)
+document.getElementById('repB').innerHTML = [
+  ['locked','미획득 · 네온 OFF',{state:'locked'}],
+  ['progress','진행 중 · 62%',{state:'progress',progress:0.62}],
+  ['earned','획득 · 전체 점등',{state:'earned'}]
+].map(([k,cap,o])=>`<div class="u">${neonBadge('streak','gold',Object.assign({size:118},o))}<div class="cap">${cap}</div></div>`).join('');
+
+// C: progress steps
+document.getElementById('repC').innerHTML = [0.25,0.5,0.75,1.0].map(p=>
+  `<div class="u">${neonBadge('streak','platinum',{size:112,state:p>=1?'earned':'progress',progress:p})}
+   <div class="pct">${Math.round(p*100)}%</div></div>`).join('');
+
+// D: MY applied
+document.getElementById('myScreen').innerHTML = `
+  <div class="card" style="text-align:center;background:linear-gradient(180deg,#1A2230,#10151E);border-color:#242E3C">
+    ${neonBadge('total','gold',{size:96})}
+    <div style="font-weight:800;font-size:13px;margin-top:6px;color:#EAF0F8">100시간의 기록</div>
+    <div class="mini" style="color:#8CA0B8">대표 배지 · 2026-11-20 획득</div>
+  </div>
+  <div class="card"><div class="mini" style="margin-bottom:8px">누적</div>
+   <div style="display:flex;gap:8px;justify-content:space-around;align-items:flex-end">
+     ${neonBadge('total','bronze',{size:52})}${neonBadge('total','silver',{size:52})}${neonBadge('total','gold',{size:52})}${neonBadge('total','platinum',{size:52,state:'progress',progress:0.4})}${neonBadge('total','legend',{size:52,state:'locked'})}
+   </div></div>
+  <div class="card"><div class="mini" style="margin-bottom:8px">연속</div>
+   <div style="display:flex;gap:8px;justify-content:space-around;align-items:flex-end">
+     ${neonBadge('streak','bronze',{size:52})}${neonBadge('streak','silver',{size:52})}${neonBadge('streak','gold',{size:52,state:'progress',progress:0.6})}${neonBadge('streak','platinum',{size:52,state:'locked'})}${neonBadge('streak','legend',{size:52,state:'locked'})}
+   </div></div>`;
+
+// E: light vs dark (same 3 reps)
+const eReps = ['silver','gold','legend'].map(k=>`<div class="u">${neonBadge('total',k,{size:104})}<div class="cap">${NEON[k].label}</div></div>`).join('');
+document.getElementById('repLight').innerHTML = eReps;
+document.getElementById('repDark').innerHTML = eReps;
+
+// F: acquisition animation (one-shot)
+function animBadge(cat,grade,{size=130,legend=false}={}){
+  const g=NEON[grade];const id=uid();const path=framePath(grade);
+  const glow=size*0.03+g.i*1.6;
+  const inner = legend? `<path class="fN" d="${path}" transform="translate(50,50) scale(0.78) translate(-50,-50)" fill="none" stroke="${g.c2}" stroke-width="2" filter="url(#glow${id})"/>`:'';
+  return `<svg class="animBadge" width="${size}" height="${size}" viewBox="-6 -6 112 112" role="img" aria-label="${CAT_LABEL[cat]} ${g.label} 획득 연출">
+    <defs>
+      <radialGradient id="fill${id}" cx="0.5" cy="0.32" r="0.85">
+        <stop offset="0" stop-color="#232C3B"/><stop offset="0.6" stop-color="#171D28"/><stop offset="1" stop-color="#0E131C"/></radialGradient>
+      <filter id="glow${id}" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="${glow.toFixed(2)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path d="${path}" fill="url(#fill${id})" stroke="#2A3340" stroke-width="1.4"/>
+    <path d="${path}" fill="none" stroke="#2B3442" stroke-width="${g.w}"/>
+    <path class="fN" d="${path}" fill="none" stroke="${g.c}" stroke-width="${g.w}" filter="url(#glow${id})"/>
+    ${inner}
+    <path class="runner" d="${path}" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="${g.w+0.6}"
+      stroke-linecap="round" stroke-dasharray="14 86" filter="url(#glow${id})"/>
+    <g class="fSym" fill="${(cat==='start'||cat==='streak')?'#DCE6F2':'none'}" stroke="#DCE6F2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${SYMBOLS[cat]}</g>
+  </svg>`;
+}
+document.getElementById('animHost').innerHTML = animBadge('total','gold',{size:132});
+document.getElementById('animLegend').innerHTML = animBadge('total','legend',{size:132,legend:true});
+
+function play(){
+  document.querySelectorAll('.animBadge').forEach(svg=>{
+    svg.classList.remove('run'); void svg.getBoundingClientRect(); svg.classList.add('run');
+  });
+}
+document.getElementById('replay').addEventListener('click',play);
+setTimeout(play,350);
+</script>
+<style>
+  /* one-shot acquisition animation; no idle loop */
+  .animBadge .fN,.animBadge .fSym{opacity:0;}
+  .animBadge .runner{opacity:0;}
+  .animBadge.run .runner{opacity:1;animation:runner 1.15s cubic-bezier(.4,0,.2,1) forwards;}
+  .animBadge.run .fN{animation:lightUp .45s ease-out 1.0s forwards;}
+  .animBadge.run .fSym{animation:lightUp .5s ease-out 1.15s forwards;}
+  @keyframes runner{from{stroke-dashoffset:100;}to{stroke-dashoffset:0;opacity:0;}}
+  @keyframes lightUp{to{opacity:1;}}
+  @media (prefers-reduced-motion: reduce){
+    .animBadge .fN,.animBadge .fSym{opacity:1;} .animBadge .runner{display:none;}
+    .animBadge.run .runner{animation:none;} .animBadge.run .fN,.animBadge.run .fSym{animation:none;}
+  }
+</style>
+</body>
+</html>
