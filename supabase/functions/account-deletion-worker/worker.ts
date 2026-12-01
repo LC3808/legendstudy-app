@@ -31,7 +31,9 @@ export interface Ports {
 }
 export async function dispatch(
   p: Ports,
-): Promise<{ processed: number; retryable: number }> {
+): Promise<
+  { processed: number; retryable: number; notification_retryable: number }
+> {
   const unbound = await p.rpc("account_deletion_unbound", {
     p_limit: 20,
   }) as Job[];
@@ -42,7 +44,7 @@ export async function dispatch(
   }
   await p.checkpointManifest(); // Do not lose obligations across restore.
   const jobs = await p.rpc("account_deletion_claim", { p_limit: 5 }) as Job[];
-  const result = { processed: 0, retryable: 0 };
+  const result = { processed: 0, retryable: 0, notification_retryable: 0 };
   for (const job of jobs) {
     let failure = "TRANSPORT_UNAVAILABLE";
     const args = { p_id: job.request_id, p_token: job.lease_token };
@@ -115,17 +117,9 @@ export async function dispatch(
       } catch { /* watchdog reclaims */ }
     }
   }
-  const events = await p.rpc("account_deletion_notifications", {}) as {
-    request_id: string;
-  }[];
-  for (const event of events) {
-    try {
-      await p.notify(event);
-      await p.rpc("account_deletion_notification_ack", {
-        p_id: event.request_id,
-      });
-    } catch { /* independent retry */ }
-  }
+  // A missing v2 DB contract must not fall back to unsafe ID-only ACK.
+  // Erasure/benefit maintenance remains independent of notification delivery.
+  result.notification_retryable = await deliverNotifications(p) ? 0 : 1;
   const candidates = await p.rpc("account_benefit_candidates", {
     p_limit: 20,
   }) as string[];
@@ -174,4 +168,44 @@ export async function markers(
     }
   }
   return output;
+}
+
+/** Token stays inside Worker/DB. Sink receives exactly the legacy four fields. */
+export async function deliverNotifications(p: Ports): Promise<boolean> {
+  let events: unknown;
+  try {
+    events = await p.rpc("account_deletion_notifications_v2", { p_limit: 5 });
+  } catch {
+    return false;
+  }
+  if (!Array.isArray(events)) return false;
+  let success = true;
+  for (const event of events) {
+    if (
+      !event || typeof event.request_id !== "string" ||
+      typeof event.claim_token !== "string" || !event.claim_token ||
+      typeof event.deadline !== "string" || typeof event.state !== "string" ||
+      !(event.error_code === null || typeof event.error_code === "string")
+    ) {
+      success = false;
+      continue;
+    }
+    try {
+      // Preserve legacy JSON key order (sink stores a digest of JSON bytes).
+      // Explicit allowlist excludes the fencing token and any future internal fields.
+      const payload = Object.fromEntries(
+        Object.entries(event).filter(([key]) =>
+          ["request_id", "deadline", "state", "error_code"].includes(key)
+        ),
+      );
+      await p.notify(payload);
+      await p.rpc("account_deletion_notification_ack_v2", {
+        p_id: event.request_id,
+        p_token: event.claim_token,
+      });
+    } catch {
+      success = false;
+    }
+  }
+  return success;
 }

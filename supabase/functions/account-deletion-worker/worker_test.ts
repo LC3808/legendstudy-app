@@ -19,7 +19,7 @@ function fixture() {
       calls.push(name);
       if (name === "account_deletion_claim") return [{ ...job }];
       if (
-        name === "account_deletion_notifications" ||
+        name === "account_deletion_notifications_v2" ||
         name === "account_deletion_unbound" ||
         name === "account_benefit_candidates"
       ) return [];
@@ -85,8 +85,14 @@ Deno.test("notification failure independent of erasure", async () => {
   const f = fixture();
   const rpc = f.p.rpc;
   f.p.rpc = async (n, a) =>
-    n === "account_deletion_notifications"
-      ? [{ request_id: "synthetic" }]
+    n === "account_deletion_notifications_v2"
+      ? [{
+        request_id: "synthetic",
+        claim_token: "test-token",
+        deadline: "2026-12-01T00:00:00Z",
+        state: "ERASED",
+        error_code: null,
+      }]
       : rpc(n, a);
   f.p.notify = async () => {
     throw Error();
