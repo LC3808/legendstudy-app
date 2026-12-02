@@ -677,3 +677,9 @@ APP89 기존승인기능+학습배지+V3+대학컬렉션+통합알림의 동일 
 - 다음: 대표4 조형 검수 → 승인된 조형 언어만 나머지 대학 확장. 지급 엔진·정책·권리·운영 적용·무료첨삭권 정책·실기기 출시 게이트는 기존 잔여 그대로다.
 
 재현: `./tool/flutterw test --no-pub test/university_identity_test.dart --dart-define=IDENTITY_RENDER=true` → `/private/tmp/university-evolution-renders/`. 흑백만은 `IDENTITY_BW=true`. 회귀는 university_identity/university_badge/badge_native/badge_precision_neon/badge_entry_integration/notification_badge_navigation 테스트 파일을 함께 실행.
+
+## 2026-12-02 Owner 대학 심볼 배지 보류
+
+**HOLD / DESIGN_REJECTED.** Owner가 실제 대표 시안을 확인한 후 “대학 심볼 뱃지는 보류. 지금 시안 나온거 보니까 영 별로다.”라고 결정했다. 이전 대표안 OWNER_REVIEW_PENDING/승인후확장 계획보다 이 결정이 우선한다. 현재 시안은 채택하지 않으며 추가 조형 수정·나머지 대학 확대·신규 릴리스 반영을 중단한다. 재개 조건은 Owner 별도 결정이다.
+
+개발 후보 f03b199 및 개발 기록 1a645ee는 이력 보존이며 승인/출시 완료가 아니다. 신규 대표 시안·렌더의 공식 main 게시 요청은 최신 보류 지시와 충돌한다는 자동 승인 검토 거절로 실행되지 않았다. 공식 main에는 이 보류 상태만 기록한다. 기존 학습 성취 Catalog25·지급 엔진·통합알림·사용자 이력·APP89 산출물은 보존한다. 운영DB·지급·배포·스토어 변경0. 기존 학습 배지나 알림센터까지 취소하는 결정으로 확대하지 않는다.
