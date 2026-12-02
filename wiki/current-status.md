@@ -4,7 +4,7 @@
 
 ## 2026-12-02 학생 활성화 제품 검수
 
-[독립 다크 배지·상단 알림/배지/편집·MY·UI01–25](student-activation-ui-20261130.md#2026-12-02-독립-배지-페이지-및-출시-준비), [P01–18·SQL 원문·실행자](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비): IMPLEMENTED/자동 TESTED, 전체 PARTIAL. 최종UX36/DB46 PASS([근거](student-activation-ui-20261130.md#2026-12-02-최종-디자인-ux-개선)); 기존Flutter187 PASS·analyze무경고·Android debug/iOS Simulator빌드PASS. DB기존41재사용+큐6/요약2PASS. 대표7/나머지18·정책·운영·출시승인대기; gateOFF/성장HOLD. 실기기·운영dry-run NOT_TESTED. APP89 D-Day/무료2 선택통합 필요, 기존산출물보존. 운영DB/지급/ACK/배포0, main은Wiki만게시.
+[독립 다크 배지·상단 알림/배지/편집·MY·UI01–25](student-activation-ui-20261130.md#2026-12-02-독립-배지-페이지-및-출시-준비), [P01–18·SQL 원문·실행자](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비): IMPLEMENTED/자동 TESTED, 전체 PARTIAL. 전체Flutter2686PASS/9SKIP·DB46+6PASS([출시검증](student-activation-ui-20261130.md#2026-12-02-전체-출시-준비-검증)); 최종UX36/DB46 PASS([근거](student-activation-ui-20261130.md#2026-12-02-최종-디자인-ux-개선)); 기존Flutter187 PASS·analyze무경고·Android debug/iOS Simulator빌드PASS. DB기존41재사용+큐6/요약2PASS. 대표7/나머지18·정책·운영·출시승인대기; gateOFF/성장HOLD. 실기기·운영dry-run NOT_TESTED. APP89 D-Day/무료2 선택통합 필요, 기존산출물보존. 운영DB/지급/ACK/배포0, main은Wiki만게시.
 
 ## 2026-12-01 알림 복구·A 전환 준비
 
