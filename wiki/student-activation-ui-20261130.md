@@ -499,3 +499,62 @@ APP89 소스/산출물은 변경하지 않았다. 기존 APP89 버전/pubspec·�
 - Flutter **36 PASS**(실제렌더 포함): 컬렉션 문구/HOLD숨김/Semantics/정상·예외/홈라우터/테마복원/알림연계/학습저장/기존Painter검사. analyze No issues found. 테스트 초기 실패는 기존2개획득기대값/scroll tap 위치 및 격리원복후gateOFF 하네스였고 수정후PASS. 이번 전체앱테스트·새플랫폼빌드·실기기·GPU측정 NOT_TESTED, 이전빌드결과와 구분.
 
 [실제 Flutter A–I 검수판](student-activation-ui-20261130/badge-review-board.html#final-polish). A 전체25는 현재자산을 실제Flutter로 함께 렌더(학생수집진행이 아님). B~I는 정상 합성fixture이며운영학생이아님. I정합성은 B컬렉션/E·F상세 및 격리5검사가 근거다. 운영DB/지급/ACK/APP89/배포/스토어변경0. 별도SQL/지급엔진/알림센터를 재개발하지 않았다.
+
+
+## 2026-12-02 전체 출시 준비 검증
+
+기준 구현369f573/개발0f716b8, 공식4391beb 복원. 제품코드·디자인·정책·엔진 변경0. **전체 PARTIAL / 출시 차단 있음**. 대표7 개별승인 미수신, 나머지18 리스타일 미실행; [실제25개 최종검수판](student-activation-ui-20261130/badge-review-board.html#final-polish)은현재7V2+기존18/HOLD를정확히표시한다. 이전36PASS는변경범위검사이며이번전체와분리한다.
+
+### 전체 QA
+
+- `./tool/flutterw test --no-pub --reporter expanded`: **2686 PASS / 9 SKIP / 0 FAIL**. 홈/MY/타이머/알림/논술LAB 포함 repository test 전체. integration_test의실기기/스토어업데이트까지포함한결과아님.
+- 전체 `./tool/flutterw analyze --no-pub`: No issues found.
+- 배지DB 전체 `run_isolation.py`: **46 PASS**, 별도 `operational_readiness_test.py`: **6 PASS**. 로컬PG17의일회용DB, RLS/권한/중복/동시성/소급/정정/기록보존원복재적용/queue격리포함. 전체운영서비스모든SQL테스트를뜻하지않음. 정책은fixture에서만명시활성화.
+- Android debug PASS, iOS Simulator debug PASS(31.9초). QA BADGES_RELEASE_ENABLED=true; 운영서버gate는미설치/OFF. 이번서명릴리스/IPA/AAB/Archive 생성0. 기존 Gradle/AGP/Kotlin 및 flutter_tts SPM 호환성경고유지.
+- iPhone12ProMax unavailable, ADB실기기0. 실기기/88→신규앱업데이트/실제계정/로그인·논술제출·GPU성능 **NOT_TESTED**. 기존실제Flutter A–I 렌더재사용, 디자인재작성0.
+
+### 운영 읽기 전용 확인
+
+2026-12-02 프로젝트stlhijzpjfgwwdgunlsd 메타데이터SELECT만수행. badge_private/my_badges/badge_celebration_ack 모두없음, cron의badge작업0. pg_cron/pg_net는설치돼있지만배지실행자로연결되지않음. source study_sessions(active_segments jsonb/완료시각/포함여부),essay_exam_private.runs(계정/시험/parent/state/result/완료시각),user_notifications 컬럼이후보사용계약과일치. 알림RLS=true,anon/authenticated/service_role 직접테이블grant0, 소비4RPC authenticated만실행·빈search_path·definer유지. account_private.allowed(uuid) hash5bb28e0026f17746239e4369a772a5ce.
+
+알림enum원문hash `01335080b5a32428709c00e2fb3e58a8`/target `a5a9e00dc2f2374a3efbb68a5874b182`로후보guard일치. 기존공지/알림함수정의조회뿐이며실제학생RPC호출/개인기록조회·수정없음. 설치후운영보존검증은아직NOT_TESTED. 적용직전다시preflight해야한다.
+
+### SQL 적용 패키지와 차단점
+
+[기존SQL원문7단위](https://github.com/LC3808/legendstudy-app/blob/5aea2f3/supabase/candidates/study_badges_v1/owner-package.sql) 재생성검사byte일치PASS,변경0. 승인후한단위씩: 01 preflight→02 초기Migration(OFF)→03 verify. 04 알림enum확장은독립승인/검증. 05 attach-events는별도승인시queue만연결. 장애시실행자정지→06 rollback(이력보존);재적용은07 reapply,초기CREATE반복금지. 전체패킷은주석이며설치/원복일괄실행금지.
+
+P01–18 현재표그대로,최종승인없음. 첫1초vs권장5분/연속30분/반복성취/제외·정정·무효화/day_8명칭등을임의확정하지않았다. 현재패키지는**미승인v1후보를OFF로설치할준비**이며최종지급정책반영완료가아니다. 승인값변경시immutable정책새version/Catalog/표시/테스트동시갱신필요.
+
+실행자미연결은출시차단사항이다. 기존pg_cron활용가능성은확인했으나권한주체/주기/배치부하최종승인전스케줄·grant원문을운영확정하지않는다. 기존ACKworker와분리한다. APP88/89의알수없는badge target은unknown→route null로안전처리(코드계약),배지화면지원은신규앱만;실제구버전기기검증아님.
+
+### 최초5명 및 전체 dry-run
+
+운영함수미설치라실제학생dry-run은미실행. 아래는설치검증·정책범위확인후DB운영자가실행할**읽기전용**원문예시다. cutoff와승인version은실행전확정하며아래시각/version1은후보예시다. 각페이지서로같은cutoff/version을사용한다.
+
+```sql
+begin isolation level repeatable read read only;
+set local statement_timeout='30s';
+set local lock_timeout='2s';
+select badge_private.dry_run(
+  null::uuid, 5, '2026-12-02 00:00:00+09'::timestamptz, 1
+);
+rollback;
+```
+
+원문응답의사용자별suggestions/이미획득/unknown시각/제외건수/비정상원천을비공개로보관하고기존summarize_dry_run.py로배지·등급·학생별개수분포집계. 5명검수후next_after를p_after로사용해다음5명,부하허용시만배치확대(최대100). 빈items시종료,중복UUID/다른cutoff·version혼합시중단. 대상은현재allowed auth계정이지검증완료학생코호트와동일하다고가정하지않는다. 전체대상명부/관리자·QA제외근거를별도확정,이메일·개별학습원문은Git에넣지않음.
+
+누적/현재·최장연속/일간·월간값은동일사용자의 `badge_private.metrics(user_uuid, cutoff, version, false)`로5명부터대조하고누적상위충족시하위조건제안포함확인. 모든페이지에전체원천재조회부하를추가하지않고표본후필요범위확대. 실행시간/timeout/응답크기/DBCPU·I/O·tempfile가능관측을비교하고30초timeout이나부하증가시중단한다. 페이지간원천정정/삭제는고정cutoff만으로snapshot고정되지않으므로source_digest변경·코호트드리프트를재대조해결과기준시점을기록한다. 실제지급직전재검증필수.
+
+정확한과거임계도달일을복원못하면NULL/미상유지. essay_exam_private.runs외논술저장소미연결,테스트제외정책미확정은범위제한으로명시한다. 전체학생수/예상지급량/운영부하수치는아직NOT_TESTED이며합성자료로대체보고하지않는다.
+
+### APP89 선택 통합 및 운영 정책
+
+APP89의10경로(D-Day8,무료안내2) patch `git diff 08345b69 76cc4050 -- lib test integration_test`를현재소스에 `git apply --check` 성공. 실제적용/브랜치병합0. 통합범위목록은기존[릴리스경계](#신규-릴리스-통합-경계)재사용. 기존IPA SHA25628bf4601491e0f5f0f35785e2240960a9fd10f970b1d643cc13e80cbe0c68e5d/AAB ec01a477de470036da208352dfd0b140b324c1d442ed6c06148bfb6a05c87567재계산일치,Archive미변경.
+
+운영D-Day조회/액션RPC존재,authenticated실행/anon거절. auth.uid 직접문자열검사만으로판단하지않고require_owner()가auth.uid·subject lock·allowed확인함을함수원문으로검증. 조회RPC가sync_owner를호출하므로읽기검증에서실제사용자RPC는호출하지않음.
+
+**무료2 정책불일치 차단**: 운영credit_signup_grant(uuid,text)없음; credit_profile_signup는기존credit_post_grant(...,3,...signup_bonus_v1...) 유지. 기존함수3개hash도11/25미적용기준과일치. APP89안내는2개이므로신규후보출시전별도승인된무료2정책적용/검증과문구일치가필요하다. 현재2개정책적용완료라고표시하거나이작업에서credit수정하지않는다.
+
+통합순서: 정책/출시범위결정→보존된10경로선택통합→D-Day·무료안내+배지전체회귀→새version/build Owner결정→별도산출물경로서명빌드→88업데이트·실기기QA→승인후제출. 현재테스트/빌드는**미통합개발소스**결과이며통합후PASS로확대하지않는다.
+
+실기기QA준비: 승인된테스트계정,별도검수설치/기존88보존,로그인·전환·재실행·offline/retry·타이머저장/복원·MY/홈·알림읽음/배지ACK·논술기존열람·D-Day숨김복원·무료정책안내확인. 실제스토어88→신규서명앱업데이트는로컬기록/PDF/타이머outbox보존을검증하며삭제재설치로대체하지않는다. 신규빌드번호/대표7·18디자인/정책/DB/실행자/소급/활성화/출시승인과실기기QA가남았다. 운영DB·지급·ACK·배포·스토어·유료인프라변경0/PITRHOLD.

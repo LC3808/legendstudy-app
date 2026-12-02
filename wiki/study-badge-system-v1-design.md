@@ -258,3 +258,8 @@ essay_exam_private.runs 외 레거시 논술 저장소는 완료/소유자/paren
 ### 2026-12-02 누적 단계 재검증
 
 기존 엔진/정책 수정 없이 isolation_test.py B42–46 추가. 전체46 PASS: 100h 하위누적단계 전부획득·progress일치·반복소급중복0·정정시이력보존·명시무효화대상격리. 정상Flutter fixture14/24와정정예외분리. [최종 UX 근거](student-activation-ui-20261130.md#2026-12-02-최종-디자인-ux-개선). 운영검증/정책승인으로 확대하지 않는다.
+
+
+### 2026-12-02 운영 계약 및 전체 출시검증
+
+운영read-only: badge schema/RPC/cron미설치,원천컬럼/알림enumhash후보일치,개인알림RLS/ACL보존. 후보7SQL원문재검증변경0. 전체격리46+queue6PASS. 최종정책승인/실행자/운영dry-run미완료. [정확한순서·5명/전체계획·차단사항](student-activation-ui-20261130.md#2026-12-02-전체-출시-준비-검증).
