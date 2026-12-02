@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'university_identity_geometry.dart';
+
 /// Independent geometric studies, not university logos or affiliation marks.
 /// All have equal frame/material weight. These are OWNER/RIGHTS_REVIEW_PENDING.
 const universitySymbolCandidates = {
@@ -22,26 +24,48 @@ class UniversityBadgeView extends StatelessWidget {
     required this.name,
     this.earned = false,
     this.size = 120,
+    this.reviewStage,
   });
   final String sourceId, name;
   final bool earned;
+  final UniversityVisualStage? reviewStage;
   final double size;
   @override
-  Widget build(BuildContext context) => Semantics(
-    image: true,
-    label:
-        '$name, ${universitySymbolCandidates[sourceId] ?? '논술'} 배지, ${earned ? '획득 완료' : '미획득'}',
-    child: ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: size,
-        child: CustomPaint(painter: UniversityMedalPainter(sourceId, earned)),
+  Widget build(BuildContext context) {
+    final inherited = UniversityIdentityPreview.of(context);
+    final preview =
+        reviewStage ??
+        (inherited == null
+            ? null
+            : earned
+            ? inherited
+            : UniversityVisualStage.unearned);
+    final stage = universityIdentityStudies.containsKey(sourceId)
+        ? preview
+        : null;
+    return Semantics(
+      image: true,
+      label:
+          '$name, ${universitySymbolCandidates[sourceId] ?? '논술'} 배지, ${earned ? '획득 완료' : '미획득'}${stage == null ? '' : ', 디자인 검수 Lv.${stage.index}'}',
+      child: ExcludeSemantics(
+        child: SizedBox.square(
+          dimension: size,
+          child: CustomPaint(
+            painter: UniversityMedalPainter(
+              sourceId,
+              earned,
+              reviewStage: stage,
+            ),
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class UniversityMedalPainter extends CustomPainter {
-  UniversityMedalPainter(this.id, this.lit);
+  UniversityMedalPainter(this.id, this.lit, {this.reviewStage});
+  final UniversityVisualStage? reviewStage;
   final String id;
   final bool lit;
   @override
@@ -59,16 +83,19 @@ class UniversityMedalPainter extends CustomPainter {
       'skku': Color(0xffb9d996),
       'hanyang': Color(0xffa1afff),
     };
-    final metal = lit
+    final illuminated = reviewStage == null
+        ? lit
+        : reviewStage != UniversityVisualStage.unearned;
+    final metal = illuminated
         ? (colors[id] ?? const Color(0xffb4d9e7))
         : const Color(0xff67737c);
     final bounds = Rect.fromCircle(center: center, radius: 87);
-    if (lit) {
+    if (illuminated) {
       c.drawCircle(
         center,
         87,
         Paint()
-          ..color = metal.withValues(alpha: .26)
+          ..color = metal.withValues(alpha: reviewStage == null ? .26 : .07)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
       );
     }
@@ -97,9 +124,14 @@ class UniversityMedalPainter extends CustomPainter {
         r,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = r == 87 ? 2.4 : .7
+          ..strokeWidth = r == 87 ? (reviewStage == null ? 2.4 : 1.2) : .7
           ..shader = polished.createShader(bounds),
       );
+    }
+    if (reviewStage != null) {
+      c.restore();
+      UniversityIdentityPainter(id: id, stage: reviewStage!).paint(c, size);
+      return;
     }
     final stroke = Paint()
       ..style = PaintingStyle.stroke
@@ -371,5 +403,5 @@ class UniversityMedalPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant UniversityMedalPainter old) =>
-      old.id != id || old.lit != lit;
+      old.id != id || old.lit != lit || old.reviewStage != reviewStage;
 }
