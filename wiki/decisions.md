@@ -1141,3 +1141,7 @@ Owner 결정: 배지는 MY 하위 전용이 아닌 독립 `/badges` 성취 페�
 ## 2026-12-02 Semantic Geometry 및 University Collection 동시 출시
 
 Owner 최신 결정: 기존 APP89 승인기능+학습 Catalog25+Semantic Geometry+대학별논술배지/University Collection+통합알림센터를 같은 신규 APP릴리스 후보로 준비한다. 이전대학컬렉션후속분리안을대체한다. 학습/대학두탭·독립분모,기존UUID/획득이력보존. 서비스가능대학만출시대상후보,대학서열등급금지,공식로고복사대신독립상징재해석. 정책권장안은대학별최초유효완료1회/WEBAPP/무료유료/신뢰가능과거기록동일인정이며최종정책승인은별도. Sha/LS Monument/Legend Seal은별도특별성취후보. 자산권리·개별디자인·운영DB/지급/활성화·스토어는별도승인. [구현·서비스16대학·렌더·잔여](student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보).
+
+## 2026-12-02 대학 심볼 배지 보류
+
+Owner는 대표 시안 확인 후 대학 심볼 배지를 HOLD 처리했다. 현재 시안 미승인/DESIGN_REJECTED, 추가 디자인·전체 대학 확대·출시 반영 중단. 기존 후보/이력은 보존하고 재개는 별도 Owner 결정에 따른다. 앞선 대학 컬렉션 동시 출시 방향의 실행은 이 보류 결정에 종속된다. 학습 성취 배지·통합알림센터의 기존 작업은 유지한다. [보류 기록](student-activation-ui-20261130.md#2026-12-02-owner-대학-심볼-배지-보류).
