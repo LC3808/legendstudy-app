@@ -147,7 +147,11 @@ begin
  if cfg is null or cfg->>'periodicity'<>'lifetime' or cfg->>'correction'<>'preserve' then raise exception 'UNAPPROVED_OR_UNSUPPORTED_POLICY';end if;
  select * into j from badge_private.jobs where user_id=p_user and status='pending' and attempts<5 and next_attempt_at<=clock_timestamp() for update skip locked;
  if not found then return '{"status":"not_ready"}';end if;
- if not account_private.allowed(p_user) then return '{"status":"account_blocked"}';end if;
+ if not account_private.allowed(p_user) then
+ -- Quarantine ineligible accounts so the bounded queue cannot repeatedly select
+ -- them ahead of eligible users. Preserve source/attempt history; no award/ACK.
+ update badge_private.jobs set status='failed',last_error='ACCOUNT_BLOCKED'where user_id=p_user;
+ return '{"status":"account_blocked"}';end if;
  begin
  delete from badge_private.daily where user_id=p_user and day between j.dirty_from and j.dirty_to;
  insert into badge_private.daily(user_id,day,ms,revision)select p_user,day,ms,j.revision from badge_private.daily_source(p_user,p_cutoff,j.dirty_from,j.dirty_to);

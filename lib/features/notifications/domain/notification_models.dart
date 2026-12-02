@@ -46,7 +46,7 @@ enum NotificationTarget {
   String? get route {
     switch (this) {
       case NotificationTarget.badge:
-        return '/my/badges';
+        return '/badges';
       case NotificationTarget.inquiry:
         return '/my/feedback';
       case NotificationTarget.essayEvaluation:

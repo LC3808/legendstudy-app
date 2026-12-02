@@ -26,26 +26,47 @@ class HomeGreeting extends ConsumerWidget {
     final name = owner != null && profile?.id == owner
         ? profile?.displayName?.trim()
         : null;
+    final greeting = Semantics(
+      header: true,
+      child: Text(
+        name?.isNotEmpty == true
+            ? '$name님, 반가워요'
+            : owner != null
+            ? '오늘도 반가워요'
+            : '오늘도 공부를 시작해 볼까요?',
+        style: AppTokens.cardTitle,
+      ),
+    );
+    final actions = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        notificationEntry ?? const NotificationBell(),
+        const BadgeHeaderIcon(),
+        if (editEntry != null) editEntry!,
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.space12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                name?.isNotEmpty == true
-                    ? '$name님, 반가워요'
-                    : owner != null
-                    ? '오늘도 반가워요'
-                    : '오늘도 공부를 시작해 볼까요?',
-                style: AppTokens.cardTitle,
-              ),
-            ),
-          ),
-          if (editEntry != null) editEntry!,
-          notificationEntry ?? const NotificationBell(),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Keep full-sized text and 48dp actions on compact/large-text layouts.
+          if (constraints.maxWidth < 320 ||
+              MediaQuery.textScalerOf(context).scale(16) > 22) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                greeting,
+                Align(alignment: Alignment.centerRight, child: actions),
+              ],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: greeting),
+              actions,
+            ],
+          );
+        },
       ),
     );
   }

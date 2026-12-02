@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'badge_catalog.dart';
 import 'badge_data.dart';
 import 'badge_view.dart';
+import 'badge_theme.dart';
 
 const badgeCategoryLabels = {
   BadgeCategory.start: '시작',
@@ -15,17 +17,49 @@ const badgeCategoryLabels = {
   BadgeCategory.essay: '논술',
 };
 
-class BadgeCollectionPage extends ConsumerStatefulWidget {
-  const BadgeCollectionPage({super.key});
+/// Owns only the achievement surface; surrounding app theme is unchanged.
+class BadgeExperiencePage extends StatelessWidget {
+  const BadgeExperiencePage({super.key});
   @override
-  ConsumerState<BadgeCollectionPage> createState() =>
-      _BadgeCollectionPageState();
+  Widget build(BuildContext context) => Theme(
+    data: BadgeExperienceTheme.dark,
+    child: AnnotatedRegion<SystemUiOverlayStyle>(
+      value: BadgeExperienceTheme.systemUi,
+      child: Builder(
+        builder: (context) => Scaffold(
+          backgroundColor: BadgeExperienceTheme.background,
+          appBar: AppBar(
+            title: const Text('나의 배지'),
+            leading: BackButton(
+              onPressed: () {
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                } else {
+                  context.go('/home');
+                }
+              },
+            ),
+            systemOverlayStyle: BadgeExperienceTheme.systemUi,
+          ),
+          body: const SafeArea(top: false, child: BadgeCollectionPage()),
+        ),
+      ),
+    ),
+  );
 }
 
-class _BadgeCollectionPageState extends ConsumerState<BadgeCollectionPage> {
-  BadgeCategory? category;
+int badgeGridColumns(double width, double scale) {
+  if (scale >= 2 || width < 280) return 1;
+  if (scale > 1.3 || width < 320) return 2;
+  if (width >= 1000) return 6;
+  if (width >= 600) return 4;
+  return 3;
+}
+
+class BadgeCollectionPage extends ConsumerWidget {
+  const BadgeCollectionPage({super.key});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(badgesReleaseProvider)) {
       return const Center(child: Text('배지 컬렉션을 준비하고 있어요.'));
     }
@@ -38,32 +72,49 @@ class _BadgeCollectionPageState extends ConsumerState<BadgeCollectionPage> {
       return const Center(child: CircularProgressIndicator());
     }
     if (feed == null && controller.failed) {
-      return _BadgeFailure(onRetry: controller.refresh);
+      return _BadgeFailure(
+        onRetry: controller.refresh,
+        kind: controller.failureKind,
+      );
     }
     if (feed == null || !feed.enabled) {
       return const Center(child: Text('배지 컬렉션을 준비하고 있어요.'));
     }
-    final selected = feed.items
-        .where((b) => category == null || b.definition.category == category)
-        .toList();
+    final total = feed.eligible.length;
+    final count = feed.earned.length;
     return RefreshIndicator(
       onRefresh: controller.refresh,
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           Text(
-            '공부할수록 빛나는 나의 성장',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '획득 ${feed.earned.length} / ${feed.eligible.length}',
+            '획득 $count / $total',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          if (feed.items.any((b) => b.hold))
-            const Text('준비 중인 배지는 전체 획득 목표에서 제외돼요.'),
+          const SizedBox(height: 6),
+          const Text('공부할수록 빛나는 나의 성장'),
+          const SizedBox(height: 12),
+          if (total > 0)
+            Semantics(
+              label: '전체 달성률 ${(count / total * 100).round()}퍼센트',
+              child: LinearProgressIndicator(
+                value: count / total,
+                minHeight: 3,
+              ),
+            ),
+          if (feed.items.any((b) => b.hold)) ...[
+            const SizedBox(height: 8),
+            Text(
+              '준비 중인 배지는 전체 획득 목표에서 제외돼요.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
           if (controller.cached)
-            _BadgeFailure(onRetry: controller.refresh, cached: true),
+            _BadgeFailure(
+              onRetry: controller.refresh,
+              cached: true,
+              kind: controller.failureKind,
+            ),
           if (controller.loading) const LinearProgressIndicator(),
           if (controller.ackFailed)
             const Text('확인 상태를 저장하지 못했어요. 다시 확인을 눌러 주세요.'),
@@ -73,51 +124,43 @@ class _BadgeCollectionPageState extends ConsumerState<BadgeCollectionPage> {
               feed: feed,
               onAcknowledge: () => controller.acknowledge(celebration.id),
             ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              ChoiceChip(
-                label: const Text('전체'),
-                selected: category == null,
-                onSelected: (_) => setState(() => category = null),
+          for (final category in BadgeCategory.values)
+            if (feed.items.any((b) => b.definition.category == category)) ...[
+              const SizedBox(height: 28),
+              Text(
+                badgeCategoryLabels[category]!,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-              for (final entry in badgeCategoryLabels.entries)
-                ChoiceChip(
-                  label: Text(entry.value),
-                  selected: category == entry.key,
-                  onSelected: (_) => setState(() => category = entry.key),
-                ),
+              const SizedBox(height: 12),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final columns = badgeGridColumns(
+                    constraints.maxWidth,
+                    MediaQuery.textScalerOf(context).scale(14) / 14,
+                  );
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 24,
+                    children: [
+                      for (final badge in feed.items.where(
+                        (b) => b.definition.category == category,
+                      ))
+                        SizedBox(
+                          width:
+                              (constraints.maxWidth - (columns - 1) * 12) /
+                              columns,
+                          child: _BadgeTile(badge: badge, peers: feed.items),
+                        ),
+                    ],
+                  );
+                },
+              ),
             ],
-          ),
-          const SizedBox(height: 16),
-          if (selected.isEmpty)
+          if (feed.items.isEmpty)
             const Padding(
               padding: EdgeInsets.all(24),
-              child: Text('이 분류의 배지가 아직 없어요.'),
+              child: Text('표시할 배지가 아직 없어요.'),
             ),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final width = constraints.maxWidth;
-              final columns = width >= 640
-                  ? 3
-                  : width >= 300
-                  ? 2
-                  : 1;
-              return Wrap(
-                spacing: 12,
-                runSpacing: 20,
-                children: [
-                  for (final badge in selected)
-                    SizedBox(
-                      width: (width - (columns - 1) * 12) / columns,
-                      child: _BadgeTile(badge: badge),
-                    ),
-                ],
-              );
-            },
-          ),
         ],
       ),
     );
@@ -125,8 +168,9 @@ class _BadgeCollectionPageState extends ConsumerState<BadgeCollectionPage> {
 }
 
 class _BadgeTile extends StatelessWidget {
-  const _BadgeTile({required this.badge});
+  const _BadgeTile({required this.badge, required this.peers});
   final UserBadge badge;
+  final List<UserBadge> peers;
   @override
   Widget build(BuildContext context) => InkWell(
     borderRadius: BorderRadius.circular(12),
@@ -134,26 +178,34 @@ class _BadgeTile extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => BadgeDetail(badge: badge),
+      backgroundColor: BadgeExperienceTheme.background,
+      builder: (_) => BadgeDetail(badge: badge, peers: peers),
     ),
-    child: Padding(
-      padding: const EdgeInsets.all(8),
-      child: Column(
+    child: LayoutBuilder(
+      builder: (context, constraints) => Column(
         children: [
           BadgeView(
             badge: badge.definition,
             state: badgeVisualState(badge),
             progress: badge.progress ?? 0,
-            size: 128,
+            size: constraints.maxWidth.clamp(56, 160),
           ),
+          const SizedBox(height: 6),
           Text(
             badge.definition.name,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleSmall,
+            style: Theme.of(context).textTheme.labelLarge,
           ),
+          const SizedBox(height: 4),
+          Text(
+            badge.hold ? '준비 중' : badge.definition.condition,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 4),
           Text(
             badge.hold
-                ? '준비 중'
+                ? '전체 목표 제외'
                 : badge.revoked
                 ? '획득 무효화'
                 : badge.earned
@@ -162,19 +214,30 @@ class _BadgeTile extends StatelessWidget {
                 ? '갱신 대기'
                 : '미획득',
             textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelSmall,
           ),
-          if (!badge.hold &&
-              !badge.earned &&
-              !badge.revoked &&
-              badge.progress != null) ...[
-            const SizedBox(height: 6),
-            LinearProgressIndicator(value: badge.progress),
-            Text('${(badge.progress! * 100).round()}%'),
-          ],
         ],
       ),
     ),
   );
+}
+
+UserBadge? nextBadgeGoal(UserBadge badge, List<UserBadge> peers) {
+  if (badge.hold || badge.threshold == null) return null;
+  final candidates =
+      peers
+          .where(
+            (b) =>
+                !b.hold &&
+                !b.revoked &&
+                b.definition.category == badge.definition.category &&
+                b.metricUnit == badge.metricUnit &&
+                b.threshold != null &&
+                b.threshold! > badge.threshold!,
+          )
+          .toList()
+        ..sort((a, b) => a.threshold!.compareTo(b.threshold!));
+  return candidates.firstOrNull;
 }
 
 BadgeVisualState badgeVisualState(UserBadge badge) => badge.hold
@@ -186,85 +249,101 @@ BadgeVisualState badgeVisualState(UserBadge badge) => badge.hold
     : BadgeVisualState.locked;
 
 class BadgeDetail extends StatelessWidget {
-  const BadgeDetail({super.key, required this.badge});
+  const BadgeDetail({super.key, required this.badge, this.peers = const []});
   final UserBadge badge;
+  final List<UserBadge> peers;
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    child: Padding(
-      padding: EdgeInsets.fromLTRB(
-        24,
-        16,
-        24,
-        24 + MediaQuery.paddingOf(context).bottom,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: IconButton(
-              tooltip: '닫기',
-              onPressed: () => Navigator.of(context).pop(),
-              icon: const Icon(Icons.close),
+  Widget build(BuildContext context) => Theme(
+    data: BadgeExperienceTheme.dark,
+    child: Material(
+      color: BadgeExperienceTheme.background,
+      child: Builder(
+        builder: (context) => SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              24,
+              16,
+              24,
+              24 + MediaQuery.paddingOf(context).bottom,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: IconButton(
+                    tooltip: '닫기',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close),
+                  ),
+                ),
+                Center(
+                  child: BadgeView(
+                    badge: badge.definition,
+                    state: badgeVisualState(badge),
+                    progress: badge.progress ?? 0,
+                    size: 220,
+                  ),
+                ),
+                Text(
+                  badge.definition.name,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
+                Text(
+                  badge.definition.grade.name.toUpperCase(),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  badge.hold ? '획득 조건을 준비 중이에요.' : badge.definition.condition,
+                ),
+                if (!badge.hold) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    badge.earned
+                        ? '획득 완료'
+                        : badge.revoked
+                        ? '획득 무효화'
+                        : badge.progress == null
+                        ? '진행률 갱신 대기'
+                        : '현재 진행률 ${(badge.progress! * 100).round()}%',
+                  ),
+                  if (!badge.revoked && badge.progress != null)
+                    LinearProgressIndicator(value: badge.progress),
+                  if (badge.value != null && badge.threshold != null)
+                    Text(
+                      '현재 ${_metric(badge.value!)} / 목표 ${_metric(badge.threshold!)}',
+                    ),
+                  if (badge.value == null && badge.threshold != null)
+                    Text('현재 기록 갱신 대기 / 목표 ${_metric(badge.threshold!)}'),
+                  if (badge.earned) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      badge.achievedAt == null
+                          ? '과거 기록으로 인정됐어요. 정확한 최초 달성일은 확인되지 않았어요.'
+                          : '달성일 ${_kst(badge.achievedAt!)}',
+                    ),
+                    if (badge.awardedAt != null)
+                      Text('배지 등록일 ${_kst(badge.awardedAt!)}'),
+                    const Text('현재 진행률이 줄어도 정상 획득 이력은 유지돼요.'),
+                  ] else if (!badge.revoked &&
+                      badge.value != null &&
+                      badge.threshold != null)
+                    Text(
+                      '이 배지 달성까지 ${_metric((badge.threshold! - badge.value!).clamp(0, double.infinity))}',
+                    ),
+                  if (nextBadgeGoal(badge, peers) case final next?) ...[
+                    const SizedBox(height: 16),
+                    Text('다음 목표 · ${next.definition.name}'),
+                    Text(next.definition.condition),
+                  ],
+                ],
+              ],
             ),
           ),
-          Center(
-            child: BadgeView(
-              badge: badge.definition,
-              state: badgeVisualState(badge),
-              progress: badge.progress ?? 0,
-              size: 220,
-            ),
-          ),
-          Text(
-            badge.definition.name,
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
-          ),
-          Text(
-            badge.definition.grade.name.toUpperCase(),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 20),
-          Text(badge.hold ? '획득 조건을 준비 중이에요.' : badge.definition.condition),
-          if (!badge.hold) ...[
-            const SizedBox(height: 12),
-            Text(
-              badge.earned
-                  ? '획득 완료'
-                  : badge.revoked
-                  ? '획득 무효화'
-                  : badge.progress == null
-                  ? '진행률 갱신 대기'
-                  : '현재 진행률 ${(badge.progress! * 100).round()}%',
-            ),
-            if (!badge.revoked && badge.progress != null)
-              LinearProgressIndicator(value: badge.progress),
-            if (badge.value != null && badge.threshold != null)
-              Text(
-                '현재 ${_metric(badge.value!)} / 목표 ${_metric(badge.threshold!)}',
-              ),
-            if (badge.value == null && badge.threshold != null)
-              Text('현재 기록 갱신 대기 / 목표 ${_metric(badge.threshold!)}'),
-            if (badge.earned) ...[
-              const SizedBox(height: 12),
-              Text(
-                badge.achievedAt == null
-                    ? '과거 기록으로 인정됐어요. 정확한 최초 달성일은 확인되지 않았어요.'
-                    : '달성일 ${_kst(badge.achievedAt!)}',
-              ),
-              if (badge.awardedAt != null)
-                Text('배지 등록일 ${_kst(badge.awardedAt!)}'),
-              const Text('현재 진행률이 줄어도 정상 획득 이력은 유지돼요.'),
-            ] else if (!badge.revoked &&
-                badge.value != null &&
-                badge.threshold != null)
-              Text(
-                '다음 목표까지 ${_metric((badge.threshold! - badge.value!).clamp(0, double.infinity))}',
-              ),
-          ],
-        ],
+        ),
       ),
     ),
   );
@@ -351,7 +430,8 @@ class _BadgeCelebrationBannerState extends State<BadgeCelebrationBanner> {
 }
 
 class _BadgeFailure extends StatelessWidget {
-  const _BadgeFailure({required this.onRetry, this.cached = false});
+  const _BadgeFailure({required this.onRetry, this.cached = false, this.kind});
+  final BadgeFailureKind? kind;
   final Future<void> Function() onRetry;
   final bool cached;
   @override
@@ -360,7 +440,14 @@ class _BadgeFailure extends StatelessWidget {
     child: Column(
       children: [
         Text(
-          cached ? '이전 배지 정보를 표시하고 있어요. 최신 정보를 불러오지 못했어요.' : '배지를 불러오지 못했어요.',
+          cached
+              ? '이전 배지 정보를 표시하고 있어요. 최신 정보를 불러오지 못했어요.'
+              : switch (kind) {
+                  BadgeFailureKind.unavailable => '배지 서비스를 아직 사용할 수 없어요.',
+                  BadgeFailureKind.timeout => '배지 응답이 지연되고 있어요.',
+                  BadgeFailureKind.invalidResponse => '배지 정보를 확인하지 못했어요.',
+                  _ => '배지를 불러오지 못했어요.',
+                },
         ),
         TextButton(onPressed: onRetry, child: const Text('다시 시도')),
       ],
@@ -415,12 +502,48 @@ class HomeBadgeSummary extends ConsumerWidget {
               ),
             ),
             TextButton(
-              onPressed: () => context.push('/my/badges'),
+              onPressed: () => context.push('/badges'),
               child: const Text('배지 보기'),
             ),
           ],
         ),
       ],
+    );
+  }
+}
+
+class BadgeHeaderIcon extends ConsumerWidget {
+  const BadgeHeaderIcon({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(badgesReleaseProvider)) return const SizedBox.shrink();
+    final state = ref.watch(badgeControllerProvider), feed = state.feed;
+    if (state.owner == null || feed?.enabled != true) {
+      return const SizedBox.shrink();
+    }
+    final isNew = feed!.celebrations.isNotEmpty;
+    return IconButton(
+      tooltip: isNew ? '나의 배지 · 새로운 획득' : '나의 배지',
+      onPressed: () => context.push('/badges'),
+      icon: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Icon(Icons.workspace_premium_outlined),
+          if (isNew)
+            const Positioned(
+              right: -2,
+              top: -2,
+              child: DecoratedBox(
+                key: ValueKey('badge-new-dot'),
+                decoration: BoxDecoration(
+                  color: BadgeExperienceTheme.accent,
+                  shape: BoxShape.circle,
+                ),
+                child: SizedBox(width: 7, height: 7),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -434,12 +557,72 @@ class MyBadgeEntry extends ConsumerWidget {
     if (state.owner == null || feed?.enabled != true) {
       return const SizedBox.shrink();
     }
-    return ListTile(
-      leading: const Icon(Icons.workspace_premium_outlined),
-      title: const Text('나의 배지'),
-      subtitle: Text('획득 ${feed!.earned.length} / ${feed.eligible.length}'),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push('/my/badges'),
+    final earned = feed!.earned.toList()
+      ..sort(
+        (a, b) => (b.awardedAt ?? DateTime(1970)).compareTo(
+          a.awardedAt ?? DateTime(1970),
+        ),
+      );
+    final first = feed.eligible.where((b) => !b.revoked).firstOrNull;
+    return Theme(
+      data: BadgeExperienceTheme.dark,
+      child: Builder(
+        builder: (context) => Material(
+          color: BadgeExperienceTheme.background,
+          borderRadius: BorderRadius.circular(16),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => context.push('/badges'),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '나의 배지',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                      Text('${earned.length} / ${feed.eligible.length}'),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
+                  if (feed.celebrations.isNotEmpty)
+                    const Text('새로 획득한 배지가 있어요.'),
+                  if (earned.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    LayoutBuilder(
+                      builder: (context, constraints) => Wrap(
+                        spacing: 8,
+                        children: [
+                          for (final badge in earned.take(4))
+                            BadgeView(
+                              badge: badge.definition,
+                              state: BadgeVisualState.earned,
+                              size: ((constraints.maxWidth - 24) / 4).clamp(
+                                40,
+                                80,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ] else if (first != null) ...[
+                    const SizedBox(height: 12),
+                    Text('첫 목표 · ${first.definition.condition}'),
+                  ],
+                  const SizedBox(height: 12),
+                  const Text('공부할수록 빛나는 나의 성장'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

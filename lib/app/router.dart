@@ -165,6 +165,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: NoticeDetailPage(id: state.pathParameters['id']!),
         ),
       ),
+      GoRoute(path: '/badges', builder: (_, _) => const BadgeExperiencePage()),
       GoRoute(
         path: '/notifications',
         builder: (_, _) =>
@@ -265,13 +266,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/my',
                 builder: (context, state) => const ProfilePage(),
                 routes: [
-                  GoRoute(
-                    path: 'badges',
-                    builder: (_, _) => const NestedPage(
-                      title: '나의 배지',
-                      child: BadgeCollectionPage(),
-                    ),
-                  ),
+                  GoRoute(path: 'badges', redirect: (_, _) => '/badges'),
                   GoRoute(
                     path: 'credits',
                     builder: (_, _) => const NestedPage(

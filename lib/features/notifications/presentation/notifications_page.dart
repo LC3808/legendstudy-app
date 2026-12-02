@@ -223,7 +223,13 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                           return;
                         }
                         final route = e.item!.target.route;
-                        if (route != null) context.go(route);
+                        if (route != null) {
+                          if (e.item!.target == NotificationTarget.badge) {
+                            context.push(route);
+                          } else {
+                            context.go(route);
+                          }
+                        }
                       },
                     ),
                 if (service && data.notices.hasMore)

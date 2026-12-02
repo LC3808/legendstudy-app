@@ -121,5 +121,17 @@
     "Malformed source user isolated from dry-run pages",
     "Notification enum extension separately reviewed; guard original hashes",
     "Historical achieved_at unknown remains null"
-  ]
+  ],
+  "readiness_review_20261202": {
+    "full_suite": "41 prior PASS reused; not rerun",
+    "targeted_queue_tests": 6,
+    "queue_issue": "Blocked pending users could starve later eligible jobs in bounded batch; now failed/ACCOUNT_BLOCKED without erasing attempts or events",
+    "summary_tests": 2,
+    "packet_exact_source_units": 7,
+    "packet_execution": "whole commented packet parsed inertly on isolated PG17",
+    "production_queries": 0,
+    "production_mutations": 0,
+    "policy_approval": "pending; no values changed",
+    "command": "python3 supabase/candidates/study_badges_v1/operational_readiness_test.py --port 55453"
+  }
 }

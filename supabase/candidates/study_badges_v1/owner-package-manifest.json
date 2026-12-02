@@ -1,0 +1,48 @@
+{
+  "status": "REVIEW_ONLY_NOT_APPROVED",
+  "execution": "copy-one-source-unit",
+  "units": [
+    {
+      "unit": "01",
+      "source": "preflight.sql",
+      "sha256": "d15284bd61501afc1258cbe4980d97950c81aae3d36833cdca52edf18ac5fee2",
+      "bytes": 1301
+    },
+    {
+      "unit": "02",
+      "source": "20261201130901_badge_engine_candidate.sql",
+      "sha256": "237dd906abfe70e9871983e8bf52f8d2a3965314571d9e62a6f5aa7a529cd96e",
+      "bytes": 31592
+    },
+    {
+      "unit": "03",
+      "source": "verify.sql",
+      "sha256": "c2eca3d30c4d42166907be56ae614c04cd074744b5056dd34c530d214c0e784a",
+      "bytes": 1011
+    },
+    {
+      "unit": "04",
+      "source": "notification-extension.sql",
+      "sha256": "e9cc53d9b3079b38e8e68ef434602ddb7f5e3afdab421c340d6025a548d27abd",
+      "bytes": 1549
+    },
+    {
+      "unit": "05",
+      "source": "attach-events.sql",
+      "sha256": "a4916e0f466042f16869b1b99c956fb9e025be1b8bca9277d1b3d0595dcd07ff",
+      "bytes": 824
+    },
+    {
+      "unit": "06",
+      "source": "rollback.sql",
+      "sha256": "9e9368550721e6e2f2a902bcd813167c2d03a409105e66c4662ea1852aebe506",
+      "bytes": 616
+    },
+    {
+      "unit": "07",
+      "source": "reapply.sql",
+      "sha256": "db1434cf3a7545edf8ac5d041cf0ef1842535ff61082be74396450051dd63914",
+      "bytes": 915
+    }
+  ]
+}

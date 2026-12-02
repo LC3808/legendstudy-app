@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -84,68 +85,80 @@ class _NavigationShellState extends ConsumerState<NavigationShell> {
         ref.watch(homeGuideEligibleProvider)) {
       scheduleGuide(owner);
     }
-    return Stack(
-      children: [
-        ExcludeSemantics(
-          excluding: visible,
-          child: ExcludeFocus(
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: Theme.of(context).scaffoldBackgroundColor,
+        systemNavigationBarIconBrightness: dark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+      child: Stack(
+        children: [
+          ExcludeSemantics(
             excluding: visible,
-            child: Scaffold(
-              body: SafeArea(child: widget.shell),
-              bottomNavigationBar: NavigationBar(
-                selectedIndex: widget.shell.currentIndex,
-                onDestinationSelected: (index) {
-                  ref.read(usageActionsProvider).menuClick(index);
-                  widget.shell.goBranch(
-                    index,
-                    initialLocation:
-                        index == 4 || index == widget.shell.currentIndex,
-                  );
-                },
-                destinations: [
-                  NavigationDestination(
-                    key: targets[0],
-                    icon: const Icon(Icons.home_outlined),
-                    selectedIcon: const Icon(Icons.home),
-                    label: '홈',
-                  ),
-                  NavigationDestination(
-                    key: targets[1],
-                    icon: const Icon(Icons.article_outlined),
-                    selectedIcon: const Icon(Icons.article),
-                    label: '자료',
-                  ),
-                  NavigationDestination(
-                    key: targets[2],
-                    icon: const Icon(Icons.timer_outlined),
-                    selectedIcon: const Icon(Icons.timer),
-                    label: '학습',
-                  ),
-                  NavigationDestination(
-                    key: targets[3],
-                    icon: const Icon(Icons.insights_outlined),
-                    selectedIcon: const Icon(Icons.insights),
-                    label: 'LAB',
-                  ),
-                  NavigationDestination(
-                    key: targets[4],
-                    icon: const Icon(Icons.person_outline),
-                    selectedIcon: const Icon(Icons.person),
-                    label: 'MY',
-                  ),
-                ],
+            child: ExcludeFocus(
+              excluding: visible,
+              child: Scaffold(
+                body: SafeArea(child: widget.shell),
+                bottomNavigationBar: NavigationBar(
+                  selectedIndex: widget.shell.currentIndex,
+                  onDestinationSelected: (index) {
+                    ref.read(usageActionsProvider).menuClick(index);
+                    widget.shell.goBranch(
+                      index,
+                      initialLocation:
+                          index == 4 || index == widget.shell.currentIndex,
+                    );
+                  },
+                  destinations: [
+                    NavigationDestination(
+                      key: targets[0],
+                      icon: const Icon(Icons.home_outlined),
+                      selectedIcon: const Icon(Icons.home),
+                      label: '홈',
+                    ),
+                    NavigationDestination(
+                      key: targets[1],
+                      icon: const Icon(Icons.article_outlined),
+                      selectedIcon: const Icon(Icons.article),
+                      label: '자료',
+                    ),
+                    NavigationDestination(
+                      key: targets[2],
+                      icon: const Icon(Icons.timer_outlined),
+                      selectedIcon: const Icon(Icons.timer),
+                      label: '학습',
+                    ),
+                    NavigationDestination(
+                      key: targets[3],
+                      icon: const Icon(Icons.insights_outlined),
+                      selectedIcon: const Icon(Icons.insights),
+                      label: 'LAB',
+                    ),
+                    NavigationDestination(
+                      key: targets[4],
+                      icon: const Icon(Icons.person_outline),
+                      selectedIcon: const Icon(Icons.person),
+                      label: 'MY',
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-        if (visible)
-          Positioned.fill(
-            child: HomeMenuGuide(
-              targets: targets,
-              onDone: () => setState(() => showing = false),
+          if (visible)
+            Positioned.fill(
+              child: HomeMenuGuide(
+                targets: targets,
+                onDone: () => setState(() => showing = false),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -204,12 +204,15 @@ final badgeApiProvider = Provider<BadgeApi?>((ref) {
   return client == null ? null : SupabaseBadgeApi(client);
 });
 
+enum BadgeFailureKind { unavailable, timeout, invalidResponse, request }
+
 class BadgeController extends ChangeNotifier {
   BadgeController(this.owner, this.api, {required this.released});
   final String? owner;
   final BadgeApi? api;
   final bool released;
   BadgeFeed? feed;
+  BadgeFailureKind? failureKind;
   bool loading = false, failed = false, ackFailed = false;
   bool _alive = true;
   Future<void>? _loading;
@@ -229,6 +232,7 @@ class BadgeController extends ChangeNotifier {
   Future<void> _load() async {
     loading = true;
     failed = false;
+    failureKind = null;
     notifyListeners();
     try {
       if (api == null) throw const BackendUnavailable('Badges unavailable');
@@ -244,8 +248,20 @@ class BadgeController extends ChangeNotifier {
               .toList(),
         );
       }
-    } catch (_) {
-      if (_alive) failed = true;
+    } catch (error) {
+      if (_alive) {
+        failed = true;
+        failureKind =
+            error is BackendUnavailable ||
+                (error is PostgrestException &&
+                    {'PGRST202', '42883'}.contains(error.code))
+            ? BadgeFailureKind.unavailable
+            : error is TimeoutException
+            ? BadgeFailureKind.timeout
+            : error is FormatException
+            ? BadgeFailureKind.invalidResponse
+            : BadgeFailureKind.request;
+      }
     } finally {
       if (_alive) {
         loading = false;

@@ -106,7 +106,7 @@ void main() {
           final edit = t.getRect(find.byTooltip('홈 편집'));
           final bell = t.getRect(find.byTooltip('알림'));
           expect(edit.center.dy, closeTo(bell.center.dy, 0.01));
-          expect(edit.right, lessThanOrEqualTo(bell.left));
+          expect(bell.right, lessThanOrEqualTo(edit.left));
           expect(find.byKey(const ValueKey('university_news')), findsNothing);
           final shown = order.where((id) => id != 'university_news').toList();
           for (var i = 1; i < shown.length; i++) {

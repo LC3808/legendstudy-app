@@ -183,7 +183,7 @@ Future<ProviderContainer> mount(
             Scaffold(body: Text('공지 상세 ${state.pathParameters['id']}')),
       ),
       GoRoute(
-        path: '/my/badges',
+        path: '/badges',
         builder: (_, _) => const Scaffold(body: Text('배지 컬렉션 준비 중')),
       ),
       GoRoute(
@@ -370,7 +370,7 @@ void main() {
         'title': 'Badge',
         'body': 'one',
       });
-      expect(row.target.route, '/my/badges');
+      expect(row.target.route, '/badges');
       expect(NotificationTarget.fromServer('future').route, null);
       expect(
         noticePreview('## 제목\n**핵심** [자료](https://example.test)'),

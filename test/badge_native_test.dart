@@ -25,6 +25,22 @@ Map<String, dynamic> row(
   double? progress = .25,
 }) {
   final b = badgeReviewCatalog.firstWhere((b) => b.id == id);
+  final metric = b.category == BadgeCategory.streak
+      ? 'days'
+      : b.category == BadgeCategory.essay || id == 'start_first'
+      ? 'count'
+      : 'seconds';
+  final goal = metric == 'count'
+      ? 1.0
+      : double.parse(b.value.replaceAll(',', '')) *
+            (metric == 'seconds' ? 3600 : 1);
+  final value = progress == null
+      ? null
+      : metric == 'count'
+      ? (state == 'earned' ? 1.0 : 0.0)
+      : metric == 'days'
+      ? (goal * progress).floorToDouble()
+      : goal * progress;
   return {
     'badge_key': id,
     'metric_unit': b.category == BadgeCategory.streak
@@ -35,9 +51,9 @@ Map<String, dynamic> row(
     'title': b.name,
     'condition': b.condition,
     'state': b.isHold ? 'hold' : state,
-    'threshold': 360000,
-    'value': 90000,
-    'progress': b.isHold ? null : progress,
+    'threshold': b.isHold ? null : goal,
+    'value': b.isHold ? null : value,
+    'progress': b.isHold || value == null ? null : value / goal,
     'award_id': state == 'earned' ? 'award-$id' : null,
     'achieved_at': state == 'earned' ? '2026-11-30T16:00:00Z' : null,
     'awarded_at': state == 'earned' ? '2026-12-01T01:00:00Z' : null,
@@ -45,7 +61,11 @@ Map<String, dynamic> row(
   };
 }
 
-BadgeFeed fixture({bool celebration = false}) => BadgeFeed.fromJson({
+BadgeFeed fixture({
+  bool celebration = false,
+  String celebrationSource = 'backfill',
+  List<String> celebrationKeys = const ['start_first', 'total_100'],
+}) => BadgeFeed.fromJson({
   'version': 'badge-v1',
   'enabled': true,
   'policy_status': 'APPROVED',
@@ -63,8 +83,8 @@ BadgeFeed fixture({bool celebration = false}) => BadgeFeed.fromJson({
       ? [
           {
             'id': 'celebration-1',
-            'badge_keys': ['start_first', 'total_100'],
-            'source': 'backfill',
+            'badge_keys': celebrationKeys,
+            'source': celebrationSource,
           },
         ]
       : <Map<String, dynamic>>[],
@@ -339,13 +359,15 @@ void main() {
       await mount(t, const BadgeCollectionPage(), c);
       expect(find.text('획득 2 / 24'), findsOneWidget);
       expect(find.text('준비 중인 배지는 전체 획득 목표에서 제외돼요.'), findsOneWidget);
-      await t.tap(find.text('논술').first);
-      await t.pumpAndSettle();
-      expect(find.text('논술 성장 기록'), findsOneWidget);
+      await t.scrollUntilVisible(
+        find.text('첫 논술 도전'),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
       await t.tap(find.text('첫 논술 도전'));
       await t.pumpAndSettle();
       expect(find.byType(BadgeDetail), findsOneWidget);
-      expect(find.text('실제 첫 첨삭 completed'), findsOneWidget);
+      expect(find.text('실제 첫 첨삭 completed'), findsWidgets);
     },
   );
   testWidgets(
@@ -399,6 +421,128 @@ void main() {
       );
     },
   );
+  test('responsive grid has three mobile and four/six tablet columns', () {
+    expect(badgeGridColumns(358, 1), 3);
+    expect(badgeGridColumns(288, 1), 2);
+    expect(badgeGridColumns(358, 1.5), 2);
+    expect(badgeGridColumns(358, 2), 1);
+    expect(badgeGridColumns(700, 1), 4);
+    expect(badgeGridColumns(1100, 1), 6);
+  });
+  test(
+    'next goal only comes from actual same category with higher threshold',
+    () {
+      final a = UserBadge.fromJson({...row('total_100'), 'threshold': 360000});
+      final next = UserBadge.fromJson({
+        ...row('total_300'),
+        'threshold': 1080000,
+      });
+      final top = UserBadge.fromJson({
+        ...row('total_1000'),
+        'threshold': 3600000,
+      });
+      final other = UserBadge.fromJson({...row('day_1'), 'threshold': 500000});
+      expect(nextBadgeGoal(a, [a, next, top, other]), next);
+      expect(nextBadgeGoal(top, [a, next, top]), null);
+      expect(nextBadgeGoal(a, [other]), null);
+    },
+  );
+  testWidgets(
+    'dedicated page and detail force dark without changing parent theme',
+    (t) async {
+      final c = BadgeController('a', FakeBadgeApi(), released: true)
+        ..feed = fixture();
+      await mount(
+        t,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const BadgeExperiencePage(),
+              ),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+        c,
+      );
+      expect(
+        Theme.of(t.element(find.text('open'))).brightness,
+        Brightness.light,
+      );
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      expect(
+        Theme.of(t.element(find.byType(BadgeCollectionPage))).brightness,
+        Brightness.dark,
+      );
+      expect(find.byType(AnnotatedRegion<SystemUiOverlayStyle>), findsWidgets);
+      await t.tap(find.byTooltip('Back'));
+      await t.pumpAndSettle();
+      expect(
+        Theme.of(t.element(find.text('open'))).brightness,
+        Brightness.light,
+      );
+    },
+  );
+  testWidgets(
+    'header new dot survives view and failed ACK then clears on confirmed ACK',
+    (t) async {
+      final api = FakeBadgeApi()..ackFail = true;
+      final c = BadgeController('a', api, released: true)
+        ..feed = fixture(celebration: true);
+      await mount(
+        t,
+        Column(
+          children: const [
+            BadgeHeaderIcon(),
+            Expanded(child: BadgeCollectionPage()),
+          ],
+        ),
+        c,
+      );
+      expect(find.byKey(const ValueKey('badge-new-dot')), findsOneWidget);
+      expect(api.acks, 0);
+      await t.tap(find.text('확인'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('badge-new-dot')), findsOneWidget);
+      api.ackFail = false;
+      await t.tap(find.text('확인'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('badge-new-dot')), findsNothing);
+    },
+  );
+  testWidgets(
+    'MY summary shows only acquired badges and keeps HOLD out of denominator',
+    (t) async {
+      final c = BadgeController('a', FakeBadgeApi(), released: true)
+        ..feed = fixture();
+      await mount(t, const MyBadgeEntry(), c);
+      expect(find.text('2 / 24'), findsOneWidget);
+      expect(find.byType(BadgeView), findsNWidgets(2));
+      for (final view in t.widgetList<BadgeView>(find.byType(BadgeView))) {
+        expect(view.state, BadgeVisualState.earned);
+      }
+    },
+  );
+  testWidgets(
+    'missing server and network failure remain distinct from disabled gate',
+    (t) async {
+      final missing = BadgeController('a', null, released: true);
+      await missing.refresh();
+      await mount(t, const BadgeCollectionPage(), missing);
+      expect(find.text('배지 서비스를 아직 사용할 수 없어요.'), findsOneWidget);
+      final network = BadgeController(
+        'b',
+        FakeBadgeApi()..fail = true,
+        released: true,
+      );
+      await network.refresh();
+      await mount(t, const BadgeCollectionPage(), network);
+      expect(find.text('배지를 불러오지 못했어요.'), findsOneWidget);
+      expect(find.text('배지 컬렉션을 준비하고 있어요.'), findsNothing);
+    },
+  );
   const render = bool.fromEnvironment('BADGE_UI_RENDER');
   if (render) {
     testWidgets('render actual Native collection detail and summary', (
@@ -408,27 +552,67 @@ void main() {
         'Pretendard',
       )..addFont(rootBundle.load('fonts/Pretendard-SemiBold.otf'))).load();
       await (FontLoader(
+        'Roboto',
+      )..addFont(rootBundle.load('fonts/Pretendard-SemiBold.otf'))).load();
+      await (FontLoader(
         'MaterialIcons',
       )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
       t.view.physicalSize = const Size(390, 844);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
-      for (final screen in ['collection', 'detail', 'celebration', 'home']) {
+      for (final screen in [
+        'collection',
+        'detail',
+        'celebration',
+        'single-live',
+        'multiple-live',
+        'home',
+        'my',
+        'tablet',
+        'tablet-wide',
+        'collection-full',
+        'small',
+      ]) {
+        t.view.physicalSize = screen == 'collection-full'
+            ? const Size(390, 4400)
+            : screen == 'tablet-wide'
+            ? const Size(1280, 1200)
+            : screen == 'tablet'
+            ? const Size(1024, 1200)
+            : screen == 'small'
+            ? const Size(320, 720)
+            : const Size(390, 844);
         final key = GlobalKey();
         final c = BadgeController('a', FakeBadgeApi(), released: true)
-          ..feed = fixture(celebration: screen == 'celebration');
+          ..feed = fixture(
+            celebration: screen == 'celebration' || screen.endsWith('-live'),
+            celebrationSource: screen.endsWith('-live') ? 'live' : 'backfill',
+            celebrationKeys: screen == 'single-live'
+                ? ['start_first']
+                : ['start_first', 'total_100'],
+          );
         final child = switch (screen) {
           'detail' => BadgeDetail(
+            peers: BadgeFeed.fromJson(
+              jsonDecode(
+                File('test/support/badge_backend_isolated_fixture.json')
+                    .readAsStringSync(),
+              ),
+            ).items,
             badge: c.feed!.items.firstWhere(
               (b) => b.definition.id == 'total_100',
             ),
+          ),
+          'my' => const Padding(
+            padding: EdgeInsets.all(16),
+            child: MyBadgeEntry(),
           ),
           'home' => const Padding(
             padding: EdgeInsets.all(16),
             child: HomeBadgeSummary(),
           ),
-          _ => const BadgeCollectionPage(),
+          _ => const BadgeExperiencePage(),
         };
         await mount(
           t,
@@ -448,7 +632,7 @@ void main() {
                         as RenderRepaintBoundary)
                     .toImage(pixelRatio: 2);
             final data = await image.toByteData(format: ui.ImageByteFormat.png);
-            final dir = Directory('/private/tmp/activation-badge-ui-renders')
+            final dir = Directory('/private/tmp/activation-badge-ui-renders-v3')
               ..createSync(recursive: true);
             File('${dir.path}/$name.png')
                 .writeAsBytesSync(data!.buffer.asUint8List());
@@ -466,6 +650,22 @@ void main() {
           expect(c.feed!.celebrations, isEmpty);
           await capture('celebration-acknowledged');
         } else {
+          if (screen.endsWith('-live')) {
+            final count = screen == 'single-live' ? 1 : 2;
+            expect(find.text('새 배지 $count개를 획득했어요!'), findsOneWidget);
+            expect(find.byType(BadgeCelebrationBanner), findsOneWidget);
+            expect(
+              t
+                  .widgetList<BadgeView>(
+                    find.descendant(
+                      of: find.byType(BadgeCelebrationBanner),
+                      matching: find.byType(BadgeView),
+                    ),
+                  )
+                  .length,
+              count,
+            );
+          }
           await capture(screen);
         }
       }
