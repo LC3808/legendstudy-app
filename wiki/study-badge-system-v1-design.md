@@ -253,3 +253,8 @@ bounded queue에서 account_blocked를 반환하고 pending으로 남기던 job�
 운영 dry-run 제안: 대상/제외근거·version·cutoff 고정→UUID keyset **최초5명** 읽기검수→실행시간/읽은행수/tempfile/timeout 관측→예산 안에서만 확대(함수상 최대100명이 곧 저부하 증거는 아님). 전체 대상수, 배지·등급별 예상량, 사용자별 분포, 기지급중복, invalid/exclusion, 시점미상, 논술 범위를 집계한다. 실행자는 statement_timeout을 설정하고 느린 사용자/오류를 분리하며 원본/award를 변경하지 않는다. 운영 표본·실행시간·비용은 NOT_TESTED다.
 
 essay_exam_private.runs 외 레거시 논술 저장소는 완료/소유자/parent·중복정합 계약을 아직 연결하지 않았다. 이 범위를 전체 논술 소급완료로 표시하지 않는다. 과거 threshold crossing의 정확한 시점은 입증되지 않으면 achieved_at=NULL; 이번 실행시각을 과거 획득일로 만들지 않는다. AI/API·추가유료인프라·PITR·화면진입 전체 재계산·polling 추가0.
+
+
+### 2026-12-02 누적 단계 재검증
+
+기존 엔진/정책 수정 없이 isolation_test.py B42–46 추가. 전체46 PASS: 100h 하위누적단계 전부획득·progress일치·반복소급중복0·정정시이력보존·명시무효화대상격리. 정상Flutter fixture14/24와정정예외분리. [최종 UX 근거](student-activation-ui-20261130.md#2026-12-02-최종-디자인-ux-개선). 운영검증/정책승인으로 확대하지 않는다.
