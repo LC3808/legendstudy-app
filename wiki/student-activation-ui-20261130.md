@@ -425,3 +425,63 @@ Owner가 우선 요청한 PHASE 1의 구현·검수 후보를 제출했다. 공�
 대표7개디자인→승인후전체25. 첫걸음최소시간(기존1초/권장5분),연속일30분,최초1회/반복성취노출,증거기반테스트제외,정정삭제시획득보존/부정무효화,day_8명칭후보,최종Catalog조건. 소급인정·KST union·실제학습기반·기존이력보존·성장HOLD 원칙은이미확정으로재승인요구하지않는다. 정책결정후운영dry-run·실기기·실행자활성화및신규릴리스검수로진행한다.
 
 최종 검수 보완: `be3470e`에서 렌더fixture의 ProviderScope 재사용을 분리하고 실제 묶음축하 표시→확인→제거를 검증했다. [확인 이후 화면](student-activation-ui-20261130/precision-neon-v2/badge-celebration-acknowledged.png). 기존52PNG hash동일,검수판67PNG참조/압축데이터정합PASS. 이미지표시증거를 실제지급으로 확대하지 않는다.
+
+
+## 2026-12-02 독립 배지 페이지 및 출시 준비
+
+**PARTIAL — 제품 구현/자동 검증 완료, 디자인·정책·운영·출시 승인 대기.** 개발 소스 `5aea2f3` (브랜치 `codex/student-activation-precision-neon`). 공식 main 게시 범위는 Wiki/검수 화면뿐이다. 배지 지급과 서버/APP 게이트 OFF, 운영 DB/ACK/배포/스토어 변경0. 기존 APP88·APP89 IPA/AAB/Archive 보존.
+
+### 실제 제품 변경
+
+- 홈 상단 **알림 → 배지 → 홈 편집**. 좁은 화면/큰 글씨에서는 제목과 액션 행을 나눠 과도한 축소를 방지한다. Native 메달 아이콘과 접근성 라벨, 신규 점은 동일 BadgeController를 사용한다.
+- 독립 `/badges` 페이지, 기존 `/my/badges`는 redirect. MY/홈/축하/알림이 같은 컬렉션을 재사용한다. 알림에서 push 후 뒤로 가면 알림 목록과 읽음 상태가 보존된다. 페이지 진입·알림 읽음·모두 읽음은 배지 ACK가 아니다. 명시 확인 및 서버 ACK 성공 이후에만 신규 표시를 제거한다.
+- BadgeExperienceTheme: 배경 #141619, 본문 #F5F5F5, 보조 #90959D, 구분 #292D33. Badge 컬렉션/상세만 다크 적용. 기존 shell에 시스템 UI 영역을 명시해 pop 시 라이트 테마/상태바 복원을 검증했다. 다른 페이지 전체 테마 변경 없음.
+- 6분류 단일 세로 스크롤·모바일3열·접근성2/1열·태블릿4/6열. 개별 사각 카드 제거. Catalog25 유지, 활성 상태에서 획득 가능 분모를 계산(현재24), essay_growth HOLD 유지. 상세는 실제 현재값/획득 이력/동일분류의 실제 다음 목표만 표시한다. fixture의 획득 후 현재값 감소 예시는 이력 보존을 보여주며 임의 지급을 뜻하지 않는다.
+- MY는 어두운 요약에 실제 최근 획득 최대4개. 기존 HomeStudyCard 내부 작은 요약 유지, Home Registry 및 사용자 설정 불변. 추가 강제 홈 카드 없음.
+- feature 비활성, 서버 미설치, timeout, 비정상 응답, 일반 요청 실패를 구분. 메모리 캐시·계정 격리·동시 요청 합치기 유지. 새로운 polling/디자인 API 없음. 첫 필요 조회를 여러 진입점이 공유하며 모든 진입을 별도 fetch로 만들지 않는다.
+- 대표7개의 12/1 Native 개선을 재사용했다. 디자인 방향 승인과 개별 자산 승인은 별개. 나머지18 추가 리스타일은 승인 전 미실행. 최종25 확정 아님.
+
+### UI01–UI25 실제 화면
+
+[기존 검수판의 12/2 실제 Flutter 화면](student-activation-ui-20261130/badge-review-board.html#product-20261202). HTML 목업이 아니라 실제 Flutter 위젯 테스트 raster이며 **전부 합성 fixture**다. 운영 사용자·실기기·실제 지급 PASS로 확대하지 않는다. 렌더 하네스만 번들 Pretendard/테스트 글꼴을 주입했다. 대표7 전후 이미지는 기존 검증 자료를 재사용했다.
+
+| 검수 | 화면 |
+|---|---|
+| UI01 대표7 전후·상태·크기 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/../precision-neon-v2/representatives.png) |
+| UI02 전체 컬렉션 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/collection-full.png) |
+| UI03–04 상단 알림→배지→홈 편집 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/home-header-390.png) |
+| UI05–06 독립 다크 상단·3열 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/collection.png) |
+| UI07 획득·미획득 비교 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/../precision-neon-v2/states-and-sizes.png) |
+| UI08 상세·현재값·다음 목표 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/detail.png) |
+| UI09 MY 최근 최대4개 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/my.png) |
+| UI10–11 신규 점·기존 홈 내부 요약 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/home-header-390.png) |
+| UI12 배지 조회 실패에도 타이머 저장 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/study-finished.png) |
+| UI13 단일 신규 획득 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/single-live.png) |
+| UI14 여러 신규 획득 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/multiple-live.png) |
+| UI15 소급 요약 축하 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/celebration.png) |
+| UI16 알림 전체 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/UI16-center-all.png) |
+| UI17 서비스 소식 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/UI17-service.png) |
+| UI18 나의 알림 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/UI18-personal.png) |
+| UI19 알림→공통 배지 페이지 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/UI19-badge-destination.png) |
+| UI20 부분 실패·캐시 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/UI20-partial-cache.png) |
+| UI21 정상 0건 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/UI21-empty.png) |
+| UI22 라이트→다크 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/dark-direct-390.png) |
+| UI23 원래 테마 복원 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/home-restored-390.png) |
+| UI24 320px·큰 글씨 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/home-header-320.png) |
+| UI24 접근성 2열 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/small.png) |
+| UI25 태블릿 4열 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/tablet.png) |
+| UI25 태블릿 6열 | [Flutter PNG](student-activation-ui-20261130/badge-experience-20261202/tablet-wide.png) |
+
+### 검증 결과와 실제 한계
+
+- Flutter 관련 **187 PASS** (배지/알림/학습 타이머·저장/홈/MY/라우터 회귀 포함). `test/badge_entry_integration_test.dart`는 실제 router·홈에서 아이콘 순서, 알림/편집 동작, direct/legacy 진입, 공유 조회1회, 신규 점 보존, 라이트 복귀 및 SystemChrome style 복원, 배지 실패 시 학습 기록 저장을 검증했다.
+- 렌더 검증 별도: 배지1, 알림4, 실제 router3 PASS. 스냅샷은 수동 검수 자료이며 골든 이미지 동일성 또는 실기기 성능 PASS가 아니다. 변경 범위 analyze: No issues found.
+- Android debug 및 iOS Simulator debug 빌드 PASS (Flutter3.47.6, QA `BADGES_RELEASE_ENABLED=true`, 운영 서버 gate는 OFF). APK 233,820,775 bytes. 12/1 기록과 같은 크기이나 debug 압축 크기만으로 AOT/최적화 릴리스 크기 또는 성능 개선을 판정하지 않는다. 배지 PNG 앱 번들0, Wiki PNG만 추가.
+- 새 DB 큐 결함6검사 + dry-run 요약2검사 PASS. 기존 DB41 시나리오는 이전 PASS 재사용, 이번 전체 재실행 아님. [정책·SQL 원문·실행자 준비](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비).
+- iPhone12ProMax 연결정보는 있으나 unavailable, Android 실기기 없음/ADB 목록0. iOS/Android **실기기 NOT_TESTED**, Simulator는 빌드만 PASS(설치·실행 QA 아님). GPU·스크롤FPS·배터리·업데이트·실제계정·운영dry-run NOT_TESTED. 기존 Gradle/AGP/Kotlin·SDKXML 및 flutter_tts SPM 경고는 후속 호환성 점검 대상이며 이번 의존성 변경 없음.
+
+### 신규 릴리스 통합 경계
+
+개발 소스는 APP88 `08345b69` 기반이다. APP89 `b894ffb4`/빌드소스 `76cc4050`의 D-Day·무료2 안내는 아직 이 브랜치에 포함되지 않았다. APP89 후보 HEAD와 빌드소스 사이 lib/test/pubspec 변경은 없다. 선택 통합 후보10경로: `supabase_day_event_repository.dart`, `day_event_providers.dart`, `admission_day_event.dart`, `day_event.dart`, `day_event_repository.dart`, `day_target_card.dart`, `admission_day_event_test.dart`, `admission_day_event_smoke_test.dart`, `essay_beta_credit.dart`, `essay_beta_credit_test.dart`. 이번 변경과 직접 파일 충돌은 없지만 통합 후 D-Day/무료2 정책 gate 회귀가 필요하다.
+
+APP89 소스/산출물은 변경하지 않았다. 기존 APP89 버전/pubspec·서명·Archive를 복사해 덮어쓰지 않는다. 신규 버전/빌드는 출시 범위 승인 이후 결정. 이번 결과는 IMPLEMENTED/TESTED/QA BUILT이고 UPLOADED/SUBMITTED/RELEASED가 아니다. Owner 판단: 대표7→나머지18 디자인, 미확정 지급정책, HOLD 노출/UI, DB 설치, 소급 및 활성화, APP89 독립출시/신규통합출시. 이미 확정된 KST·union·유효과거인정·이력보존 원칙은 재승인 요청하지 않는다.

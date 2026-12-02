@@ -199,3 +199,57 @@ PostgreSQL17 로컬 일회용 fixture **41 시나리오 PASS**. [실행 결과·
 - Essay는 검증한 essay_exam_private.runs completed/result/동일시험·동일계정 parent만 연결. 다른 과거 논술 저장소 어댑터는 미연결이며 소급 전 대상범위 확정 필요.
 - 날짜가 바뀌고 아직 job 갱신 전인 일/월/연속 progress는 null/갱신대기로 표시. 화면진입 때 source 전체 재계산하지 않는다. 실제 운영 executor 주기/latency는 미측정.
 - AI/추가유료인프라/polling0. source_events 및 projection의 실제 성장량·보관기간/성능은 운영 dry-run 검수 항목. PITR HOLD 유지. 과도한 보관을 줄이는 정리 정책은 학생 원본을 삭제하는 작업으로 대체하지 않는다.
+
+
+## 2026-12-02 정책 비교 및 운영 준비
+
+구현 소스 `5aea2f3`, 운영 설치/지급/알림 생성/스케줄 변경0. 기존 보존7질문과 engine 구조를 재사용한다. 정책 승인을 자동 추정하지 않는다.
+
+| 정책 | 권장안 | 현재 후보/차이 | 판단 상태 |
+|---|---|---|---|
+| P01 첫걸음 | 유효 완료5분 | v1 1초 유지, 변경 미적용 | 최소시간 승인 필요 |
+| P02 연속일 | KST일 누적30분 | union30분 후보 동일 | 최종 조건 승인 필요 |
+| P03 최초 획득 | 종류별 최초1회 | unique(user,badge), 이력 보존 | 최초/반복 최종 승인 필요 |
+| P04 일간 반복 | 날짜·횟수 | daily projection 재사용 가능, 반복조회/노출 미구현 | 정책 승인 후 구현 |
+| P05 월간 반복 | 월·횟수 | 월집계 가능, 반복조회/노출 미구현 | 정책 승인 후 구현 |
+| P06 날짜 | KST | 동일 | 기존 확정 유지 |
+| P07 중복시간 | 겹친 구간1회 | range union | 기존 확정 유지 |
+| P08 과거 기록 | 유효과거 전체 인정 | source 기반 소급 및 cutoff dry-run | 원칙 확정, 실제 운영 지급 별도 승인 |
+| P09 제외 | 명확한 증거 기반 | source ID/사유/승인참조 explicit exclusion | 최종 제외 기준 승인 필요 |
+| P10 관리자 | 정상기록 제외하지 않음 | 관리자 일괄 제외 없음 | 권장안과 일치, 새 제외 미적용 |
+| P11 정정/삭제 | 현재 통계 재계산 | dirty 날짜 재집계 구현, 운영 event/executor 미연결 | 실제 연결 별도 승인 |
+| P12 정상획득 | 이력 보존 | 일반 정정으로 자동회수 안 함 | 보존 원칙 유지, 삭제 세부 승인 필요 |
+| P13 부정획득 | 명시무효화·이력 | reason/event 및 멱등 계약 | 정책·실행 승인 필요 |
+| P14 첫 논술 | 실제 첫 첨삭완료 | essay_exam_private.runs completed/result | 다른 논술 저장소 미연결 |
+| P15 재첨삭 | 부모 결과 연결 | 동일사용자/시험 parent completed, 실패취소 제외 | 최종 대상 범위 확인 |
+| P16 성장 | HOLD | 동일 | 기존 결정 유지 |
+| P17 day_8 | 집중의 정점 | 한계 돌파 유지 | 명칭 승인 필요 |
+| P18 Catalog | 나머지 ID/명칭/등급/수치 유지 | 25개 유지 | 임의 변경0, 개별 최종승인 별도 |
+
+### 수정한 결함과 검증
+
+bounded queue에서 account_blocked를 반환하고 pending으로 남기던 job은 앞순위 차단계정 때문에 다음 정상계정 처리를 막을 수 있었다. 해당 job을 failed/ACCOUNT_BLOCKED로 격리하고 attempts/source_events를 보존한다. 계정 복구 뒤 새로운 유효 event를 받아야 재처리하며 강제 지급·횟수 일괄 초기화 없음. 격리6검사로 기존 결함 재현→정상계정 진행→차단계정 지급0→이력 보존→복구 처리 확인. dry-run 사용자별 예상 획득 개수 분포를 추가하고 invalid 사용자를 허위0건 bucket에 넣지 않음(2검사 PASS). 기존41검사는 재사용, 전체 재실행 아님.
+
+### Owner SQL 원문 및 순서
+
+[SQL 원문 전체 7단위](https://github.com/LC3808/legendstudy-app/blob/5aea2f3/supabase/candidates/study_badges_v1/owner-package.sql) · [SHA256 manifest](https://github.com/LC3808/legendstudy-app/blob/5aea2f3/supabase/candidates/study_badges_v1/owner-package-manifest.json). 각 기존 SQL을 byte-for-byte 포함한다. **패키지 전체는 사고 방지를 위해 주석 처리되어 있으며 일괄 실행 파일이 아니다.** 승인된 단위의 BEGIN SOURCE/END SOURCE 사이 원문만 복사하고 바깥 주석은 제외한다. 설치와 원복을 연속 실행하지 않는다. 승인/활성화/스케줄 SQL은 포함하지 않았다.
+
+| 순서 | 원문 | 정상/중단 조건 |
+|---|---|---|
+| 01 | preflight.sql | source/함수/ACL/constraint 기준 대조, 신규schema/RPC NULL. 충돌·기준불일치면 중단 |
+| 02 | 20261201130901_badge_engine_candidate.sql | 별도 승인 초기설치, enabled=false/notifications=false/approved=false, 자동실행자 없음 |
+| 03 | verify.sql | Catalog25/eligible24/HOLD1, RLS/권한, award0, OFF 확인. 불일치면 활성화 금지 |
+| 04 | notification-extension.sql | 별도 승인. 기존 constraint hash 일치 후 additive enum만. 기존 APP88/89 계약 보존 |
+| 05 | attach-events.sql | 별도 승인. 지급OFF에서 원천 queue 연결만; trusted 실행자/스케줄은 별도 |
+| 06 비상 | rollback.sql | 실행자 먼저 정지→gate OFF·원천hook분리·권한회수. award/history/기존 알림 삭제 없음 |
+| 07 재적용 | reapply.sql | 보존 정의/hash 확인 후 소비권한 복원, 여전히OFF. 초기 CREATE 재실행 금지 |
+
+7원문 일치 및 패키지 전체가 격리PG17에서 inert 주석인 점 확인. 현재 운영 상태 preflight는 **미실행**이며 적용 시 재확인해야 한다. 수정 후보를 운영 적용 완료로 보고하지 않는다.
+
+### 실행자 및 소급 dry-run 준비
+
+`process_ready(20)`과 outbox 처리 함수는 구현돼 있으나 신뢰된 실행자/스케줄은 운영 미연결이다. 기존 무료 DB cron을 활용할 수 있는지 실제 확장·역할을 먼저 확인하고 별도 승인된 최소권한 실행자에만 연결한다. 삭제 ACK Worker와 혼합하거나 service_role에 private 전체권한을 주지 않는다. 설치, source hook, 실행자, 정책승인, 지급enabled, 알림enabled, APPrelease gate를 분리한다. 실제 운영 활성화 원문은 승인된 정책/실행자 계약이 정해진 뒤 확정해야 하므로 현재 실행 준비는 PARTIAL이다.
+
+운영 dry-run 제안: 대상/제외근거·version·cutoff 고정→UUID keyset **최초5명** 읽기검수→실행시간/읽은행수/tempfile/timeout 관측→예산 안에서만 확대(함수상 최대100명이 곧 저부하 증거는 아님). 전체 대상수, 배지·등급별 예상량, 사용자별 분포, 기지급중복, invalid/exclusion, 시점미상, 논술 범위를 집계한다. 실행자는 statement_timeout을 설정하고 느린 사용자/오류를 분리하며 원본/award를 변경하지 않는다. 운영 표본·실행시간·비용은 NOT_TESTED다.
+
+essay_exam_private.runs 외 레거시 논술 저장소는 완료/소유자/parent·중복정합 계약을 아직 연결하지 않았다. 이 범위를 전체 논술 소급완료로 표시하지 않는다. 과거 threshold crossing의 정확한 시점은 입증되지 않으면 achieved_at=NULL; 이번 실행시각을 과거 획득일로 만들지 않는다. AI/API·추가유료인프라·PITR·화면진입 전체 재계산·polling 추가0.
