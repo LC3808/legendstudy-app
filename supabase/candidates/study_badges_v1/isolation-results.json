@@ -1,7 +1,7 @@
 {
   "status": "TESTED_ISOLATED_ONLY",
   "policy_status": "POLICY_APPROVAL_PENDING",
-  "scenario_pass_count": 41,
+  "scenario_pass_count": 51,
   "owner_required_scenario_mapping": {
     "01": [
       7,
@@ -133,5 +133,6 @@
     "production_mutations": 0,
     "policy_approval": "pending; no values changed",
     "command": "python3 supabase/candidates/study_badges_v1/operational_readiness_test.py --port 55453"
-  }
+  },
+  "latest_evidence": "2026-12-02 full local suite B01-B51 PASS, including distinct Credit account/user UUID, event routing, owner isolation and erased owner"
 }

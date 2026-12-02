@@ -3,11 +3,21 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'badge_catalog.dart';
+import 'semantic_geometry.dart';
 
 enum BadgeVisualState { locked, progress, earned, newlyEarned, hold }
 
 /// Offline, resolution-independent Precision Neon review candidate.
 /// No network, grants, progress calculation or implicit 100%-to-earned conversion.
+class SemanticGeometryPreview extends InheritedWidget {
+  const SemanticGeometryPreview({super.key, required super.child});
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SemanticGeometryPreview>() !=
+      null;
+  @override
+  bool updateShouldNotify(SemanticGeometryPreview oldWidget) => false;
+}
+
 class BadgeView extends StatelessWidget {
   const BadgeView({
     super.key,
@@ -15,10 +25,12 @@ class BadgeView extends StatelessWidget {
     this.state = BadgeVisualState.locked,
     this.progress = 0,
     this.size = 120,
+    this.semanticGeometry = false,
   });
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, size;
+  final bool semanticGeometry;
 
   BadgeVisualState get effectiveState =>
       badge.isHold ? BadgeVisualState.hold : state;
@@ -52,7 +64,14 @@ class BadgeView extends StatelessWidget {
             builder: (_, value, _) => SizedBox.square(
               dimension: size,
               child: CustomPaint(
-                painter: PrecisionMedalPainter(badge, s, safeProgress, value),
+                painter: PrecisionMedalPainter(
+                  badge,
+                  s,
+                  safeProgress,
+                  value,
+                  semanticGeometry:
+                      semanticGeometry || SemanticGeometryPreview.of(context),
+                ),
               ),
             ),
           ),
@@ -67,11 +86,14 @@ class PrecisionMedalPainter extends CustomPainter {
     this.badge,
     this.state,
     this.progress,
-    this.illumination,
-  );
+    this.illumination, {
+    this.semanticGeometry = false,
+  });
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, illumination;
+  final bool semanticGeometry;
+  bool get geometry => semanticGeometry && semanticBadgeIds.contains(badge.id);
   static const center = Offset(100, 100);
   // Owner requested only these seven representatives before whole-Catalog restyle.
   static const revisedIds = {
@@ -325,16 +347,18 @@ class PrecisionMedalPainter extends CustomPainter {
           ..strokeWidth = 2,
       );
     }
-    if (badge.grade == BadgeGrade.legend) {
+    if (!geometry && badge.grade == BadgeGrade.legend) {
       _crown(canvas, activeMetal);
     }
-    if (badge.grade == BadgeGrade.gold ||
-        badge.grade == BadgeGrade.platinum ||
-        badge.grade == BadgeGrade.legend) {
+    if (!geometry &&
+        (badge.grade == BadgeGrade.gold ||
+            badge.grade == BadgeGrade.platinum ||
+            badge.grade == BadgeGrade.legend)) {
       _laurel(canvas, activeMetal.withValues(alpha: lit ? .8 : .35));
     }
+    if (geometry) paintSemanticGeometry(canvas, badge.id, activeMetal, lit);
     if (badge.value.isNotEmpty) {
-      _categoryMark(canvas, activeMetal);
+      if (!geometry) _categoryMark(canvas, activeMetal);
       _text(
         canvas,
         badge.value,
@@ -658,6 +682,7 @@ class PrecisionMedalPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant PrecisionMedalPainter oldDelegate) =>
+      oldDelegate.semanticGeometry != semanticGeometry ||
       oldDelegate.badge != badge ||
       oldDelegate.state != state ||
       oldDelegate.progress != progress ||

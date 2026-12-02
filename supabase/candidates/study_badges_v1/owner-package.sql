@@ -7,14 +7,14 @@
 
 /* UNIT 01: preflight.sql
 READ ONLY: objects absent, exact source/ACL baseline match; otherwise STOP.
-SHA256 d15284bd61501afc1258cbe4980d97950c81aae3d36833cdca52edf18ac5fee2
+SHA256 7d3267c277ecd3a09c61286b1c7b3035b0042addf73b92b5b3fca151188daa2a
 BEGIN SOURCE 01
 -- Read only. Compare actual signatures, source columns and hashes with reviewed evidence.
 select current_database(),version();
 select n.nspname,p.proname,pg_get_function_identity_arguments(p.oid)arguments,pg_get_function_result(p.oid)returns,p.prosecdef,p.proconfig,p.proacl,md5(pg_get_functiondef(p.oid))definition_hash
 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
 where n.nspname='badge_private' or(n.nspname='public' and(p.proname like '%notice%' or p.proname like '%notification%' or p.proname in('my_badges','badge_celebration_ack')))or(n.nspname='account_private'and p.proname='allowed')order by 1,2,3;
-select table_schema,table_name,column_name,data_type,is_nullable from information_schema.columns where(table_schema,table_name)in(('public','study_sessions'),('essay_exam_private','runs'),('public','user_notifications'))order by 1,2,ordinal_position;
+select table_schema,table_name,column_name,data_type,is_nullable from information_schema.columns where(table_schema,table_name)in(('public','study_sessions'),('public','credit_accounts'),('essay_exam_private','runs'),('public','user_notifications'))order by 1,2,ordinal_position;
 select conname,pg_get_constraintdef(oid),md5(pg_get_constraintdef(oid)) from pg_constraint where conrelid='public.user_notifications'::regclass order by conname;
 select to_regnamespace('badge_private')badge_schema,to_regprocedure('public.my_badges()')client_rpc,to_regprocedure('public.badge_celebration_ack(uuid)')celebration_rpc;
 -- Initial migration requires all three objects above NULL; never overwrite existing objects.
@@ -23,7 +23,7 @@ END SOURCE 01
 
 /* UNIT 02: 20261201130901_badge_engine_candidate.sql
 SEPARATE OWNER APPROVAL: initial install, disabled; policy pending; no schedule.
-SHA256 237dd906abfe70e9871983e8bf52f8d2a3965314571d9e62a6f5aa7a529cd96e
+SHA256 c1ed5dee370894c64a09a4556bcd9475562d0badb6e46cb014604b7623371b8e
 BEGIN SOURCE 02
 -- REVIEW CANDIDATE. Owner approval required. No schedule/producer attachment/activation.
 -- Catalog/policies are candidates, installed disabled. Existing study/essay/notices unchanged.
@@ -31,7 +31,7 @@ begin;
 set local lock_timeout='5s';
 do $$ begin
  if to_regnamespace('badge_private') is not null or to_regprocedure('public.my_badges()') is not null or to_regprocedure('public.badge_celebration_ack(uuid)') is not null then raise exception 'BADGE_OBJECT_EXISTS_REVIEW_OR_REAPPLY';end if;
- if to_regclass('public.study_sessions') is null or to_regclass('essay_exam_private.runs') is null or to_regprocedure('account_private.allowed(uuid)') is null then raise exception 'SOURCE_CONTRACT_REQUIRED';end if;
+ if to_regclass('public.study_sessions') is null or to_regclass('essay_exam_private.runs') is null or to_regclass('public.credit_accounts') is null or to_regprocedure('account_private.allowed(uuid)') is null then raise exception 'SOURCE_CONTRACT_REQUIRED';end if;
 end $$;
 create schema badge_private;
 revoke all on schema badge_private from public,anon,authenticated,service_role;
@@ -127,7 +127,7 @@ begin
  and not exists(select 1 from badge_private.exclusions e where e.source_kind='study' and e.source_id=s.id)
  and(select coalesce(sum(upper(x)-lower(x)),0) from(select range_agg(int8range((v->>0)::bigint,(v->>1)::bigint,'[)')) spans from jsonb_array_elements(s.active_segments)v where (v->>0)::bigint>=0 and(v->>1)::bigint>(v->>0)::bigint and(v->>1)::bigint<=floor(extract(epoch from s.ended_at-s.started_at)*1000)::bigint)m cross join lateral unnest(spans)x)>=(cfg->>'first_session_ms')::bigint;
  select min(r.completed_at),min(r.completed_at)filter(where r.parent_id is not null and exists(select 1 from essay_exam_private.runs parent where parent.id=r.parent_id and parent.account_id=r.account_id and parent.exam_id=r.exam_id and parent.state='completed' and parent.result is not null and parent.completed_at<=r.completed_at and not exists(select 1 from badge_private.exclusions e where e.source_kind='essay' and e.source_id=parent.id)))
- into essay_at,revision_at from essay_exam_private.runs r where r.account_id=p_user and r.state='completed' and r.result is not null and r.completed_at is not null and r.completed_at<=p_cutoff
+ into essay_at,revision_at from essay_exam_private.runs r join public.credit_accounts owner_account on owner_account.id=r.account_id where owner_account.user_id=p_user and r.state='completed' and r.result is not null and r.completed_at is not null and r.completed_at<=p_cutoff
  and not exists(select 1 from badge_private.exclusions e where e.source_kind='essay' and e.source_id=r.id);
  return jsonb_build_object('first',case when first_at is null then 0 else 1 end,'total',floor(total_ms/1000.0),'day',floor(today_ms/1000.0),'max_day',floor(max_day/1000.0),'month',floor(month_ms/1000.0),'max_month',floor(max_month/1000.0),'streak',current_streak,'max_streak',longest,'essay_first',case when essay_at is null then 0 else 1 end,'essay_revision',case when revision_at is null then 0 else 1 end,'first_at',first_at,'essay_first_at',essay_at,'essay_revision_at',revision_at,'source_digest',md5(days::text||coalesce(first_at::text,'')||coalesce(essay_at::text,'')||coalesce(revision_at::text,'')));
 end$$;
@@ -157,11 +157,13 @@ begin
 exception when others then raise log 'BADGE_EVENT_QUEUE_FAILED SQLSTATE=%',sqlstate;return null;
 end$$;
 create function badge_private.essay_event() returns trigger language plpgsql security definer set search_path='' as $$
-declare d date;
+declare d date; u uuid;
 begin
  if not(select enabled from badge_private.control where singleton)then return null;end if;
  d=(coalesce(new.completed_at,old.completed_at,new.created_at,old.created_at)at time zone 'Asia/Seoul')::date;
- perform badge_private.enqueue(coalesce(new.account_id,old.account_id),'essay:'||coalesce(new.id,old.id)||':'||txid_current()||':'||tg_op||':'||md5(coalesce(to_jsonb(new)::text,'')||coalesce(to_jsonb(old)::text,'')),d,d);return null;
+ select user_id into u from public.credit_accounts where id=coalesce(new.account_id,old.account_id);
+ if u is null then return null;end if;
+ perform badge_private.enqueue(u,'essay:'||coalesce(new.id,old.id)||':'||txid_current()||':'||tg_op||':'||md5(coalesce(to_jsonb(new)::text,'')||coalesce(to_jsonb(old)::text,'')),d,d);return null;
 exception when others then raise log 'BADGE_EVENT_QUEUE_FAILED SQLSTATE=%',sqlstate;return null;
 end$$;
 create function badge_private.process_one(p_user uuid,p_cutoff timestamptz default clock_timestamp())

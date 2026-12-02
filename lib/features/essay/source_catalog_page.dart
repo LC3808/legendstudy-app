@@ -90,10 +90,12 @@ class SourceCatalogPage extends ConsumerWidget {
   const SourceCatalogPage({
     super.key,
     this.catalog,
+    this.initialUniversity,
     this.rewriteRun,
     this.rewriteOwner,
   });
   final String? rewriteOwner;
+  final String? initialUniversity;
   final Future<SourceCatalog>? catalog;
   final Map<String, dynamic>? rewriteRun;
   @override
@@ -121,6 +123,7 @@ class SourceCatalogPage extends ConsumerWidget {
     return _SourceSelection(
       key: ValueKey(owner),
       owner: owner,
+      initialUniversity: rewriteRun == null ? initialUniversity : null,
       catalog: catalog,
       rewriteRun: rewriteRun,
       loadCatalog: (university) async {
@@ -586,9 +589,9 @@ class _SourceSelectionState extends ConsumerState<_SourceSelection>
                                 children: [
                                   Text(
                                     u['name'] as String,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
                                   ),
                                   const SizedBox(height: 4),
                                   if (service.isLoading ||

@@ -7,6 +7,8 @@ import 'badge_catalog.dart';
 import 'badge_data.dart';
 import 'badge_view.dart';
 import 'badge_theme.dart';
+import 'university_badge_page.dart';
+import 'university_badge_view.dart';
 
 const badgeCategoryLabels = {
   BadgeCategory.start: '시작',
@@ -56,22 +58,36 @@ class BadgeExperiencePage extends StatelessWidget {
     child: AnnotatedRegion<SystemUiOverlayStyle>(
       value: BadgeExperienceTheme.systemUi,
       child: Builder(
-        builder: (context) => Scaffold(
-          backgroundColor: BadgeExperienceTheme.background,
-          appBar: AppBar(
-            title: const Text('나의 배지'),
-            leading: BackButton(
-              onPressed: () {
-                if (Navigator.of(context).canPop()) {
-                  Navigator.of(context).pop();
-                } else {
-                  context.go('/home');
-                }
-              },
+        builder: (context) => DefaultTabController(
+          length: 2,
+          child: Scaffold(
+            backgroundColor: BadgeExperienceTheme.background,
+            appBar: AppBar(
+              title: const Text('나의 배지'),
+              bottom: const TabBar(
+                tabs: [
+                  Tab(text: '학습 성취'),
+                  Tab(text: '대학 컬렉션'),
+                ],
+              ),
+              leading: BackButton(
+                onPressed: () {
+                  if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  } else {
+                    context.go('/home');
+                  }
+                },
+              ),
+              systemOverlayStyle: BadgeExperienceTheme.systemUi,
             ),
-            systemOverlayStyle: BadgeExperienceTheme.systemUi,
+            body: const SafeArea(
+              top: false,
+              child: TabBarView(
+                children: [BadgeCollectionPage(), UniversityCollectionPage()],
+              ),
+            ),
           ),
-          body: const SafeArea(top: false, child: BadgeCollectionPage()),
         ),
       ),
     ),
@@ -397,7 +413,11 @@ class _BadgeCelebrationBannerState extends State<BadgeCelebrationBanner> {
               b.earned,
         )
         .toList();
-    if (rows.isEmpty) return const SizedBox.shrink();
+    final universities = widget.feed.universities.earned
+        .where((b) => widget.celebration.badgeKeys.contains(b.badgeKey))
+        .toList();
+    final count = rows.length + universities.length;
+    if (count == 0) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(
@@ -405,12 +425,19 @@ class _BadgeCelebrationBannerState extends State<BadgeCelebrationBanner> {
         children: [
           Text(
             widget.celebration.source == 'backfill'
-                ? '이전 학습 기록으로 배지 ${rows.length}개를 인정받았어요.'
-                : '새 배지 ${rows.length}개를 획득했어요!',
+                ? '이전 학습 기록으로 배지 $count개를 인정받았어요.'
+                : '새 배지 $count개를 획득했어요!',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           Wrap(
             children: [
+              for (final u in universities)
+                UniversityBadgeView(
+                  sourceId: u.sourceId,
+                  name: u.name,
+                  earned: true,
+                  size: 72,
+                ),
               for (final row in rows)
                 BadgeView(
                   badge: row.definition,

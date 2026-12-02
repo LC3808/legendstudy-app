@@ -5,14 +5,14 @@
     {
       "unit": "01",
       "source": "preflight.sql",
-      "sha256": "d15284bd61501afc1258cbe4980d97950c81aae3d36833cdca52edf18ac5fee2",
-      "bytes": 1301
+      "sha256": "7d3267c277ecd3a09c61286b1c7b3035b0042addf73b92b5b3fca151188daa2a",
+      "bytes": 1330
     },
     {
       "unit": "02",
       "source": "20261201130901_badge_engine_candidate.sql",
-      "sha256": "237dd906abfe70e9871983e8bf52f8d2a3965314571d9e62a6f5aa7a529cd96e",
-      "bytes": 31592
+      "sha256": "c1ed5dee370894c64a09a4556bcd9475562d0badb6e46cb014604b7623371b8e",
+      "bytes": 31835
     },
     {
       "unit": "03",

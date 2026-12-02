@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../study/study_providers.dart';
 import 'badge_catalog.dart';
+import 'university_badge_data.dart';
 
 /// Release gate is independent of installation and server policy approval.
 const badgesReleaseEnabled = bool.fromEnvironment('BADGES_RELEASE_ENABLED');
@@ -119,6 +120,7 @@ class BadgeFeed {
     this.items = const [],
     this.celebrations = const [],
     this.asOf,
+    this.universities = const UniversityBadgeFeed(),
   });
   const BadgeFeed.disabled()
     : this(enabled: false, policyStatus: 'POLICY_APPROVAL_PENDING');
@@ -127,6 +129,7 @@ class BadgeFeed {
   final List<UserBadge> items;
   final List<BadgeCelebration> celebrations;
   final DateTime? asOf;
+  final UniversityBadgeFeed universities;
   Iterable<UserBadge> get eligible => items.where((b) => !b.hold);
   Iterable<UserBadge> get earned => eligible.where((b) => b.earned);
   factory BadgeFeed.fromJson(Object? data) {
@@ -146,10 +149,12 @@ class BadgeFeed {
     if (items.map((b) => b.definition.id).toSet().length != items.length) {
       throw const FormatException('Duplicate badge');
     }
-    final earned = items
-        .where((b) => b.earned)
-        .map((b) => b.definition.id)
-        .toSet();
+    final universities = UniversityBadgeFeed.fromJson(
+      data['university_collection'],
+    );
+    final earned =
+        items.where((b) => b.earned).map((b) => b.definition.id).toSet()
+          ..addAll(universities.earned.map((b) => b.badgeKey));
     final celebrations = <BadgeCelebration>[];
     for (final raw in data['pending_celebrations'] as List) {
       final j = Map<String, dynamic>.from(raw as Map);
@@ -176,6 +181,7 @@ class BadgeFeed {
       policyStatus: 'APPROVED',
       items: items,
       celebrations: celebrations,
+      universities: universities,
       asOf: DateTime.tryParse(data['as_of'] as String? ?? ''),
     );
   }
@@ -242,6 +248,7 @@ class BadgeController extends ChangeNotifier {
           enabled: next.enabled,
           policyStatus: next.policyStatus,
           items: next.items,
+          universities: next.universities,
           asOf: next.asOf,
           celebrations: next.celebrations
               .where((c) => !_acknowledged.contains(c.id))
@@ -295,6 +302,7 @@ class BadgeController extends ChangeNotifier {
           enabled: current.enabled,
           policyStatus: current.policyStatus,
           items: current.items,
+          universities: current.universities,
           celebrations: current.celebrations.where((e) => e.id != id).toList(),
           asOf: current.asOf,
         );
