@@ -263,3 +263,50 @@ essay_exam_private.runs 외 레거시 논술 저장소는 완료/소유자/paren
 ### 2026-12-02 운영 계약 및 전체 출시검증
 
 운영read-only: badge schema/RPC/cron미설치,원천컬럼/알림enumhash후보일치,개인알림RLS/ACL보존. 후보7SQL원문재검증변경0. 전체격리46+queue6PASS. 최종정책승인/실행자/운영dry-run미완료. [정확한순서·5명/전체계획·차단사항](student-activation-ui-20261130.md#2026-12-02-전체-출시-준비-검증).
+
+## 2026-12-02 대학 컬렉션 확장 계약과 계정 매핑 수정
+
+최신 Owner 결정으로 대학 컬렉션은 이번 신규릴리스 범위에 포함된다. **별도 중복 지급 엔진 금지 / 정책 승인 후보 / 운영 OFF**. [Native후보·16대학·렌더](student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보). 구현 소스 a87a8bc.
+
+### 운영 원천 읽기 및 실제 결함 수정
+
+12/2 read-only FK/column/집계 확인: `essay_exam_private.runs.account_id → credit_accounts.id`, 학생은 `credit_accounts.user_id`다. 기존 미배포 badge 후보는 account_id를 auth UID로 비교/queue했고, fixture도 잘못 auth.users FK를 사용했다. 운영 completed60건 모두 두 ID가 달랐다. 단순 잠재 위험이 아니라 **기존 소급 판정 누락/이벤트 큐 실패 결함**이므로 미배포 후보의 metrics JOIN·essay_event owner resolve를 수정했다. 삭제된credit소유자 NULL은 지급 대상에서 제외한다. Credit 원장/계정/원본run은 UPDATE하지 않았다.
+
+fixture를 실제 FK형태로 수정하고 서로 다른 account/user ID로 B21–23·B47–51 검사. 전체 B01–51 PASS, queue R01–06 PASS. 원복·기록보존재적용 기존B27 포함 PASS. 원본7SQL packet/hash 재생성 PASS. [검토용 패키지](https://github.com/LC3808/legendstudy-app/blob/a87a8bc/supabase/candidates/study_badges_v1/owner-package.sql)는 여전히 실행배치가 아닌 원문별 복사 패키지이며 운영적용 승인 아님. preflight에credit_accounts컬럼 확인 추가.
+
+| 원천 | 소유자·대학 연결 | 확인 결과 | 추가 자격 검증 |
+|---|---|---|---|
+| 현재 Essay 세션 | runs.account_id→credit_accounts.user_id, runs.exam_id→essay_exams.university_id | 완료60/실패10/예약2; 완료60은 사용자·시각·result 존재 | 명시QA 제외·유효결과·중복 계보·계정 허용 |
+| 현재 Math 세션 | math_private.session_runs.student_id, exam_id→essay_exams | 완료2/예약1; 완료2 시각·ID 존재 | member/evaluation 최신 generation 전부COMPLETED·무효화/환불 정책 정합성 |
+| public legacy Essay | evaluations→practice_sessions.user_id, question→essay_exams | 연결 집계0행 | 실제 별도 저장소 확인 시 원천 UUID/사용자/완료 근거 필요 |
+| 별도 과거 저장소 | 아직 검증하지 않은 저장소의 이름/이메일 추측 연결 금지 | NOT_TESTED | 식별·완료·대학·중복 계보 근거 확보 후 명시 adapter |
+
+**62완료 원천행 ≠62배지 또는62학생**. 실제 대학별·학생별 예상 지급수 dry-run은 미수행. [개인정보 없는 읽기 SQL](https://github.com/LC3808/legendstudy-app/blob/a87a8bc/supabase/candidates/study_badges_v1/university-source-audit.sql)과 운영 집계 증거를 구분한다. 원문답안/토큰/개인식별자 추출·Provider 호출0.
+
+### 기존 보존7질문 확장 답변
+
+1. 원본 completed Study/Essay/Math는 사실, 대학배지는 파생성취다. 원본 변경 없음.
+2. auth UUID + 기존 대학UUID + canonical run/evaluationID + 정책버전으로 재현; source별 provenance 보존.
+3. progress만 projection 갱신, award/명시무효화/재처리 사건 append-only. UUID·획득시각 덮어쓰기 금지.
+4. Credit계정과학생ID는 검증된 FK JOIN만. WEB/APP 동일학생·대학을 같은키로 통합.
+5. 대학배지는 활동 성취이며 입시결과/합격/서열/공식인증과 무관.
+6. auth.uid 본인조회·계정탈퇴차단·private테이블권한 유지, 클라이언트직접지급 금지.
+7. 두컬렉션 분모 독립, 원천기록수와획득수 구분, 최초시각불명은NULL표시; 발급일로 대체 금지.
+
+### 구현할 서버 확장 범위
+
+현재 상태: Native파서/화면/혼합축하 IMPLEMENTED·TESTED, **대학 규칙 실행·서버 payload·Math/legacy 소급 adapter NOT_IMPLEMENTED**. 기존 학습 엔진 설치 SQL을 대학 엔진 완성 SQL로 제출하지 않는다.
+
+- `badge_private` 내부에 대학 UUID↔`university:<uuid>` 매핑 및 공개/정책/자산승인 gate(기본OFF)를 추가하는 후보. 기존25 Catalog ID·버전·조건은 변경하지 않는다. 실제 서비스 검증+정책/자산승인이 있어야 eligible; 등록만 된42개 전부를 자동생성하지 않는다.
+- 기존 jobs/source_events/process_one/awards/award_events 재사용. 대학별최초1회 unique(user,badge_key), 동일 user job lock, 정규화된 소스이벤트키로 WEB·APP·legacy중복 방지. 정책version은불변 신규행; 완료 source adapter는 기존sharedhistory 계약에서 복원하되 불명자료제외.
+- 대학 rule은 completed이며 결과 유효·실제사용자·대학UUID확인된 첫 기록 후보. 무료/유료 동일, 결제·제출만으로지급0, 실패/취소제외. 소급 제외기록은 기존 exclusions에근거·승인참조로분리. 최종정책승인전 실제 적용0.
+- 기존 my_badges의 학습 items는 기존25형태 유지, 대학은 선택적 `university_collection:{version,enabled,policy_status,items}`. 기존클라이언트가 모르는대학키를 학습items에 넣지 않는다. Native가 추가필드부재를 disabled로처리. 지급이력(state/award_id/achieved_at/completed_count) 검증, revoked미집계.
+- 동일job에서신규학습+대학keys묶어 기존celebrations/outbox로1건, 기존UUID ACK 재사용. 기존BadgeController가두종류keys를보존; 학생알림본문복제·새ACK RPC불필요.
+- 완료hook은기존처럼queue enqueue만; 예외는기록하고원천첨삭완료transaction을롤백하지 않는다. 실패job은기존bounded retry/operator절차. 화면진입전체역사재계산/polling/AI/추가유료인프라 없음.
+- Migration은 대학mapping/원천adapter/processor/소비함수의별도diff로 Owner검토. 설치즉시OFF, RLS/private권한유지,신규RPC기본불필요. 원복은gateOFF+신규hook분리+소비계약복원, awards/이력/mapping삭제없음. **이 대학 확장 Migration·격리적용/원복은 아직 미완료**.
+
+### 소급 dry-run 계획 및 승인
+
+기존학습5명 계획을 유지하고 대학용을 별도 결과셋으로 준비한다. 정책버전·cutoff·source digest·canonical사용자/대학·최초달성시각/unknown·제외근거·기존award와차집합을 반환한다. 페이지단위학생batch로 전체계산하며 화면요청과 분리한다. 한 학생여러완료/동일대학WEBAPP/다른대학/실패·취소/명시QA/계정삭제/기록정정/동시live+backfill/이전정책획득/소급알림묶음이 필수검증이다. 운영학생별dry-run과실제지급은 각각별도승인.
+
+최종승인필요: 대학첫유효완료정의·소급범위·무효화/환불시획득보존세부·자산권리/디자인·운영Migration/실행자/지급·버전/빌드/스토어. 대학서열등급은추가하지않는다. 이번 단계 운영DB/지급/활성화/ACK/배포/APP89변경0.

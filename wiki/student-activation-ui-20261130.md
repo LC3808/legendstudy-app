@@ -558,3 +558,71 @@ APP89의10경로(D-Day8,무료안내2) patch `git diff 08345b69 76cc4050 -- lib 
 통합순서: 정책/출시범위결정→보존된10경로선택통합→D-Day·무료안내+배지전체회귀→새version/build Owner결정→별도산출물경로서명빌드→88업데이트·실기기QA→승인후제출. 현재테스트/빌드는**미통합개발소스**결과이며통합후PASS로확대하지않는다.
 
 실기기QA준비: 승인된테스트계정,별도검수설치/기존88보존,로그인·전환·재실행·offline/retry·타이머저장/복원·MY/홈·알림읽음/배지ACK·논술기존열람·D-Day숨김복원·무료정책안내확인. 실제스토어88→신규서명앱업데이트는로컬기록/PDF/타이머outbox보존을검증하며삭제재설치로대체하지않는다. 신규빌드번호/대표7·18디자인/정책/DB/실행자/소급/활성화/출시승인과실기기QA가남았다. 운영DB·지급·ACK·배포·스토어·유료인프라변경0/PITRHOLD.
+
+## 2026-12-02 V3 및 University Collection 동시 출시 후보
+
+Owner 최신 결정이 대학 컬렉션 후속 분리안을 대체한다. 구현 소스 **a87a8bc**, 전체 **PARTIAL / OWNER_REVIEW_PENDING / NOT_DEPLOYED**. 기존 V2·Catalog25·대표 외 나머지 디자인·APP89 산출물 보존. 이번 산출물은 실제 Flutter widget render이며 실기기·운영 배지 지급 증거가 아니다.
+
+### 실제 서비스 대학 확인
+
+12/2 23:04 KST Owner가 로그인한 Chrome의 학생용 [논술 LAB](https://lab.legendstudy.com/essay-lab/)에서 35개 카드 중 **16개 ‘첨삭 시작하기’**, 19개 ‘첨삭 서비스 준비 중’을 확인했다. Catalog 전체는42이며 화면에 없는7개를 서비스 가능으로 추정하지 않았다. admin 검수 계정으로 UI 조회만 수행, 일반학생 권한 전수/실제 제출·Provider 호출은 NOT_TESTED. `/api/essay/public-service-status`의 비로그인401은 정상 인증 계약이며, 로그인 UI가 반영한 상태를 확인했다. **인증 API 원문을 직접 추출했다고 보고하지 않는다.** UUID는 기존 APP Catalog와 대조했다. [기계판독 목록](student-activation-ui-20261130/v3/service-universities.json).
+
+| 대학 | Source ID | 기존 Registry UUID |
+|---|---|---|
+| 서강대학교 | `sogang` | `816c1cb8-b54d-4f05-ae64-e82abfec0ada` |
+| 고려대학교 | `korea` | `a93ec9df-2096-4550-801f-07a25b9a437b` |
+| 건국대학교 | `konkuk` | `77fe30b2-f693-4612-a6d3-50e8be5c8f6c` |
+| 경희대학교 | `kyunghee` | `b401cc24-dd17-575e-8ac6-0fd8c9c8405d` |
+| 광운대학교 | `kwangwoon` | `3d35489f-2e90-47b8-af1b-48928ee2269a` |
+| 동국대학교 | `dongguk` | `cd1ba908-2b5f-4063-a111-2da53d7d358b` |
+| 서울여자대학교 | `swu` | `eba1d65c-5bb6-5454-afd4-82a18c57262a` |
+| 성균관대학교 | `skku` | `4acee829-94d4-5f8a-b440-a72e423d439f` |
+| 숙명여자대학교 | `sookmyung` | `c4fa65ac-bbc6-5897-b4d8-f12f5a8f222b` |
+| 숭실대학교 | `soongsil` | `6ae1fd3f-22da-43f4-a796-1cfe960c5fcb` |
+| 이화여자대학교 | `ewha` | `fdc7e693-15a2-47fc-b080-4f14e9274d95` |
+| 중앙대학교 | `cau` | `ffad67a6-107f-47b7-a1cb-ab61687ffb9f` |
+| 한국외국어대학교 | `hufs` | `1fd29b0d-1141-4ff0-b1b3-c4f201854476` |
+| 한양대학교 | `hanyang` | `1090e1be-174e-5042-abd3-ca929c6e26f8` |
+| 인하대학교 | `inha` | `e40f4b8f-8949-4726-a774-2b6f0e6d8939` |
+| 한국항공대학교 | `kau` | `881976e7-8e3d-53e3-8bd8-4ebe5d3a0445` |
+
+연세대 `9076637b-d827-5bb6-8e4e-954bd2a05805`는 서비스 준비 중. 독수리는 디자인 후보이며 획득 가능 분모에 넣지 않는다. 16개는 **서비스 대상 후보**이지 배지 운영 활성화/권리 승인 완료 목록이 아니다.
+
+### 실제 Flutter 검수판
+
+- [V2↔V3 대표6 비교·미획득·56px](student-activation-ui-20261130/v3/v2-v3-comparison.png): `total_10,total_100,streak_7,streak_30,streak_100,total_1000`. 10분할/100개 눈금/7노드/30주기/100점/LS 기하 구조. 원본 이미지를 잘라 쓰지 않고 Native Canvas로 구현했다. 100시간·1000시간 문양의 최종 시각 완성도는 Owner 검수 대상이다.
+- [대학 상징 후보8](student-activation-ui-20261130/v3/university-design-candidates.png): 동일 프레임·동일 위계, 공식 로고 파일 복사 없음. 일반 학생 공개 자산으로 확정하지 않았다. 실제 서비스16개 중7개 대표+연세대 디자인 후보다. 나머지9개 대학의 고유 원화는 아직 미완료이며 중립 책 아이콘을 최종 대학 상징으로 승인하지 않았다.
+- [학습 성취](student-activation-ui-20261130/v3/learning-collection.png), [대학 컬렉션](student-activation-ui-20261130/v3/university-collection.png): 다크3열·두 탭, 학습14/24와 대학1/7은 **합성 검수 fixture**. 실사용자 획득 수가 아니다. V3는 `SemanticGeometryPreview`/개별 flag에 한정, 기본 V2 유지.
+- [기존 검수 HTML](student-activation-ui-20261130/badge-review-board.html) V3 절에 통합. Sha 재해석/LS Monument/Legend Seal은 특별 성취 **별도 디자인 후보**로 유지. 지급 Catalog에 추가하지 않았고 이번 실제 렌더에는 포함하지 않았다.
+
+### 상징·색상 근거와 승인 상태
+
+기존 [대학 브랜드 감사](essay-university-brand-audit-20261113.md)를 재사용했다. 아래 HEX는 공식 색상 근거와 임시 후보를 구분하며, 실제 메달의 밝은 네온 tint는 독자적인 화면용 변형이다.
+
+| 대학 | 상징 근거 | 색상 기준 | 상태 |
+|---|---|---|---|
+| 연세 | [독수리](https://mirae.yonsei.ac.kr/sc/235/subview.do) | [공식 #003876](https://designcenter.yonsei.ac.kr/designcenter/design_con/signature_color.do) | 디자인 후보/서비스 준비 중 |
+| 고려 | [호랑이](https://www.korea.ac.kr/ko/372/subview.do) | 공식 Crimson, #862633은 기존 임시 HEX | 디자인/권리 검수 대기 |
+| 경희 | [웃는 사자](https://www.khu.ac.kr/kor/user/contents/view.do?menuNo=200028) | [공식 #A40F16](https://www.khu.ac.kr/kor/user/contents/view.do?menuNo=200033) | 동일 |
+| 건국 | [황소](https://www.kku.ac.kr/cms/FR_CON/index.do?MENU_ID=570) | Green, #006239은 임시 HEX | 동일 |
+| 중앙 | [청룡](https://web.cau.ac.kr/music/hakgyoso.htm) | [공식 #2155A4](https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=230) | 동일 |
+| 동국 | [코끼리](https://www.dongguk.edu/page/102) | [Orange](https://www.dongguk.edu/page/261), #EA5514 임시 HEX | 동일 |
+| 성균관 | [은행잎](https://www.skku.edu/skku_bak/about/symbol/symbol_01.do) | 공식 Blue #072A60; 메달 녹금색은 은행잎 해석 후보 | 동일 |
+| 한양 | [사자](https://go.hanyang.ac.kr/resources/upload_data/pdf/20230414012824962_.pdf) | [공식 #1D2475](https://www.hanyang.ac.kr/en/web/eng/colors-fonts) | 동일 |
+
+상징 사실 확인은 상표/마스코트/조형물 이용 허락 확인을 대신하지 않는다. 현재 자산 전부 권리 검토 미완료, 운영출시 OFF. 대학 서열·공식 인증·합격을 뜻하는 등급 없음. 경희·한양 사자는 서로 다른 갈기/표정 구성 후보로 구현했다.
+
+### 구현 및 검증 범위
+
+- 기존 `my_badges` 응답에 선택 필드 `university_collection`을 더하는 **클라이언트 후보 계약**. 기존 응답은 그대로 파싱되며 대학 컬렉션은 disabled. 신규 RPC/운영 테이블 없음. 실제 서버의 대학 payload 생성은 아직 미구현이다.
+- 대학 ID는 Catalog UUID만 수용, 미상 ID·중복·잘못된 상태/시각 거절. earned/locked/revoked, 과거달성일 unknown 보존. 학습 획득률과 대학 획득률 독립. 정책 미승인/미설치가 허위0개 획득으로 표시되지 않는다.
+- 기존 계정별 BadgeController·캐시·timeout·재시도 재사용. 이전 계정 상세 차단. 혼합 축하를 한 배너·한 기존 ACK로 처리하고 ACK 후 대학 이력을 보존한다. 알림 읽음 계약은 변경하지 않았다.
+- 대학 상세는 기존 실제 서비스 provider 확인 후 `EssayBetaCreditEntry → SourceCatalogPage(initialUniversity)`를 재사용한다. API 실패 시 상태 재확인, 서비스 준비 중은 도전 버튼 비활성. 기존 전체 논술 기록 화면 연결; 대학별 기록 필터는 후속 미완료.
+- 관련 Flutter **70 PASS**, 전체 analyze **PASS**, 격리 DB **51 PASS**, 큐 회귀 **6 PASS**, exact SQL packet7단위 PASS. 이번 전체Flutter/양OS새빌드/실기기/운영지급/실제Provider는 **NOT_TESTED**. 이전2686PASS/양OS빌드 이력은 이전소스 결과이며 이번 전체검증으로 확대하지 않는다.
+- 테스트 명령: `./tool/flutterw test --no-pub test/university_badge_test.dart test/badge_native_test.dart test/badge_precision_neon_test.dart test/badge_entry_integration_test.dart test/notification_badge_navigation_test.dart test/source_catalog_test.dart test/source_catalog_widget_test.dart test/essay_service_preparing_test.dart --dart-define=V3_RENDER=true`.
+
+### 동시 출시 영향 및 잔여
+
+APP89 기존승인기능+학습배지+V3+대학컬렉션+통합알림의 동일 신규릴리스 후보로 관리한다. APP89 IPA/AAB/Archive를 덮어쓰지 않았다. 버전/빌드/출시일 미확정. 기존 무료첨삭권 운영3/안내2 불일치 해결 조건 유지.
+
+출시 전 순서: 대표V3/대학원화 검수 → 나머지9개 대학 고유디자인 및 권리 확인 → 대학 정책 최종승인 → 공유 엔진의 대학 규칙/Math·legacy adapter와 서버 payload 구현 → 격리회귀·소급dry-run → Owner DB/활성화 승인 → 신규 통합빌드/실기기 QA. 검수 ACK·알림·기존성취와의 통합은 Native후보 수준이며 대학 지급 엔진 완성 또는 출시 READY로 보고하지 않는다. [엔진 변경 범위·원천 검증](study-badge-system-v1-design.md#2026-12-02-대학-컬렉션-확장-계약과-계정-매핑-수정).

@@ -1,0 +1,88 @@
+{
+  "verifiedAt": "2026-12-02T23:04:00+09:00",
+  "method": "Owner-authorized logged-in Chrome student-facing LAB UI; 16 start links / 19 preparing out of 35 rendered cards. UUIDs matched to existing APP Catalog. Raw API response NOT captured. Admin account, not ordinary-student E2E.",
+  "source": "https://lab.legendstudy.com/essay-lab/",
+  "badgeActivation": "NOT_ACTIVE",
+  "universities": [
+    {
+      "sourceUniversityId": "sogang",
+      "universityId": "816c1cb8-b54d-4f05-ae64-e82abfec0ada",
+      "name": "서강대학교"
+    },
+    {
+      "sourceUniversityId": "korea",
+      "universityId": "a93ec9df-2096-4550-801f-07a25b9a437b",
+      "name": "고려대학교"
+    },
+    {
+      "sourceUniversityId": "konkuk",
+      "universityId": "77fe30b2-f693-4612-a6d3-50e8be5c8f6c",
+      "name": "건국대학교"
+    },
+    {
+      "sourceUniversityId": "kyunghee",
+      "universityId": "b401cc24-dd17-575e-8ac6-0fd8c9c8405d",
+      "name": "경희대학교"
+    },
+    {
+      "sourceUniversityId": "kwangwoon",
+      "universityId": "3d35489f-2e90-47b8-af1b-48928ee2269a",
+      "name": "광운대학교"
+    },
+    {
+      "sourceUniversityId": "dongguk",
+      "universityId": "cd1ba908-2b5f-4063-a111-2da53d7d358b",
+      "name": "동국대학교"
+    },
+    {
+      "sourceUniversityId": "swu",
+      "universityId": "eba1d65c-5bb6-5454-afd4-82a18c57262a",
+      "name": "서울여자대학교"
+    },
+    {
+      "sourceUniversityId": "skku",
+      "universityId": "4acee829-94d4-5f8a-b440-a72e423d439f",
+      "name": "성균관대학교"
+    },
+    {
+      "sourceUniversityId": "sookmyung",
+      "universityId": "c4fa65ac-bbc6-5897-b4d8-f12f5a8f222b",
+      "name": "숙명여자대학교"
+    },
+    {
+      "sourceUniversityId": "soongsil",
+      "universityId": "6ae1fd3f-22da-43f4-a796-1cfe960c5fcb",
+      "name": "숭실대학교"
+    },
+    {
+      "sourceUniversityId": "ewha",
+      "universityId": "fdc7e693-15a2-47fc-b080-4f14e9274d95",
+      "name": "이화여자대학교"
+    },
+    {
+      "sourceUniversityId": "cau",
+      "universityId": "ffad67a6-107f-47b7-a1cb-ab61687ffb9f",
+      "name": "중앙대학교"
+    },
+    {
+      "sourceUniversityId": "hufs",
+      "universityId": "1fd29b0d-1141-4ff0-b1b3-c4f201854476",
+      "name": "한국외국어대학교"
+    },
+    {
+      "sourceUniversityId": "hanyang",
+      "universityId": "1090e1be-174e-5042-abd3-ca929c6e26f8",
+      "name": "한양대학교"
+    },
+    {
+      "sourceUniversityId": "inha",
+      "universityId": "e40f4b8f-8949-4726-a774-2b6f0e6d8939",
+      "name": "인하대학교"
+    },
+    {
+      "sourceUniversityId": "kau",
+      "universityId": "881976e7-8e3d-53e3-8bd8-4ebe5d3a0445",
+      "name": "한국항공대학교"
+    }
+  ]
+}
