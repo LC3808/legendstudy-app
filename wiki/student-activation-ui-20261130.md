@@ -485,3 +485,17 @@ Owner가 우선 요청한 PHASE 1의 구현·검수 후보를 제출했다. 공�
 개발 소스는 APP88 `08345b69` 기반이다. APP89 `b894ffb4`/빌드소스 `76cc4050`의 D-Day·무료2 안내는 아직 이 브랜치에 포함되지 않았다. APP89 후보 HEAD와 빌드소스 사이 lib/test/pubspec 변경은 없다. 선택 통합 후보10경로: `supabase_day_event_repository.dart`, `day_event_providers.dart`, `admission_day_event.dart`, `day_event.dart`, `day_event_repository.dart`, `day_target_card.dart`, `admission_day_event_test.dart`, `admission_day_event_smoke_test.dart`, `essay_beta_credit.dart`, `essay_beta_credit_test.dart`. 이번 변경과 직접 파일 충돌은 없지만 통합 후 D-Day/무료2 정책 gate 회귀가 필요하다.
 
 APP89 소스/산출물은 변경하지 않았다. 기존 APP89 버전/pubspec·서명·Archive를 복사해 덮어쓰지 않는다. 신규 버전/빌드는 출시 범위 승인 이후 결정. 이번 결과는 IMPLEMENTED/TESTED/QA BUILT이고 UPLOADED/SUBMITTED/RELEASED가 아니다. Owner 판단: 대표7→나머지18 디자인, 미확정 지급정책, HOLD 노출/UI, DB 설치, 소급 및 활성화, APP89 독립출시/신규통합출시. 이미 확정된 KST·union·유효과거인정·이력보존 원칙은 재승인 요청하지 않는다.
+
+
+## 2026-12-02 최종 디자인 UX 개선
+
+소스 `369f573`. **IMPLEMENTED / TESTED, 최종 UI·개별 디자인 승인 대기**. Precision Neon V2 대표7과 기존18 painter/ID/등급/조건 불변. 검토의 승인 권장은 Owner 개별 승인으로 간주하지 않으며18개 추가 리스타일 미실행.
+
+- 컬렉션은 명칭·핵심 조건만 표시하고 반복 획득/미획득 텍스트 제거. 상태는 점등과 기존 Semantics/상세에 유지. 기술용어 대신 첫 공부 완료/누적 10시간/3일 연속 학습/하루 3시간/월간 30시간/첫 논술 첨삭 완료를 표시한다. 상세는 현재 후보의 정확한 조건(첫1초,연속일30분 등)을 설명하며 실제 정책 변경0.
+- 요약14/24·58%와 얇은 bar. 기존3열·크기·차콜·카테고리 유지, 행24→18dp/분류28→24dp 조정. 학생용 컬렉션에서 HOLD숨김 및 제외 안내 제거는 이번Owner 요청의 개발 UX 후보로 구현; Catalog25/HOLD/지급제외 유지, 운영 공개 정책/활성화 변경0. 최종화면 승인 대기.
+- 정상 fixture는11월1–13일과24–30일에 각5시간, 합계100시간/월100시간/하루최대5시간/현재7일·최장13일,논술0건. 시작2+누적4+연속2+일간3+월간3=14/24(58%). 누적1/10/30/50/100시간은 모두 획득,300시간33.3%·500시간20%·1000시간10%. 과거 시각/현재시각도11/30로 일치시켰다. 과거 100h만획득·현재25h fixture는 정상 표본으로 사용하지 않는다.
+- 정정 예외 fixture(획득100h·현재5h)는 별도 테스트 이름/코드로 분리. 정상 획득 이력 보존과 현재 진행률 감소를 혼동하지 않는다. 명시적 revoked는 earned로 표시하지 않음.
+- 실제 기존 엔진을 격리DB에서 재검증: **46검사 PASS**(기존41+누적단계/진행률/재소급/정정/명시무효화5). 100h에서 모든하위획득, 재소급중복0, 기록삭제정정후획득보존/진행0, 명시무효화대상만revoked 확인. 엔진/SQL Migration 수정0, 운영조회/변경0.
+- Flutter **36 PASS**(실제렌더 포함): 컬렉션 문구/HOLD숨김/Semantics/정상·예외/홈라우터/테마복원/알림연계/학습저장/기존Painter검사. analyze No issues found. 테스트 초기 실패는 기존2개획득기대값/scroll tap 위치 및 격리원복후gateOFF 하네스였고 수정후PASS. 이번 전체앱테스트·새플랫폼빌드·실기기·GPU측정 NOT_TESTED, 이전빌드결과와 구분.
+
+[실제 Flutter A–I 검수판](student-activation-ui-20261130/badge-review-board.html#final-polish). A 전체25는 현재자산을 실제Flutter로 함께 렌더(학생수집진행이 아님). B~I는 정상 합성fixture이며운영학생이아님. I정합성은 B컬렉션/E·F상세 및 격리5검사가 근거다. 운영DB/지급/ACK/APP89/배포/스토어변경0. 별도SQL/지급엔진/알림센터를 재개발하지 않았다.
