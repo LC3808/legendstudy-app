@@ -116,3 +116,21 @@ before=sql("select md5(string_agg(row_to_json(a)::text,''order by id))from badge
 sql(base.joinpath('rollback.sql').read_text());sql(base.joinpath('reapply.sql').read_text())
 check('B27 rollback reapply retains records gate off',before==sql("select md5(string_agg(row_to_json(a)::text,''order by id))from badge_private.awards a") and json.loads(api(u))['enabled']==False)
 print('41 scenarios PASS; isolated fixtures only; production/real user/Provider NOT TESTED')
+
+sql('update badge_private.control set enabled=true,policy_version=1')
+# 100h across 20 completed 5h sessions: cumulative lower tiers must all qualify.
+z=uid()
+for day in range(1,21):session(z,f'2026-11-{day:02d} 10:00+09',f'2026-11-{day:02d} 15:00+09','[[0,18000000]]')
+enqueue(z,source='backfill');process(z)
+expected={'start_hour','total_10','total_30','total_50','total_100'}
+items=json.loads(api(z))['items']
+check('B42 100h backfill grants every lower cumulative tier',expected=={i['badge_key']for i in items if i['state']=='earned'and(i['badge_key'].startswith('total_')or i['badge_key']=='start_hour')})
+check('B43 cumulative values progress aligned',all(i['value']==360000 and abs(i['progress']-min(1,360000/i['threshold']))<1e-9for i in items if i['badge_key'].startswith('total_')))
+enqueue(z,source='backfill');check('B44 repeat backfill no duplicate',process(z)['new_awards']==0)
+sql(f"delete from study_sessions where user_id='{z}'");enqueue(z);process(z)
+items=json.loads(api(z))['items']
+check('B45 correction preserves earned with current zero',all(i['state']=='earned'and i['value']==0 and i['progress']==0 for i in items if i['badge_key']in expected))
+award=sql(f"select id from badge_private.awards where user_id='{z}'and badge_key='total_100'")
+sql(f"select badge_private.invalidate_award('{award}','isolated explicit invalidation',1)")
+items=json.loads(api(z))['items']
+check('B46 explicit invalidation only target',next(i for i in items if i['badge_key']=='total_100')['state']=='revoked'and all(i['state']=='earned'for i in items if i['badge_key']in expected-{'total_100'}))

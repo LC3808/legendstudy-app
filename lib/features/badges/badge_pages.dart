@@ -17,6 +17,36 @@ const badgeCategoryLabels = {
   BadgeCategory.essay: '논술',
 };
 
+// Presentation copy only; Catalog and grant thresholds are unchanged.
+String badgeConditionLabel(BadgeDefinition b, {bool detailed = false}) {
+  if (b.id == 'start_first') {
+    return detailed ? '첫 공부를 1초 이상 완료하면 획득해요.' : '첫 공부 완료';
+  }
+  if (b.id == 'start_hour' || b.category == BadgeCategory.total) {
+    return '누적 ${b.value}시간';
+  }
+  if (b.category == BadgeCategory.streak) {
+    return detailed
+        ? '${b.value}일 연속으로 매일 총 30분 이상 공부하면 획득해요.'
+        : '${b.value}일 연속 학습';
+  }
+  if (b.category == BadgeCategory.day) {
+    return detailed
+        ? '한국 시간 기준 하루에 총 ${b.value}시간 공부하면 획득해요.'
+        : '하루 ${b.value}시간';
+  }
+  if (b.category == BadgeCategory.month) {
+    return detailed
+        ? '한국 시간 기준 한 달에 총 ${b.value}시간 공부하면 획득해요.'
+        : '월간 ${b.value}시간';
+  }
+  if (b.id == 'essay_first') return '첫 논술 첨삭 완료';
+  if (b.id == 'essay_revision') {
+    return detailed ? '이전 첨삭 결과에 연결된 답안을 다시 작성하고 재첨삭을 완료하면 획득해요.' : '논술 재첨삭 완료';
+  }
+  return '준비 중';
+}
+
 /// Owns only the achievement surface; surrounding app theme is unchanged.
 class BadgeExperiencePage extends StatelessWidget {
   const BadgeExperiencePage({super.key});
@@ -88,7 +118,7 @@ class BadgeCollectionPage extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           Text(
-            '획득 $count / $total',
+            '획득 $count / $total · ${total == 0 ? 0 : (count / total * 100).round()}%',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 6),
@@ -102,13 +132,6 @@ class BadgeCollectionPage extends ConsumerWidget {
                 minHeight: 3,
               ),
             ),
-          if (feed.items.any((b) => b.hold)) ...[
-            const SizedBox(height: 8),
-            Text(
-              '준비 중인 배지는 전체 획득 목표에서 제외돼요.',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
           if (controller.cached)
             _BadgeFailure(
               onRetry: controller.refresh,
@@ -125,8 +148,10 @@ class BadgeCollectionPage extends ConsumerWidget {
               onAcknowledge: () => controller.acknowledge(celebration.id),
             ),
           for (final category in BadgeCategory.values)
-            if (feed.items.any((b) => b.definition.category == category)) ...[
-              const SizedBox(height: 28),
+            if (feed.eligible.any(
+              (b) => b.definition.category == category,
+            )) ...[
+              const SizedBox(height: 24),
               Text(
                 badgeCategoryLabels[category]!,
                 style: Theme.of(context).textTheme.titleMedium,
@@ -140,9 +165,9 @@ class BadgeCollectionPage extends ConsumerWidget {
                   );
                   return Wrap(
                     spacing: 12,
-                    runSpacing: 24,
+                    runSpacing: 18,
                     children: [
-                      for (final badge in feed.items.where(
+                      for (final badge in feed.eligible.where(
                         (b) => b.definition.category == category,
                       ))
                         SizedBox(
@@ -198,23 +223,9 @@ class _BadgeTile extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            badge.hold ? '준비 중' : badge.definition.condition,
+            badgeConditionLabel(badge.definition),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            badge.hold
-                ? '전체 목표 제외'
-                : badge.revoked
-                ? '획득 무효화'
-                : badge.earned
-                ? '획득 완료'
-                : badge.progress == null
-                ? '갱신 대기'
-                : '미획득',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelSmall,
           ),
         ],
       ),
@@ -296,9 +307,7 @@ class BadgeDetail extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),
-                Text(
-                  badge.hold ? '획득 조건을 준비 중이에요.' : badge.definition.condition,
-                ),
+                Text(badgeConditionLabel(badge.definition, detailed: true)),
                 if (!badge.hold) ...[
                   const SizedBox(height: 12),
                   Text(
@@ -337,7 +346,7 @@ class BadgeDetail extends StatelessWidget {
                   if (nextBadgeGoal(badge, peers) case final next?) ...[
                     const SizedBox(height: 16),
                     Text('다음 목표 · ${next.definition.name}'),
-                    Text(next.definition.condition),
+                    Text(badgeConditionLabel(next.definition)),
                   ],
                 ],
               ],

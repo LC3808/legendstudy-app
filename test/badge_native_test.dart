@@ -61,6 +61,38 @@ Map<String, dynamic> row(
   };
 }
 
+// Normal scenario: 20 completed 5-hour days across a calendar month = 100h.
+// November 1–13 and 24–30: current streak 7, historical max 13. No essay completion. Correction exceptions use row().
+Map<String, dynamic> normalRow(BadgeDefinition b) {
+  final base = row(b.id);
+  final goal = base['threshold'] as double?;
+  final value = b.id == 'start_first'
+      ? 1.0
+      : b.id == 'start_hour' ||
+            b.category == BadgeCategory.total ||
+            b.category == BadgeCategory.month
+      ? 360000.0
+      : b.category == BadgeCategory.day
+      ? 18000.0
+      : b.category == BadgeCategory.streak
+      ? 7.0
+      : 0.0;
+  final earned = goal != null && value >= goal;
+  return {
+    ...base,
+    'value': b.isHold ? null : value,
+    'progress': goal == null ? null : (value / goal).clamp(0.0, 1.0),
+    'state': b.isHold
+        ? 'hold'
+        : earned
+        ? 'earned'
+        : 'progress',
+    'achieved_at': earned ? '2026-11-30T06:00:00Z' : null,
+    'awarded_at': earned ? '2026-11-30T06:00:00Z' : null,
+    'award_id': earned ? 'award-${b.id}' : null,
+  };
+}
+
 BadgeFeed fixture({
   bool celebration = false,
   String celebrationSource = 'backfill',
@@ -69,16 +101,8 @@ BadgeFeed fixture({
   'version': 'badge-v1',
   'enabled': true,
   'policy_status': 'APPROVED',
-  'as_of': '2026-12-01T02:00:00Z',
-  'items': [
-    for (final b in badgeReviewCatalog)
-      row(
-        b.id,
-        state: ['start_first', 'total_100'].contains(b.id)
-            ? 'earned'
-            : 'progress',
-      ),
-  ],
+  'as_of': '2026-11-30T06:00:00Z',
+  'items': [for (final b in badgeReviewCatalog) normalRow(b)],
   'pending_celebrations': celebration
       ? [
           {
@@ -152,7 +176,7 @@ void main() {
     );
     final feed = fixture();
     expect(feed.eligible.length, 24);
-    expect(feed.earned.length, 2);
+    expect(feed.earned.length, 14);
     final earned = UserBadge.fromJson(
       row('total_100', state: 'earned', progress: 0),
     );
@@ -357,17 +381,19 @@ void main() {
       final c = BadgeController('a', FakeBadgeApi(), released: true)
         ..feed = fixture();
       await mount(t, const BadgeCollectionPage(), c);
-      expect(find.text('획득 2 / 24'), findsOneWidget);
-      expect(find.text('준비 중인 배지는 전체 획득 목표에서 제외돼요.'), findsOneWidget);
+      expect(find.text('획득 14 / 24 · 58%'), findsOneWidget);
+      expect(find.text('준비 중인 배지는 전체 획득 목표에서 제외돼요.'), findsNothing);
       await t.scrollUntilVisible(
         find.text('첫 논술 도전'),
         500,
         scrollable: find.byType(Scrollable).first,
       );
+      await t.ensureVisible(find.text('첫 논술 도전'));
+      await t.pumpAndSettle();
       await t.tap(find.text('첫 논술 도전'));
       await t.pumpAndSettle();
       expect(find.byType(BadgeDetail), findsOneWidget);
-      expect(find.text('실제 첫 첨삭 completed'), findsWidgets);
+      expect(find.text('첫 논술 첨삭 완료'), findsWidgets);
     },
   );
   testWidgets(
@@ -518,8 +544,8 @@ void main() {
       final c = BadgeController('a', FakeBadgeApi(), released: true)
         ..feed = fixture();
       await mount(t, const MyBadgeEntry(), c);
-      expect(find.text('2 / 24'), findsOneWidget);
-      expect(find.byType(BadgeView), findsNWidgets(2));
+      expect(find.text('14 / 24'), findsOneWidget);
+      expect(find.byType(BadgeView), findsNWidgets(4));
       for (final view in t.widgetList<BadgeView>(find.byType(BadgeView))) {
         expect(view.state, BadgeVisualState.earned);
       }
@@ -543,6 +569,51 @@ void main() {
       expect(find.text('배지 컬렉션을 준비하고 있어요.'), findsNothing);
     },
   );
+  test('normal cumulative fixture and exception fixtures remain distinct', () {
+    final f = fixture();
+    final cumulative = f.items.where(
+      (b) =>
+          b.definition.category == BadgeCategory.total ||
+          b.definition.id == 'start_hour',
+    );
+    for (final b in cumulative) {
+      expect(b.value, 360000);
+      expect(b.earned, b.threshold! <= 360000);
+      expect(b.progress, (360000 / b.threshold!).clamp(0, 1));
+    }
+    expect(f.earned.length, 14);
+    expect(f.eligible.length, 24);
+    final corrected = UserBadge.fromJson(
+      row('total_100', state: 'earned', progress: .05),
+    );
+    expect(corrected.earned, true);
+    expect(corrected.progress, .05);
+    final revoked = UserBadge.fromJson(
+      row('total_100', state: 'revoked', progress: 1),
+    );
+    expect(revoked.earned, false);
+    expect(badgeVisualState(revoked), BadgeVisualState.locked);
+  });
+  testWidgets(
+    'student collection has no HOLD or repeated status text but accessible state',
+    (t) async {
+      final c = BadgeController('a', FakeBadgeApi(), released: true)
+        ..feed = fixture();
+      await mount(t, const BadgeCollectionPage(), c);
+      expect(find.text('획득 완료'), findsNothing);
+      expect(find.text('미획득'), findsNothing);
+      expect(find.text('첫 공부 완료'), findsOneWidget);
+      final semantics = t.ensureSemantics();
+      expect(find.bySemanticsLabel(RegExp('첫걸음.*획득')), findsWidgets);
+      await t.scrollUntilVisible(
+        find.text('첫 논술 도전'),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('논술 성장 기록'), findsNothing);
+      semantics.dispose();
+    },
+  );
   const render = bool.fromEnvironment('BADGE_UI_RENDER');
   if (render) {
     testWidgets('render actual Native collection detail and summary', (
@@ -562,8 +633,10 @@ void main() {
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
       for (final screen in [
+        'all25',
         'collection',
         'detail',
+        'locked-detail',
         'celebration',
         'single-live',
         'multiple-live',
@@ -574,7 +647,9 @@ void main() {
         'collection-full',
         'small',
       ]) {
-        t.view.physicalSize = screen == 'collection-full'
+        t.view.physicalSize = screen == 'all25'
+            ? const Size(1000, 2200)
+            : screen == 'collection-full'
             ? const Size(390, 4400)
             : screen == 'tablet-wide'
             ? const Size(1280, 1200)
@@ -593,15 +668,50 @@ void main() {
                 : ['start_first', 'total_100'],
           );
         final child = switch (screen) {
-          'detail' => BadgeDetail(
-            peers: BadgeFeed.fromJson(
-              jsonDecode(
-                File('test/support/badge_backend_isolated_fixture.json')
-                    .readAsStringSync(),
+          'all25' => ColoredBox(
+            color: const Color(0xFF141619),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Wrap(
+                spacing: 16,
+                runSpacing: 24,
+                children: [
+                  for (final b in badgeReviewCatalog)
+                    SizedBox(
+                      width: 174,
+                      child: Column(
+                        children: [
+                          BadgeView(
+                            badge: b,
+                            state: b.isHold
+                                ? BadgeVisualState.hold
+                                : BadgeVisualState.earned,
+                            size: 150,
+                          ),
+                          Text(
+                            '${b.number}. ${b.name}',
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                          Text(
+                            '${b.id} · ${b.grade.name}',
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
               ),
-            ).items,
+            ),
+          ),
+          'detail' || 'locked-detail' => BadgeDetail(
+            peers: c.feed!.items,
             badge: c.feed!.items.firstWhere(
-              (b) => b.definition.id == 'total_100',
+              (b) =>
+                  b.definition.id ==
+                  (screen == 'detail' ? 'total_100' : 'total_300'),
             ),
           ),
           'my' => const Padding(
