@@ -1141,3 +1141,7 @@ Owner 결정: 배지는 MY 하위 전용이 아닌 독립 `/badges` 성취 페�
 ## 2026-12-02 Semantic Geometry 및 University Collection 동시 출시
 
 Owner 최신 결정: 기존 APP89 승인기능+학습 Catalog25+Semantic Geometry+대학별논술배지/University Collection+통합알림센터를 같은 신규 APP릴리스 후보로 준비한다. 이전대학컬렉션후속분리안을대체한다. 학습/대학두탭·독립분모,기존UUID/획득이력보존. 서비스가능대학만출시대상후보,대학서열등급금지,공식로고복사대신독립상징재해석. 정책권장안은대학별최초유효완료1회/WEBAPP/무료유료/신뢰가능과거기록동일인정이며최종정책승인은별도. Sha/LS Monument/Legend Seal은별도특별성취후보. 자산권리·개별디자인·운영DB/지급/활성화·스토어는별도승인. [구현·서비스16대학·렌더·잔여](student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보).
+
+## 2026-12-02 University Evolution 대표 4개 우선 검수
+
+Owner는 사실적 동물 네온 레퍼런스를 제외하고 기존 Codex 기하학적 추상성을 채택했다. 공식 정체성→핵심 형태→기하학→흑백→Lv.1–3 조형 발전→네온→Native 순서를 따른다. 연세·고려·성균관·경희 대표안 검수 이후 나머지 대학으로 확대한다. 기존 프레임/크기/3열/여백, 지급 엔진·Catalog25·소급·통합알림·APP89 보존. 시각 단계는 지급 정책 확정이 아니며 동시 출시 방향을 유지한다. [공식 근거·A–H 렌더·검증](student-activation-ui-20261130.md#2026-12-02-university-evolution-대표-4개-조형-검수).
