@@ -6136,3 +6136,8 @@ Owner최신방향·역할정정반영. 별도개발브랜치에Catalog25동일�
 ## 2026-12-01 학생 활성화 PHASE 1~4 개발
 
 대표7개 PrecisionNeon 개선, gateOFF 배지엔진/Native MY·홈/통합센터 구현. Flutter158·DB41격리PASS, analyze/Androiddebug/iOS SimulatorPASS. 실제렌더·정책대기·원복후보는 [UI결과](student-activation-ui-20261130.md#2026-12-01-phase-1-개선-및-phase-24-구현) 및 [엔진](study-badge-system-v1-design.md#2026-12-01-phase-2-구현). 실기기/운영dry-run미검증. 운영DB/ACK/APP89/지급/배포변경0. 공식Wiki만선택게시.
+
+
+## 2026-12-02
+
+- 학생 활성화 `5aea2f3`: 독립 다크 `/badges`, 홈 알림/배지/편집·MY요약·테마복원·알림읽음/배지ACK분리. Flutter187 PASS/analyze/양플랫폼debug빌드PASS, 실제fixture UI01–25게시. 차단계정queue기아 결함6검사·dry-run요약2검사PASS, 기존DB41재사용. [제품 증거](student-activation-ui-20261130.md#2026-12-02-독립-배지-페이지-및-출시-준비), [P01–18/SQL/실행자](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비). 실기기·운영dry-run NOT_TESTED; 디자인/정책/운영/출시대기PARTIAL. APP89/ACK/운영DB/지급/배포0.

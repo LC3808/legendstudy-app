@@ -2,9 +2,9 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-## 2026-12-01 학생 활성화 PHASE 1~4
+## 2026-12-02 학생 활성화 제품 검수
 
-[대표7개개선·Native배지·통합센터 구현](student-activation-ui-20261130.md#2026-12-01-phase-1-개선-및-phase-24-구현), [지급엔진·적용후보](study-badge-system-v1-design.md#2026-12-01-phase-2-구현): 개발 IMPLEMENTED/격리 TESTED, 전체 PARTIAL. Flutter158·DB41 PASS, analyze무경고, Android debug/iOS Simulator빌드PASS. 디자인개별/정책/운영/출시승인대기, gateOFF·essay_growthHOLD. 실기기/운영dry-run NOT_TESTED. APP89/ACK/운영DB/지급/배포변경0. 공식main은Wiki만게시하며 신규제품코드미통합.
+[독립 다크 배지·상단 알림/배지/편집·MY·UI01–25](student-activation-ui-20261130.md#2026-12-02-독립-배지-페이지-및-출시-준비), [P01–18·SQL 원문·실행자](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비): IMPLEMENTED/자동 TESTED, 전체 PARTIAL. Flutter187 PASS·analyze무경고·Android debug/iOS Simulator빌드PASS. DB기존41재사용+큐6/요약2PASS. 대표7/나머지18·정책·운영·출시승인대기; gateOFF/성장HOLD. 실기기·운영dry-run NOT_TESTED. APP89 D-Day/무료2 선택통합 필요, 기존산출물보존. 운영DB/지급/ACK/배포0, main은Wiki만게시.
 
 ## 2026-12-01 알림 복구·A 전환 준비
 
