@@ -5,6 +5,7 @@ import 'scoring_display_title.dart';
 import 'scoring_models.dart';
 import 'exam_title_banner.dart';
 import 'practice_grade.dart';
+import 'mock_result_history.dart';
 
 /// Presentation only; the immutable score, answer and provenance stay intact.
 class ScoringResultView extends StatelessWidget {
@@ -14,7 +15,11 @@ class ScoringResultView extends StatelessWidget {
     required this.guest,
     this.sessionChanges,
     this.canReadResult,
+    this.storedResult,
+    this.gradeMessage,
   });
+  final MockResultRecord? storedResult;
+  final String? gradeMessage;
   final ScoringAttempt attempt;
   final bool guest;
   final Listenable? sessionChanges;
@@ -78,7 +83,9 @@ class ScoringResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final score = attempt.result!;
-    final referenceGrade = PracticeGrade.forAttempt(attempt);
+    final candidate = PracticeGrade.forAttempt(attempt);
+    // New policy: another exam's cutoff cannot stand in for this exam's grade.
+    final referenceGrade = candidate?.estimated == false ? candidate : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -108,7 +115,21 @@ class ScoringResultView extends StatelessWidget {
                   ),
                 ),
               ),
-              if (score.hasGradeBasis && score.grade != null) ...[
+              if (gradeMessage != null) ...[
+                const SizedBox(height: 6),
+                Text(gradeMessage!),
+              ] else if (storedResult != null) ...[
+                const SizedBox(height: 6),
+                Text(storedResult!.gradeLabel, style: AppTokens.sectionTitle),
+                if (storedResult!.gradeKind != 'unavailable')
+                  Material(
+                    color: Colors.transparent,
+                    child: ExpansionTile(
+                      title: const Text('적용 등급컷'),
+                      children: [Text(storedResult!.cutoffDescription)],
+                    ),
+                  ),
+              ] else if (score.hasGradeBasis && score.grade != null) ...[
                 const SizedBox(height: 6),
                 Text(score.gradeLabel, style: AppTokens.sectionTitle),
               ] else if (referenceGrade != null) ...[
@@ -121,12 +142,25 @@ class ScoringResultView extends StatelessWidget {
                     color: Color(0xFF8E4600),
                   ),
                 ),
-                if (referenceGrade.estimated)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 4),
-                    child: Text('유사 시험 원점수 기준', style: TextStyle(fontSize: 13)),
+                Material(
+                  color: Colors.transparent,
+                  child: ExpansionTile(
+                    title: const Text('적용 등급컷'),
+                    children: [
+                      for (var i = 0; i < referenceGrade.thresholds.length; i++)
+                        Text(
+                          '${i + 1}등급: '
+                          '${referenceGrade.thresholds[i][0] == referenceGrade.thresholds[i][1] ? referenceGrade.thresholds[i][0] : '${referenceGrade.thresholds[i][0]}~${referenceGrade.thresholds[i][1]}'}점',
+                        ),
+                    ],
                   ),
+                ),
               ],
+              if (gradeMessage == null &&
+                  storedResult == null &&
+                  !score.hasGradeBasis &&
+                  referenceGrade == null)
+                const Text('등급컷 미확보 · 원점수만 제공해요.'),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 20,

@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_config.dart';
 import 'scoring_models.dart';
+import 'mock_result_history.dart';
 
 class ScoringFailure implements Exception {
   const ScoringFailure();
@@ -58,7 +59,8 @@ abstract interface class ScoringRepository {
   Future<ScoreResult> submit(ScoringAttempt attempt);
 }
 
-class SupabaseScoringRepository implements ScoringRepository {
+class SupabaseScoringRepository
+    implements ScoringRepository, MockResultHistoryRepository {
   SupabaseScoringRepository(
     this.config,
     this.transport, {
@@ -317,6 +319,111 @@ class SupabaseScoringRepository implements ScoringRepository {
         confirmed = _validate(fetched, attempt);
     scoringCheck(jsonEncode(first.toJson()) == jsonEncode(confirmed.toJson()));
     return confirmed;
+  }
+
+  @override
+  Future<MockResultFilters> filters() async {
+    if (owner == null) throw const ScoringFailure();
+    return MockResultFilters.fromJson(
+      Map<String, dynamic>.from(
+        await _request('rpc/own_mock_result_filters', body: {}) as Map,
+      ),
+    );
+  }
+
+  @override
+  Future<List<MockResultRecord>> results(MockResultQuery query) async {
+    if (owner == null) throw const ScoringFailure();
+    final data = await _request(
+      'rpc/list_own_mock_results',
+      body: query.payload(),
+    );
+    if (data is! List || data.length > 21) throw const ScoringFailure();
+    final rows = data
+        .map(
+          (v) => MockResultRecord.fromJson(Map<String, dynamic>.from(v as Map)),
+        )
+        .toList();
+    final ids = <String>{};
+    for (var i = 0; i < rows.length; i++) {
+      final r = rows[i];
+      scoringCheck(
+        ids.add(r.id) &&
+            (query.year == null || r.year == query.year) &&
+            (query.gradeLevel == null || r.gradeLevel == query.gradeLevel) &&
+            (query.subjectId == null || r.subjectId == query.subjectId) &&
+            (query.attemptId == null || r.id == query.attemptId),
+      );
+      final at = i == 0 ? query.beforeAt : rows[i - 1].submittedAt;
+      final id = i == 0 ? query.beforeId : rows[i - 1].id;
+      if (at != null && id != null) {
+        scoringCheck(
+          r.submittedAt.isBefore(at) ||
+              (r.submittedAt == at && r.id.compareTo(id) < 0),
+        );
+      }
+    }
+    return rows;
+  }
+
+  @override
+  Future<ScoringAttempt> resultDetail(MockResultRecord record) async {
+    if (owner == null) throw const ScoringFailure();
+    final row = Map<String, dynamic>.from(
+      await _request(
+        'rpc/fetch_own_mock_attempt',
+        body: {'p_attempt_id': record.id},
+      ) as Map,
+    );
+    final score = ScoreResult.fromJson(row);
+    scoringCheck(
+      row['id'] == record.id &&
+          row['user_id'] == owner &&
+          row['answer_key_version_id'] == record.keyId &&
+          row['exam_subject_id'] == record.examSubjectId &&
+          row['paper_variant'] == record.variant &&
+          score.rawScore == record.rawScore &&
+          score.maxScore == record.maxScore &&
+          score.submittedAt == record.submittedAt &&
+          score.keySource != null,
+    );
+    final draft = AnswerDraft(
+      MockScoringAvailability.fromJson({
+        'exam_subject_id': record.examSubjectId,
+        'paper_variant': record.variant,
+        'answer_key_version_id': record.keyId,
+        'answer_key_version': score.keySource!.version,
+        'question_count': score.answers.length,
+        'max_score': score.maxScore,
+        'grade_cutoff_version_id': row['grade_cutoff_version_id'],
+        'grade_status': score.gradeStatus,
+        'scoring_version': row['scoring_version'],
+        'verification_status': 'READY',
+        'availability': 'scoring_available',
+      }),
+      score.answers
+          .map(
+            (a) => AnswerEntryQuestion(
+              a.number,
+              a.points,
+              answerType: a.answerType,
+            ),
+          )
+          .toList(),
+      score.answers.map((a) => a.submitted).toList(),
+    );
+    final attempt = ScoringAttempt(
+      id: record.id,
+      title: record.title,
+      subject: record.subject,
+      studyId: row['study_session_id'] as String?,
+      completedAt: record.submittedAt,
+      draft: draft,
+      result: score,
+      outcome: ScoringOutcome.complete,
+    );
+    _validate(row, attempt);
+    return attempt;
   }
 
   ScoreResult _validate(Map<String, dynamic> row, ScoringAttempt attempt) {

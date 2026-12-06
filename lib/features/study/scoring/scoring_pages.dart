@@ -1,3 +1,6 @@
+import 'mock_result_history.dart';
+import '../../lab/mock_results_panel.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -344,13 +347,23 @@ class ScoringAttemptView extends StatelessWidget {
       );
     }
     final epoch = study.viewGeneration;
-    return ScoringResultView(
-      attempt: a,
-      guest: study.guest,
-      sessionChanges: study,
-      canReadResult: () =>
-          study.viewGeneration == epoch &&
-          study.attempts.any((row) => row.id == a.id),
+    Widget result(MockResultRecord? stored, String? gradeMessage) =>
+        ScoringResultView(
+          attempt: a,
+          guest: study.guest,
+          storedResult: stored,
+          gradeMessage: gradeMessage,
+          sessionChanges: study,
+          canReadResult: () =>
+              study.viewGeneration == epoch &&
+              study.attempts.any((row) => row.id == a.id),
+        );
+    if (study.signedInOwner == null) return result(null, null);
+    return MockResultSyncNotice(
+      key: ValueKey(a.id),
+      attemptId: a.id,
+      owner: study.signedInOwner!,
+      resultBuilder: result,
     );
   }
 }

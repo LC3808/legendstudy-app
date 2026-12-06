@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-12-06",
+  "flutter_sdk": "3.47.6",
+  "whole_flutter": {
+    "pass": 2745,
+    "skip": 9,
+    "fail": 0,
+    "command": "./tool/flutterw test --reporter expanded"
+  },
+  "analyze": "PASS",
+  "android_debug_build": "PASS",
+  "ios_simulator_debug_build": "PASS",
+  "flutter_real_font_renders": 2,
+  "physical_ios": "NOT_TESTED",
+  "physical_android": "NOT_TESTED",
+  "production_migration": "NOT_APPLIED",
+  "web_logged_in_submit": "NOT_TESTED",
+  "provider_calls": 0,
+  "app89_original_preserved": true,
+  "builds": {
+    "build/app/outputs/flutter-apk/app-debug.apk": "68245703623ef7ee914820336bd58a4dd4db73e913a819ad1087bb3329f46c07",
+    "build/ios/iphonesimulator/Runner.app/Runner": "792be41436f50d726a191a26f224dec2d0562a285b5ccd36f068954549063204"
+  },
+  "implementation_source_sha256": {
+    "lib/features/lab/mock_results_panel.dart": "4787687cda20fd613a32df32fd14678378b81370e90599ea4714a7d2a2ddfe0e",
+    "lib/features/study/scoring/mock_result_history.dart": "5160ccb69ae46f076be456b2cbfc7c4b52a6a444135b66243ae0975b55c94997",
+    "lib/features/study/scoring/scoring_repository.dart": "a0320af8a04f9ced9ee4b0905e32aecae2a9bf3622653009f56ac2e1a23f74ab",
+    "lib/features/study/scoring/scoring_result_view.dart": "806ba58f1922b2bedb858567e05bd26436a92e5a6122667a167b88b2523a4aea",
+    "lib/features/study/scoring/practice_grade_reference_data.dart": "0438021a4d72a036e8636416ef297319c1f756277f8dc1ee8f5763b9c8a79988"
+  }
+}

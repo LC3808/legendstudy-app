@@ -11,13 +11,20 @@ class PracticeGrade {
     required this.revision,
     required this.basis,
     required this.urls,
+    this.absolute = false,
+    this.thresholds = const [],
   });
   final int best, worst;
-  final bool estimated;
+  final bool estimated, absolute;
+  final List<List<int>> thresholds;
   final String method, revision;
   final List<String> basis, urls;
   String get label =>
-      '${estimated ? '추정 등급' : '예상 등급'} · '
+      '${absolute
+          ? '절대평가'
+          : estimated
+          ? '추정 등급'
+          : '예상 등급'} · '
       '${best == worst ? '$best' : '$best~$worst'}등급';
 
   static PracticeGrade? forAttempt(ScoringAttempt attempt) {
@@ -82,6 +89,10 @@ class PracticeGrade {
       revision: curve['revision'] as String,
       basis: List<String>.from(curve['basis'] as List),
       urls: List<String>.from(curve['urls'] as List),
+      absolute:
+          curve['assessment_method'] == 'absolute' &&
+          curve['certainty'] == 'confirmed',
+      thresholds: List.generate(8, (i) => [low[i], high[i]]),
     );
   }
 }

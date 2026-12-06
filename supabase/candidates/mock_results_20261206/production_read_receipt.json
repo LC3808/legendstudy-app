@@ -1,0 +1,46 @@
+{
+  "status": "READ_ONLY_VERIFIED_NOT_DEPLOYED",
+  "project_ref": "stlhijzpjfgwwdgunlsd",
+  "preflight": {
+    "checked_at": "2026-12-06T07:50:22.35468+00:00",
+    "attempt_count": 30,
+    "answers_digest": "107e0a6adaa86caa76364fb8fdf065f4",
+    "attempts_digest": "c4054c818ca13fae82c06b3f228522fe",
+    "original_functions": [
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "hash": "4b1db3b67740bfc2eb5273b3ad1a4bed",
+        "signature": "fetch_own_mock_attempt(uuid)"
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "hash": "da570fe7c3e9614226671287fc2a1e6d",
+        "signature": "submit_mock_attempt(uuid,uuid,uuid,uuid,text,jsonb)"
+      }
+    ],
+    "manual_score_candidates": []
+  },
+  "backfill_dry_run": {
+    "source_attempts": 30,
+    "users": 6,
+    "account_eligible_attempts": 30,
+    "safe_same_exam_binding_attempts": 19,
+    "unavailable_grade_attempts": 11,
+    "original_grade_present": 0,
+    "oldest_submission": "2026-11-11T04:38:33.676264+00:00",
+    "latest_submission": "2026-11-17T12:23:31.522692+00:00"
+  },
+  "existing_public_score_relations": [
+    "mock_exam_answers",
+    "mock_exam_attempts",
+    "mock_exam_scoring_availability"
+  ],
+  "candidate_objects_exist": false,
+  "production_writes": 0,
+  "provider_calls": 0,
+  "binding_candidates": 357,
+  "binding_exclusions": {
+    "different_exam_inference": 79,
+    "unconfirmed_absolute_rules": 7
+  }
+}

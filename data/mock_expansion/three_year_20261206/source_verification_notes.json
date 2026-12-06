@@ -1,0 +1,24 @@
+{
+  "checked_on": "2026-12-06",
+  "candidate_final_correction_review": "PENDING",
+  "operational_sql": "BLOCKED_UNCONDITIONAL_GUARD",
+  "dates": {
+    "production_registered_dates": "41 NULL (parent read-only snapshot)",
+    "candidate_date_updates": 0,
+    "reason": "The PDF headers validate year/month/grade, not actual day. Calendar forecasts and post body conflict for June2025/2026. EBS irecord is not a date field; publication date is not an exam date."
+  },
+  "point_evidence": {
+    "fractional_observed_in_original_pdf_subjects": 18,
+    "fractional_engine": "smallint schema cannot represent official 1.5/2.5; no rounding or fabricated default applied",
+    "official_2026_notice": "https://www.goegh.kr/chowol-h/na/ntt/selectNttInfo.do?bbsId=1159&mi=2045&nttSn=1194208",
+    "default_point_rule": "Official 2023 example is outside scope. Relevant 2024 original has no cover; no cross-exam rule transfer.",
+    "ebs_top15": "Official public endpoint has only 15 question points; not treated as a full key.",
+    "sen_2024_cutoffs": "Official XLS separates Korean/math standard score from other raw score; never mix those scales."
+  },
+  "not_tested": [
+    "issuing authority final correction reconciliation for the22 candidates",
+    "production application",
+    "new candidate live student submit",
+    "live Flutter device result flow"
+  ]
+}

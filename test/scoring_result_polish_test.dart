@@ -75,13 +75,16 @@ void main() {
           appBar: AppBar(title: const Text('시험 결과')),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
-            child: ScoringResultView(attempt: sampleAttempt(), guest: true),
+            child: ScoringResultView(
+              attempt: sampleAttempt(sameExam: true),
+              guest: true,
+            ),
           ),
         ),
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('추정 등급 · 1등급'), findsOneWidget);
+    expect(find.text('예상 등급 · 1등급'), findsOneWidget);
     expect(t.takeException(), isNull);
     await capture(t, 'estimated-grade');
   });

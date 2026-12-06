@@ -1,0 +1,349 @@
+{
+  "bound": 357,
+  "blocked": [
+    {
+      "key": "ca0c250e-53c8-529b-9d7e-e37cb4d9a656",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "fef5a333-ed44-59fe-9fcf-d34b344607d1",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "dd2e2460-6dd5-589e-854c-205a078021b4",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "a3bbb6ea-4282-56d1-b730-ad0e6bb94ba3",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "95d59d3d-d255-59fa-b970-bffec22d2ac9",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "b3dbb088-6a36-5534-9e81-cf140783f43a",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "24dc564b-e783-5720-b04f-9e0c15a6b0ad",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "ca9f5742-08c4-5735-8d4b-e9cd177b1752",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "a0ef6dfc-8dc5-54b6-9dfe-fb96c1b5ac2d",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "8747300e-fba1-52ae-87eb-70d317686556",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "35af8aab-565e-58a6-80f2-ddf93431385e",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "a2130ccc-f83b-557e-b78b-915586e926ee",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "f451f6bf-cbe1-5ec5-821c-bf71d2b81492",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "5a4a0a1c-af58-59b4-8fe3-6837e0e0364a",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "97f201ab-9c9e-5864-8531-6c991ab88ff6",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "507d5cc2-b7cf-5ec6-af4d-9620d2d4c1e6",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "60a57009-0011-5e51-9f62-f8dd1e6670ed",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "0e1c60fd-adb2-58d7-b659-4429e90fd295",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "3e0ac164-9556-5da9-a1ec-2aecc8e5e443",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "8b3bdec6-72e1-544a-b6c2-9f137f918768",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "1d57b104-8cb2-5eb7-b27a-8c346075b4b1",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "65624e19-ec84-5442-a9ce-be2ae2c05f96",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "24b1e725-c8c6-5156-9990-3af09f2d9175",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "169b3ad1-6d8b-5e16-9bed-fb5f9c143907",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "cb06dc86-65a2-5754-8d8d-37cb2c22caf9",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "389d6df8-532c-569b-a111-122990dad124",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "9ebd6870-f434-5476-b3de-2a548181c36b",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "b6615257-b3a7-5552-bcd2-ffd941211dbd",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "2a911378-b7d9-535f-bf9e-87222b42675c",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "727e3597-6316-5bdd-83ec-5d7a46f3ba31",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "89c6044b-02b6-57f6-8cd3-70007eb98873",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "7969f657-696e-52fa-aa81-5b37eae3afb3",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "d40e48a6-1271-5d9c-a093-867c76a5de2e",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "019ae03d-9969-5f2a-bcc9-dfebe1d27c91",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "bb442cc3-662b-5d38-86c3-37bc52674304",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "f0cf4eb9-daad-5748-942f-ea2dc9853c87",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "2fd95379-48f5-5b06-a28b-8d0a0497e7f3",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "50434e9f-9b05-5126-8fd5-0ec37833a5f0",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "22d9ba68-c236-5ba9-916b-578afc9e21cb",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "c1559f09-9370-5237-b36b-3ac5c37323e0",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "8fd188a6-09ad-5b0c-ae0d-c595c40df3c5",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "79bfa311-c028-5bd0-b4b2-fb485397588c",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "6b83ad93-49ad-5cf3-bd33-5aabee5963d5",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "b7136a3c-38dd-5748-95ec-304629119df5",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "50b8fbb1-6431-5431-a5f3-057a64f7ee2b",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "c37b3418-fbf4-5698-82d6-033083e21910",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "184be31e-75a2-517c-9f31-76abfc067e97",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "5bd81013-ff56-5692-b920-2c333b96428e",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "88fa5bf7-24b4-530e-b7d8-645663b72e52",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "e84d09a4-cd34-563b-b244-b3fcf277ee75",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "b709410b-d14d-5830-8a64-a229c05dc7cd",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "9c36bafc-051d-576c-aafb-29f75eebc88d",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "d95916a6-c8b4-524d-b425-391f4a048e63",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "26b5711f-cbfb-5f93-a4e0-5514cae3d856",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "21c4eaff-feeb-55ed-8a6f-6c7ab52b6f1a",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "e475a3e1-7723-5e12-a281-371b1d1a6874",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "4a85a422-cccf-55c0-b7c4-2f834cacb9ae",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "9190556c-a412-54b6-8c45-208cf3336515",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "58dddfbf-5070-5f81-9f6e-a5740f556643",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "0f293981-07f9-55cd-9541-f251db33ff15",
+      "reason": "absolute_rule_requires_confirmed_source"
+    },
+    {
+      "key": "7cb0d646-7151-51b0-86a1-ad2a5d4cc446",
+      "reason": "absolute_rule_requires_confirmed_source"
+    },
+    {
+      "key": "d75145c1-7f6b-5431-a0ac-ce1807068ef9",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "6b3ee8f4-3f50-592b-8351-65cde2fe9600",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "183fc5c3-0b07-5619-bcd9-c242a7a46a1f",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "20192dab-9a12-5c52-b4b3-30fa801c9d69",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "f2b8b726-9d20-5818-bc3c-2ddd08f3437a",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "87ad61c4-ff44-5106-b897-12a1d1a9839b",
+      "reason": "absolute_rule_requires_confirmed_source"
+    },
+    {
+      "key": "429da5b5-1e8e-504d-bc96-ea93aa8920be",
+      "reason": "absolute_rule_requires_confirmed_source"
+    },
+    {
+      "key": "d2982263-0fa2-5a57-99b8-a8d3307ea024",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "cfaf595b-18ac-5482-be73-8be26b080d1f",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "69962177-060b-5eff-bc33-c5c4a9851ccd",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "e71f0140-c642-5a94-8ed6-c6e7b2ed123b",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "638c2a15-032c-5ecf-84a4-14bb430fd107",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "f72297dd-b055-5997-87fb-58aa3c537bbb",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "269de9df-00b5-5b26-8222-9e5f9c5af489",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "622ddf25-a27c-5827-8df5-16a5eb17bcd8",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "12f5d3b5-abae-53c9-9540-f6fa3e8848d7",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "8cf816aa-a084-5494-93ca-84cd43595f05",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "748c84be-0359-56c0-8bad-02d142efa965",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "0d5000a0-5e16-55aa-8c98-727508f84f6f",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "d8337cca-db32-55b1-9fcb-12a73649017c",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "b477cf14-7256-50d3-8988-9e832c68851f",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "51115894-5a52-5d8f-97a3-23c99be287d4",
+      "reason": "missing_same_exam_single_source_boundaries"
+    },
+    {
+      "key": "d4c881fc-f40a-59ff-85ee-e313db0959b5",
+      "reason": "absolute_rule_requires_confirmed_source"
+    },
+    {
+      "key": "56a60087-b7ea-5a2f-9691-36dae902286e",
+      "reason": "absolute_rule_requires_confirmed_source"
+    },
+    {
+      "key": "652c11a3-c921-5e10-837b-f97979430263",
+      "reason": "absolute_rule_requires_confirmed_source"
+    }
+  ]
+}

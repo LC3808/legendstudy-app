@@ -1,0 +1,1780 @@
+{
+  "source": "EBS official public exam month API",
+  "checked_on": "2026-12-06",
+  "official_exam_count": 45,
+  "registered_exam_count": 41,
+  "rows": [
+    {
+      "year": 2024,
+      "grade": 1,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202411151",
+      "exam_id": "e6ea5df6-8698-5891-949c-12e3ea6e8eda",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D100",
+      "source_sha256": "e9a3556fb5483d02e2762609950f9cc4af61554ad1706204124cb49d441c45af",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411151",
+            "value": "10"
+          },
+          {
+            "code": "202409041",
+            "value": "09"
+          },
+          {
+            "code": "202406041",
+            "value": "06"
+          },
+          {
+            "code": "202403281",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 1,
+      "month": 9,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202409041",
+      "exam_id": "4fa60f89-a959-5479-8bf6-f2d4c493a829",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D100",
+      "source_sha256": "e9a3556fb5483d02e2762609950f9cc4af61554ad1706204124cb49d441c45af",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411151",
+            "value": "10"
+          },
+          {
+            "code": "202409041",
+            "value": "09"
+          },
+          {
+            "code": "202406041",
+            "value": "06"
+          },
+          {
+            "code": "202403281",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 1,
+      "month": 6,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202406041",
+      "exam_id": "2ef2d2f0-b947-5df7-b01b-d919fd508dff",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D100",
+      "source_sha256": "e9a3556fb5483d02e2762609950f9cc4af61554ad1706204124cb49d441c45af",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411151",
+            "value": "10"
+          },
+          {
+            "code": "202409041",
+            "value": "09"
+          },
+          {
+            "code": "202406041",
+            "value": "06"
+          },
+          {
+            "code": "202403281",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 1,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202403281",
+      "exam_id": "fb9ae133-860e-547f-a99d-f49ab2081068",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D100",
+      "source_sha256": "e9a3556fb5483d02e2762609950f9cc4af61554ad1706204124cb49d441c45af",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411151",
+            "value": "10"
+          },
+          {
+            "code": "202409041",
+            "value": "09"
+          },
+          {
+            "code": "202406041",
+            "value": "06"
+          },
+          {
+            "code": "202403281",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 2,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202411152",
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D200",
+      "source_sha256": "83d2721ab11b5107a6f824de34a813483851384e521bc6c9b483f712979c103c",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411152",
+            "value": "10"
+          },
+          {
+            "code": "202409042",
+            "value": "09"
+          },
+          {
+            "code": "202406042",
+            "value": "06"
+          },
+          {
+            "code": "202403282",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 2,
+      "month": 9,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202409042",
+      "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D200",
+      "source_sha256": "83d2721ab11b5107a6f824de34a813483851384e521bc6c9b483f712979c103c",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411152",
+            "value": "10"
+          },
+          {
+            "code": "202409042",
+            "value": "09"
+          },
+          {
+            "code": "202406042",
+            "value": "06"
+          },
+          {
+            "code": "202403282",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 2,
+      "month": 6,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202406042",
+      "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D200",
+      "source_sha256": "83d2721ab11b5107a6f824de34a813483851384e521bc6c9b483f712979c103c",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411152",
+            "value": "10"
+          },
+          {
+            "code": "202409042",
+            "value": "09"
+          },
+          {
+            "code": "202406042",
+            "value": "06"
+          },
+          {
+            "code": "202403282",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 2,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202403282",
+      "exam_id": "62b913b7-9692-571f-af3d-4d0c1b7d0e7d",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D200",
+      "source_sha256": "83d2721ab11b5107a6f824de34a813483851384e521bc6c9b483f712979c103c",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411152",
+            "value": "10"
+          },
+          {
+            "code": "202409042",
+            "value": "09"
+          },
+          {
+            "code": "202406042",
+            "value": "06"
+          },
+          {
+            "code": "202403282",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 11,
+      "exam_type": "csat",
+      "ebs_irecord": "202411143",
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202410153",
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 9,
+      "exam_type": "evaluation_mock",
+      "ebs_irecord": "202409043",
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 7,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202407113",
+      "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 6,
+      "exam_type": "evaluation_mock",
+      "ebs_irecord": "202406043",
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 5,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202404303",
+      "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2024,
+      "grade": 3,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202403283",
+      "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2024&targetCd=D300",
+      "source_sha256": "bdc4b7313802b0dbbade70dd0fc0231bdac315ecf33297cb998e40c289af6ace",
+      "source_response": {
+        "result": [
+          {
+            "code": "202411143",
+            "value": "11"
+          },
+          {
+            "code": "202410153",
+            "value": "10"
+          },
+          {
+            "code": "202409043",
+            "value": "09"
+          },
+          {
+            "code": "202407113",
+            "value": "07"
+          },
+          {
+            "code": "202406043",
+            "value": "06"
+          },
+          {
+            "code": "202404303",
+            "value": "05"
+          },
+          {
+            "code": "202403283",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 1,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202511141",
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D100",
+      "source_sha256": "60b8b1b197ecc161fd8ee1b5f48bffa9f8de83a1f556543027ef568c45dbef37",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511141",
+            "value": "10"
+          },
+          {
+            "code": "202509031",
+            "value": "09"
+          },
+          {
+            "code": "202506041",
+            "value": "06"
+          },
+          {
+            "code": "202503261",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 1,
+      "month": 9,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202509031",
+      "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D100",
+      "source_sha256": "60b8b1b197ecc161fd8ee1b5f48bffa9f8de83a1f556543027ef568c45dbef37",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511141",
+            "value": "10"
+          },
+          {
+            "code": "202509031",
+            "value": "09"
+          },
+          {
+            "code": "202506041",
+            "value": "06"
+          },
+          {
+            "code": "202503261",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 1,
+      "month": 6,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202506041",
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D100",
+      "source_sha256": "60b8b1b197ecc161fd8ee1b5f48bffa9f8de83a1f556543027ef568c45dbef37",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511141",
+            "value": "10"
+          },
+          {
+            "code": "202509031",
+            "value": "09"
+          },
+          {
+            "code": "202506041",
+            "value": "06"
+          },
+          {
+            "code": "202503261",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 1,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202503261",
+      "exam_id": "3fe8afb3-5b8c-5bc6-a46b-0e29126471a4",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D100",
+      "source_sha256": "60b8b1b197ecc161fd8ee1b5f48bffa9f8de83a1f556543027ef568c45dbef37",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511141",
+            "value": "10"
+          },
+          {
+            "code": "202509031",
+            "value": "09"
+          },
+          {
+            "code": "202506041",
+            "value": "06"
+          },
+          {
+            "code": "202503261",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 2,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202511142",
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D200",
+      "source_sha256": "851364dd56b143535c79a047a0ce8439e2ea65c0196947ba10f4f569e08d03f3",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511142",
+            "value": "10"
+          },
+          {
+            "code": "202509032",
+            "value": "09"
+          },
+          {
+            "code": "202506042",
+            "value": "06"
+          },
+          {
+            "code": "202503262",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 2,
+      "month": 9,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202509032",
+      "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D200",
+      "source_sha256": "851364dd56b143535c79a047a0ce8439e2ea65c0196947ba10f4f569e08d03f3",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511142",
+            "value": "10"
+          },
+          {
+            "code": "202509032",
+            "value": "09"
+          },
+          {
+            "code": "202506042",
+            "value": "06"
+          },
+          {
+            "code": "202503262",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 2,
+      "month": 6,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202506042",
+      "exam_id": "fc7148ef-1ddb-528e-91e8-551257798960",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D200",
+      "source_sha256": "851364dd56b143535c79a047a0ce8439e2ea65c0196947ba10f4f569e08d03f3",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511142",
+            "value": "10"
+          },
+          {
+            "code": "202509032",
+            "value": "09"
+          },
+          {
+            "code": "202506042",
+            "value": "06"
+          },
+          {
+            "code": "202503262",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 2,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202503262",
+      "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D200",
+      "source_sha256": "851364dd56b143535c79a047a0ce8439e2ea65c0196947ba10f4f569e08d03f3",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511142",
+            "value": "10"
+          },
+          {
+            "code": "202509032",
+            "value": "09"
+          },
+          {
+            "code": "202506042",
+            "value": "06"
+          },
+          {
+            "code": "202503262",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 11,
+      "exam_type": "csat",
+      "ebs_irecord": "202511133",
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202510143",
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 9,
+      "exam_type": "evaluation_mock",
+      "ebs_irecord": "202509033",
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 7,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202507103",
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 6,
+      "exam_type": "evaluation_mock",
+      "ebs_irecord": "202506043",
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 5,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202504303",
+      "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2025,
+      "grade": 3,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202503263",
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2025&targetCd=D300",
+      "source_sha256": "211e9c644530ba9ed62dd5cffc9a1f84f3e27a09d67415ff906e2eeeccc7fa85",
+      "source_response": {
+        "result": [
+          {
+            "code": "202511133",
+            "value": "11"
+          },
+          {
+            "code": "202510143",
+            "value": "10"
+          },
+          {
+            "code": "202509033",
+            "value": "09"
+          },
+          {
+            "code": "202507103",
+            "value": "07"
+          },
+          {
+            "code": "202506043",
+            "value": "06"
+          },
+          {
+            "code": "202504303",
+            "value": "05"
+          },
+          {
+            "code": "202503263",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 1,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202610201",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D100",
+      "source_sha256": "b20926d0a89128983e2300b745000579425fd9eb3c317624133e8a6d97d1afd1",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610201",
+            "value": "10"
+          },
+          {
+            "code": "202609021",
+            "value": "09"
+          },
+          {
+            "code": "202606041",
+            "value": "06"
+          },
+          {
+            "code": "202603241",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 1,
+      "month": 9,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202609021",
+      "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D100",
+      "source_sha256": "b20926d0a89128983e2300b745000579425fd9eb3c317624133e8a6d97d1afd1",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610201",
+            "value": "10"
+          },
+          {
+            "code": "202609021",
+            "value": "09"
+          },
+          {
+            "code": "202606041",
+            "value": "06"
+          },
+          {
+            "code": "202603241",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 1,
+      "month": 6,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202606041",
+      "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D100",
+      "source_sha256": "b20926d0a89128983e2300b745000579425fd9eb3c317624133e8a6d97d1afd1",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610201",
+            "value": "10"
+          },
+          {
+            "code": "202609021",
+            "value": "09"
+          },
+          {
+            "code": "202606041",
+            "value": "06"
+          },
+          {
+            "code": "202603241",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 1,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202603241",
+      "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D100",
+      "source_sha256": "b20926d0a89128983e2300b745000579425fd9eb3c317624133e8a6d97d1afd1",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610201",
+            "value": "10"
+          },
+          {
+            "code": "202609021",
+            "value": "09"
+          },
+          {
+            "code": "202606041",
+            "value": "06"
+          },
+          {
+            "code": "202603241",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 2,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202610202",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D200",
+      "source_sha256": "fb7ae9e509af8a456c6988999a79a8b477ac08a32929dec2dfbdf3dcc294fe73",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610202",
+            "value": "10"
+          },
+          {
+            "code": "202609022",
+            "value": "09"
+          },
+          {
+            "code": "202606042",
+            "value": "06"
+          },
+          {
+            "code": "202603242",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 2,
+      "month": 9,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202609022",
+      "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D200",
+      "source_sha256": "fb7ae9e509af8a456c6988999a79a8b477ac08a32929dec2dfbdf3dcc294fe73",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610202",
+            "value": "10"
+          },
+          {
+            "code": "202609022",
+            "value": "09"
+          },
+          {
+            "code": "202606042",
+            "value": "06"
+          },
+          {
+            "code": "202603242",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 2,
+      "month": 6,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202606042",
+      "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D200",
+      "source_sha256": "fb7ae9e509af8a456c6988999a79a8b477ac08a32929dec2dfbdf3dcc294fe73",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610202",
+            "value": "10"
+          },
+          {
+            "code": "202609022",
+            "value": "09"
+          },
+          {
+            "code": "202606042",
+            "value": "06"
+          },
+          {
+            "code": "202603242",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 2,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202603242",
+      "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D200",
+      "source_sha256": "fb7ae9e509af8a456c6988999a79a8b477ac08a32929dec2dfbdf3dcc294fe73",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610202",
+            "value": "10"
+          },
+          {
+            "code": "202609022",
+            "value": "09"
+          },
+          {
+            "code": "202606042",
+            "value": "06"
+          },
+          {
+            "code": "202603242",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 11,
+      "exam_type": "csat",
+      "ebs_irecord": "202611193",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202610203",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 9,
+      "exam_type": "evaluation_mock",
+      "ebs_irecord": "202609023",
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 7,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202607083",
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 6,
+      "exam_type": "evaluation_mock",
+      "ebs_irecord": "202606043",
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 5,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202605073",
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 3,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202603243",
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "status": "REGISTERED",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date."
+    }
+  ],
+  "additional_exam_official_publication_evidence": {
+    "october": [
+      {
+        "grade": 1,
+        "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/6A6A4086-8005-325F-BF40-BD04633F3D6C.pdf",
+        "sha256": "88d036bc65b770886f7eb900830fa545676d8385e365e6c9816118c8f4c9d1d2",
+        "pages": 20,
+        "status": 200
+      },
+      {
+        "grade": 2,
+        "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/90827E9B-985B-4E03-DD7A-0556C4774AFD.pdf",
+        "sha256": "3580e0f5a1226e8ef909f8f47057e16af3b595a8b18843046337d4d848fecb44",
+        "pages": 20,
+        "status": 200
+      },
+      {
+        "grade": 3,
+        "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/71268BA7-BCD0-F1EC-8042-EDB0BA5A7BA2.pdf",
+        "sha256": "8084a947eaf3e14d37a08c2f813f1a664d6f6c24263ba2af684a25a4a4329240",
+        "pages": 30,
+        "status": 200
+      }
+    ],
+    "csat": {
+      "year": 2026,
+      "academic_year": 2027,
+      "exam_date": "2026-11-19",
+      "final_answer_announced_at": "2026-12-01",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792",
+      "original_url": "https://www.korea.kr/common/download.do?fileId=198600692&tblKey=GMN",
+      "sha256": "49ebc883769a18403f776282725059025190f8d419b85fc080630c3f35fa7d93",
+      "verification_scope": "Official post-examination final-answer announcement; question/point extraction not completed."
+    }
+  }
+}

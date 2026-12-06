@@ -9,11 +9,24 @@ import 'package:legendstudy_app/features/study/scoring/practice_grade_reference_
 import 'package:legendstudy_app/features/study/scoring/scoring_models.dart';
 import 'package:legendstudy_app/features/study/scoring/scoring_result_view.dart';
 
-ScoringAttempt sampleAttempt({bool mismatch = false}) {
+ScoringAttempt sampleAttempt({bool mismatch = false, bool sameExam = false}) {
   final data = jsonDecode(
     File('data/mock_expansion/task03b/load_data.json').readAsStringSync(),
   ) as Map;
-  final key = (data['answer_key_versions'] as List).first as Map;
+  final keys = data['answer_key_versions'] as List;
+  final key =
+      (sameExam
+              ? keys.firstWhere((k) {
+                  final ref =
+                      (practiceGradeReferenceData['keys'] as Map)[k['id']];
+                  if (ref is! Map) return false;
+                  return ((practiceGradeReferenceData['curves']
+                              as Map)[ref['curve']]
+                          as Map)['estimated'] ==
+                      false;
+                })
+              : keys.first)
+          as Map;
   final qs = (data['exam_questions'] as List)
       .where((q) => q['answer_key_version_id'] == key['id'])
       .toList();
@@ -60,9 +73,9 @@ void main() {
   final keys = practiceGradeReferenceData['keys'] as Map;
   final curves = practiceGradeReferenceData['curves'] as Map;
   test(
-    '443 version-pinned keys: every point monotone and bounded; source present',
+    'same-exam version-pinned keys: monotone, bounded and single-source',
     () {
-      expect(keys.length, 443);
+      expect(keys.length, 357);
       var expected = 0, estimated = 0;
       for (final k in keys.values) {
         final curve = curves[k['curve']] as Map;
@@ -88,8 +101,8 @@ void main() {
         expect(prevBest, 1);
         expect(prevWorst, 1);
       }
-      expect(expected, 364);
-      expect(estimated, 79);
+      expect(expected, 357);
+      expect(estimated, 0);
     },
   );
   test('exact threshold, range, missing evidence, malformed order', () {
@@ -143,9 +156,9 @@ void main() {
     );
   });
   test('result reference survives serialization without altering original score; mismatched ID blocked', () {
-    final a = sampleAttempt();
+    final a = sampleAttempt(sameExam: true);
     final before = jsonEncode(a.toJson());
-    expect(PracticeGrade.forAttempt(a)!.estimated, isTrue);
+    expect(PracticeGrade.forAttempt(a)!.estimated, isFalse);
     expect(a.result!.grade, isNull);
     expect(jsonEncode(a.toJson()), before);
     final restored = ScoringAttempt.fromJson(
@@ -158,29 +171,33 @@ void main() {
     expect(PracticeGrade.forAttempt(sampleAttempt(mismatch: true)), isNull);
   });
   for (final scale in [1.0, 2.0]) {
-    testWidgets('estimated grade shown in score banner at $scale', (t) async {
-      t.view.physicalSize = const Size(360, 800);
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.resetPhysicalSize);
-      addTearDown(t.view.resetDevicePixelRatio);
-      await t.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.light,
-          builder: (c, child) => MediaQuery(
-            data: MediaQuery.of(c)
-                .copyWith(textScaler: TextScaler.linear(scale)),
-            child: child!,
-          ),
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: ScoringResultView(attempt: sampleAttempt(), guest: true),
+    testWidgets(
+      'other-exam reference excluded from new result banner at $scale',
+      (t) async {
+        t.view.physicalSize = const Size(360, 800);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
+        await t.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            builder: (c, child) => MediaQuery(
+              data: MediaQuery.of(c)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ScoringResultView(attempt: sampleAttempt(), guest: true),
+              ),
             ),
           ),
-        ),
-      );
-      expect(find.text('추정 등급 · 1등급'), findsOneWidget);
-      expect(find.text('유사 시험 원점수 기준'), findsOneWidget);
-      expect(t.takeException(), isNull);
-    });
+        );
+        expect(find.text('추정 등급 · 1등급'), findsNothing);
+        expect(find.text('등급컷 미확보 · 원점수만 제공해요.'), findsOneWidget);
+        expect(find.text('유사 시험 원점수 기준'), findsNothing);
+        expect(t.takeException(), isNull);
+      },
+    );
   }
 }

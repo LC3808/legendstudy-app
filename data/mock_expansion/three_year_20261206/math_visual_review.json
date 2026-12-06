@@ -1,0 +1,400 @@
+{
+  "papers": [
+    {
+      "exam_subject_id": "67eb3516-2e55-53a5-8f0e-c4b6d3624811",
+      "answer_digest": "a551045436d20e792ee0d7d13cfe21641192cdbd93fcfb0b270a88225d52d4ec",
+      "points_digest": "f421953427bb007a78e68bb82f0c07fa33799746f439af9be067493a9063768c",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        6,
+        15,
+        126,
+        32,
+        578,
+        153,
+        29,
+        9,
+        91
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "5a8229f7-a9a1-5d2e-adca-b0bec0df1a0b",
+      "answer_digest": "a39e7b884f6e294a3ffafce2d08f47f5550d7341e9006671298af44c8bc3ff5c",
+      "points_digest": "bd9f0ed190d676707a43123907febffd4ceecebfccaeac459d81cefe1a6168df",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        6,
+        4,
+        29,
+        23,
+        8,
+        11,
+        20,
+        13,
+        154
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "85d3752e-0782-52fa-b870-0ee4f154821a",
+      "answer_digest": "5143075870cbd49202648c5caff87c3dd0e6444ff340c2108ebd7126ec27529c",
+      "points_digest": "04f7f53ff185c4fbffb5b1e63766bf6048eb2b3c33fe5f4511524de1ad41af95",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        13,
+        9,
+        3,
+        18,
+        20,
+        32,
+        30,
+        67,
+        144
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "0fc054b8-bc3c-5b37-a150-41822a426352",
+      "answer_digest": "be4d7780a9e7a9fc26d01fca4d555d5dd9dc7a3304f9643bfc8e8bd6cbbc4f15",
+      "points_digest": "3de09d79cc8cbdab88b9da71f8a52b044b7a2ec5c73a000b10257adf4a3704a1",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        3,
+        15,
+        11,
+        8,
+        5,
+        27,
+        25,
+        154,
+        36
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "9f0cd67b-860a-5c4d-8c6b-c3f1a3bb8b2c",
+      "answer_digest": "00c8005b3894410ad3a8e0b5e786cdc99c2bb78cae234e117da7bc2623d8514f",
+      "points_digest": "4b9c6b53f46d7f04987c07f082dc2331914986b34a907f795ee90a0842acf7c2",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        20,
+        30,
+        6,
+        24,
+        12,
+        510,
+        189,
+        5,
+        36
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "42b7d278-c49c-5fbc-83ad-de88c0f5faac",
+      "answer_digest": "bb8a2b4b4e917470570c15ee4e9864871e06992da21d0ec4eb27d57d47b0a11e",
+      "points_digest": "be2075d48e46f97efebf14222f4f802d8151964a3aaf8b7f1ec11ce9d8a404aa",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        5,
+        65,
+        29,
+        12,
+        22,
+        18,
+        144,
+        28,
+        47
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "d785f9ea-804e-51f1-b3a0-3aa9b02c8fd7",
+      "answer_digest": "1b7f4a9a2eeb5e54f176f27eae9fdd00295a4b86af887f047d2db8f42529af52",
+      "points_digest": "3c3bc5641a8bbaefaa797d4816a9d55bd0af6a9d28e5e0ef4ec94ceb8f247209",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        2,
+        12,
+        385,
+        20,
+        36,
+        271,
+        40,
+        11,
+        28
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "21dfd885-999e-54e6-8479-5c862877604d",
+      "answer_digest": "bea789ce6e911021feb0c91776dfcc54225a2b14f4066e0c0b952e54d2cf8855",
+      "points_digest": "813a077250cf914659c88581c66e4308d8075299de9fa465d157376bf5928771",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        8,
+        7,
+        34,
+        6,
+        385,
+        54,
+        22,
+        48,
+        75
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "fe33765d-b2ed-55af-9eec-f6d444c0791b",
+      "answer_digest": "2c1069c40f52300b38d17454ad73a75a20bf31e8bbacbf42ef21c823859d41bf",
+      "points_digest": "3417c61d0a4506639c4410726c6308fbe71fa91c77bd60fce30afcd4f3d0634b",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        13,
+        3,
+        20,
+        134,
+        68,
+        42,
+        37,
+        121,
+        64
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "35bd098f-3da6-5906-ac02-8964dd3bcc52",
+      "answer_digest": "f1b79fe49c97a3e1659783334cda7256ed7e39f9c94d8d4c72a5aa8ff70d68d6",
+      "points_digest": "8e7dfcb17b76d43923ab6a47fdb7b64681a9e5f57721f46ee647501145034373",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        17,
+        3,
+        270,
+        7,
+        21,
+        23,
+        8,
+        65,
+        114
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "12b71e60-07e9-5432-9f74-fcb27c858c5a",
+      "answer_digest": "dca9bbfcdbaedc5c186edd02158f7856ac8ace6ccc076fb2f93216a80c1f403a",
+      "points_digest": "d597dc551b00dff8de804ae03b327d3377d484053014c36a447a102a5df06714",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        28,
+        21,
+        3,
+        6,
+        88,
+        16,
+        12,
+        720,
+        163
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "0411557f-3d04-569e-a121-a26520905e42",
+      "answer_digest": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09",
+      "points_digest": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        2,
+        13,
+        6,
+        144,
+        18,
+        20,
+        40,
+        133,
+        16
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "907288d3-ae32-52fb-8c24-8e9715df361b",
+      "answer_digest": "db071eced19e9127a5e5965206d6778d741ed1c3c45ad63f85f48f87af9a6fa1",
+      "points_digest": "6463a9eb0122c9dfdad7aae6bd68f1ca6bc66708f89aea0dcff875ac8ee109c7",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        14,
+        145,
+        185,
+        12,
+        11,
+        3,
+        8,
+        38,
+        68
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "ede6c54a-96af-5760-8189-741d81c56177",
+      "answer_digest": "587e3ebe5e028298a3e6337097786420322170471fe7c186e1221803c0dd029c",
+      "points_digest": "7b87948543ac5d6c01ed9abcd8e29a5b9b9ad11f03635579301b32367eb49127",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        25,
+        6,
+        31,
+        7,
+        2,
+        112,
+        10,
+        45,
+        5
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "6013e23b-33f1-5339-94a5-f2b95239d6fc",
+      "answer_digest": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be",
+      "points_digest": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        3,
+        55,
+        5,
+        16,
+        432,
+        10,
+        98,
+        133,
+        25
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "06d56feb-eb1b-5765-bba0-8126a753c638",
+      "answer_digest": "0a0ed0d558b0f5e2d5570098038a0e5a385b0b088579fcb69a2a4c27d6597163",
+      "points_digest": "5792ac9bd514a8d5916e93e36a7c75c95b45b046ba4ac3bd999b1edef88763c3",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        3,
+        20,
+        7,
+        13,
+        9,
+        12,
+        5,
+        28,
+        50
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "60c173c9-595c-5841-a67c-271cdf91496e",
+      "answer_digest": "c935a48ff850031d225371898df87e3abd2bc43ab30ae983d884d652721e7b80",
+      "points_digest": "0e8a726ab3542234cfe7d90455728ab4e6fbef2a08f438492c0675f92872b849",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        3,
+        27,
+        12,
+        30,
+        14,
+        141,
+        24,
+        6,
+        25
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "756791c2-99ac-5666-b633-8d26ca0ca1b0",
+      "answer_digest": "ed0ad156bd9b6697284b915d7b16c6ddd0d253a01b68bcae3ca3ea03fdff7712",
+      "points_digest": "b50d166bd8729f303427e102c3c4f28560d7b23ee8c87041cb2a1b78738a2acd",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        15,
+        7,
+        6,
+        18,
+        11,
+        82,
+        143,
+        84,
+        23
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "001cb7f2-f989-5148-9d1c-b7769aaf85d6",
+      "answer_digest": "8e300b03fd8e5a5643bfaec921f5946972a282ae9a4508b41e44b3245103511c",
+      "points_digest": "e47429ef2dbd095bf684bb09b065a06eb386f9717f2abaf0c7ffda7554d28b56",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        23,
+        7,
+        5,
+        12,
+        6,
+        77,
+        167,
+        66,
+        24
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "228b11f6-cd2e-55e7-b714-6dbca710e4a3",
+      "answer_digest": "fdb397123b276791329f15e3353f4b39d72a350355b0e3271350c4aedd767de7",
+      "points_digest": "c7980d476df4a7170dc8ede8651b26e66a8a0460da1ce5fa3eb5a73f996c5c7c",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        15,
+        4,
+        26,
+        3,
+        153,
+        150,
+        11,
+        45,
+        24
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "5f11ede8-37cb-56b4-bbd1-82e5ffd7e813",
+      "answer_digest": "12122ada1e549b5a0f2d3912a4133c09c212bbd0ea3c155fdd79c1bef160265f",
+      "points_digest": "47f1bee2a3b93b9cef1182092bbae6dea27ed4b4c0b0fcb650b94545c99e9883",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        49,
+        4,
+        15,
+        81,
+        12,
+        6,
+        48,
+        210,
+        224
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    },
+    {
+      "exam_subject_id": "92992db2-32e7-589f-9cdc-80ed6bc50edc",
+      "answer_digest": "23a721e015b4d44ee7938e89936c3a29dc9443c3aa1fc718b39f5bedebb1a395",
+      "points_digest": "59f833c343b6d7b143056eb41179e297f6a1a9e536c2c89a4eb171e89bdd4392",
+      "answer_table_render_reviewed_on": "2026-12-06",
+      "numeric_answers_22_to_30": [
+        2,
+        24,
+        10,
+        2,
+        118,
+        4,
+        12,
+        132,
+        15
+      ],
+      "review": "Rendered all 30 answer cells; independent extraction equality; private-use numeric glyphs checked directly against rendered official table."
+    }
+  ]
+}

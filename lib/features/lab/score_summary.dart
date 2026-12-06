@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../study/study_providers.dart';
+import '../../core/supabase/supabase_providers.dart';
+import 'mock_results_panel.dart';
 import '../study/scoring/scoring_models.dart';
 import '../study/scoring/scoring_pages.dart';
 
@@ -91,13 +93,25 @@ class ScoreOverviewPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final study = ref.watch(studyControllerProvider);
+    final auth = ref.watch(authStateProvider);
+    final owner = auth.value?.userId;
     return ShellPage(
       children: [
-        const SectionHeader('모의고사'),
-        const Text('이 기기에서 확인한 채점 결과예요. 원점수와 등급 기준을 함께 확인해 주세요.'),
-        if (!study.ready)
+        const SectionHeader('수능 LAB 성적 기록'),
+        if (auth.hasError) ...[
+          const Text('로그인 상태를 확인하지 못했어요.'),
+          TextButton(
+            onPressed: () => ref.invalidate(authStateProvider),
+            child: const Text('다시 시도'),
+          ),
+        ] else if (!study.ready || auth.isLoading)
           const LinearProgressIndicator()
+        else if (owner != null && study.signedInOwner != owner)
+          const LinearProgressIndicator()
+        else if (owner != null)
+          MockResultsPanel(key: ValueKey(owner), owner: owner, study: study)
         else ...[
+          const Text('로그인 전 결과는 이 기기에만 보관돼요.'),
           Text(mockScoreSummary(study.attempts)),
           ScoringHistory(study: study),
         ],
