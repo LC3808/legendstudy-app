@@ -499,7 +499,7 @@ Owner의 고3만 표시된다는 제보 후 운영 SELECT와 `ScoringRepository.
 
 ## 2026-12-06 고1·고2 포함 정답·등급 운영 연결
 
-**검증 신규494과목·12445문항 운영 연결 DONE / 최근3개년 전체 PARTIAL / 앱 배포0.** Owner가 고1·고2 포함 검증된 신규 정답·배점·등급의 운영 적용과 나머지 자료 보완을 명시 승인했다. 앞 절의 B/C/D 미승인·고1/2 공개0은 당시 이력이며 아래 적용 후 현재 상태가 아니다. 앱·배지·삭제ACK·Credit·소급 성적은 이번 승인 대상이 아니다.
+**최종: 채점932/932단위 연결, 신규740·18880문항 운영 검증. 등급E15·소수23개 앱연결·실기기QA는 PARTIAL.** 아래494개까지는 적용 중간 이력이며 마지막 최종 집계를 현재 기준으로 읽는다. Owner가 고1·고2 포함 검증된 신규 정답·배점·등급의 운영 적용과 나머지 자료 보완을 명시 승인했다. 앞 절의 B/C/D 미승인·고1/2 공개0은 당시 이력이며 아래 적용 후 현재 상태가 아니다. 앱·배지·삭제ACK·Credit·소급 성적은 이번 승인 대상이 아니다.
 
 소스 [98008040](https://github.com/LC3808/legendstudy-app/commit/9800804061191afff07ea0785858ef11f4b79d15) (`codex/app90-data-release-20261206`), [실제 공개 범위와 잔여 목록](https://github.com/LC3808/legendstudy-app/blob/9800804061191afff07ea0785858ef11f4b79d15/data/mock_expansion/app90_release_20261206/scoring_live_summary/coverage.json), [운영 Migration 14개·원문해시](https://github.com/LC3808/legendstudy-app/blob/9800804061191afff07ea0785858ef11f4b79d15/data/mock_expansion/app90_release_20261206/scoring_live_summary/migration_history.json). 후보 파일의 CANDIDATE 플래그는 적용 전 동결 근거이며 실제 적용은 별도 receipt/운영 history로 판정한다. 이미 적용된 SQL을 재실행하지 않는다.
 
@@ -551,3 +551,57 @@ MCP Migration 확인창은 Owner에게 표시되지 않았고 expired2회는 DB 
 B중지는 기존 `grade_policy_20261206/05_disable.sql`; 각 추가자료는 해당 `app90_answers_{batch}_20261206/05_withdraw_preserve.sql`와 `app90_cutoffs_{batch}_20261206/03_withdraw_preserve.sql`로 새 공개/정책만 중지한다. 기존·신규 이력 삭제/타입 다운캐스트 금지. seed의 중복 방지 때문에 그대로 재실행하지 않으며, 보존한 key/policy가 일치할 때 기존 publish/resume 절차로 복구한다. 신규 Registry는 같은 candidate의03_disable_preserve/04_resume_exact_rows로 새행만 중지·정확원문 대조 후 복구한다. 과거 성적 소급 F·배지 G/H·무료2·ACK 전환은 실행하지 않았다.
 
 보존질문7개: 원문/확인/정정 시각 분리, URL/SHA·원본/추출 이력 보존, 기존행 UPDATE/DELETE 금지, auth.uid 계정 격리, 학습 원점수와 파생등급 분리, 학생 개인정보 신규 수집0·기존 권한 유지, C예상값을 실제등급으로 취급하지 않음. 다음은 나머지 자료 연결·출처 불일치 해소·선택별 Registry 정확 매핑이며, 실제 수행 전까지 전 학년 전체 완료나 앱 출시 DONE으로 쓰지 않는다.
+
+
+### 전 학년 정답·배점 연결 최종 대조 — 12월6일 승인 후속
+
+**운영 채점 데이터 45시험·932/932단위 연결 DONE / 등급 완결·앱 출시 PARTIAL.** 위 494·686/932 수치는23:24 KST의 중간 기록이다. 최종 운영 사후 검증은 **2026-12-07 00:19:32 KST**이며 원문·적용 SQL·기존 ID를 유지했다. 새 source [88226aeb](https://github.com/LC3808/legendstudy-app/commit/88226aeb5dc46790363b1f79b7f8f90096ac746d), [최종 집계](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_release_20261206/scoring_live_summary/coverage.json), [19개 확장 Migration 원문 대조](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_release_20261206/scoring_live_summary/migration_history.json). 성적 A Migration은 별도 기존 기록이며19개에 중복 집계하지 않는다. **이미 적용된 SQL 재실행 금지.**
+
+|추가 적용 묶음|신규 채점단위|문항|등급|격리 검사|운영 ROLLBACK 사례|
+|---|---:|---:|---|---:|---:|
+|공통 Registry 선택25 재사용|25|900|C25|409|100|
+|기존시험 누락 과목97|97|2220|A1/C96|1497|388|
+|기존 계획 ID의 신규4시험84|84|2115|A17/C67|1302|336|
+|종로 정확 시험·선택 원점수25|25|900|C25|417|100|
+|경계 불완전15 원점수 연결|15|300|E15, 새 등급정책0|272|60|
+|이번 승인 누적|**740**|**18880**|**A165/C560/E15**|**11668**|**2960**|
+
+- 새740개는 **고1 72 /고2 194 /고3 474**. 기존192단위를 보존해932단위 전체에 정답·배점을 연결했다. A/C725개는 정확 key/version/학년/시행연도/선택/교육과정/만점 scope의 등급 정책을 운영 검증했다. E15는 원점수만 채점하며 **등급 산출 준비 중**이다. 기존192개 전체의 최신 등급근거까지 재검증했다는 뜻이 아니다. **932개 등급완료로 표현 금지.**
+- 기존 미등록4시험(2026년10월 고1·2·3,2026년시행 수능)은 원래 계획된 content/exam UUID를 재사용했다. 새 대학·과목 taxonomy 생성0. 기존 과목 master에 없는 항목은 NULL 계약을 유지했다. 중복 과목·시험0, 기존행 수정/삭제0. 공통 Registry 아래 선택별 key는 `(exam_subject_id,paper_variant)`로 구분한다.
+- EBS exact `irecord`·과목별 원점수 열을 두 HTML 파서로 대조해 C로 연결했다. 표준점수·백분위·작년컷은 제외했다. EBS의 confirmed 표기도 공식 실제등급A로 승격하지 않았다. EBS 경계가 비어 있던 선택25개는 **종로 같은 시행일·같은 선택과목의 전체1–8등급 원점수표**로 검증했다. 기관끼리 일부 경계를 혼합하거나 빈칸을 보간하지 않았다.
+- 신규176개 일반과목 및 공통/선택5개는 두 PDF 판독기와 전체 문항별 정답·배점을 대조했다. PDF 표 경계·글꼴 추출 예외는 실제 렌더로 해결했다. 2026년시행 수능 선택5개는 원문의 **홀수형**을 `paper_variant`에 보존했다. 원본 PDF 변경0. 신규 절대평가17개는 기존 공식 근거 및2027학년도 KICE Q&A30·31쪽을 확인했다.
+
+#### 등급이 남은15개 — 채점은 공개, 등급은 E
+
+Owner 기존 정책의 A→B→C→검증된D→E 순서를 적용한다. 아래15개는 원문에 빈 경계가 있고 동일 cohort의 승인된 검증D 모델도 없다. 공식 배점300개는 검증됐으므로 채점 자체를 막지 않는다. **새 숫자등급정책을 생성하지 않고** 기존 `list_own_mock_results`의 E/unavailable 경로를 사용한다. 해결 조건은 같은 시험의 완전한 검증 원점수표 또는 기존 정책의 독립 검증을 통과한 D모델이다. 근거 없이9등급이나 이전 연도 수치를 대입하지 않는다.
+
+|시험·과목|기존/계획 Registry ID|남은 정확 근거|
+|---|---|---|
+|2024-10 고2 수산·해운 산업 기초|`ca13b993-2ea8-56a1-84ff-c9d3555e2e49`|7등급 원점수 경계 없음|
+|2024-10 고3 수산·해운 산업 기초|`39623d27-681d-59f5-82e8-cf17b83d8242`|7등급 원점수 경계 없음|
+|2024-09 고3 공업 일반|`ed9ec669-b3af-574f-97a3-3f60e51fd348`|8등급 원점수 경계 없음|
+|2024-09 고3 수산·해운 산업 기초|`09597024-9c3b-5d5e-8657-a9072eca0eb5`|5등급 원점수 경계 없음|
+|2025-11 고3 수산·해운 산업 기초|`17127cb3-a651-5693-825b-b891771c4d15`|2,8등급 원점수 경계 없음|
+|2026-10 고3 세계사|`7fc57cb0-befb-5596-b2e5-1997d025dbd4`|2등급 원점수 경계 없음|
+|2026-10 고3 정치와 법|`80fae0b4-40a5-54c1-81d0-a91fc5472b3b`|7등급 원점수 경계 없음|
+|2026-10 고3 물리학Ⅱ|`c68e50df-8198-52cc-b7fb-5e260fba5192`|7등급 원점수 경계 없음|
+|2026-10 고3 지구과학Ⅱ|`7932b4f4-f688-5159-84c9-e93ffa57d48c`|7등급 원점수 경계 없음|
+|2026-10 고3 농업 기초 기술|`45a45cae-ab53-56db-b742-48301053dfa1`|7등급 원점수 경계 없음|
+|2026-10 고3 공업 일반|`4f23b1a2-fd07-587a-9625-21926e68f9de`|2등급 원점수 경계 없음|
+|2026-10 고3 상업 경제|`2d843090-eb0b-5e77-af89-4a8f143b599d`|2등급 원점수 경계 없음|
+|2025-10 고3 지구과학2|`774feea3-93d2-596f-990d-43a58168f497`|7등급 원점수 경계 없음|
+|2024-10 고2 세계지리|`fd249f23-ac0c-5bbf-9e00-f83daf57845f`|8등급 원점수 경계 없음|
+|2025-10 고2 물리학1|`fd93adc8-a62b-50d2-833f-71d5ba7a7a82`|8등급 원점수 경계 없음|
+
+[15개 원문·빈 경계·해결 조건](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_cutoffs_20261206/gradepending15_unavailable.json), [두 파서 및 추가 출처 조사 증거](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_cutoffs_20261206/source_audit_final/). E 예외는 별도 manifest의 정확15개 key에만 허용하며 다른 키·중복·비E·완전근거를 예외로 주는 경우4개 모두 차단 검증했다. 운영 RPC/스키마를 추가해 우회하지 않았다.
+
+#### 운영 보존·실제 앱 조회 범위
+
+- 각 새 batch 적용 전후 **10그룹**(기존 행,함수/ACL,RLS,정책,출처,시험,과목,자료,기존등급정책 등)의 digest 동일. 기존 키443·문항11170·성적31·답안925·snapshot1·원점수참조3486 유지. 신규4시험84·기존97·추가25·E15는 기존 함수/권한 변경0. 검증 실패에 의한 운영 원복0; 격리 중 발생한 fixture 누락은 운영 적용 전에 수정·재검증했다.
+- 정상·오답·빈답·부분답 **2960사례**는 실제 운영 RPC에 기존 검수 계정의 transaction-local authenticated 역할로 제출/목록/상세/멱등성/계정격리를 확인했다. **전부 ROLLBACK, 테스트행0**. E15의60사례는 원점수·등급NULL·E근거를 검증했다. 실제 JWT 로그인이나 기기 조작 PASS로 확대하지 않는다.
+- 공개 REST를1000행 제한 너머까지 페이지 조회했다. 전역 기존 view **1160키**, v3 **1183키**(전체연도·여러형 포함). Native와 동일한 metadata join1118과목도 모두 조회 성공. 최근3년 기존view923형 중 **고1 58/고2 185/고3 680**, v3는946형이다. 932 canonical 단위와 전역키·시험지형 수를 혼용하지 않는다.
+- 신규 정수717개는 기존 앱 조회 계약으로 제공된다. **소수23개(고1 14/고2 9)는 QA `MOCK_DECIMAL_SCORING=false`로 숨김 유지**. 소수채점은 별도 승인 활성빌드가 필요하고 이번에는 APP 코드/빌드/설치/배포/APP89 변경0. 따라서 서버932연결을 현재 설치본의 전과목 사용완료로 보고하지 않는다.
+- 관련 Flutter4파일 **89 PASS**, scoped Analyze PASS. 격리11668·E manifest 부정사례4 PASS. 기존86개 정답SQL6파일·등급SQL4파일 byte-identical. 전체Flutter2761/9SKIP·빌드는 이전 결과이며 이번 재실행 아님. 확대 후 실기기·로그인 E2E **NOT_TESTED**. 성적A의 기존 iPhone 재실행 OWNER_CONFIRMED는 보존한다.
+- 각 migration history 원문 MD5와 파일 일치19개. [최종 검사](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_release_20261206/scoring_live_summary/final_checks.json), [Native 실제 조회](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_release_20261206/scoring_live_summary/native_metadata_query.json). 각 batch receipt의 적용 전/후·정확 SQL·runtime rollback을 보존했다. B/정답/정책/Registry의 비파괴 withdraw/resume은 기존 절차를 사용하며 원본 이력 삭제0. E15는 정책이 없으므로 정책 원복SQL 대상이 아니다.
+
+남은 일: **등급E15 근거 보완, 소수23개 별도 출시 연결, 확대 후 iOS/Android 실기기 QA**. 이전 배지·무료2·ACK 승인 범위는 그대로이며 이번에 지급·Provider·타운영배포0. 실제 원점수와 파생등급 분리, 기존 계정/성적·출처·이력 보존이라는 seven preservation review는 유지한다. 전체 사용자 성적 소급은 실행하지 않았다.
