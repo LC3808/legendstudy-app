@@ -21,6 +21,7 @@ void main() {
     'g3repair',
     'scope14',
     'choice10',
+    'foreign63',
   ]) {
     test('existing native history consumes $batch SQL results', () async {
       final fixture = jsonDecode(

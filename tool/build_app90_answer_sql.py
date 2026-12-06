@@ -5,10 +5,10 @@ import json,hashlib,uuid,re,argparse
 R=Path(__file__).resolve().parents[1];D=R/'data/mock_expansion/app90_answers_20261206';O=R/'supabase/candidates/app90_answers_20261206'
 def q(x):return "'"+str(x).replace("'","''")+"'"
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'https://legendstudy.com/scoring/three-year-v1/'+x))
-def build(input_file=None, output=None, exclude_baseline=None):
+def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot=None):
  global O
  if output:O=R/output
- raw=(R/input_file if input_file else D/'verified_publish_subset.json').read_bytes();papers=json.loads(raw)['papers'];snapshot=json.loads((R/'data/mock_expansion/three_year_20261206/registry_snapshot.json').read_text())['exams'];occ={s['id']:(e,s)for e in snapshot for s in e['subjects']};old={p['exam_subject_id']:p for p in json.loads((R/'data/mock_expansion/three_year_20261206/verified_math_packages.json').read_text())['papers']}
+ raw=(R/input_file if input_file else D/'verified_publish_subset.json').read_bytes();papers=json.loads(raw)['papers'];snapshot=json.loads((Path(registry_snapshot) if registry_snapshot else R/'data/mock_expansion/three_year_20261206/registry_snapshot.json').read_text())['exams'];occ={s['id']:(e,s)for e in snapshot for s in e['subjects']};old={p['exam_subject_id']:p for p in json.loads((R/'data/mock_expansion/three_year_20261206/verified_math_packages.json').read_text())['papers']}
  n=len(papers);assert n>0 and len({p['answer_key_version_id']for p in papers})==n and len({p['exam_subject_id']for p in papers})==n
  if exclude_baseline:
   prior=json.loads((R/exclude_baseline).read_text())['papers'];assert not {p['exam_subject_id']for p in prior}.intersection(p['exam_subject_id']for p in papers),'FOLLOWUP_OVERLAPS_BASELINE'
@@ -27,7 +27,7 @@ def build(input_file=None, output=None, exclude_baseline=None):
    assert t['source']['sha256']==p['points_evidence']['sha256']
    assert all(a['number']==b['number'] and a['accepted_answers']==[b['answer']] and not a['all_credit'] and Decimal(a['points'])==Decimal(b['points']) for a,b in zip(p['questions'],t['questions']))
   e,s=occ[p['exam_subject_id']];assert e['id']==p['exam_id']and e['year']==p['year']and e['month']==p['month']and e['grade']==p['grade']and s['subject_id']==p['subject_id']and not s['keys']
-  assert p['exam_type']==e['type'] and p['exam_type'] in ('national_mock','evaluation_mock')
+  assert p['exam_type']==e['type'] and p['exam_type'] in ('national_mock','evaluation_mock','csat')
   variant=p['paper_variant']
   if variant!='공통':
    labels={'언어와 매체':'국어(언매)','화법과 작문':'국어(화작)','기하':'수학(기하)','미적분':'수학(미적)','확률과 통계':'수학(확통)'}
@@ -78,4 +78,4 @@ def build(input_file=None, output=None, exclude_baseline=None):
  (O/'policy_publication_guard.txt').write_text(policy_guard+'\n')
  print('Prepared',len(keys),'keys',len(questions),'questions')
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--input');parser.add_argument('--output');parser.add_argument('--exclude-baseline',help='Independent follow-up must be disjoint from this preserved published batch');args=parser.parse_args();build(args.input,args.output,args.exclude_baseline)
+ parser=argparse.ArgumentParser();parser.add_argument('--input');parser.add_argument('--output');parser.add_argument('--exclude-baseline',help='Independent follow-up must be disjoint from this preserved published batch');parser.add_argument('--registry-snapshot');args=parser.parse_args();build(args.input,args.output,args.exclude_baseline,args.registry_snapshot)

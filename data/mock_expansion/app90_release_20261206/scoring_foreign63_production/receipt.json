@@ -1,0 +1,41 @@
+{
+  "status": "PRODUCTION_APPLIED_VERIFIED",
+  "date_kst": "2026-12-06",
+  "project_id": "stlhijzpjfgwwdgunlsd",
+  "new_keys": 63,
+  "questions": 1890,
+  "by_grade": {
+    "3": 63
+  },
+  "integer_keys": 63,
+  "decimal_keys": 0,
+  "grade_tiers": {
+    "A": 63
+  },
+  "preserved": [
+    "rls",
+    "rows",
+    "exams",
+    "policies",
+    "functions",
+    "resources",
+    "checked_at",
+    "source_posts",
+    "content_items",
+    "exam_subjects",
+    "mock_grade_policies"
+  ],
+  "isolated_assertions_pass": 986,
+  "production_rolled_back_cases": 252,
+  "test_mutations_committed": 0,
+  "app_deployment": false,
+  "device_qa": "NOT_TESTED",
+  "provider_calls": 0,
+  "registry_inserted": {
+    "source_posts": 7,
+    "exam_subjects": 63,
+    "resources": 126,
+    "exams": 0,
+    "taxonomy": 0
+  }
+}

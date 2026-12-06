@@ -1,15 +1,15 @@
 {
-  "date_kst": "2026-12-06",
-  "sdk": "existing flutter-3.47",
-  "tests": [
+  "status": "PASS",
+  "tests_passed": 84,
+  "sdk": "Flutter3.47 / Dart3.13.3",
+  "test_files": [
     "app90_data_connection_contract_test.dart",
     "mock_result_history_test.dart",
     "mock_scoring_test.dart",
     "practice_grade_test.dart"
   ],
-  "passed": 83,
-  "scope": "Existing Flutter repository and models consume SQL-produced fixtures; no live JWT or device",
-  "analyze": "PASS targeted new test file",
-  "app_deployed": false,
-  "initial_path_sdk": "Default flutter was outdated Dart3.8; dependency resolution stopped before tests; rerun on project SDK succeeded"
+  "targeted_analyze": "PASS",
+  "device_qa": "NOT_TESTED",
+  "app_build_or_deployment": false,
+  "whole_flutter_suite": "NOT_RERUN_FOR_DATA_EXPANSION"
 }

@@ -6,7 +6,10 @@ R=Path(__file__).resolve().parents[1];O=R/os.environ.get('APP90_ANSWER_PACKAGE',
 def q(x):return "'"+str(x).replace("'","''")+"'"
 def lit(x):return q(json.dumps(x,separators=(',',':')))+'::jsonb'
 def main():
- payload=json.loads((O/'payload.json').read_text());papers=json.loads((R/os.environ.get('APP90_ANSWER_INPUT','data/mock_expansion/app90_answers_20261206/verified_publish_subset.json')).read_text())['papers'];registry={e['id']:e for e in json.loads((R/'data/mock_expansion/three_year_20261206/registry_snapshot.json').read_text())['exams']};checks=[];env={k:v for k,v in os.environ.items()if not k.startswith('PG')};env['LC_ALL']='C'
+ payload=json.loads((O/'payload.json').read_text());papers=json.loads((R/os.environ.get('APP90_ANSWER_INPUT','data/mock_expansion/app90_answers_20261206/verified_publish_subset.json')).read_text())['papers'];registry={e['id']:e for e in json.loads((R/os.environ.get('APP90_REGISTRY_SNAPSHOT','data/mock_expansion/three_year_20261206/registry_snapshot.json')).read_text())['exams']};checks=[];env={k:v for k,v in os.environ.items()if not k.startswith('PG')};env['LC_ALL']='C'
+ registry_package=Path(os.environ['APP90_REGISTRY_PACKAGE']) if os.environ.get('APP90_REGISTRY_PACKAGE') else None
+ registry_payload=json.loads((registry_package/'payload.json').read_text()) if registry_package else None
+ planned_subjects={x['id'] for x in registry_payload['exam_subjects']} if registry_package else set()
  n=len(papers);qn=sum(p['question_count']for p in papers);integer_n=sum(k['scoring_version']=='mixed-v2'for k in payload['keys'])
  assert n==len(payload['keys'])and qn==len(payload['questions'])
  def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'app90-answer-test:'+x))
@@ -37,7 +40,7 @@ def main():
      sql(f"insert into subjects(id,code,name,taxonomy_version,is_active)values('{sub}',{q(s['code'])},{q(s['label'])},'replay',true);");seen_s.add(sub)
     if cid not in seen_e:
      sql(f"insert into content_items(id,source_post_id,source_content_key,slug,content_type,title,source_url,is_active)values('{cid}','{src}','{cid}','{cid}','exam',{q(e['title'])},{q(e['url'])},true);insert into exams(content_item_id,year,exam_month,grade_level,exam_type)values('{cid}',{e['year']},{e['month']},{e['grade']},{q(e['type'])});");seen_e.add(cid)
-    sql(f"insert into exam_subjects(id,content_item_id,source_subject_key,raw_subject_label,subject_id,taxonomy_version,mapping_status,verified_at,is_active)values('{sid}','{cid}','{sid}',{q(s['label'])},{q(sub) if sub is not None else 'null'},{q('replay') if sub is not None else 'null'},{q('verified') if sub is not None else q('unmapped')},{'now()' if sub is not None else 'null'},true);")
+    if sid not in planned_subjects:sql(f"insert into exam_subjects(id,content_item_id,source_subject_key,raw_subject_label,subject_id,taxonomy_version,mapping_status,verified_at,is_active)values('{sid}','{cid}','{sid}',{q(s['label'])},{q(sub) if sub is not None else 'null'},{q('replay') if sub is not None else 'null'},{q('verified') if sub is not None else q('unmapped')},{'now()' if sub is not None else 'null'},true);")
    # An existing unrelated published key and real-shaped attempt predate all new installation.
    oldkey=uid('old-key');oldsub=uid('old-sub');cid=papers[0]['exam_id'];sql(f"insert into exam_subjects(id,content_item_id,source_subject_key,raw_subject_label,is_active)values('{oldsub}','{cid}','old','Preserved',true);insert into answer_key_versions(id,exam_subject_id,content_item_id,paper_variant,version,question_count,max_score,source_name,source_url,source_digest,fetched_at,scoring_version,verification_status)values('{oldkey}','{oldsub}','{cid}','공통',1,1,100,'Preserved','https://example.invalid/old',repeat('1',64),now(),'mixed-v2','READY');insert into exam_questions(answer_key_version_id,question_number,answer_type,accepted_answers,all_credit,points,question_id)values('{oldkey}',1,'multiple_choice',array[1]::smallint[],false,100,gen_random_uuid());update answer_key_versions set is_current=true,status='published',verified_at=now()where id='{oldkey}';")
    oldattempt=uid('old-attempt');sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select submit_mock_attempt('{oldattempt}',null,'{oldkey}',null,'mixed-v2','[{{\"question_number\":1,\"choice\":1}}]');")
@@ -45,6 +48,30 @@ def main():
    candidate=(O/'01_seed_draft.sql').read_text();sql(candidate,'APP90_NUMERIC_MIGRATION_REQUIRED');check('numeric migration prerequisite blocks atomic install')
    A=R/'supabase/candidates/mock_results_20261206';B=R/'supabase/candidates/grade_policy_20261206'
    for file in [A/'01_install.sql',A/'05_resume.sql',B/'01_grade_policy.sql',B/'02_decimal_scoring.sql']:sql(file.read_text())
+   if os.environ.get('APP90_FULL_MIGRATION'):
+    full=Path(os.environ['APP90_FULL_MIGRATION']).read_text()
+    assert full.rstrip().endswith('commit;')
+    enable=(B/'06_enable_after_approval.sql').read_text().replace('begin;','').replace('commit;','')
+    full=full.replace('begin;','begin;'+enable,1)
+    full=full.rstrip()[:-len('commit;')]+"select count(*) from public.mock_exam_scoring_availability_v3 where availability='scoring_available';rollback;"
+    full_result=sql(full)
+    check('exact production transaction installs all keys then rolls back',full_result.splitlines()[-1]==str(n+1))
+    check('exact transaction rollback leaves no new subjects',sql("select count(*)from exam_subjects where id in("+','.join(q(x)+'::uuid' for x in planned_subjects)+");")=='0')
+   if registry_package:
+    before_registry=fp()
+    tables=['source_posts','content_items','exams','exam_subjects','resources']
+    def registry_fp(table,exclude=False):
+     ids=[r['id'] for r in registry_payload.get(table,[])]
+     where=' where id not in('+','.join(q(x)+'::uuid' for x in ids)+')' if exclude and ids else ''
+     return sql("select md5(string_agg(to_jsonb(t)::text,'|'order by to_jsonb(t)::text))from public."+table+' t'+where)
+    registry_before={t:registry_fp(t) for t in tables}
+    sql((registry_package/'00_preflight.sql').read_text())
+    sql((registry_package/'01_insert_exact_subjects.sql').read_text())
+    sql((registry_package/'02_validate.sql').read_text())
+    check('exact new subjects and PDFs inserted; existing rows preserved',registry_before=={t:registry_fp(t,True) for t in tables})
+    check('registry insert preserves all functions ACL and RLS',before_registry==fp())
+    sql((registry_package/'01_insert_exact_subjects.sql').read_text(),'APP90_SUBJECT_DUPLICATE')
+    check('registry duplicate reapply blocked atomically')
    before=fp();sql((O/'00_preflight.sql').read_text());sql(f"update exams set exam_month=12 where content_item_id='{papers[0]['exam_id']}';");sql(candidate,'APP90_REGISTRY_CHANGED');check('Registry semantic mismatch blocked');sql(f"update exams set exam_month={papers[0]['month']} where content_item_id='{papers[0]['exam_id']}';")
    sql(candidate);sql((O/'02_verify_draft.sql').read_text());check(f'{n} draft keys and {qn} questions exact payload')
    check('no new keys exposed before grade connection',sql('set role anon;select count(*)from mock_exam_scoring_availability_v3 where availability=\'scoring_available\';')=='1')
@@ -79,6 +106,15 @@ def main():
    sql((O/'05_withdraw_preserve.sql').read_text());check(f'withdraw {n} without hiding existing key',sql(f"set role anon;select count(*)from mock_exam_scoring_availability_v3 where availability='scoring_available';")=='1');check('withdraw preserves attempts',digest==sql("select md5(string_agg(to_jsonb(a)::text,'|'order by id))from mock_exam_attempts a;"));check('withdraw preserves saved result snapshots',snaps==sql("select md5(string_agg(to_jsonb(a)::text,'|'order by attempt_id))from mock_exam_result_snapshots a;"));check('withdraw preserves question rows',sql(f"select count(*)from exam_questions where answer_key_version_id in({ids});")==str(qn))
    p=papers[0];answers=[dict(question_number=i+1,choice=(None if x['all_credit'] else x['accepted_answers'][0]))for i,x in enumerate(p['questions'])];aid=uid(p['answer_key_version_id']+'perfect');check('historical retry survives withdrawal',json.loads(sql(submit(p,aid,answers)))['raw_score']==int(p['max_score']))
    sql(submit(p,uid('withdrawn-new'),answers),'KEY_UNAVAILABLE');check('new submission blocked after withdrawal')
+   if registry_package:
+    old_registry={t:registry_fp(t,True) for t in tables}
+    sql((registry_package/'03_disable_preserve.sql').read_text())
+    check('registry stop preserves existing rows',old_registry=={t:registry_fp(t,True) for t in tables})
+    check('registry stop disables only new subjects',sql("select count(*)from exam_subjects where is_active and id in("+','.join(q(x)+'::uuid' for x in planned_subjects)+");")=='0')
+    sql((registry_package/'04_resume_exact_rows.sql').read_text());sql((registry_package/'02_validate.sql').read_text())
+    check('registry resume retains exact rows and IDs',old_registry=={t:registry_fp(t,True) for t in tables})
+    sql((O/'03_publish_after_grade_approval.sql').read_text())
+    check('full resume preserves historical scores',digest==sql("select md5(string_agg(to_jsonb(a)::text,'|'order by id))from mock_exam_attempts a;") and snaps==sql("select md5(string_agg(to_jsonb(a)::text,'|'order by attempt_id))from mock_exam_result_snapshots a;"))
    (O/('isolated_integrated_results.json'if os.environ.get('APP90_GRADE_KEYS_TEST')=='1'else'isolated_results.json')).write_text(json.dumps(dict(status='PASS',checks_passed=len(checks),checks=checks,papers=n,questions=qn,environment='Disposable PG17 unix socket; TCP disabled',production_changes=0,grade_policy_binding=f'INTEGRATED_REAL_{n}_POLICIES'if os.environ.get('APP90_GRADE_KEYS_TEST')=='1'else'NOT_TESTED_SEPARATE_PACKAGE',not_tested=['production application','authenticated live student submit','physical devices','later official corrections']),ensure_ascii=False,indent=2)+'\n');print('PASS',len(checks))
   finally:run([PG/'pg_ctl','-D',db,'-m','immediate','-w','stop'])
 if __name__=='__main__':main()

@@ -1,0 +1,10 @@
+{
+  "count": 63,
+  "questions": 1890,
+  "printed_point_checks": 540,
+  "image_only_question_headers_verified": 63,
+  "point_conflicts": 0,
+  "answer_two_readers_match": 63,
+  "registry_changes": "7 sources +63 exact existing-exam subjects +126 PDF links; no existing IDs changed; NOT_APPLIED until receipt",
+  "grade_rule_source": "Annual KICE explicit division rules; result-statistics blanks/minima not substituted"
+}
