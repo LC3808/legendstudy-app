@@ -1,0 +1,293 @@
+{
+  "rows": [
+    {
+      "file": "1702_3.png",
+      "source_sha256": "995aaa8f8b337c7896b55db851f28e41926e074d29fe44997b283452c3f08f99",
+      "lower_bounds": [
+        44,
+        37,
+        29,
+        23,
+        16,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_4.png",
+      "source_sha256": "4a18798b333163ec0c783973259f70597e04957ed4a6fd859b9d317004d502f1",
+      "lower_bounds": [
+        41,
+        33,
+        25,
+        19,
+        14,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_5.png",
+      "source_sha256": "457d3e8aff42a23d0893874ba80906717710f9daaf8a1799d665234447135e58",
+      "lower_bounds": [
+        38,
+        30,
+        23,
+        18,
+        14,
+        11,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_6.png",
+      "source_sha256": "e3ae459d9b705989e93e6450408222feeec233f8c43e4b6b2bb7f6631f38cdfa",
+      "lower_bounds": [
+        48,
+        42,
+        32,
+        22,
+        15,
+        10,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_7.png",
+      "source_sha256": "8d2888d167d2a77ed68e0c4695f11d8b5e60bbd08dc102713f2ae34b31d3122b",
+      "lower_bounds": [
+        45,
+        39,
+        33,
+        27,
+        20,
+        15,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_8.png",
+      "source_sha256": "b059855b15029577a48731186cf72eea220d69b9cb131630e66cc7431324fd99",
+      "lower_bounds": [
+        44,
+        33,
+        25,
+        17,
+        13,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_9.png",
+      "source_sha256": "f913cfc484ced31e3e7c064f6a22b3fe0963a3f5dabdeb33037b0d012cac6a8c",
+      "lower_bounds": [
+        44,
+        38,
+        28,
+        20,
+        14,
+        10,
+        7,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_10.png",
+      "source_sha256": "3a358f7b1e7a1a38b69f58f9cfa8dbb0febcbb5be7c84b1494b8e33c48163516",
+      "lower_bounds": [
+        43,
+        35,
+        27,
+        20,
+        13,
+        9,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_11.png",
+      "source_sha256": "79d0655f745143ff94c9d7989ddedd50b67829fdd729d377a0fa0d9e5f15ceda",
+      "lower_bounds": [
+        44,
+        37,
+        29,
+        23,
+        17,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_12.png",
+      "source_sha256": "288e4f2bbfd5a25ab71e7d2abe8bb5b25a3cbf5ab353b1fcf53eb9e67c9c4d6b",
+      "lower_bounds": [
+        44,
+        35,
+        28,
+        21,
+        15,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_13.png",
+      "source_sha256": "f22b49e146cdf1be25601f4e7ad96c7a519d7e560d5a4c94f8c0ff834a8370a6",
+      "lower_bounds": [
+        43,
+        36,
+        26,
+        17,
+        13,
+        9,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_14.png",
+      "source_sha256": "430ea55fc510cfd34a83e33ec9f3f3c4c2ada1746f69b138dd373386df2fe7a1",
+      "lower_bounds": [
+        43,
+        37,
+        29,
+        21,
+        14,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1702_15.png",
+      "source_sha256": "5a4c39860652d0420b46202e37d5d0b24a6aed2988e8c1768b4e7f91655d4d75",
+      "lower_bounds": [
+        44,
+        38,
+        32,
+        25,
+        18,
+        14,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1703_3.png",
+      "source_sha256": "93745c0604b93117ffcd4ae49d961499ddcf4a9edafe88393a7fcda853de837e",
+      "lower_bounds": [
+        41.5,
+        35.5,
+        30.5,
+        24.5,
+        19,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1703_4.png",
+      "source_sha256": "1bf9b9bd00945ffe7d795959cd61314f583a172cf41be172dcc1c16b12d26b0c",
+      "lower_bounds": [
+        42,
+        35.5,
+        29.5,
+        23,
+        15.5,
+        11.5,
+        9.5,
+        6.5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1704_3.png",
+      "source_sha256": "633bed57b8342848b29b2bb8b922b60471dd841f3f8f3a2197654c443c304db2",
+      "lower_bounds": [
+        46,
+        42.5,
+        37,
+        31.5,
+        26,
+        19.5,
+        13,
+        9.5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    },
+    {
+      "file": "1704_4.png",
+      "source_sha256": "2652c891a3989476aa34a73cc08cd07a7971aa84b5e1f522a26b6fdca57f9204",
+      "lower_bounds": [
+        43,
+        37.5,
+        31,
+        23.5,
+        18.5,
+        14,
+        10,
+        7.5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact current-exam raw-score column only; excludes standard-score column. Tier C reference, not official actual grade."
+    }
+  ]
+}

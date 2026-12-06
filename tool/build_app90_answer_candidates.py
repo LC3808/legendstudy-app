@@ -31,7 +31,13 @@ def constraints():
   out[(2024,6,g)]={'url':'https://nunggok-h.goegy.kr/nunggok-h/na/ntt/selectNttInfo.do?bbsId=1948&mi=4464&nttSn=1040225','sha256':digest(h),'cache_file':h.name,'section':f'{g}학년 시간·배점 표','table_text':ts[g-1],'source_visual_review':'HTML_TABLE_PARSED'}
  return out
 
+def normalize_point_marks(text):
+ # HWP equation-font digit 3, visually verified in July 2026 chemistry II Q5.
+ # Restrict normalization to a bracketed point label; never rewrite question math.
+ return re.sub(r"(\[\s*)\ue036(\s*점\s*\])", r"\g<1>3\g<2>", text)
+
 def marked(text,count):
+ text=normalize_point_marks(text)
  text=re.sub(r'(?m)^(\s*\d{1,2}\.)(20\d\d)',r'\1 \2',text)
  raw_starts=list(re.finditer(r'(?m)^\s*(\d{1,2})\.(?!\d)\s*',text));starts=[];pts={}
  for m in raw_starts:
@@ -107,7 +113,7 @@ def build():
    assert matching,'PRINTED_POINTS_INDEPENDENT_READERS_DISAGREE'
    other=matching[0]
    for t in (text,other):
-    allmarks=[Decimal(x) for x in re.findall(r'\[\s*(\d+(?:\.\d+)?)\s*점\s*\]',t)]
+    allmarks=[Decimal(x) for x in re.findall(r'\[\s*(\d+(?:\.\d+)?)\s*점\s*\]',normalize_point_marks(t))]
     assert sorted(allmarks)==sorted(pts.values()),'UNASSIGNED_PRINTED_POINT'
    assert all(v in domain for v in pts.values()),'POINT_OUTSIDE_EXACT_OFFICIAL_DOMAIN'
    missing=sorted(set(range(1,count+1))-set(pts));residual=total-sum(pts.values());low=len(missing)*min(domain);high=len(missing)*max(domain)

@@ -1,0 +1,429 @@
+{
+  "pages": [
+    {
+      "url": "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1036&q_currPage=1&q_rowPerPage=20",
+      "sha256": "b5ef4c16ab13c87a5e7c8f8f0629c70a8fd64619ef7b065f6a44ed9686265629",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1036&q_currPage=2&q_rowPerPage=20",
+      "sha256": "2b735d5a1467c31dda57609ac881f94bc64bf8c865fcb32d38539325c23d0f63",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1036&q_currPage=3&q_rowPerPage=20",
+      "sha256": "18798225ae9361ca5a3a6ddd065eb729ee2efc205030a711a31a0767b4cd3e36",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1036&q_currPage=4&q_rowPerPage=20",
+      "sha256": "bc34a34a6789e7d2b88ecdc287e6d0ee4e6dd075acfccf6bb0d8a18ab1ed07d2",
+      "checked_on": "2026-12-06"
+    }
+  ],
+  "rows": [
+    {
+      "fields": [
+        "1572",
+        "고등학교",
+        "2026",
+        "1,2,3",
+        "10",
+        "2026년 10월 고1,2,3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2291840&q_fileId=28be9cb2-38c6-41dd-be74-af61c7ca7b8a"
+      ]
+    },
+    {
+      "fields": [
+        "1571",
+        "고등학교",
+        "2026",
+        "3",
+        "10",
+        "2026년 10월 고3 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2289554&q_fileId=aa152bc2-7f24-4c02-8dff-526c3bda9e2c"
+      ]
+    },
+    {
+      "fields": [
+        "1570",
+        "고등학교",
+        "2026",
+        "2",
+        "10",
+        "2026년 10월 고2 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2289555&q_fileId=e5fe53b0-6c93-4e92-9657-6789002981cc"
+      ]
+    },
+    {
+      "fields": [
+        "1569",
+        "고등학교",
+        "2026",
+        "1",
+        "10",
+        "2026년 10월 고1 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2289552&q_fileId=a16edd3f-1da7-4dc6-976c-f1afce7ac8d8"
+      ]
+    },
+    {
+      "fields": [
+        "1568",
+        "고등학교",
+        "2026",
+        "2",
+        "9",
+        "2026년 9월 고2 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2286364&q_fileId=19245106-547e-43dd-a9c7-ee0e1d65e604"
+      ]
+    },
+    {
+      "fields": [
+        "1567",
+        "고등학교",
+        "2026",
+        "1",
+        "9",
+        "2026년 9월 고1 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2286363&q_fileId=7dd0cbf0-0695-4811-a48a-4a439aa75344"
+      ]
+    },
+    {
+      "fields": [
+        "1566",
+        "고등학교",
+        "2026",
+        "2",
+        "9",
+        "2026년 9월 고2 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2284241&q_fileId=d265a6ee-8e69-427e-ad55-0233e51b0fe9"
+      ]
+    },
+    {
+      "fields": [
+        "1565",
+        "고등학교",
+        "2026",
+        "1",
+        "9",
+        "2026년 9월 고1 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2284224&q_fileId=b3856a23-262e-4a51-b289-9b12d3473a6c"
+      ]
+    },
+    {
+      "fields": [
+        "1564",
+        "고등학교",
+        "2026",
+        "3",
+        "7",
+        "2026년 7월 고3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2276253&q_fileId=eb0315e4-53db-4c17-99e0-712e4baf621f"
+      ]
+    },
+    {
+      "fields": [
+        "1563",
+        "고등학교",
+        "2026",
+        "3",
+        "7",
+        "2026년 7월 고3 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2273316&q_fileId=7d65e3d8-3909-4fe7-a167-e1255b4dcec7"
+      ]
+    },
+    {
+      "fields": [
+        "1562",
+        "고등학교",
+        "2026",
+        "2",
+        "6",
+        "2026년 6월 고2 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2269237&q_fileId=a5e7c114-6e78-4af5-bcf6-d0f753357433"
+      ]
+    },
+    {
+      "fields": [
+        "1561",
+        "고등학교",
+        "2026",
+        "1",
+        "6",
+        "2026년 6월 고1 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2269236&q_fileId=fdd1377f-9b51-452c-a79d-3bd7942f6ccf"
+      ]
+    },
+    {
+      "fields": [
+        "1560",
+        "고등학교",
+        "2026",
+        "2",
+        "6",
+        "2026년 6월 고2 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2266083&q_fileId=6c0346ac-3cca-4d0f-931d-024fd5ffc886"
+      ]
+    },
+    {
+      "fields": [
+        "1559",
+        "고등학교",
+        "2026",
+        "1",
+        "6",
+        "2026년 6월 고1 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2266082&q_fileId=41583651-bb05-4821-8f9b-4d7239247592"
+      ]
+    },
+    {
+      "fields": [
+        "1558",
+        "고등학교",
+        "2026",
+        "3",
+        "5",
+        "2026년 5월 고3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2264254&q_fileId=30cb6425-1412-47bb-aa65-30eef9fe8794"
+      ]
+    },
+    {
+      "fields": [
+        "1557",
+        "고등학교",
+        "2026",
+        "3",
+        "5",
+        "2026년 5월 고3 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2262383&q_fileId=eeb2a548-679e-4911-b3c5-6c5e1c29862f"
+      ]
+    },
+    {
+      "fields": [
+        "1556",
+        "고등학교",
+        "2026",
+        "1,2,3",
+        "3",
+        "2026년 3월 고1,2,3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2259121&q_fileId=dca85d9a-7101-4892-ac1e-a03291d639f3"
+      ]
+    },
+    {
+      "fields": [
+        "1555",
+        "고등학교",
+        "2026",
+        "1",
+        "3",
+        "2026년 3월 고1 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2256681&q_fileId=a54743c5-d056-4088-99cf-950628955dfe"
+      ]
+    },
+    {
+      "fields": [
+        "1554",
+        "고등학교",
+        "2026",
+        "2",
+        "3",
+        "2026년 3월 고2 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2256680&q_fileId=62d9e0f0-e7c8-4c1f-bcc2-42b27c3f8fa9"
+      ]
+    },
+    {
+      "fields": [
+        "1553",
+        "고등학교",
+        "2026",
+        "3",
+        "3",
+        "2026년 3월 고3 전국연합학력평가 정답표 및 정답해설"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2256692&q_fileId=1033c7b9-9df1-4aa1-84be-7330f0e23b6c"
+      ]
+    },
+    {
+      "fields": [
+        "1552",
+        "고등학교",
+        "2026",
+        "1,2,3",
+        "",
+        "2026년 전국연합학력평가 시행일정, 출제범위"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2220643&q_fileId=c1cc5b89-4ad6-4e64-986e-3c5fcd5a25e5"
+      ]
+    },
+    {
+      "fields": [
+        "1551",
+        "고등학교",
+        "2025",
+        "1,2,3",
+        "10",
+        "2025년 10월 고1,2,3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2215160&q_fileId=b1c6422f-9034-4421-9a4d-cfe6740c0ff5"
+      ]
+    },
+    {
+      "fields": [
+        "1550",
+        "고등학교",
+        "2025",
+        "1,2",
+        "9",
+        "2025년 9월 고1,2 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2212427&q_fileId=07d3dabf-31b1-4858-867f-c51c272f4907"
+      ]
+    },
+    {
+      "fields": [
+        "1549",
+        "고등학교",
+        "2025",
+        "3",
+        "7",
+        "2025년 7월 고3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2204125&q_fileId=68f03f79-bfa1-43c7-97bd-3eb72597267d"
+      ]
+    },
+    {
+      "fields": [
+        "1548",
+        "고등학교",
+        "2025",
+        "1,2",
+        "6",
+        "2025년 6월 고1,2 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198727&q_fileId=8eeee79c-19b8-4f02-a80a-9abe38e87759"
+      ]
+    },
+    {
+      "fields": [
+        "1547",
+        "고등학교",
+        "2025",
+        "3",
+        "5",
+        "2025년 5월 고3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198726&q_fileId=393066e6-4ce0-4afd-a6f7-c63dfcddc503"
+      ]
+    },
+    {
+      "fields": [
+        "1546",
+        "고등학교",
+        "2025",
+        "1,2,3",
+        "3",
+        "2025년 3월 고1,2,3 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198725&q_fileId=823717e9-6509-4c10-9786-237c1a884d9a"
+      ]
+    },
+    {
+      "fields": [
+        "1545",
+        "고등학교",
+        "2025",
+        "1,2,3",
+        "",
+        "2025년 전국연합학력평가 시행일정, 출제범위"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198724&q_fileId=62735d87-f8bd-4cac-98f3-a3a9b53755bb"
+      ]
+    },
+    {
+      "fields": [
+        "1544",
+        "고등학교",
+        "2024",
+        "1,2,3",
+        "",
+        "2024년 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198721&q_fileId=a0c10f09-dc01-4776-9865-7cfa10939e0b"
+      ]
+    },
+    {
+      "fields": [
+        "1543",
+        "고등학교",
+        "2023",
+        "1,2,3",
+        "",
+        "2023년 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198720&q_fileId=ba0a81cb-68be-49b8-ac58-c1034f491ce8"
+      ]
+    },
+    {
+      "fields": [
+        "1542",
+        "고등학교",
+        "2022",
+        "1,2,3",
+        "",
+        "2022년 전국연합학력평가 통계자료, 성적분석자료"
+      ],
+      "links": [
+        "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198719&q_fileId=02536764-3a58-4e46-8f53-c673380d275f"
+      ]
+    }
+  ]
+}

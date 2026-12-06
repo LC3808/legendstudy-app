@@ -1,0 +1,667 @@
+{
+  "papers": [
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "1a11e271-7629-5fcf-867a-9a5b7fbc46f0",
+      "subject_id": "2710d864-2933-55d0-8bb0-67b02a2d95b8",
+      "year": 2026,
+      "month": 7,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "화학1",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [],
+          "all_credit": true,
+          "raw_answer": "공식 정정: 모두 정답",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        }
+      ],
+      "answer_evidence": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/go3/g_che1_hsj_2IES2C77_1.pdf",
+        "sha256": "e014ecdb435afdb38bab2418737f3fafbf413070aa3974f7686ff52ec9c212b7",
+        "cache_file": "answer-de7dbd2eeb10f8.pdf",
+        "bytes": 167950,
+        "file": "answer-de7dbd2eeb10f8.pdf",
+        "cache_root": "/private/tmp/app90-ebs-current",
+        "page": 1,
+        "table_bbox": [
+          63,
+          189,
+          207,
+          245
+        ]
+      },
+      "question_evidence": {
+        "title": "2026년 7월 고3_k 화학1 문제.pdf 0.61MB",
+        "file": "1708_26.pdf",
+        "url": "https://blog.kakaocdn.net/dna/EWuhC/dJMcafHu3gz/AAAAAAAAAAAAAAAAAAAAAJIb3MBBjTjhYGmr6_YJ20Gxl1nYwirty_NtMcLp_DV6/2026%EB%85%84%207%EC%9B%94%20%EA%B3%A03_k%20%ED%99%94%ED%95%991%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "cd79989d3325b60e311742ed789dbd99e061f6e12053c06b9e07ab9b0107eb13",
+        "bytes": 642673
+      },
+      "points_proof": {
+        "official_domain_source": {
+          "post_title": "2026학년도 7월 고3 전국연합학력평가 실시 요강",
+          "landing_url": "https://deokso-h.goegn.kr/deokso-h/na/ntt/selectNttInfo.do?bbsId=2102&mi=2132&nttSn=1391142",
+          "url": "https://deokso-h.goegn.kr/upload/deokso-h/na/bbs_2102/2026/06/BFF1FBB0-0310-76FE-CCFC-780D241BFD97.hwp",
+          "filename": "경기도교육청 중등교육과_[붙임1] 2026학년도 7월 고3 전국연합학력평가 실시요강_공지용.hwp",
+          "cache_file": "guide-1391142-957c269992.hwp",
+          "sha256": "492bfe88e39f3b743b8c3a7b5b40e44d4491b76f83e0cb6e1ccce504321c4999",
+          "text_file": "guide-1391142-957c269992.hwp.txt",
+          "section": "5. 시험 시간 및 영역별 문항수·배점",
+          "table_text": "시험 시간 및 영역별 문항 수 (세부 시간은 <별첨 1> 참조) \n氠瑢\n교시\n영역\n시험시간\n문항수\n문항\n유형\n배점\n비고\n문항\n전체\n1\n국어\n08:40∼10:00\n(80분)\n45\n5지선다형\n2,3\n100\n·공통+선택\n2\n수학\n10:30∼12:10\n(100분)\n30\n5지선다형\n(1∼15번, 23~28번)\n단답형\n(16~22번, 29~30번)\n2,3,4\n100\n·공통+선택\n3\n영어\n13:10∼14:20\n(70분)\n45\n5지선다형\n2,3\n100\n·듣기평가\n17개 포함\n4\n한국사\n(필수)\n14:50∼15:20\n(30분)\n20\n5지선다형\n2,3\n50\n탐구\n(사회, 과학)\n1선택: 15:35∼16:05\n  (30분)\n2선택: 16:07∼16:37\n  (30분)\n20\n(과목당)\n5지선다형\n2,3\n50\n(과목당)\n·최대2과목\n  선택\n慤桥慤桥慤桥",
+          "source_visual_review": "PENDING_HWP_RENDER",
+          "scope_note": "Exact exam, not an annual inferred policy."
+        },
+        "domain": [
+          "2",
+          "3"
+        ],
+        "printed_points": {
+          "2": "3",
+          "5": "3",
+          "10": "3",
+          "11": "3",
+          "12": "3",
+          "15": "3",
+          "16": "3",
+          "18": "3",
+          "19": "3",
+          "20": "3"
+        },
+        "unknown_question_numbers": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          17
+        ],
+        "residual": "20",
+        "minimum_possible_sum": "20",
+        "maximum_possible_sum": "30",
+        "unique_solution_count": 1,
+        "unknown_value": "2"
+      },
+      "technical_status": "TWO_READERS_AND_EXACT_DOMAIN_PROOF_PASS",
+      "parser_version": "app90-domain-v2",
+      "independent_reader_column_boundaries": [
+        426.5,
+        426.5,
+        426.5,
+        426.5
+      ],
+      "visual_review": {
+        "status": "PASS",
+        "reviewed_on": "2026-12-06",
+        "scope": "All 4 original problem pages and current EBS answer page inspected; Q5 PUA digit3 is printed 3; Chemistry I Q16 official all-credit correction read."
+      },
+      "final_correction_review": "CURRENT_PUBLISHER_CORRECTION_APPLIED",
+      "production_ready": false,
+      "answer_key_version_id": "626e57ca-f17b-5c1e-b9e7-6c661b0b8936",
+      "canonical_identity": "202607083:27171702",
+      "points_evidence": {
+        "title": "2026년 7월 고3_k 화학1 문제.pdf 0.61MB",
+        "file": "1708_26.pdf",
+        "url": "https://blog.kakaocdn.net/dna/EWuhC/dJMcafHu3gz/AAAAAAAAAAAAAAAAAAAAAJIb3MBBjTjhYGmr6_YJ20Gxl1nYwirty_NtMcLp_DV6/2026%EB%85%84%207%EC%9B%94%20%EA%B3%A03_k%20%ED%99%94%ED%95%991%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "cd79989d3325b60e311742ed789dbd99e061f6e12053c06b9e07ab9b0107eb13",
+        "bytes": 642673
+      },
+      "correction_notice_evidence": {
+        "ebs_subject_id": "27171702",
+        "ebs_exam_id": "202607083",
+        "title": "고3 7월 학평(인천) 화학Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/go3/g_che1_mun_4X9JR65S.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/mobile/h3_m_g_che1_ans_2HV4P279_2.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/go3/g_che1_hsj_2IES2C77_1.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=07&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=2",
+          "cache_file": "list-2026-07-g3-2.html",
+          "sha256": "a4d47f6b94277a4c4101534b856cb5401ac97a3377a994c77d478b13ef6c8a1f"
+        }
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "release_blocker": "Isolated validation and production preflight required.",
+      "official_correction": {
+        "status": "TWO_READERS_AND_VISUAL_PASS",
+        "source_sha256": "e014ecdb435afdb38bab2418737f3fafbf413070aa3974f7686ff52ec9c212b7",
+        "all_credit_question_numbers": [
+          16
+        ],
+        "official_text": "인천광역시교육청 정답 정정 안내에 따라 해당 문항은 모두 정답 처리되었음을 알려드립니다.",
+        "page": 1
+      }
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "75062f5b-ee0d-582b-80fb-68ab5aabfa14",
+      "subject_id": "19055543-21ed-5bc9-ba48-c5b05ad4695e",
+      "year": 2026,
+      "month": 7,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "화학2",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        }
+      ],
+      "answer_evidence": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/go3/g_che2_hsj_519U33AK.pdf",
+        "sha256": "e9038fb99500cb9f9a24865da5dbffc3450bda52ca7c2a311e3459c29eca2af6",
+        "cache_file": "answer-138f8edfeb4f9c.pdf",
+        "bytes": 173007,
+        "file": "answer-138f8edfeb4f9c.pdf",
+        "cache_root": "/private/tmp/app90-ebs-current",
+        "page": 1,
+        "table_bbox": [
+          89,
+          263,
+          292,
+          342
+        ]
+      },
+      "question_evidence": {
+        "title": "2026년 7월 고3_k 화학2 문제.pdf 0.67MB",
+        "file": "1708_28.pdf",
+        "url": "https://blog.kakaocdn.net/dna/pPuPQ/dJMcaae6drF/AAAAAAAAAAAAAAAAAAAAAHBva5m95L7F9PervNaLCVPo2s5DGhd0SZxLtq8z9rUB/2026%EB%85%84%207%EC%9B%94%20%EA%B3%A03_k%20%ED%99%94%ED%95%992%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "a7e043f9eb13c9855d751f05502afea93988c00a6efe4514b70b9d6ae1639cbc",
+        "bytes": 702936
+      },
+      "points_proof": {
+        "official_domain_source": {
+          "post_title": "2026학년도 7월 고3 전국연합학력평가 실시 요강",
+          "landing_url": "https://deokso-h.goegn.kr/deokso-h/na/ntt/selectNttInfo.do?bbsId=2102&mi=2132&nttSn=1391142",
+          "url": "https://deokso-h.goegn.kr/upload/deokso-h/na/bbs_2102/2026/06/BFF1FBB0-0310-76FE-CCFC-780D241BFD97.hwp",
+          "filename": "경기도교육청 중등교육과_[붙임1] 2026학년도 7월 고3 전국연합학력평가 실시요강_공지용.hwp",
+          "cache_file": "guide-1391142-957c269992.hwp",
+          "sha256": "492bfe88e39f3b743b8c3a7b5b40e44d4491b76f83e0cb6e1ccce504321c4999",
+          "text_file": "guide-1391142-957c269992.hwp.txt",
+          "section": "5. 시험 시간 및 영역별 문항수·배점",
+          "table_text": "시험 시간 및 영역별 문항 수 (세부 시간은 <별첨 1> 참조) \n氠瑢\n교시\n영역\n시험시간\n문항수\n문항\n유형\n배점\n비고\n문항\n전체\n1\n국어\n08:40∼10:00\n(80분)\n45\n5지선다형\n2,3\n100\n·공통+선택\n2\n수학\n10:30∼12:10\n(100분)\n30\n5지선다형\n(1∼15번, 23~28번)\n단답형\n(16~22번, 29~30번)\n2,3,4\n100\n·공통+선택\n3\n영어\n13:10∼14:20\n(70분)\n45\n5지선다형\n2,3\n100\n·듣기평가\n17개 포함\n4\n한국사\n(필수)\n14:50∼15:20\n(30분)\n20\n5지선다형\n2,3\n50\n탐구\n(사회, 과학)\n1선택: 15:35∼16:05\n  (30분)\n2선택: 16:07∼16:37\n  (30분)\n20\n(과목당)\n5지선다형\n2,3\n50\n(과목당)\n·최대2과목\n  선택\n慤桥慤桥慤桥",
+          "source_visual_review": "PENDING_HWP_RENDER",
+          "scope_note": "Exact exam, not an annual inferred policy."
+        },
+        "domain": [
+          "2",
+          "3"
+        ],
+        "printed_points": {
+          "5": "3",
+          "8": "3",
+          "10": "3",
+          "12": "3",
+          "13": "3",
+          "14": "3",
+          "16": "3",
+          "18": "3",
+          "19": "3",
+          "20": "3"
+        },
+        "unknown_question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          11,
+          15,
+          17
+        ],
+        "residual": "20",
+        "minimum_possible_sum": "20",
+        "maximum_possible_sum": "30",
+        "unique_solution_count": 1,
+        "unknown_value": "2"
+      },
+      "technical_status": "TWO_READERS_AND_EXACT_DOMAIN_PROOF_PASS",
+      "parser_version": "app90-domain-v2",
+      "independent_reader_column_boundaries": [
+        426.5,
+        426.5,
+        426.5,
+        426.5
+      ],
+      "visual_review": {
+        "status": "PASS",
+        "reviewed_on": "2026-12-06",
+        "scope": "All 4 original problem pages and current EBS answer page inspected; Q5 PUA digit3 is printed 3; Chemistry I Q16 official all-credit correction read."
+      },
+      "final_correction_review": "CURRENT_PUBLISHER_INDEX_CHECKED_NO_RELEVANT_NOTICE",
+      "production_ready": false,
+      "answer_key_version_id": "9ccb27f9-b63c-528e-8b3e-a1bd7631394a",
+      "canonical_identity": "202607083:27171703",
+      "points_evidence": {
+        "title": "2026년 7월 고3_k 화학2 문제.pdf 0.67MB",
+        "file": "1708_28.pdf",
+        "url": "https://blog.kakaocdn.net/dna/pPuPQ/dJMcaae6drF/AAAAAAAAAAAAAAAAAAAAAHBva5m95L7F9PervNaLCVPo2s5DGhd0SZxLtq8z9rUB/2026%EB%85%84%207%EC%9B%94%20%EA%B3%A03_k%20%ED%99%94%ED%95%992%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "a7e043f9eb13c9855d751f05502afea93988c00a6efe4514b70b9d6ae1639cbc",
+        "bytes": 702936
+      },
+      "correction_notice_evidence": {
+        "ebs_subject_id": "27171703",
+        "ebs_exam_id": "202607083",
+        "title": "고3 7월 학평(인천) 화학Ⅱ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/go3/g_che2_mun_LCFQY78Q.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/mobile/h3_m_g_che2_ans_CNM4A416.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260708/go3/g_che2_hsj_519U33AK.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=07&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=2",
+          "cache_file": "list-2026-07-g3-2.html",
+          "sha256": "a4d47f6b94277a4c4101534b856cb5401ac97a3377a994c77d478b13ef6c8a1f"
+        }
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "release_blocker": "Isolated validation and production preflight required."
+    }
+  ],
+  "status": "VERIFIED_SOURCE_CANDIDATE",
+  "operational_apply": false
+}

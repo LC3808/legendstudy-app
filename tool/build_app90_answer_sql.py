@@ -5,16 +5,27 @@ import json,hashlib,uuid,re,argparse
 R=Path(__file__).resolve().parents[1];D=R/'data/mock_expansion/app90_answers_20261206';O=R/'supabase/candidates/app90_answers_20261206'
 def q(x):return "'"+str(x).replace("'","''")+"'"
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'https://legendstudy.com/scoring/three-year-v1/'+x))
-def build(input_file=None, output=None):
+def build(input_file=None, output=None, exclude_baseline=None):
  global O
  if output:O=R/output
  raw=(R/input_file if input_file else D/'verified_publish_subset.json').read_bytes();papers=json.loads(raw)['papers'];snapshot=json.loads((R/'data/mock_expansion/three_year_20261206/registry_snapshot.json').read_text())['exams'];occ={s['id']:(e,s)for e in snapshot for s in e['subjects']};old={p['exam_subject_id']:p for p in json.loads((R/'data/mock_expansion/three_year_20261206/verified_math_packages.json').read_text())['papers']}
  n=len(papers);assert n>0 and len({p['answer_key_version_id']for p in papers})==n and len({p['exam_subject_id']for p in papers})==n
- if input_file:
+ if exclude_baseline:
+  prior=json.loads((R/exclude_baseline).read_text())['papers'];assert not {p['exam_subject_id']for p in prior}.intersection(p['exam_subject_id']for p in papers),'FOLLOWUP_OVERLAPS_BASELINE'
+ elif input_file:
   frozen=json.loads((D/'verified_publish_subset.json').read_text())['papers'];by_id={p['answer_key_version_id']:p for p in papers};assert all(by_id.get(p['answer_key_version_id'])==p for p in frozen),'FROZEN_46_MODIFIED'
  targets=[];keys=[];questions=[];scopes=[]
  for p in papers:
-  assert p['candidate_status']=='VERIFIED_SOURCE_CANDIDATE'and p['visual_review']['status']=='PASS'and p['final_correction_review']=='CURRENT_PUBLISHER_INDEX_CHECKED_NO_RELEVANT_NOTICE'
+  assert p['candidate_status']=='VERIFIED_SOURCE_CANDIDATE'and p['visual_review']['status']=='PASS'and p['final_correction_review'] in ('CURRENT_PUBLISHER_INDEX_CHECKED_NO_RELEVANT_NOTICE','CURRENT_PUBLISHER_CORRECTION_APPLIED','CURRENT_PUBLISHER_FULL_TABLE_VERIFIED')
+  if p['final_correction_review']=='CURRENT_PUBLISHER_CORRECTION_APPLIED':
+   c=p['official_correction'];assert c['status']=='TWO_READERS_AND_VISUAL_PASS' and c['source_sha256']==p['answer_evidence']['sha256']
+   assert c['all_credit_question_numbers']==[x['number']for x in p['questions']if x['all_credit']]
+  if p['final_correction_review']=='CURRENT_PUBLISHER_FULL_TABLE_VERIFIED':
+   t=p['current_ebs_table'];assert t['status']=='COMPLETE_PUBLIC_TABLE' and t['scope']['registry_ids']==[p['exam_subject_id']]
+   assert t['scope']['identity']==p['canonical_identity'] and (t['scope']['year'],t['scope']['month'],t['scope']['grade'])==(p['year'],p['month'],p['grade'])
+   assert len(t['questions'])==p['question_count'] and Decimal(t['max_score'])==Decimal(str(p['max_score']))
+   assert t['source']['sha256']==p['points_evidence']['sha256']
+   assert all(a['number']==b['number'] and a['accepted_answers']==[b['answer']] and not a['all_credit'] and Decimal(a['points'])==Decimal(b['points']) for a,b in zip(p['questions'],t['questions']))
   e,s=occ[p['exam_subject_id']];assert e['id']==p['exam_id']and e['year']==p['year']and e['month']==p['month']and e['grade']==p['grade']and s['subject_id']==p['subject_id']and not s['keys']
   assert p['paper_variant']=='공통'and p['exam_type']=='national_mock'
   if p['exam_subject_id']in old:assert p['answer_key_version_id']==old[p['exam_subject_id']]['answer_key_version_id']
@@ -60,4 +71,4 @@ def build(input_file=None, output=None):
  (O/'policy_publication_guard.txt').write_text(policy_guard+'\n')
  print('Prepared',len(keys),'keys',len(questions),'questions')
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--input');parser.add_argument('--output');args=parser.parse_args();build(args.input,args.output)
+ parser=argparse.ArgumentParser();parser.add_argument('--input');parser.add_argument('--output');parser.add_argument('--exclude-baseline',help='Independent follow-up must be disjoint from this preserved published batch');args=parser.parse_args();build(args.input,args.output,args.exclude_baseline)

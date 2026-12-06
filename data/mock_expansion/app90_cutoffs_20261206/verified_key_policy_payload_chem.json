@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "operations": "CANDIDATE_ONLY_NOT_PRODUCTION",
+  "answer_source_sha256": "6a00d5c3d482347cda0d4ec4f49eeea81d61b466ab245f3b2d62d073bb94b917",
+  "policies": [
+    {
+      "id": "29ec83dc-1b43-5085-a9e0-85d41701c2c2",
+      "key_id": "626e57ca-f17b-5c1e-b9e7-6c661b0b8936",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+        "exam_subject_id": "1a11e271-7629-5fcf-867a-9a5b7fbc46f0",
+        "subject_id": "2710d864-2933-55d0-8bb0-67b02a2d95b8",
+        "execution_year": 2026,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "공통",
+        "max_score": 50
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        44,
+        39,
+        31,
+        24,
+        18,
+        14,
+        11,
+        9
+      ],
+      "upper_bounds": [
+        44,
+        39,
+        31,
+        24,
+        18,
+        14,
+        11,
+        9
+      ],
+      "method_version": "legendstudy-exact-reviewed-raw-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/btXTgA/dJMcahZBViE/AAAAAAAAAAAAAAAAAAAAALkacaX-Enf9uiDli0l676rOlnsEX_bseRhlB7YHdw6f/img.png",
+        "sha256": "0c1d9b4d9f9d85193dd1c630e899f21927eea8c62d9f3045ddf1efa93fd4cce9",
+        "post_url": "https://legendstudy.com/1708",
+        "file": "1708_17.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "c72e80ef-40ec-54e0-941f-8587e92bcffc",
+      "key_id": "9ccb27f9-b63c-528e-8b3e-a1bd7631394a",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+        "exam_subject_id": "75062f5b-ee0d-582b-80fb-68ab5aabfa14",
+        "subject_id": "19055543-21ed-5bc9-ba48-c5b05ad4695e",
+        "execution_year": 2026,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "공통",
+        "max_score": 50
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        34,
+        25,
+        19,
+        15,
+        11,
+        10,
+        7,
+        5
+      ],
+      "upper_bounds": [
+        34,
+        25,
+        19,
+        15,
+        11,
+        10,
+        7,
+        5
+      ],
+      "method_version": "legendstudy-exact-reviewed-raw-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/cN6g8v/dJMcai5fB9d/AAAAAAAAAAAAAAAAAAAAAGwZ-A6Dh5EIMyxk00UKB3zhmWsRk2XIk0wjijNzWb8D/img.png",
+        "sha256": "66d248cdae18364fbc93e4dc724e61b4954a620f69d42355f8dc7800700ba359",
+        "post_url": "https://legendstudy.com/1708",
+        "file": "1708_18.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    }
+  ],
+  "excluded": []
+}

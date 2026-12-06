@@ -1,0 +1,44 @@
+{
+  "status": "PRODUCTION_APPLIED_VERIFIED",
+  "date_kst": "2026-12-06",
+  "project_id": "stlhijzpjfgwwdgunlsd",
+  "source_head": "afa1442189e87d7f5b28372489f5e9d68064caf4",
+  "owner_authorization": "Validated new answers, points and grade policies including grades1/2; preserve old records; no app deployment.",
+  "new_keys": 86,
+  "questions": 2210,
+  "grade1": 20,
+  "grade2": 31,
+  "grade3": 35,
+  "legacy_integer_keys": 78,
+  "decimal_v3_keys": 8,
+  "public_rest_legacy_keys": 521,
+  "public_rest_v3_keys": 529,
+  "old_rows_preserved": true,
+  "old_rls_and_table_privileges_preserved": true,
+  "old_policies_preserved": true,
+  "old_functions_unchanged": 348,
+  "intended_changed_functions": [
+    "scoring_publication_guard()",
+    "scoring_attempt_consistency()",
+    "scoring_dispatch(text,jsonb,jsonb,smallint[],text)",
+    "submit_mock_attempt(uuid,uuid,uuid,uuid,text,jsonb)",
+    "list_own_mock_results(integer,timestamp with time zone,uuid,integer,integer,uuid,uuid)"
+  ],
+  "isolated_assertions_pass": 1322,
+  "production_rolled_back_cases": 344,
+  "test_mutations_committed": 0,
+  "device_qa_after_this_migration": "NOT_TESTED",
+  "app_deployment": false,
+  "provider_calls": 0,
+  "migration_files": {
+    "20261206113134_app90_grade_policy_decimal_b.sql": "e7c991edd2922a3501a6c628367dd42ec69d319c12e3e071ed728587ec334645",
+    "20261206121359_app90_verified_grade_policies_d86.sql": "6b8393878d8f8b4e1931532f677df12b083329ffaedf503200b13b11d1b971f3",
+    "20261206121400_app90_verified_scoring_publish_86.sql": "2d8ad092a3b85726dccaa77ce45e34c50ae7f84d99c87a9878414c2fae52ce9e",
+    "20261206121358_app90_verified_answers_c86.sql": "e96e37cddf343da8bd57af1b6d9489b92452322461c5a3c87b0aa5a0befd4564"
+  },
+  "notes": [
+    "MCP apply_migration expired without mutation; existing authenticated Supabase CLI db query applied exact reviewed transaction and migration-history row atomically.",
+    "Current installed APP90 QA keeps decimal availability flag off; 8 fractional keys await a separately authorized app release. No deployment here.",
+    "2024–2026 scope is 932 unique exam/grade/subject/variant units, not 655 existing registry rows. Ready coverage 278/932 after this batch; do not label complete."
+  ]
+}

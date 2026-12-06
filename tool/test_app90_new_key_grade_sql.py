@@ -15,7 +15,7 @@ def extend(sql,uid,q,lit,check,a,b,papers,keypayload):
  policies=json.loads(PAYLOAD.read_text())['policies'];bykey={p['key_id']:p for p in policies};keys={k['id']:k for k in keypayload['keys']};parity=[];details=[]
  # Fresh attempts are submitted after key+policy publication. Legacy score JSON remains unchanged.
  for paper in papers:
-  key=paper['answer_key_version_id'];p=bykey[key];aid=uid('new-grade:'+key);choices=[dict(question_number=n+1,choice=x['accepted_answers'][0]if n%2==0 else None)for n,x in enumerate(paper['questions'])]
+  key=paper['answer_key_version_id'];p=bykey[key];aid=uid('new-grade:'+key);choices=[dict(question_number=n+1,choice=(None if x['all_credit'] else x['accepted_answers'][0])if n%2==0 else None)for n,x in enumerate(paper['questions'])]
   result=json.loads(sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select submit_mock_attempt('{aid}',null,'{key}',null,{q(keys[key]['scoring_version'])},{lit(choices)});"))
   summary=json.loads(sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select list_own_mock_results(p_attempt_id=>'{aid}');"))[0];detail=json.loads(sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select fetch_own_mock_attempt('{aid}');"))
   score=Decimal(str(result['raw_score']));expected=next((i+1 for i,v in enumerate(p['lower_bounds'])if score>=Decimal(str(v))),9)

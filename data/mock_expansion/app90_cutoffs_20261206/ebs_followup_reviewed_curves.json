@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "file": "1666_3.png",
+      "source_sha256": "93bc2bcd68d8937f8a01a634489e22b39b19a418f388b96b05266adf58c9d9d7",
+      "lower_bounds": [
+        47.5,
+        44,
+        36,
+        27,
+        18,
+        13,
+        9,
+        6.5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Visual raw column review corrects OCR missing decimal separators; standard score ignored. Tier C."
+    },
+    {
+      "file": "1666_4.png",
+      "source_sha256": "6e7453cca23f5f85fb62c26b44712611401eea59f4bbd5075a2e288fd8c2c85b",
+      "lower_bounds": [
+        47.5,
+        43.5,
+        35.5,
+        26,
+        16.5,
+        11,
+        8.5,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Visual raw column review corrects OCR missing decimal separators; standard score ignored. Tier C."
+    },
+    {
+      "file": "1684_4.png",
+      "source_sha256": "9d98a6a0628c4b86b1f443887f006fa5493814c9389644bef1ae4c5b93b88480",
+      "lower_bounds": [
+        47.5,
+        45,
+        38,
+        31,
+        20,
+        12,
+        9,
+        6.5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Visual raw column review corrects OCR missing decimal separators; standard score ignored. Tier C."
+    }
+  ]
+}

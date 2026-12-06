@@ -1,0 +1,19 @@
+[
+  {
+    "view": "mock_exam_scoring_availability",
+    "http": 200,
+    "rows": 521,
+    "engines": {
+      "mixed-v2": 521
+    }
+  },
+  {
+    "view": "mock_exam_scoring_availability_v3",
+    "http": 200,
+    "rows": 529,
+    "engines": {
+      "mixed-v2": 521,
+      "mixed-v3-decimal": 8
+    }
+  }
+]
