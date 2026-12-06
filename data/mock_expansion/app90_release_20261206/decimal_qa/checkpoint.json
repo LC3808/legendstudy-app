@@ -1,0 +1,16 @@
+{
+  "status": "INSTALLED_OWNER_QA_PENDING",
+  "bundle_id": "com.legendstudy.app.app90qa",
+  "version": "1.0.8+90",
+  "decimal_enabled": true,
+  "source": "44ac6d44",
+  "dart_sources_match": true,
+  "binary_sha256": "85f7561765bf54617cb80411f3f26f62962821198174c2aa8be7c83b8d4de3e7",
+  "device": "iPhone12ProMax",
+  "install": "PASS",
+  "remote_launch": "FAILED CoreDevice4000 XPC remoteService unavailable",
+  "user_flow": "NOT_TESTED; Owner manual open requested",
+  "production_app_deployment": false,
+  "store_submission": false,
+  "grade_remaining": 15
+}

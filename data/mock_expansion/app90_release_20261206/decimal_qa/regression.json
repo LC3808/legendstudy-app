@@ -1,0 +1,19 @@
+{
+  "source": "44ac6d44",
+  "flutter_tests_pass": 2776,
+  "skipped": 9,
+  "analyze": "PASS",
+  "ios_QA_build": "PASS",
+  "ios_QA_install": "PASS",
+  "ios_user_flow": "NOT_TESTED",
+  "remaining_grade_units": 18,
+  "grade_counts": {
+    "A": 181,
+    "B": 0,
+    "C": 733,
+    "D": 0,
+    "E": 18
+  },
+  "legacy_published_grade_versions": 0,
+  "badge_schema_installed": false
+}

@@ -19,7 +19,7 @@ not an inferred promotion of a whole roadmap. Current is not historical evidence
 
 ## Task Routing Map
 
-2026-12-06 모의고사 고1·고2 확대: [174과목 운영 연결·366/932 READY·보존·잔여](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 앱 배포0, 전체 PARTIAL.
+2026-12-06 모의고사 고1·고2 확대: [932조합 채점 연결·등급E18·QA 및 출시 잔여](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 앱 배포0, 전체 PARTIAL.
 
 11/30 개발재개: [Finance·Registry 유효성/첨삭2건/무비용감시안](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증), [APP89 보존·SDK·QA잔여](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증). PITR보류·운영변경0.
 
