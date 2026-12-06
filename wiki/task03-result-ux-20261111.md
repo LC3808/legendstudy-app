@@ -454,13 +454,13 @@ Android 실기기 없음. **LS_phone Emulator** 별도 QA에서 게스트 홈→
 |---|---|---|
 |A 성적DB|[A README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/mock_results_20261206/README.md)|00사전→01설치→02참조→03검증. capture OFF. 04비파괴중단/05재개. 소급F 별도|
 |B 정책·소수|[B README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/grade_policy_20261206/README.md)|A후00→01정책OFF→02소수OFF→03base41seed→04검증→07preview.06활성 별도승인/05중단|
-|C 최종86|[C README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_answers_final_20261206/README.md)|00→01draft→02검증→D86설치→B활성승인→03공개→04검증.05키철회·기록보존|
+|C 최종86|[C SQL manifest](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_answers_final_20261206/package.json)|00→01draft→02검증→D86설치→B활성승인→03공개→04검증.05키철회·기록보존|
 |C Registry4|[별도 inactive4](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_registry_20261206/README.md)|00→01비공개→02검증,03비공개유지.96과목 채점완료 뜻 아님|
 |D 원점수/절대|[D86 README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_cutoffs_final_20261206/README.md)|C draft후00→01seed→02검증;03정책철회·이력보존. 기존키C18/A2는Bbaseseed|
 |E 모델|B03의 기존D3|새 C우선, 모델별도활성/원천조작0|
 |F 소급|A06 dry-run/A07 승인반영|30건 preview와실제반영분리. 원점수·실제등급·원기록불변|
 |G 학습배지|[기존 G](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badges_v1/)|최종정책승인→preflight→candidate→verify→notification/event연결. 지급OFF|
-|H 실행자|[H README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badge_executor_20261206/README.md)|G후00→01OFF→02→5명/페이지20 dry-run.03활성 별도승인,04중단·이력보존|
+|H 실행자|[H SQL manifest](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badge_executor_20261206/package.json)|G후00→01OFF→02→5명/페이지20 dry-run.03활성 별도승인,04중단·이력보존|
 |I 무료2|[기존 무료2 Wiki](signup-credit-policy-two-20261125.md)|precheck→install→postcheck. 기존잔액·원장보존. WEB문구반영별도승인|
 |J 삭제ACK|[기존 전환 원문](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지)|실제SupabaseEdge v38→토큰후보. 스케줄정지/종료확인→gateOFF DB→Worker검증→복원→활성. pending10 정상수신후ACK|
 
