@@ -1,0 +1,1261 @@
+{
+  "version": "app90-raw-korean-20261206-v1",
+  "count": 22,
+  "rows": [
+    {
+      "exam_id": "fb9ae133-860e-547f-a99d-f49ab2081068",
+      "exam_subject_id": "14bc4339-4263-5295-b78a-51fb4347b905",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 3,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        86,
+        79,
+        64,
+        51,
+        38,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        91,
+        86,
+        79,
+        64,
+        51,
+        38,
+        30,
+        20
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1616",
+        "url": "https://blog.kakaocdn.net/dna/cgulu0/btsGbAmb63s/AAAAAAAAAAAAAAAAAAAAALd6WMPX2CtY7NKlrSQLZ0kG3xdhMkPxIRJKZDgD-YnG/img.png",
+        "sha256": "09473b56aafc5386610607a32ce545ae3492f0720913d649d818b86a4cb82634",
+        "file": "1616_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "2ef2d2f0-b947-5df7-b01b-d919fd508dff",
+      "exam_subject_id": "af2e9e9e-c1a8-5b0e-885d-1ab0f8845efa",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 6,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        80,
+        70,
+        58,
+        45,
+        34,
+        25,
+        19
+      ],
+      "upper_bounds": [
+        87,
+        80,
+        70,
+        58,
+        45,
+        34,
+        25,
+        19
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1620",
+        "url": "https://blog.kakaocdn.net/dna/exhOsa/btsHZLU2Ni1/AAAAAAAAAAAAAAAAAAAAAJsNSsxRelS3FKi66Uu9NpSIZ16mNjQ5O2qyTX1xJdlz/img.png",
+        "sha256": "fd680eeaa1b25430159e1ab75d49ebb077f0aee7fef76c37dc0618c6d7225b68",
+        "file": "1620_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "OCR missing/misread cells corrected against visually inspected raw column",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "4fa60f89-a959-5479-8bf6-f2d4c493a829",
+      "exam_subject_id": "2a001409-46a4-54f3-a982-e1659d0da8cd",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 9,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        79,
+        68,
+        58,
+        45,
+        34,
+        25,
+        19
+      ],
+      "upper_bounds": [
+        87,
+        79,
+        68,
+        58,
+        45,
+        34,
+        25,
+        19
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1636",
+        "url": "https://blog.kakaocdn.net/dna/xjdFT/btsJt3mjLoK/AAAAAAAAAAAAAAAAAAAAAL6D6TTIyLe3W7YhePTEoVEfXQ_BMGy0pyeZIx8LVWpX/img.png",
+        "sha256": "8fc51e1979c22064308ed9bf2de605414dbd03dfa26d4be3de80ee71db15a77c",
+        "file": "1636_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "e6ea5df6-8698-5891-949c-12e3ea6e8eda",
+      "exam_subject_id": "da38a778-728b-5e39-9bf0-399d90eab536",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 10,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        89,
+        80,
+        68,
+        55,
+        40,
+        29,
+        22,
+        15
+      ],
+      "upper_bounds": [
+        89,
+        80,
+        68,
+        55,
+        40,
+        29,
+        22,
+        15
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1648",
+        "url": "https://blog.kakaocdn.net/dna/bFBRuf/btsKynRxbRt/AAAAAAAAAAAAAAAAAAAAAB19Cq42YVBYsvU5y7uysLgP5uYnoooht6ZSUAPQ3HuF/img.png",
+        "sha256": "d60be03427b979db4f4604244e7bf7cea5ed5cfe59d215a9c400fb77fda7861c",
+        "file": "1648_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "3fe8afb3-5b8c-5bc6-a46b-0e29126471a4",
+      "exam_subject_id": "bf28a593-f170-5335-9032-d2bd40a0c32b",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 3,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        84,
+        76,
+        67,
+        58,
+        48,
+        39,
+        30,
+        21
+      ],
+      "upper_bounds": [
+        84,
+        76,
+        67,
+        58,
+        48,
+        39,
+        30,
+        21
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1661",
+        "url": "https://blog.kakaocdn.net/dna/NwfXp/btsND14UTls/AAAAAAAAAAAAAAAAAAAAALxuaiRzikpP9lGvG4aQrw59DAUz5KHwRU0jxGmYz4aK/img.png",
+        "sha256": "eb511c13883dd4db5d016c24fa43ad7a5585327acc77e4ad31c8fc7c9ee8291a",
+        "file": "1661_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "OCR missing/misread cells corrected against visually inspected raw column",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "bc48c970-b37d-5cea-ac3c-cff2169c3504",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 6,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        86,
+        78,
+        68,
+        56,
+        44,
+        33,
+        24,
+        18
+      ],
+      "upper_bounds": [
+        86,
+        78,
+        68,
+        56,
+        44,
+        33,
+        24,
+        18
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1666",
+        "url": "https://blog.kakaocdn.net/dna/ouSVj/btsOxh69Vpd/AAAAAAAAAAAAAAAAAAAAAFu7y7Vy0JU60REzkgQppOLVuvWwto3gA3SzrzXkzXU0/img.png",
+        "sha256": "5cc693ce4d8d56d699dac42b3dc50f75b4e6c04d3515dfa4774e721e2be384db",
+        "file": "1666_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "OCR missing/misread cells corrected against visually inspected raw column",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
+      "exam_subject_id": "cd6680ca-f5ed-5a32-9054-2592bb9317e9",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 9,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        82,
+        74,
+        66,
+        54,
+        43,
+        32,
+        23,
+        18
+      ],
+      "upper_bounds": [
+        82,
+        74,
+        66,
+        54,
+        43,
+        32,
+        23,
+        18
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1684",
+        "url": "https://blog.kakaocdn.net/dna/ckTzow/btsQsl1bJ2a/AAAAAAAAAAAAAAAAAAAAAOTqMKNhVUlE1qViZsXGxn-aqiBf8fmp1QmhBez7SKgb/img.png",
+        "sha256": "af0fd5140352682169a1427c6c5773564eb294022bde37474aaceb562260bc19",
+        "file": "1684_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "exam_subject_id": "1f1350ba-24f2-5d98-813d-5354728b57f6",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 10,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        81,
+        72,
+        59,
+        42,
+        28,
+        22,
+        17
+      ],
+      "upper_bounds": [
+        91,
+        81,
+        72,
+        59,
+        42,
+        28,
+        22,
+        17
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1695",
+        "url": "https://blog.kakaocdn.net/dna/eo91Tg/dJMcaeTyyaq/AAAAAAAAAAAAAAAAAAAAAC50IVOvUToGn8u_HiOKRb0Onlonf13lsh5NvqGH72kz/img.png",
+        "sha256": "89cc1e310f8e802c6c218d9c21701fbcd1f6cda3b227c8f22820efb78d33437b",
+        "file": "1695_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
+      "exam_subject_id": "9613db4b-9a1c-5545-87ed-143b705e6a98",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2026,
+      "month": 3,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        89,
+        81,
+        71,
+        61,
+        50,
+        40,
+        30,
+        21
+      ],
+      "upper_bounds": [
+        89,
+        81,
+        71,
+        61,
+        50,
+        40,
+        30,
+        21
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1704",
+        "url": "https://blog.kakaocdn.net/dna/mzJhp/dJMcabxanxh/AAAAAAAAAAAAAAAAAAAAACMoNftHkLCmj89jEjwPe9TZ5Cm4M1r2yX2hs3unLTGJ/img.png",
+        "sha256": "c7a9367cf3b00d35a577e973de46d094ffae5f42ac1953cd101c7f49a0451c3e",
+        "file": "1704_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
+      "exam_subject_id": "966f4ba2-d8ff-54b1-bb8d-22d3c9d7151c",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2026,
+      "month": 6,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        83,
+        73,
+        60,
+        46,
+        31,
+        22,
+        18
+      ],
+      "upper_bounds": [
+        91,
+        83,
+        73,
+        60,
+        46,
+        31,
+        22,
+        18
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1707",
+        "url": "https://blog.kakaocdn.net/dna/c5gdrW/dJMcadiCC6b/AAAAAAAAAAAAAAAAAAAAAEJN1FOw3W2wkMx801Q4nYfRV6zjEVJws5hF5LS4CWt9/img.png",
+        "sha256": "8fec3674d7caf1a65ce145ca6bbb683df2a5ce63764f056081c054a5cbd8c379",
+        "file": "1707_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
+      "exam_subject_id": "e1234845-bfcd-5d4d-817f-566077454d5a",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2026,
+      "month": 9,
+      "grade_level": 1,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        86,
+        78,
+        68,
+        56,
+        44,
+        32,
+        24,
+        19
+      ],
+      "upper_bounds": [
+        86,
+        78,
+        68,
+        56,
+        44,
+        32,
+        24,
+        19
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1712",
+        "url": "https://blog.kakaocdn.net/dna/GiOsh/dJMcafuAMEW/AAAAAAAAAAAAAAAAAAAAAOgtUYag1H3Fgqqr4VadN_i3VhLseV53ss0pk07CZNLs/img.png",
+        "sha256": "eb11169aba49430d44cccc0b8a4936e09d6984ba003f8c25cac7fa3f72195f32",
+        "file": "1712_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "Numeric grade labels and extra previous-year column require explicit column selection",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "62b913b7-9692-571f-af3d-4d0c1b7d0e7d",
+      "exam_subject_id": "3c2db6a0-65e4-5f81-85a8-450d173f9dcb",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 3,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        76,
+        68,
+        56,
+        49,
+        38,
+        30,
+        22,
+        19
+      ],
+      "upper_bounds": [
+        76,
+        68,
+        56,
+        49,
+        38,
+        30,
+        22,
+        19
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1615",
+        "url": "https://blog.kakaocdn.net/dna/dkc7k3/btsGbYfY2mM/AAAAAAAAAAAAAAAAAAAAAGejEPqTbqDMQp59WeZeJk-ZtX77H45tflUasxSiYkgS/img.png",
+        "sha256": "a29700d9c9d1132d2bcd2c6229ca5f1d93248c2a5bec33c060c9e4821d25abb1",
+        "file": "1615_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "OCR missing/misread cells corrected against visually inspected raw column",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
+      "exam_subject_id": "ac678696-4688-53c9-9eb8-d68dc43eefde",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 6,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        88,
+        80,
+        70,
+        59,
+        45,
+        31,
+        22,
+        17
+      ],
+      "upper_bounds": [
+        88,
+        80,
+        70,
+        59,
+        45,
+        31,
+        22,
+        17
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1619",
+        "url": "https://blog.kakaocdn.net/dna/9eoQE/btsHZK9A4JM/AAAAAAAAAAAAAAAAAAAAAI0_rNBpgwyiyM9fme-l8cmv2gqUS1fhmCfVIXHHJXF1/img.png",
+        "sha256": "f6b324e89c9308de7567f9945dafe22319e5dec1665b4f954e9f8a8fc558ce9d",
+        "file": "1619_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "OCR missing/misread cells corrected against visually inspected raw column",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
+      "exam_subject_id": "fcc46bf7-adfe-5f68-8238-836d26702d33",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 9,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        82,
+        73,
+        61,
+        47,
+        33,
+        23,
+        16
+      ],
+      "upper_bounds": [
+        90,
+        82,
+        73,
+        61,
+        47,
+        33,
+        23,
+        16
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1635",
+        "url": "https://blog.kakaocdn.net/dna/YPdop/btsJt2VbfDP/AAAAAAAAAAAAAAAAAAAAAAztYUWN8lkgVx8PEH3sPx4kBRhsUR4QcFPJRROjXQNu/img.png",
+        "sha256": "fb7967dc48ed10bc9e152cd82033e27d04e09ea9b700eed5a1af71673a3d7933",
+        "file": "1635_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "65f2f325-7f4b-5397-b46b-5d25d486f08c",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2024,
+      "month": 10,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        84,
+        75,
+        64,
+        51,
+        37,
+        29,
+        20,
+        14
+      ],
+      "upper_bounds": [
+        84,
+        75,
+        64,
+        51,
+        37,
+        29,
+        20,
+        14
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1647",
+        "url": "https://blog.kakaocdn.net/dna/HNSYI/btsKyBu0PUK/AAAAAAAAAAAAAAAAAAAAADp5Mr5WAh8sICx-hi1dheZNg6zCn5B0OMOSy892I0di/img.png",
+        "sha256": "5e0a6595235f36bc2d9b1774fdadc1dc6bf052008a6ec6614d7099139f95afca",
+        "file": "1647_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
+      "exam_subject_id": "f8ca76a7-3625-5c79-9d09-dbf2fc439203",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 3,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        89,
+        80,
+        68,
+        57,
+        44,
+        34,
+        25,
+        19
+      ],
+      "upper_bounds": [
+        89,
+        80,
+        68,
+        57,
+        44,
+        34,
+        25,
+        19
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1662",
+        "url": "https://blog.kakaocdn.net/dna/dnwwx8/btsNDbABi46/AAAAAAAAAAAAAAAAAAAAAE31nAVmvFnDq6UXEbNZbRJldugQb8mLX382DuzMvCwn/img.png",
+        "sha256": "00b1648ad3a0f616f5d3fe4fdfb5ec728136d010744b619b040bd78bcd2adc9e",
+        "file": "1662_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "fc7148ef-1ddb-528e-91e8-551257798960",
+      "exam_subject_id": "0d889ca7-b0b9-5641-b7a2-dae8dd10fa7c",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 6,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        81,
+        71,
+        60,
+        46,
+        32,
+        23,
+        18
+      ],
+      "upper_bounds": [
+        90,
+        81,
+        71,
+        60,
+        46,
+        32,
+        23,
+        18
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1667",
+        "url": "https://blog.kakaocdn.net/dna/bgtOwB/btsOCPa76ic/AAAAAAAAAAAAAAAAAAAAAHoAo8N09PTvfHZf2ngLOWRZ_Dg_EVMK4V1Mf6vjJ7W-/img.png",
+        "sha256": "7c580a58f0833f15b2cbeb83a98de9adfc94698afa267742b5c0e08998f77bcc",
+        "file": "1667_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "OCR missing/misread cells corrected against visually inspected raw column",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
+      "exam_subject_id": "ec2f2425-79f9-5faf-9094-014a5aec9faa",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 9,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        86,
+        77,
+        68,
+        56,
+        43,
+        29,
+        20,
+        16
+      ],
+      "upper_bounds": [
+        86,
+        77,
+        68,
+        56,
+        43,
+        29,
+        20,
+        16
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1685",
+        "url": "https://blog.kakaocdn.net/dna/ryPPk/btsQtSRiYsY/AAAAAAAAAAAAAAAAAAAAAAoSsMulUy4Pn-5r7MBUxlWRWu0fG5eQ8joiC1OeD82k/img.png",
+        "sha256": "e1e689ab4cb94295003a62176fa317992570450b202eb3082167b57f0413d64a",
+        "file": "1685_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "4d9194ea-edf0-5b91-b467-60dcc4ce6463",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2025,
+      "month": 10,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        83,
+        73,
+        60,
+        43,
+        28,
+        20,
+        14
+      ],
+      "upper_bounds": [
+        90,
+        83,
+        73,
+        60,
+        43,
+        28,
+        20,
+        14
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1694",
+        "url": "https://blog.kakaocdn.net/dna/bnrC7B/dJMcaeMMXYw/AAAAAAAAAAAAAAAAAAAAABgdss6fvH4joWDm3s9d37VFEaF4_B-JvIGSXdF1gTnB/img.png",
+        "sha256": "b62e51392fc23d6502b987bbc80181813dfdcae32f02b347542741a32d3eb30b",
+        "file": "1694_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
+      "exam_subject_id": "92e31854-7f4f-55b5-a44b-fc7e915141c4",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2026,
+      "month": 3,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        78,
+        67,
+        56,
+        43,
+        31,
+        23,
+        19
+      ],
+      "upper_bounds": [
+        87,
+        78,
+        67,
+        56,
+        43,
+        31,
+        23,
+        19
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1703",
+        "url": "https://blog.kakaocdn.net/dna/b8moXZ/dJMcahKW3QX/AAAAAAAAAAAAAAAAAAAAAB_Ll1xJPSWLBKa_Q4fu8ym3LE5GVwtPJ5-zG_DmezFV/img.png",
+        "sha256": "910e630eb7c0710654c25e8c49e619b438ab0fa69b59b31fab261fe8c393a617",
+        "file": "1703_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
+      "exam_subject_id": "6139aaaf-ac63-5f34-acde-de4530ecfaa3",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2026,
+      "month": 6,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        89,
+        82,
+        72,
+        59,
+        43,
+        28,
+        20,
+        17
+      ],
+      "upper_bounds": [
+        89,
+        82,
+        72,
+        59,
+        43,
+        28,
+        20,
+        17
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1709",
+        "url": "https://blog.kakaocdn.net/dna/bhnhY0/dJMcahk8c6G/AAAAAAAAAAAAAAAAAAAAAPBGCrGwecU79ybXFbw_XMETkieBy-lgkO5_fRBNAArC/img.png",
+        "sha256": "3440b3d626b85bbcceab477d2cf04ebbac7e00cb239004cba19874a937f79588",
+        "file": "1709_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": true,
+        "ocr_exception": null,
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    },
+    {
+      "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
+      "exam_subject_id": "b27109e9-f3ef-5176-8e25-2e8789f290fc",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "subject_label": "국어",
+      "execution_year": 2026,
+      "month": 9,
+      "grade_level": 2,
+      "paper_variant": "공통",
+      "max_score": 100,
+      "grade_count": 9,
+      "lower_bounds": [
+        89,
+        80,
+        70,
+        59,
+        43,
+        31,
+        23,
+        18
+      ],
+      "upper_bounds": [
+        89,
+        80,
+        70,
+        59,
+        43,
+        31,
+        23,
+        18
+      ],
+      "evidence_tier": "C",
+      "assessment_method": "external_estimate",
+      "source": {
+        "collector": "LegendStudy",
+        "publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "post_url": "https://legendstudy.com/1711",
+        "url": "https://blog.kakaocdn.net/dna/UD1xN/dJMb992gXvj/AAAAAAAAAAAAAAAAAAAAAI_J4R2XGSjEJdbNZkJVS13a5pb9ZaCU9P4jlVsywHao/img.png",
+        "sha256": "67664469f22e48c3b5db912a548ee436149db02b5478f21a64237e665414a4f5",
+        "file": "1711_1.png",
+        "raw_column": "원점수",
+        "ignored_columns": [
+          "표준점수",
+          "백분위",
+          "작년컷"
+        ],
+        "collection_path": "existing public article → original linked image → visually transcribed raw column"
+      },
+      "verification": {
+        "status": "RAW_BOUNDARIES_VISUALLY_VERIFIED",
+        "ocr_agreement": false,
+        "ocr_exception": "Numeric grade labels and extra previous-year column require explicit column selection",
+        "review_date": "2026-12-06",
+        "publication_status": "CANDIDATE_ONLY",
+        "answer_key_creation": "NOT_PERFORMED"
+      }
+    }
+  ],
+  "limitations": "Cutoffs are estimated raw-score boundaries published by LegendStudy. No upstream EBS/other institution attribution inferred. Existing exact subject IDs retained; no answer keys or production data created."
+}

@@ -52,16 +52,15 @@ Run `python3 tool/test_grade_policy_sql.py` for the existing51 checks plus polic
 
 Real extracted fractional paper weights are independently exercised through the engine; source visual/final-correction status remains controlled by the source package and is not promoted to publication approval. Real device, production new-schema execution, approved historical recalculation and actual official score-report entry remain NOT TESTED.
 
-## Final disjoint scope and read-only dry-run
+## Final 2026-12-06 scope and read-only dry-run
 
-The prior 254-key report was an aggregation error, not an operational change. The read-only current Registry is 41 exams / 655 exam-subject occurrences / **206 current published keys** for execution years 2024–2026.
+The current 45-exam canonical scope is 932 selectable exam/subject units, not 655 Registry rows. Existing Registry remains41 exams/655 rows, 186 READY rows/206 keys mapping to192 canonical selectable units. New verified86 keys/2,210 questions remain undeployed. See `data/mock_expansion/app90_scope_20261206/scope_report.json` for exact mappings.
 
-- Published keys206: A19 / B0 / C166 / D3 / E18 (mutually exclusive strongest evidence).
-- Subjects with published keys186: A15 / B0 / C155 / D3 / E13.
-- Registered subjects without keys469: official raw/absolute policy evidence exists for75, but this does not create an answer key or make automatic scoring available;394 have no applicable raw-grade evidence. Official standard-score tables alone are not applicable raw cutoffs.
-- Shared new policy payload: A18 exact current keys plus D3 validated model candidates. Existing C bindings and the remaining preexisting A evidence are reused, not duplicated. All new policies remain undeployed.
-- Existing30 production attempts (identity-free, read-only grouped scan): A1 / B0 / C19 / D0 / E10 after candidate policy resolution. Source grades remain NULL for all30; no stored result was updated.
+- Existing current keys206 with candidate evidence: A20/C183/E3. Remaining3 are2025 September high3 math choices with a missing source grade8 boundary; do not invent it.
+- Registered655 candidate evidence: A91/C263/E301. Canonical932: A91/C269/E572. These data-evidence counts do not assert deployed availability.
+- Base shared payload41: A20/C18/D3. Higher-priority exact same-exam C now supersedes the D3 fallback at runtime, while model version/history are retained.
+- New final86 policy package: A18/C68/E0. Use `app90_answers_final_20261206` and `app90_cutoffs_final_20261206`. The older46 packages are frozen evidence, not a second package to execute before86.
+- Combined Native input is124 keys/127 policies. Base1138 plus new2224 isolated DB boundary outputs equal3362 Native comparisons.
+- Existing30 identity-free production snapshot offline dry-run: A1/C29/E0. Original raw scores, actual grades and attempts remain unchanged; this is not production backfill. Earlier E10 resolved with exact-exam external raw thresholds, including2022 June calculus outside the new3-year denominator.
 
-The10 E records are specifically: 2022 high3 mathematics/calculus5 records (outside the current2024–2026 estimation target scope; no same-exam verified raw threshold), 2025 CSAT Korean-language/writing1, Korean-language/media1 and mathematics/geometry1 (same-exam raw boundaries unavailable; model inner-fold evidence insufficient), 2026 June high3 Korean language/writing1 and language/media1 (same-exam raw boundaries unavailable; candidate model failed held-out quality gate). Full UUID metadata and reasons are in production_grade_dry_run.json. The former E2026 June English record is resolved in the dry-run by newly verified exact-exam official absolute rules, not by subject-only inference.
-
-Real fractional13 papers/325 questions were exercised in the isolated numeric engine (all/wrong/partial). Three unique integer-point papers/110 questions are **EXTRACTED_ONLY** in the source package; this DB extension does not seed or publish those keys. Source correction/visual gates and publication approvals remain separate.
+Real extracted fractional candidates remain separately source-reviewed; only8 fractional keys are in final86. Former38 candidates contribute15 (math10, fractional5, unique integer0); remaining23 still require current official answer/correction comparison. The approved numerical engine is not permission to publish unreviewed data.

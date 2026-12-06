@@ -10,7 +10,7 @@
     "grade_best": 3,
     "grade_kind": "confirmed",
     "subject_id": "c787f924-c7e1-579e-a5db-bbc0e7a57a82",
-    "captured_at": "2026-12-06T17:55:52.697058+09:00",
+    "captured_at": "2026-12-06T18:37:48.884901+09:00",
     "grade_basis": {
       "scope": {
         "exam_id": "a11ebb42-7115-5d2e-97f8-97456ece387f",
@@ -34,7 +34,7 @@
         "level": "synthetic-test"
       },
       "grade_count": 9,
-      "verified_at": "2026-12-06T17:55:52.757341+09:00",
+      "verified_at": "2026-12-06T18:37:48.948474+09:00",
       "lower_bounds": [
         5,
         4,
@@ -66,7 +66,7 @@
     "grade_worst": 3,
     "actual_grade": null,
     "input_method": "automatic",
-    "submitted_at": "2026-12-06T17:55:52.697058+09:00",
+    "submitted_at": "2026-12-06T18:37:48.884901+09:00",
     "academic_year": null,
     "paper_variant": "decimal-fixture",
     "subject_label": "수학",
@@ -74,7 +74,7 @@
     "cutoff_revision": "c2fe72ae-9472-55ed-be90-970e2dc5f0e9",
     "exam_subject_id": "b54b60b5-bd2e-5e3a-a72e-e7231b3c7db9",
     "metadata_origin": "submission",
-    "grade_calculated_at": "2026-12-06T17:55:52.772702+09:00",
+    "grade_calculated_at": "2026-12-06T18:37:48.963916+09:00",
     "answer_key_version_id": "0ba8103d-c448-5dd9-80b0-c8eb31b7270b",
     "grade_derivation_version": 2
   },
@@ -89,7 +89,7 @@
         "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
         "is_correct": true,
         "answer_type": "multiple_choice",
-        "question_id": "b5508167-c9b0-41af-9864-cbc27a9db980",
+        "question_id": "291ebd3f-1d81-475e-8af3-c7bd77f8901e",
         "awarded_points": 1.5,
         "points_snapshot": 1.5,
         "question_number": 1,
@@ -108,7 +108,7 @@
         "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
         "is_correct": true,
         "answer_type": "multiple_choice",
-        "question_id": "34d0a2b8-d102-4cc6-8fb5-ab20bc7d1c0e",
+        "question_id": "3e700a21-df69-472b-ab63-3d86ef13ba1c",
         "awarded_points": 2,
         "points_snapshot": 2,
         "question_number": 2,
@@ -127,7 +127,7 @@
         "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
         "is_correct": false,
         "answer_type": "multiple_choice",
-        "question_id": "8af9353b-4abf-45d8-af57-301cdfa9d33a",
+        "question_id": "4ce90b30-ae1e-4f08-8b5a-855eb698a836",
         "awarded_points": 0,
         "points_snapshot": 2.5,
         "question_number": 3,
@@ -143,16 +143,16 @@
     "user_id": "2300c589-d9c6-5542-be02-dd9d10453352",
     "max_score": 6,
     "raw_score": 3.5,
-    "created_at": "2026-12-06T17:55:52.697058+09:00",
+    "created_at": "2026-12-06T18:37:48.884901+09:00",
     "key_source": {
       "status": "published",
       "version": 1,
       "source_url": "https://example.invalid/decimal",
       "source_name": "Isolated",
-      "verified_at": "2026-12-06T17:55:52.604556+09:00"
+      "verified_at": "2026-12-06T18:37:48.786638+09:00"
     },
     "grade_status": "unavailable",
-    "submitted_at": "2026-12-06T17:55:52.697058+09:00",
+    "submitted_at": "2026-12-06T18:37:48.884901+09:00",
     "correct_count": 2,
     "cutoff_source": null,
     "paper_variant": "decimal-fixture",

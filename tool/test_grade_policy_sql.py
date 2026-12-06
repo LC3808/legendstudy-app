@@ -115,7 +115,7 @@ def extend(sql,own,uid,quote,lit,ok,a,b,kid,sid,cid,subj):
   outputs=sql(''.join(statements)).splitlines()
   assert len(outputs)==len(samples),(len(outputs),len(samples))
   for score,result in zip(sorted(samples),outputs):
-   result=json.loads(result);assert result['evidence_tier']==p['evidence_tier']
+   result=json.loads(result);expected_tier=min(x['evidence_tier'] for x in payload['policies'] if x['key_id']==p['key_id']);assert result['evidence_tier']==expected_tier
    parity.append({'key_id':p['key_id'],'score':str(score),'key_version':p['key_version'],'question_count':p['question_count'],'scope':p['scope'],'expected':{k:result[k] for k in ['evidence_tier','grade_kind','grade_best','grade_worst','grade_count']}})
  sql(f"update mock_exam_result_snapshots set answer_key_version_id='{original['answer_key_version_id']}',raw_score={original['raw_score']},max_score={original['max_score']},grade_kind='{original['grade_kind']}',grade_best={original['grade_best'] or 'null'},grade_worst={original['grade_worst'] or 'null'},grade_basis={lit(original['grade_basis'])} where attempt_id='{target}';alter table mock_exam_result_snapshots enable trigger mock_result_snapshot_immutable;")
  (O/'flutter_parity_fixture.json').write_text(json.dumps({'environment':'isolated pure projection boundary fixtures; not submitted student scores','source_payload_sha256':hashlib.sha256((O/'policy_payload.json').read_bytes()).hexdigest(),'cases':parity},ensure_ascii=False,indent=2)+'\n');ok('DB Flutter parity boundaries '+str(len(parity)))

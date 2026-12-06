@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "policies": [
+    {
+      "id": "0402b8c1-2692-5983-8f9f-d07a48af8ec7",
+      "key_id": "c8fc189f-9355-5c5b-ba29-84d8fc8eb62e",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2024,
+        "exam_subject_id": "8e54499c-c863-5abd-b070-a9e1f0a0cdc1"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "KICE-202409-official-absolute-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=793481&q_fileId=34a85963-4558-4684-97c4-5ef06855ed7d",
+        "sha256": "0e4f02369f7469cd02bff2723130ab17512e020d6193952547ea9a04e0e176ff",
+        "name": "한국교육과정평가원 2025학년도 9월 채점결과",
+        "collection_path": "https://use.go.kr/jinhak/user/bbs/BD_selectBbs.do?q_bbsDocNo=20241002085351043&q_bbsSn=1093",
+        "original_publisher": "한국교육과정평가원",
+        "table": "Ⅱ-3",
+        "assessment_context": {
+          "exam_date": "2024-09-04",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "assessment_method": "absolute",
+          "score_kind": "raw",
+          "subject": "english"
+        },
+        "announced_at": "2024-09-30T12:00:00+09:00"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "ead34ab3-0e0d-5b8d-b919-1aeb918198d4",
+      "key_id": "7cb0d646-7151-51b0-86a1-ad2a5d4cc446",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2024,
+        "exam_subject_id": "144abafe-ebbb-5d65-812c-6d89b9acb414"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "KICE-202409-official-absolute-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=793481&q_fileId=34a85963-4558-4684-97c4-5ef06855ed7d",
+        "sha256": "0e4f02369f7469cd02bff2723130ab17512e020d6193952547ea9a04e0e176ff",
+        "name": "한국교육과정평가원 2025학년도 9월 채점결과",
+        "collection_path": "https://use.go.kr/jinhak/user/bbs/BD_selectBbs.do?q_bbsDocNo=20241002085351043&q_bbsSn=1093",
+        "original_publisher": "한국교육과정평가원",
+        "table": "Ⅱ-4",
+        "assessment_context": {
+          "exam_date": "2024-09-04",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "assessment_method": "absolute",
+          "score_kind": "raw",
+          "subject": "korean_history"
+        },
+        "announced_at": "2024-09-30T12:00:00+09:00"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    }
+  ]
+}

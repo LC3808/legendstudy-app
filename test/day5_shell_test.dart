@@ -1,5 +1,8 @@
 import 'support/search_fake.dart';
 
+import 'package:legendstudy_app/features/lab/score_summary.dart';
+import 'package:legendstudy_app/features/lab/lab_coming_soon_page.dart';
+
 import 'package:legendstudy_app/features/study/trends/study_trend_page.dart';
 
 import 'package:legendstudy_app/features/materials/application/search_controller.dart';
@@ -123,6 +126,10 @@ void main() {
       await tab(tester, 3);
       await tester.tap(find.text(detail.$1));
       await tester.pumpAndSettle();
+      if (detail.$1 == '수능 LAB') {
+        expect(find.byType(ScoreOverviewPage), findsOneWidget);
+        expect(find.byType(LabComingSoonPage), findsNothing);
+      }
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(
@@ -132,6 +139,10 @@ void main() {
       expect(find.text('논술 LAB'), findsOneWidget);
       c.read(routerProvider).go(detail.$2);
       await tester.pumpAndSettle();
+      if (detail.$1 == '수능 LAB') {
+        expect(find.byType(ScoreOverviewPage), findsOneWidget);
+        expect(find.byType(LabComingSoonPage), findsNothing);
+      }
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.text('논술 LAB'), findsOneWidget);

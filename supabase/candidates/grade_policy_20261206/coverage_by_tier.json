@@ -3,11 +3,11 @@
   "registered_subjects": {
     "count": 655,
     "tiers": {
-      "A": 90,
+      "A": 91,
       "B": 0,
-      "C": 155,
-      "D": 3,
-      "E": 407
+      "C": 263,
+      "D": 0,
+      "E": 301
     },
     "rows": [
       {
@@ -17,7 +17,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "62b913b7-9692-571f-af3d-4d0c1b7d0e7d",
@@ -26,7 +26,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "62b913b7-9692-571f-af3d-4d0c1b7d0e7d",
@@ -170,7 +170,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "fb9ae133-860e-547f-a99d-f49ab2081068",
@@ -179,7 +179,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "fb9ae133-860e-547f-a99d-f49ab2081068",
@@ -224,7 +224,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -233,7 +233,7 @@
         "grade_level": 2,
         "subject_label": "경제",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -242,7 +242,7 @@
         "grade_level": 2,
         "subject_label": "동아시아사",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -251,7 +251,7 @@
         "grade_level": 2,
         "subject_label": "사회문화",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -260,7 +260,7 @@
         "grade_level": 2,
         "subject_label": "세계사",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -269,7 +269,7 @@
         "grade_level": 2,
         "subject_label": "물리학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -278,7 +278,7 @@
         "grade_level": 2,
         "subject_label": "생명과학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -287,7 +287,7 @@
         "grade_level": 2,
         "subject_label": "생활과윤리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -296,7 +296,7 @@
         "grade_level": 2,
         "subject_label": "세계지리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -305,7 +305,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -323,7 +323,7 @@
         "grade_level": 2,
         "subject_label": "윤리와사상",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -332,7 +332,7 @@
         "grade_level": 2,
         "subject_label": "정치와법",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -341,7 +341,7 @@
         "grade_level": 2,
         "subject_label": "지구과학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -359,7 +359,7 @@
         "grade_level": 2,
         "subject_label": "한국지리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
@@ -368,7 +368,7 @@
         "grade_level": 2,
         "subject_label": "화학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "2ef2d2f0-b947-5df7-b01b-d919fd508dff",
@@ -377,7 +377,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "2ef2d2f0-b947-5df7-b01b-d919fd508dff",
@@ -386,7 +386,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "2ef2d2f0-b947-5df7-b01b-d919fd508dff",
@@ -431,7 +431,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "4fa60f89-a959-5479-8bf6-f2d4c493a829",
@@ -440,7 +440,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "4fa60f89-a959-5479-8bf6-f2d4c493a829",
@@ -494,7 +494,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "fc7148ef-1ddb-528e-91e8-551257798960",
@@ -566,7 +566,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "fc7148ef-1ddb-528e-91e8-551257798960",
@@ -863,7 +863,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
@@ -881,7 +881,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
@@ -908,7 +908,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
@@ -980,7 +980,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
@@ -1061,7 +1061,7 @@
         "grade_level": 3,
         "subject_label": "국어(언매)",
         "published_key_count": 1,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
@@ -1070,7 +1070,7 @@
         "grade_level": 3,
         "subject_label": "국어(화작)",
         "published_key_count": 1,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
@@ -1493,7 +1493,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
@@ -1565,7 +1565,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
@@ -1646,7 +1646,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
@@ -1655,7 +1655,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
@@ -1700,7 +1700,7 @@
         "grade_level": 3,
         "subject_label": "국어(언매)",
         "published_key_count": 2,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
@@ -1709,7 +1709,7 @@
         "grade_level": 3,
         "subject_label": "국어(화작)",
         "published_key_count": 2,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
@@ -1799,7 +1799,7 @@
         "grade_level": 3,
         "subject_label": "수학(기하)",
         "published_key_count": 2,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
@@ -1808,7 +1808,7 @@
         "grade_level": 3,
         "subject_label": "수학(미적)",
         "published_key_count": 2,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
@@ -1817,7 +1817,7 @@
         "grade_level": 3,
         "subject_label": "수학(확통)",
         "published_key_count": 2,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
@@ -1907,7 +1907,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "e6ea5df6-8698-5891-949c-12e3ea6e8eda",
@@ -1916,7 +1916,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "e6ea5df6-8698-5891-949c-12e3ea6e8eda",
@@ -1961,7 +1961,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "3fe8afb3-5b8c-5bc6-a46b-0e29126471a4",
@@ -1970,7 +1970,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "3fe8afb3-5b8c-5bc6-a46b-0e29126471a4",
@@ -2033,7 +2033,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
@@ -2105,7 +2105,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
@@ -2708,7 +2708,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
@@ -2726,7 +2726,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
@@ -2951,7 +2951,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
@@ -2960,7 +2960,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
@@ -3005,7 +3005,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
@@ -3014,7 +3014,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
@@ -3059,7 +3059,7 @@
         "grade_level": 3,
         "subject_label": "경제",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3086,7 +3086,7 @@
         "grade_level": 3,
         "subject_label": "동아시아사",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3095,7 +3095,7 @@
         "grade_level": 3,
         "subject_label": "물리학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3104,7 +3104,7 @@
         "grade_level": 3,
         "subject_label": "물리학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3113,7 +3113,7 @@
         "grade_level": 3,
         "subject_label": "사회문화",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3122,7 +3122,7 @@
         "grade_level": 3,
         "subject_label": "생명과학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3131,7 +3131,7 @@
         "grade_level": 3,
         "subject_label": "생명과학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3140,7 +3140,7 @@
         "grade_level": 3,
         "subject_label": "생활과윤리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3149,7 +3149,7 @@
         "grade_level": 3,
         "subject_label": "세계사",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3158,7 +3158,7 @@
         "grade_level": 3,
         "subject_label": "세계지리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3203,7 +3203,7 @@
         "grade_level": 3,
         "subject_label": "윤리와사상",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3212,7 +3212,7 @@
         "grade_level": 3,
         "subject_label": "정치와법",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3221,7 +3221,7 @@
         "grade_level": 3,
         "subject_label": "지구과학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3230,7 +3230,7 @@
         "grade_level": 3,
         "subject_label": "지구과학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3248,7 +3248,7 @@
         "grade_level": 3,
         "subject_label": "한국지리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3257,7 +3257,7 @@
         "grade_level": 3,
         "subject_label": "화학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
@@ -3266,7 +3266,7 @@
         "grade_level": 3,
         "subject_label": "화학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
@@ -3275,7 +3275,7 @@
         "grade_level": 3,
         "subject_label": "국어(언매)",
         "published_key_count": 1,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
@@ -3293,7 +3293,7 @@
         "grade_level": 3,
         "subject_label": "국어(화작)",
         "published_key_count": 1,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
@@ -3383,7 +3383,7 @@
         "grade_level": 3,
         "subject_label": "수학(기하)",
         "published_key_count": 1,
-        "evidence_tier": "D"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
@@ -3392,7 +3392,7 @@
         "grade_level": 3,
         "subject_label": "수학(미적)",
         "published_key_count": 1,
-        "evidence_tier": "D"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
@@ -3401,7 +3401,7 @@
         "grade_level": 3,
         "subject_label": "수학(확통)",
         "published_key_count": 1,
-        "evidence_tier": "D"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
@@ -3491,7 +3491,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
@@ -3500,7 +3500,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
@@ -3518,7 +3518,7 @@
         "grade_level": 1,
         "subject_label": "통합과학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
@@ -3527,7 +3527,7 @@
         "grade_level": 1,
         "subject_label": "통합사회",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
@@ -3545,7 +3545,7 @@
         "grade_level": 3,
         "subject_label": "경제",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3572,7 +3572,7 @@
         "grade_level": 3,
         "subject_label": "동아시아사",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3581,7 +3581,7 @@
         "grade_level": 3,
         "subject_label": "물리학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3590,7 +3590,7 @@
         "grade_level": 3,
         "subject_label": "물리학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3599,7 +3599,7 @@
         "grade_level": 3,
         "subject_label": "사회문화",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3608,7 +3608,7 @@
         "grade_level": 3,
         "subject_label": "생명과학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3617,7 +3617,7 @@
         "grade_level": 3,
         "subject_label": "생명과학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3626,7 +3626,7 @@
         "grade_level": 3,
         "subject_label": "생활과윤리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3635,7 +3635,7 @@
         "grade_level": 3,
         "subject_label": "세계사",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3680,7 +3680,7 @@
         "grade_level": 3,
         "subject_label": "윤리와사상",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3689,7 +3689,7 @@
         "grade_level": 3,
         "subject_label": "정치와법",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3698,7 +3698,7 @@
         "grade_level": 3,
         "subject_label": "지구과학1",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3707,7 +3707,7 @@
         "grade_level": 3,
         "subject_label": "지구과학2",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3725,7 +3725,7 @@
         "grade_level": 3,
         "subject_label": "한국지리",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
@@ -3752,7 +3752,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
@@ -3761,7 +3761,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
@@ -3779,7 +3779,7 @@
         "grade_level": 2,
         "subject_label": "통합과학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
@@ -3788,7 +3788,7 @@
         "grade_level": 2,
         "subject_label": "통합사회",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
@@ -3806,7 +3806,7 @@
         "grade_level": 1,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
@@ -3815,7 +3815,7 @@
         "grade_level": 1,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
@@ -3833,7 +3833,7 @@
         "grade_level": 1,
         "subject_label": "통합과학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
@@ -3842,7 +3842,7 @@
         "grade_level": 1,
         "subject_label": "통합사회",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
@@ -3860,7 +3860,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
@@ -3869,7 +3869,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
@@ -3887,7 +3887,7 @@
         "grade_level": 2,
         "subject_label": "통합과학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
@@ -3896,7 +3896,7 @@
         "grade_level": 2,
         "subject_label": "통합사회",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
@@ -4445,7 +4445,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
@@ -4526,7 +4526,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
@@ -4598,7 +4598,7 @@
         "grade_level": 2,
         "subject_label": "국어",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
@@ -4679,7 +4679,7 @@
         "grade_level": 2,
         "subject_label": "수학",
         "published_key_count": 0,
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
@@ -4958,7 +4958,7 @@
         "grade_level": 3,
         "subject_label": "한국사",
         "published_key_count": 1,
-        "evidence_tier": "E"
+        "evidence_tier": "A"
       },
       {
         "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
@@ -5910,11 +5910,11 @@
   "subjects_with_published_keys": {
     "count": 186,
     "tiers": {
-      "A": 15,
+      "A": 16,
       "B": 0,
-      "C": 155,
-      "D": 3,
-      "E": 13
+      "C": 167,
+      "D": 0,
+      "E": 3
     }
   },
   "subjects_without_keys": {
@@ -5922,19 +5922,19 @@
     "policy_only_tiers": {
       "A": 75,
       "B": 0,
-      "C": 0,
+      "C": 96,
       "D": 0,
-      "E": 394
+      "E": 298
     }
   },
   "current_published_keys_2024_2026": {
     "count": 206,
     "tiers": {
-      "A": 19,
+      "A": 20,
       "B": 0,
-      "C": 166,
-      "D": 3,
-      "E": 18
+      "C": 183,
+      "D": 0,
+      "E": 3
     },
     "rows": [
       {
@@ -5952,7 +5952,7 @@
           "execution_year": 2026,
           "exam_subject_id": "5484d324-c33f-527f-8998-57b9a9da5828"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "0e29f259-a8de-516d-b882-1896f1158ab5",
@@ -7329,7 +7329,7 @@
           "execution_year": 2025,
           "exam_subject_id": "ea0d509b-c32b-5451-b9bf-a149a0d18fad"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "6b3ee8f4-3f50-592b-8351-65cde2fe9600",
@@ -7346,7 +7346,7 @@
           "execution_year": 2025,
           "exam_subject_id": "d8eff1fb-5a51-5d3b-b112-24837e2d519e"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "6c0738a4-971f-509d-9e3c-625500797cb5",
@@ -7737,7 +7737,7 @@
           "execution_year": 2025,
           "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "cfaf595b-18ac-5482-be73-8be26b080d1f",
@@ -7754,7 +7754,7 @@
           "execution_year": 2025,
           "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "69962177-060b-5eff-bc33-c5c4a9851ccd",
@@ -7771,7 +7771,7 @@
           "execution_year": 2025,
           "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "e71f0140-c642-5a94-8ed6-c6e7b2ed123b",
@@ -7788,7 +7788,7 @@
           "execution_year": 2025,
           "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "42b50fd3-a258-5872-bb86-22deaefeee55",
@@ -7958,7 +7958,7 @@
           "execution_year": 2025,
           "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "f72297dd-b055-5997-87fb-58aa3c537bbb",
@@ -7975,7 +7975,7 @@
           "execution_year": 2025,
           "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "269de9df-00b5-5b26-8222-9e5f9c5af489",
@@ -7992,7 +7992,7 @@
           "execution_year": 2025,
           "exam_subject_id": "bfab72b4-7aea-5fd5-ba0f-f73d61acb467"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "622ddf25-a27c-5827-8df5-16a5eb17bcd8",
@@ -8009,7 +8009,7 @@
           "execution_year": 2025,
           "exam_subject_id": "bfab72b4-7aea-5fd5-ba0f-f73d61acb467"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "12f5d3b5-abae-53c9-9540-f6fa3e8848d7",
@@ -8026,7 +8026,7 @@
           "execution_year": 2025,
           "exam_subject_id": "17e209b0-6ffb-5f49-8b69-c8e93aec86b6"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "8cf816aa-a084-5494-93ca-84cd43595f05",
@@ -8043,7 +8043,7 @@
           "execution_year": 2025,
           "exam_subject_id": "17e209b0-6ffb-5f49-8b69-c8e93aec86b6"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "4fb7bcbd-4abf-5f84-9e01-271f99c8f390",
@@ -8264,7 +8264,7 @@
           "execution_year": 2026,
           "exam_subject_id": "8ee8b40e-4026-5c17-bd16-e88d5213cbc5"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "C"
       },
       {
         "key_id": "8da15ba6-82e9-530a-9a33-f125b0b6db23",
@@ -8434,7 +8434,7 @@
           "execution_year": 2026,
           "exam_subject_id": "af153654-9094-5042-8246-2c9c81c85ba0"
         },
-        "evidence_tier": "D"
+        "evidence_tier": "C"
       },
       {
         "key_id": "b477cf14-7256-50d3-8988-9e832c68851f",
@@ -8451,7 +8451,7 @@
           "execution_year": 2026,
           "exam_subject_id": "025ba84a-3b4b-56b0-813e-c7dfc53b395c"
         },
-        "evidence_tier": "D"
+        "evidence_tier": "C"
       },
       {
         "key_id": "51115894-5a52-5d8f-97a3-23c99be287d4",
@@ -8468,7 +8468,7 @@
           "execution_year": 2026,
           "exam_subject_id": "794d77bf-88fb-589e-9f52-ae388f43f363"
         },
-        "evidence_tier": "D"
+        "evidence_tier": "C"
       },
       {
         "key_id": "d4c881fc-f40a-59ff-85ee-e313db0959b5",
@@ -9386,7 +9386,7 @@
           "execution_year": 2024,
           "exam_subject_id": "144abafe-ebbb-5d65-812c-6d89b9acb414"
         },
-        "evidence_tier": "E"
+        "evidence_tier": "A"
       },
       {
         "key_id": "77303eb6-be83-5000-9f1a-570f16ac782c",

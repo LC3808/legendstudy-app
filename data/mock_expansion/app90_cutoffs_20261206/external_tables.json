@@ -1,0 +1,1130 @@
+{
+  "tables": [
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "korean",
+      "elective": "화법과 작문",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon01_01",
+      "source_label": "국어(화법과 작문)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 92,
+          "standard_score": 130
+        },
+        {
+          "grade": 2,
+          "raw_score": 87,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 78,
+          "standard_score": 117
+        },
+        {
+          "grade": 4,
+          "raw_score": 69,
+          "standard_score": 108
+        },
+        {
+          "grade": 5,
+          "raw_score": 56,
+          "standard_score": 96
+        },
+        {
+          "grade": 6,
+          "raw_score": 43,
+          "standard_score": 84
+        },
+        {
+          "grade": 7,
+          "raw_score": 29,
+          "standard_score": 71
+        },
+        {
+          "grade": 8,
+          "raw_score": 21,
+          "standard_score": 64
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "korean",
+      "elective": "언어와 매체",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon01_02",
+      "source_label": "국어(언어와 매체)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 86,
+          "standard_score": 130
+        },
+        {
+          "grade": 2,
+          "raw_score": 81,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 73,
+          "standard_score": 117
+        },
+        {
+          "grade": 4,
+          "raw_score": 64,
+          "standard_score": 108
+        },
+        {
+          "grade": 5,
+          "raw_score": 51,
+          "standard_score": 96
+        },
+        {
+          "grade": 6,
+          "raw_score": 39,
+          "standard_score": 84
+        },
+        {
+          "grade": 7,
+          "raw_score": 26,
+          "standard_score": 71
+        },
+        {
+          "grade": 8,
+          "raw_score": 19,
+          "standard_score": 64
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "math",
+      "elective": "확률과 통계",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon02_01",
+      "source_label": "수학(확률과 통계)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 91,
+          "standard_score": 131
+        },
+        {
+          "grade": 2,
+          "raw_score": 84,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 76,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 63,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 43,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 23,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 14,
+          "standard_score": 72
+        },
+        {
+          "grade": 8,
+          "raw_score": null,
+          "standard_score": null
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "math",
+      "elective": "미적분",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon02_02",
+      "source_label": "수학(미적분)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 87,
+          "standard_score": 131
+        },
+        {
+          "grade": 2,
+          "raw_score": 80,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 72,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 58,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 38,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 20,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 12,
+          "standard_score": 72
+        },
+        {
+          "grade": 8,
+          "raw_score": null,
+          "standard_score": null
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "math",
+      "elective": "기하",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon02_03",
+      "source_label": "수학(기하)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 89,
+          "standard_score": 131
+        },
+        {
+          "grade": 2,
+          "raw_score": 80,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 73,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 60,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 39,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 21,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 13,
+          "standard_score": 72
+        },
+        {
+          "grade": 8,
+          "raw_score": null,
+          "standard_score": null
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "execution_year": 2025,
+      "exam_date": "2025-11-13",
+      "subject_code": "korean",
+      "elective": "화법과 작문",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+      "source_sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+      "table_id": "tabCon01_01",
+      "source_label": "국어(화법과 작문)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 90,
+          "standard_score": 133
+        },
+        {
+          "grade": 2,
+          "raw_score": 83,
+          "standard_score": 126
+        },
+        {
+          "grade": 3,
+          "raw_score": 73,
+          "standard_score": 117
+        },
+        {
+          "grade": 4,
+          "raw_score": 63,
+          "standard_score": 107
+        },
+        {
+          "grade": 5,
+          "raw_score": 49,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 37,
+          "standard_score": 83
+        },
+        {
+          "grade": 7,
+          "raw_score": 27,
+          "standard_score": 73
+        },
+        {
+          "grade": 8,
+          "raw_score": 20,
+          "standard_score": 66
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "execution_year": 2025,
+      "exam_date": "2025-11-13",
+      "subject_code": "korean",
+      "elective": "언어와 매체",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+      "source_sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+      "table_id": "tabCon01_02",
+      "source_label": "국어(언어와 매체)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 85,
+          "standard_score": 133
+        },
+        {
+          "grade": 2,
+          "raw_score": 78,
+          "standard_score": 126
+        },
+        {
+          "grade": 3,
+          "raw_score": 69,
+          "standard_score": 117
+        },
+        {
+          "grade": 4,
+          "raw_score": 59,
+          "standard_score": 107
+        },
+        {
+          "grade": 5,
+          "raw_score": 46,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 35,
+          "standard_score": 83
+        },
+        {
+          "grade": 7,
+          "raw_score": 25,
+          "standard_score": 73
+        },
+        {
+          "grade": 8,
+          "raw_score": 17,
+          "standard_score": 66
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "execution_year": 2025,
+      "exam_date": "2025-11-13",
+      "subject_code": "math",
+      "elective": "확률과 통계",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+      "source_sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+      "table_id": "tabCon02_01",
+      "source_label": "수학(확률과 통계)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 87,
+          "standard_score": 128
+        },
+        {
+          "grade": 2,
+          "raw_score": 82,
+          "standard_score": 124
+        },
+        {
+          "grade": 3,
+          "raw_score": 76,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 65,
+          "standard_score": 111
+        },
+        {
+          "grade": 5,
+          "raw_score": 41,
+          "standard_score": 92
+        },
+        {
+          "grade": 6,
+          "raw_score": 24,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 17,
+          "standard_score": 74
+        },
+        {
+          "grade": 8,
+          "raw_score": 13,
+          "standard_score": 71
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "execution_year": 2025,
+      "exam_date": "2025-11-13",
+      "subject_code": "math",
+      "elective": "미적분",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+      "source_sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+      "table_id": "tabCon02_02",
+      "source_label": "수학(미적분)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 85,
+          "standard_score": 128
+        },
+        {
+          "grade": 2,
+          "raw_score": 80,
+          "standard_score": 124
+        },
+        {
+          "grade": 3,
+          "raw_score": 73,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 62,
+          "standard_score": 111
+        },
+        {
+          "grade": 5,
+          "raw_score": 37,
+          "standard_score": 92
+        },
+        {
+          "grade": 6,
+          "raw_score": 20,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 14,
+          "standard_score": 74
+        },
+        {
+          "grade": 8,
+          "raw_score": 10,
+          "standard_score": 71
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "execution_year": 2025,
+      "exam_date": "2025-11-13",
+      "subject_code": "math",
+      "elective": "기하",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+      "source_sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+      "table_id": "tabCon02_03",
+      "source_label": "수학(기하)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 85,
+          "standard_score": 128
+        },
+        {
+          "grade": 2,
+          "raw_score": 81,
+          "standard_score": 124
+        },
+        {
+          "grade": 3,
+          "raw_score": 74,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 63,
+          "standard_score": 111
+        },
+        {
+          "grade": 5,
+          "raw_score": 37,
+          "standard_score": 92
+        },
+        {
+          "grade": 6,
+          "raw_score": 20,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 14,
+          "standard_score": 74
+        },
+        {
+          "grade": 8,
+          "raw_score": 10,
+          "standard_score": 71
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "execution_year": 2026,
+      "exam_date": "2026-06-04",
+      "subject_code": "korean",
+      "elective": "화법과 작문",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+      "source_sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+      "table_id": "tabCon01_01",
+      "source_label": "국어(화법과 작문)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 95,
+          "standard_score": 128
+        },
+        {
+          "grade": 2,
+          "raw_score": 90,
+          "standard_score": 124
+        },
+        {
+          "grade": 3,
+          "raw_score": 83,
+          "standard_score": 118
+        },
+        {
+          "grade": 4,
+          "raw_score": 73,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 59,
+          "standard_score": 97
+        },
+        {
+          "grade": 6,
+          "raw_score": 42,
+          "standard_score": 83
+        },
+        {
+          "grade": 7,
+          "raw_score": 28,
+          "standard_score": 70
+        },
+        {
+          "grade": 8,
+          "raw_score": 19,
+          "standard_score": 63
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "execution_year": 2026,
+      "exam_date": "2026-06-04",
+      "subject_code": "korean",
+      "elective": "언어와 매체",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+      "source_sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+      "table_id": "tabCon01_02",
+      "source_label": "국어(언어와 매체)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 95,
+          "standard_score": 128
+        },
+        {
+          "grade": 2,
+          "raw_score": 90,
+          "standard_score": 124
+        },
+        {
+          "grade": 3,
+          "raw_score": 83,
+          "standard_score": 118
+        },
+        {
+          "grade": 4,
+          "raw_score": 73,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 59,
+          "standard_score": 97
+        },
+        {
+          "grade": 6,
+          "raw_score": 42,
+          "standard_score": 83
+        },
+        {
+          "grade": 7,
+          "raw_score": 27,
+          "standard_score": 70
+        },
+        {
+          "grade": 8,
+          "raw_score": 19,
+          "standard_score": 63
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "execution_year": 2026,
+      "exam_date": "2026-06-04",
+      "subject_code": "math",
+      "elective": "확률과 통계",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+      "source_sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+      "table_id": "tabCon02_01",
+      "source_label": "수학(확률과 통계)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 91,
+          "standard_score": 129
+        },
+        {
+          "grade": 2,
+          "raw_score": 83,
+          "standard_score": 123
+        },
+        {
+          "grade": 3,
+          "raw_score": 76,
+          "standard_score": 118
+        },
+        {
+          "grade": 4,
+          "raw_score": 66,
+          "standard_score": 111
+        },
+        {
+          "grade": 5,
+          "raw_score": 43,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 22,
+          "standard_score": 78
+        },
+        {
+          "grade": 7,
+          "raw_score": 15,
+          "standard_score": 73
+        },
+        {
+          "grade": 8,
+          "raw_score": 10,
+          "standard_score": 69
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "execution_year": 2026,
+      "exam_date": "2026-06-04",
+      "subject_code": "math",
+      "elective": "미적분",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+      "source_sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+      "table_id": "tabCon02_02",
+      "source_label": "수학(미적분)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 88,
+          "standard_score": 129
+        },
+        {
+          "grade": 2,
+          "raw_score": 80,
+          "standard_score": 123
+        },
+        {
+          "grade": 3,
+          "raw_score": 73,
+          "standard_score": 118
+        },
+        {
+          "grade": 4,
+          "raw_score": 64,
+          "standard_score": 111
+        },
+        {
+          "grade": 5,
+          "raw_score": 40,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 18,
+          "standard_score": 78
+        },
+        {
+          "grade": 7,
+          "raw_score": 11,
+          "standard_score": 73
+        },
+        {
+          "grade": 8,
+          "raw_score": 6,
+          "standard_score": 69
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "execution_year": 2026,
+      "exam_date": "2026-06-04",
+      "subject_code": "math",
+      "elective": "기하",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+      "source_sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+      "table_id": "tabCon02_03",
+      "source_label": "수학(기하)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 91,
+          "standard_score": 129
+        },
+        {
+          "grade": 2,
+          "raw_score": 83,
+          "standard_score": 123
+        },
+        {
+          "grade": 3,
+          "raw_score": 76,
+          "standard_score": 118
+        },
+        {
+          "grade": 4,
+          "raw_score": 66,
+          "standard_score": 111
+        },
+        {
+          "grade": 5,
+          "raw_score": 43,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 22,
+          "standard_score": 78
+        },
+        {
+          "grade": 7,
+          "raw_score": 15,
+          "standard_score": 73
+        },
+        {
+          "grade": 8,
+          "raw_score": 10,
+          "standard_score": 69
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "02e67848-cd05-5b3a-bb99-4de2e9198c2c",
+      "execution_year": 2022,
+      "exam_date": "2022-06-09",
+      "subject_code": "math",
+      "elective": "미적분",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20220609/go3_resultCut.asp",
+      "source_sha256": "51dd926c59e93f84fb47c000158cc988a657b8f75bad47149e3ac8cf763e1646",
+      "table_id": "tabCon02_02",
+      "source_label": "수학(미적분)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 85,
+          "standard_score": 134
+        },
+        {
+          "grade": 2,
+          "raw_score": 76,
+          "standard_score": 127
+        },
+        {
+          "grade": 3,
+          "raw_score": 65,
+          "standard_score": 118
+        },
+        {
+          "grade": 4,
+          "raw_score": 52,
+          "standard_score": 107
+        },
+        {
+          "grade": 5,
+          "raw_score": 33,
+          "standard_score": 92
+        },
+        {
+          "grade": 6,
+          "raw_score": 17,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 12,
+          "standard_score": 75
+        },
+        {
+          "grade": 8,
+          "raw_score": 9,
+          "standard_score": 72
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE"
+    }
+  ],
+  "blocked": [
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "math",
+      "elective": "확률과 통계",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon02_01",
+      "source_label": "수학(확률과 통계)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 91,
+          "standard_score": 131
+        },
+        {
+          "grade": 2,
+          "raw_score": 84,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 76,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 63,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 43,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 23,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 14,
+          "standard_score": 72
+        },
+        {
+          "grade": 8,
+          "raw_score": null,
+          "standard_score": null
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE",
+      "reason": "RAW_GRADE_8_BLANK; no other-institution fill"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "math",
+      "elective": "미적분",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon02_02",
+      "source_label": "수학(미적분)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 87,
+          "standard_score": 131
+        },
+        {
+          "grade": 2,
+          "raw_score": 80,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 72,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 58,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 38,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 20,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 12,
+          "standard_score": 72
+        },
+        {
+          "grade": 8,
+          "raw_score": null,
+          "standard_score": null
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE",
+      "reason": "RAW_GRADE_8_BLANK; no other-institution fill"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "execution_year": 2025,
+      "exam_date": "2025-09-03",
+      "subject_code": "math",
+      "elective": "기하",
+      "source_url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+      "source_sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+      "table_id": "tabCon02_03",
+      "source_label": "수학(기하)",
+      "rows": [
+        {
+          "grade": 1,
+          "raw_score": 89,
+          "standard_score": 131
+        },
+        {
+          "grade": 2,
+          "raw_score": 80,
+          "standard_score": 125
+        },
+        {
+          "grade": 3,
+          "raw_score": 73,
+          "standard_score": 119
+        },
+        {
+          "grade": 4,
+          "raw_score": 60,
+          "standard_score": 109
+        },
+        {
+          "grade": 5,
+          "raw_score": 39,
+          "standard_score": 94
+        },
+        {
+          "grade": 6,
+          "raw_score": 21,
+          "standard_score": 79
+        },
+        {
+          "grade": 7,
+          "raw_score": 13,
+          "standard_score": 72
+        },
+        {
+          "grade": 8,
+          "raw_score": null,
+          "standard_score": null
+        }
+      ],
+      "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+      "original_publisher": "종로학원",
+      "score_kind": "raw_estimate",
+      "announced_at": null,
+      "captured_at": "2026-12-06",
+      "verification": "HTML_SCHEMA_AND_INDEPENDENT_REGEX_AGREE",
+      "reason": "RAW_GRADE_8_BLANK; no other-institution fill"
+    }
+  ]
+}

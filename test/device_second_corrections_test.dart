@@ -346,7 +346,7 @@ void main() {
         UncontrolledProviderScope(container: c, child: const LegendStudyApp()),
       );
       await t.pumpAndSettle();
-      // Canonical LAB home: 내신 LAB / 수능 LAB are 준비 중 detail pages.
+      // School analysis stays pending; mock LAB reaches the existing native results.
       await t.tap(find.text('내신 LAB'));
       await t.pumpAndSettle();
       expect(find.byType(LabComingSoonPage), findsOneWidget);
@@ -355,7 +355,10 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('수능 LAB'));
       await t.pumpAndSettle();
-      expect(find.byType(LabComingSoonPage), findsOneWidget);
+      expect(find.byType(ScoreOverviewPage), findsOneWidget);
+      expect(find.byType(LabComingSoonPage), findsNothing);
+      expect(find.text('수능 LAB 성적 기록'), findsOneWidget);
+      expect(find.text('모의고사로 가기'), findsOneWidget);
       router.pop();
       await t.pumpAndSettle();
       // Legacy score URLs still resolve (routes preserved, reachable from MY).

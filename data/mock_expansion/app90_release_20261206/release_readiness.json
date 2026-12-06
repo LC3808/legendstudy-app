@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "scope": "APP90 release/badge/notifications/credit readiness; read-only production",
+  "overall": "PARTIAL",
+  "branch": "codex/app90-data-release-20261206",
+  "source_head": "6dc9c160bfbf421fc2cdba901b75ba9b03fbd7f6",
+  "official_main_at_start": "9a2fc244",
+  "production_changes": 0,
+  "production_awards": 0,
+  "deployment": 0,
+  "store_submission": 0,
+  "production_readonly": {
+    "checked_at_kst": "2026-12-06 18:31–18:34",
+    "project": "stlhijzpjfgwwdgunlsd",
+    "signup": {
+      "actual_grant": 3,
+      "candidate_display": 2,
+      "new_helper_present": false,
+      "functions_md5": {
+        "essay_private.credit_profile_signup()": "55587b0a508e70cbc1592273c74a7762",
+        "public.account_benefit_claim(uuid,jsonb)": "28d435421c39957e5546c9e99ee3764f",
+        "public.essay_claim_signup_credit()": "9e6634e02768178541e20c4b13fecbe7"
+      }
+    },
+    "badge": {
+      "schema_present": false,
+      "consumer_rpcs_present": false,
+      "executor_present": false,
+      "pg_cron_version": "1.6.4",
+      "pg_net_version": "0.20.4"
+    },
+    "personal_notifications": {
+      "table_present": true,
+      "rls": true,
+      "consumer_rpc_count": 4,
+      "security_definer": true,
+      "search_path_empty": true,
+      "authenticated_execute": true,
+      "anon_execute": false,
+      "direct_table_grants": 0,
+      "live_student_rpc": "NOT_TESTED",
+      "generation": "NOT_ACTIVE",
+      "reinstall_required": false
+    },
+    "deletion_ack": {
+      "token_schema_present": false,
+      "ack_v2_present": false,
+      "pending_erased_count": 10,
+      "historical_pending_count": 8,
+      "cron_job": 2,
+      "cron_active": true,
+      "schedule": "* * * * *",
+      "worker_version": 38,
+      "worker_bundle_sha256": "fad74e88a2b5308f19b165e33759bf28b71818d67ba3b4853e55266a452f86a6",
+      "baseline_md5": {
+        "guard_request": "ec2b8f8ffcb86b30a001265563b0d16d",
+        "notifications": "ec59befb802d9fff30caee85ab73d3c1",
+        "id_only_ack": "1ad4b8b75e09962770107b96c62871a8"
+      },
+      "forced_ack": 0
+    }
+  },
+  "badge": {
+    "catalog": 25,
+    "eligible": 24,
+    "essay_growth": "HOLD",
+    "university_collection": "HOLD_EXCLUDED_STUDENT_RELEASE_UI",
+    "engine": "IMPLEMENTED",
+    "operational_activation": "APPROVAL_PENDING",
+    "source_history_preserved": true,
+    "dry_run": "NOT_TESTED_PRODUCTION",
+    "dry_run_plan": {
+      "first": 5,
+      "full_page": 20,
+      "fixed_cutoff_and_policy": true,
+      "all_users_in_single_unbounded_query": false,
+      "actual_grant": false,
+      "threshold_historical_time": "UNKNOWN where existing daily projection cannot prove crossing; never substitute award timestamp",
+      "snapshot_limit": "Independent page transactions can see late source corrections; compare source digests and rerun changed source before approved actual grant"
+    }
+  },
+  "owner_decisions": [
+    {
+      "topic": "Learning design",
+      "ids": [
+        "P18"
+      ],
+      "current": "Existing learning V2/default, V3 previews preserved; Catalog25/eligible24",
+      "decision": "Final learning artwork approval only; no university redesign",
+      "source": "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비"
+    },
+    {
+      "topic": "First valid study and streak",
+      "ids": [
+        "P01",
+        "P02"
+      ],
+      "current": "1second first completed session; KST union30min/day streak candidate",
+      "decision": "Approve existing candidate or approved change to first5min; final qualifying streak threshold",
+      "source": "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비"
+    },
+    {
+      "topic": "Daily/monthly lifetime versus repeat",
+      "ids": [
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "current": "Lifetime once per badge; uniqueness and awarded history preserved",
+      "decision": "Confirm lifetime candidate or specify repeat display policy; repeat UI is not implemented",
+      "source": "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비"
+    },
+    {
+      "topic": "Exclusion and invalidation",
+      "ids": [
+        "P09",
+        "P12",
+        "P13"
+      ],
+      "current": "Explicit source ID/evidence exclusion; ordinary correction preserves awards",
+      "decision": "Final test-record evidence criteria and explicit fraud/deletion revocation procedure; no blanket admin exclusion",
+      "source": "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비"
+    },
+    {
+      "topic": "Essay historical eligibility",
+      "ids": [
+        "P14",
+        "P15"
+      ],
+      "current": "essay_exam_private.runs completed+result, valid same-user/same-exam parent for revision",
+      "decision": "Confirm source scope; other legacy and Math stores are not silently counted",
+      "source": "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비"
+    },
+    {
+      "topic": "day_8 title",
+      "ids": [
+        "P17"
+      ],
+      "current": "한계 돌파 preserved",
+      "decision": "Only if changing to 집중의 정점; no new approval needed to invent a third title",
+      "source": "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비"
+    },
+    {
+      "topic": "Badge operational installation/executor/backfill",
+      "ids": [],
+      "current": "G/H candidate OFF; production badge schema absent",
+      "decision": "Approve G install, reviewed final policy version/activation, H interval/activation, five-person then paged full dry-run, separately actual historic grant",
+      "source": "wiki/student-activation-ui-20261130.md"
+    },
+    {
+      "topic": "Free2 production alignment",
+      "ids": [],
+      "current": "App candidate text2, production3",
+      "decision": "Owner I SQL application and related WEB text deployment; never reduce current balances",
+      "source": "wiki/signup-credit-policy-two-20261125.md"
+    },
+    {
+      "topic": "Deletion ACK maintenance",
+      "ids": [],
+      "current": "Token V2 absent; pending10 and cron minute job active",
+      "decision": "Separate J DB+Worker+schedule maintenance approval; success then token ACK only",
+      "source": "wiki/notification-loading-fix-20261111.md"
+    },
+    {
+      "topic": "Release submission",
+      "ids": [],
+      "current": "APP90/1.0.8 candidate; public iOS1.0.6(88), Android1.0.6",
+      "decision": "Final build number availability, device/update QA, store submission separate Owner approval",
+      "source": "wiki/app-release-89-preparation-20261125.md"
+    }
+  ],
+  "already_confirmed_do_not_reopen": [
+    "P06 KST",
+    "P07 interval union",
+    "P08 valid past learning recognition principle",
+    "P10 no blanket admin exclusion",
+    "P16 essay_growth HOLD",
+    "University Collection HOLD",
+    "no AI for badge evaluation",
+    "no paid infrastructure"
+  ],
+  "packages": {
+    "A": {
+      "path": "supabase/candidates/mock_results_20261206",
+      "execution_order": [
+        "00_preflight.sql",
+        "01_install.sql",
+        "02_bind_reviewed_cutoffs.sql",
+        "03_validate.sql"
+      ],
+      "rollback": "04_rollback.sql",
+      "reapply": "05_resume.sql",
+      "notes": "Initial capture OFF; bind reviewed exact-key curves before enabling. Retain attempts and history on rollback."
+    },
+    "B": {
+      "path": "supabase/candidates/grade_policy_20261206",
+      "execution_order": [
+        "00_preflight.sql",
+        "01_grade_policy.sql",
+        "02_decimal_scoring.sql",
+        "03_policy_seed.sql",
+        "04_validate.sql",
+        "07_dry_run.sql",
+        "06_enable_after_approval.sql"
+      ],
+      "rollback": "05_disable.sql",
+      "depends_on": [
+        "A"
+      ],
+      "notes": "Base policy seed only. Final86-policy D is separate and comes after draft keys. Source policy installation is independent of global activation; activate only after all scoped verification/Owner approval."
+    },
+    "C": {
+      "path": "supabase/candidates/app90_answers_final_20261206",
+      "status": "INTEGRATED_ISOLATED_PASS_NOT_DEPLOYED",
+      "papers": 86,
+      "questions": 2210,
+      "integer_keys": 78,
+      "decimal_keys": 8,
+      "grade_cutoffs_created": 0,
+      "existing_math_key_ids_preserved": 10,
+      "execution_order": [
+        "00_preflight.sql",
+        "01_seed_draft.sql",
+        "02_verify_draft.sql",
+        "D_FINAL86_SEED",
+        "B06_SEPARATE_OWNER_FEATURE_ACTIVATION",
+        "03_publish_after_grade_approval.sql",
+        "04_postflight.sql"
+      ],
+      "rollback": "05_withdraw_preserve.sql",
+      "depends_on": [
+        "A result schema",
+        "B policy/numeric schema",
+        "D final86 exact-scope policies before publication"
+      ],
+      "notes": "Final union replaces the prior46 execution plan, not additive installation. Never apply old46 and final86 sequentially. Original46 evidence preserved; original Math10 IDs unchanged. Initial86 draft/noncurrent; publication requires86 exact current policies and separate grade+decimal activation. No existing READY replacement or automatic feature flags.",
+      "integrated_result": "supabase/candidates/app90_answers_final_20261206/isolated_integrated_results.json",
+      "files_sha256": {
+        "04_postflight.sql": "5c96fd00b177331bd7a7c26f4c05084bc1f6f9f6ce1424fc0941e3147efbe05a",
+        "01_seed_draft.sql": "e96e37cddf343da8bd57af1b6d9489b92452322461c5a3c87b0aa5a0befd4564",
+        "03_publish_after_grade_approval.sql": "bfe95d2e2b39c858eb16c90e54fe20d406f33fe92707aec8917113b0a5c810d0",
+        "05_withdraw_preserve.sql": "e3968eaa7b16496afb884f575e97fc42d9593d56e8b21d837a50a33cc22e6260",
+        "02_verify_draft.sql": "e03528c5bb6858614f2f9f97ceb9737c4dee9e32ef01862508508af14ca510f6",
+        "00_preflight.sql": "f4b489676d054c8f48299d5cacefbc8591c37ccf43f6f216529adf5aca2622b3"
+      },
+      "supplemental_points_evidence": "data/mock_expansion/app90_answers_20261206/guide_domain_independent_review.json",
+      "source_review_limits": [
+        "HWP original URL/hash is retained; derived PDF/HTML render is a separate inspection artifact.",
+        "Native HWP page-layout inspection is not claimed from derived table renders.",
+        "Source publication/correction check applies to2026-12-06; recheck current issuer corrections before operational approval."
+      ],
+      "frozen46_preservation": {
+        "keys_equal": 46,
+        "question_payloads_equal": 1385,
+        "added_keys": 40,
+        "added_questions": 825
+      }
+    },
+    "D": {
+      "path": "supabase/candidates/grade_policy_20261206",
+      "execution_order": [
+        "03_policy_seed.sql",
+        "04_validate.sql"
+      ],
+      "rollback": "05_disable.sql",
+      "depends_on": [
+        "A",
+        "B"
+      ],
+      "notes": "Logical cutoff component of B, not a second seed. Existing C curves use A/02_bind_reviewed_cutoffs.sql.",
+      "new46": {
+        "path": "supabase/candidates/app90_cutoffs_20261206",
+        "execution_order": [
+          "00_preflight.sql",
+          "01_seed_after_answer_keys.sql",
+          "02_validate.sql"
+        ],
+        "rollback": "03_withdraw_preserve.sql",
+        "reapply": "01_seed_after_answer_keys.sql",
+        "depends_on": [
+          "C46 draft keys",
+          "B grade policy schema"
+        ],
+        "tiers": {
+          "A": 14,
+          "C": 32
+        },
+        "notes": "Own46 policies only, current scopes/version1. No global flags or answer publication changed. After D verify, separate Owner B06 activation then C03 publication."
+      },
+      "final86": {
+        "path": "supabase/candidates/app90_cutoffs_final_20261206",
+        "execution_order": [
+          "00_preflight.sql",
+          "01_seed_after_answer_keys.sql",
+          "02_validate.sql"
+        ],
+        "rollback": "03_withdraw_preserve.sql",
+        "reapply": "01_seed_after_answer_keys.sql",
+        "depends_on": [
+          "C86 draft keys",
+          "B grade policy schema"
+        ],
+        "tiers": {
+          "A": 18,
+          "C": 68
+        },
+        "notes": "Final union supersedes old46 execution; preserves old46 policy IDs/source/version. Do not install both. No global flags or key publication changes. E0: all86 require verified policy before C publication."
+      }
+    },
+    "E": {
+      "path": "supabase/candidates/grade_policy_20261206",
+      "execution_order": [
+        "03_policy_seed.sql",
+        "04_validate.sql"
+      ],
+      "rollback": "05_disable.sql",
+      "depends_on": [
+        "A",
+        "B"
+      ],
+      "model_evidence": "data/mock_expansion/grade_estimation_20261206/qualified_candidates.json",
+      "notes": "Logical internal-estimate component of same B seed, no duplicate install or runtime model fitting."
+    },
+    "F": {
+      "path": "supabase/candidates/mock_results_20261206",
+      "execution_order": [
+        "06_backfill_dry_run.sql",
+        "07_backfill_after_approval.sql"
+      ],
+      "rollback": "04_rollback.sql",
+      "depends_on": [
+        "A",
+        "B"
+      ],
+      "notes": "Dry-run and actual historical insert require distinct approvals; existing historical rows not deleted on rollback."
+    },
+    "G": {
+      "path": "supabase/candidates/study_badges_v1",
+      "execution_order": [
+        "preflight.sql",
+        "20261201130901_badge_engine_candidate.sql",
+        "verify.sql",
+        "notification-extension.sql",
+        "attach-events.sql"
+      ],
+      "rollback": "rollback.sql",
+      "reapply": "reapply.sql",
+      "status": "CANDIDATE_POLICY_APPROVAL_PENDING",
+      "notes": "Installed OFF, all policies unapproved. Notification extension and event hooks are separate approval units. owner-package.sql is inert commented bundle: copy one unit, never run rollback as normal next step. G in this receipt means learning badges; it is unrelated to grading policy B."
+    },
+    "H": {
+      "path": "supabase/candidates/study_badge_executor_20261206",
+      "execution_order": [
+        "00_preflight.sql",
+        "01_install_off.sql",
+        "02_verify.sql",
+        "06_dry_run_five.sql",
+        "07_dry_run_page.sql",
+        "03_enable_after_approval.sql"
+      ],
+      "rollback": "04_disable_preserve.sql",
+      "reapply": "05_reapply_off.sql",
+      "depends_on": [
+        "G",
+        "existing pg_cron"
+      ],
+      "status": "IMPLEMENTED_ISOLATED_TESTED_NOT_DEPLOYED",
+      "notes": "NOLOGIN narrow entry; install gate OFF and cron inactive. Owner final G policy activation is a separate prerequisite and not auto-approved by H. Disable H before G rollback.",
+      "monitor": "08_monitor_readonly.sql",
+      "known_limits": [
+        "Final policy approval/G activation SQL cannot be finalized until P01–P18 decisions; H does not choose a policy.",
+        "Actual production role/cron owner must match preflight; pause if any unexpected grants or namespace/job/role collision.",
+        "Dry-run pages use stable cutoff but separate source snapshots; late corrections need rerun before grants.",
+        "Historical cumulative crossing timestamp unknown remains NULL.",
+        "Cron run-detail retention remains existing administrator responsibility; no automatic log deletion.",
+        "Source-trigger failure reconciliation/manual failed-queue review required; no blanket retry count reset."
+      ],
+      "files_sha256": {
+        "00_preflight.sql": "e0031c967883771b630904e2e72f0763cb8feadb3e98cd7f837f477efcb473df",
+        "01_install_off.sql": "e01717e33d97ae91812c366ded63feb8819ece23c1303cfaf2ef1ed9fc290a11",
+        "02_verify.sql": "f68b646499fe96f3e6333645540232c40127541e550cbcd0b483a6deefd3a0a3",
+        "03_enable_after_approval.sql": "f221ba2fe97debac7681fdb12852b99c8d619cee38927edbc3c97f470ececf5a",
+        "04_disable_preserve.sql": "6eec8463547d7a0f6dc22783cbade4ec1ead7f289fedfd7f06e6176bc10449c8",
+        "05_reapply_off.sql": "e8f9be9dfdfeec2294a117308757a05dafdd36bb91546cdacc65fcb39e4ae48d",
+        "06_dry_run_five.sql": "87619890978d179034ed8b8bbbfdf42250e9c68dc4f09e8cf9b040955606e19a",
+        "07_dry_run_page.sql": "3805681ca9caec90ee85b44e153be06522be69d7c8d4bb384916a9787c5c0c36",
+        "08_monitor_readonly.sql": "14ee6377062b852bc0d76bd9023f640fce7cafa7bdbefe997114d8f1c210e4c5"
+      }
+    },
+    "I": {
+      "path": "/Users/woojinchang/development/legendstudy-service-app-20261022/supabase/candidates/signup_credit_two_20261125",
+      "execution_order": [
+        "precheck.sql",
+        "install.sql",
+        "postcheck.sql"
+      ],
+      "rollback": "rollback.sql",
+      "status": "CANDIDATE_NOT_DEPLOYED",
+      "canonical_commit": "fee6af5237dfcf5a8ff05aceea6ed69feaeb4f9c",
+      "notes": "Reuse existing exact package. New users only. Existing balances, grant ledger and anti-rejoin namespace preserved. Do not also apply equivalent 20261125125051 migration. Historical isolated24PASS not rerun here."
+    },
+    "J": {
+      "path": "supabase/candidates/account_notification_ack_recovery/token_v2",
+      "execution_order": [
+        "preflight.sql",
+        "rollout/verify_worker.py",
+        "rollout/pause-cron.sql",
+        "rollout/drain-check.sql",
+        "20261201042231_account_notification_token_recovery.sql",
+        "verify.sql",
+        "DEPLOY_REVIEWED_WORKER_710f400",
+        "rollout/verify_worker.py",
+        "rollout/resume-cron.sql",
+        "activate.sql",
+        "verify.sql"
+      ],
+      "rollback": "rollback.sql",
+      "reapply": "reapply.sql",
+      "worker_commit": "710f400",
+      "notes": "Separate deletion notification system, not badge celebration ACK. Pause delivery and drain before DB/Worker transition, initially gate OFF. Pending current10 delivered normally then token ACK, no forced ACK. Observe15m/1h/24h.",
+      "operator_retry": "retry-one.sql"
+    },
+    "C_registry": {
+      "path": "supabase/candidates/app90_registry_20261206",
+      "scope": "Four missing exams only, inactive Registry separately from reviewed answers86",
+      "execution_order": [
+        "00_preflight.sql",
+        "01_install_inactive.sql",
+        "02_validate.sql"
+      ],
+      "rollback": "03_disable.sql",
+      "publication": "NOT_ACTIVE; does not manufacture answer readiness",
+      "owner": "Parent registry track owns final counts and test evidence"
+    },
+    "C_frozen46": {
+      "path": "supabase/candidates/app90_answers_20261206",
+      "status": "INTEGRATED_ISOLATED_PASS_NOT_DEPLOYED",
+      "papers": 46,
+      "questions": 1385,
+      "integer_keys": 38,
+      "decimal_keys": 8,
+      "grade_cutoffs_created": 0,
+      "existing_math_key_ids_preserved": 10,
+      "execution_order": [
+        "00_preflight.sql",
+        "01_seed_draft.sql",
+        "02_verify_draft.sql",
+        "D_NEW46_SEED",
+        "B06_SEPARATE_OWNER_FEATURE_ACTIVATION",
+        "03_publish_after_grade_approval.sql",
+        "04_postflight.sql"
+      ],
+      "rollback": "05_withdraw_preserve.sql",
+      "depends_on": [
+        "A result schema",
+        "B policy/numeric schema",
+        "D new46 exact-scope policies before publication"
+      ],
+      "notes": "No existing READY replacement. Initial candidate keys draft/noncurrent; publication requires46 exact policies and enabled grade+decimal features. No automatic global flag changes. Old22math package remains blocked; do not execute overlap10 twice.",
+      "integrated_result": "supabase/candidates/app90_answers_20261206/isolated_integrated_results.json",
+      "files_sha256": {
+        "04_postflight.sql": "47367db5ada688d591b641e600c1014ae1623dc3eb9d0644c6021f8e66d0250c",
+        "01_seed_draft.sql": "8234510c19cd5ecd84297aed1d480ac22c3d5e9b94f70dee713ea206e36f6be7",
+        "03_publish_after_grade_approval.sql": "bc51945ed45e95644b4aeb3c8796a5ee96adbb3bc7768191b06a3dfec00f0262",
+        "05_withdraw_preserve.sql": "8ac2c7975b74d973d39a326579c8ef5935aff6a02e59473f16a2f0678ae9593b",
+        "02_verify_draft.sql": "1157ac71aeb64e8c8ab09509d60bcad21bb995230f62974abc5630daa3dbf5cb",
+        "00_preflight.sql": "df73fd722e2057b9385d9824a74611412025df7d2996632480118d8447fcbee2"
+      }
+    }
+  },
+  "app89": {
+    "source": "76cc405028308ceddcc76dca77285e6795346640",
+    "included_source_paths_byte_equal": 10,
+    "artifact_preserved": true,
+    "ipa_sha256": "28bf4601491e0f5f0f35785e2240960a9fd10f970b1d643cc13e80cbe0c68e5d",
+    "aab_sha256": "ec01a477de470036da208352dfd0b140b324c1d442ed6c06148bfb6a05c87567",
+    "archive_info_sha256": "56d8f268fc753ee98a2065c0079879bb80179f9849d38bdf345a410a6116e6e2",
+    "version": "1.0.7",
+    "build": "89",
+    "bundle": "com.legendstudy.app",
+    "preserved_paths": [
+      "integration_test/admission_day_event_smoke_test.dart",
+      "lib/features/credits/essay_beta_credit.dart",
+      "lib/features/home/data/supabase_day_event_repository.dart",
+      "lib/features/home/day_event_providers.dart",
+      "lib/features/home/domain/admission_day_event.dart",
+      "lib/features/home/domain/day_event.dart",
+      "lib/features/home/domain/day_event_repository.dart",
+      "lib/features/home/presentation/day_target_card.dart",
+      "test/admission_day_event_test.dart",
+      "test/essay_beta_credit_test.dart"
+    ]
+  },
+  "stores": {
+    "ios_public_lookup": {
+      "url": "https://itunes.apple.com/lookup?bundleId=com.legendstudy.app&country=kr",
+      "actual_version_string": "1.0.6(88)",
+      "release_date_utc": "2026-11-17T20:40:35Z"
+    },
+    "android_public": {
+      "url": "https://play.google.com/store/apps/details?id=com.legendstudy.app&hl=ko&gl=KR",
+      "version": "1.0.6",
+      "updated": "2026-11-17",
+      "version_code": "NOT_TESTED"
+    },
+    "console_uploaded_build_number_inventory": "NOT_TESTED",
+    "app90_number_collision_check": "NOT_TESTED",
+    "new_build_by_this_agent": false
+  },
+  "tests_current_turn": [
+    {
+      "name": "targeted notification/homeMY/university hidden Flutter",
+      "pass": 38,
+      "files": [
+        "test/integrated_notification_center_test.dart",
+        "test/notification_badge_navigation_test.dart",
+        "test/badge_entry_integration_test.dart",
+        "test/university_badge_test.dart"
+      ]
+    },
+    {
+      "name": "G queue starvation isolated regression",
+      "pass": 6
+    },
+    {
+      "name": "G source hashes and owner bundle exactbytes",
+      "pass": 7
+    },
+    {
+      "name": "Token ACK Worker710f400 manifest runtime hashes",
+      "pass": 11
+    },
+    {
+      "name": "H executor actual local pg_cron",
+      "pass_scenarios": 26,
+      "modes": [
+        "libpq",
+        "background worker"
+      ],
+      "counting": "Same25 executor scenarios in both modes, plus readonly monitor syntax in background mode;26 unique scenarios",
+      "results": [
+        "supabase/candidates/study_badge_executor_20261206/isolation-results-off.json",
+        "supabase/candidates/study_badge_executor_20261206/isolation-results-on.json"
+      ],
+      "per_mode": {
+        "libpq": 25,
+        "background_worker": 26
+      }
+    },
+    {
+      "name": "C46 answer-only apply/publish/withdraw contract",
+      "pass": 575,
+      "result": "supabase/candidates/app90_answers_20261206/isolated_results.json",
+      "grade_scope": "Missing-policy gate rejection verified; answer-only test bypasses only that gate in memory. Unmodified publication SQL is exercised in separate integrated test."
+    },
+    {
+      "name": "C46 real A14/C32 policy and unmodified publication gates integration",
+      "pass": 722,
+      "result": "supabase/candidates/app90_answers_20261206/isolated_integrated_results.json",
+      "counting": "Includes575 answer-only checks; do not sum575+722 as independent assertions",
+      "grade_boundaries": 1194,
+      "keys": 46,
+      "grade_fixture": "supabase/candidates/app90_cutoffs_20261206/flutter_parity_fixture.json"
+    },
+    {
+      "name": "G full badge engine freshly rerun by parent",
+      "pass": 51,
+      "result": "supabase/candidates/study_badges_v1/isolation-results.json",
+      "log": "/private/tmp/app90-badge-g.log"
+    },
+    {
+      "name": "C86 answer-only apply/publish/withdraw contract",
+      "pass": 1055,
+      "result": "supabase/candidates/app90_answers_final_20261206/isolated_results.json",
+      "grade_scope": "Missing-policy gate rejection tested; isolated answer-only bypass in memory only. Unmodified publication SQL exercised by separate1322PASS integrated run."
+    },
+    {
+      "name": "Frozen46 SQL deterministic reproduction",
+      "files_identical": 9,
+      "result": "Compared all generated files in /private/tmp/app90-frozen46-reproduce against preserved supabase/candidates/app90_answers_20261206;0 differences"
+    },
+    {
+      "name": "C86 real A18/C68 policy and unmodified publication gates integration",
+      "pass": 1322,
+      "result": "supabase/candidates/app90_answers_final_20261206/isolated_integrated_results.json",
+      "counting": "Includes1055 answer checks and all original46 scopes; do not sum with prior46 or base1055 as independent assertions",
+      "grade_boundaries": 2224,
+      "keys": 86,
+      "grade_fixture": "supabase/candidates/app90_cutoffs_final_20261206/flutter_parity_fixture.json"
+    }
+  ],
+  "historical_tests_not_rerun": [
+    "signup policy24",
+    "token Worker63/A01–A18",
+    "full Flutter2761",
+    "prior mockDB161"
+  ],
+  "not_tested": [
+    "actual student APP88/APP89 backend call this turn",
+    "new iOS/Android device QA by this agent",
+    "APP88 to new candidate update preservation",
+    "production badge grant/backfill",
+    "production ACK improvement and request reduction",
+    "full service notice9 hash comparison this turn"
+  ],
+  "performance": {
+    "scheduler_candidate": "Every2minutes;10 users/tick; delivery10/tick;45s command timeout; overlap advisory lock",
+    "new_external_supabase_requests": 0,
+    "max_scheduled_internal_queries_per_day": 720,
+    "idle_app_audit_rows": 0,
+    "cron_job_run_details": "Existing pg_cron logging still records ticks; existing retention policy must be reviewed before activation; no automatic deletion added",
+    "new_paid_infrastructure": false
+  },
+  "canonical_wiki_sources": [
+    "wiki/study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비",
+    "wiki/student-activation-ui-20261130.md",
+    "wiki/notification-loading-fix-20261111.md",
+    "wiki/signup-credit-policy-two-20261125.md",
+    "wiki/app-release-89-preparation-20261125.md"
+  ],
+  "limitations": [
+    "H requires separately approved G policy activation; this package does not resolve pending P01–P18 choices",
+    "A–F final source-data quantities/packages are owned by parallel data track; this map must be reconciled at parent closeout",
+    "No student IDs, credential values, private keys or profile contents included"
+  ],
+  "technical_fixes_this_turn": [
+    "New H executor package filled missing operational scheduler glue; no duplicate grant engine.",
+    "Actual pg_cron background-worker uncovered explicit BEGIN/subtransaction incompatibility; command changed to implicit transaction SET LOCAL+SELECT. Both modes passed.",
+    "Local libpq scheduler host set explicitly127.0.0.1 for disposable test; production cron.host untouched.",
+    "C46 exact-key DRAFT install then D46 policies then explicit publication; no transient ready keys without grade contract. Operational writes0."
+  ]
+}

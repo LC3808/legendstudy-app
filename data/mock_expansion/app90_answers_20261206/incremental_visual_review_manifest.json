@@ -1,0 +1,423 @@
+{
+  "papers": [
+    {
+      "exam_subject_id": "9a7c739f-a125-553b-b774-85d0f5a40484",
+      "source_sha256": "a7c3d5d81a8c4b95fb8c5b5e2c12087b638f2fc02083eed980181786331bbaca",
+      "board": "increment-review-01.png",
+      "board_sha256": "8161be1f69412bff14fd126e63b9ec2165d7dcf977138a4b1fed2e79d4be5627",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "87b2550d-6772-5cd7-9709-15e2df723cc0",
+      "source_sha256": "a7c3d5d81a8c4b95fb8c5b5e2c12087b638f2fc02083eed980181786331bbaca",
+      "board": "increment-review-01.png",
+      "board_sha256": "8161be1f69412bff14fd126e63b9ec2165d7dcf977138a4b1fed2e79d4be5627",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "faf47f8b-81bd-56fc-b80a-04cb2408f932",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "increment-review-01.png",
+      "board_sha256": "8161be1f69412bff14fd126e63b9ec2165d7dcf977138a4b1fed2e79d4be5627",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "af709c41-43d6-57b6-ae06-e69f8ec264fd",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "increment-review-01.png",
+      "board_sha256": "8161be1f69412bff14fd126e63b9ec2165d7dcf977138a4b1fed2e79d4be5627",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "f17b2c3e-bc56-51cf-a557-caa86b01be52",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "increment-review-02.png",
+      "board_sha256": "1cc05a458a544919f00c3cdd3eb45b07175b35cdbb69963b5ba58f801dec36d2",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "069db214-e3c5-5c02-b1e6-b42f864e606e",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "increment-review-02.png",
+      "board_sha256": "1cc05a458a544919f00c3cdd3eb45b07175b35cdbb69963b5ba58f801dec36d2",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "94612736-6104-554b-8530-ab35611f955b",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "increment-review-02.png",
+      "board_sha256": "1cc05a458a544919f00c3cdd3eb45b07175b35cdbb69963b5ba58f801dec36d2",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "4ebf841e-528e-5c9b-a445-7318ef9fb494",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-02.png",
+      "board_sha256": "1cc05a458a544919f00c3cdd3eb45b07175b35cdbb69963b5ba58f801dec36d2",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "2657e723-43ad-5491-a7aa-4a3c526784ae",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-03.png",
+      "board_sha256": "2663c3dad11688dca4fe6ec85e92900b2b08f8f65adf1dd8cb1adea98e35b921",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "b086c02e-c529-5299-833a-2c2ad76e5ee8",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-03.png",
+      "board_sha256": "2663c3dad11688dca4fe6ec85e92900b2b08f8f65adf1dd8cb1adea98e35b921",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "c1b5cefc-9528-5d0c-83d1-45d7d3a0f71d",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-03.png",
+      "board_sha256": "2663c3dad11688dca4fe6ec85e92900b2b08f8f65adf1dd8cb1adea98e35b921",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "5cb3698d-cec6-5deb-a050-433bdcb883e4",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-03.png",
+      "board_sha256": "2663c3dad11688dca4fe6ec85e92900b2b08f8f65adf1dd8cb1adea98e35b921",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "97026ace-891d-5056-b13a-c271040c4b82",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-04.png",
+      "board_sha256": "88a536862f184246a86e1718969809e30ac82f0a5218e537504658ea32a9c0b9",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "d8316cf2-8909-5536-ba75-e00c8b3493ca",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-04.png",
+      "board_sha256": "88a536862f184246a86e1718969809e30ac82f0a5218e537504658ea32a9c0b9",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "2dcf999b-835b-5408-a990-18f695640236",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-04.png",
+      "board_sha256": "88a536862f184246a86e1718969809e30ac82f0a5218e537504658ea32a9c0b9",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "29b15f1a-b428-5ade-821d-bed467c84766",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-04.png",
+      "board_sha256": "88a536862f184246a86e1718969809e30ac82f0a5218e537504658ea32a9c0b9",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "43161eeb-c4bf-5f29-9476-20211ddb7700",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-05.png",
+      "board_sha256": "6a2c600aa7a972ea60eb827a4a4056af0a43d9bdc293c015131454bf794a6ac6",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "f42c8869-a519-5476-9b2b-d00a4908c30d",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-05.png",
+      "board_sha256": "6a2c600aa7a972ea60eb827a4a4056af0a43d9bdc293c015131454bf794a6ac6",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "7c67d911-1e54-5c86-b423-b0dc9483c8bc",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-05.png",
+      "board_sha256": "6a2c600aa7a972ea60eb827a4a4056af0a43d9bdc293c015131454bf794a6ac6",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "405639e8-38f0-510c-aa57-0a8b952dc5c1",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-05.png",
+      "board_sha256": "6a2c600aa7a972ea60eb827a4a4056af0a43d9bdc293c015131454bf794a6ac6",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "e208d7a5-c71f-5b8f-8ae1-a4f5baf0e0c7",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-06.png",
+      "board_sha256": "64eb931d7d15489b8e2fbf34f4fb19745905665098bdbfaacfd0b1418bcf5268",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "9f45f1bc-2b1f-58b3-83c7-7ae3de9035fe",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-06.png",
+      "board_sha256": "64eb931d7d15489b8e2fbf34f4fb19745905665098bdbfaacfd0b1418bcf5268",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "cfb0edcb-8250-5b31-a225-2d24a51f2777",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-06.png",
+      "board_sha256": "64eb931d7d15489b8e2fbf34f4fb19745905665098bdbfaacfd0b1418bcf5268",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "1e3f6437-27a9-599d-bc8e-6926e7ec27b9",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-06.png",
+      "board_sha256": "64eb931d7d15489b8e2fbf34f4fb19745905665098bdbfaacfd0b1418bcf5268",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "93dec33f-de0e-5f68-a837-d79e032b33a4",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-07.png",
+      "board_sha256": "788c58dc6f8b14914700804815d91021c8bb06a0d42eee4278d7bb0b703d74e1",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "c179e9f8-00a8-5a06-baa2-baa33c1906be",
+      "source_sha256": "1c220e9d9e3d99d807d1bab704d12a2a283893f8370acb3ec816ec1f24bf6127",
+      "board": "increment-review-07.png",
+      "board_sha256": "788c58dc6f8b14914700804815d91021c8bb06a0d42eee4278d7bb0b703d74e1",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official HWP independently extracted table cells in derivative review layout; original HWP page layout NOT TESTED.",
+      "render_source_sha256": "08592f814f24f447ce9b3235cd2287eb3f6ef0f4e7a463d3a5e71f6cafdd9b77"
+    },
+    {
+      "exam_subject_id": "db669801-0cbb-5ff0-9c8a-ee0ea6e073a1",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-07.png",
+      "board_sha256": "788c58dc6f8b14914700804815d91021c8bb06a0d42eee4278d7bb0b703d74e1",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "07204e48-9651-5a56-ab51-59f05fb4e1d3",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-07.png",
+      "board_sha256": "788c58dc6f8b14914700804815d91021c8bb06a0d42eee4278d7bb0b703d74e1",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "de8a9891-ee2e-5f19-a964-398bf9843279",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-08.png",
+      "board_sha256": "02ce15fc0be99a29de482f4bc2fc0fbd490f97ecd0fbece9f12f6a3c4a2e368d",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "40befeb5-6dd4-50d2-ae7e-9327a4d38ff1",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-08.png",
+      "board_sha256": "02ce15fc0be99a29de482f4bc2fc0fbd490f97ecd0fbece9f12f6a3c4a2e368d",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "24ded1c6-0e7e-58a5-979f-44d3872097f5",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-08.png",
+      "board_sha256": "02ce15fc0be99a29de482f4bc2fc0fbd490f97ecd0fbece9f12f6a3c4a2e368d",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "6d3698d2-7484-5acc-892c-07852d1ead91",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-08.png",
+      "board_sha256": "02ce15fc0be99a29de482f4bc2fc0fbd490f97ecd0fbece9f12f6a3c4a2e368d",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "ca2ac840-1d64-521a-8188-1cc95c71fce6",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-09.png",
+      "board_sha256": "ebee0b87303e977222f6ee96a1bda58886f79fc09d4bb6611fc104a5810e3c2f",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "390f6d74-adac-572f-87b2-bdb2ccca0783",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-09.png",
+      "board_sha256": "ebee0b87303e977222f6ee96a1bda58886f79fc09d4bb6611fc104a5810e3c2f",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "0bafcbaa-724a-55f3-afe2-e3d38c5725be",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-09.png",
+      "board_sha256": "ebee0b87303e977222f6ee96a1bda58886f79fc09d4bb6611fc104a5810e3c2f",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "07219781-ecac-59f6-9e0a-e691e540329d",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-09.png",
+      "board_sha256": "ebee0b87303e977222f6ee96a1bda58886f79fc09d4bb6611fc104a5810e3c2f",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "c583301c-6022-5ea3-9438-ab0517b0bd46",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-10.png",
+      "board_sha256": "85d114b745b5986b29b788f42b8127f9361ba79e04097e05fe409c6db436d3d6",
+      "cell": 1,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "7c1a0515-19f6-540f-bc48-db9478fc21e7",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-10.png",
+      "board_sha256": "85d114b745b5986b29b788f42b8127f9361ba79e04097e05fe409c6db436d3d6",
+      "cell": 2,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "051befed-6ddf-5e51-a7fc-e212aa92906f",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-10.png",
+      "board_sha256": "85d114b745b5986b29b788f42b8127f9361ba79e04097e05fe409c6db436d3d6",
+      "cell": 3,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    },
+    {
+      "exam_subject_id": "23d0eca1-cfcd-5085-a8a2-e6116e8037dc",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "increment-review-10.png",
+      "board_sha256": "85d114b745b5986b29b788f42b8127f9361ba79e04097e05fe409c6db436d3d6",
+      "cell": 4,
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Official PDF table rendering"
+    }
+  ]
+}

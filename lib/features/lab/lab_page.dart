@@ -11,9 +11,8 @@ import '../../shared/widgets/shell_widgets.dart';
 import '../../shared/widgets/legendstudy_lab_entry.dart';
 
 /// LegendStudy LAB home. LAB is the umbrella: 논술 LAB / 내신 LAB / 수능 LAB.
-/// Only 논술 LAB is live today (and leads as the primary CTA); the other two are
-/// 준비 중 but still discoverable (clickable → a 준비 중 detail), never hidden and
-/// never shown as if already available.
+/// 논술 LAB remains the primary CTA; 수능 LAB reuses the native scoring/results
+/// screen. 내신 LAB retains its coming-soon state.
 class LabPage extends StatelessWidget {
   const LabPage({super.key});
   @override
@@ -38,8 +37,8 @@ class LabPage extends StatelessWidget {
       const _LabServiceCard(
         icon: Icons.assessment_outlined,
         title: '수능 LAB',
-        subtitle: '모의고사·수능 성적 기반 영역별 분석 (관심 대학 기준)',
-        available: false,
+        subtitle: '모의고사 자동 채점과 성적 기록',
+        available: true,
         route: '/lab/csat-mock',
       ),
     ],

@@ -399,7 +399,12 @@ void main() {
         expect(run({...ajson, ...patch}), isNull);
       }
     }
-    expect(dCount, 3);
+    // All three historical D candidates now have verified same-exam C data.
+    // The model evidence remains in the payload, but must not override C.
+    expect(dCount, 0);
+    final fallbackCount = policyKeys.values.where((key) =>
+      (key['policies'] as List).any((p) => p['evidence_tier'] == 'D')).length;
+    expect(fallbackCount, 3);
   });
   test('isolated DB policy projection boundary cases equal native guest resolver', () {
     final fixture = jsonDecode(
@@ -411,7 +416,19 @@ void main() {
       fixture['source_payload_sha256'],
       practiceGradePolicyData['source_sha256'],
     );
-    final cases = fixture['cases'] as List;
+    final additional = jsonDecode(
+      File(
+        practiceGradePolicyData['additional_fixture_file'] as String,
+      ).readAsStringSync(),
+    ) as Map;
+    expect(
+      additional['source_payload_sha256'],
+      practiceGradePolicyData['additional_source_sha256'],
+    );
+    final cases = <dynamic>[
+      ...fixture['cases'] as List,
+      ...additional['cases'] as List,
+    ];
     expect(cases, isNotEmpty);
     final seen = <String>{};
     for (final c in cases.whereType<Map<dynamic, dynamic>>()) {

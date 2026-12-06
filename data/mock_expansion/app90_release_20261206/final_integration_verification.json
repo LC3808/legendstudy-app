@@ -1,0 +1,151 @@
+{
+  "date_kst": "2026-12-06",
+  "branch": "codex/app90-data-release-20261206",
+  "base_head": "6dc9c160",
+  "state": "PARTIAL",
+  "production_changes": 0,
+  "provider_calls": 0,
+  "tests": {
+    "flutter": {
+      "result": "2761 PASS / 9 SKIP / 0 FAIL",
+      "log_sha256": "3c28354b9d80a4d40ff0c6c7996e1db2b73b2bfe072a788ebb9661053f0d16a5",
+      "local_log": "/private/tmp/app90-final86-flutter.log"
+    },
+    "analyze": {
+      "result": "PASS",
+      "log_sha256": "18d95024ac512edcc62cbc2851068e775acf50ae96b995480768c6c997ff1ecf",
+      "local_log": "/private/tmp/app90-final86-analyze.log"
+    },
+    "android_release": {
+      "result": "PASS; signed AAB 1.0.8+90",
+      "log_sha256": "7323aed7fe4eca1319167062d4a8132a2e7515303eae999dda2ae2475b82a240",
+      "local_log": "/private/tmp/app90-final86-android-release.log"
+    },
+    "ios_release": {
+      "result": "PASS; unsigned release compilation, not archive/IPA",
+      "log_sha256": "461ae1e8a95c66cd0f2db2f0efc2eb8355f08d4b1f9fa8ce9d96cf8a0baf80fd",
+      "local_log": "/private/tmp/app90-final86-ios-release.log"
+    },
+    "render": {
+      "result": "2 PASS; real Flutter/synthetic records",
+      "log_sha256": "3c7253d168185f924fdb5e0fc7c8dc5c8a6ab5dbd74617489930ae9aac3ad1ac",
+      "local_log": "/private/tmp/app90-final86-render.log"
+    },
+    "base_grade_db": {
+      "result": "161 PASS / 1138 boundaries",
+      "log_sha256": "0a3ae88e765130f8f039b398fc6702fe3e1f44fce915bcf12e00bb336f31bc6e",
+      "local_log": "/private/tmp/app90-grade-db.log"
+    },
+    "existing_math_sql": {
+      "result": "539 PASS",
+      "log_sha256": "7b2fa067907341b55642c28157d769fd19239c3f0bf48333ce63bee83e58937c",
+      "local_log": "/private/tmp/app90-existing-math-tests.log"
+    },
+    "model": {
+      "result": "25 PASS; no new model target promoted",
+      "log_sha256": "4c5d04e9527de370f915efdf6bba3596284a07f8a644323817a4b9ef2d6c716c",
+      "local_log": "/private/tmp/app90-model-tests.log"
+    },
+    "badge_engine": {
+      "result": "51 PASS",
+      "log_sha256": "fbdf09314032a446a7d390c97a6b242f7c712f7cd292725c70388ff6074f8b5c",
+      "local_log": "/private/tmp/app90-badge-g.log"
+    }
+  },
+  "final_new_keys": {
+    "papers": 86,
+    "questions": 2210,
+    "grade_tiers": {
+      "A": 18,
+      "C": 68,
+      "E": 0
+    },
+    "integrated_sql_checks": 1322,
+    "answer_only_included_checks": 1055,
+    "boundary_cases": 2224,
+    "total_boundary_cases_with_base": 3362
+  },
+  "registry_candidate": {
+    "exams": 4,
+    "subjects": 96,
+    "inactive_rows": 110,
+    "isolated_checks": 19,
+    "applied": false
+  },
+  "badge_executor": {
+    "unique_checks": 26,
+    "actual_pg_cron_modes": [
+      "libpq",
+      "background_worker"
+    ],
+    "installed_enabled": false,
+    "production": false
+  },
+  "artifacts": {
+    "android_aab": {
+      "path": "/Users/woojinchang/.codex/worktrees/student-activation-precision-neon/legendstudy-app/build/app/outputs/bundle/release/app-release.aab",
+      "sha256": "d5cdd3fa07227b940e06caf2fb62d7d6414e7f79edc5358e8d1efdec7d103100",
+      "signed": true
+    },
+    "ios_app": {
+      "path": "/Users/woojinchang/.codex/worktrees/student-activation-precision-neon/legendstudy-app/build/ios/iphoneos/Runner.app",
+      "signed": false,
+      "archive": false
+    },
+    "version": "1.0.8+90",
+    "BADGES_RELEASE_ENABLED": false,
+    "MOCK_DECIMAL_SCORING": false,
+    "note": "Compilation candidates only. Owner DB/policy activation and explicit enabled release build remain required; APP89 originals preserved."
+  },
+  "qa": {
+    "ios": {
+      "device": "iPhone 12 Pro Max",
+      "bundle": "com.legendstudy.app.app90qa",
+      "name": "LS APP90 QA",
+      "install_launch": "PASS",
+      "owner_report": "LAB csat route showed coming-soon",
+      "fix": "Existing ScoreOverviewPage replaces placeholder; targeted and full Flutter regression PASS",
+      "fixed_screen_owner_recheck": "PARTIAL: Owner reached score UI and reported filter-load failure",
+      "production_account_server_write": "NOT_TESTED",
+      "oauth": "NOT_TESTED; isolated QA email-only identity",
+      "filter_failure": {
+        "observed": "필터를 불러오지 못했어요. 다시 시도",
+        "production_checked_at_kst": "2026-12-06 19:26",
+        "own_mock_result_filters": "ABSENT",
+        "list_own_mock_results": "ABSENT",
+        "public.mock_exam_result_snapshots": "ABSENT",
+        "public.mock_grade_reference_bindings": "ABSENT",
+        "existing_fetch_own_mock_attempt": "PRESENT",
+        "diagnosis": "New account-result A schema/RPC not deployed; no successful logged-in list/filter claim",
+        "remediation": "Owner-approved A preflight/install/bind/validate; no production change executed",
+        "log_window": "19:00–19:27 KST aggregate3 edge requests; no per-user/token collection"
+      }
+    },
+    "android": {
+      "physical": "NOT_TESTED; none connected",
+      "emulator": "LS_phone / emulator-5554",
+      "qa_bundle": "com.legendstudy.app.app90qa",
+      "flows": [
+        "guest home",
+        "LAB -> CSAT native score page",
+        "existing live 2026 June high3 Korean history question selection",
+        "20-question native answer entry",
+        "1 wrong + 19 unanswered -> 0/50 and absolute grade9",
+        "local score in CSAT LAB",
+        "force-stop/relaunch and local score restored"
+      ],
+      "server_write": "NOT_TESTED",
+      "account_isolation": "NOT_TESTED",
+      "upgrade_from_APP88": "NOT_TESTED",
+      "build_scope": "route fix and base41 grade policies; final86 source verified by full tests/release builds, no claim emulator exercised 86 unpublished keys"
+    }
+  },
+  "limitations": [
+    "New production grade/result and badge schemas not installed",
+    "No retroactive regrading or awards",
+    "Real Store private version/build availability NOT_TESTED",
+    "HWP original native page layout NOT_TESTED; independent binary/HTML values and derived renders verified",
+    "Existing subject-switch timer duration remained prior 80min during guest history choice; configurable timer behavior preserved, not a test of official exam-duration defaults",
+    "No logged-in WEB submission or real-device server persistence/credit mutation tests"
+  ]
+}

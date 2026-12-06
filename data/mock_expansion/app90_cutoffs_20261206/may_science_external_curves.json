@@ -1,0 +1,790 @@
+{
+  "rows": [
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "b086c02e-c529-5299-833a-2c2ad76e5ee8",
+      "subject_id": "0764c70f-1f80-555b-ab8d-f81cddd36643",
+      "subject_code": "physics_1",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        46,
+        42,
+        35,
+        26,
+        18,
+        12,
+        8,
+        5
+      ],
+      "upper_bounds": [
+        46,
+        42,
+        35,
+        26,
+        18,
+        12,
+        8,
+        5
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 46,
+          "standard_score": 68,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 42,
+          "standard_score": 65,
+          "percentile": 90
+        },
+        {
+          "grade": 3,
+          "raw_score": 35,
+          "standard_score": 59,
+          "percentile": 77
+        },
+        {
+          "grade": 4,
+          "raw_score": 26,
+          "standard_score": 52,
+          "percentile": 60
+        },
+        {
+          "grade": 5,
+          "raw_score": 18,
+          "standard_score": 46,
+          "percentile": 41
+        },
+        {
+          "grade": 6,
+          "raw_score": 12,
+          "standard_score": 41,
+          "percentile": 24
+        },
+        {
+          "grade": 7,
+          "raw_score": 8,
+          "standard_score": 38,
+          "percentile": 11
+        },
+        {
+          "grade": 8,
+          "raw_score": 5,
+          "standard_score": 36,
+          "percentile": 3
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_01",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "physics_1"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "93dec33f-de0e-5f68-a837-d79e032b33a4",
+      "subject_id": "2710d864-2933-55d0-8bb0-67b02a2d95b8",
+      "subject_code": "chemistry_1",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        50,
+        44,
+        38,
+        30,
+        21,
+        15,
+        10,
+        9
+      ],
+      "upper_bounds": [
+        50,
+        44,
+        38,
+        30,
+        21,
+        15,
+        10,
+        9
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 50,
+          "standard_score": 69,
+          "percentile": 98
+        },
+        {
+          "grade": 2,
+          "raw_score": 44,
+          "standard_score": 64,
+          "percentile": 88
+        },
+        {
+          "grade": 3,
+          "raw_score": 38,
+          "standard_score": 59,
+          "percentile": 77
+        },
+        {
+          "grade": 4,
+          "raw_score": 30,
+          "standard_score": 53,
+          "percentile": 61
+        },
+        {
+          "grade": 5,
+          "raw_score": 21,
+          "standard_score": 46,
+          "percentile": 41
+        },
+        {
+          "grade": 6,
+          "raw_score": 15,
+          "standard_score": 41,
+          "percentile": 23
+        },
+        {
+          "grade": 7,
+          "raw_score": 10,
+          "standard_score": 37,
+          "percentile": 8
+        },
+        {
+          "grade": 8,
+          "raw_score": 9,
+          "standard_score": 36,
+          "percentile": 4
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_02",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "chemistry_1"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "97026ace-891d-5056-b13a-c271040c4b82",
+      "subject_id": "86e0339e-e610-56b1-8531-425e0b14418a",
+      "subject_code": "life_science_1",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        45,
+        40,
+        36,
+        30,
+        24,
+        18,
+        12,
+        9
+      ],
+      "upper_bounds": [
+        45,
+        40,
+        36,
+        30,
+        24,
+        18,
+        12,
+        9
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 45,
+          "standard_score": 67,
+          "percentile": 97
+        },
+        {
+          "grade": 2,
+          "raw_score": 40,
+          "standard_score": 62,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 36,
+          "standard_score": 59,
+          "percentile": 79
+        },
+        {
+          "grade": 4,
+          "raw_score": 30,
+          "standard_score": 53,
+          "percentile": 58
+        },
+        {
+          "grade": 5,
+          "raw_score": 24,
+          "standard_score": 47,
+          "percentile": 39
+        },
+        {
+          "grade": 6,
+          "raw_score": 18,
+          "standard_score": 42,
+          "percentile": 23
+        },
+        {
+          "grade": 7,
+          "raw_score": 12,
+          "standard_score": 36,
+          "percentile": 11
+        },
+        {
+          "grade": 8,
+          "raw_score": 9,
+          "standard_score": 33,
+          "percentile": 4
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_03",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "life_science_1"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "e208d7a5-c71f-5b8f-8ae1-a4f5baf0e0c7",
+      "subject_id": "315e6181-f764-5bf5-b392-2a5d65919568",
+      "subject_code": "earth_science_1",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        48,
+        44,
+        39,
+        29,
+        19,
+        14,
+        10,
+        8
+      ],
+      "upper_bounds": [
+        48,
+        44,
+        39,
+        29,
+        19,
+        14,
+        10,
+        8
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 48,
+          "standard_score": 67,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 44,
+          "standard_score": 64,
+          "percentile": 88
+        },
+        {
+          "grade": 3,
+          "raw_score": 39,
+          "standard_score": 60,
+          "percentile": 78
+        },
+        {
+          "grade": 4,
+          "raw_score": 29,
+          "standard_score": 52,
+          "percentile": 59
+        },
+        {
+          "grade": 5,
+          "raw_score": 19,
+          "standard_score": 45,
+          "percentile": 38
+        },
+        {
+          "grade": 6,
+          "raw_score": 14,
+          "standard_score": 41,
+          "percentile": 24
+        },
+        {
+          "grade": 7,
+          "raw_score": 10,
+          "standard_score": 38,
+          "percentile": 11
+        },
+        {
+          "grade": 8,
+          "raw_score": 8,
+          "standard_score": 36,
+          "percentile": 5
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_04",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "earth_science_1"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "c1b5cefc-9528-5d0c-83d1-45d7d3a0f71d",
+      "subject_id": "31171ead-5998-5149-9a79-a62242cf2764",
+      "subject_code": "physics_2",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        41,
+        32,
+        21,
+        15,
+        12,
+        10,
+        8,
+        5
+      ],
+      "upper_bounds": [
+        41,
+        32,
+        21,
+        15,
+        12,
+        10,
+        8,
+        5
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 41,
+          "standard_score": 74,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 32,
+          "standard_score": 65,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 21,
+          "standard_score": 54,
+          "percentile": 77
+        },
+        {
+          "grade": 4,
+          "raw_score": 15,
+          "standard_score": 48,
+          "percentile": 59
+        },
+        {
+          "grade": 5,
+          "raw_score": 12,
+          "standard_score": 45,
+          "percentile": 42
+        },
+        {
+          "grade": 6,
+          "raw_score": 10,
+          "standard_score": 44,
+          "percentile": 28
+        },
+        {
+          "grade": 7,
+          "raw_score": 8,
+          "standard_score": 42,
+          "percentile": 13
+        },
+        {
+          "grade": 8,
+          "raw_score": 5,
+          "standard_score": 39,
+          "percentile": 4
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_05",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "physics_2"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "c179e9f8-00a8-5a06-baa2-baa33c1906be",
+      "subject_id": "19055543-21ed-5bc9-ba48-c5b05ad4695e",
+      "subject_code": "chemistry_2",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        44,
+        31,
+        22,
+        16,
+        12,
+        11,
+        8,
+        6
+      ],
+      "upper_bounds": [
+        44,
+        31,
+        22,
+        16,
+        12,
+        11,
+        8,
+        6
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 44,
+          "standard_score": 76,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 31,
+          "standard_score": 63,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 22,
+          "standard_score": 54,
+          "percentile": 77
+        },
+        {
+          "grade": 4,
+          "raw_score": 16,
+          "standard_score": 49,
+          "percentile": 59
+        },
+        {
+          "grade": 5,
+          "raw_score": 12,
+          "standard_score": 45,
+          "percentile": 39
+        },
+        {
+          "grade": 6,
+          "raw_score": 11,
+          "standard_score": 44,
+          "percentile": 29
+        },
+        {
+          "grade": 7,
+          "raw_score": 8,
+          "standard_score": 41,
+          "percentile": 11
+        },
+        {
+          "grade": 8,
+          "raw_score": 6,
+          "standard_score": 39,
+          "percentile": 5
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_06",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "chemistry_2"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "d8316cf2-8909-5536-ba75-e00c8b3493ca",
+      "subject_id": "0f3aa8d1-226d-560c-9f9b-0e2dd99aa342",
+      "subject_code": "life_science_2",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        42,
+        27,
+        19,
+        14,
+        10,
+        9,
+        7,
+        5
+      ],
+      "upper_bounds": [
+        42,
+        27,
+        19,
+        14,
+        10,
+        9,
+        7,
+        5
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 42,
+          "standard_score": 77,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 27,
+          "standard_score": 62,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 19,
+          "standard_score": 54,
+          "percentile": 77
+        },
+        {
+          "grade": 4,
+          "raw_score": 14,
+          "standard_score": 49,
+          "percentile": 60
+        },
+        {
+          "grade": 5,
+          "raw_score": 10,
+          "standard_score": 45,
+          "percentile": 36
+        },
+        {
+          "grade": 6,
+          "raw_score": 9,
+          "standard_score": 44,
+          "percentile": 24
+        },
+        {
+          "grade": 7,
+          "raw_score": 7,
+          "standard_score": 42,
+          "percentile": 11
+        },
+        {
+          "grade": 8,
+          "raw_score": 5,
+          "standard_score": 40,
+          "percentile": 5
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_07",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "life_science_2"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "9f45f1bc-2b1f-58b3-83c7-7ae3de9035fe",
+      "subject_id": "1897530a-b75f-5785-b7de-dd3c41442a14",
+      "subject_code": "earth_science_2",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        42,
+        24,
+        16,
+        12,
+        10,
+        7,
+        6,
+        4
+      ],
+      "upper_bounds": [
+        42,
+        24,
+        16,
+        12,
+        10,
+        7,
+        6,
+        4
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 42,
+          "standard_score": 79,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 24,
+          "standard_score": 61,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 16,
+          "standard_score": 53,
+          "percentile": 76
+        },
+        {
+          "grade": 4,
+          "raw_score": 12,
+          "standard_score": 48,
+          "percentile": 60
+        },
+        {
+          "grade": 5,
+          "raw_score": 10,
+          "standard_score": 46,
+          "percentile": 42
+        },
+        {
+          "grade": 6,
+          "raw_score": 7,
+          "standard_score": 43,
+          "percentile": 21
+        },
+        {
+          "grade": 7,
+          "raw_score": 6,
+          "standard_score": 42,
+          "percentile": 14
+        },
+        {
+          "grade": 8,
+          "raw_score": 4,
+          "standard_score": 40,
+          "percentile": 5
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp?page=1",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "table_id": "tabCon06_08",
+        "score_kind": "raw_estimate",
+        "collection_path": "LegendStudy article checked (science raw images absent) → direct same-exam publisher table",
+        "assessment_context": {
+          "execution_year": 2026,
+          "exam_date": "2026-05-07",
+          "grade_level": 3,
+          "subject_code": "earth_science_2"
+        },
+        "announced_at": null,
+        "verified_on": "2026-12-06"
+      },
+      "verification": "EXACT_TITLE_HEADERS_AND_INDEPENDENT_REGEX_AGREE"
+    }
+  ],
+  "count": 8,
+  "production_applied": false
+}

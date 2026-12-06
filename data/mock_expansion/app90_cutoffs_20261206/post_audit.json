@@ -1,0 +1,468 @@
+{
+  "registered_posts": [
+    {
+      "exam_id": "62b913b7-9692-571f-af3d-4d0c1b7d0e7d",
+      "post_url": "https://legendstudy.com/1615",
+      "html_sha256": "642a4aeb5929c6a766f7a1a2c3a915f41775ed12c5123885776a377a1e647511",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 5,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 10
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "fb9ae133-860e-547f-a99d-f49ab2081068",
+      "post_url": "https://legendstudy.com/1616",
+      "html_sha256": "c659ee02ca0efd711b15455030116871c03d1f767eaa2a14c9963cdd53afb9ad",
+      "image_count": 2,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 1,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "577a2fd0-6519-5f2a-bd15-a21c5d307eb5",
+      "post_url": "https://legendstudy.com/1619",
+      "html_sha256": "9d21230085a5f118bdefe238c91148f1e22d474ebfbd4efde6dedf619fd9edae",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 3,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 12
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "2ef2d2f0-b947-5df7-b01b-d919fd508dff",
+      "post_url": "https://legendstudy.com/1620",
+      "html_sha256": "1e69966198b2437c0d10b9b70fb9e7e6e39061be4ad642bf67f3bc748669ac1f",
+      "image_count": 2,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "4fa60f89-a959-5479-8bf6-f2d4c493a829",
+      "post_url": "https://legendstudy.com/1636",
+      "html_sha256": "4e249f98100205b7257a1021674be2fefd6a40e0f6652462582fb44d7339d9a8",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 3,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "fc7148ef-1ddb-528e-91e8-551257798960",
+      "post_url": "https://legendstudy.com/1667",
+      "html_sha256": "45e072a21807f31957027672d1c7f4c52a0400c322037d363c6016ec6e16af76",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 14
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "post_url": "https://legendstudy.com/1668",
+      "html_sha256": "a5a3417062f4e683869abf1f7cff8b64cff9fe659cd7acf948fe54ccccc73d96",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 17
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
+      "post_url": "https://legendstudy.com/1684",
+      "html_sha256": "5abd6fb04780ff94bfc782f29458165cb5e05a26f873f8f478fac3eba560f3bc",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 3,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
+      "post_url": "https://legendstudy.com/1685",
+      "html_sha256": "12bed7ba5863c10b1e83f809ee5fd1c177781a38b29b344e421d733472227c7b",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 14,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "post_url": "https://legendstudy.com/1686",
+      "html_sha256": "9f6808ad7edad223620595bdd128c6e054f4e2bce7216e22982f21b4804472cd",
+      "image_count": 21,
+      "image_status_counts": {
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 19
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "post_url": "https://legendstudy.com/1693",
+      "html_sha256": "94401f9d2f91e887a97e7dcaf617aa1e1ac640057e921c4d84184f8b5dfc1a7e",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 1,
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 1,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 13,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 4
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "post_url": "https://legendstudy.com/1694",
+      "html_sha256": "4d1f57f1d0f416b1a4a5d6bf7ab3c60a58c84748fd82cd1e174100ef021c1904",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 14,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "post_url": "https://legendstudy.com/1695",
+      "html_sha256": "537c4f5daae738a4f5a77d0a88bda1c65a842b59caf5ed830f3feef3fb5cff0a",
+      "image_count": 2,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "post_url": "https://legendstudy.com/1700",
+      "html_sha256": "790bd26f83a36dc668f9a9b041ddb7b53a85b72cbc3e5207131fc5af5ac0bd22",
+      "image_count": 19,
+      "image_status_counts": {
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 16,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "e6ea5df6-8698-5891-949c-12e3ea6e8eda",
+      "post_url": "https://legendstudy.com/1648",
+      "html_sha256": "c90ab1fce734ed1e15e84419ac2e6d6a7c68ef3e595548a2ebea02c59f9baee3",
+      "image_count": 6,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 4,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "3fe8afb3-5b8c-5bc6-a46b-0e29126471a4",
+      "post_url": "https://legendstudy.com/1661",
+      "html_sha256": "0a2799531ca54c0fd2f43efd2b22188171a9738ac289ad62d4cc4f047b1b5508",
+      "image_count": 2,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
+      "post_url": "https://legendstudy.com/1662",
+      "html_sha256": "0a00b75516b0d4f91a6e45c37b4e979bb8f285d8099588635998e078739efcf0",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 13,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "post_url": "https://legendstudy.com/1663",
+      "html_sha256": "bf23fac6fb2671803a02a3198f763bed7820f33b51124ee33d349277a14ca95d",
+      "image_count": 15,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 1,
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 1,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 12,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+      "post_url": "https://legendstudy.com/1664",
+      "html_sha256": "634ab09ea869ad354811b55aa0c931862bcc6e1454214d5c07951c838b021b1a",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 16,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "post_url": "https://legendstudy.com/1665",
+      "html_sha256": "917c4ae43375274c720a46199e9325ada0a3d8cda5752044b0a39291f74e5e4e",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 16,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "post_url": "https://legendstudy.com/1666",
+      "html_sha256": "9888cb18a04a50702de68fec265ccc5b87a362445bf7c6803ad241e22008c6b0",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 3,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "post_url": "https://legendstudy.com/1702",
+      "html_sha256": "143a9e9b8fcf19b370b22784e8637528cdd5b7c3d3619a361416f8707a04d754",
+      "image_count": 15,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 1,
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 1,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 13
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
+      "post_url": "https://legendstudy.com/1703",
+      "html_sha256": "b0cd6b90a03216562cb5289e92b8fd0344435606db12d6aaef776a1b68e86d46",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 2,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
+      "post_url": "https://legendstudy.com/1704",
+      "html_sha256": "8db7ead53ec24a748553c585fcf94258e5493a848711261accca5477820af8cf",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 2,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "post_url": "https://legendstudy.com/1705",
+      "html_sha256": "166fddf3215cf1f45ae1c6e7543b620c460d60c856c9b873b3f2f3b64f07c194",
+      "image_count": 12,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 1,
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 1,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 10
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "post_url": "https://legendstudy.com/1706",
+      "html_sha256": "081145c931532c98084e8a063624d9ee412d475e457130966cd58fe61fe7575b",
+      "image_count": 20,
+      "image_status_counts": {
+        "STANDARD_ONLY_OR_ABSOLUTE_IMAGE": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 18
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
+      "post_url": "https://legendstudy.com/1707",
+      "html_sha256": "74a907818ed91eb754d5a70201778a41c5a80b245863181c3b9b73852d64be1b",
+      "image_count": 6,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 3,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 3
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "post_url": "https://legendstudy.com/1708",
+      "html_sha256": "4ce23aff6b8a9d1a0af18d066ce0d7e101d026d8d0ecb3d39514beefb8a6158a",
+      "image_count": 22,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 5,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 17
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
+      "post_url": "https://legendstudy.com/1709",
+      "html_sha256": "3698e0ccbe7bac5667d7a6f710895bf3a92b76203c73772e270a9e2b98fa38b6",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 2,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "ed286cf9-4fda-5aee-a4f1-12b2ea39d468",
+      "post_url": "https://legendstudy.com/1712",
+      "html_sha256": "2516a624b38c687ad38b907986f3d6b496a1e8e341dde3bc01c7a1915e8519ae",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 4
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
+      "post_url": "https://legendstudy.com/1711",
+      "html_sha256": "d366eda000ed6b02311eb499e5e86b5e0d8f5f50703c1af584cf52f207d3c759",
+      "image_count": 4,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 4
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "post_url": "https://legendstudy.com/1649",
+      "html_sha256": "1958adce27d6996ff431e6bb3a49f2ca70816574d744ae3dde9432f20780097a",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 5,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 12
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "post_url": "https://legendstudy.com/1710",
+      "html_sha256": "0c80ac86d445573d0ab9b1cd5d609c4d44b3d41ecff39a9f3c3150c1d4c577c9",
+      "image_count": 19,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 19
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "post_url": "https://legendstudy.com/1647",
+      "html_sha256": "3ef5955c4b3e37093850566e7de088fffdd9e5f070673df6f766f9eaaf5822fc",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 11,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 4
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
+      "post_url": "https://legendstudy.com/1635",
+      "html_sha256": "3449b22576e153fd4a178ed1134773ece0716fa187ff8beac74190f6f19d8bae",
+      "image_count": 17,
+      "image_status_counts": {
+        "RAW_OCR_COMPLETE_UNREVIEWED": 15,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 2
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "post_url": "https://legendstudy.com/1634",
+      "html_sha256": "f431db7304d4d53c7266dc2332ed760c4de5834c178e013f4be3654cda80cffb",
+      "image_count": 20,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 17,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 1
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "post_url": "https://legendstudy.com/1646",
+      "html_sha256": "f19163367519b2a5a841e30c018ca961f493dc464371e4ddcac2ed3e3c1b7c51",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 13,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 4
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "post_url": "https://legendstudy.com/1618",
+      "html_sha256": "daad332847ed87c4bd49bc52e49df16795d5089b6b4a65478b31e3960bd4e65a",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 5,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 12
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+      "post_url": "https://legendstudy.com/1614",
+      "html_sha256": "9496e314d528881a747e1e010bd7c7ccb7c00ad210f5a70c0ab9579e19bb33ad",
+      "image_count": 15,
+      "image_status_counts": {
+        "RAW_IMAGE_EXTRACTION_REVIEW": 15
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+      "post_url": "https://legendstudy.com/1617",
+      "html_sha256": "068b17ee58cbe0e8f55e0bacd44e743ced39444e56b17cc2ebd09224aee8e095",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 11,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 6
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    },
+    {
+      "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+      "post_url": "https://legendstudy.com/1621",
+      "html_sha256": "b9287812e50936f68a0b46ae8262253774cc91f1a5e7a270b244977ad1dd1569",
+      "image_count": 19,
+      "image_status_counts": {
+        "ELECTIVE_RAW_MAPPING_REQUIRED": 2,
+        "RAW_IMAGE_EXTRACTION_REVIEW": 3,
+        "RAW_OCR_COMPLETE_UNREVIEWED": 14
+      },
+      "status": "CACHED_ORIGINAL_AND_IMAGES_CHECKED"
+    }
+  ],
+  "count": 41,
+  "captured_images": 523,
+  "prior_image_inventory_count": 367,
+  "note": "Prior inventory omitted current published KICE/CSAT article images; 523 current image captures are source discovery, not all verified grade curves."
+}

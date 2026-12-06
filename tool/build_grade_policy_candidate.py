@@ -18,6 +18,22 @@ for m in models['candidates']:
  first=m['sources'][0]['sources'][0][0]
  source={'url':first['url'],'sha256':first['digest'],'name':'LegendStudy historical calibration','backtest_passed':True,'model_evidence':{'file':'data/mock_expansion/grade_estimation_20261206/qualified_candidates.json','sha256':hashlib.sha256((R/'data/mock_expansion/grade_estimation_20261206/qualified_candidates.json').read_bytes()).hexdigest(),'model_version':m['model_version'],'selected_model':m['selected_model'],'source_curve_ids':m['source_curve_ids'],'limitations':'Historical source range; not a probability interval; limited family calibration.','context':m['context']},'assessment_context':m['context'],'source_files':models['source_files']}
  add(m['target_id'],'D',[b[0] for b in m['bands']],[b[1] for b in m['bands']],m['model_version'],source,m['model_version'],{'level':m['confidence'],'not_probability':True},m['context'])
+# Exact-source additions are verified independently; the previous D evidence is
+# retained for history/fallback, while C wins at resolution time.
+for filename in ('external_policy_payload.json','official_absolute_additions.json'):
+ path=R/'data/mock_expansion/app90_cutoffs_20261206'/filename
+ payload=json.loads(path.read_text())
+ for p in payload['policies']:
+  r=registry[p['key_id']]
+  assert p['scope']==r['scope'], ('SCOPE_MISMATCH',p['key_id'])
+  assert p['key_version']==r['key_version'] and p['question_count']==r['question_count']
+  assert p['evidence_tier'] in ('A','C')
+  assert len(p['lower_bounds'])==len(p['upper_bounds'])==p['grade_count']-1
+  assert p['lower_bounds']==p['upper_bounds']
+  assert all(0<=v<=p['scope']['max_score'] for v in p['lower_bounds'])
+  assert all(a>b for a,b in zip(p['lower_bounds'],p['lower_bounds'][1:]))
+  assert not any(x['key_id']==p['key_id'] and x['evidence_tier']==p['evidence_tier'] for x in entries)
+  entries.append(p)
 assert len({x['id'] for x in entries})==len(entries)
 payload={'schema_version':1,'operations':'CANDIDATE_ONLY_NOT_PRODUCTION','precedence':['A','B','C','D','E'],'policies':entries,'excluded':excluded}
 (O/'policy_payload.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')

@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "query": "정정",
+      "url": "https://www.cbe.go.kr/cbe/na/ntt/selectNttList.do?bbsId=1762&mi=11576&searchType=sj&searchValue=%EC%A0%95%EC%A0%95&currPage=1&listCo=100",
+      "sha256": "143665bee6808aef625576177dd7037e409ac8c63915a60371c8fce9f1eeb35e",
+      "records": [
+        {
+          "title": "2022년 그린스마트스쿨 충북고 외 1교 임대형민자사업 고시 내용 정정 및 시설사업기본계획 등 질의사항에 대한 답변",
+          "post_id": "595831"
+        },
+        {
+          "title": "2021년 그린스마트미래학교 임대형민자사업(삼양초 외 2교) 재고시 정정 및 사업계획서 관련 질의사항에 대한 답변",
+          "post_id": "586448"
+        },
+        {
+          "title": "2021년 그린스마트미래학교 임대형민자사업(삼양초 외 2교) 고시 내용 정정 및 시설사업기본계획 등 질의사항에 대한 답변",
+          "post_id": "581941"
+        }
+      ],
+      "status": "READ",
+      "retrieved_on": "2026-12-06",
+      "has_more_pages": false
+    },
+    {
+      "query": "정오",
+      "url": "https://www.cbe.go.kr/cbe/na/ntt/selectNttList.do?bbsId=1762&mi=11576&searchType=sj&searchValue=%EC%A0%95%EC%98%A4&currPage=1&listCo=100",
+      "sha256": "617be07487aa7818ed0bc6fa0639b4a333f8abfff0094bb099c74acf7cb77fe0",
+      "records": [
+        {
+          "title": "2022년도 충청북도교육청 지방공무원 임용시험 시행계획 정오표 변경 공고(조리,시설관리,운전직렬의 시험명 변경)",
+          "post_id": "584936"
+        }
+      ],
+      "status": "READ",
+      "retrieved_on": "2026-12-06",
+      "has_more_pages": false
+    },
+    {
+      "query": "전국연합",
+      "url": "https://www.cbe.go.kr/cbe/na/ntt/selectNttList.do?bbsId=1762&mi=11576&searchType=sj&searchValue=%EC%A0%84%EA%B5%AD%EC%97%B0%ED%95%A9&currPage=1&listCo=100",
+      "sha256": "c3125171b7a6b6e844be2c4f021ffc1c19cd5daec1e4de64e99d4602052f60cd",
+      "records": [
+        {
+          "title": "2026학년도 10월 고1,2,3 전국연합학력평가 정답 및 해설",
+          "post_id": "1581204"
+        },
+        {
+          "title": "2026학년도 9월 고1,2 전국연합학력평가 정답 및 해설",
+          "post_id": "1578601"
+        },
+        {
+          "title": "2026학년도 7월 고3 전국연합학력평가 정답및해설",
+          "post_id": "1575550"
+        },
+        {
+          "title": "2026학년도 6월 고1,2 전국연합학력평가 정답 및 해설",
+          "post_id": "1574184"
+        },
+        {
+          "title": "2026학년도 5월 고2 전국연합학력평가 정답 및 해설",
+          "post_id": "1572293"
+        },
+        {
+          "title": "9월 고1,2 전국연합학력평가 문답지",
+          "post_id": "1534852"
+        },
+        {
+          "title": "7월 고3 전국연합학력평가 문답지",
+          "post_id": "1531835"
+        },
+        {
+          "title": "2024년 6월 고1,2 전국연합학력평가 문답지",
+          "post_id": "1529281"
+        },
+        {
+          "title": "2024년 5월 고3 전국연합학력평가 문답지",
+          "post_id": "1527012"
+        },
+        {
+          "title": "2024학년도 3월 고1, 2, 3학년 전국연합학력평가 문제지",
+          "post_id": "1524334"
+        },
+        {
+          "title": "경기도교육청 주관 전국연합학력평가 성적자료 추가 유출 정보주체고지 안내",
+          "post_id": "1506687"
+        },
+        {
+          "title": "2022학년도 11월 고2 전국연합학력평가 성적 및 개인정보 유출 고지",
+          "post_id": "1501984"
+        }
+      ],
+      "status": "READ",
+      "retrieved_on": "2026-12-06",
+      "has_more_pages": false
+    }
+  ],
+  "scope": "Current CBE publisher notice index only. No worldwide completeness or future finality claim.",
+  "decision": "Pair current authoritative answer file and exact exam comparison with per-paper visual review before release eligibility."
+}

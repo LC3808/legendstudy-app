@@ -6,9 +6,9 @@
   "tiers": {
     "A": 1,
     "B": 0,
-    "C": 19,
+    "C": 29,
     "D": 0,
-    "E": 10
+    "E": 0
   },
   "groups": [
     {
@@ -69,9 +69,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 2,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 9,
+      "candidate_grade_worst": 9,
       "scope": {
         "exam_id": "02e67848-cd05-5b3a-bb99-4de2e9198c2c",
         "exam_date": null,
@@ -84,10 +84,7 @@
         "exam_subject_id": "e4ebb1ab-c78a-5a1f-a25a-58c1a5784aae"
       },
       "exam_month": 6,
-      "exam_type": "evaluation_mock",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "Historical 2022 attempt is outside the current 2024–2026 model target scope; no qualified prior-only model produced.",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "evaluation_mock"
     },
     {
       "answer_key_version_id": "019ae03d-9969-5f2a-bcc9-dfebe1d27c91",
@@ -97,9 +94,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 3,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 1,
+      "candidate_grade_worst": 1,
       "scope": {
         "exam_id": "02e67848-cd05-5b3a-bb99-4de2e9198c2c",
         "exam_date": null,
@@ -112,10 +109,7 @@
         "exam_subject_id": "e4ebb1ab-c78a-5a1f-a25a-58c1a5784aae"
       },
       "exam_month": 6,
-      "exam_type": "evaluation_mock",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "Historical 2022 attempt is outside the current 2024–2026 model target scope; no qualified prior-only model produced.",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "evaluation_mock"
     },
     {
       "answer_key_version_id": "0d5000a0-5e16-55aa-8c98-727508f84f6f",
@@ -125,9 +119,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 1,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 3,
+      "candidate_grade_worst": 3,
       "scope": {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
         "exam_date": null,
@@ -140,10 +134,7 @@
         "exam_subject_id": "8ee8b40e-4026-5c17-bd16-e88d5213cbc5"
       },
       "exam_month": 6,
-      "exam_type": "evaluation_mock",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "family_outer_quality_gate_failed",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "evaluation_mock"
     },
     {
       "answer_key_version_id": "165e228b-b810-525f-beb3-2bf3b418b41e",
@@ -303,9 +294,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 1,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 7,
+      "candidate_grade_worst": 7,
       "scope": {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
         "exam_date": null,
@@ -318,10 +309,7 @@
         "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
       },
       "exam_month": 11,
-      "exam_type": "csat",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "insufficient_family_inner_folds",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "csat"
     },
     {
       "answer_key_version_id": "69962177-060b-5eff-bc33-c5c4a9851ccd",
@@ -331,9 +319,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 1,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 4,
+      "candidate_grade_worst": 4,
       "scope": {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
         "exam_date": null,
@@ -346,10 +334,7 @@
         "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
       },
       "exam_month": 11,
-      "exam_type": "csat",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "insufficient_family_inner_folds",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "csat"
     },
     {
       "answer_key_version_id": "748c84be-0359-56c0-8bad-02d142efa965",
@@ -359,9 +344,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 1,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 2,
+      "candidate_grade_worst": 2,
       "scope": {
         "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
         "exam_date": null,
@@ -374,10 +359,7 @@
         "exam_subject_id": "5484d324-c33f-527f-8998-57b9a9da5828"
       },
       "exam_month": 6,
-      "exam_type": "evaluation_mock",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "family_outer_quality_gate_failed",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "evaluation_mock"
     },
     {
       "answer_key_version_id": "91c6b391-b663-532e-9a01-a7c34f837384",
@@ -512,9 +494,9 @@
       "grade": null,
       "grade_status": "unavailable",
       "records": 1,
-      "candidate_tier": "E",
-      "candidate_grade_best": null,
-      "candidate_grade_worst": null,
+      "candidate_tier": "C",
+      "candidate_grade_best": 2,
+      "candidate_grade_worst": 2,
       "scope": {
         "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
         "exam_date": null,
@@ -527,10 +509,7 @@
         "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
       },
       "exam_month": 11,
-      "exam_type": "csat",
-      "missing_evidence": "Exact-exam, exact-elective raw cutoff unavailable; official standard-score thresholds cannot replace raw thresholds.",
-      "internal_estimation_blocker": "insufficient_family_inner_folds",
-      "resolution": "Verify same-exam raw thresholds, or obtain sufficient strictly prior calibration evidence and pass model gates. Preserve raw score meanwhile."
+      "exam_type": "csat"
     },
     {
       "answer_key_version_id": "d4c881fc-f40a-59ff-85ee-e313db0959b5",

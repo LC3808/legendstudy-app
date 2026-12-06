@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "assertions": 14211,
+  "source_candidates": 130,
+  "verified_subset": 46,
+  "verified_question_count": 1385,
+  "operational_writes": 0,
+  "provider_calls": 0,
+  "limits": [
+    "Source/contract tests only; SQL integration is a separate test run.",
+    "Current publisher checks are not a claim that no future correction can occur."
+  ]
+}

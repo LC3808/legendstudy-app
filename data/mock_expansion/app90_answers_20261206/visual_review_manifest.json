@@ -1,0 +1,466 @@
+{
+  "papers": [
+    {
+      "exam_subject_id": "67eb3516-2e55-53a5-8f0e-c4b6d3624811",
+      "source_sha256": "f4a65924d844c57f3f6f8f2b1e58efde1bc6f9db05fc9e68505d6866569cbf2b",
+      "board": "answer-review-01.png",
+      "cell": 1,
+      "board_sha256": "2feaec98a87d0732acfe78f842e86e1c642e8e964e6cd6604c9d02689bbedf83",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "5a8229f7-a9a1-5d2e-adca-b0bec0df1a0b",
+      "source_sha256": "a7c3d5d81a8c4b95fb8c5b5e2c12087b638f2fc02083eed980181786331bbaca",
+      "board": "answer-review-01.png",
+      "cell": 2,
+      "board_sha256": "2feaec98a87d0732acfe78f842e86e1c642e8e964e6cd6604c9d02689bbedf83",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "85d3752e-0782-52fa-b870-0ee4f154821a",
+      "source_sha256": "f4c7dc631e0dae5aac3783241017443e5ad533c066f9c23fcc83726a0631c249",
+      "board": "answer-review-01.png",
+      "cell": 3,
+      "board_sha256": "2feaec98a87d0732acfe78f842e86e1c642e8e964e6cd6604c9d02689bbedf83",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "9f0cd67b-860a-5c4d-8c6b-c3f1a3bb8b2c",
+      "source_sha256": "70ae0cbebb004175acf30a0632187852d3a862227d9233df46671f94e1618cc4",
+      "board": "answer-review-01.png",
+      "cell": 4,
+      "board_sha256": "2feaec98a87d0732acfe78f842e86e1c642e8e964e6cd6604c9d02689bbedf83",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "42b7d278-c49c-5fbc-83ad-de88c0f5faac",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-02.png",
+      "cell": 1,
+      "board_sha256": "58a0a4a2bd0b6cb6bf99098255cdbc5ef9fc2f9e8b31f6e52689f128f09fe9dc",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "d785f9ea-804e-51f1-b3a0-3aa9b02c8fd7",
+      "source_sha256": "87e374dc9c899652d8c3cedc138c52d5a075761f6bf81f2067f5b5695523a81a",
+      "board": "answer-review-02.png",
+      "cell": 2,
+      "board_sha256": "58a0a4a2bd0b6cb6bf99098255cdbc5ef9fc2f9e8b31f6e52689f128f09fe9dc",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "756791c2-99ac-5666-b633-8d26ca0ca1b0",
+      "source_sha256": "3766d98776ca157241601459cbf0907fc209f6ec11564a00a59f94ed8b67bd2e",
+      "board": "answer-review-02.png",
+      "cell": 3,
+      "board_sha256": "58a0a4a2bd0b6cb6bf99098255cdbc5ef9fc2f9e8b31f6e52689f128f09fe9dc",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "001cb7f2-f989-5148-9d1c-b7769aaf85d6",
+      "source_sha256": "d3b341db0bcc163d1e09507ec3c9c9f43aa055586d1e91f5639635d2eea9222d",
+      "board": "answer-review-02.png",
+      "cell": 4,
+      "board_sha256": "58a0a4a2bd0b6cb6bf99098255cdbc5ef9fc2f9e8b31f6e52689f128f09fe9dc",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "5f11ede8-37cb-56b4-bbd1-82e5ffd7e813",
+      "source_sha256": "2237a7a535fc2a8f729694aefa6b9f2af03ef1d83414f5a4e96bdd8ad917a3eb",
+      "board": "answer-review-03.png",
+      "cell": 1,
+      "board_sha256": "9b4b556abedce7db6a96627f02d5dc7c391c5d27978f3c5e4106098bca9a7972",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "92992db2-32e7-589f-9cdc-80ed6bc50edc",
+      "source_sha256": "c73aff5d054df8c8fa7089fb0460f119e1bf84ecabf6d9eab822c3786d662a1c",
+      "board": "answer-review-03.png",
+      "cell": 2,
+      "board_sha256": "9b4b556abedce7db6a96627f02d5dc7c391c5d27978f3c5e4106098bca9a7972",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "27276705-2ee1-5e15-af11-a3836af952df",
+      "source_sha256": "3766d98776ca157241601459cbf0907fc209f6ec11564a00a59f94ed8b67bd2e",
+      "board": "answer-review-03.png",
+      "cell": 3,
+      "board_sha256": "9b4b556abedce7db6a96627f02d5dc7c391c5d27978f3c5e4106098bca9a7972",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "be4cf254-515a-5385-83fc-da14b3186a03",
+      "source_sha256": "2237a7a535fc2a8f729694aefa6b9f2af03ef1d83414f5a4e96bdd8ad917a3eb",
+      "board": "answer-review-03.png",
+      "cell": 4,
+      "board_sha256": "9b4b556abedce7db6a96627f02d5dc7c391c5d27978f3c5e4106098bca9a7972",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "7c345448-0a5d-59f8-98bc-0f7a7bea1087",
+      "source_sha256": "2237a7a535fc2a8f729694aefa6b9f2af03ef1d83414f5a4e96bdd8ad917a3eb",
+      "board": "answer-review-04.png",
+      "cell": 1,
+      "board_sha256": "9c7eb6257f46754d7fbaddf9f66f3ce22aadf63440a2c4e5e78c365b9ba39f04",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "cf632ece-ae77-5512-acc4-efbccc0f941e",
+      "source_sha256": "c73aff5d054df8c8fa7089fb0460f119e1bf84ecabf6d9eab822c3786d662a1c",
+      "board": "answer-review-04.png",
+      "cell": 2,
+      "board_sha256": "9c7eb6257f46754d7fbaddf9f66f3ce22aadf63440a2c4e5e78c365b9ba39f04",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "365ac101-4250-5f19-bbeb-94133fde0648",
+      "source_sha256": "c73aff5d054df8c8fa7089fb0460f119e1bf84ecabf6d9eab822c3786d662a1c",
+      "board": "answer-review-04.png",
+      "cell": 3,
+      "board_sha256": "9c7eb6257f46754d7fbaddf9f66f3ce22aadf63440a2c4e5e78c365b9ba39f04",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "af2e9e9e-c1a8-5b0e-885d-1ab0f8845efa",
+      "source_sha256": "a7c3d5d81a8c4b95fb8c5b5e2c12087b638f2fc02083eed980181786331bbaca",
+      "board": "answer-review-04.png",
+      "cell": 4,
+      "board_sha256": "9c7eb6257f46754d7fbaddf9f66f3ce22aadf63440a2c4e5e78c365b9ba39f04",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "957a2652-c8ed-5b59-907e-5ac6c60d4353",
+      "source_sha256": "a7c3d5d81a8c4b95fb8c5b5e2c12087b638f2fc02083eed980181786331bbaca",
+      "board": "answer-review-05.png",
+      "cell": 1,
+      "board_sha256": "9f9d0788a68a86c768138bafdd65fa71182218b41bdbf0aa81e8f0162a1236f4",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "58efbfa3-b97f-53a9-9c6c-2ecad4515d23",
+      "source_sha256": "a7c3d5d81a8c4b95fb8c5b5e2c12087b638f2fc02083eed980181786331bbaca",
+      "board": "answer-review-05.png",
+      "cell": 2,
+      "board_sha256": "9f9d0788a68a86c768138bafdd65fa71182218b41bdbf0aa81e8f0162a1236f4",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "ac678696-4688-53c9-9eb8-d68dc43eefde",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-05.png",
+      "cell": 3,
+      "board_sha256": "9f9d0788a68a86c768138bafdd65fa71182218b41bdbf0aa81e8f0162a1236f4",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "6b8a401d-bdc3-5486-9913-d4ba68729f3a",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-05.png",
+      "cell": 4,
+      "board_sha256": "9f9d0788a68a86c768138bafdd65fa71182218b41bdbf0aa81e8f0162a1236f4",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "c750032e-b35c-5a6e-8e67-3123c29ca3fc",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-06.png",
+      "cell": 1,
+      "board_sha256": "b7ec9067b9e43794f9854a8b002bdb3c31f05aa68f56276c8dbfee36cb476561",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "1e465baa-a90e-5f71-960b-c9e40e6a80ed",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-06.png",
+      "cell": 2,
+      "board_sha256": "b7ec9067b9e43794f9854a8b002bdb3c31f05aa68f56276c8dbfee36cb476561",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "35a92c81-a0b6-5663-8e3b-e0a005164bc3",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-06.png",
+      "cell": 3,
+      "board_sha256": "b7ec9067b9e43794f9854a8b002bdb3c31f05aa68f56276c8dbfee36cb476561",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "fcec7263-3de5-5bcb-8e1a-a271ab6eb734",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-06.png",
+      "cell": 4,
+      "board_sha256": "b7ec9067b9e43794f9854a8b002bdb3c31f05aa68f56276c8dbfee36cb476561",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "d063e789-f6b4-5343-8ad0-902d49f41700",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-07.png",
+      "cell": 1,
+      "board_sha256": "c83a3165d4c446631d73547a9a096bf85bbbfcf2183ae38048e47242d41049e2",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "1dcda9dc-158b-5ed6-9ba2-f845007dac2e",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-07.png",
+      "cell": 2,
+      "board_sha256": "c83a3165d4c446631d73547a9a096bf85bbbfcf2183ae38048e47242d41049e2",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "b6e4123b-7d19-5726-afee-7264a219bfb9",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-07.png",
+      "cell": 3,
+      "board_sha256": "c83a3165d4c446631d73547a9a096bf85bbbfcf2183ae38048e47242d41049e2",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "2ad1fdbb-a59f-5d54-8526-9b2732d1d18b",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-07.png",
+      "cell": 4,
+      "board_sha256": "c83a3165d4c446631d73547a9a096bf85bbbfcf2183ae38048e47242d41049e2",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "fb06897a-9e65-5492-a1cf-dc28a1e8c2af",
+      "source_sha256": "6542579e7aff3b34c560dac7ac06846b46b2e43701ce1e36c7333e9bd4eed97a",
+      "board": "answer-review-08.png",
+      "cell": 1,
+      "board_sha256": "f104ca4bd61745c62f2cfde15d12504806c996dee11c155251f7e9657edb6569",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "966f4ba2-d8ff-54b1-bb8d-22d3c9d7151c",
+      "source_sha256": "3766d98776ca157241601459cbf0907fc209f6ec11564a00a59f94ed8b67bd2e",
+      "board": "answer-review-08.png",
+      "cell": 2,
+      "board_sha256": "f104ca4bd61745c62f2cfde15d12504806c996dee11c155251f7e9657edb6569",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "cff9d409-35bc-518c-b4e1-619d043c42fe",
+      "source_sha256": "3766d98776ca157241601459cbf0907fc209f6ec11564a00a59f94ed8b67bd2e",
+      "board": "answer-review-08.png",
+      "cell": 3,
+      "board_sha256": "f104ca4bd61745c62f2cfde15d12504806c996dee11c155251f7e9657edb6569",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "794ae9f9-5996-505e-8468-6ebdee5e5eeb",
+      "source_sha256": "3766d98776ca157241601459cbf0907fc209f6ec11564a00a59f94ed8b67bd2e",
+      "board": "answer-review-08.png",
+      "cell": 4,
+      "board_sha256": "f104ca4bd61745c62f2cfde15d12504806c996dee11c155251f7e9657edb6569",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "506fd987-476f-5ed0-b1c0-a04a97f2e3a4",
+      "source_sha256": "3766d98776ca157241601459cbf0907fc209f6ec11564a00a59f94ed8b67bd2e",
+      "board": "answer-review-09.png",
+      "cell": 1,
+      "board_sha256": "68cde04e22784a60c4f22b93c81b124087b468deaea4386d5ae8d59037667582",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "e1234845-bfcd-5d4d-817f-566077454d5a",
+      "source_sha256": "d3b341db0bcc163d1e09507ec3c9c9f43aa055586d1e91f5639635d2eea9222d",
+      "board": "answer-review-09.png",
+      "cell": 2,
+      "board_sha256": "68cde04e22784a60c4f22b93c81b124087b468deaea4386d5ae8d59037667582",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "39d3ab02-a266-59db-949e-91b9e99a785c",
+      "source_sha256": "d3b341db0bcc163d1e09507ec3c9c9f43aa055586d1e91f5639635d2eea9222d",
+      "board": "answer-review-09.png",
+      "cell": 3,
+      "board_sha256": "68cde04e22784a60c4f22b93c81b124087b468deaea4386d5ae8d59037667582",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "cdf9a3de-8c85-5771-b106-af3e1ae77889",
+      "source_sha256": "d3b341db0bcc163d1e09507ec3c9c9f43aa055586d1e91f5639635d2eea9222d",
+      "board": "answer-review-09.png",
+      "cell": 4,
+      "board_sha256": "68cde04e22784a60c4f22b93c81b124087b468deaea4386d5ae8d59037667582",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "8bfaaa06-e823-5add-bb3b-0f1b58b19c14",
+      "source_sha256": "d3b341db0bcc163d1e09507ec3c9c9f43aa055586d1e91f5639635d2eea9222d",
+      "board": "answer-review-10.png",
+      "cell": 1,
+      "board_sha256": "740bdcaca61ba903df1c984ac624454684f2ea8007a1a33e48414bfd2b603d7e",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "35b3739b-bc5b-5af8-b2a3-98a249cae539",
+      "source_sha256": "d3b341db0bcc163d1e09507ec3c9c9f43aa055586d1e91f5639635d2eea9222d",
+      "board": "answer-review-10.png",
+      "cell": 2,
+      "board_sha256": "740bdcaca61ba903df1c984ac624454684f2ea8007a1a33e48414bfd2b603d7e",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "6139aaaf-ac63-5f34-acde-de4530ecfaa3",
+      "source_sha256": "2237a7a535fc2a8f729694aefa6b9f2af03ef1d83414f5a4e96bdd8ad917a3eb",
+      "board": "answer-review-10.png",
+      "cell": 3,
+      "board_sha256": "740bdcaca61ba903df1c984ac624454684f2ea8007a1a33e48414bfd2b603d7e",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "66769a97-22d3-516e-ac26-b80e4e9f6b1f",
+      "source_sha256": "2237a7a535fc2a8f729694aefa6b9f2af03ef1d83414f5a4e96bdd8ad917a3eb",
+      "board": "answer-review-10.png",
+      "cell": 4,
+      "board_sha256": "740bdcaca61ba903df1c984ac624454684f2ea8007a1a33e48414bfd2b603d7e",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "532a0bbc-cad1-5e7a-bd64-17beafa6fdaa",
+      "source_sha256": "2237a7a535fc2a8f729694aefa6b9f2af03ef1d83414f5a4e96bdd8ad917a3eb",
+      "board": "answer-review-11.png",
+      "cell": 1,
+      "board_sha256": "ff2a7c5355e896e35376142b8339581e63ade74a7f2d34f5663abd6311e8bea1",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "b27109e9-f3ef-5176-8e25-2e8789f290fc",
+      "source_sha256": "c73aff5d054df8c8fa7089fb0460f119e1bf84ecabf6d9eab822c3786d662a1c",
+      "board": "answer-review-11.png",
+      "cell": 2,
+      "board_sha256": "ff2a7c5355e896e35376142b8339581e63ade74a7f2d34f5663abd6311e8bea1",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "252c7fb3-d034-59d1-b71b-6d5045c880dc",
+      "source_sha256": "c73aff5d054df8c8fa7089fb0460f119e1bf84ecabf6d9eab822c3786d662a1c",
+      "board": "answer-review-11.png",
+      "cell": 3,
+      "board_sha256": "ff2a7c5355e896e35376142b8339581e63ade74a7f2d34f5663abd6311e8bea1",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "94b5b01b-3f9b-5f96-b656-36902e96f9e4",
+      "source_sha256": "c73aff5d054df8c8fa7089fb0460f119e1bf84ecabf6d9eab822c3786d662a1c",
+      "board": "answer-review-11.png",
+      "cell": 4,
+      "board_sha256": "ff2a7c5355e896e35376142b8339581e63ade74a7f2d34f5663abd6311e8bea1",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "c88295b9-f2fd-576a-a584-67038aa4dc6f",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "answer-review-12.png",
+      "cell": 1,
+      "board_sha256": "7d554db37e06045486b4bcad39bdcc710cb2ba63187b709d37b59090a78e06c5",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    },
+    {
+      "exam_subject_id": "ebe0b750-3bd1-5a6b-86d9-ed342d0cf07b",
+      "source_sha256": "2ae11addb535d72a4f42fa93a40c84f478e2e0e01d17ea1d230c21b3c99b37b5",
+      "board": "answer-review-12.png",
+      "cell": 2,
+      "board_sha256": "7d554db37e06045486b4bcad39bdcc710cb2ba63187b709d37b59090a78e06c5",
+      "status": "PASS",
+      "reviewed_on": "2026-12-06",
+      "scope": "Actual Poppler-rendered official answer table inspected for layout, contiguous numbering and numeric/circled glyphs. Full answer values separately matched by two independent parsers."
+    }
+  ],
+  "boards_reviewed": 12,
+  "note": "Renderer artifacts found in initial MuPDF contact sheets were isolated with full-page Poppler rendering. Review is source transcription verification, not AI grading."
+}

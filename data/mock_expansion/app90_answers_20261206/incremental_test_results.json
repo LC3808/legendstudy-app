@@ -1,0 +1,11 @@
+{
+  "assertions_passed": 8144,
+  "status": "PASS",
+  "verified_source_candidates": 86,
+  "questions": 2210,
+  "canonical_units": 86,
+  "new_HWP_sources": 19,
+  "HWP_original_page_layout": "NOT_TESTED",
+  "provider_calls": 0,
+  "production_changes": 0
+}

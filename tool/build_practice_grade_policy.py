@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=Path('supabase/candidates/grade_policy_20261206/policy_payload.json')
+EXTRA_SOURCE=Path('data/mock_expansion/app90_cutoffs_20261206/verified_key_policy_payload.json')
+FINAL_EXTRA_SOURCE=Path('data/mock_expansion/app90_cutoffs_20261206/verified_key_policy_payload_final.json')
 DEST=Path('lib/features/study/scoring/practice_grade_policy_data.dart')
 METHODS={'A':'official_absolute','B':'official_raw','C':'external_estimate','D':'internal_estimate'}
 
@@ -17,9 +19,19 @@ def build(root=ROOT):
     payload=json.loads(raw)
     entries=payload if isinstance(payload,list) else payload.get('entries',payload.get('policies'))
     assert isinstance(entries,list),'policy payload must contain entries'
+    extra_source=FINAL_EXTRA_SOURCE if (root/FINAL_EXTRA_SOURCE).exists() else EXTRA_SOURCE
+    final=extra_source==FINAL_EXTRA_SOURCE
+    extra_raw=(root/extra_source).read_bytes()
+    extra=json.loads(extra_raw)
+    entries=entries+extra['policies']
     known={}
     p=root/'data/mock_expansion/task03b/load_data.json'
     for k in json.loads(p.read_text())['answer_key_versions']:
+        known[k['id']]=k
+    answer_package='app90_answers_final_20261206' if final else 'app90_answers_20261206'
+    candidate_keys=json.loads((root/'supabase/candidates'/answer_package/'payload.json').read_text())['keys']
+    for k in candidate_keys:
+        assert k['id'] not in known,'Candidate overwrites existing key'
         known[k['id']]=k
     out={}
     for p in entries:
@@ -62,7 +74,7 @@ def build(root=ROOT):
                      [source.get('publisher','공식 자료')+' 평가 기준'] if tier in ('A','B') else ['외부 원점수 참고']),
             'urls':[source['url']],'provenance':provenance})
     for value in out.values():value['policies'].sort(key=lambda p:p['evidence_tier'])
-    return {'source_file':str(SOURCE),'source_sha256':hashlib.sha256(raw).hexdigest(),'keys':out}
+    return {'source_file':str(SOURCE),'source_sha256':hashlib.sha256(raw).hexdigest(),'additional_source_file':str(extra_source),'additional_fixture_file':'supabase/candidates/'+('app90_cutoffs_final_20261206' if final else 'app90_cutoffs_20261206')+'/flutter_parity_fixture.json','additional_source_sha256':hashlib.sha256(extra_raw).hexdigest(),'combined_source_sha256':hashlib.sha256(raw+extra_raw).hexdigest(),'keys':out}
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT)

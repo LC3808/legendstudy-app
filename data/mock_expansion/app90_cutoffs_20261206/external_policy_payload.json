@@ -1,0 +1,1068 @@
+{
+  "schema_version": 1,
+  "operations": "CANDIDATE_ONLY",
+  "policies": [
+    {
+      "id": "11e1ca15-bef7-54ab-a7d0-78df26d8a12e",
+      "key_id": "6b3ee8f4-3f50-592b-8351-65cde2fe9600",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 공통",
+        "execution_year": 2025,
+        "exam_subject_id": "d8eff1fb-5a51-5d3b-b112-24837e2d519e"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        92,
+        87,
+        78,
+        69,
+        56,
+        43,
+        29,
+        21
+      ],
+      "upper_bounds": [
+        92,
+        87,
+        78,
+        69,
+        56,
+        43,
+        29,
+        21
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+        "sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2025-09-03",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "9254c824-6071-5825-940c-4b76060b1f28",
+      "key_id": "d75145c1-7f6b-5431-a0ac-ce1807068ef9",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 공통",
+        "execution_year": 2025,
+        "exam_subject_id": "ea0d509b-c32b-5451-b9bf-a149a0d18fad"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        86,
+        81,
+        73,
+        64,
+        51,
+        39,
+        26,
+        19
+      ],
+      "upper_bounds": [
+        86,
+        81,
+        73,
+        64,
+        51,
+        39,
+        26,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+        "sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2025-09-03",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "54456f5c-e3f2-56c9-a572-82036394a557",
+      "key_id": "69962177-060b-5eff-bc33-c5c4a9851ccd",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "09eda91a-2b0a-5d91-9949-e929516bb27d",
+      "key_id": "e71f0140-c642-5a94-8ed6-c6e7b2ed123b",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "c0e2add1-712f-5c30-be17-a29137a3896f",
+      "key_id": "d2982263-0fa2-5a57-99b8-a8d3307ea024",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "upper_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "7271b6d2-dabe-50eb-9e0b-323150048156",
+      "key_id": "cfaf595b-18ac-5482-be73-8be26b080d1f",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "upper_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "389357f7-3772-5879-81f8-ad41932c0fdc",
+      "key_id": "12f5d3b5-abae-53c9-9540-f6fa3e8848d7",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "17e209b0-6ffb-5f49-8b69-c8e93aec86b6"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "upper_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "확률과 통계",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "6401c3e5-a1fd-5dd9-9aa1-603eb7a3b60e",
+      "key_id": "8cf816aa-a084-5494-93ca-84cd43595f05",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "17e209b0-6ffb-5f49-8b69-c8e93aec86b6"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "upper_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "확률과 통계",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "379c732d-ca0f-5f11-b8ac-55700353d99e",
+      "key_id": "269de9df-00b5-5b26-8222-9e5f9c5af489",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "bfab72b4-7aea-5fd5-ba0f-f73d61acb467"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "21e669b5-6610-58fb-a720-37818fd321a0",
+      "key_id": "622ddf25-a27c-5827-8df5-16a5eb17bcd8",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "bfab72b4-7aea-5fd5-ba0f-f73d61acb467"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "6cc9a594-ceb0-555c-aa8a-0861c7c877d3",
+      "key_id": "638c2a15-032c-5ecf-84a4-14bb430fd107",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "기하",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "c452dc1b-7491-5bb6-98c5-e0032663febc",
+      "key_id": "f72297dd-b055-5997-87fb-58aa3c537bbb",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "기하",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "05e67155-4de0-5d8d-8ae8-889b7e60286c",
+      "key_id": "0d5000a0-5e16-55aa-8c98-727508f84f6f",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "8ee8b40e-4026-5c17-bd16-e88d5213cbc5"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        28,
+        19
+      ],
+      "upper_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        28,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "40ce648a-00d9-5f30-9223-5b0854104022",
+      "key_id": "748c84be-0359-56c0-8bad-02d142efa965",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "5484d324-c33f-527f-8998-57b9a9da5828"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        27,
+        19
+      ],
+      "upper_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        27,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "d4ab4e72-8ce0-5a40-a441-057d4e91f4c7",
+      "key_id": "51115894-5a52-5d8f-97a3-23c99be287d4",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "794d77bf-88fb-589e-9f52-ae388f43f363"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "upper_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "확률과 통계",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "2590194a-bf42-54ae-94f5-91e6b5dff453",
+      "key_id": "b477cf14-7256-50d3-8988-9e832c68851f",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "025ba84a-3b4b-56b0-813e-c7dfc53b395c"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        88,
+        80,
+        73,
+        64,
+        40,
+        18,
+        11,
+        6
+      ],
+      "upper_bounds": [
+        88,
+        80,
+        73,
+        64,
+        40,
+        18,
+        11,
+        6
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "981e9c2e-4d55-5871-b877-0ec3131dbee1",
+      "key_id": "d8337cca-db32-55b1-9fcb-12a73649017c",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "af153654-9094-5042-8246-2c9c81c85ba0"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "upper_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "기하",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "a82cf269-22e7-55a9-9459-563f2ae7685f",
+      "key_id": "019ae03d-9969-5f2a-bcc9-dfebe1d27c91",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "02e67848-cd05-5b3a-bb99-4de2e9198c2c",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 공통",
+        "execution_year": 2022,
+        "exam_subject_id": "e4ebb1ab-c78a-5a1f-a25a-58c1a5784aae"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        76,
+        65,
+        52,
+        33,
+        17,
+        12,
+        9
+      ],
+      "upper_bounds": [
+        85,
+        76,
+        65,
+        52,
+        33,
+        17,
+        12,
+        9
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20220609/go3_resultCut.asp",
+        "sha256": "51dd926c59e93f84fb47c000158cc988a657b8f75bad47149e3ac8cf763e1646",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2022-06-09",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    }
+  ]
+}
