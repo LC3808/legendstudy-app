@@ -1,0 +1,122 @@
+[
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2291840&q_fileId=28be9cb2-38c6-41dd-be74-af61c7ca7b8a",
+    "discovery": "1572 고등학교 2026 1,2,3 10 2026년 10월 고1,2,3 전국연합학력평가 통계자료, 성적분석자료",
+    "file": "2291840.bin",
+    "bytes": 500571,
+    "sha256": "3643ef475501378bfe82e3976641ceb0c883622b7df8ef336a13314bec9e5ee3",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2286364&q_fileId=19245106-547e-43dd-a9c7-ee0e1d65e604",
+    "discovery": "1568 고등학교 2026 2 9 2026년 9월 고2 전국연합학력평가 통계자료, 성적분석자료",
+    "file": "2286364.bin",
+    "bytes": 509110,
+    "sha256": "0f59f96e8227ae907c55f1893a376a6d03f48377e87ad3e0b8e412f1248430dc",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2286363&q_fileId=7dd0cbf0-0695-4811-a48a-4a439aa75344",
+    "discovery": "1567 고등학교 2026 1 9 2026년 9월 고1 전국연합학력평가 통계자료, 성적분석자료",
+    "file": "2286363.bin",
+    "bytes": 509154,
+    "sha256": "f66e8f28443fb7df25633602845cc3f2f67a8dfa78bff567199f5d25512405bb",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2276253&q_fileId=eb0315e4-53db-4c17-99e0-712e4baf621f",
+    "discovery": "1564 고등학교 2026 3 7 2026년 7월 고3 전국연합학력평가 통계자료, 성적분석자료",
+    "file": "2276253.bin",
+    "bytes": 565325,
+    "sha256": "873089b2eb55ffc322e294cb8d2eaf425fd12a5e814c63f7fee24eeaabadcb8d",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198727&q_fileId=8eeee79c-19b8-4f02-a80a-9abe38e87759",
+    "discovery": "2025-06 H1/H2 official",
+    "file": "2198727.bin",
+    "bytes": 467908,
+    "sha256": "a73c8157ec244578087dead23b15a5afc06cb9feeb7296ecceb817a6d15219e3",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2204125&q_fileId=68f03f79-bfa1-43c7-97bd-3eb72597267d",
+    "discovery": "2025-07 H3 official",
+    "file": "2204125.bin",
+    "bytes": 564582,
+    "sha256": "f04048cd342e9ff2c255c5101828d7e5e8d4fa1d2f77e6e66e868ff27faa73f9",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198725&q_fileId=823717e9-6509-4c10-9786-237c1a884d9a",
+    "discovery": "Discovered via https://www.haksi.kr/exams/g1/202503/korean-history; contents must be read from official source.",
+    "file": "2198725.bin",
+    "bytes": 868917,
+    "sha256": "2a61ec91db242074f38304e3b4d88d89ddf27803ec5b5ade266e6b1c6e847f4f",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2212427&q_fileId=07d3dabf-31b1-4858-867f-c51c272f4907",
+    "discovery": "Discovered via https://www.haksi.kr/exams/g1/202509/korean-history; contents must be read from official source.",
+    "file": "2212427.bin",
+    "bytes": 1038570,
+    "sha256": "c75bb04ee1de8da7f846c03b54b5df03a519bc3cab1849281e7fe458731a2533",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2215160&q_fileId=b1c6422f-9034-4421-9a4d-cfe6740c0ff5",
+    "discovery": "Discovered via https://www.haksi.kr/exams/g1/202510/korean-history; contents must be read from official source.",
+    "file": "2215160.bin",
+    "bytes": 616613,
+    "sha256": "65c725492e6a7fdfc50dee713488c780bb0f1712996d592ccbd350babaf6e8ad",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2259121&q_fileId=dca85d9a-7101-4892-ac1e-a03291d639f3",
+    "discovery": "Discovered via https://www.haksi.kr/exams/g1/202603/korean-history; contents must be read from official source.",
+    "file": "2259121.bin",
+    "bytes": 677558,
+    "sha256": "88833278c5728ce475003d9e9f624a6fc97dae4ddbf14bbbd0ad5977268acf57",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2269236&q_fileId=fdd1377f-9b51-452c-a79d-3bd7942f6ccf",
+    "discovery": "Discovered via https://www.haksi.kr/exams/g1/202606/korean-history; contents must be read from official source.",
+    "file": "2269236.bin",
+    "bytes": 133251,
+    "sha256": "15b8e526d94104c2ec54a20c912c30aeba1d98d71f001bf74f8837f1857b15ff",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198721&q_fileId=a0c10f09-dc01-4776-9865-7cfa10939e0b",
+    "discovery": "Discovered via https://www.haksi.kr/exams/202505/korean-history; contents must be read from official source.",
+    "file": "2198721.bin",
+    "bytes": 5181355,
+    "sha256": "4ce75d59f5f75258bcdf16f691bf5e8fab9c2210e868e61747a46ec2633ce9e4",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2198726&q_fileId=393066e6-4ce0-4afd-a6f7-c63dfcddc503",
+    "discovery": "Discovered via https://www.haksi.kr/exams/202605/korean-history; contents must be read from official source.",
+    "file": "2198726.bin",
+    "bytes": 128245,
+    "sha256": "b541ff8c093e000dd0ebf67c3adee6fe4706a5dcdfb5f77277e7250deb6dd338",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2269237&q_fileId=a5e7c114-6e78-4af5-bcf6-d0f753357433",
+    "discovery": "https://www.haksi.kr/exams/g2/202606/korean-history",
+    "file": "2269237.bin",
+    "bytes": 133418,
+    "sha256": "cc31814a3489ba442b7d273d679abc3bc196390c14a78e1c0017013fcfba29ec",
+    "magic": "504b0304"
+  },
+  {
+    "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2264254&q_fileId=30cb6425-1412-47bb-aa65-30eef9fe8794",
+    "discovery": "https://www.haksi.kr/exams/202705/korean-history",
+    "file": "2264254.bin",
+    "bytes": 190169,
+    "sha256": "53884902b51d3dd42cabe28fd754de99df8cbf9d026a11de2194598acf77d36f",
+    "magic": "504b0304"
+  }
+]

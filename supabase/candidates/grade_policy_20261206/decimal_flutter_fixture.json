@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "year": 2024,
+    "exam_id": "a11ebb42-7115-5d2e-97f8-97456ece387f",
+    "exam_date": "2024-03-28",
+    "max_score": 6,
+    "raw_score": 3.5,
+    "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
+    "exam_title": "2024년 3월 고1 모의고사",
+    "grade_best": 3,
+    "grade_kind": "confirmed",
+    "subject_id": "c787f924-c7e1-579e-a5db-bbc0e7a57a82",
+    "captured_at": "2026-12-06T17:55:52.697058+09:00",
+    "grade_basis": {
+      "scope": {
+        "exam_id": "a11ebb42-7115-5d2e-97f8-97456ece387f",
+        "exam_date": "2024-03-28",
+        "max_score": 6,
+        "curriculum": null,
+        "subject_id": "c787f924-c7e1-579e-a5db-bbc0e7a57a82",
+        "grade_level": 1,
+        "paper_variant": "decimal-fixture",
+        "execution_year": 2024,
+        "exam_subject_id": "b54b60b5-bd2e-5e3a-a72e-e7231b3c7db9"
+      },
+      "method": "official_absolute",
+      "source": {
+        "url": "https://example.invalid/verified-policy-fixture",
+        "name": "Synthetic isolated contract evidence",
+        "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "backtest_passed": true
+      },
+      "confidence": {
+        "level": "synthetic-test"
+      },
+      "grade_count": 9,
+      "verified_at": "2026-12-06T17:55:52.757341+09:00",
+      "lower_bounds": [
+        5,
+        4,
+        3.5,
+        3,
+        2.5,
+        2,
+        1.5,
+        1
+      ],
+      "upper_bounds": [
+        5,
+        4,
+        3.5,
+        3,
+        2.5,
+        2,
+        1.5,
+        1
+      ],
+      "evidence_tier": "A",
+      "model_version": null,
+      "cutoff_version": 101,
+      "method_version": "synthetic-policy-v1",
+      "assessment_method": "absolute"
+    },
+    "grade_count": 9,
+    "grade_level": 1,
+    "grade_worst": 3,
+    "actual_grade": null,
+    "input_method": "automatic",
+    "submitted_at": "2026-12-06T17:55:52.697058+09:00",
+    "academic_year": null,
+    "paper_variant": "decimal-fixture",
+    "subject_label": "수학",
+    "attempt_number": 1,
+    "cutoff_revision": "c2fe72ae-9472-55ed-be90-970e2dc5f0e9",
+    "exam_subject_id": "b54b60b5-bd2e-5e3a-a72e-e7231b3c7db9",
+    "metadata_origin": "submission",
+    "grade_calculated_at": "2026-12-06T17:55:52.772702+09:00",
+    "answer_key_version_id": "0ba8103d-c448-5dd9-80b0-c8eb31b7270b",
+    "grade_derivation_version": 2
+  },
+  "detail": {
+    "id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
+    "grade": null,
+    "answers": [
+      {
+        "unit": null,
+        "domain": null,
+        "item_type": null,
+        "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
+        "is_correct": true,
+        "answer_type": "multiple_choice",
+        "question_id": "b5508167-c9b0-41af-9864-cbc27a9db980",
+        "awarded_points": 1.5,
+        "points_snapshot": 1.5,
+        "question_number": 1,
+        "submitted_answer": 1,
+        "all_credit_snapshot": false,
+        "answer_key_version_id": "0ba8103d-c448-5dd9-80b0-c8eb31b7270b",
+        "correct_answer_snapshot": 1,
+        "accepted_answers_snapshot": [
+          1
+        ]
+      },
+      {
+        "unit": null,
+        "domain": null,
+        "item_type": null,
+        "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
+        "is_correct": true,
+        "answer_type": "multiple_choice",
+        "question_id": "34d0a2b8-d102-4cc6-8fb5-ab20bc7d1c0e",
+        "awarded_points": 2,
+        "points_snapshot": 2,
+        "question_number": 2,
+        "submitted_answer": 1,
+        "all_credit_snapshot": false,
+        "answer_key_version_id": "0ba8103d-c448-5dd9-80b0-c8eb31b7270b",
+        "correct_answer_snapshot": 1,
+        "accepted_answers_snapshot": [
+          1
+        ]
+      },
+      {
+        "unit": null,
+        "domain": null,
+        "item_type": null,
+        "attempt_id": "16bc90a2-2c8c-5c95-a979-025ce8b5ac5e",
+        "is_correct": false,
+        "answer_type": "multiple_choice",
+        "question_id": "8af9353b-4abf-45d8-af57-301cdfa9d33a",
+        "awarded_points": 0,
+        "points_snapshot": 2.5,
+        "question_number": 3,
+        "submitted_answer": null,
+        "all_credit_snapshot": false,
+        "answer_key_version_id": "0ba8103d-c448-5dd9-80b0-c8eb31b7270b",
+        "correct_answer_snapshot": 1,
+        "accepted_answers_snapshot": [
+          1
+        ]
+      }
+    ],
+    "user_id": "2300c589-d9c6-5542-be02-dd9d10453352",
+    "max_score": 6,
+    "raw_score": 3.5,
+    "created_at": "2026-12-06T17:55:52.697058+09:00",
+    "key_source": {
+      "status": "published",
+      "version": 1,
+      "source_url": "https://example.invalid/decimal",
+      "source_name": "Isolated",
+      "verified_at": "2026-12-06T17:55:52.604556+09:00"
+    },
+    "grade_status": "unavailable",
+    "submitted_at": "2026-12-06T17:55:52.697058+09:00",
+    "correct_count": 2,
+    "cutoff_source": null,
+    "paper_variant": "decimal-fixture",
+    "question_count": 3,
+    "exam_subject_id": "b54b60b5-bd2e-5e3a-a72e-e7231b3c7db9",
+    "scoring_version": "mixed-v3-decimal",
+    "study_session_id": null,
+    "unanswered_count": 1,
+    "answer_key_version_id": "0ba8103d-c448-5dd9-80b0-c8eb31b7270b",
+    "grade_cutoff_version_id": null
+  },
+  "environment": "isolated synthetic fixture; NOT production"
+}

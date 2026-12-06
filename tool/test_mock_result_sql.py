@@ -162,6 +162,9 @@ def main():
    sql(f"select public.capture_mock_result('{uid('during-rollback')}','backfill_current_registry');");ok('missed interval safe backfill')
    snap=sql('select count(*) from mock_exam_result_snapshots;');sql(f"select public.capture_mock_result('{old}','backfill_current_registry');");ok('backfill idempotent',snap==sql('select count(*) from mock_exam_result_snapshots;'))
    sql(own(f"delete from public.mock_exam_attempts where id='{aid}';"));ok('explicit original deletion cascades derivative',sql(f"select count(*) from mock_exam_result_snapshots where attempt_id='{aid}';")=='0')
+   if os.environ.get('MOCK_GRADE_POLICY_TEST')=='1':
+    from test_grade_policy_sql import extend
+    extend(sql,own,uid,quote,lit,ok,a,b,kid,sid,cid,subj)
    print(json.dumps(dict(status='PASS',count=len(checks),checks=checks),ensure_ascii=False,indent=2))
   finally:run([PG/'pg_ctl','-D',db,'-m','immediate','-w','stop'])
 if __name__=='__main__':main()

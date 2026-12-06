@@ -81,6 +81,43 @@ class HistoryFake implements MockResultHistoryRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
+    'decimal SQL result and derived policy round-trip without losing precision',
+    () async {
+      final fixture = jsonDecode(
+        File(
+          'supabase/candidates/grade_policy_20261206/decimal_flutter_fixture.json',
+        ).readAsStringSync(),
+      ) as Map;
+      final summary = Map<String, dynamic>.from(fixture['summary'] as Map);
+      final detail = Map<String, dynamic>.from(fixture['detail'] as Map);
+      final repo = SupabaseScoringRepository(
+        config,
+        MockClient(
+          (request) async => http.Response(
+            jsonEncode(
+              request.url.path.endsWith('/list_own_mock_results')
+                  ? [summary]
+                  : detail,
+            ),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          ),
+        ),
+        owner: detail['user_id'] as String,
+        token: 'isolated-token',
+        decimalScoring: true,
+      );
+      final record = (await repo.results(const MockResultQuery())).single;
+      final result = await repo.resultDetail(record);
+      expect(record.rawScore, 3.5);
+      expect(record.gradeLabel, '3등급');
+      expect(record.cutoffDescription, contains('3등급: 3.5점'));
+      expect(result.result!.rawScore, 3.5);
+      expect(result.draft.availability.scoringVersion, 'mixed-v3-decimal');
+      expect(result.result!.answers.map((a) => a.points), [1.5, 2, 2.5]);
+    },
+  );
+  test(
     'real isolated SQL response round-trips through Flutter result detail',
     () async {
       final fixture = jsonDecode(
@@ -127,12 +164,12 @@ void main() {
     expect(r.actualGrade, isNull);
     expect(
       MockResultRecord.fromJson(resultRow(grade: null)).gradeLabel,
-      '등급컷 미확보',
+      '등급 산출 준비 중',
     );
     expect(
       MockResultRecord.fromJson({...resultRow(), 'grade_kind': 'confirmed'})
           .gradeLabel,
-      '절대평가 2등급',
+      '2등급',
     );
     expect(
       MockResultRecord.fromJson({...resultRow(), 'grade_worst': 3}).gradeLabel,

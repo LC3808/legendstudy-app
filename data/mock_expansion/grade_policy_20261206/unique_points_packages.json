@@ -1,0 +1,1423 @@
+{
+  "papers": [
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "bc48c970-b37d-5cea-ac3c-cff2169c3504",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "year": 2025,
+      "month": 6,
+      "grade": 1,
+      "subject_label": "국어",
+      "paper_variant": "공통",
+      "max_score": "100",
+      "question_count": 45,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 26,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 27,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 28,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 29,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 30,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 31,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 32,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 33,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 34,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 35,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 36,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 37,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 38,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 39,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 40,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 41,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 42,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 43,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 44,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 45,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 6월 고1_국어 정답,해설.pdf 0.33MB",
+        "file": "1666_1.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bucOyB/btsOwfI2KWc/AAAAAAAAAAAAAAAAAAAAACT4RxWQ-suDUz0JX_8rEeHSKunBIptzm8YVEFcdjoRD/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EA%B5%AD%EC%96%B4%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "65d13d8f6cadd7c264b965961fd79be4b8535cbd35ff410c41330508c162cd59",
+        "bytes": 350000,
+        "page": 1,
+        "table_bbox": [
+          66.17031796773274,
+          187.59271240234375,
+          190.88032023111978,
+          268.1487121582031
+        ]
+      },
+      "question_evidence": {
+        "title": "2025년 6월 고1_국어 문제.pdf 1.14MB",
+        "file": "1666_0.pdf",
+        "url": "https://blog.kakaocdn.net/dna/cmiyC6/btsOweQTQSY/AAAAAAAAAAAAAAAAAAAAAERRVxViJiQ9D-OvRw45KYYFH_NWs45UX9RJnUcKs4s4/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EA%B5%AD%EC%96%B4%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "89301cae8c2124a1b543838045c57a5f4e8692a36c1ad7312b78ab6eded28265",
+        "bytes": 1194008
+      },
+      "points_proof": {
+        "official_domain_source": {
+          "id": "g1-202506-guide",
+          "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+          "file": "g1-202506-guide.pdf",
+          "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7",
+          "page": 3
+        },
+        "allowed_points": [
+          2,
+          3
+        ],
+        "question_count": 45,
+        "total": 100,
+        "explicit_question_points": {
+          "6": 3,
+          "9": 3,
+          "15": 3,
+          "20": 3,
+          "24": 3,
+          "28": 3,
+          "30": 3,
+          "37": 3,
+          "42": 3,
+          "45": 3
+        },
+        "unprinted_questions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          38,
+          39,
+          40,
+          41,
+          43,
+          44
+        ],
+        "residual": 70,
+        "minimum_possible_sum": 70,
+        "solution_count": 1,
+        "reason": "Residual equals sum of per-question official minima. Raising any unknown point would exceed official total."
+      },
+      "exam_date": "2025-06-04",
+      "date_source": {
+        "id": "g1-202506-guide",
+        "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+        "file": "g1-202506-guide.pdf",
+        "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7",
+        "page": 3
+      },
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "d389d874-3243-5c79-bdb8-818cc3565de9",
+      "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+      "year": 2025,
+      "month": 6,
+      "grade": 1,
+      "subject_label": "영어",
+      "paper_variant": "공통",
+      "max_score": "100",
+      "question_count": 45,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 26,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 27,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 28,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 29,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 30,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 31,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 32,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 33,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 34,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 35,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 36,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 37,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 38,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 39,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 40,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 41,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 42,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 43,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 44,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 45,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 6월 고1_영어 정답,해설.pdf 0.34MB",
+        "file": "1666_5.pdf",
+        "url": "https://blog.kakaocdn.net/dna/cLU1iN/btsOwbGAew4/AAAAAAAAAAAAAAAAAAAAAA7b2117BgsqSDwqY8s428DP2LEyppOfGm9k2KzSKCMc/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EC%98%81%EC%96%B4%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "7edccebbe2e6165b7ca412baeed19c8b1868868ecdb92ffe71ac6d44bf520f1f",
+        "bytes": 355014,
+        "page": 1,
+        "table_bbox": [
+          101.37367312113444,
+          267.66351318359375,
+          288.60927327473956,
+          375.97650146484375
+        ]
+      },
+      "question_evidence": {
+        "title": "2025년 6월 고1_영어 문제.pdf 0.85MB",
+        "file": "1666_4.pdf",
+        "url": "https://blog.kakaocdn.net/dna/4coMd/btsOwHrtpPm/AAAAAAAAAAAAAAAAAAAAAHMb9ov5DEMq2Wm6faLNpxpnAczLF8eMviUCxt4zIhuG/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EC%98%81%EC%96%B4%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "a54bc0f378f1aa43d4a30e6bc6229f0f2157edc2b9e8393519cb7c52b42efce6",
+        "bytes": 895473
+      },
+      "points_proof": {
+        "official_domain_source": {
+          "id": "g1-202506-guide",
+          "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+          "file": "g1-202506-guide.pdf",
+          "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7",
+          "page": 3
+        },
+        "allowed_points": [
+          2,
+          3
+        ],
+        "question_count": 45,
+        "total": 100,
+        "explicit_question_points": {
+          "6": 3,
+          "11": 3,
+          "14": 3,
+          "21": 3,
+          "29": 3,
+          "31": 3,
+          "33": 3,
+          "36": 3,
+          "39": 3,
+          "42": 3
+        },
+        "unprinted_questions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          34,
+          35,
+          37,
+          38,
+          40,
+          41,
+          43,
+          44,
+          45
+        ],
+        "residual": 70,
+        "minimum_possible_sum": 70,
+        "solution_count": 1,
+        "reason": "Residual equals sum of per-question official minima. Raising any unknown point would exceed official total."
+      },
+      "exam_date": "2025-06-04",
+      "date_source": {
+        "id": "g1-202506-guide",
+        "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+        "file": "g1-202506-guide.pdf",
+        "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7",
+        "page": 3
+      },
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "aedc69ce-2e65-5a4a-a7ca-47e5677458bf",
+      "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+      "year": 2025,
+      "month": 6,
+      "grade": 1,
+      "subject_label": "한국사",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 20,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 6월 고1_한국사 정답,해설.pdf 0.19MB",
+        "file": "1666_7.pdf",
+        "url": "https://blog.kakaocdn.net/dna/QcRKg/btsOv8iPL10/AAAAAAAAAAAAAAAAAAAAAGD58tysXKNNLsdxMoKRm0ONgLWfqz7Aunw-VYY2N494/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%ED%95%9C%EA%B5%AD%EC%82%AC%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "a0653d99d29a554bce131547188782beece522e2c75e52a6ba9079d0323f2d62",
+        "bytes": 195012,
+        "page": 1,
+        "table_bbox": [
+          102.30872344970703,
+          272.60491943359375,
+          289.5728352864583,
+          320.8238945007324
+        ]
+      },
+      "question_evidence": {
+        "title": "2025년 6월 고1_한국사 문제.pdf 12.76MB",
+        "file": "1666_6.pdf",
+        "url": "https://blog.kakaocdn.net/dna/5lTCE/btsOyX0F39l/AAAAAAAAAAAAAAAAAAAAAJpzwp7l1hrcnRNCdcGyQ82VksBsvom-zDzuuzoiDuKl/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%ED%95%9C%EA%B5%AD%EC%82%AC%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "565beeb0137e04da22a427459676d160305388c13335351c106dc931b8cf7e77",
+        "bytes": 13377351
+      },
+      "points_proof": {
+        "official_domain_source": {
+          "id": "g1-202506-guide",
+          "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+          "file": "g1-202506-guide.pdf",
+          "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7",
+          "page": 3
+        },
+        "allowed_points": [
+          2,
+          3
+        ],
+        "question_count": 20,
+        "total": 50,
+        "explicit_question_points": {
+          "2": 3,
+          "4": 3,
+          "5": 3,
+          "7": 3,
+          "9": 3,
+          "11": 3,
+          "13": 3,
+          "15": 3,
+          "16": 3,
+          "19": 3
+        },
+        "unprinted_questions": [
+          1,
+          3,
+          6,
+          8,
+          10,
+          12,
+          14,
+          17,
+          18,
+          20
+        ],
+        "residual": 20,
+        "minimum_possible_sum": 20,
+        "solution_count": 1,
+        "reason": "Residual equals sum of per-question official minima. Raising any unknown point would exceed official total."
+      },
+      "exam_date": "2025-06-04",
+      "date_source": {
+        "id": "g1-202506-guide",
+        "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+        "file": "g1-202506-guide.pdf",
+        "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7",
+        "page": 3
+      },
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    }
+  ],
+  "errors": [],
+  "operational_apply": false
+}

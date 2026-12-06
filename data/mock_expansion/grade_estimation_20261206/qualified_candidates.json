@@ -1,0 +1,4797 @@
+{
+  "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+  "source_files": [
+    {
+      "path": "data/mock_expansion/task03_grade_display/references.json",
+      "sha256": "63205116c4778a0511d2aba30138c7a3d9eff4094a266a19465d4ec91cefb35b"
+    },
+    {
+      "path": "data/mock_expansion/task03/registry_snapshot.json",
+      "sha256": "b5dc48144cf5c7e2d60960d7b08f6d7f8afb8054fa0187998847774603ae0876"
+    },
+    {
+      "path": "data/mock_expansion/task03b/load_data.json",
+      "sha256": "c01f995db3ed06aa9f80acba8e2bf4b1d539fc662fc0c084fd89a7c177aac77a"
+    },
+    {
+      "path": "data/grade_cutoffs/task19/reviewed_rows.json",
+      "sha256": "11c6e5b856aa0b0e26a8029ff6255b94c41340206e374394466e1cb56678e056"
+    },
+    {
+      "path": "data/mock_expansion/three_year_20261206/registry_snapshot.json",
+      "sha256": "93d12f81365c735cc01699ab17a34fab5e125c792d33e3d0ee1ba4762be64c4b"
+    }
+  ],
+  "candidates": [
+    {
+      "target_id": "d8337cca-db32-55b1-9fcb-12a73649017c",
+      "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "method": "legendstudy_historical",
+      "grade_type": "estimated_internal",
+      "grade_label": "추정",
+      "context": {
+        "school_grade": 3,
+        "curriculum": "2015_kice_common_elective_2022_2027",
+        "exam_type": "evaluation_mock",
+        "month": 6,
+        "subject": "math",
+        "elective": "기하",
+        "max_score": 100,
+        "grade_system": 9,
+        "assessment_method": "relative"
+      },
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "af153654-9094-5042-8246-2c9c81c85ba0",
+      "year": 2026,
+      "deployable_candidate": true,
+      "higher_priority_status": {
+        "A": "not_applicable",
+        "B": "absent",
+        "C": "absent"
+      },
+      "blocked_reason": null,
+      "bands": [
+        [
+          84,
+          85
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          53,
+          56
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "assessment_method": "relative",
+      "selected_model": "historical_median",
+      "confidence": "LIMITED_FAMILY_CALIBRATION",
+      "source_curve_ids": [
+        "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:기하",
+        "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:기하",
+        "c605afac-0339-53bf-be77-0d39a9188d51:math:기하"
+      ],
+      "sources": [
+        {
+          "id": "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:기하",
+          "exam_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+          "year": 2023,
+          "bands": [
+            [
+              84,
+              85
+            ],
+            [
+              74,
+              77
+            ],
+            [
+              63,
+              66
+            ],
+            [
+              46,
+              50
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "revision": "1afecb295d2b63b32e7d4c0c68b0e7b85baf1130cadf9518de4c8e069f3f3cdb",
+          "sources": [
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 1,
+                "raw": [
+                  84,
+                  85
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 2,
+                "raw": [
+                  74,
+                  77
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 3,
+                "raw": [
+                  63,
+                  66
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 4,
+                "raw": [
+                  46,
+                  50
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 5,
+                "raw": [
+                  29,
+                  32
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 6,
+                "raw": [
+                  18,
+                  20
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 7,
+                "raw": [
+                  13,
+                  15
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                "grade": 8,
+                "raw": [
+                  10,
+                  11
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:기하",
+          "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+          "year": 2024,
+          "bands": [
+            [
+              84,
+              85
+            ],
+            [
+              76,
+              77
+            ],
+            [
+              66,
+              67
+            ],
+            [
+              54,
+              56
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              20,
+              22
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "revision": "cffec0614727165544fcc5cea2edb19d44db90555c01a94727863dc6053eea5a",
+          "sources": [
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 1,
+                "raw": [
+                  84,
+                  85
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 2,
+                "raw": [
+                  76,
+                  77
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 3,
+                "raw": [
+                  66,
+                  67
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 4,
+                "raw": [
+                  54,
+                  56
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 5,
+                "raw": [
+                  36,
+                  37
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 6,
+                "raw": [
+                  20,
+                  22
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 7,
+                "raw": [
+                  16,
+                  17
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 8,
+                "raw": [
+                  12,
+                  13
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c605afac-0339-53bf-be77-0d39a9188d51:math:기하",
+          "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+          "year": 2025,
+          "bands": [
+            [
+              88,
+              90
+            ],
+            [
+              79,
+              81
+            ],
+            [
+              69,
+              72
+            ],
+            [
+              53,
+              56
+            ],
+            [
+              33,
+              36
+            ],
+            [
+              17,
+              19
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "revision": "5d3d98b8a41653d18a051e8461e4b038d997ecc247355bae74333dc83aed9761",
+          "sources": [
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 1,
+                "raw": [
+                  88,
+                  90
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 2,
+                "raw": [
+                  79,
+                  81
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 3,
+                "raw": [
+                  69,
+                  72
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 4,
+                "raw": [
+                  53,
+                  56
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 5,
+                "raw": [
+                  33,
+                  36
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 6,
+                "raw": [
+                  17,
+                  19
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 7,
+                "raw": [
+                  12,
+                  14
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 8,
+                "raw": [
+                  9,
+                  10
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        }
+      ],
+      "backtest": {
+        "qualified": true,
+        "reason": null,
+        "selected_model": "historical_median",
+        "selection_identifiable": false,
+        "calibration_sources": [
+          {
+            "id": "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:기하",
+            "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+            "year": 2024,
+            "month": 6,
+            "revision": "cffec0614727165544fcc5cea2edb19d44db90555c01a94727863dc6053eea5a",
+            "sources": [
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 1,
+                  "raw": [
+                    84,
+                    85
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 2,
+                  "raw": [
+                    76,
+                    77
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 3,
+                  "raw": [
+                    66,
+                    67
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 4,
+                  "raw": [
+                    54,
+                    56
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 5,
+                  "raw": [
+                    36,
+                    37
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 6,
+                  "raw": [
+                    20,
+                    22
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 7,
+                  "raw": [
+                    16,
+                    17
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 8,
+                  "raw": [
+                    12,
+                    13
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:기하",
+            "exam_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+            "year": 2023,
+            "month": 6,
+            "revision": "1afecb295d2b63b32e7d4c0c68b0e7b85baf1130cadf9518de4c8e069f3f3cdb",
+            "sources": [
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 1,
+                  "raw": [
+                    84,
+                    85
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 2,
+                  "raw": [
+                    74,
+                    77
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 3,
+                  "raw": [
+                    63,
+                    66
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 4,
+                  "raw": [
+                    46,
+                    50
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 5,
+                  "raw": [
+                    29,
+                    32
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 6,
+                  "raw": [
+                    18,
+                    20
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 7,
+                  "raw": [
+                    13,
+                    15
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "4559b526-823f-51e7-a17d-93d052b2c98d",
+                  "grade": 8,
+                  "raw": [
+                    10,
+                    11
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "6908d376-7494-53e1-8423-c30acd2b0b66:math:기하",
+            "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+            "year": 2024,
+            "month": 9,
+            "revision": "6e60ecee03b408a7cd22181c9fa932697f5f39ef9789e812e6970634dbdc51e4",
+            "sources": [
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 1,
+                  "raw": [
+                    94,
+                    95
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 2,
+                  "raw": [
+                    85,
+                    86
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 3,
+                  "raw": [
+                    72,
+                    73
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 4,
+                  "raw": [
+                    59,
+                    60
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 5,
+                  "raw": [
+                    45,
+                    46
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 6,
+                  "raw": [
+                    25,
+                    26
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 7,
+                  "raw": [
+                    17,
+                    18
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "b5334fba-9582-578d-a917-0dfd7e64736b",
+                  "grade": 8,
+                  "raw": [
+                    12,
+                    13
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "79113561-dbb5-52b7-a63b-65e761569ec5:math:기하",
+            "exam_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+            "year": 2023,
+            "month": 9,
+            "revision": "2761e4308e774c79b0bfd091ce03f5bdf8ea57ac3642e57de91f5e2c5ebf4ecc",
+            "sources": [
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 1,
+                  "raw": [
+                    90,
+                    91
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 2,
+                  "raw": [
+                    80,
+                    82
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 3,
+                  "raw": [
+                    68,
+                    71
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 4,
+                  "raw": [
+                    53,
+                    55
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 5,
+                  "raw": [
+                    34,
+                    36
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 6,
+                  "raw": [
+                    21,
+                    24
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 7,
+                  "raw": [
+                    16,
+                    18
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 8,
+                  "raw": [
+                    14,
+                    15
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "c605afac-0339-53bf-be77-0d39a9188d51:math:기하",
+            "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+            "year": 2025,
+            "month": 6,
+            "revision": "5d3d98b8a41653d18a051e8461e4b038d997ecc247355bae74333dc83aed9761",
+            "sources": [
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 1,
+                  "raw": [
+                    88,
+                    90
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 2,
+                  "raw": [
+                    79,
+                    81
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 3,
+                  "raw": [
+                    69,
+                    72
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 4,
+                  "raw": [
+                    53,
+                    56
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 5,
+                  "raw": [
+                    33,
+                    36
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 6,
+                  "raw": [
+                    17,
+                    19
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 7,
+                  "raw": [
+                    12,
+                    14
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 8,
+                  "raw": [
+                    9,
+                    10
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          }
+        ],
+        "selection_note": "inner single-prior curves tie; prespecified median, not empirical superiority",
+        "inner": {
+          "historical_median": {
+            "folds": [
+              {
+                "test_exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "test_year": 2024,
+                "month": 6,
+                "training_exam_ids": [
+                  "66d59401-acf9-59ce-b497-ccfb89a9adf2"
+                ],
+                "prediction": [
+                  [
+                    84,
+                    85
+                  ],
+                  [
+                    74,
+                    77
+                  ],
+                  [
+                    63,
+                    66
+                  ],
+                  [
+                    46,
+                    50
+                  ],
+                  [
+                    29,
+                    32
+                  ],
+                  [
+                    18,
+                    20
+                  ],
+                  [
+                    13,
+                    15
+                  ],
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 2.8125,
+                  "boundary_endpoint_max_error": 8,
+                  "per_grade_endpoint_mae": [
+                    0.0,
+                    1.0,
+                    2.0,
+                    7.0,
+                    6.0,
+                    2.0,
+                    2.5,
+                    2.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.6517412935323383,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              },
+              {
+                "test_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                "test_year": 2024,
+                "month": 9,
+                "training_exam_ids": [
+                  "79113561-dbb5-52b7-a63b-65e761569ec5"
+                ],
+                "prediction": [
+                  [
+                    90,
+                    91
+                  ],
+                  [
+                    80,
+                    82
+                  ],
+                  [
+                    68,
+                    71
+                  ],
+                  [
+                    53,
+                    55
+                  ],
+                  [
+                    34,
+                    36
+                  ],
+                  [
+                    21,
+                    24
+                  ],
+                  [
+                    16,
+                    18
+                  ],
+                  [
+                    14,
+                    15
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 4.125,
+                  "boundary_endpoint_max_error": 11,
+                  "per_grade_endpoint_mae": [
+                    4.0,
+                    4.5,
+                    3.0,
+                    5.5,
+                    10.5,
+                    3.0,
+                    0.5,
+                    2.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.5621890547263682,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              }
+            ],
+            "aggregate": {
+              "fold_count": 2,
+              "boundary_endpoint_mae": 3.46875,
+              "boundary_endpoint_max_error": 11,
+              "per_grade_endpoint_mae": [
+                2.0,
+                2.75,
+                2.5,
+                6.25,
+                8.25,
+                2.5,
+                1.5,
+                2.0
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6069651741293532,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          },
+          "last_prior": {
+            "folds": [
+              {
+                "test_exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "test_year": 2024,
+                "month": 6,
+                "training_exam_ids": [
+                  "66d59401-acf9-59ce-b497-ccfb89a9adf2"
+                ],
+                "prediction": [
+                  [
+                    84,
+                    85
+                  ],
+                  [
+                    74,
+                    77
+                  ],
+                  [
+                    63,
+                    66
+                  ],
+                  [
+                    46,
+                    50
+                  ],
+                  [
+                    29,
+                    32
+                  ],
+                  [
+                    18,
+                    20
+                  ],
+                  [
+                    13,
+                    15
+                  ],
+                  [
+                    10,
+                    11
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 2.8125,
+                  "boundary_endpoint_max_error": 8,
+                  "per_grade_endpoint_mae": [
+                    0.0,
+                    1.0,
+                    2.0,
+                    7.0,
+                    6.0,
+                    2.0,
+                    2.5,
+                    2.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.6517412935323383,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              },
+              {
+                "test_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                "test_year": 2024,
+                "month": 9,
+                "training_exam_ids": [
+                  "79113561-dbb5-52b7-a63b-65e761569ec5"
+                ],
+                "prediction": [
+                  [
+                    90,
+                    91
+                  ],
+                  [
+                    80,
+                    82
+                  ],
+                  [
+                    68,
+                    71
+                  ],
+                  [
+                    53,
+                    55
+                  ],
+                  [
+                    34,
+                    36
+                  ],
+                  [
+                    21,
+                    24
+                  ],
+                  [
+                    16,
+                    18
+                  ],
+                  [
+                    14,
+                    15
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 4.125,
+                  "boundary_endpoint_max_error": 11,
+                  "per_grade_endpoint_mae": [
+                    4.0,
+                    4.5,
+                    3.0,
+                    5.5,
+                    10.5,
+                    3.0,
+                    0.5,
+                    2.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.5621890547263682,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              }
+            ],
+            "aggregate": {
+              "fold_count": 2,
+              "boundary_endpoint_mae": 3.46875,
+              "boundary_endpoint_max_error": 11,
+              "per_grade_endpoint_mae": [
+                2.0,
+                2.75,
+                2.5,
+                6.25,
+                8.25,
+                2.5,
+                1.5,
+                2.0
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6069651741293532,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          }
+        },
+        "outer_year": 2025,
+        "outer_folds": [
+          {
+            "test_exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+            "test_year": 2025,
+            "month": 6,
+            "training_exam_ids": [
+              "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+              "1ce76c57-5025-541b-b190-cdc7cf485c5b"
+            ],
+            "prediction": [
+              [
+                84.0,
+                85.0
+              ],
+              [
+                75.0,
+                77.0
+              ],
+              [
+                64.5,
+                66.5
+              ],
+              [
+                50.0,
+                53.0
+              ],
+              [
+                32.5,
+                34.5
+              ],
+              [
+                19.0,
+                21.0
+              ],
+              [
+                14.5,
+                16.0
+              ],
+              [
+                11.0,
+                12.0
+              ]
+            ],
+            "metrics": {
+              "boundary_endpoint_mae": 2.96875,
+              "boundary_endpoint_max_error": 5.5,
+              "per_grade_endpoint_mae": [
+                4.5,
+                4.0,
+                5.0,
+                3.0,
+                1.0,
+                2.0,
+                2.25,
+                2.0
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6169154228855721,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "grid_points": 201,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          }
+        ],
+        "outer_aggregate": {
+          "fold_count": 1,
+          "boundary_endpoint_mae": 2.96875,
+          "boundary_endpoint_max_error": 5.5,
+          "per_grade_endpoint_mae": [
+            4.5,
+            4.0,
+            5.0,
+            3.0,
+            1.0,
+            2.0,
+            2.25,
+            2.0
+          ],
+          "uniform_score_grid_interval_exact_agreement": 0.6169154228855721,
+          "uniform_score_grid_interval_within_one": 1.0,
+          "empirical_student_grade_agreement": "NOT_TESTED"
+        },
+        "confidence": "LIMITED_FAMILY_CALIBRATION"
+      },
+      "limitations": [
+        "External reference-cut reproduction, not official or student-grade accuracy.",
+        "Calibration alone may use another month; target cutoff inputs never do.",
+        "Historical publication revision availability NOT_TESTED.",
+        "Sparse historical validation and possible inner-model ties; no probability claim.",
+        "No actual score distribution; equal raw-score grid is not student accuracy.",
+        "Output bounds retain historical raw-source intervals, not calibrated prediction intervals."
+      ],
+      "revision": "a77de1f6da48ff8e0518f29d44f63aeee52e356e778b2dbdcc35e9a28f4de01f"
+    },
+    {
+      "target_id": "b477cf14-7256-50d3-8988-9e832c68851f",
+      "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "method": "legendstudy_historical",
+      "grade_type": "estimated_internal",
+      "grade_label": "추정",
+      "context": {
+        "school_grade": 3,
+        "curriculum": "2015_kice_common_elective_2022_2027",
+        "exam_type": "evaluation_mock",
+        "month": 6,
+        "subject": "math",
+        "elective": "미적",
+        "max_score": 100,
+        "grade_system": 9,
+        "assessment_method": "relative"
+      },
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "025ba84a-3b4b-56b0-813e-c7dfc53b395c",
+      "year": 2026,
+      "deployable_candidate": true,
+      "higher_priority_status": {
+        "A": "not_applicable",
+        "B": "absent",
+        "C": "absent"
+      },
+      "blocked_reason": null,
+      "bands": [
+        [
+          82,
+          84
+        ],
+        [
+          73,
+          76
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "assessment_method": "relative",
+      "selected_model": "historical_median",
+      "confidence": "LIMITED_FAMILY_CALIBRATION",
+      "source_curve_ids": [
+        "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:미적",
+        "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:미적",
+        "c605afac-0339-53bf-be77-0d39a9188d51:math:미적"
+      ],
+      "sources": [
+        {
+          "id": "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:미적",
+          "exam_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+          "year": 2023,
+          "bands": [
+            [
+              80,
+              82
+            ],
+            [
+              70,
+              73
+            ],
+            [
+              59,
+              62
+            ],
+            [
+              43,
+              46
+            ],
+            [
+              26,
+              29
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "revision": "178b3265fd53ad45f853b80e45e8f4e87144c0a9224c6e9d96e299c1f9dee3fd",
+          "sources": [
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 1,
+                "raw": [
+                  80,
+                  82
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 2,
+                "raw": [
+                  70,
+                  73
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 3,
+                "raw": [
+                  59,
+                  62
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 4,
+                "raw": [
+                  43,
+                  46
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 5,
+                "raw": [
+                  26,
+                  29
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 6,
+                "raw": [
+                  14,
+                  16
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 7,
+                "raw": [
+                  10,
+                  11
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                "grade": 8,
+                "raw": [
+                  7,
+                  8
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:미적",
+          "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+          "year": 2024,
+          "bands": [
+            [
+              82,
+              84
+            ],
+            [
+              73,
+              76
+            ],
+            [
+              64,
+              66
+            ],
+            [
+              52,
+              54
+            ],
+            [
+              33,
+              36
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "revision": "d2a9af9b03d09e861cc9b2eb5ead58f4da92e6e81411d81bbe20645fc3623676",
+          "sources": [
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 1,
+                "raw": [
+                  82,
+                  84
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 2,
+                "raw": [
+                  73,
+                  76
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 3,
+                "raw": [
+                  64,
+                  66
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 4,
+                "raw": [
+                  52,
+                  54
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 5,
+                "raw": [
+                  33,
+                  36
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 6,
+                "raw": [
+                  18,
+                  20
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 7,
+                "raw": [
+                  14,
+                  15
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 8,
+                "raw": [
+                  10,
+                  11
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c605afac-0339-53bf-be77-0d39a9188d51:math:미적",
+          "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+          "year": 2025,
+          "bands": [
+            [
+              84,
+              86
+            ],
+            [
+              75,
+              78
+            ],
+            [
+              64,
+              68
+            ],
+            [
+              48,
+              52
+            ],
+            [
+              28,
+              33
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "revision": "a849a65ddf615bd1562be51f3f4ff1d625d881828e8cc20ad7d008db8c63eff2",
+          "sources": [
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 1,
+                "raw": [
+                  84,
+                  86
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 2,
+                "raw": [
+                  75,
+                  78
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 3,
+                "raw": [
+                  64,
+                  68
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 4,
+                "raw": [
+                  48,
+                  52
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 5,
+                "raw": [
+                  28,
+                  33
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 6,
+                "raw": [
+                  13,
+                  15
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 7,
+                "raw": [
+                  9,
+                  10
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 8,
+                "raw": [
+                  5,
+                  6
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        }
+      ],
+      "backtest": {
+        "qualified": true,
+        "reason": null,
+        "selected_model": "historical_median",
+        "selection_identifiable": false,
+        "calibration_sources": [
+          {
+            "id": "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:미적",
+            "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+            "year": 2024,
+            "month": 6,
+            "revision": "d2a9af9b03d09e861cc9b2eb5ead58f4da92e6e81411d81bbe20645fc3623676",
+            "sources": [
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 1,
+                  "raw": [
+                    82,
+                    84
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 2,
+                  "raw": [
+                    73,
+                    76
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 3,
+                  "raw": [
+                    64,
+                    66
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 4,
+                  "raw": [
+                    52,
+                    54
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 5,
+                  "raw": [
+                    33,
+                    36
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 6,
+                  "raw": [
+                    18,
+                    20
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 7,
+                  "raw": [
+                    14,
+                    15
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 8,
+                  "raw": [
+                    10,
+                    11
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:미적",
+            "exam_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+            "year": 2023,
+            "month": 6,
+            "revision": "178b3265fd53ad45f853b80e45e8f4e87144c0a9224c6e9d96e299c1f9dee3fd",
+            "sources": [
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 1,
+                  "raw": [
+                    80,
+                    82
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 2,
+                  "raw": [
+                    70,
+                    73
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 3,
+                  "raw": [
+                    59,
+                    62
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 4,
+                  "raw": [
+                    43,
+                    46
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 5,
+                  "raw": [
+                    26,
+                    29
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 6,
+                  "raw": [
+                    14,
+                    16
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 7,
+                  "raw": [
+                    10,
+                    11
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "2833176b-4ef3-5641-b9f3-881bbd0e3bc5",
+                  "grade": 8,
+                  "raw": [
+                    7,
+                    8
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "6908d376-7494-53e1-8423-c30acd2b0b66:math:미적",
+            "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+            "year": 2024,
+            "month": 9,
+            "revision": "e31a8235bbce5f6a320c79fc1cd345a5753401edab39eded83579df327c4c2af",
+            "sources": [
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 1,
+                  "raw": [
+                    92,
+                    92
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 2,
+                  "raw": [
+                    83,
+                    84
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 3,
+                  "raw": [
+                    70,
+                    71
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 4,
+                  "raw": [
+                    57,
+                    58
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 5,
+                  "raw": [
+                    43,
+                    44
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 6,
+                  "raw": [
+                    23,
+                    24
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 7,
+                  "raw": [
+                    16,
+                    16
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "da0514d1-d157-5966-ad2c-5b2e7a006ede",
+                  "grade": 8,
+                  "raw": [
+                    11,
+                    11
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "79113561-dbb5-52b7-a63b-65e761569ec5:math:미적",
+            "exam_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+            "year": 2023,
+            "month": 9,
+            "revision": "5cb6153d7bf1a33b69c40376a8cfdd9e616d0f75924a4b37b2db6284eca503e2",
+            "sources": [
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 1,
+                  "raw": [
+                    88,
+                    89
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 2,
+                  "raw": [
+                    78,
+                    80
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 3,
+                  "raw": [
+                    66,
+                    69
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 4,
+                  "raw": [
+                    51,
+                    54
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 5,
+                  "raw": [
+                    32,
+                    35
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 6,
+                  "raw": [
+                    19,
+                    22
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 7,
+                  "raw": [
+                    14,
+                    16
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 8,
+                  "raw": [
+                    12,
+                    13
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "c605afac-0339-53bf-be77-0d39a9188d51:math:미적",
+            "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+            "year": 2025,
+            "month": 6,
+            "revision": "a849a65ddf615bd1562be51f3f4ff1d625d881828e8cc20ad7d008db8c63eff2",
+            "sources": [
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 1,
+                  "raw": [
+                    84,
+                    86
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 2,
+                  "raw": [
+                    75,
+                    78
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 3,
+                  "raw": [
+                    64,
+                    68
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 4,
+                  "raw": [
+                    48,
+                    52
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 5,
+                  "raw": [
+                    28,
+                    33
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 6,
+                  "raw": [
+                    13,
+                    15
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 7,
+                  "raw": [
+                    9,
+                    10
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 8,
+                  "raw": [
+                    5,
+                    6
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          }
+        ],
+        "selection_note": "inner single-prior curves tie; prespecified median, not empirical superiority",
+        "inner": {
+          "historical_median": {
+            "folds": [
+              {
+                "test_exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "test_year": 2024,
+                "month": 6,
+                "training_exam_ids": [
+                  "66d59401-acf9-59ce-b497-ccfb89a9adf2"
+                ],
+                "prediction": [
+                  [
+                    80,
+                    82
+                  ],
+                  [
+                    70,
+                    73
+                  ],
+                  [
+                    59,
+                    62
+                  ],
+                  [
+                    43,
+                    46
+                  ],
+                  [
+                    26,
+                    29
+                  ],
+                  [
+                    14,
+                    16
+                  ],
+                  [
+                    10,
+                    11
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 4.5,
+                  "boundary_endpoint_max_error": 9,
+                  "per_grade_endpoint_mae": [
+                    2.0,
+                    3.0,
+                    4.5,
+                    8.5,
+                    7.0,
+                    4.0,
+                    4.0,
+                    3.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.4925373134328358,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              },
+              {
+                "test_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                "test_year": 2024,
+                "month": 9,
+                "training_exam_ids": [
+                  "79113561-dbb5-52b7-a63b-65e761569ec5"
+                ],
+                "prediction": [
+                  [
+                    88,
+                    89
+                  ],
+                  [
+                    78,
+                    80
+                  ],
+                  [
+                    66,
+                    69
+                  ],
+                  [
+                    51,
+                    54
+                  ],
+                  [
+                    32,
+                    35
+                  ],
+                  [
+                    19,
+                    22
+                  ],
+                  [
+                    14,
+                    16
+                  ],
+                  [
+                    12,
+                    13
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 3.9375,
+                  "boundary_endpoint_max_error": 11,
+                  "per_grade_endpoint_mae": [
+                    3.5,
+                    4.5,
+                    3.0,
+                    5.0,
+                    10.0,
+                    3.0,
+                    1.0,
+                    1.5
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.572139303482587,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              }
+            ],
+            "aggregate": {
+              "fold_count": 2,
+              "boundary_endpoint_mae": 4.21875,
+              "boundary_endpoint_max_error": 11,
+              "per_grade_endpoint_mae": [
+                2.75,
+                3.75,
+                3.75,
+                6.75,
+                8.5,
+                3.5,
+                2.5,
+                2.25
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.5323383084577114,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          },
+          "last_prior": {
+            "folds": [
+              {
+                "test_exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "test_year": 2024,
+                "month": 6,
+                "training_exam_ids": [
+                  "66d59401-acf9-59ce-b497-ccfb89a9adf2"
+                ],
+                "prediction": [
+                  [
+                    80,
+                    82
+                  ],
+                  [
+                    70,
+                    73
+                  ],
+                  [
+                    59,
+                    62
+                  ],
+                  [
+                    43,
+                    46
+                  ],
+                  [
+                    26,
+                    29
+                  ],
+                  [
+                    14,
+                    16
+                  ],
+                  [
+                    10,
+                    11
+                  ],
+                  [
+                    7,
+                    8
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 4.5,
+                  "boundary_endpoint_max_error": 9,
+                  "per_grade_endpoint_mae": [
+                    2.0,
+                    3.0,
+                    4.5,
+                    8.5,
+                    7.0,
+                    4.0,
+                    4.0,
+                    3.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.4925373134328358,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              },
+              {
+                "test_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                "test_year": 2024,
+                "month": 9,
+                "training_exam_ids": [
+                  "79113561-dbb5-52b7-a63b-65e761569ec5"
+                ],
+                "prediction": [
+                  [
+                    88,
+                    89
+                  ],
+                  [
+                    78,
+                    80
+                  ],
+                  [
+                    66,
+                    69
+                  ],
+                  [
+                    51,
+                    54
+                  ],
+                  [
+                    32,
+                    35
+                  ],
+                  [
+                    19,
+                    22
+                  ],
+                  [
+                    14,
+                    16
+                  ],
+                  [
+                    12,
+                    13
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 3.9375,
+                  "boundary_endpoint_max_error": 11,
+                  "per_grade_endpoint_mae": [
+                    3.5,
+                    4.5,
+                    3.0,
+                    5.0,
+                    10.0,
+                    3.0,
+                    1.0,
+                    1.5
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.572139303482587,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              }
+            ],
+            "aggregate": {
+              "fold_count": 2,
+              "boundary_endpoint_mae": 4.21875,
+              "boundary_endpoint_max_error": 11,
+              "per_grade_endpoint_mae": [
+                2.75,
+                3.75,
+                3.75,
+                6.75,
+                8.5,
+                3.5,
+                2.5,
+                2.25
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.5323383084577114,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          }
+        },
+        "outer_year": 2025,
+        "outer_folds": [
+          {
+            "test_exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+            "test_year": 2025,
+            "month": 6,
+            "training_exam_ids": [
+              "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+              "1ce76c57-5025-541b-b190-cdc7cf485c5b"
+            ],
+            "prediction": [
+              [
+                81.0,
+                83.0
+              ],
+              [
+                71.5,
+                74.5
+              ],
+              [
+                61.5,
+                64.0
+              ],
+              [
+                47.5,
+                50.0
+              ],
+              [
+                29.5,
+                32.5
+              ],
+              [
+                16.0,
+                18.0
+              ],
+              [
+                12.0,
+                13.0
+              ],
+              [
+                8.5,
+                9.5
+              ]
+            ],
+            "metrics": {
+              "boundary_endpoint_mae": 2.6875,
+              "boundary_endpoint_max_error": 4.0,
+              "per_grade_endpoint_mae": [
+                3.0,
+                3.5,
+                3.25,
+                1.25,
+                1.0,
+                3.0,
+                3.0,
+                3.5
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6467661691542289,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "grid_points": 201,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          }
+        ],
+        "outer_aggregate": {
+          "fold_count": 1,
+          "boundary_endpoint_mae": 2.6875,
+          "boundary_endpoint_max_error": 4.0,
+          "per_grade_endpoint_mae": [
+            3.0,
+            3.5,
+            3.25,
+            1.25,
+            1.0,
+            3.0,
+            3.0,
+            3.5
+          ],
+          "uniform_score_grid_interval_exact_agreement": 0.6467661691542289,
+          "uniform_score_grid_interval_within_one": 1.0,
+          "empirical_student_grade_agreement": "NOT_TESTED"
+        },
+        "confidence": "LIMITED_FAMILY_CALIBRATION"
+      },
+      "limitations": [
+        "External reference-cut reproduction, not official or student-grade accuracy.",
+        "Calibration alone may use another month; target cutoff inputs never do.",
+        "Historical publication revision availability NOT_TESTED.",
+        "Sparse historical validation and possible inner-model ties; no probability claim.",
+        "No actual score distribution; equal raw-score grid is not student accuracy.",
+        "Output bounds retain historical raw-source intervals, not calibrated prediction intervals."
+      ],
+      "revision": "0f8e7788ef67eadbecea6df21dd8a824bcabd986c03abbfeba6418d0c588e7c8"
+    },
+    {
+      "target_id": "51115894-5a52-5d8f-97a3-23c99be287d4",
+      "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "method": "legendstudy_historical",
+      "grade_type": "estimated_internal",
+      "grade_label": "추정",
+      "context": {
+        "school_grade": 3,
+        "curriculum": "2015_kice_common_elective_2022_2027",
+        "exam_type": "evaluation_mock",
+        "month": 6,
+        "subject": "math",
+        "elective": "확통",
+        "max_score": 100,
+        "grade_system": 9,
+        "assessment_method": "relative"
+      },
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "794d77bf-88fb-589e-9f52-ae388f43f363",
+      "year": 2026,
+      "deployable_candidate": true,
+      "higher_priority_status": {
+        "A": "not_applicable",
+        "B": "absent",
+        "C": "absent"
+      },
+      "blocked_reason": null,
+      "bands": [
+        [
+          87,
+          88
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          69,
+          70
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "assessment_method": "relative",
+      "selected_model": "historical_median",
+      "confidence": "LIMITED_FAMILY_CALIBRATION",
+      "source_curve_ids": [
+        "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:확통",
+        "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:확통",
+        "c605afac-0339-53bf-be77-0d39a9188d51:math:확통"
+      ],
+      "sources": [
+        {
+          "id": "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:확통",
+          "exam_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+          "year": 2023,
+          "bands": [
+            [
+              87,
+              88
+            ],
+            [
+              77,
+              78
+            ],
+            [
+              66,
+              67
+            ],
+            [
+              49,
+              51
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "revision": "6a10b51057e5418f0df4fd9cc8686897dd2fc837bfa49cd2c16f385a6cf5491c",
+          "sources": [
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 1,
+                "raw": [
+                  87,
+                  88
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 2,
+                "raw": [
+                  77,
+                  78
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 3,
+                "raw": [
+                  66,
+                  67
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 4,
+                "raw": [
+                  49,
+                  51
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 5,
+                "raw": [
+                  32,
+                  33
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 6,
+                "raw": [
+                  20,
+                  21
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 7,
+                "raw": [
+                  15,
+                  16
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                "grade": 8,
+                "raw": [
+                  11,
+                  12
+                ],
+                "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:확통",
+          "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+          "year": 2024,
+          "bands": [
+            [
+              87,
+              88
+            ],
+            [
+              78,
+              80
+            ],
+            [
+              69,
+              70
+            ],
+            [
+              57,
+              59
+            ],
+            [
+              38,
+              40
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              15,
+              16
+            ]
+          ],
+          "revision": "e2c494c683304cfb548722ee2a53c9a7fab2ec56e2c78276551a574bdfe7d4dc",
+          "sources": [
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 1,
+                "raw": [
+                  87,
+                  88
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 2,
+                "raw": [
+                  78,
+                  80
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 3,
+                "raw": [
+                  69,
+                  70
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 4,
+                "raw": [
+                  57,
+                  59
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 5,
+                "raw": [
+                  38,
+                  40
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 6,
+                "raw": [
+                  23,
+                  25
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 7,
+                "raw": [
+                  18,
+                  20
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                "grade": 8,
+                "raw": [
+                  15,
+                  16
+                ],
+                "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c605afac-0339-53bf-be77-0d39a9188d51:math:확통",
+          "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+          "year": 2025,
+          "bands": [
+            [
+              92,
+              93
+            ],
+            [
+              83,
+              84
+            ],
+            [
+              73,
+              74
+            ],
+            [
+              57,
+              58
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "revision": "c01a3d5dc8fd22a40936bc8ec4003a3819ccfe67fa3744b4a8f2b7942a0c142d",
+          "sources": [
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 1,
+                "raw": [
+                  92,
+                  93
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 2,
+                "raw": [
+                  83,
+                  84
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 3,
+                "raw": [
+                  73,
+                  74
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 4,
+                "raw": [
+                  57,
+                  58
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 5,
+                "raw": [
+                  37,
+                  39
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 6,
+                "raw": [
+                  20,
+                  21
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 7,
+                "raw": [
+                  15,
+                  16
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ],
+            [
+              {
+                "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                "grade": 8,
+                "raw": [
+                  11,
+                  12
+                ],
+                "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                "revision": 1
+              }
+            ]
+          ]
+        }
+      ],
+      "backtest": {
+        "qualified": true,
+        "reason": null,
+        "selected_model": "historical_median",
+        "selection_identifiable": false,
+        "calibration_sources": [
+          {
+            "id": "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:확통",
+            "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+            "year": 2024,
+            "month": 6,
+            "revision": "e2c494c683304cfb548722ee2a53c9a7fab2ec56e2c78276551a574bdfe7d4dc",
+            "sources": [
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 1,
+                  "raw": [
+                    87,
+                    88
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 2,
+                  "raw": [
+                    78,
+                    80
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 3,
+                  "raw": [
+                    69,
+                    70
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 4,
+                  "raw": [
+                    57,
+                    59
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 5,
+                  "raw": [
+                    38,
+                    40
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 6,
+                  "raw": [
+                    23,
+                    25
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 7,
+                  "raw": [
+                    18,
+                    20
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                  "exam_subject_id": "1ee67412-849f-5da2-b013-f9f8bcc44c6a",
+                  "grade": 8,
+                  "raw": [
+                    15,
+                    16
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cGAwq9/btsH1M5nBkv/AAAAAAAAAAAAAAAAAAAAAO6Lemvrd1aYBhPrsFMJBcjji9j8aX6d2fh4yJKs3xwO/img.png",
+                  "digest": "200e8f6f3b11b2bac78358f4b305b3be2391bfde7e9e87d3b3d955cfa79602fa",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:확통",
+            "exam_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+            "year": 2023,
+            "month": 6,
+            "revision": "6a10b51057e5418f0df4fd9cc8686897dd2fc837bfa49cd2c16f385a6cf5491c",
+            "sources": [
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 1,
+                  "raw": [
+                    87,
+                    88
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 2,
+                  "raw": [
+                    77,
+                    78
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 3,
+                  "raw": [
+                    66,
+                    67
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 4,
+                  "raw": [
+                    49,
+                    51
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 5,
+                  "raw": [
+                    32,
+                    33
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 6,
+                  "raw": [
+                    20,
+                    21
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 7,
+                  "raw": [
+                    15,
+                    16
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+                  "exam_subject_id": "01c4c0e7-5c85-51aa-baf3-dd6a7566961f",
+                  "grade": 8,
+                  "raw": [
+                    11,
+                    12
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+                  "digest": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "6908d376-7494-53e1-8423-c30acd2b0b66:math:확통",
+            "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+            "year": 2024,
+            "month": 9,
+            "revision": "659913d9dfeaab3245f31da75684bd8ea436dc3b9077bdddb22b669e7ae653f2",
+            "sources": [
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 1,
+                  "raw": [
+                    96,
+                    96
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 2,
+                  "raw": [
+                    86,
+                    87
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 3,
+                  "raw": [
+                    73,
+                    74
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 4,
+                  "raw": [
+                    60,
+                    61
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 5,
+                  "raw": [
+                    46,
+                    47
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 6,
+                  "raw": [
+                    27,
+                    28
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 7,
+                  "raw": [
+                    19,
+                    20
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                  "exam_subject_id": "957a539d-fbcb-522c-ba5a-8f02e710a087",
+                  "grade": 8,
+                  "raw": [
+                    14,
+                    14
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/cNtqwm/btsJvUHRLYb/AAAAAAAAAAAAAAAAAAAAACRkoBhhu0ARB61RGMkVJHk9D6V3CmmROYq6ECQ_S4kP/img.png",
+                  "digest": "4b7b231975f491d28702d894998bbf407c0d7aa5205f5a301849c2a395c02e0e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "79113561-dbb5-52b7-a63b-65e761569ec5:math:확통",
+            "exam_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+            "year": 2023,
+            "month": 9,
+            "revision": "cf72061367496d4c984d2d19712d7467cb31363d34f035704865f7bafce197fd",
+            "sources": [
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 1,
+                  "raw": [
+                    92,
+                    93
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 2,
+                  "raw": [
+                    83,
+                    85
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 3,
+                  "raw": [
+                    71,
+                    73
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 4,
+                  "raw": [
+                    55,
+                    58
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 5,
+                  "raw": [
+                    36,
+                    39
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 6,
+                  "raw": [
+                    24,
+                    26
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 7,
+                  "raw": [
+                    19,
+                    21
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "79113561-dbb5-52b7-a63b-65e761569ec5",
+                  "exam_subject_id": "cef5bf16-98fe-5a34-91ba-4ba87a96faf5",
+                  "grade": 8,
+                  "raw": [
+                    16,
+                    18
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/QzHJE/btstG9mGXvc/AAAAAAAAAAAAAAAAAAAAAHrKnegMI8VMTSF74Cg_naQXgcFHRHMWXkqpBCRxKiqn/img.png",
+                  "digest": "e2f2934d4a31bbed299a51b22d0bccb8f6f2abc64a16daa4ab1157865e23377e",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          },
+          {
+            "id": "c605afac-0339-53bf-be77-0d39a9188d51:math:확통",
+            "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+            "year": 2025,
+            "month": 6,
+            "revision": "c01a3d5dc8fd22a40936bc8ec4003a3819ccfe67fa3744b4a8f2b7942a0c142d",
+            "sources": [
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 1,
+                  "raw": [
+                    92,
+                    93
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 2,
+                  "raw": [
+                    83,
+                    84
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 3,
+                  "raw": [
+                    73,
+                    74
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 4,
+                  "raw": [
+                    57,
+                    58
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 5,
+                  "raw": [
+                    37,
+                    39
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 6,
+                  "raw": [
+                    20,
+                    21
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 7,
+                  "raw": [
+                    15,
+                    16
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ],
+              [
+                {
+                  "content_item_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+                  "exam_subject_id": "c1164ccc-82c3-5bda-a609-2dba81806248",
+                  "grade": 8,
+                  "raw": [
+                    11,
+                    12
+                  ],
+                  "url": "https://blog.kakaocdn.net/dna/dzLzla/btsOtuLpFAw/AAAAAAAAAAAAAAAAAAAAAEHYDwgToeIjLDb_dhcdR1U0UuOxN8C4FH2zJQ_9vau0/img.png",
+                  "digest": "a987c9251441715e9cd213649e0255c0a622df2bad55038119932952f9449cfc",
+                  "verified_at": "2026-11-05T03:38:29.689184+00:00",
+                  "revision": 1
+                }
+              ]
+            ]
+          }
+        ],
+        "selection_note": "inner single-prior curves tie; prespecified median, not empirical superiority",
+        "inner": {
+          "historical_median": {
+            "folds": [
+              {
+                "test_exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "test_year": 2024,
+                "month": 6,
+                "training_exam_ids": [
+                  "66d59401-acf9-59ce-b497-ccfb89a9adf2"
+                ],
+                "prediction": [
+                  [
+                    87,
+                    88
+                  ],
+                  [
+                    77,
+                    78
+                  ],
+                  [
+                    66,
+                    67
+                  ],
+                  [
+                    49,
+                    51
+                  ],
+                  [
+                    32,
+                    33
+                  ],
+                  [
+                    20,
+                    21
+                  ],
+                  [
+                    15,
+                    16
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 3.75,
+                  "boundary_endpoint_max_error": 8,
+                  "per_grade_endpoint_mae": [
+                    0.0,
+                    1.5,
+                    3.0,
+                    8.0,
+                    6.5,
+                    3.5,
+                    3.5,
+                    4.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.6119402985074627,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              },
+              {
+                "test_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                "test_year": 2024,
+                "month": 9,
+                "training_exam_ids": [
+                  "79113561-dbb5-52b7-a63b-65e761569ec5"
+                ],
+                "prediction": [
+                  [
+                    92,
+                    93
+                  ],
+                  [
+                    83,
+                    85
+                  ],
+                  [
+                    71,
+                    73
+                  ],
+                  [
+                    55,
+                    58
+                  ],
+                  [
+                    36,
+                    39
+                  ],
+                  [
+                    24,
+                    26
+                  ],
+                  [
+                    19,
+                    21
+                  ],
+                  [
+                    16,
+                    18
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 3.3125,
+                  "boundary_endpoint_max_error": 10,
+                  "per_grade_endpoint_mae": [
+                    3.5,
+                    2.5,
+                    1.5,
+                    4.0,
+                    9.0,
+                    2.5,
+                    0.5,
+                    3.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.6318407960199005,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              }
+            ],
+            "aggregate": {
+              "fold_count": 2,
+              "boundary_endpoint_mae": 3.53125,
+              "boundary_endpoint_max_error": 10,
+              "per_grade_endpoint_mae": [
+                1.75,
+                2.0,
+                2.25,
+                6.0,
+                7.75,
+                3.0,
+                2.0,
+                3.5
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6218905472636815,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          },
+          "last_prior": {
+            "folds": [
+              {
+                "test_exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+                "test_year": 2024,
+                "month": 6,
+                "training_exam_ids": [
+                  "66d59401-acf9-59ce-b497-ccfb89a9adf2"
+                ],
+                "prediction": [
+                  [
+                    87,
+                    88
+                  ],
+                  [
+                    77,
+                    78
+                  ],
+                  [
+                    66,
+                    67
+                  ],
+                  [
+                    49,
+                    51
+                  ],
+                  [
+                    32,
+                    33
+                  ],
+                  [
+                    20,
+                    21
+                  ],
+                  [
+                    15,
+                    16
+                  ],
+                  [
+                    11,
+                    12
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 3.75,
+                  "boundary_endpoint_max_error": 8,
+                  "per_grade_endpoint_mae": [
+                    0.0,
+                    1.5,
+                    3.0,
+                    8.0,
+                    6.5,
+                    3.5,
+                    3.5,
+                    4.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.6119402985074627,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              },
+              {
+                "test_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+                "test_year": 2024,
+                "month": 9,
+                "training_exam_ids": [
+                  "79113561-dbb5-52b7-a63b-65e761569ec5"
+                ],
+                "prediction": [
+                  [
+                    92,
+                    93
+                  ],
+                  [
+                    83,
+                    85
+                  ],
+                  [
+                    71,
+                    73
+                  ],
+                  [
+                    55,
+                    58
+                  ],
+                  [
+                    36,
+                    39
+                  ],
+                  [
+                    24,
+                    26
+                  ],
+                  [
+                    19,
+                    21
+                  ],
+                  [
+                    16,
+                    18
+                  ]
+                ],
+                "metrics": {
+                  "boundary_endpoint_mae": 3.3125,
+                  "boundary_endpoint_max_error": 10,
+                  "per_grade_endpoint_mae": [
+                    3.5,
+                    2.5,
+                    1.5,
+                    4.0,
+                    9.0,
+                    2.5,
+                    0.5,
+                    3.0
+                  ],
+                  "uniform_score_grid_interval_exact_agreement": 0.6318407960199005,
+                  "uniform_score_grid_interval_within_one": 1.0,
+                  "grid_points": 201,
+                  "empirical_student_grade_agreement": "NOT_TESTED"
+                }
+              }
+            ],
+            "aggregate": {
+              "fold_count": 2,
+              "boundary_endpoint_mae": 3.53125,
+              "boundary_endpoint_max_error": 10,
+              "per_grade_endpoint_mae": [
+                1.75,
+                2.0,
+                2.25,
+                6.0,
+                7.75,
+                3.0,
+                2.0,
+                3.5
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6218905472636815,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          }
+        },
+        "outer_year": 2025,
+        "outer_folds": [
+          {
+            "test_exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+            "test_year": 2025,
+            "month": 6,
+            "training_exam_ids": [
+              "66d59401-acf9-59ce-b497-ccfb89a9adf2",
+              "1ce76c57-5025-541b-b190-cdc7cf485c5b"
+            ],
+            "prediction": [
+              [
+                87.0,
+                88.0
+              ],
+              [
+                77.5,
+                79.0
+              ],
+              [
+                67.5,
+                68.5
+              ],
+              [
+                53.0,
+                55.0
+              ],
+              [
+                35.0,
+                36.5
+              ],
+              [
+                21.5,
+                23.0
+              ],
+              [
+                16.5,
+                18.0
+              ],
+              [
+                13.0,
+                14.0
+              ]
+            ],
+            "metrics": {
+              "boundary_endpoint_mae": 3.375,
+              "boundary_endpoint_max_error": 5.5,
+              "per_grade_endpoint_mae": [
+                5.0,
+                5.25,
+                5.5,
+                3.5,
+                2.25,
+                1.75,
+                1.75,
+                2.0
+              ],
+              "uniform_score_grid_interval_exact_agreement": 0.6318407960199005,
+              "uniform_score_grid_interval_within_one": 1.0,
+              "grid_points": 201,
+              "empirical_student_grade_agreement": "NOT_TESTED"
+            }
+          }
+        ],
+        "outer_aggregate": {
+          "fold_count": 1,
+          "boundary_endpoint_mae": 3.375,
+          "boundary_endpoint_max_error": 5.5,
+          "per_grade_endpoint_mae": [
+            5.0,
+            5.25,
+            5.5,
+            3.5,
+            2.25,
+            1.75,
+            1.75,
+            2.0
+          ],
+          "uniform_score_grid_interval_exact_agreement": 0.6318407960199005,
+          "uniform_score_grid_interval_within_one": 1.0,
+          "empirical_student_grade_agreement": "NOT_TESTED"
+        },
+        "confidence": "LIMITED_FAMILY_CALIBRATION"
+      },
+      "limitations": [
+        "External reference-cut reproduction, not official or student-grade accuracy.",
+        "Calibration alone may use another month; target cutoff inputs never do.",
+        "Historical publication revision availability NOT_TESTED.",
+        "Sparse historical validation and possible inner-model ties; no probability claim.",
+        "No actual score distribution; equal raw-score grid is not student accuracy.",
+        "Output bounds retain historical raw-source intervals, not calibrated prediction intervals."
+      ],
+      "revision": "ff046650e9b33a0caad38f085b1258a3df13772839f2dde28648e75243638d8f"
+    }
+  ]
+}

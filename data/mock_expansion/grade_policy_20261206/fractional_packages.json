@@ -1,0 +1,3798 @@
+{
+  "papers": [
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "1c339830-6a76-5c82-b27f-2fa9dfa6d5c1",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "year": 2025,
+      "month": 6,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "과학",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 6월 고1_과학 정답,해설.pdf 0.17MB",
+        "file": "1666_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/cDz3Uk/btsOxvD6zgI/AAAAAAAAAAAAAAAAAAAAAOZsY4al5POl0JrItNdtAJUB1I5pKFRBb1k8Nwpd9aEY/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EA%B3%BC%ED%95%99%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "340f2c31136ae2b899b2e07789a4735705e6844a8c460261a0a53844941da6e3",
+        "bytes": 174638,
+        "page": 1,
+        "table_bbox": [
+          92.13848209381104,
+          281.06982421875,
+          296.00063069661456,
+          346.62388610839844
+        ]
+      },
+      "points_evidence": {
+        "title": "2025년 6월 고1_과학 문제.pdf 1.58MB",
+        "file": "1666_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bZsMKW/btsOwanro6m/AAAAAAAAAAAAAAAAAAAAAJdrl5bs8bmtJauHjmymVim-C85ETMPJWjzcn8EBBAbP/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EA%B3%BC%ED%95%99%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "37270f81d96fe2713e8d4e6a065d0eb350559b87f74d173eb62426618d2ac84c",
+        "bytes": 1655648
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "c458d262-cebb-54bd-b196-d2c9042dd696",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2025,
+      "month": 6,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 6월 고1_사회 정답,해설.pdf 0.23MB",
+        "file": "1666_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bmexJq/btsOxiruXjx/AAAAAAAAAAAAAAAAAAAAACSDiUlxP44jjxyulvw2NpKdSIgRAtXQ63BlOn6hGQrr/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "e5db05e89057704d10ae33b89bf1527f9010ce924abacd54890eec51142ec87d",
+        "bytes": 239358,
+        "page": 1,
+        "table_bbox": [
+          100.39012241363525,
+          273.20355224609375,
+          287.6456807454427,
+          333.41754150390625
+        ]
+      },
+      "points_evidence": {
+        "title": "2025년 6월 고1_사회 문제.pdf 2.78MB",
+        "file": "1666_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/mHwWB/btsOwJ3Wbj3/AAAAAAAAAAAAAAAAAAAAANveCV8WfXK8A4pL3nFYhg9KXZ5paCFEll2H4rY6lUsI/2025%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "1272f67e5b0273af58033bb89e621a7990328e88d2c34ec57b50a83d84894de5",
+        "bytes": 2914820
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "exam_subject_id": "a2a3a96b-02ce-5eca-9593-62e6da188d1e",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "year": 2025,
+      "month": 10,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "과학",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 10월 고1_과학 정답,해설.pdf 0.16MB",
+        "file": "1695_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/LoJJI/dJMcajAyVXc/AAAAAAAAAAAAAAAAAAAAACGinhNzyc1MakvxnzbHa9lAQzUfxgk5w98OCWQMr-1Q/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A01_%EA%B3%BC%ED%95%99%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "041b57c30033ef9b454a0c93a524129775362f028f687da7aa8deb702fab8c67",
+        "bytes": 170902,
+        "page": 1,
+        "table_bbox": [
+          85.1136360168457,
+          246.5892333984375,
+          276.61794026692706,
+          310.6892509460449
+        ]
+      },
+      "points_evidence": {
+        "title": "2025년 10월 고1_과학 문제.pdf 0.81MB",
+        "file": "1695_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/cB5pnt/dJMcagqiQsn/AAAAAAAAAAAAAAAAAAAAAJukvCC3KeUa5zlS7rKaiwDFSXW-pZ8bd35MX6uYPgPV/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A01_%EA%B3%BC%ED%95%99%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "978007ad693bf2d0969bee02fd25e8ff5dc43b36829b17398025118dd1bdba8d",
+        "bytes": 850668
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "exam_subject_id": "8d7d7b55-d88d-50a6-853c-29123ed63f12",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2025,
+      "month": 10,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "통합사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2025년 10월 고1_통합사회 정답,해설.pdf 0.19MB",
+        "file": "1695_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/lB79Y/dJMcagqiQsm/AAAAAAAAAAAAAAAAAAAAAJ7UoU9JUAXwdt4_XRq_IxgXhZk_8jMJAtHOnO-Kr2pF/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "550e26fcbeefcad76fc7a2d383ab7aba0ec7b1f5936a1e4e1daaa7160bde241a",
+        "bytes": 196031,
+        "page": 1,
+        "table_bbox": [
+          85.1136360168457,
+          237.16650390625,
+          276.61794026692706,
+          301.26654052734375
+        ]
+      },
+      "points_evidence": {
+        "title": "2025년 10월 고1_통합사회 문제.pdf 1.77MB",
+        "file": "1695_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/cHEszG/dJMcagqiQso/AAAAAAAAAAAAAAAAAAAAAGqsXPGe8x3-Fbp11BUcqpVOLkU1L_4lkchclTeBA1HT/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "3945a738e480b8bbae901f3216b016568ab9471c28606f70ad7ca2220b2689a4",
+        "bytes": 1859501
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
+      "exam_subject_id": "a04c205d-5e6a-5c9c-b61b-429b77fb6bc7",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "year": 2026,
+      "month": 3,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "통합과학",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 3월 고1_통합과학 정답,해설.pdf 0.19MB",
+        "file": "1704_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/MNjfa/dJMcabDXqsR/AAAAAAAAAAAAAAAAAAAAAMIcDj0o-9jXDW99gr6gnSHBFynvzFjUJo7Xz2ba4uth/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "215608bc46496d0644da38816daf8efc36de8d760c08eeba279ed7aa28d233ff",
+        "bytes": 197638,
+        "page": 1,
+        "table_bbox": [
+          102.49963474273682,
+          259.197509765625,
+          289.75450642903644,
+          321.31100186434657
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 3월 고1_통합과학 문제.pdf 2.31MB",
+        "file": "1704_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/mjBLJ/dJMcabDXqsT/AAAAAAAAAAAAAAAAAAAAAFTKAQy3ODtvjbVSP294wlk1uY1ECBddGas1mbK759kG/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "4c12e4d9ecb7a5eca4317cf5f3ab1a393581550e4f6226846673fd06c8ad5cf7",
+        "bytes": 2419953
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "773d28b2-1170-5613-8895-02e98efe9600",
+      "exam_subject_id": "bdb1e968-54ef-5f33-b5a3-3f81a1c51a38",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2026,
+      "month": 3,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "통합사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 3월 고1_통합사회 정답,해설.pdf 0.20MB",
+        "file": "1704_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/dcRdWZ/dJMcajonat8/AAAAAAAAAAAAAAAAAAAAAO0DuDsqIipwjH2hxnZ3ShUSqJ5NtL3sioNSmbeJZNHE/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "7992a22ff48877a12b2dff7580e07d2b122faf8df76db9c27a01ab12c2fb615d",
+        "bytes": 210239,
+        "page": 1,
+        "table_bbox": [
+          101.34912204742432,
+          262.6490478515625,
+          288.60399373372394,
+          324.66204833984375
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 3월 고1_통합사회 문제.pdf 1.49MB",
+        "file": "1704_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/ApnqO/dJMcabRtFMX/AAAAAAAAAAAAAAAAAAAAABHAtZ0HbkzsQF2qFPz0mXbSELWvU19jzF5bEc4kJqeZ/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "2f2dc624bd13f74a354c6e1442bc71f4683ebe25837aefad5d3a7c68a6210f11",
+        "bytes": 1566377
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "a458ce41-8902-5a72-8c1e-4dad2dac0bb4",
+      "exam_subject_id": "27276705-2ee1-5e15-af11-a3836af952df",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2026,
+      "month": 6,
+      "grade": 1,
+      "exam_type": "national_mock",
+      "subject_label": "통합사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 6월 고1_통합사회 정답,해설.pdf 0.21MB",
+        "file": "1707_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/Q9mpn/dJMcahSIdLs/AAAAAAAAAAAAAAAAAAAAAO9Bw7xDfet1RiMy1JzdDxVwPxLGTVUBIm1aw6JneaNO/2026%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "364c113d770219a0073e126a8850ccf5ad4101c3c64236ae5ec09687f466231b",
+        "bytes": 222155,
+        "page": 1,
+        "table_bbox": [
+          71.07700157165527,
+          198.18658447265625,
+          203.4506632486979,
+          240.62055778503418
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 6월 고1_통합사회 문제.pdf 16.17MB",
+        "file": "1707_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/byY8WB/dJMcahSIdLv/AAAAAAAAAAAAAAAAAAAAAJm11ZsngIs6ubYlaX_psPOstxDa3xx0K92zQCnlNXko/2026%EB%85%84%206%EC%9B%94%20%EA%B3%A01_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "99dbae411254496c2f8bb1505f04d9e7585d1232d3cc9c1c9e4b6eafaa37a5de",
+        "bytes": 16956702
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
+      "exam_subject_id": "972c1abc-856b-5ba1-94a2-6ad59c5d83f2",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "year": 2026,
+      "month": 3,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "통합과학",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 3월 고2_통합과학 정답,해설.pdf 0.17MB",
+        "file": "1703_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bHlTti/dJMcaiwhwic/AAAAAAAAAAAAAAAAAAAAAO88k-P1qUtxdtPCwrOw_4Hqz_M8SzqGm8S1x4FnQT3j/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "d60c775bba6fdb54f29ca23c37a9736c67b97934df18de321a5991952d368457",
+        "bytes": 177189,
+        "page": 1,
+        "table_bbox": [
+          101.34912204742432,
+          304.0670166015625,
+          288.60399373372394,
+          366.08001708984375
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 3월 고2_통합과학 문제.pdf 3.22MB",
+        "file": "1703_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bWQ9l7/dJMcaiwhwid/AAAAAAAAAAAAAAAAAAAAAFx4fVzi04YdljB7DX74Audz2JP9Dlfcze_dIQwKZoNB/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "6fcfb85ea323d1d3ed5734d79c3951eba77c2f40163a6ac9f3d42a450ce39b4a",
+        "bytes": 3371968
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "d192993f-20c9-5b1c-b50b-155a3d1810df",
+      "exam_subject_id": "87b0f5c0-6eb4-5693-91b1-24cd955d9854",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2026,
+      "month": 3,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "통합사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 3월 고2_통합사회 정답,해설.pdf 0.18MB",
+        "file": "1703_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/yubbo/dJMcahKW3Bs/AAAAAAAAAAAAAAAAAAAAAOnQ4IlJ3j3xarpJOBt1N6MEUM33AJ5ZKbM3z4aFTb0A/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "91992e16ff4cc8b2978538ccbe7dd35365993c8ee2de981a9080b899df736248",
+        "bytes": 185146,
+        "page": 1,
+        "table_bbox": [
+          101.34912204742432,
+          304.0670166015625,
+          288.60399373372394,
+          366.08001708984375
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 3월 고2_통합사회 문제.pdf 7.95MB",
+        "file": "1703_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bYUQjf/dJMcaciy4Wt/AAAAAAAAAAAAAAAAAAAAAPXKsKge1qWKJ1iPJdsBD2cxPg17ZQ6ZfR8J7MUfhBFK/2026%EB%85%84%203%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "67f9d3048ca0b0f6aa56dcd8c255900544fbfa67150be88e8427b04772334b1f",
+        "bytes": 8336733
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
+      "exam_subject_id": "be4cf254-515a-5385-83fc-da14b3186a03",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "year": 2026,
+      "month": 6,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "통합과학",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 6월 고2_통합과학 정답,해설.pdf 0.18MB",
+        "file": "1709_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/RnRm4/dJMcah6oMVR/AAAAAAAAAAAAAAAAAAAAAPByaxulKvQTVvvzWtoPtm6_23uI_DCAUwVz2IZrFtBi/2026%EB%85%84%206%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "0820c4dc4e9b3ea92c356ad3a07ae7a2abac3bdf3597784d9e70b4de7167773c",
+        "bytes": 192314,
+        "page": 1,
+        "table_bbox": [
+          100.39012241363525,
+          277.54400634765625,
+          287.6456807454427,
+          337.75701904296875
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 6월 고2_통합과학 문제.pdf 4.49MB",
+        "file": "1709_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/PXDpc/dJMcaijRSVk/AAAAAAAAAAAAAAAAAAAAAKw0GSSmXrH3W5ETo2zsqI3lHY6f4GwiF1wO1n81WveO/2026%EB%85%84%206%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "56ee12e15c5f04e4ae2d5deb0ccbd2f77f81d8e0d88c870c7de39660e24fad21",
+        "bytes": 4704136
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "b534518f-d566-5fcb-99e7-d55d56885c1c",
+      "exam_subject_id": "7c345448-0a5d-59f8-98bc-0f7a7bea1087",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2026,
+      "month": 6,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "통합사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 6월 고2_통합사회 정답,해설.pdf 0.22MB",
+        "file": "1709_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/b96R7S/dJMcahL0asQ/AAAAAAAAAAAAAAAAAAAAAPGRBTiTUTH92ZnzDvtHVAiltIRAxMG2hQai_6LHDeLV/2026%EB%85%84%206%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "b98dcdc13739096ccf14f0856a61d2ce910b61c29bb41243b3d69a7fdffaae1f",
+        "bytes": 232125,
+        "page": 1,
+        "table_bbox": [
+          100.39012241363525,
+          281.48760986328125,
+          287.6456807454427,
+          341.70062255859375
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 6월 고2_통합사회 문제.pdf 7.77MB",
+        "file": "1709_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/blCDVO/dJMcah6oMV4/AAAAAAAAAAAAAAAAAAAAAJbHorJ2mRTTukpZEv7s0_GEnB0AsLvb1k7DgxY7PEBb/2026%EB%85%84%206%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "9776d65c7e40ae61be9d225f7e3515a8462d73fc1fad72dedb98a0aeb93e03cd",
+        "bytes": 8152437
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
+      "exam_subject_id": "cf632ece-ae77-5512-acc4-efbccc0f941e",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "year": 2026,
+      "month": 9,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "통합과학",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "1.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 9월 고2_통합과학 정답,해설.pdf 0.21MB",
+        "file": "1711_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bq8SUh/dJMcah69xea/AAAAAAAAAAAAAAAAAAAAABWyR3Nd1i39I4guI1wwbHJWR2Vnj9mdSKhreJ3Qi7mg/2026%EB%85%84%209%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "c528a7ee040f394f967786f2a6f552526bf7d92de0c8ae43533a2c02c59919ff",
+        "bytes": 219100,
+        "page": 1,
+        "table_bbox": [
+          92.40555826822917,
+          267.32215881347656,
+          295.67665608723956,
+          345.408203125
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 9월 고2_통합과학 문제.pdf 2.32MB",
+        "file": "1711_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/bsxnaQ/dJMcafnWSQu/AAAAAAAAAAAAAAAAAAAAAC4SKOLkIH_80G6AVTQ7x3cOqnN9kklShWniRz0-BYSP/2026%EB%85%84%209%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "cc4a7f06b2d261ef270ba65f58a2a3b03e5a17859b28193b14eee009f1434cfc",
+        "bytes": 2433572
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    },
+    {
+      "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
+      "exam_subject_id": "365ac101-4250-5f19-bbeb-94133fde0648",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "year": 2026,
+      "month": 9,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "통합사회",
+      "paper_variant": "공통",
+      "max_score": "50",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2.5"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "1.5"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "1.5"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2.5"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "1.5"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        },
+        {
+          "number": 21,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 22,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 23,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2.5"
+        },
+        {
+          "number": 24,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2.5"
+        },
+        {
+          "number": 25,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "1.5"
+        }
+      ],
+      "answer_evidence": {
+        "title": "2026년 9월 고2_통합사회 정답,해설.pdf 0.19MB",
+        "file": "1711_11.pdf",
+        "url": "https://blog.kakaocdn.net/dna/dFY1ao/dJMcaidWWM4/AAAAAAAAAAAAAAAAAAAAAP909Q8jIG_vxdfyWXe2UDtVLMrZ7aqqXSHvvT29gsp3/2026%EB%85%84%209%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "ff46d7dfddbe7cbb8d8444927423141ff4009650015f23145fb46c392d4c6567",
+        "bytes": 202893,
+        "page": 1,
+        "table_bbox": [
+          92.23912811279297,
+          269.4129638671875,
+          295.67665608723956,
+          343.9009437561035
+        ]
+      },
+      "points_evidence": {
+        "title": "2026년 9월 고2_통합사회 문제.pdf 1.55MB",
+        "file": "1711_10.pdf",
+        "url": "https://blog.kakaocdn.net/dna/q40qA/dJMcagfXd6c/AAAAAAAAAAAAAAAAAAAAAMh6vf-3GSfO-2_SwMwIVFXVopIBxd9IMhemRbtO_d_u/2026%EB%85%84%209%EC%9B%94%20%EA%B3%A02_%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "d7f9c3f96c5a3cafb343f7a2d60945d4ab5aba4723e98ae125841e21b3ce15dd",
+        "bytes": 1621576
+      },
+      "status": "EXTRACTED_TWO_READERS_MATCH",
+      "visual_review": "PENDING",
+      "final_correction_review": "PENDING",
+      "production_ready": false
+    }
+  ],
+  "errors": [
+    {
+      "exam_subject_id": "36145f00-efe9-5fba-ae3b-4b2bd14aa5b8",
+      "reason": "DUPLICATE_POINT_NUMBER:7"
+    },
+    {
+      "exam_subject_id": "b1449e69-2251-54f7-8c50-2781c1731f8c",
+      "reason": "ANSWER_TABLE_NOT_UNIQUE:0"
+    },
+    {
+      "exam_subject_id": "794ae9f9-5996-505e-8468-6ebdee5e5eeb",
+      "reason": "DUPLICATE_POINT_NUMBER:4"
+    },
+    {
+      "exam_subject_id": "cdf9a3de-8c85-5771-b106-af3e1ae77889",
+      "reason": "ANSWER_TABLE_NOT_UNIQUE:0"
+    },
+    {
+      "exam_subject_id": "8bfaaa06-e823-5add-bb3b-0f1b58b19c14",
+      "reason": "ANSWER_TABLE_NOT_UNIQUE:0"
+    }
+  ],
+  "numeric_contract": "Exact decimal strings, no binary float or integer rounding.",
+  "operational_apply": false
+}

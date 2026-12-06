@@ -1,0 +1,49 @@
+{
+  "date_kst": "2026-12-06",
+  "branch": "codex/mock-grade-policy-20261206",
+  "scope": "development candidate; NOT deployed",
+  "flutter": {
+    "passed": 2761,
+    "skipped": 9,
+    "failed": 0,
+    "log_sha256": "bf4b296667101eea23f4ac0db2fa346851f29f9717da5789c629557e15df4015"
+  },
+  "analyze": "PASS",
+  "android_debug": "PASS",
+  "ios_simulator_debug": "PASS",
+  "build_define": "MOCK_DECIMAL_SCORING=true; default remains false pending DB install/activation",
+  "db_policy_checks": 161,
+  "db_flutter_boundary_cases": 618,
+  "data_source_assertions": 2755,
+  "three_year_sql_checks": 539,
+  "existing_task03b_sql": "PASS",
+  "existing_grade_reference_sql": "PASS",
+  "model_tests": 25,
+  "flutter_render_cases": 2,
+  "device_ios": "NOT_TESTED",
+  "device_android": "NOT_TESTED",
+  "production_db_writes": 0,
+  "backfill_writes": 0,
+  "provider_calls": 0,
+  "source_hashes": {
+    "lib/features/study/scoring/practice_grade.dart": "a839a9d558acd77b4a156f91f8dad90405ccd9ae02f64ce30b01907e58adec91",
+    "lib/features/study/scoring/practice_grade_policy_data.dart": "892ca66fd39099b3481b7cc2e1913f79eaca96bd8ca82b5c95e121a54d0d1fff",
+    "lib/features/study/scoring/exact_score.dart": "4a749b4e92566c8f8d5d5b199a7e596c12c38980199e0f84ab81941174c356d9",
+    "lib/features/study/scoring/scoring_models.dart": "de4e4cad36cccb6cde90d6715797ae9325e7372a84a435d166a0c7c89f502849",
+    "lib/features/study/scoring/scoring_repository.dart": "438ee3c92c7164cadd2002451f5114418ee50bea3ad0488260c5ab5f43f7b0ea",
+    "lib/features/study/scoring/mock_result_history.dart": "339c2454d3465956716bec5db37f2a2e96637b50584526b9231804b90b14075b",
+    "lib/features/study/scoring/scoring_result_view.dart": "188d9f544b85192649d20ba05edbf8a7e51c69c241d2c25d7491c425d67a83c2",
+    "lib/features/lab/mock_results_panel.dart": "1af1f494af141b7f818991e4bc6abbe031726afa9df3e88204fdffb7e27be587",
+    "lib/features/lab/score_summary.dart": "fd087404a05d455901a72feef3b512dbdea47951456d27baff12d0a92c6da9ca"
+  },
+  "artifacts": {
+    "android_debug_sha256": "4ce699734fa14fd54b342286a90d9c6cd07903216e06e5c6bd2f3c5145dd518d",
+    "ios_simulator_binary_sha256": "bbc46fa67481257c8442c1957794b7301b46ed46483675743201eb59f8699865"
+  },
+  "limits": [
+    "Actual student grade agreement NOT_TESTED; uniform score grid is not student accuracy",
+    "No new signed release or APP89 artifact overwrite",
+    "New sources require final-correction and applicable visual review before publication",
+    "Prior254 keys was a report error: existing registry snapshot and refreshed current public-key inventory both show206"
+  ]
+}

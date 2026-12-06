@@ -84,7 +84,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('예상 등급 · 1등급'), findsOneWidget);
+    expect(find.text('예상 1등급'), findsOneWidget);
     expect(t.takeException(), isNull);
     await capture(t, 'estimated-grade');
   });

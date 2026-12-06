@@ -1,0 +1,26 @@
+[
+  {
+    "id": "g1-202506-guide",
+    "url": "https://zion-h.goebc.kr/upload/zion-h/na/bbs_6521/2025/05/3BB41939-F883-AF5D-9CD1-079C049DAE95.pdf",
+    "file": "g1-202506-guide.pdf",
+    "sha256": "fb5e8dce9e949687855d643f831248ff830837e74ca4bf2fe11adba44a1eb1c7"
+  },
+  {
+    "id": "g2026-scope",
+    "url": "https://gojan.icehs.kr/boardCnts/fileDown.do?fileSeq=f40987fd3ca3ff12569a7c386841e042",
+    "file": "g2026-scope.pdf",
+    "sha256": "a5e33d76d0ecaae194480217f696da0e3ca0be4d2cb2a30d594c3449f3f1b80f"
+  },
+  {
+    "id": "csat2026-qa",
+    "url": "https://www.goebc.kr/upload/sw-h/na/bbs_5638/2025/04/5E4D2A17-099D-0DAA-F080-692674742A7F.pdf",
+    "file": "csat2026-qa.pdf",
+    "sha256": "a4d96bee19cd81bc5f6777fd3162abf1583f360422666ef4ba4cd374bb0bcf83"
+  },
+  {
+    "id": "csat2027-qa",
+    "url": "https://www.ice.go.kr/upload/ice/na/bbs_1482/2026/04/b38c68a1f07bfba215f2107e1e040910.pdf",
+    "file": "csat2027-qa.pdf",
+    "sha256": "bbeff8d8ff7add6cd4d5e16ecb3386d7df456cf6275193c2d3a08bce9331d4bd"
+  }
+]

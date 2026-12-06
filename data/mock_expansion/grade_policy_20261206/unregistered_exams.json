@@ -1,0 +1,204 @@
+{
+  "exams": [
+    {
+      "year": 2026,
+      "grade": 1,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202610201",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D100",
+      "source_sha256": "b20926d0a89128983e2300b745000579425fd9eb3c317624133e8a6d97d1afd1",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610201",
+            "value": "10"
+          },
+          {
+            "code": "202609021",
+            "value": "09"
+          },
+          {
+            "code": "202606041",
+            "value": "06"
+          },
+          {
+            "code": "202603241",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date.",
+      "registration_status": "OWNER_REGISTRY_CHANGE_REQUIRED",
+      "candidate_id_policy": "No new UUID generated; preserve existing Registry IDs, refresh duplicate check before canonical registration."
+    },
+    {
+      "year": 2026,
+      "grade": 2,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202610202",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D200",
+      "source_sha256": "fb7ae9e509af8a456c6988999a79a8b477ac08a32929dec2dfbdf3dcc294fe73",
+      "source_response": {
+        "result": [
+          {
+            "code": "202610202",
+            "value": "10"
+          },
+          {
+            "code": "202609022",
+            "value": "09"
+          },
+          {
+            "code": "202606042",
+            "value": "06"
+          },
+          {
+            "code": "202603242",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date.",
+      "registration_status": "OWNER_REGISTRY_CHANGE_REQUIRED",
+      "candidate_id_policy": "No new UUID generated; preserve existing Registry IDs, refresh duplicate check before canonical registration."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 11,
+      "exam_type": "csat",
+      "ebs_irecord": "202611193",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date.",
+      "registration_status": "OWNER_REGISTRY_CHANGE_REQUIRED",
+      "candidate_id_policy": "No new UUID generated; preserve existing Registry IDs, refresh duplicate check before canonical registration."
+    },
+    {
+      "year": 2026,
+      "grade": 3,
+      "month": 10,
+      "exam_type": "national_mock",
+      "ebs_irecord": "202610203",
+      "exam_id": null,
+      "status": "REGISTRY_MISSING",
+      "source_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateMonthList.ajax?year=2026&targetCd=D300",
+      "source_sha256": "a088edb5c3479be37cd63e2fe10e9caddcddc69a14bf767017794ef3391b10bf",
+      "source_response": {
+        "result": [
+          {
+            "code": "202611193",
+            "value": "11"
+          },
+          {
+            "code": "202610203",
+            "value": "10"
+          },
+          {
+            "code": "202609023",
+            "value": "09"
+          },
+          {
+            "code": "202607083",
+            "value": "07"
+          },
+          {
+            "code": "202606043",
+            "value": "06"
+          },
+          {
+            "code": "202605073",
+            "value": "05"
+          },
+          {
+            "code": "202603243",
+            "value": "03"
+          }
+        ]
+      },
+      "exam_date": null,
+      "date_note": "irecord is an opaque identifier, not a trustworthy examination date.",
+      "registration_status": "OWNER_REGISTRY_CHANGE_REQUIRED",
+      "candidate_id_policy": "No new UUID generated; preserve existing Registry IDs, refresh duplicate check before canonical registration."
+    }
+  ],
+  "official_publication_evidence": {
+    "october": [
+      {
+        "grade": 1,
+        "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/6A6A4086-8005-325F-BF40-BD04633F3D6C.pdf",
+        "sha256": "88d036bc65b770886f7eb900830fa545676d8385e365e6c9816118c8f4c9d1d2",
+        "pages": 20,
+        "status": 200
+      },
+      {
+        "grade": 2,
+        "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/90827E9B-985B-4E03-DD7A-0556C4774AFD.pdf",
+        "sha256": "3580e0f5a1226e8ef909f8f47057e16af3b595a8b18843046337d4d848fecb44",
+        "pages": 20,
+        "status": 200
+      },
+      {
+        "grade": 3,
+        "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/71268BA7-BCD0-F1EC-8042-EDB0BA5A7BA2.pdf",
+        "sha256": "8084a947eaf3e14d37a08c2f813f1a664d6f6c24263ba2af684a25a4a4329240",
+        "pages": 30,
+        "status": 200
+      }
+    ],
+    "csat": {
+      "year": 2026,
+      "academic_year": 2027,
+      "exam_date": "2026-11-19",
+      "final_answer_announced_at": "2026-12-01",
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792",
+      "original_url": "https://www.korea.kr/common/download.do?fileId=198600692&tblKey=GMN",
+      "sha256": "49ebc883769a18403f776282725059025190f8d419b85fc080630c3f35fa7d93",
+      "verification_scope": "Official post-examination final-answer announcement; question/point extraction not completed."
+    }
+  },
+  "production_changes": 0
+}

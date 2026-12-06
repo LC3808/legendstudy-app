@@ -97,8 +97,53 @@ def linked_pdf(pdfs,links,sid,kind):
     unique={p['sha256']:p for p in found}
     return next(iter(unique.values())) if len(unique)==1 else None
 
+
+def decimal_points(text,count):
+    from decimal import Decimal
+    starts=list(re.finditer(r'(?m)^\s*(\d{1,2})\.(?!\d)\s*',text));out={}
+    for i,m in enumerate(starts):
+        n=int(m.group(1))
+        if not 1<=n<=count:continue
+        stem=text[m.end():starts[i+1].start() if i+1<len(starts) else len(text)].split('①',1)[0]
+        marks=re.findall(r'\[\s*(\d+(?:\.\d+)?)\s*점\s*\]',stem)
+        if not marks:continue
+        if len(marks)!=1:raise ValueError('POINT_NOT_EXPLICIT_OR_AMBIGUOUS:'+str(n))
+        if n in out:raise ValueError('DUPLICATE_POINT_NUMBER:'+str(n))
+        out[n]=Decimal(marks[0])
+    if set(out)!=set(range(1,count+1)):raise ValueError('POINT_NUMBER_SEQUENCE')
+    return out
+
+def fractional_packages(cache):
+    from decimal import Decimal
+    candidates=[r for r in json.loads((DATA/'coverage.json').read_text())['subjects'] if r.get('fractional_points_observed')]
+    out=[];errors=[]
+    for row in candidates:
+      try:
+        a=row['answer_pdf'];q=row['question_pdf'];ap=cache/a['file'];qp=cache/q['file']
+        assert hashlib.sha256(ap.read_bytes()).hexdigest()==a['sha256']
+        assert hashlib.sha256(qp.read_bytes()).hexdigest()==q['sha256']
+        answers25,page,bbox=answers(ap,25)
+        with pymupdf.open(qp) as doc:text='\n'.join(p.get_text() for p in doc)
+        with pdfplumber.open(qp) as doc:
+            other='\n'.join(p.crop(box).extract_text() or '' for p in doc.pages for box in [(0,0,p.width/2,p.height),(p.width/2,0,p.width,p.height)])
+        first=decimal_points(text,25);second=decimal_points(other,25)
+        assert first==second,'POINT_READERS_DISAGREE'
+        assert sum(first.values())==Decimal('50'),'POINT_TOTAL'
+        assert all(x['answer_type']=='multiple_choice' for x in answers25)
+        compact=clean(text)
+        assert str(row['year'])+'학년도' in compact and '고'+str(row['grade']) in compact and str(row['month'])+'월' in compact,'IDENTITY'
+        for item in answers25:item['points']=str(first[item['number']])
+        out.append({k:row[k] for k in ('exam_id','exam_subject_id','subject_id','year','month','grade','exam_type','subject_label')}|{'paper_variant':'공통','max_score':'50','question_count':25,'questions':answers25,'answer_evidence':a|{'page':page,'table_bbox':bbox},'points_evidence':q,'status':'EXTRACTED_TWO_READERS_MATCH','visual_review':'PENDING','final_correction_review':'PENDING','production_ready':False})
+        print('fractional PASS',row['year'],row['grade'],row['month'],row['subject_label'],flush=True)
+      except Exception as error:
+        errors.append({'exam_subject_id':row['exam_subject_id'],'reason':str(error)});print('fractional BLOCKED',row['exam_subject_id'],str(error),flush=True)
+    dest=ROOT/'data/mock_expansion/grade_policy_20261206';dest.mkdir(exist_ok=True)
+    (dest/'fractional_packages.json').write_text(json.dumps({'papers':out,'errors':errors,'numeric_contract':'Exact decimal strings, no binary float or integer rounding.','operational_apply':False},ensure_ascii=False,indent=2))
+    print('fractional TOTAL',len(out),len(errors),flush=True)
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--cache',required=True);args=ap.parse_args();cache=Path(args.cache)
+    ap=argparse.ArgumentParser();ap.add_argument('--cache',required=True);ap.add_argument('--fractional-only',action='store_true');args=ap.parse_args();cache=Path(args.cache)
+    if args.fractional_only:return fractional_packages(cache)
     registry=json.loads((DATA/'registry_snapshot.json').read_text())['exams'];posts={p['exam_id']:p for p in json.loads((DATA/'source_inventory.json').read_text())['posts']}
     links=[json.loads(line) for line in (DATA/'resource_links.jsonl').read_text().splitlines()]
     rows=[];packages=[];answer_rows=[]

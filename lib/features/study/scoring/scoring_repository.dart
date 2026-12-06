@@ -66,6 +66,7 @@ class SupabaseScoringRepository
     this.transport, {
     this.owner,
     String? token,
+    this.decimalScoring = const bool.fromEnvironment('MOCK_DECIMAL_SCORING'),
   }) : _token = token;
   factory SupabaseScoringRepository.bind(
     SupabaseClient? client,
@@ -85,6 +86,10 @@ class SupabaseScoringRepository
   @override
   final String? owner;
   final String? _token;
+  final bool decimalScoring;
+  String get _availabilityPath => decimalScoring
+      ? 'mock_exam_scoring_availability_v3'
+      : 'mock_exam_scoring_availability';
   Future<dynamic> _request(
     String path, {
     Map<String, String>? query,
@@ -128,7 +133,7 @@ class SupabaseScoringRepository
       .map((v) => Map<String, dynamic>.from(v as Map))
       .toList();
   Future<void> _current(MockScoringAvailability a) async {
-    final rows = await _rows('mock_exam_scoring_availability', {
+    final rows = await _rows(_availabilityPath, {
       'select': '*',
       'exam_subject_id': 'eq.${a.examSubjectId}',
       'paper_variant': 'eq.${a.paperVariant}',
@@ -139,7 +144,7 @@ class SupabaseScoringRepository
         rows.single['grade_cutoff_version_id'] != a.gradeCutoffVersionId ||
         rows.single['availability'] != 'scoring_available' ||
         rows.single['scoring_version'] != a.scoringVersion ||
-        (a.scoringVersion == 'mixed-v2' &&
+        (a.scoringVersion != 'mcq5-v1' &&
             rows.single['verification_status'] != 'READY')) {
       throw const ScoringStale();
     }
@@ -155,7 +160,7 @@ class SupabaseScoringRepository
     final seen = <String>{};
     for (var page = 0; ; page++) {
       if (page == maxPages) throw const ScoringFailure();
-      final batch = await _rows('mock_exam_scoring_availability', {
+      final batch = await _rows(_availabilityPath, {
         'select': '*',
         'availability': 'eq.scoring_available',
         'order': 'exam_subject_id,paper_variant',
@@ -250,7 +255,7 @@ class SupabaseScoringRepository
     if (owner == null) {
       await _current(a);
       final questions = await _rows('exam_questions', {
-        'select': a.scoringVersion == 'mixed-v2'
+        'select': a.scoringVersion != 'mcq5-v1'
             ? 'question_number,answer_type,accepted_answers,all_credit,points,question_id,unit,domain,item_type'
             : 'question_number,correct_answer,points',
         'answer_key_version_id': 'eq.${a.answerKeyVersionId}',
@@ -266,7 +271,7 @@ class SupabaseScoringRepository
       final keySource = ScoringSource.fromJson(keys.single);
       scoringCheck(keySource.version == a.answerKeyVersion);
       ScoringSource? cutoffSource;
-      List<int>? cutoffs;
+      List<num>? cutoffs;
       var certainty = 'unavailable';
       if (a.gradeCutoffVersionId != null) {
         final rows = await _rows('grade_cutoff_versions', {
@@ -275,16 +280,17 @@ class SupabaseScoringRepository
           'limit': '2',
         });
         scoringCheck(rows.length == 1);
-        cutoffs = (rows.single['minimum_scores'] as List).cast<int>();
+        cutoffs = (rows.single['minimum_scores'] as List).cast<num>();
         certainty = rows.single['certainty'] as String;
         cutoffSource = ScoringSource.fromJson(rows.single);
       }
-      final score = a.scoringVersion == 'mixed-v2'
+      final score = a.scoringVersion != 'mcq5-v1'
           ? scoreMixed(
               questions,
               attempt.draft.answers,
               minimumScores: cutoffs,
               certainty: certainty,
+              scoringVersion: a.scoringVersion,
             )
           : scoreMcq5(
               questions
@@ -297,7 +303,7 @@ class SupabaseScoringRepository
                   )
                   .toList(),
               attempt.draft.answers,
-              minimumScores: cutoffs,
+              minimumScores: cutoffs?.map(integralScore).toList(),
               certainty: certainty,
             );
       scoringCheck(
@@ -459,7 +465,7 @@ class SupabaseScoringRepository
             score.answers[i].answerType ==
                 attempt.draft.questions[i].answerType &&
             score.answers[i].points == attempt.draft.questions[i].points &&
-            (a.scoringVersion == 'mixed-v2'
+            (a.scoringVersion != 'mcq5-v1'
                 ? score.answers[i].questionId != null
                 : score.answers[i].questionId == null),
       );

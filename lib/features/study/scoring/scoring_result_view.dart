@@ -83,9 +83,9 @@ class ScoringResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final score = attempt.result!;
-    final candidate = PracticeGrade.forAttempt(attempt);
-    // New policy: another exam's cutoff cannot stand in for this exam's grade.
-    final referenceGrade = candidate?.estimated == false ? candidate : null;
+    // Version-pinned resolver enforces official A/B before external C and
+    // backtested internal D. Stored authenticated projections stay authoritative.
+    final referenceGrade = PracticeGrade.forAttempt(attempt);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -129,9 +129,6 @@ class ScoringResultView extends StatelessWidget {
                       children: [Text(storedResult!.cutoffDescription)],
                     ),
                   ),
-              ] else if (score.hasGradeBasis && score.grade != null) ...[
-                const SizedBox(height: 6),
-                Text(score.gradeLabel, style: AppTokens.sectionTitle),
               ] else if (referenceGrade != null) ...[
                 const SizedBox(height: 10),
                 Text(
@@ -147,6 +144,13 @@ class ScoringResultView extends StatelessWidget {
                   child: ExpansionTile(
                     title: const Text('적용 등급컷'),
                     children: [
+                      for (final basis in referenceGrade.basis) Text(basis),
+                      for (final url in referenceGrade.urls)
+                        SelectableText(url),
+                      if (referenceGrade.estimated)
+                        const Text(
+                          '과거 동일 유형 시험 자료로 산출한 추정입니다. 실제 성적표 등급과 다를 수 있어요.',
+                        ),
                       for (var i = 0; i < referenceGrade.thresholds.length; i++)
                         Text(
                           '${i + 1}등급: '
@@ -155,12 +159,15 @@ class ScoringResultView extends StatelessWidget {
                     ],
                   ),
                 ),
+              ] else if (score.hasGradeBasis && score.grade != null) ...[
+                const SizedBox(height: 6),
+                Text(score.gradeLabel, style: AppTokens.sectionTitle),
               ],
               if (gradeMessage == null &&
                   storedResult == null &&
                   !score.hasGradeBasis &&
                   referenceGrade == null)
-                const Text('등급컷 미확보 · 원점수만 제공해요.'),
+                const Text('등급 산출 준비 중'),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 20,

@@ -1,0 +1,58 @@
+[
+  {
+    "num": 253687,
+    "filenum": 1,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=253687&filenum=1",
+    "file": "kdi-253687-1.pdf",
+    "sha256": "806065c07ebe5a91d6156b6705a09f395712244333b60a25c770b21052579dce"
+  },
+  {
+    "num": 260675,
+    "filenum": 1,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=260675&filenum=1",
+    "file": "kdi-260675-1.pdf",
+    "sha256": "5c5139af949f9d3fb690d9ce9e7167731e5b8b718ac7834b09c1ee1deb0ff54c"
+  },
+  {
+    "num": 268288,
+    "filenum": 1,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=268288&filenum=1",
+    "file": "kdi-268288-1.pdf",
+    "sha256": "575944453b4c175f6824ac74993ec4bcda153b2171efe80986df38ed97532de9"
+  },
+  {
+    "num": 271782,
+    "filenum": 1,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=271782&filenum=1",
+    "file": "kdi-271782-1.pdf",
+    "sha256": "57993756cda7417d1e336bfb5288f5f0581c7940d8b928408468a788bbcb442f"
+  },
+  {
+    "num": 274378,
+    "filenum": 1,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=1",
+    "file": "kdi-274378-1.pdf",
+    "sha256": "740b293b83fc6ff217339ac2a04b8a98f5859327d235764db45f903322327436"
+  },
+  {
+    "num": 274378,
+    "filenum": 4,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=4",
+    "file": "kdi-274378-4.xlsx",
+    "sha256": "d291d82dfe7c290feb1eb180bb64499a1b3f0039a1f230929f842a69adb8d7e2"
+  },
+  {
+    "num": 287427,
+    "filenum": 1,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=287427&filenum=1",
+    "file": "kdi-287427-1.pdf",
+    "sha256": "9dc6f486cde8ca1aeca7811ef925730a1d2592d3d79544a739a0c5fff2bc1b49"
+  },
+  {
+    "num": 287427,
+    "filenum": 4,
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=287427&filenum=4",
+    "file": "kdi-287427-4.pdf",
+    "sha256": "026a42369243d29de097b7b26668835e1560aef7e39479d8ae69f41494943e01"
+  }
+]

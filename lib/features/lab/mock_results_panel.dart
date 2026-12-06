@@ -206,7 +206,7 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(
-                          '${record.subject ?? '과목 미확인'} · ${record.variantLabel}',
+                          '${record.subject ?? '과목 미확인'}${record.variantLabel.isEmpty ? '' : ' · ${record.variantLabel}'}',
                         ),
                         subtitle: Text(
                           '${record.rawScore} / ${record.maxScore}점 · ${record.gradeLabel}\n${record.attemptNumber}회차',

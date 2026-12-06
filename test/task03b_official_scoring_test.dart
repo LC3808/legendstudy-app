@@ -45,7 +45,7 @@ void main() {
         expect(result.rawScore, v.$2);
         expect(result.maxScore, p['max_score']);
         expect(result.grade, isNull);
-        expect(result.gradeLabel, '등급 산출 불가');
+        expect(result.gradeLabel, '등급 산출 준비 중');
         expect(result.answers.length, p['question_count']);
         for (var i = 0; i < qs.length; i++) {
           expect(result.answers[i].questionId, qs[i]['question_id']);

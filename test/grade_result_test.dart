@@ -26,7 +26,7 @@ void main() {
       expect(
         result.gradeLabel,
         scenario.$1 == 'unavailable'
-            ? '등급 산출 불가'
+            ? '등급 산출 준비 중'
             : '${scenario.$1 == 'estimated' ? '예상 ' : ''}${scenario.$3}등급',
       );
       final restored = ScoreResult.fromJson(
@@ -73,7 +73,7 @@ void main() {
       j.remove('cutoff_source');
       final old = ScoreResult.fromJson(j);
       expect(old.grade, 1);
-      expect(old.gradeLabel, '등급 산출 불가');
+      expect(old.gradeLabel, '등급 산출 준비 중');
       expect(old.keySource, isNull);
     },
   );
@@ -173,7 +173,7 @@ void main() {
           ),
         );
         expect(find.text('2025학년도 수능 기출'), findsOneWidget);
-        expect(find.text('등급 산출 불가'), findsNothing);
+        expect(find.text('등급 산출 준비 중'), findsOneWidget);
         expect(find.text('서버에서 채점한 결과'), findsNothing);
         expect(find.text('정답·등급 기준 출처'), findsNothing);
         expect(find.text('다시 학습으로'), findsNothing);

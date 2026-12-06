@@ -1,0 +1,43 @@
+{
+  "strict_v1": {
+    "version": "legendstudy-historical-strict-v1-20261206",
+    "minimum_fit_years": 2,
+    "minimum_inner_folds": 1,
+    "minimum_outer_folds": 1,
+    "outer_mae_fraction_max": 0.04,
+    "outer_max_error_fraction_max": 0.12,
+    "outer_uniform_grid_exact_min": 0.6,
+    "outer_uniform_grid_within_one_min": 0.95,
+    "tie_break": "historical_median",
+    "models": [
+      "historical_median",
+      "last_prior"
+    ],
+    "score_grid_step": 0.5,
+    "confidence": "LIMITED_RETROSPECTIVE_REFERENCE"
+  },
+  "month_calibration_v2": {
+    "minimum_fit_years": 2,
+    "minimum_inner_folds": 2,
+    "minimum_outer_folds": 1,
+    "outer_mae_fraction_max": 0.04,
+    "outer_max_error_fraction_max": 0.12,
+    "outer_uniform_grid_exact_min": 0.6,
+    "outer_uniform_grid_within_one_min": 0.95,
+    "tie_break": "historical_median",
+    "models": [
+      "historical_median",
+      "last_prior"
+    ],
+    "score_grid_step": 0.5,
+    "confidence": "LIMITED_RETROSPECTIVE_REFERENCE",
+    "version": "legendstudy-historical-month-calibration-v2-20261206",
+    "minimum_target_history": 2,
+    "minimum_inner_fit_years": 1,
+    "minimum_outer_fit_years": 2,
+    "outer_year": "latest available year strictly before target",
+    "allowed_calibration_difference": [
+      "month"
+    ]
+  }
+}
