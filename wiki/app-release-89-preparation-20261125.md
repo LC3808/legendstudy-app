@@ -131,3 +131,8 @@ C 답안 전용 격리 1,055 PASS, 실제 A18/C68 정책과 공개 게이트를 
 6. 운영 적용 이후 활성 빌드와 iOS 서명 산출물을 준비하고 업로드 직전 스토어 버전·빌드 번호 사용 여부를 재확인한다. APP89 원본은 계속 보존한다. **BUILT와 UPLOADED / SUBMITTED / APPROVED / RELEASED를 구분**하며 이번 후보는 스토어 업로드·심사 제출되지 않았다.
 
 19:26 KST 후속: Owner가 수정 화면의 필터 조회 실패를 확인했다. 운영 SELECT에서 `own_mock_result_filters`, `list_own_mock_results`, `mock_exam_result_snapshots`, `mock_grade_reference_bindings` 부재를 확인했으며 기존 detail RPC는 존재한다. 로그인 수능LAB은 정상PASS가 아니라 **BLOCKED_BY_UNDEPLOYED_SCHEMA**. [원인·A 적용 순서](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증). 운영변경0.
+
+
+## 2026-12-06 성적 DB A 적용 후 출시 경계
+
+Owner 승인으로 A만19:45:42 KST 운영 적용·DB계약 검증 DONE. Migration `20261206104542_app90_mock_result_snapshot_a`, 기존347함수/권한·성적30·답안 보존, 신규357참조 연결·capture ON. [실제 검증·같은 계정 QA 대기](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용). 앞 절의 A RPC부재는 해소했지만 실제 iPhone저장/조회/재실행 완료는 아직 Owner 결과 대기다. B/C/D·소수활성·86키공개·배지·무료2·삭제ACK·앱배포/스토어 변경0. APP89 원본 및 기존APP90 QA 설치본 보존.

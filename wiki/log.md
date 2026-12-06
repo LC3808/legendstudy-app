@@ -1,3 +1,7 @@
+## 2026-12-06 — 승인된 성적 DB A 운영 적용
+
+19:45:42 KST Migration20261206104542. 2테이블/조회RPC2/357기존참조·captureON. 기존347함수·권한/RLS·성적30/답안보존,authenticated 계약10PASS(테스트rollback). 실제iPhone계정 검수결과대기. B/C/D·과거소급·배지·ACK·배포0. [검증·원복·다음일](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용).
+
 ## 2026-12-06 — APP90 자료86·수능 LAB 연결·기기 검증
 
 구현 `c8987580`. 45시험932선택단위 재정의, 신규86/2210·A18C68 후보, 기존30 dry-run A1C29. Flutter2761/9SKIP·DB1322/경계3362·G51/H26·Android서명AAB/iOSunsignedcompile PASS. LAB준비중route수정·iPhone별도QA. Owner필터실패→운영A RPC부재확인,적용승인대기. Emulator게스트채점/성적복원PASS. 기존APP89/사용자기록보존,운영0. [통합 결과·SQL·남은일](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증).
