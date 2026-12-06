@@ -4624,7 +4624,7 @@
       "original_filename": null,
       "sha256": "cd615641421e935c22ab2357c05009af05bd60d70d00d6e12aace56e9737d0a9",
       "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
-      "title": null,
+      "title": "물리학2",
       "headers": [
         "등급",
         "만점",
@@ -4644,7 +4644,9 @@
         7,
         4
       ],
-      "status": "RAW_IMAGE_EXTRACTION_REVIEW"
+      "status": "RAW_IMAGE_EXTRACTION_REVIEW",
+      "original_ocr_title": null,
+      "title_visual_review": "Original image subject header directly reviewed 2026-12-06; Roman II normalized to existing code label."
     },
     {
       "post_url": "https://legendstudy.com/1646",
@@ -7395,7 +7397,7 @@
       "original_filename": null,
       "sha256": "c6e6a66fd2e23e6160f882c401cb8be115be5c190bb4a0c2edb70d5b3c187f2b",
       "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
-      "title": null,
+      "title": "지구과학2",
       "headers": [
         "등급",
         "만점",
@@ -7415,7 +7417,9 @@
         6,
         4
       ],
-      "status": "RAW_OCR_COMPLETE_UNREVIEWED"
+      "status": "RAW_OCR_COMPLETE_UNREVIEWED",
+      "original_ocr_title": null,
+      "title_visual_review": "Original image subject header directly reviewed 2026-12-06; Roman II normalized to existing code label."
     },
     {
       "post_url": "https://legendstudy.com/1665",
@@ -10644,7 +10648,7 @@
       "original_filename": null,
       "sha256": "c3e661e10d3b7cd2b429914be1cef68b59941abb96878e4b99e8662de2a3890d",
       "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
-      "title": null,
+      "title": "화학2",
       "headers": [
         "등급",
         "만점",
@@ -10664,7 +10668,9 @@
         8,
         4
       ],
-      "status": "RAW_IMAGE_EXTRACTION_REVIEW"
+      "status": "RAW_IMAGE_EXTRACTION_REVIEW",
+      "original_ocr_title": null,
+      "title_visual_review": "Original image subject header directly reviewed 2026-12-06; Roman II normalized to existing code label."
     },
     {
       "post_url": "https://legendstudy.com/1693",

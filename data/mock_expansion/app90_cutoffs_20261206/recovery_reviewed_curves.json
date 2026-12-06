@@ -1,0 +1,2044 @@
+{
+  "rows": [
+    {
+      "file": "1635_14.png",
+      "source_sha256": "9ea2d4c973dace79d84570ed32aaaade7d3fbb711c8e71f555bc1a078c6e3cab",
+      "lower_bounds": [
+        42,
+        34,
+        26,
+        20,
+        15,
+        11,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1684_3.png",
+      "source_sha256": "bacfc8321aa98831418ebb56837b30f3f5cada8653778782765a2478a7a8258d",
+      "lower_bounds": [
+        47,
+        44,
+        40,
+        33,
+        21,
+        11,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1685_3.png",
+      "source_sha256": "3b8f0d65fdff77655fce4c8a976afce48db84ab0f88c6eae49dfe8c8327bfcbf",
+      "lower_bounds": [
+        41,
+        36,
+        32,
+        25,
+        19,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1685_7.png",
+      "source_sha256": "58b8971545b0d624a6364819af67b1210bfd4b1d91fa7ce6f0e51cef691847ec",
+      "lower_bounds": [
+        42,
+        35,
+        26,
+        20,
+        15,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1685_9.png",
+      "source_sha256": "5bf11b25460d90b66b4e700186025655c7bc171f7a5a2801652b13a2759410b4",
+      "lower_bounds": [
+        41,
+        34,
+        26,
+        17,
+        13,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_7.png",
+      "source_sha256": "6181b36a4a5d03a8fc10aaadaa71afb1b74b3a8fd92da66c3f9b463a37088720",
+      "lower_bounds": [
+        46,
+        41,
+        39,
+        34,
+        27,
+        18,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_8.png",
+      "source_sha256": "3ffe67d3d5fdba46a3e243cf30bc2cf6430adf41f1a6eb0d589dc1571042b83e",
+      "lower_bounds": [
+        44,
+        40,
+        36,
+        31,
+        24,
+        17,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_10.png",
+      "source_sha256": "2500d752538f7c04bd466a9ced166be7cdc78cbcb3568ae6c174240e38f49aad",
+      "lower_bounds": [
+        47,
+        44,
+        39,
+        33,
+        27,
+        20,
+        13,
+        9
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_11.png",
+      "source_sha256": "a8ca6c3d238b90072fce5d7feea8cf636a261e811feac870b925074bcefcc58d",
+      "lower_bounds": [
+        44,
+        37,
+        30,
+        23,
+        17,
+        13,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_14.png",
+      "source_sha256": "88fb80bcb9c19bd27341f40ab8c77d3d1eb4dde82406c801e883301ca7d8d9dd",
+      "lower_bounds": [
+        39,
+        34,
+        29,
+        24,
+        19,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_13.png",
+      "source_sha256": "9dff0c451ec42e43b5f1fa33307e7c329ec2a263f9d7bee49ad5c8a54918e21e",
+      "lower_bounds": [
+        45,
+        39,
+        34,
+        28,
+        22,
+        15,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_15.png",
+      "source_sha256": "7f2f1871c4368253c7fd72d17be20e95fb9d9360880e1a5dcd48b649400141e3",
+      "lower_bounds": [
+        39,
+        34,
+        29,
+        24,
+        19,
+        14,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1662_4.png",
+      "source_sha256": "61c75ae2f3ff67e4071925c642ee40d545444f5858fb22679553a48dec8428ec",
+      "lower_bounds": [
+        48,
+        45,
+        39,
+        32,
+        24,
+        17,
+        12,
+        9
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_3.png",
+      "source_sha256": "ec16795c7c96abdb3d99243c4273eeb54039b50f7b80e728d24bd55780ab3170",
+      "lower_bounds": [
+        47,
+        42,
+        38,
+        33,
+        25,
+        17,
+        12,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_6.png",
+      "source_sha256": "3d43488ec877896e6939cc50ebb0a807d63452bcc00bb8af15c8077fe2ecc4c0",
+      "lower_bounds": [
+        48,
+        45,
+        41,
+        33,
+        23,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_7.png",
+      "source_sha256": "fec633fa61ff26fe56a9a807ed81de2def12ffba6f0ba672401ebb02865e3927",
+      "lower_bounds": [
+        48,
+        44,
+        36,
+        27,
+        18,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_8.png",
+      "source_sha256": "d36a3f5ae0e535c701881d91eee349fd68d377a6f49aba107cd6b525aed04ee2",
+      "lower_bounds": [
+        50,
+        47,
+        41,
+        31,
+        18,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_10.png",
+      "source_sha256": "667dffaa9479739575e67671b2f6210d77ac0b3349b895b7bc10286c732409e2",
+      "lower_bounds": [
+        50,
+        46,
+        42,
+        34,
+        23,
+        13,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_9.png",
+      "source_sha256": "4417a9d290d54393309ebf4285f8b6a29aa32273573a1f7f10caf31e2474411a",
+      "lower_bounds": [
+        48,
+        43,
+        35,
+        23,
+        15,
+        10,
+        7,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_12.png",
+      "source_sha256": "12dfc4ecee5eb5d35e7936684344cb834af9a93788568670066f4fccd8a72c91",
+      "lower_bounds": [
+        47,
+        43,
+        37,
+        29,
+        20,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_14.png",
+      "source_sha256": "12a0295a380ac32b3f4171d007a6756891d999d5ebff85d463115ce873862f0b",
+      "lower_bounds": [
+        50,
+        47,
+        42,
+        34,
+        22,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_15.png",
+      "source_sha256": "4972a1cd3d9f29a26508e8f7192a0a095e3a9ff25420829debeee522d76db72a",
+      "lower_bounds": [
+        45,
+        33,
+        22,
+        16,
+        12,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_16.png",
+      "source_sha256": "203b0125089e164989a05b45c8155e09ac0338921d4d7f752b72c89c671a9660",
+      "lower_bounds": [
+        44,
+        39,
+        35,
+        27,
+        19,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_17.png",
+      "source_sha256": "8ecb949585884cedd7c6a231dcbb3050271792dd1d5f1f217fafd00d29efd7b5",
+      "lower_bounds": [
+        43,
+        33,
+        23,
+        18,
+        13,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_18.png",
+      "source_sha256": "f346bdacce826bf1c6f10ce7260a0d35bc17decefab8c3a5b8aa096f4ea58319",
+      "lower_bounds": [
+        45,
+        41,
+        35,
+        27,
+        19,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_19.png",
+      "source_sha256": "1e9c18e45e219b4678ba0c8db7cd96bba737eb45f969f1f7d7d5abd828573453",
+      "lower_bounds": [
+        45,
+        34,
+        25,
+        17,
+        13,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_3.png",
+      "source_sha256": "9fe8863056bc1bcf05962793e0d38eebdb441c3ac69ca58649ec2f44b5a6d20d",
+      "lower_bounds": [
+        44,
+        38,
+        31,
+        25,
+        18,
+        12,
+        10,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_4.png",
+      "source_sha256": "8c73b9f94713bb3a965ab437266613b50937b28e615f68f846e074a40997c7b7",
+      "lower_bounds": [
+        50,
+        46,
+        39,
+        28,
+        17,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_5.png",
+      "source_sha256": "97fc2160232e61d8ecd80dc2d228df1deb3b710f82b66bfd0327f9560d85950c",
+      "lower_bounds": [
+        44,
+        36,
+        29,
+        22,
+        17,
+        13,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_6.png",
+      "source_sha256": "5ab44825e7fa41c1cacdf41e20dbfdaa0214a97abfd095a9bb3f4b2b5a251d44",
+      "lower_bounds": [
+        47,
+        42,
+        33,
+        25,
+        18,
+        13,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_7.png",
+      "source_sha256": "2f80efe6866526fde1273905b682c420b7922d226b806a31a56c315956aeb3e0",
+      "lower_bounds": [
+        48,
+        44,
+        37,
+        28,
+        18,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_8.png",
+      "source_sha256": "6860c73e28f7f71f953f741f631422b09925fe6b6c504e0b7e57d9ee9ec544eb",
+      "lower_bounds": [
+        47,
+        43,
+        34,
+        22,
+        15,
+        11,
+        9,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_10.png",
+      "source_sha256": "7cf243572ec4053ce9fdb2ed2c64296b9918bedbcc5596911fc5d318e636b885",
+      "lower_bounds": [
+        47,
+        40,
+        33,
+        24,
+        17,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_9.png",
+      "source_sha256": "23df38bfb15761f1323442b86ad75baa2c7f135b6bca11b30655ba18505d3b1d",
+      "lower_bounds": [
+        44,
+        36,
+        28,
+        19,
+        13,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_11.png",
+      "source_sha256": "fae545403fde63b14ca06de55418351f953a94b52c932df1750ffca32c197941",
+      "lower_bounds": [
+        39,
+        35,
+        31,
+        24,
+        18,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_12.png",
+      "source_sha256": "b6f4aff1c14aceede6fc606e2ff31e7ef2540c5ece57d8e581845a109dc7c8bd",
+      "lower_bounds": [
+        48,
+        44,
+        39,
+        30,
+        21,
+        15,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_16.png",
+      "source_sha256": "a3da60167953211b510d02d575c8bd2a7595cc5d1624e5571606789f7fccefe9",
+      "lower_bounds": [
+        40,
+        28,
+        19,
+        14,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_13.png",
+      "source_sha256": "871956bafba104d983bf3de5400a69f0534acc99bf4c6ccc3184afb891c50761",
+      "lower_bounds": [
+        44,
+        39,
+        33,
+        26,
+        19,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_17.png",
+      "source_sha256": "e9272fa43fd2eeac8e571785f8583e439e68dd32aac816dd398b6a88d023a389",
+      "lower_bounds": [
+        38,
+        28,
+        19,
+        15,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_14.png",
+      "source_sha256": "d3809a4aebd8ab8c9222fb1812d6fc7b94eff561849639882379fe30c411c207",
+      "lower_bounds": [
+        41,
+        36,
+        31,
+        24,
+        17,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_18.png",
+      "source_sha256": "a11c2c6455c1b524b95af3b3c592f5ae479b24b0b7239be6cf820a4f7777deb7",
+      "lower_bounds": [
+        39,
+        29,
+        20,
+        14,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_15.png",
+      "source_sha256": "dcf3816dfd05f6713fdbfdb6e04191cb4b3bdc90d8ef9f86e657fa91be19ae6d",
+      "lower_bounds": [
+        45,
+        39,
+        31,
+        23,
+        16,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1621_19.png",
+      "source_sha256": "a74725091ed1be94753bfe12841d3ce7ab6f6641dce20a2ff3f730c61703451d",
+      "lower_bounds": [
+        36,
+        22,
+        17,
+        14,
+        11,
+        8,
+        5,
+        2
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_3.png",
+      "source_sha256": "6f4ce0a0c9120d47164127d20948876578af3552ca98468368431bc770319740",
+      "lower_bounds": [
+        46,
+        41,
+        37,
+        32,
+        25,
+        18,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_4.png",
+      "source_sha256": "994e9039a9ac5e2ec6335cf87dce20dbf5f63e5cf43e4c6c1f2b220ba79bf7aa",
+      "lower_bounds": [
+        45,
+        41,
+        35,
+        25,
+        18,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_5.png",
+      "source_sha256": "7de5d692f1f97b76534b4733b373cc8944101ea519041c7c5297b35716dd089d",
+      "lower_bounds": [
+        47,
+        43,
+        36,
+        28,
+        22,
+        16,
+        12,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_6.png",
+      "source_sha256": "32ca69a08434a33f2e0359249b7ab6053277dd39ff84aa18acce66232f9831a9",
+      "lower_bounds": [
+        44,
+        39,
+        31,
+        23,
+        17,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_7.png",
+      "source_sha256": "0be6d35a911ee78a44213617b0da4da23774c22f6474d58af9e8cde9f6d9911f",
+      "lower_bounds": [
+        48,
+        44,
+        35,
+        26,
+        18,
+        13,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_8.png",
+      "source_sha256": "de0776c3b7d71141a7a8554537e968f155818327718bd2a6878b1c5a35a58b70",
+      "lower_bounds": [
+        48,
+        43,
+        32,
+        24,
+        16,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_10.png",
+      "source_sha256": "751772142a5eab6fa0c854027779848d40fae761636e148ccc61c35969272c4b",
+      "lower_bounds": [
+        47,
+        40,
+        33,
+        25,
+        17,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_9.png",
+      "source_sha256": "8e57cfb3fb61c832ef7f188f87dc55935d480ef31a938eef84cbd53c7ac18eca",
+      "lower_bounds": [
+        41,
+        35,
+        26,
+        17,
+        12,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_11.png",
+      "source_sha256": "d6e77ea73a870926eec76bfc10c181ea8186457d1220e09736a0dbd4a01e6b03",
+      "lower_bounds": [
+        47,
+        42,
+        37,
+        31,
+        21,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_12.png",
+      "source_sha256": "aa3bdf1788a1af537d894dd71c956d79e561ea7bb510b0cb179cbd212059d35e",
+      "lower_bounds": [
+        42,
+        37,
+        30,
+        23,
+        16,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_13.png",
+      "source_sha256": "f7b04547dbd0bf0fcc7932ffd8abca37be5f5ea7cfcb3054feb980f150c9b376",
+      "lower_bounds": [
+        39,
+        27,
+        21,
+        15,
+        11,
+        9,
+        7,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_14.png",
+      "source_sha256": "a1121f704cce5c51c989acfdbc9959e00ac1219a104f078f076a0cfd89019167",
+      "lower_bounds": [
+        47,
+        42,
+        36,
+        28,
+        19,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_15.png",
+      "source_sha256": "58b7220b9f09f890f17ec1fe01e24b9e0b123a8565826c34c98cf517caf87b7f",
+      "lower_bounds": [
+        42,
+        31,
+        23,
+        16,
+        11,
+        9,
+        7,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_16.png",
+      "source_sha256": "01aa0c2086deeab4daf9fec1211c9d40248a7ff2e1e5f523dfbcace6ff6c5f38",
+      "lower_bounds": [
+        43,
+        39,
+        34,
+        28,
+        22,
+        15,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_17.png",
+      "source_sha256": "ca665188168aba3a6e23c6efc7b0e48620434050c088abeb285e5eee96baa397",
+      "lower_bounds": [
+        42,
+        31,
+        20,
+        15,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_18.png",
+      "source_sha256": "7f99f71e27f6551d86cef0a165509842e2cf4dd27e304f25c6c161dc3c10081c",
+      "lower_bounds": [
+        47,
+        43,
+        37,
+        27,
+        17,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1617_19.png",
+      "source_sha256": "0d694e719aeb57b2e7277aa226c9092029823710c382c1af395376c17c3c805a",
+      "lower_bounds": [
+        44,
+        31,
+        25,
+        19,
+        13,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_3.png",
+      "source_sha256": "25fc218e031739e535d075eeabce4f2f2df17c1960197f84b9c29a36a4c51e3a",
+      "lower_bounds": [
+        40,
+        34,
+        29,
+        23,
+        17,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_4.png",
+      "source_sha256": "c747f64f61d55a0dffa1f6e9c51676e8a080c8a7dbc1af245fe0c4a4177ad685",
+      "lower_bounds": [
+        41,
+        34,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_5.png",
+      "source_sha256": "7e63542a2d538ef2848bd9cd97b35eaf64c724b16e00627649764097bfb4e41e",
+      "lower_bounds": [
+        43,
+        37,
+        29,
+        23,
+        17,
+        12,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_7.png",
+      "source_sha256": "1424d0c6aa08fc7e9cf4697af81806c16937e902421e3cb6dfbe8541a3d19201",
+      "lower_bounds": [
+        45,
+        39,
+        32,
+        24,
+        17,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_8.png",
+      "source_sha256": "a66244772fd1ae560ac5acaac9f537d1a42bceb186e75e50c5a8cc6b6ea9da92",
+      "lower_bounds": [
+        46,
+        41,
+        34,
+        26,
+        19,
+        14,
+        12,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_6.png",
+      "source_sha256": "d4157a35761e22a79263057b876618bd179a0d94e00eb13ce05bb82ded917a88",
+      "lower_bounds": [
+        48,
+        42,
+        33,
+        24,
+        17,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_9.png",
+      "source_sha256": "dea7a06de57c03015c73431cb0ea9b455ffc3486d9c56f7105bcd9523e619397",
+      "lower_bounds": [
+        45,
+        38,
+        31,
+        24,
+        16,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_10.png",
+      "source_sha256": "84c00bce10d7f3aff20d551f0059a3e5901881a2c6ff324294bc645327e415fe",
+      "lower_bounds": [
+        45,
+        35,
+        26,
+        17,
+        13,
+        10,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_11.png",
+      "source_sha256": "25cb55a56f543d7dd5e930e1129d385ab0bebfec3f80464db9ad6d25de6ef018",
+      "lower_bounds": [
+        44,
+        39,
+        33,
+        26,
+        19,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_12.png",
+      "source_sha256": "b0461e433deac1271abbd3bdc627b2d5bfd6715fbce080a82ff212277b15503f",
+      "lower_bounds": [
+        42,
+        35,
+        29,
+        22,
+        16,
+        11,
+        8,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_13.png",
+      "source_sha256": "d533db53d889f55ada08cb4528c659dcf4a68b43ec34bd0bf65c258a3a651aaa",
+      "lower_bounds": [
+        44,
+        37,
+        30,
+        20,
+        14,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_14.png",
+      "source_sha256": "be8b3023d756c2e4930c2bdbd2591b15eb6d2822096f183fb6358f42c3642b52",
+      "lower_bounds": [
+        45,
+        41,
+        33,
+        24,
+        19,
+        15,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1614_15.png",
+      "source_sha256": "ad24293b578ad25906bf631e8c516bd67eea795d80ddd490495bcc2ee2032ef2",
+      "lower_bounds": [
+        44,
+        39,
+        32,
+        24,
+        18,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_3.png",
+      "source_sha256": "3577ee49d6c3c3d72914d3dfb68d38633b2f3858866670f4eb5fe5b2ad7fec6d",
+      "lower_bounds": [
+        50,
+        46,
+        43,
+        36,
+        24,
+        13,
+        8,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_5.png",
+      "source_sha256": "e737bf701e7cf823fcf242466075ff3708bc898995414b465f4cc4b996b2e7b4",
+      "lower_bounds": [
+        42,
+        35,
+        26,
+        17,
+        12,
+        10,
+        8,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_6.png",
+      "source_sha256": "572de32c59fa3126450ee2a7e7ef94913b06baf679158fde0d2bf496e58afd08",
+      "lower_bounds": [
+        50,
+        45,
+        39,
+        28,
+        19,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_7.png",
+      "source_sha256": "96490e4d2109fb8611855c773d9ef1e1c58c17a798e9cc60d4a2692de4a9759b",
+      "lower_bounds": [
+        50,
+        47,
+        44,
+        34,
+        22,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_8.png",
+      "source_sha256": "21bfebd313c3a1dbae8b0d7b312df048e2733ace8c1364803084bc68d5e054ca",
+      "lower_bounds": [
+        50,
+        48,
+        44,
+        33,
+        17,
+        11,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_10.png",
+      "source_sha256": "5c73462a4f6c1d4a2f65bdcc7f3b368a7b2f5b4ce4bfc571e5ea56bad8a68c4a",
+      "lower_bounds": [
+        50,
+        47,
+        42,
+        33,
+        21,
+        13,
+        8,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_9.png",
+      "source_sha256": "5a37277d4f5ba33f7512316490d7a3668772f447242b827273cc5e033b500fd1",
+      "lower_bounds": [
+        47,
+        41,
+        34,
+        23,
+        14,
+        10,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_11.png",
+      "source_sha256": "1b4c36f8641d650fd31c6a9941188d1d03976c2046d05f99918539b2523b4843",
+      "lower_bounds": [
+        50,
+        47,
+        42,
+        35,
+        27,
+        16,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_12.png",
+      "source_sha256": "264fbd50c5a28280ca633cd28afacbd55ca90ae85fabcb97c00f77dd137233bb",
+      "lower_bounds": [
+        45,
+        41,
+        36,
+        27,
+        15,
+        10,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_16.png",
+      "source_sha256": "7c68aa193abbe704d699cba49c773892b50198ba5599d9bbb1c97310b9b3dda8",
+      "lower_bounds": [
+        47,
+        37,
+        20,
+        13,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_13.png",
+      "source_sha256": "153dfce4799ca0fc0040930be245ab768d5338bcf6359e0e5d44a058020f2eaa",
+      "lower_bounds": [
+        47,
+        39,
+        31,
+        21,
+        14,
+        10,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_14.png",
+      "source_sha256": "8f0936b0187d8740ffee40d67b21a688264fd1b8d8e565121779d8dfa3243cf3",
+      "lower_bounds": [
+        43,
+        39,
+        34,
+        28,
+        20,
+        15,
+        9,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_18.png",
+      "source_sha256": "39f3f5d50796ca9f02476d5ce7970a2bb856250ccf8d552fbb138860f40b17b1",
+      "lower_bounds": [
+        47,
+        36,
+        23,
+        14,
+        11,
+        8,
+        6,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_15.png",
+      "source_sha256": "0598ddd955bd3c6cb3bd4fcb2b74d139b7f7ee7183901e96a4da8097af3cd3f1",
+      "lower_bounds": [
+        44,
+        39,
+        33,
+        25,
+        18,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_3.png",
+      "source_sha256": "da5890014731df4f68514383365ae094f4d0eec5a8f949b4e93b91d7bae5add9",
+      "lower_bounds": [
+        46,
+        40,
+        33,
+        26,
+        20,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_4.png",
+      "source_sha256": "a588b19c334f9aa184fc97028ea35095f426d378fa5262bb1d9814cd2f1d9af8",
+      "lower_bounds": [
+        45,
+        40,
+        34,
+        25,
+        16,
+        11,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_5.png",
+      "source_sha256": "28dffe90fa94c65b136b19f89c84e13b3f89382b2fd673d7d15fc77af65e9520",
+      "lower_bounds": [
+        44,
+        39,
+        32,
+        25,
+        18,
+        12,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_6.png",
+      "source_sha256": "8e0ab761975b1526684b3469cd5dd0f465f9365878dd0f26eb60f4ee95018a04",
+      "lower_bounds": [
+        46,
+        39,
+        29,
+        22,
+        16,
+        12,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_7.png",
+      "source_sha256": "1aa22a51ccc65a64cae0167a7821cc58a293f4de756603dd3748255be6797ff1",
+      "lower_bounds": [
+        50,
+        45,
+        38,
+        30,
+        18,
+        13,
+        8,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_8.png",
+      "source_sha256": "1d3f40301052fea62ba3117b86e37f6d17416f0e9c822568023c2cd1f27f6d07",
+      "lower_bounds": [
+        50,
+        47,
+        39,
+        27,
+        18,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_10.png",
+      "source_sha256": "9075f0d231895f95af4ccea713093c8adac1b541bfbd8cb3495616b265a34168",
+      "lower_bounds": [
+        48,
+        44,
+        36,
+        28,
+        20,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_9.png",
+      "source_sha256": "bb5ec57f63f454db69e2e96c9ed40165382cadf975a711be56a632b176e32138",
+      "lower_bounds": [
+        44,
+        35,
+        27,
+        18,
+        12,
+        10,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1668_11.png",
+      "source_sha256": "9d8bc90e1658063212617cc6db008ec59ab6b6ece532e37e83561e40ee9f2630",
+      "lower_bounds": [
+        47,
+        44,
+        39,
+        32,
+        23,
+        15,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_3.png",
+      "source_sha256": "ddc2dcc9a77f22e57936b0b5214e35e677f7489ac7384ee090da94baeda21e8c",
+      "lower_bounds": [
+        44,
+        40,
+        34,
+        29,
+        23,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_4.png",
+      "source_sha256": "23268a80394ee44ed284f5c1080b842cf6d208e7dfa897de362522d1f1ebc6ce",
+      "lower_bounds": [
+        44,
+        39,
+        31,
+        23,
+        16,
+        12,
+        8,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_5.png",
+      "source_sha256": "48ca19d73310f8ce8eceebb168d78f44c691bd65ed9a85e3dcaa75abe3e3afb9",
+      "lower_bounds": [
+        45,
+        39,
+        32,
+        25,
+        18,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_6.png",
+      "source_sha256": "f9e68461c5787cbd8fff030d2574d69a6e1bca83169f0c64927abb03b6fe58b5",
+      "lower_bounds": [
+        47,
+        43,
+        35,
+        27,
+        19,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_7.png",
+      "source_sha256": "73a3b1e51cb6abdf86f0701fecdeed0bcde9a4fdf65f1a497a9775e771ae14f4",
+      "lower_bounds": [
+        48,
+        43,
+        34,
+        25,
+        17,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_8.png",
+      "source_sha256": "1cabbd3e80b9d096025c051dc8794797b3741ccf2818e67004bbbba7e8242d4a",
+      "lower_bounds": [
+        48,
+        44,
+        35,
+        24,
+        16,
+        11,
+        9,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_10.png",
+      "source_sha256": "dc2d1bad6abccc040f385da06851afeae16ef3f11b237d031b20ae1dc94ca354",
+      "lower_bounds": [
+        47,
+        42,
+        34,
+        26,
+        18,
+        12,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_9.png",
+      "source_sha256": "8aa517ab996a61c2b3e3bb5a61198aaf73c90968b4766c7a63ab2cab8937e5be",
+      "lower_bounds": [
+        44,
+        36,
+        27,
+        18,
+        12,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_11.png",
+      "source_sha256": "5a2042fa30d608b8ce28fc1390593cca839b0234e309803d36e19eae739a06d7",
+      "lower_bounds": [
+        45,
+        41,
+        36,
+        31,
+        23,
+        15,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_12.png",
+      "source_sha256": "05836cf745ae7bcfd4d4ede46957459e843938eaca94ef09a28ee0541c173aaa",
+      "lower_bounds": [
+        46,
+        41,
+        34,
+        24,
+        17,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_13.png",
+      "source_sha256": "69204c862c4309b0607a108aaf9875ccb816e4e78ea6951c9f89bbed73ee9ac9",
+      "lower_bounds": [
+        41,
+        26,
+        19,
+        14,
+        12,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_14.png",
+      "source_sha256": "8b87fbb7ce092edf6354cca0609a214b267a1dc37ca71fdec92fa9a96a391b1b",
+      "lower_bounds": [
+        43,
+        37,
+        30,
+        23,
+        16,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_15.png",
+      "source_sha256": "36de15d0def9ff2a26d8cd8dc5ac162b09cc0297d9c0ede859bbee72dbbb2d09",
+      "lower_bounds": [
+        41,
+        30,
+        21,
+        15,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_16.png",
+      "source_sha256": "529dcc219b31593c93b50ccc9a2a65dbe8886e9cd85027bab443eb98508d597d",
+      "lower_bounds": [
+        47,
+        43,
+        39,
+        31,
+        24,
+        17,
+        12,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_17.png",
+      "source_sha256": "49255100dfbc1f25dc09cc274fe5f546bf7139dbf22457d4dde98827822c2fd4",
+      "lower_bounds": [
+        42,
+        31,
+        23,
+        16,
+        12,
+        8,
+        6,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_18.png",
+      "source_sha256": "b57186a9dc374f117a248e7b32e73ce71300b7fbbf5c94f59172c46009ce0324",
+      "lower_bounds": [
+        48,
+        44,
+        37,
+        30,
+        20,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1663_8.png",
+      "source_sha256": "7fdb1435805e4a06254a540621494e30f44ebd17587f2b7070d8fc203edd788c",
+      "lower_bounds": [
+        42,
+        34,
+        25,
+        18,
+        13,
+        10,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1663_11.png",
+      "source_sha256": "312828ac2e052b74b24ac7a7ff75b4bdc261b9ac84376da713ff11eb7f8798e1",
+      "lower_bounds": [
+        45,
+        39,
+        31,
+        22,
+        16,
+        10,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1663_14.png",
+      "source_sha256": "6cf10fe2454de7d5f28da990964fe1889ee15ea29cc0c106b58cd0289631bb3d",
+      "lower_bounds": [
+        44,
+        36,
+        26,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1663_4.png",
+      "source_sha256": "bd5cda6d7c2081ff2404325122edb9b9f15209366a56325b6c584ddb7cebe30b",
+      "lower_bounds": [
+        38,
+        30,
+        22,
+        16,
+        12,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1646_13.png",
+      "source_sha256": "cd615641421e935c22ab2357c05009af05bd60d70d00d6e12aace56e9737d0a9",
+      "lower_bounds": [
+        42,
+        29,
+        20,
+        16,
+        13,
+        9,
+        7,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1693_17.png",
+      "source_sha256": "c3e661e10d3b7cd2b429914be1cef68b59941abb96878e4b99e8662de2a3890d",
+      "lower_bounds": [
+        48,
+        42,
+        30,
+        17,
+        11,
+        10,
+        8,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    },
+    {
+      "file": "1664_19.png",
+      "source_sha256": "c6e6a66fd2e23e6160f882c401cb8be115be5c190bb4a0c2edb70d5b3c187f2b",
+      "lower_bounds": [
+        42,
+        29,
+        22,
+        16,
+        12,
+        9,
+        6,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed from original image. Standard-score and previous-year columns excluded. Tier C expected grade, not actual official grade."
+    }
+  ],
+  "held": [
+    {
+      "file": "1693_19.png",
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "reason": "Source table omits grade 7 raw boundary; no inferred boundary",
+      "lower_bounds": [
+        44,
+        29,
+        17,
+        13,
+        9,
+        6,
+        null,
+        4
+      ]
+    }
+  ]
+}

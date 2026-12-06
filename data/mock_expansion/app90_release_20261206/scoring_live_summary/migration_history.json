@@ -61,5 +61,12 @@
     "sql_md5": "c117bcb6c0214dd27a685b8f113df4f9",
     "file": "supabase/migrations/20261206131439_app90_ebs_tamgu_verified_scoring_72.sql",
     "sha256": "d8b9d75fe6e33ca43c4776524da1b55d2a7e2b38c87f37f110ae8f629a5dbf7f"
+  },
+  {
+    "version": "20261206132635",
+    "name": "app90_ebs_recovery_verified_scoring_138",
+    "sql_md5": "3faa23ddbd161b03af5badf442db1ed3",
+    "file": "supabase/migrations/20261206132635_app90_ebs_recovery_verified_scoring_138.sql",
+    "sha256": "559d7a276a338ce3de212f77ac4f7154139d26cef7c3209cd12195c2ddb39282"
   }
 ]
