@@ -7,7 +7,7 @@ def install(sql,check):
  seed=(O/'01_seed_after_answer_keys.sql').read_text();payload=json.loads(PAYLOAD.read_text());first=payload['policies'][0]
  sql(seed.replace(first['key_id'],'ffffffff-ffff-4fff-8fff-ffffffffffff'),'APP90_GRADE_KEY_NOT_READY');check('grade seed missing key fails atomically')
  sql(seed.replace('"key_version": 1','"key_version": 2'),'APP90_GRADE_KEY_CONTEXT_CHANGED');check('grade seed wrong version fails closed')
- sql(seed.replace('"paper_variant": "공통"','"paper_variant": "wrong-choice"'),'APP90_GRADE_KEY_CONTEXT_CHANGED');check('grade seed wrong elective fails closed')
+ sql(seed.replace(json.dumps(first['scope']['paper_variant'],ensure_ascii=False),json.dumps('wrong-choice')),'APP90_GRADE_KEY_CONTEXT_CHANGED');check('grade seed wrong elective fails closed')
  sql((O/'00_preflight.sql').read_text());sql(seed);sql((O/'02_validate.sql').read_text());check(str(len(payload['policies']))+' exact key policies installed before public activation')
  fingerprint=sql("select md5(string_agg(to_jsonb(p)::text,'|'order by id))from mock_grade_policies p;")
  events=sql('select count(*)from mock_grade_policy_events;');sql(seed);check('new policy seed idempotent',fingerprint==sql("select md5(string_agg(to_jsonb(p)::text,'|'order by id))from mock_grade_policies p;")and events==sql('select count(*)from mock_grade_policy_events;'))
@@ -19,12 +19,13 @@ def extend(sql,uid,q,lit,check,a,b,papers,keypayload):
   result=json.loads(sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select submit_mock_attempt('{aid}',null,'{key}',null,{q(keys[key]['scoring_version'])},{lit(choices)});"))
   summary=json.loads(sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select list_own_mock_results(p_attempt_id=>'{aid}');"))[0];detail=json.loads(sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select fetch_own_mock_attempt('{aid}');"))
   score=Decimal(str(result['raw_score']));expected=next((i+1 for i,v in enumerate(p['lower_bounds'])if score>=Decimal(str(v))),9)
-  check('new grade submit/result '+key,summary['grade_best']==summary['grade_worst']==expected and summary['grade_basis']['evidence_tier']==p['evidence_tier']and summary['actual_grade']is None and detail==result and detail['grade']is None and Decimal(str(summary['raw_score']))==score)
+  worst=next((i+1 for i,v in enumerate(p['upper_bounds'])if score>=Decimal(str(v))),9)
+  check('new grade submit/result '+key,summary['grade_best']==expected and summary['grade_worst']==worst and summary['grade_basis']['evidence_tier']==p['evidence_tier']and summary['actual_grade']is None and detail==result and detail['grade']is None and Decimal(str(summary['raw_score']))==score)
   if len(details)<2:details.append({'summary':summary,'detail':detail})
   original=json.loads(sql(f"select to_jsonb(s)from mock_exam_result_snapshots s where attempt_id='{aid}';"));source_before=sql(f"select to_jsonb(a)from mock_exam_attempts a where id='{aid}';")
   # Pure numeric boundary projection only. The artificial boundary scores never modify source attempts.
   samples={Decimal(0),Decimal(str(p['scope']['max_score']))}
-  for bound in p['lower_bounds']:
+  for bound in p['lower_bounds']+p['upper_bounds']:
    for delta in [Decimal('-.001'),Decimal(0),Decimal('.001')]:
     s=Decimal(str(bound))+delta
     if 0<=s<=p['scope']['max_score']:samples.add(s)
@@ -33,7 +34,7 @@ def extend(sql,uid,q,lit,check,a,b,papers,keypayload):
   for s in sorted(samples):statements.append(f"update mock_exam_result_snapshots set raw_score={s},grade_kind='unavailable',grade_best=null,grade_worst=null,grade_basis='{{}}'where attempt_id='{aid}';select preview_mock_grade('{aid}');")
   results=sql(''.join(statements)).splitlines();assert len(results)==len(samples)
   for s,value in zip(sorted(samples),results):
-   result=json.loads(value);expected=next((i+1 for i,v in enumerate(p['lower_bounds'])if s>=Decimal(str(v))),9);assert result['grade_best']==result['grade_worst']==expected and result['evidence_tier']==p['evidence_tier']
+   result=json.loads(value);expected=next((i+1 for i,v in enumerate(p['lower_bounds'])if s>=Decimal(str(v))),9);worst=next((i+1 for i,v in enumerate(p['upper_bounds'])if s>=Decimal(str(v))),9);assert result['grade_best']==expected and result['grade_worst']==worst and result['evidence_tier']==p['evidence_tier']
    parity.append({'key_id':key,'score':str(s),'key_version':p['key_version'],'question_count':p['question_count'],'scope':p['scope'],'expected':{k:result[k]for k in ['evidence_tier','grade_kind','grade_best','grade_worst','grade_count']}})
   sql(f"update mock_exam_result_snapshots set raw_score={original['raw_score']},grade_kind={q(original['grade_kind'])},grade_best={original['grade_best']or'null'},grade_worst={original['grade_worst']or'null'},grade_basis={lit(original['grade_basis'])} where attempt_id='{aid}';alter table mock_exam_result_snapshots enable trigger mock_result_snapshot_immutable;")
   check('all grade boundaries '+key,source_before==sql(f"select to_jsonb(a)from mock_exam_attempts a where id='{aid}';"))

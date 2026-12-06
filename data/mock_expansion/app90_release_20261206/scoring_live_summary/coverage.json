@@ -4,30 +4,30 @@
     "status": "PARTIAL",
     "total_exams": 45,
     "canonical_subject_units": 932,
-    "operational_ready_units": 613,
-    "remaining_units": 319,
-    "new_keys": 421,
-    "new_questions": 10195,
+    "operational_ready_units": 623,
+    "remaining_units": 309,
+    "new_keys": 431,
+    "new_questions": 10555,
     "new_by_grade": {
       "1": 65,
       "2": 152,
-      "3": 204
+      "3": 214
     },
     "new_grade_tiers": {
-      "C": 337,
+      "C": 347,
       "A": 84
     },
-    "new_integer_keys": 403,
+    "new_integer_keys": 413,
     "new_decimal_keys": 18,
-    "global_public_legacy": 846,
-    "global_public_v3": 864,
+    "global_public_legacy": 856,
+    "global_public_v3": 874,
     "grade_coverage_note": "Old ready units are not all revalidated grade policies. New exact key policies have live rollback submit/list checks; do not label all ready units grade-complete.",
     "app_deployment": false,
     "decimal_client": "Current installed QA flag OFF; decimal keys need separately authorized app release.",
     "remaining_reason_counts": {
       "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE": 3,
       "REGISTRY_MAPPING_MISSING": 291,
-      "ANSWER_TABLE_NOT_UNIQUE:0": 19,
+      "ANSWER_TABLE_NOT_UNIQUE:0": 9,
       "EXACT_REGISTRY_QUESTION_PDF_MISSING": 2,
       "EXACT_REGISTRY_ANSWER_PDF_MISSING": 4
     }
@@ -15346,11 +15346,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "f2568a08-13f9-508d-9360-0fa22c899173"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202507103:25454807",
@@ -15374,11 +15374,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "589ccb5c-1098-5ee8-a3c2-1568e7c2bed7"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202507103:25454809",
@@ -15402,11 +15402,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "35cb205f-00b3-5bd1-bd7a-f67f0bd90ca4"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202507103:25454810",
@@ -15430,11 +15430,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "1a55c407-2afa-521f-82bc-1b97a0d0dbae"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202507103:25454808",
@@ -15458,11 +15458,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "38b8d99a-5afa-5bfd-8857-3665ce22ba63"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202507103:25454811",
@@ -22972,11 +22972,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "0833ab90-91f0-5ed4-a9ae-c5900c447d4f"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202607083:27171685",
@@ -23000,11 +23000,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "03607bb5-95d2-58df-bb57-848a8cce4917"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202607083:27171688",
@@ -23028,11 +23028,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "fb542d46-698e-5fa4-9d1c-838b1c5e41be"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202607083:27171686",
@@ -23056,11 +23056,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "45c5c7ed-9442-525d-8aca-6a24aa764580"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202607083:27171687",
@@ -23084,11 +23084,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "ANSWER_TABLE_NOT_UNIQUE:0"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "8bfef687-81ee-5910-b44e-e29825ebe2d2"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202607083:27171689",

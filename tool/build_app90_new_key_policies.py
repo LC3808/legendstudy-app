@@ -18,7 +18,7 @@ TITLE_BY_CODE={"integrated_social":"통합사회","integrated_science":"통합�
 
 def main():
  global O
- parser=argparse.ArgumentParser();parser.add_argument("--input",type=Path,default=R/"data/mock_expansion/app90_answers_20261206/verified_publish_subset.json");parser.add_argument("--answer-package",type=Path,default=R/"supabase/candidates/app90_answers_20261206");parser.add_argument("--output",type=Path,default=O);parser.add_argument("--policy-file",type=Path,default=D/"verified_key_policy_payload.json");parser.add_argument('--exclude-baseline',type=Path);parser.add_argument('--reviewed-curves',type=Path);parser.add_argument('--external-curves',type=Path);args=parser.parse_args();O=args.output
+ parser=argparse.ArgumentParser();parser.add_argument("--input",type=Path,default=R/"data/mock_expansion/app90_answers_20261206/verified_publish_subset.json");parser.add_argument("--answer-package",type=Path,default=R/"supabase/candidates/app90_answers_20261206");parser.add_argument("--output",type=Path,default=O);parser.add_argument("--policy-file",type=Path,default=D/"verified_key_policy_payload.json");parser.add_argument('--exclude-baseline',type=Path);parser.add_argument('--reviewed-curves',type=Path);parser.add_argument('--external-curves',type=Path);parser.add_argument('--choice-curves',type=Path);args=parser.parse_args();O=args.output
  if args.reviewed_curves:
   for item in read(args.reviewed_curves)['rows']:
    assert item['status']=='VISUALLY_VERIFIED' and item['file'] not in REVIEWED
@@ -26,11 +26,18 @@ def main():
  O.mkdir(parents=True,exist_ok=True)
  src=args.input;papers=read(src)['papers'];keypayload=read(args.answer_package/'payload.json');keys={k['id']:k for k in keypayload['keys']}
  registry={e['id']:e for e in read(R/'data/mock_expansion/three_year_20261206/registry_snapshot.json')['exams']};absolute=read(R/'data/mock_expansion/grade_policy_20261206/policies.json')['policies'];math=read(R/'data/mock_expansion/three_year_20261206/reviewed_math_cutoffs.json')['rows'];korean=read(D/'verified_legendstudy_curves.json')['rows'];images=read(D/'image_table_audit.json')['tables'];external=read(D/'may_science_external_curves.json')['rows']+(read(args.external_curves)['rows'] if args.external_curves else []);assert len({c['exam_subject_id']for c in external})==len(external);policies=[];excluded=[];new_curves=[]
+ choice_curves=read(args.choice_curves)['rows'] if args.choice_curves else []
+ assert len({c['exam_subject_id'] for c in choice_curves})==len(choice_curves)
  for p in papers:
+  upper=None
   k=keys[p['answer_key_version_id']];e=registry[p['exam_id']];sub=next(s for s in e['subjects'] if s['id']==p['exam_subject_id']);assert (k['exam_subject_id'],k['content_item_id'],k['paper_variant'],k['question_count'],k['max_score'])==(sub['id'],e['id'],p['paper_variant'],p['question_count'],int(p['max_score']));assert sub['subject_id']==p['subject_id']
   scope=dict(exam_id=e['id'],exam_subject_id=sub['id'],subject_id=sub['subject_id'],execution_year=e['year'],exam_date=e['date'],grade_level=e['grade'],curriculum=e.get('curriculum_version'),paper_variant=k['paper_variant'],max_score=k['max_score'])
   aps=[a for a in absolute if a['exam_subject_id']==sub['id'] and a['minimum_scores'] is not None and a['paper_variant']==k['paper_variant']]
-  if aps:
+  if any(c['exam_subject_id']==sub['id'] for c in choice_curves):
+   c=next(c for c in choice_curves if c['exam_subject_id']==sub['id']);assert c['status']=='VISUALLY_VERIFIED' and c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant'] and c['max_score']==k['max_score']
+   assert hashlib.sha256((Path('/private/tmp/legendstudy-mock-evidence/cutoffs')/c['source']['file']).read_bytes()).hexdigest()==c['source']['sha256']
+   tier='C';bounds=c['lower_bounds'];upper=c['upper_bounds'];method=c['method_version'];source=c['source'];new_curves.append(c)
+  elif aps:
    assert len(aps)==1;ap=aps[0];assert ap['exam_id']==e['id'] and ap['subject_id']==sub['subject_id'] and ap['max_score']==k['max_score'] and ap['evidence_tier']=='A' and ap['evaluation_method']=='absolute'
    tier='A';bounds=ap['minimum_scores'][:-1];method=ap['method_version'];source=ap['source']|{'assessment_context':{key:v for key,v in ap.items() if key not in ('source','key_ids')}}
   elif any(c['exam_subject_id']==sub['id'] for c in external):
@@ -47,7 +54,9 @@ def main():
    if len(ts)!=1:excluded.append({'key_id':k['id'],'key_version':k['version'],'question_count':k['question_count'],'scope':scope,'exam_subject_id':sub['id'],'reason':'No fully reviewed exact-exam raw boundaries; official standard score cannot replace raw'});continue
    t=ts[0];bounds=REVIEWED[t['file']];assert hashlib.sha256((Path('/private/tmp/legendstudy-mock-evidence/cutoffs')/t['file']).read_bytes()).hexdigest()==t['sha256'];tier='C';method='legendstudy-exact-reviewed-raw-v1';source={'name':'LegendStudy 동일 시험 원점수 참고','url':t['url'],'sha256':t['sha256'],'post_url':t['post_url'],'file':t['file'],'original_publisher':'NOT_ATTRIBUTED_IN_SOURCE_TABLE','collection_path':'existing post → exact subject image → visually reviewed raw column','score_kind':'raw_estimate','ignored_columns':['표준점수','작년컷','백분위'],'reviewed_on':'2026-12-06'};new_curves.append({'exam_id':e['id'],'exam_subject_id':sub['id'],'subject_label':p['subject_label'],'lower_bounds':bounds,'upper_bounds':bounds,'max_score':k['max_score'],'grade_count':9,'evidence_tier':'C','source':source,'status':'VISUALLY_VERIFIED_CANDIDATE'})
   assert len(bounds)==8 and len(set(bounds))==8 and all(0<=b<=k['max_score']for b in bounds) and bounds==sorted(bounds,reverse=True)
-  policies.append(dict(id=str(uuid.uuid5(uuid.NAMESPACE_URL,'legendstudy-app90-new-key-policy:'+k['id']+':'+tier+':v1')),key_id=k['id'],key_version=k['version'],question_count=k['question_count'],scope=scope,evidence_tier=tier,version=1,grade_count=9,lower_bounds=bounds,upper_bounds=bounds,method_version=method,model_version=None,confidence=None,source=source,verified_at='2026-12-06T00:00:00Z'))
+  upper=bounds if upper is None else upper
+  assert len(upper)==8 and upper==sorted(upper,reverse=True) and len(set(upper))==8 and all(0<=lo<=hi<=k['max_score'] for lo,hi in zip(bounds,upper))
+  policies.append(dict(id=str(uuid.uuid5(uuid.NAMESPACE_URL,'legendstudy-app90-new-key-policy:'+k['id']+':'+tier+':v1')),key_id=k['id'],key_version=k['version'],question_count=k['question_count'],scope=scope,evidence_tier=tier,version=1,grade_count=9,lower_bounds=bounds,upper_bounds=upper,method_version=method,model_version=None,confidence=None,source=source,verified_at='2026-12-06T00:00:00Z'))
  assert len(policies)==len({p['key_id']for p in policies});assert len(policies)+len(excluded)==len(papers)
  if args.exclude_baseline:
   prior=read(args.exclude_baseline)['policies'];assert not {p['key_id']for p in prior}.intersection(p['key_id']for p in policies),'FOLLOWUP_OVERLAPS_BASELINE'

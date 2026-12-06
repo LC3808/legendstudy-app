@@ -27,9 +27,16 @@ def build(input_file=None, output=None, exclude_baseline=None):
    assert t['source']['sha256']==p['points_evidence']['sha256']
    assert all(a['number']==b['number'] and a['accepted_answers']==[b['answer']] and not a['all_credit'] and Decimal(a['points'])==Decimal(b['points']) for a,b in zip(p['questions'],t['questions']))
   e,s=occ[p['exam_subject_id']];assert e['id']==p['exam_id']and e['year']==p['year']and e['month']==p['month']and e['grade']==p['grade']and s['subject_id']==p['subject_id']and not s['keys']
-  assert p['paper_variant']=='공통' and p['exam_type']==e['type'] and p['exam_type'] in ('national_mock','evaluation_mock')
+  assert p['exam_type']==e['type'] and p['exam_type'] in ('national_mock','evaluation_mock')
+  variant=p['paper_variant']
+  if variant!='공통':
+   labels={'언어와 매체':'국어(언매)','화법과 작문':'국어(화작)','기하':'수학(기하)','미적분':'수학(미적)','확률과 통계':'수학(확통)'}
+   choice=p['current_ebs_table']['scope']['subject'];assert choice in labels and variant==choice+' · 공통' and s['label']==labels[choice] and p['grade']==3
+   parts=p['answer_evidence']['tables'];assert len(parts)==2 and all(x['two_readers'] and x['ebs_match'] for x in parts)
+   assert sorted(x['number'] for part in parts for x in part['questions'])==list(range(1,p['question_count']+1))
+
   if p['exam_subject_id']in old:assert p['answer_key_version_id']==old[p['exam_subject_id']]['answer_key_version_id']
-  else:assert p['answer_key_version_id']==str(uuid.uuid5(uuid.NAMESPACE_URL,'https://legendstudy.com/scoring/app90-answer-20261206/'+p['exam_subject_id']+':common:v1'))
+  else:assert p['answer_key_version_id']==str(uuid.uuid5(uuid.NAMESPACE_URL,'https://legendstudy.com/scoring/app90-answer-20261206/'+p['exam_subject_id']+':'+('common' if variant=='공통' else variant)+':v1'))
   qs=p['questions'];count=p['question_count'];maximum=Decimal(str(p['max_score']));assert len(qs)==count and [x['number']for x in qs]==list(range(1,count+1))and sum(Decimal(str(x['points']))for x in qs)==maximum
   fractional=any(Decimal(str(x['points']))%1 for x in qs);engine='mixed-v3-decimal'if fractional else'mixed-v2'
   for x in qs:
@@ -39,9 +46,9 @@ def build(input_file=None, output=None, exclude_baseline=None):
    questions.append(dict(answer_key_version_id=p['answer_key_version_id'],question_number=x['number'],answer_type=x['answer_type'],points=str(pts),accepted_answers=x['accepted_answers'],all_credit=x['all_credit'],question_id=uid(p['answer_key_version_id']+':q:'+str(x['number']))))
   a=p['answer_evidence'];b=p['points_evidence'];assert re.fullmatch('[a-f0-9]{64}',a['sha256'])and re.fullmatch('[a-f0-9]{64}',b['sha256'])
   # ZIP URL is pinned to ZIP hash; extracted-member PDF hash and page remain in input evidence.
-  key=dict(id=p['answer_key_version_id'],exam_subject_id=p['exam_subject_id'],content_item_id=p['exam_id'],paper_variant='공통',version=1,question_count=count,max_score=int(maximum),source_name='공식 시행기관 정답·해설 · APP90 검수',source_url=a['url'],source_digest=a.get('archive_sha256',a['sha256']),points_source_name='공식 문제 및 동일 시험 배점 근거 · APP90 검수',points_source_url=b['url'],points_source_digest=b['sha256'],scoring_version=engine,verification_status='READY');keys.append(key)
+  key=dict(id=p['answer_key_version_id'],exam_subject_id=p['exam_subject_id'],content_item_id=p['exam_id'],paper_variant=variant,version=1,question_count=count,max_score=int(maximum),source_name='공식 시행기관 정답·해설 · APP90 검수',source_url=a['url'],source_digest=a.get('archive_sha256',a['sha256']),points_source_name='공식 문제 및 동일 시험 배점 근거 · APP90 검수',points_source_url=b['url'],points_source_digest=b['sha256'],scoring_version=engine,verification_status='READY');keys.append(key)
   targets.append(dict(exam_subject_id=p['exam_subject_id'],exam_id=p['exam_id'],subject_id=p['subject_id'],year=p['year'],month=p['month'],grade=p['grade'],exam_type=p['exam_type']))
-  scopes.append(dict(key_id=key['id'],key_version=1,question_count=count,exam_subject_id=p['exam_subject_id'],exam_id=p['exam_id'],subject_id=p['subject_id'],paper_variant='공통',max_score=int(maximum),scoring_version=engine,year=p['year'],month=p['month'],grade=p['grade']))
+  scopes.append(dict(key_id=key['id'],key_version=1,question_count=count,exam_subject_id=p['exam_subject_id'],exam_id=p['exam_id'],subject_id=p['subject_id'],paper_variant=variant,max_score=int(maximum),scoring_version=engine,year=p['year'],month=p['month'],grade=p['grade']))
  O.mkdir(exist_ok=True);payload=dict(source_sha256=hashlib.sha256(raw).hexdigest(),targets=targets,keys=keys,questions=questions,key_scopes=scopes,grade_cutoffs_created=0,production_applied=False)
  (O/'payload.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
  relation="jsonb_to_recordset("+q(json.dumps(targets))+"::jsonb)as t(exam_subject_id uuid,exam_id uuid,subject_id uuid,year integer,month integer,grade integer,exam_type text)"
