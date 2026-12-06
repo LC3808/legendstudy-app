@@ -605,3 +605,12 @@ Owner 기존 정책의 A→B→C→검증된D→E 순서를 적용한다. 아래
 - 각 migration history 원문 MD5와 파일 일치19개. [최종 검사](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_release_20261206/scoring_live_summary/final_checks.json), [Native 실제 조회](https://github.com/LC3808/legendstudy-app/blob/88226aeb5dc46790363b1f79b7f8f90096ac746d/data/mock_expansion/app90_release_20261206/scoring_live_summary/native_metadata_query.json). 각 batch receipt의 적용 전/후·정확 SQL·runtime rollback을 보존했다. B/정답/정책/Registry의 비파괴 withdraw/resume은 기존 절차를 사용하며 원본 이력 삭제0. E15는 정책이 없으므로 정책 원복SQL 대상이 아니다.
 
 남은 일: **등급E15 근거 보완, 소수23개 별도 출시 연결, 확대 후 iOS/Android 실기기 QA**. 이전 배지·무료2·ACK 승인 범위는 그대로이며 이번에 지급·Provider·타운영배포0. 실제 원점수와 파생등급 분리, 기존 계정/성적·출처·이력 보존이라는 seven preservation review는 유지한다. 전체 사용자 성적 소급은 실행하지 않았다.
+
+
+### 2026-12-07 통합 출시 검증 진행
+
+Owner 최종 지시로 전체932 등급 분류를 운영 읽기 대조. 공식절대181/공식원점수0/외부예상733/자체추정0/근거부족18, 합계932. 가능914/932(98.07%)는 연결 분류이며 전체경계 E2E 완료 아님. 기존192에 미연결3개(2025년9월 고3 기하·미적분·확률과통계)가 추가 발견됐다. legacy published cutoff version0도 확인. 기존 신규15개만을 전체 잔여로 보지 않는다. 기존 성적 수정0.
+
+44ac6d44 전체Flutter2776PASS/9SKIP·전체Analyze PASS. 별도LS APP90 QA 동일Dart소스·MOCK_DECIMAL_SCORING=true로 iOS release 빌드/서명/12ProMax 설치 PASS. 운영앱배포0·스토어0·APP89보존. 원격실행은CoreDevice4000/XPC실패; Owner 직접 열기 요청, 실제선택/채점/저장/재실행은 NOT_TESTED. 기존 QA소스 일치와 bundle com.legendstudy.app.app90qa를 확인했다.
+
+배지 schema 운영미설치 재확인; 정책/활성화 승인 경계 유지. 남은18근거 및 기존192 경계검사, Android최종빌드/양OS검수, 배지G/H·무료2·ACK상태와 필요한 승인, 공식Store버전확인이 남아 통합출시 PARTIAL. 기존932정답자료는 재구축하지 않는다.
