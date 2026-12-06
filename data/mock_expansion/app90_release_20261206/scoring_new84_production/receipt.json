@@ -1,0 +1,48 @@
+{
+  "status": "PRODUCTION_APPLIED_VERIFIED",
+  "project_id": "stlhijzpjfgwwdgunlsd",
+  "verified_at": "2026-12-06T15:04:23.666792+00:00",
+  "migration": "supabase/migrations/20261206145954_app90_new_exams_verified_scoring_84.sql",
+  "migration_sha256": "32d709f8af29689f75aca257cbe311834d4b1aa0af19dd482e47ae5afcf48297",
+  "new_keys": 84,
+  "new_questions": 2115,
+  "new_grade_policies": 84,
+  "new_by_grade": {
+    "1": 6,
+    "2": 14,
+    "3": 64
+  },
+  "new_grade_tiers": {
+    "C": 67,
+    "A": 17
+  },
+  "registry_inserted": {
+    "source_posts": 2,
+    "content_items": 4,
+    "exams": 4,
+    "exam_subjects": 84,
+    "resources": 168
+  },
+  "integer_keys": 79,
+  "decimal_keys": 5,
+  "isolated_assertions_pass": 1302,
+  "production_rolled_back_cases": 336,
+  "preserved": [
+    "content_items",
+    "exam_subjects",
+    "exams",
+    "functions",
+    "mock_grade_policies",
+    "policies",
+    "resources",
+    "rls",
+    "rows",
+    "source_posts"
+  ],
+  "app_deployment": false,
+  "test_mutations_committed": 0,
+  "device_qa": "NOT_TESTED",
+  "live_JWT_login": "NOT_TESTED; authenticated role with existing QA subject, no credential use",
+  "provider_calls": 0,
+  "rollback": "Isolated withdrawal/resume PASS; production rollback not required/not executed"
+}

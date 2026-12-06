@@ -25,7 +25,7 @@ def main():
    REVIEWED[item['file']]=item['lower_bounds']
  O.mkdir(parents=True,exist_ok=True)
  src=args.input;papers=read(src)['papers'];keypayload=read(args.answer_package/'payload.json');keys={k['id']:k for k in keypayload['keys']}
- registry={e['id']:e for e in read(args.registry_snapshot)['exams']};absolute=read(args.absolute_policies)['policies'];math=read(R/'data/mock_expansion/three_year_20261206/reviewed_math_cutoffs.json')['rows'];korean=read(D/'verified_legendstudy_curves.json')['rows'];images=read(D/'image_table_audit.json')['tables'];external=read(D/'may_science_external_curves.json')['rows']+(read(args.external_curves)['rows'] if args.external_curves else []);assert len({c['exam_subject_id']for c in external})==len(external);policies=[];excluded=[];new_curves=[]
+ registry={e['id']:e for e in read(args.registry_snapshot)['exams']};absolute=read(args.absolute_policies)['policies'];math=read(R/'data/mock_expansion/three_year_20261206/reviewed_math_cutoffs.json')['rows'];korean=read(D/'verified_legendstudy_curves.json')['rows'];images=read(D/'image_table_audit.json')['tables'];external=read(D/'may_science_external_curves.json')['rows']+(read(args.external_curves)['rows'] if args.external_curves else []);assert len({(c['exam_subject_id'],c['paper_variant'])for c in external})==len(external);policies=[];excluded=[];new_curves=[]
  choice_curves=read(args.choice_curves)['rows'] if args.choice_curves else []
  assert len({(c['exam_subject_id'],c['paper_variant']) for c in choice_curves})==len(choice_curves)
  for p in papers:
@@ -40,14 +40,19 @@ def main():
   elif aps:
    assert len(aps)==1;ap=aps[0];assert ap['exam_id']==e['id'] and ap['subject_id']==sub['subject_id'] and ap['max_score']==k['max_score'] and ap['evidence_tier']=='A' and ap['evaluation_method']=='absolute'
    tier='A';bounds=ap['minimum_scores'][:-1];method=ap['method_version'];source=ap['source']|{'assessment_context':{key:v for key,v in ap.items() if key not in ('source','key_ids')}}
-  elif any(c['exam_subject_id']==sub['id'] for c in external):
-   c=next(c for c in external if c['exam_subject_id']==sub['id']);assert c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant'] and c['max_score']==k['max_score']
-   tier='C';bounds=c['lower_bounds'];method='jongro-exact-exam-raw-20261206';source=c['source'];new_curves.append(c|{'status':'PUBLISHER_EXACT_RAW_TABLE_VERIFIED_CANDIDATE'})
+  elif any(c['exam_subject_id']==sub['id'] and c['paper_variant']==k['paper_variant'] for c in external):
+   c=next(c for c in external if c['exam_subject_id']==sub['id'] and c['paper_variant']==k['paper_variant']);assert c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant'] and c['max_score']==k['max_score']
+   tier='C';bounds=c['lower_bounds'];method=c.get('method_version','jongro-exact-exam-raw-20261206');source=c['source']
+   if method!='jongro-exact-exam-raw-20261206':
+    assert method=='ebsi-exact-irecord-raw-v1' and c['status']=='TWO_PARSERS_COMPLETE_RAW'
+    assert source['ebs_exam_id']==p['canonical_identity'].split(':')[0] and c['canonical_identity']==p['canonical_identity'] and source['score_kind']=='raw_estimate'
+    assert hashlib.sha256(Path(source['file']).read_bytes()).hexdigest()==source['sha256']
+   new_curves.append(c|{'status':'PUBLISHER_EXACT_RAW_TABLE_VERIFIED_CANDIDATE'})
   elif p['subject_label']=='수학':
    m=next(m for m in math if m['exam_id']==e['id']);assert p['paper_variant']=='공통' and p['grade']in(1,2)
    tier='C';bounds=m['minimum_scores'][:-1];method='legendstudy-exact-reviewed-raw-v1';source={'name':m['source_name'],'url':m['image_url'],'sha256':m['source_digest'],'post_url':m['source_url'],'original_publisher':'NOT_ATTRIBUTED_IN_SOURCE_TABLE','score_kind':'raw_estimate','verified_on':m['verified_on']}
   elif p['subject_label']=='국어':
-   c=next(c for c in korean if c['exam_subject_id']==sub['id']);assert c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant']
+   c=next(c for c in korean if c['exam_subject_id']==sub['id'] and c['paper_variant']==k['paper_variant']);assert c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant']
    tier='C';bounds=c['lower_bounds'];method='legendstudy-exact-reviewed-raw-v1';source=c['source']|{'score_kind':'raw_estimate'}
   else:
    ts=[t for t in images if t['exam_id']==e['id'] and (t['title']==TITLE_BY_CODE.get(sub['code'],p['subject_label']) or (t['file']=='1705_10.png' and sub['code']=='economics') or (e['year']==2026 and e['month']==3 and e['grade']==1 and ((t['file']=='1704_3.png' and p['subject_label']=='통합사회') or (t['file']=='1704_4.png' and p['subject_label']=='통합과학')))) and t['file'] in REVIEWED]

@@ -1,0 +1,37 @@
+[
+  {
+    "date": "20250326",
+    "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+    "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+    "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+    "bytes": 139540
+  },
+  {
+    "date": "20251014",
+    "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+    "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+    "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+    "bytes": 134821
+  },
+  {
+    "date": "20260324",
+    "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+    "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+    "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+    "bytes": 134613
+  },
+  {
+    "date": "20260507",
+    "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+    "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+    "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+    "bytes": 138216
+  },
+  {
+    "date": "20261020",
+    "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+    "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+    "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+    "bytes": 138348
+  }
+]

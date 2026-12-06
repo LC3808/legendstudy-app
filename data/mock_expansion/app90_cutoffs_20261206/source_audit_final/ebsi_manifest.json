@@ -1,0 +1,1651 @@
+{
+  "rows": [
+    {
+      "ebs_exam_id": "202406043",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202406043&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/309f6d0a77af3533ceee.html",
+        "sha256": "0a006326ee3504489258b519f973ab9c40e99f88d5311060adbad3a0512f7b27"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202406043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2f49fbb1a8c1940bcbe5.html",
+            "sha256": "c62502673e7b08c25d4d138c3fba252466a9dd1ca7042cd8896f96d5cbae300f"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202406043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/9781052b504e6d3c9387.html",
+            "sha256": "b9591f43301762149dd3372e1cf0ff02cc55ec65686829e6d7757f7b013af99f"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202406043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/d2e3b47633b2eb4a5e29.html",
+            "sha256": "a073c3e0fdfe8bb28c9e13965ffccefa45390f8ef06450566115f793ed165552"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202406043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+            "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202406043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/61b89fea9d5e34ae9da7.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202409043",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202409043&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/b0eaf8aaffae4606cf0c.html",
+        "sha256": "157acfb116e0f28e5dffdb849a0bd2289d949e053b59054f8f193a0d31ac1e5c"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202409043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/398c121980004294ef05.html",
+            "sha256": "52fdd45cb2ef7cc731ae7c739ca422c9a2940a4ef5908e36978c26d971affdc7"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202409043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/e1d914b626f68957cd46.html",
+            "sha256": "a6df40f7fae7bebb0889a3a908e675488371aeddac9ae17ea76b0237b4ffa73e"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202409043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/0237de7c73d4d3dccad1.html",
+            "sha256": "d08bd5f7de34f9cd6fe30345757960f2cc6a2003e591d8e352c85b43dd28be8a"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202409043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+            "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202409043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/6c4f7282159e9d77f4e0.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202410153",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202410153&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/4bfdfeb5da92f3df14f5.html",
+        "sha256": "3f8af340ccdb570c11041b49137ef33d4f2830fd75e61fcadbd99d48be745de5"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202410153"
+            },
+            "file": "/private/tmp/ebs-exact-grades/bc2b19e92a64e0edd55e.html",
+            "sha256": "a11c1ec20ade5e88f96ee816bf2746d068c22720bfdce48d4a64f99e45129e5a"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202410153"
+            },
+            "file": "/private/tmp/ebs-exact-grades/d8b650936cc55ba67d0e.html",
+            "sha256": "0c44910472b06432f3dcdb6b61c19990ab8384d53fa6900692cf44105bd43578"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202410153"
+            },
+            "file": "/private/tmp/ebs-exact-grades/b1378d4562c1c2f53ac4.html",
+            "sha256": "a7a533cc374f21181e4410b490b972b0ff045457bdb97edf35ddd0be54eae6e6"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202410153"
+            },
+            "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+            "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,198",
+              "ord": "5",
+              "irecord": "202410153"
+            },
+            "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+            "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202411143",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202411143&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/c2c0f19f9ee081ea74b0.html",
+        "sha256": "d772c6588eb75d6eebfa21d490206b25f74eb5446235a1faf0df5754fc696bcf"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202411143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/ed161889222fa18be7f4.html",
+            "sha256": "98eb0261d92d1b9c2b3f4a584724b29321e59b5b7008015f4e7960b17fe20731"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202411143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/f80f9ab4a311cf63f2e5.html",
+            "sha256": "c7d7faaf5037341c3390ef477c475a9e1dff6645b05fcee0e6a8deaf111d5929"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202411143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2df4ccc33ab4b1f43e71.html",
+            "sha256": "92a8cb7800855c351c8c82f0ddef8c9164fc47ac6a0f77171ee891334883e55a"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202411143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+            "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202411143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/816f271280815c803a10.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202411152",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202411152&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/efcd45de9464cf5d2a88.html",
+        "sha256": "036c995ac5fc1638f0bcd83fbe5613f9d5d7bcd740e3f47faa012a57aeaf985d"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17022,50612,120013,140111",
+              "ord": "1",
+              "irecord": "202411152"
+            },
+            "file": "/private/tmp/ebs-exact-grades/40b036fda4c2f1919769.html",
+            "sha256": "038f8aec6b931f6b5baa5df7fa089c9ee6fd22cb3ee9bf185b8f10aa45f2ea1c"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17029,17037,17038,50613,50615,50616,50617,50618,140109",
+              "ord": "2",
+              "irecord": "202411152"
+            },
+            "file": "/private/tmp/ebs-exact-grades/9bdaf295e92954989087.html",
+            "sha256": "374669e191905b6e0a83db2ba55f5e0bf2d229efdd82f849727e55e273bd41b3"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17041,17042,17043,140113",
+              "ord": "3",
+              "irecord": "202411152"
+            },
+            "file": "/private/tmp/ebs-exact-grades/f2fc9197578c9c0bd52e.html",
+            "sha256": "112fc4a78c9a5f3e4768163a7d8a2a0fe6f9d4a1cc53699d1659baa6ace3c191"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17049,17054,17078,50620,50622,140110",
+              "ord": "4",
+              "irecord": "202411152"
+            },
+            "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+            "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+              "ord": "5",
+              "irecord": "202411152"
+            },
+            "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+            "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202503263",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202503263&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/694903cfa7cdf25a0ac4.html",
+        "sha256": "dae71c1162569dd546c42dac7176526ceaac603ae521846d60512083e4c68469"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202503263"
+            },
+            "file": "/private/tmp/ebs-exact-grades/d16f3534c04dd4ac88c9.html",
+            "sha256": "26e4c83ee5a402bea9bfaf332a653e5edc2f31e06d1f5f8243f1467cc6ac05b2"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202503263"
+            },
+            "file": "/private/tmp/ebs-exact-grades/3f98a86f3fefaeaac80a.html",
+            "sha256": "bb42e0a9365384dfd450e16717b034411bd052cc39af840a35da4617e9226220"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,156,158,140115",
+              "ord": "3",
+              "irecord": "202503263"
+            },
+            "file": "/private/tmp/ebs-exact-grades/b003a67ebff835c56d04.html",
+            "sha256": "f98dfe8665c713a093b423a7a9bea6d0161e438ded3a674ba88df91201558926"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202506043",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202506043&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/c0cc6f13970b5ed0523a.html",
+        "sha256": "8712f04544e7ac57b516e113f9836d582433640ef009dd0f18814030b80d979f"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202506043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/ff62d5dcbc586cdafd34.html",
+            "sha256": "b5782e93ad85bdb9384c9dd6b69fd617a4f4edd93eafe464ecff9de22b325232"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202506043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/24b37888ba62f3961adb.html",
+            "sha256": "8df0341a19aa1f17d94f259aea1ad5115022f70d2e70b20678bbcf9f79d52f58"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202506043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/49fc653cb132f29a7bb7.html",
+            "sha256": "060cbebf62be8c3c6a353074350fe0e9e0af03cc8142b57f67a4d36c324cbbd1"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202506043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+            "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202506043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2bc64d6d8386badc006c.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202509031",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202509031&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/d88f64452e0088ba3a6e.html",
+        "sha256": "a57a3af0c29409ad9eb234e8398113bcc1bb3c2833493bce971669ca8ef06644"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17012,17014,17020,110001",
+              "ord": "1",
+              "irecord": "202509031"
+            },
+            "file": "/private/tmp/ebs-exact-grades/e46d0b1d5128f4f956bc.html",
+            "sha256": "be0fd12e23e58c174fb71a4610fc484f8081d17d3daa780d48d6ba2fe42b895a"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140072",
+              "ord": "2",
+              "irecord": "202509031"
+            },
+            "file": "/private/tmp/ebs-exact-grades/93494c13a225405723a5.html",
+            "sha256": "12777896873c60e4df5f43a6a94057884d262ee33dc2a3d4560ff5a808e3f99b"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140073",
+              "ord": "3",
+              "irecord": "202509031"
+            },
+            "file": "/private/tmp/ebs-exact-grades/bcf4d21a18a1da45e09a.html",
+            "sha256": "d2d50f70552e7870f3e10153a59403c10ebc176819c24f8e9855be022d4dd49b"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202509033",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202509033&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/67195c7b6b0235dbb8cf.html",
+        "sha256": "8b9513e4ffb145852ec25fd7facd2eb93cb3f953c431e01c28d15cd39b146eec"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202509033"
+            },
+            "file": "/private/tmp/ebs-exact-grades/a6373f9f499bb0953f53.html",
+            "sha256": "434153e42134b1a0ad33eaafb5f628bf02783f9559fdc104d57e7dd6c1ee9d11"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202509033"
+            },
+            "file": "/private/tmp/ebs-exact-grades/1a9d897e1bf7738578d8.html",
+            "sha256": "9a44069f716accdce06d86e14653cbe46896fa0589da9cca443cd690da1ebbee"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202509033"
+            },
+            "file": "/private/tmp/ebs-exact-grades/f782bca4103baa5daa42.html",
+            "sha256": "d31e16c75449fd84e11b916f61227d2262179770737b9123a541b66d04c3da9e"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202509033"
+            },
+            "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+            "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202509033"
+            },
+            "file": "/private/tmp/ebs-exact-grades/713b7e7b562c9f99ec31.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202510143",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202510143&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/0d9a548b15ebc637be00.html",
+        "sha256": "60746b163d1114d618f634eacc8e7693480c873f16adb00e65f1d1300272f2b7"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202510143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/3531dd3d526c3863c193.html",
+            "sha256": "fa3b07807522add4c75c94e0c20e538e1552b19f615759f8de5a26e6ab748cf8"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202510143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/0e18a688ff4cb1fab019.html",
+            "sha256": "b646a2dcfa9ab77a6523619bd5c17babec10aa0a1af5d4d5bc9aa6fc2db8e81b"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202510143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2b8843bb001f49ffa316.html",
+            "sha256": "01f2d904fb8765d630aa5dd49e8928ba619a1b97eda61c34a2e37476172c3e4f"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202510143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+            "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,198",
+              "ord": "5",
+              "irecord": "202510143"
+            },
+            "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+            "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202511133",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202511133&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/d6be7196efcd04786cf0.html",
+        "sha256": "8b33622391158ce2967509358ef76d9fa043b6724cd4a1de309045f10b2b4ba0"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202511133"
+            },
+            "file": "/private/tmp/ebs-exact-grades/e3db98f6d018a6c0ad52.html",
+            "sha256": "c6e06245897df3f29723fcc26bcb48930278efa71ca3c1adb6b1ab86671ff7dd"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202511133"
+            },
+            "file": "/private/tmp/ebs-exact-grades/7f3074ef814f6dcad62b.html",
+            "sha256": "dbf6c4dedf475a816ad9901e33b0f8864f038ead6da8aef96e8908359fb3f1fd"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202511133"
+            },
+            "file": "/private/tmp/ebs-exact-grades/ae93d2576b3f317e11c8.html",
+            "sha256": "2dcbceacb44311d24d78c95612781498b5c0705e71fa02dd54725efbb9e0449c"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202511133"
+            },
+            "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+            "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202511133"
+            },
+            "file": "/private/tmp/ebs-exact-grades/fb78de9dd63d5b07b060.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202511142",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202511142&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/c481e1b2ef7b3f8227f9.html",
+        "sha256": "9bb5dd5158ee8f3d8725007efea8ddb19b8762cfc4e28cdd2ac3c9a2c0fc7de1"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17022,50612,120013,140111",
+              "ord": "1",
+              "irecord": "202511142"
+            },
+            "file": "/private/tmp/ebs-exact-grades/517083fcebc98262f7c2.html",
+            "sha256": "30f11b967f72219c28c996891b59f5f29232f983b4ab1b4362c1226e47638bb8"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17029,17037,17038,50613,50615,50616,50617,50618,140109",
+              "ord": "2",
+              "irecord": "202511142"
+            },
+            "file": "/private/tmp/ebs-exact-grades/525a43d19a425d0137a4.html",
+            "sha256": "228cad0b21ad157cafd9b1df178c5e80adb14ae86b29f1c4cea246f79fcc0ed9"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17041,17042,17043,140113",
+              "ord": "3",
+              "irecord": "202511142"
+            },
+            "file": "/private/tmp/ebs-exact-grades/9c4724c728fb6b5dd80e.html",
+            "sha256": "c3db348eeea8ff11c7157b942c40b1bbd49af88a46caf0693ca9eb9b73f4c11e"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17049,17054,17078,50620,50622,140110",
+              "ord": "4",
+              "irecord": "202511142"
+            },
+            "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+            "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+              "ord": "5",
+              "irecord": "202511142"
+            },
+            "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+            "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202603243",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202603243&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/f083b7b4ab13af52d2a0.html",
+        "sha256": "a1614eef66ff30309d7a8fa48ae707defdae7d96c5a61063136aa6437b79345a"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202603243"
+            },
+            "file": "/private/tmp/ebs-exact-grades/717ed7607e8f899acb4b.html",
+            "sha256": "b915372dff077991edd91d6f12a2e5a482fd78aba467ef0d31f7cedd1cc72409"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202603243"
+            },
+            "file": "/private/tmp/ebs-exact-grades/0d2945e272982be221f5.html",
+            "sha256": "4ff5563eb4bc36b2117a54c1e0be808f42278cf0a15c5b3d1645bf796b9a1bf7"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,156,158,140115",
+              "ord": "3",
+              "irecord": "202603243"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2fe0a7745450d6f6cac2.html",
+            "sha256": "c8857cc79304586e1096bf89b895259c4f86ee44030b30b8086c3c8f78b66dc4"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202605073",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202605073&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/3ad1afbf7d84bbb446ac.html",
+        "sha256": "f309da2d55bb4d1639a52c96a56eefdc8b6cd6d45c23c4cea8f409b709ae52d7"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202605073"
+            },
+            "file": "/private/tmp/ebs-exact-grades/7c1013a183d714c18797.html",
+            "sha256": "e045ea9ff3071db6987adc924d66925178dcc9f2dd1bedeecc40fb651e52f5d4"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202605073"
+            },
+            "file": "/private/tmp/ebs-exact-grades/f0300a1cd8329867f4f5.html",
+            "sha256": "736ceb54f612c6edf017ec7873595192a888b6cc0a39db4886f2fdc2d04a9070"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202605073"
+            },
+            "file": "/private/tmp/ebs-exact-grades/4b7dc84db5d93147e1be.html",
+            "sha256": "5e160c17b143ddafb1a01ceec9eb5bbc16c1c3e15345f2919733af662a1abae3"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202606043",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202606043&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/d3d54c8e9bd071933b58.html",
+        "sha256": "1f75c3c1d26b00f2e1957a0d981937a15f027344c364b7c817801412f3ca1256"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202606043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/5286435796e358497f24.html",
+            "sha256": "5ac847143e68e5550445e0dc304d539296f674598f026142af079aa3cc805d47"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202606043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/66c719091eadacd42211.html",
+            "sha256": "581ef0b9b4ec4441456e26ed2e146f6916ceaa164cf70e19ead71f4252bb4dac"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202606043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/9bf6be41762eef0380c1.html",
+            "sha256": "2d1e13c03be1f466156f4f3013626a46248bc4cae260d0e9ea3872d0d79b845d"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202606043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+            "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202606043"
+            },
+            "file": "/private/tmp/ebs-exact-grades/b7cba8c4b06bb5728d50.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202607083",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202607083&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/1fd88d52d82cd4bed860.html",
+        "sha256": "c9fb2afa6b968181e4f8d7bb618d08b4b2117db0f60fcc0bfcc4e8653eccc9ba"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202607083"
+            },
+            "file": "/private/tmp/ebs-exact-grades/4625f1773c8ddcaa3b72.html",
+            "sha256": "8bf40b810b9c7e503f3e71ca935132fa98d9de9e6c6a3af340dfeccd2cc6b874"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202607083"
+            },
+            "file": "/private/tmp/ebs-exact-grades/c7041d2dcacf2a270fce.html",
+            "sha256": "fc66c5089427b6305ac121eb07dfb79e18edca798f8f986a2c8f541a1ac1752a"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202607083"
+            },
+            "file": "/private/tmp/ebs-exact-grades/99e4efcac60debe01312.html",
+            "sha256": "848aee138cadb1b08952050f17eca60c0cf21c6f7dc08faac7922e52346e220a"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202609023",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202609023&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/f72001481b425b5e9344.html",
+        "sha256": "3addb9d1d524e9870e71ec104a329c06065dfe020fdfc53725cc35ff07821ce4"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202609023"
+            },
+            "file": "/private/tmp/ebs-exact-grades/8346db9e16314cedf70d.html",
+            "sha256": "a78da70e51ba33e07bbca081c77c0bcf6fc0c4e1449e61540c4edc11cb02c34e"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202609023"
+            },
+            "file": "/private/tmp/ebs-exact-grades/72724ce83c855de1f4be.html",
+            "sha256": "e5d150ce56efde51d6d2ae9ddea843cbb3e5bd8d0d2f62cff43b631b217d4e58"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202609023"
+            },
+            "file": "/private/tmp/ebs-exact-grades/c6968a90eeab784ecc19.html",
+            "sha256": "7c2559d263ca31d8661f3d6bd98fb37ed342b83d725d6a8349b7a3947105b1d0"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202609023"
+            },
+            "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+            "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202609023"
+            },
+            "file": "/private/tmp/ebs-exact-grades/c39bb282a5bd980f4267.html",
+            "sha256": "aa58b36f774dcdf3aee88d00063d1d8780682a337594b7560a47ec496cd1d5ef"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202610201",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202610201&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/0d9cb2f59a8ddb9529a0.html",
+        "sha256": "5e6749d12d47f67d2e02964fb0af4bf36622e0159ac316b6e53a92f50bd171d4"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17012,17014,17020,110001",
+              "ord": "1",
+              "irecord": "202610201"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2e073937925e0ab1de0d.html",
+            "sha256": "df338e4efa16f4ac267b88e0717e6b269a13a24f82a1a5935d7b75449b155259"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140072",
+              "ord": "2",
+              "irecord": "202610201"
+            },
+            "file": "/private/tmp/ebs-exact-grades/7d6151316d7440c87960.html",
+            "sha256": "41ad40062753fb9ef9d0098d114c86ef79f607e5a4ea3b610f039b71fcc9cc60"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140073",
+              "ord": "3",
+              "irecord": "202610201"
+            },
+            "file": "/private/tmp/ebs-exact-grades/d9a0c839477833d3d579.html",
+            "sha256": "80f8c768e127fe59befe835d247c392c1c763dd773dc15e1c59ae17fae980d1f"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202610202",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202610202&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/d30d8e571eb90f836139.html",
+        "sha256": "78919866b4e203ccd805dcb2bb8bf892254e478e09e856f45c6d57d8ee0fd7b3"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17022,50612,120013,140111",
+              "ord": "1",
+              "irecord": "202610202"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2443d5c317192a0b5734.html",
+            "sha256": "ba6a3fbbc997f257f050fee03b0a63a0aecd1ecbed653517012c5945cfc1d4bd"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140220",
+              "ord": "2",
+              "irecord": "202610202"
+            },
+            "file": "/private/tmp/ebs-exact-grades/9905a65e44694b9bb0f3.html",
+            "sha256": "568e3a6d972eb7a76bb8103fef366b58441aeff03bcf456b018281ffa23324da"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140221",
+              "ord": "3",
+              "irecord": "202610202"
+            },
+            "file": "/private/tmp/ebs-exact-grades/a784620ed914910a162c.html",
+            "sha256": "72bf2776d40d9da8d53aba2004d68eb37924b38f2137f0560a23b2db514dcec1"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "140110",
+              "ord": "4",
+              "irecord": "202610202"
+            },
+            "file": "/private/tmp/ebs-exact-grades/eacc843d916d1b285bf0.html",
+            "sha256": "a572be624d9149fec1df87a12dcd090f62b4f503b6f35ac05d639098d2c15120"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+              "ord": "5",
+              "irecord": "202610202"
+            },
+            "file": "/private/tmp/ebs-exact-grades/b68618ddf04fc2f1fe63.html",
+            "sha256": "f217c1f458a407275765880ce5de8ccf6515666643b769b12121e2f8d42f0f67"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202610203",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202610203&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/d24e397a4a1177ab467d.html",
+        "sha256": "6e871b8eb604b7ac88f8cd08f4e673644c15e76194a7ecf49d3597b5ab73cea4"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202610203"
+            },
+            "file": "/private/tmp/ebs-exact-grades/26f1e4435fa03061458d.html",
+            "sha256": "c143c7fc3944d0eda541aaa0135bb2fdd9878bb737f30f2f82d29883dad197fc"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202610203"
+            },
+            "file": "/private/tmp/ebs-exact-grades/b2361c7be059e92a9eab.html",
+            "sha256": "e84b5f63efc5e77d3bbdf591d5b5222a46d10850edcf10b85078baed81ef0d0c"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202610203"
+            },
+            "file": "/private/tmp/ebs-exact-grades/0aff8f8c04a8fd79a3e2.html",
+            "sha256": "5ca5a4129c0666c96503459432bca419e7c8ea421b1ad8fe98c0343b88eba4fe"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202610203"
+            },
+            "file": "/private/tmp/ebs-exact-grades/03856bd390b7fe315a77.html",
+            "sha256": "98c61a943b46c57eb79f1d97d43f0c8149ca50a407bc62c5e44f0c202833669a"
+          },
+          "confirmed": true
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,198",
+              "ord": "5",
+              "irecord": "202610203"
+            },
+            "file": "/private/tmp/ebs-exact-grades/841bf7d06552894e0aa2.html",
+            "sha256": "218ef5e5972fd87b8c0cbda8116f4bdf305448e46b6ca3352ec2ba5486c324a2"
+          },
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "ebs_exam_id": "202611193",
+      "index_source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCut.ajax?irecord=202611193&confYn=N",
+        "method": "GET",
+        "parameters": null,
+        "file": "/private/tmp/ebs-exact-grades/83f8c0e7021024de63c0.html",
+        "sha256": "528e537773d8677b7fc1a65bb9b1bced40e061604d9c0c1726fb63ad26855ccb"
+      },
+      "tabs": [
+        {
+          "ord": "1",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "63004,80003,140117,140119",
+              "ord": "1",
+              "irecord": "202611193"
+            },
+            "file": "/private/tmp/ebs-exact-grades/0a74ba49d8d1f82b3612.html",
+            "sha256": "f16138e243883f6afc676289c602cb66e5f9439ce27b27244a590d9d0bc6c5c9"
+          },
+          "confirmed": false
+        },
+        {
+          "ord": "2",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+              "ord": "2",
+              "irecord": "202611193"
+            },
+            "file": "/private/tmp/ebs-exact-grades/2a8f3c36cdcc2777e9b5.html",
+            "sha256": "e389b4a15487a72f6d85ca3813b2c7326586e6689687f7ee1d2a23361d2e621a"
+          },
+          "confirmed": false
+        },
+        {
+          "ord": "3",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "154,155,156,157,158,159,140115,140116",
+              "ord": "3",
+              "irecord": "202611193"
+            },
+            "file": "/private/tmp/ebs-exact-grades/8a28c905e35089d80433.html",
+            "sha256": "1aabd240e4490dfae306c988d76331951eeac49d379b7b1abca0efe6ad3df26f"
+          },
+          "confirmed": false
+        },
+        {
+          "ord": "4",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "174,182,187,60005,60007,140122",
+              "ord": "4",
+              "irecord": "202611193"
+            },
+            "file": "/private/tmp/ebs-exact-grades/846f27b2cd957d37161f.html",
+            "sha256": "fe9256bd03216e3e353ad8a52b9b28e39bf2eec59963e145e9cacf4804a2e3b1"
+          },
+          "confirmed": false
+        },
+        {
+          "ord": "5",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+            "method": "POST",
+            "parameters": {
+              "subjectId": "191,192,193,194,195,196,197,198,60009",
+              "ord": "5",
+              "irecord": "202611193"
+            },
+            "file": "/private/tmp/ebs-exact-grades/245a25f30de5a11485b2.html",
+            "sha256": "aabb92420026e3adc77b344fb0be3d1c6fcbc74fdd501854ef6733cb5549b7f6"
+          },
+          "confirmed": false
+        }
+      ]
+    }
+  ]
+}

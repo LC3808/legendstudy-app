@@ -1,0 +1,13 @@
+{
+  "flutter_related_tests": 89,
+  "flutter_analyze": "PASS: three scoped files",
+  "isolated_assertions_cumulative": 11668,
+  "negative_E_manifest_cases": 4,
+  "production_rolled_back_submit_cases": 2960,
+  "frozen86_answer_sql_files_unchanged": 6,
+  "frozen86_policy_sql_files_unchanged": 4,
+  "live_scoring_migration_files_exact": 19,
+  "app_deployment": false,
+  "device_expansion_qa": "NOT_TESTED",
+  "entire_flutter_suite_this_data_followup": "NOT_TESTED; earlier2761PASS9SKIP not rerun"
+}

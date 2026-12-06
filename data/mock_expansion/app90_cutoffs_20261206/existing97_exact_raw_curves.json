@@ -1,0 +1,4132 @@
+{
+  "rows": [
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "c82085a7-b2e0-5456-91b1-4fe24843e7d5",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        29.0,
+        24.0,
+        18.0,
+        13.0,
+        10.0,
+        8.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375023",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+        "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "2b7f1160-5307-51fa-9fec-f17f22028a28",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        40.0,
+        35.0,
+        29.0,
+        24.0,
+        17.0,
+        12.0,
+        10.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375024",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+        "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "c13d0d19-eebd-54d0-a16b-8821eeefa1c6",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        44.0,
+        37.0,
+        31.0,
+        24.0,
+        16.0,
+        11.0,
+        9.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375025",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+        "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "1b0aacb6-0700-5e7e-b095-e66500d111c6",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        36.0,
+        33.0,
+        29.0,
+        23.0,
+        15.0,
+        11.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375027",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+        "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "edb68274-c6bb-5b3f-a894-c5a0a74e534c",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        42.0,
+        35.0,
+        31.0,
+        24.0,
+        14.0,
+        12.0,
+        8.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375028",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+        "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "b59903ba-e72b-592d-8585-e46d1285321a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375029",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "독일어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "b41eda87-452a-5439-8d5f-4b031269417a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375030",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "프랑스어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "83d12d6b-2b4f-5ccb-8349-0f441cb71ddf",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375031",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "스페인어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "f23037d7-f816-516a-b499-18d8da65def8",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375032",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "중국어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "b97adc6d-4516-5904-b3c1-a6b84c4173e5",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375033",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "일본어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "440599d4-bd1a-50f4-9003-aca9004d89ba",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375034",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "러시아어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "2480156d-20d8-5a71-ad98-5103b764ab63",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411152:24375035",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202411152"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1985e8531c117b48f78c.html",
+        "sha256": "b4b96f6c43c26b858b6a0978e4aeba6888f641127a98baf7c0cc04343349f232",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411152",
+        "subject": "한문Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "exam_subject_id": "bffcdbc6-6956-50b7-b0fa-d32dc1cc3076",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        47.0,
+        45.0,
+        41.0,
+        34.0,
+        28.0,
+        22.0,
+        15.0,
+        11.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411143:24517800",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202411143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+        "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411143",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "exam_subject_id": "a1fb27e8-b202-51f3-abde-5bd6efc3cd20",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        46.0,
+        43.0,
+        40.0,
+        32.0,
+        22.0,
+        15.0,
+        10.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411143:24517801",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202411143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+        "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411143",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "exam_subject_id": "d89e5be3-ce52-5173-84ea-28d49edc40e0",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        41.0,
+        33.0,
+        26.0,
+        18.0,
+        12.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411143:24517802",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202411143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+        "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411143",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "exam_subject_id": "f0ac32ef-f75b-5aa5-a4fa-72c799fb0706",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        48.0,
+        41.0,
+        33.0,
+        29.0,
+        17.0,
+        7.0,
+        0.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411143:24517803",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202411143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+        "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411143",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "exam_subject_id": "a723cf97-6907-529c-8d8d-c2d8c5f21050",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        46.0,
+        43.0,
+        32.0,
+        23.0,
+        16.0,
+        12.0,
+        8.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411143:24517804",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202411143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+        "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411143",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+      "exam_subject_id": "2114edb5-2211-53f7-955f-fc47995c6639",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        41.0,
+        35.0,
+        26.0,
+        20.0,
+        15.0,
+        10.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202411143:24517805",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202411143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/e3eb98686be80623c155.html",
+        "sha256": "50a9618ab7f274291f8ac4f7cbbc9b924a5a96014e68902ad9cebf8383bf45c8",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202411143",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "1c13dcff-6ccd-55df-9061-ea748880d7c4",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        37.0,
+        31.0,
+        21.0,
+        15.0,
+        11.0,
+        9.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374961",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+        "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "b95a3e22-646e-53e3-8725-6b0bcc56a931",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        48.0,
+        45.0,
+        39.0,
+        27.0,
+        12.0,
+        9.0,
+        8.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374962",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+        "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "c9748633-73f5-5a08-a8ce-7f80bf6ccea3",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        47.0,
+        42.0,
+        33.0,
+        23.0,
+        14.0,
+        10.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374963",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+        "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "7777ec2f-5bd8-5589-9d5a-513d4fb08e5a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        47.0,
+        44.0,
+        33.0,
+        24.0,
+        15.0,
+        13.0,
+        10.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374965",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+        "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "30ad231f-4eae-5d9b-a239-43079e4b2e98",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        47.0,
+        44.0,
+        37.0,
+        25.0,
+        13.0,
+        10.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374966",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+        "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "8cbf1049-4342-5cde-ad4f-a195193a0d9d",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374967",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "독일어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "f868c230-fbac-5f85-95d4-2829917c05ae",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374968",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "프랑스어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "f20cc742-39de-5a0e-a072-caa3ee5e53b9",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374969",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "스페인어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "f3f11736-0476-5ec3-8dda-0cc9abefb9e7",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374970",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "중국어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "0693e939-4721-534d-8940-1a913e03ba80",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374971",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "일본어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "a3be5f1f-a78b-54a4-a4fd-f7c2875b0e58",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374972",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "러시아어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "4b626710-18e8-56b4-b42e-bbb0b3d0603f",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202410153:24374973",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202410153"
+        },
+        "file": "/private/tmp/ebs-exact-grades/6f54266d55a23f945e80.html",
+        "sha256": "54fcb1cdabdd6e0bb8e56207c4cbad173719976bdcfb318cc03dde3b1ce66039",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202410153",
+        "subject": "한문Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "exam_subject_id": "e2e250b2-c159-587a-8bf5-899d488fa10a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        42.0,
+        33.0,
+        22.0,
+        15.0,
+        12.0,
+        9.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202409043:24271047",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202409043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+        "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202409043",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "exam_subject_id": "c9c74593-3013-5060-805d-7987fcf9ea2f",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        41.0,
+        36.0,
+        28.0,
+        22.0,
+        16.0,
+        12.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202409043:24271049",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202409043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+        "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202409043",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "exam_subject_id": "a391b760-14bf-5717-ad82-bee86e161727",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        46.0,
+        39.0,
+        29.0,
+        23.0,
+        16.0,
+        10.0,
+        7.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202409043:24271051",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202409043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+        "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202409043",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "exam_subject_id": "28fe6ab0-8f60-59bc-9819-07d34800300a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        40.0,
+        32.0,
+        27.0,
+        22.0,
+        15.0,
+        11.0,
+        9.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202409043:24271052",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202409043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+        "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202409043",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "exam_subject_id": "e6a5d326-2ea8-5f8c-b3d8-513fb9cd4897",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        30.0,
+        25.0,
+        17.0,
+        13.0,
+        12.0,
+        10.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202406043:23971734",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202406043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+        "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202406043",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "exam_subject_id": "bb3d8d60-849d-561b-a6e9-3c6e87ac1147",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        39.0,
+        31.0,
+        21.0,
+        13.0,
+        11.0,
+        7.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202406043:23971735",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202406043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+        "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202406043",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "exam_subject_id": "d9bf2144-f034-5895-ac2c-b1f1ae300a85",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        37.0,
+        27.0,
+        19.0,
+        15.0,
+        12.0,
+        10.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202406043:23971736",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202406043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+        "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202406043",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "exam_subject_id": "362b406d-57b3-5f04-9b5e-007b6c7771ca",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        41.0,
+        33.0,
+        24.0,
+        18.0,
+        13.0,
+        10.0,
+        7.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202406043:23971737",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202406043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+        "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202406043",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "exam_subject_id": "2084001e-c9c9-5eef-86f1-f01e66d31dfe",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        35.0,
+        24.0,
+        19.0,
+        16.0,
+        14.0,
+        10.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202406043:23971738",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202406043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+        "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202406043",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+      "exam_subject_id": "be8687b3-2667-5333-b44e-a1a57ddf2f05",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        40.0,
+        34.0,
+        27.0,
+        20.0,
+        15.0,
+        11.0,
+        6.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202406043:23971739",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202406043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c1ac67d10738cfd6d525.html",
+        "sha256": "8d7e97bb9c066283b89448971c98e27053966f910da2519658e514afd2a3f4a7",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202406043",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "adb01b34-437c-5f49-9589-acff985082c2",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        32.0,
+        26.0,
+        21.0,
+        15.0,
+        12.0,
+        10.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927603",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+        "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "a73d1f25-5fa5-567a-9cef-c516c8e898e3",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        37.0,
+        32.0,
+        26.0,
+        22.0,
+        16.0,
+        13.0,
+        10.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927604",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+        "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "51f506c2-c524-5f0b-94a5-3078b46ea712",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        40.0,
+        33.0,
+        28.0,
+        22.0,
+        16.0,
+        12.0,
+        9.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927605",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+        "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "7025ec13-7813-5ce9-a3a2-1dbe046adb8b",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        35.0,
+        30.0,
+        25.0,
+        18.0,
+        13.0,
+        12.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927606",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+        "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "f19c472f-b875-5fda-a92c-b8dafa342024",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        34.0,
+        30.0,
+        27.0,
+        21.0,
+        14.0,
+        9.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927607",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+        "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "2a3e67ef-83ad-5c3e-84b1-6f2667e1a373",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        44.0,
+        41.0,
+        34.0,
+        29.0,
+        22.0,
+        16.0,
+        12.0,
+        8.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927608",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17049,17054,17078,50620,50622,140110",
+          "ord": "4",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/d2f9b91646ce215b3272.html",
+        "sha256": "9631c17d88dd7e64ebcf33b8f7502a8827b05e1315c665357d506aa07503f8b9",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "7bd7608c-fe17-5bd4-b845-043c0dc7720e",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927609",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "독일어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "7247d18f-c1e6-5c0f-bfaf-97ed2e53f309",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927610",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "프랑스어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "b0799518-aab8-52b8-9557-cd98f4f3586f",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927611",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "스페인어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "bd434908-8695-53df-9309-f53a3093f0f5",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927612",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "중국어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "3bdec7dc-1d55-52e9-baee-b704c859c980",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927613",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "일본어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "2f4434e0-e070-5739-89a8-8d9e2387618a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927614",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "러시아어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "b992cca0-6dba-5c42-aab1-7b682f8d9662",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511142:25927615",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "17058,17059,17060,17061,17062,17063,17065",
+          "ord": "5",
+          "irecord": "202511142"
+        },
+        "file": "/private/tmp/ebs-exact-grades/f0ad3d5c074ea102ada6.html",
+        "sha256": "4b6d4b75b7d596deca3a9d7b5d122319cc890ee4503b7da82bdd319863562eff",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511142",
+        "subject": "한문Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "exam_subject_id": "dbb1e1e2-1c2c-5830-9d9d-150d7be4ee82",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        42.0,
+        34.0,
+        27.0,
+        21.0,
+        15.0,
+        12.0,
+        9.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511133:26111872",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202511133"
+        },
+        "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+        "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511133",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "exam_subject_id": "9ad24fef-aed1-5f3e-acb5-501e42e94d6b",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        46.0,
+        43.0,
+        38.0,
+        30.0,
+        20.0,
+        13.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511133:26111873",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202511133"
+        },
+        "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+        "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511133",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "exam_subject_id": "8e4196e6-2b25-5ece-9aa4-4fc283eb63d0",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        46.0,
+        41.0,
+        28.0,
+        18.0,
+        13.0,
+        10.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511133:26111874",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202511133"
+        },
+        "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+        "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511133",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "exam_subject_id": "64b5f8d2-d66c-54e7-90f2-45d996778841",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        47.0,
+        39.0,
+        25.0,
+        19.0,
+        13.0,
+        11.0,
+        8.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511133:26111876",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202511133"
+        },
+        "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+        "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511133",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "exam_subject_id": "87c96fa6-cbe1-5580-b705-22e0405fa596",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        48.0,
+        44.0,
+        36.0,
+        28.0,
+        22.0,
+        17.0,
+        13.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202511133:26111877",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202511133"
+        },
+        "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+        "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202511133",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "06206be5-8ed4-5fd2-a8f1-040d0cfa6a68",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        43.0,
+        35.0,
+        26.0,
+        16.0,
+        11.0,
+        8.0,
+        6.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927552",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+        "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "9a0c4dac-9c08-53b7-8a4f-264b31e6bc3a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        48.0,
+        45.0,
+        40.0,
+        32.0,
+        19.0,
+        12.0,
+        9.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927553",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+        "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "6f009683-56ef-589d-b487-6d438505b67e",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        47.0,
+        42.0,
+        30.0,
+        18.0,
+        11.0,
+        8.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927554",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+        "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "c156d67e-31bb-5983-a856-909e77df4e2e",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        29.0,
+        26.0,
+        21.0,
+        13.0,
+        11.0,
+        9.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927555",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+        "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "fcb2c445-9f9c-5377-94ec-ecc5aaac3b4e",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        39.0,
+        29.0,
+        22.0,
+        15.0,
+        11.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927556",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+        "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "0dad1567-a809-5c2c-bd19-468dd178b528",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        44.0,
+        39.0,
+        34.0,
+        27.0,
+        19.0,
+        12.0,
+        10.0,
+        7.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927557",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/00600c109e0b236ade82.html",
+        "sha256": "f24875949a9e1cb9e01a1d01c65f650d05838fa5a06546830e7b82311e34e48f",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "2f676900-6a42-5310-900e-ee8c50701d2c",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927558",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "독일어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "da719e46-0fd6-5f1c-849b-af8bb6ba4f83",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927559",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "프랑스어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "729d094d-3fce-5b2d-b1aa-c7be45ffb416",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927560",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "스페인어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "68a88302-b862-59e4-9bbb-d5f701038ee4",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927561",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "중국어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "5869e51a-c227-599c-b1a5-b4ec5a6ca616",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927562",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "일본어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "0d532c3f-7383-52c5-b264-19aa7bc55dd0",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927563",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "러시아어Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "1d320739-8f74-58d0-8dec-58aff7c80ed5",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        35.0,
+        30.0,
+        25.0,
+        20.0,
+        15.0,
+        10.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202510143:25927564",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "191,192,193,194,195,196,198",
+          "ord": "5",
+          "irecord": "202510143"
+        },
+        "file": "/private/tmp/ebs-exact-grades/7d227a70043a4156c83d.html",
+        "sha256": "40dd52f98afece432d3148b14de6da527e099160311ab7872228902d2997a8db",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202510143",
+        "subject": "한문Ⅰ",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "exam_subject_id": "5292256e-08ae-549c-b1c1-7c7dd9084c25",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        40.0,
+        33.0,
+        20.0,
+        14.0,
+        12.0,
+        10.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202509033:25764302",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202509033"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+        "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202509033",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "exam_subject_id": "45905ed6-6576-5822-a9ab-8a0df3262d3e",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        32.0,
+        19.0,
+        13.0,
+        10.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202509033:25764303",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202509033"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+        "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202509033",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "exam_subject_id": "c423ab90-ba54-591b-83bb-4a74ccec83d5",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        46.0,
+        42.0,
+        34.0,
+        24.0,
+        16.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202509033:25764304",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202509033"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+        "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202509033",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "exam_subject_id": "a8aa699f-5d91-52ea-b829-bb604e8bbae3",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        36.0,
+        34.0,
+        20.0,
+        15.0,
+        10.0,
+        8.0,
+        5.0,
+        2.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202509033:25764305",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202509033"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+        "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202509033",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "exam_subject_id": "6832d881-5549-5cfa-9d25-d7532eb99145",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        46.0,
+        38.0,
+        30.0,
+        24.0,
+        16.0,
+        13.0,
+        9.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202509033:25764306",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202509033"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+        "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202509033",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+      "exam_subject_id": "9d6c2dde-ef67-5141-bd6c-bf565c59b708",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        41.0,
+        31.0,
+        24.0,
+        18.0,
+        13.0,
+        10.0,
+        7.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202509033:25764307",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202509033"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1e184920c876238b240b.html",
+        "sha256": "6636a3351e4b523b223b60a5b6eb519d40bf60937c1d5204bb88406457933908",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202509033",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "exam_subject_id": "76198776-318b-5bf3-8320-f9866c17956b",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        38.0,
+        30.0,
+        21.0,
+        15.0,
+        13.0,
+        10.0,
+        7.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202506043:25299075",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202506043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+        "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202506043",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "exam_subject_id": "b8efc184-3039-5b88-a06d-46276ca767de",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        32.0,
+        22.0,
+        14.0,
+        10.0,
+        9.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202506043:25299076",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202506043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+        "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202506043",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "exam_subject_id": "6717d9b4-a704-5971-b193-79ff309e782d",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        39.0,
+        26.0,
+        20.0,
+        15.0,
+        12.0,
+        8.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202506043:25299077",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202506043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+        "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202506043",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "exam_subject_id": "e40dc9fd-a8e3-5e88-9e0b-74b389364186",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        31.0,
+        25.0,
+        18.0,
+        13.0,
+        8.0,
+        7.0,
+        5.0,
+        3.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202506043:25299078",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202506043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+        "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202506043",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "exam_subject_id": "dd460e26-8a6a-5fd6-aa54-cf8467c99a0e",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        41.0,
+        33.0,
+        27.0,
+        21.0,
+        15.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202506043:25299079",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202506043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+        "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202506043",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+      "exam_subject_id": "37565e0f-c2fd-5e8e-8837-8b3a1ffd37da",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        37.0,
+        31.0,
+        24.0,
+        18.0,
+        13.0,
+        9.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202506043:25299080",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202506043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/1018ca68b2853872845b.html",
+        "sha256": "6fbe413a7783246281e3df8eacfd9a07ec7a6c07d3444e9790aea3334f1b647b",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202506043",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "exam_subject_id": "26b112cc-d6ba-59ee-a429-73a77c1a1361",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        50.0,
+        45.0,
+        38.0,
+        24.0,
+        12.0,
+        9.0,
+        6.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202609023:27504495",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202609023"
+        },
+        "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+        "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202609023",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "exam_subject_id": "8b32997f-fe98-5052-a6f3-a5cdc9dd3864",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        46.0,
+        41.0,
+        31.0,
+        21.0,
+        15.0,
+        10.0,
+        9.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202609023:27504496",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202609023"
+        },
+        "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+        "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202609023",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "exam_subject_id": "a37c9810-355a-5892-92b0-a0e5e5777bf8",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        39.0,
+        34.0,
+        23.0,
+        22.0,
+        15.0,
+        10.0,
+        9.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202609023:27504497",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202609023"
+        },
+        "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+        "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202609023",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "exam_subject_id": "42fe894f-cccf-52a6-8db6-92f0d9f48e1d",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        44.0,
+        36.0,
+        28.0,
+        22.0,
+        15.0,
+        9.0,
+        6.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202609023:27504498",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202609023"
+        },
+        "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+        "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202609023",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "exam_subject_id": "c2ce1188-db35-5613-9036-072ba0945f12",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        44.0,
+        37.0,
+        30.0,
+        23.0,
+        15.0,
+        9.0,
+        8.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202609023:27504499",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202609023"
+        },
+        "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+        "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202609023",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "8cf6f213-b176-5c95-a07b-1742cf557361",
+      "subject_id": "d7665f30-741c-5a97-9530-99085fcfc85f",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        45.0,
+        40.0,
+        31.0,
+        22.0,
+        15.0,
+        11.0,
+        9.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202607083:27171694",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+          "ord": "2",
+          "irecord": "202607083"
+        },
+        "file": "/private/tmp/ebs-exact-grades/c7041d2dcacf2a270fce.html",
+        "sha256": "fc66c5089427b6305ac121eb07dfb79e18edca798f8f986a2c8f541a1ac1752a",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202607083",
+        "subject": "세계지리",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "66c5449c-2e81-5c5b-816e-8d3271163db5",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        33.0,
+        26.0,
+        19.0,
+        15.0,
+        12.0,
+        9.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202606043:27037342",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202606043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+        "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202606043",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "69da13ee-2963-5c5b-b0f8-02038eb6b57d",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        42.0,
+        36.0,
+        27.0,
+        18.0,
+        11.0,
+        10.0,
+        7.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202606043:27037343",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202606043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+        "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202606043",
+        "subject": "공업 일반",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "3fb841a8-f474-53ae-bcca-6ee2aba02b7a",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        43.0,
+        33.0,
+        20.0,
+        15.0,
+        12.0,
+        9.0,
+        8.0,
+        4.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202606043:27037344",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202606043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+        "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202606043",
+        "subject": "상업 경제",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "6223d6e3-2efb-57a1-bc05-9d3400e0c871",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        44.0,
+        31.0,
+        23.0,
+        16.0,
+        14.0,
+        9.0,
+        8.0,
+        2.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202606043:27037345",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202606043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+        "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202606043",
+        "subject": "수산·해운 산업 기초",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "255bce8f-1e09-544f-8faa-5ad05d7fe92c",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        43.0,
+        35.0,
+        29.0,
+        23.0,
+        15.0,
+        12.0,
+        8.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202606043:27037346",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202606043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+        "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202606043",
+        "subject": "인간 발달",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+      "exam_subject_id": "c0c78ddb-2524-507c-84b6-8885c8e6342b",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        34.0,
+        27.0,
+        21.0,
+        17.0,
+        13.0,
+        11.0,
+        8.0,
+        6.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202606043:27037347",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202606043"
+        },
+        "file": "/private/tmp/ebs-exact-grades/92cf3036525be0c2cec0.html",
+        "sha256": "cdea317f8dfeacbe040aaa79a23dff054ecb1eb705d86156d49b70c1f5d8d5d5",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202606043",
+        "subject": "성공적인 직업 생활",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    },
+    {
+      "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+      "exam_subject_id": "e538f676-8ff4-50bc-879e-b0813e56ac6b",
+      "subject_id": null,
+      "paper_variant": "공통",
+      "max_score": 50,
+      "lower_bounds": [
+        42.0,
+        33.0,
+        21.0,
+        14.0,
+        11.0,
+        10.0,
+        7.0,
+        5.0
+      ],
+      "method_version": "ebsi-exact-irecord-raw-v1",
+      "status": "TWO_PARSERS_COMPLETE_RAW",
+      "canonical_identity": "202609023:27504494",
+      "source": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+        "method": "POST",
+        "parameters": {
+          "subjectId": "174,182,187,60005,60007,140122",
+          "ord": "4",
+          "irecord": "202609023"
+        },
+        "file": "/private/tmp/ebs-exact-grades/08b1dcd51fdbe84c7901.html",
+        "sha256": "4e1302d9201d0104b28ba2838b405adf5d2b448beb92e99d1df24ab9e43394da",
+        "name": "EBSi 동일 시험 원점수 등급컷",
+        "publisher": "EBSi",
+        "ebs_exam_id": "202609023",
+        "subject": "농업 기초 기술",
+        "score_kind": "raw_estimate",
+        "ebs_confirmed_flag": true,
+        "ignored_columns": [
+          "작년컷",
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Exact irecord + exact subject column; BeautifulSoup and independent HTMLParser agree; all1-8 numeric unique descending; no blank interpolation."
+      }
+    }
+  ]
+}

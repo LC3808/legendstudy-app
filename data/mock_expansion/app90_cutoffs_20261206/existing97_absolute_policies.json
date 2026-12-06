@@ -1,0 +1,71 @@
+{
+  "policies": [
+    {
+      "policy_id": "SEN-2025-09-G1-한국사-v1",
+      "version": 1,
+      "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
+      "exam_subject_id": "1c5d0ebd-9e0d-5401-8676-208d82390a52",
+      "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+      "paper_variant": "공통",
+      "execution_year": 2025,
+      "academic_year": 2025,
+      "month": 9,
+      "grade_level": 1,
+      "curriculum": null,
+      "curriculum_verification": "Grade system verified from exact exam results; curriculum edition not inferred from grade/year.",
+      "exam_date": null,
+      "exam_date_verification": "Official statistics identify year/month, not execution day.",
+      "exam_type": "national_mock",
+      "subject_label": "한국사",
+      "max_score": 50,
+      "evaluation_method": "absolute",
+      "grade_count": 9,
+      "minimum_scores": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5,
+        0
+      ],
+      "official_standard_score_thresholds": null,
+      "score_basis": "raw",
+      "source": {
+        "publisher": "서울특별시교육청",
+        "url": "https://www.sen.go.kr/component/file/ND_fileDownload.do?q_fileSn=2212427&q_fileId=07d3dabf-31b1-4858-867f-c51c272f4907",
+        "archive_sha256": "c75bb04ee1de8da7f846c03b54b5df03a519bc3cab1849281e7fe458731a2533",
+        "original_entry": "인천광역시교육청 진로진학직업교육과_3.2025학년도 9월 고1 전국연합학력평가 통계자료.xls",
+        "sha256": "67bd5632ca21765e40ac6020412dfad8ef241317e726de4948063e57a9937cb0",
+        "sheet": "영역별등급구분점수",
+        "declarations": [
+          " - 국어,수학, 사회탐구, 과학탐구: 표준점수에 의한 등급구분점수",
+          " - 영어,한국사: 원점수에 의한 등급구분점수"
+        ],
+        "published_at": null,
+        "grade_rows_1based": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ]
+      },
+      "evidence_tier": "A",
+      "method_version": "official_same_exam_statistics_v1",
+      "published_at": null,
+      "grade_kind": "confirmed",
+      "verification_status": "VERIFIED_EXACT_EXAM_EXISTING_OFFICIAL_RAW_TABLE",
+      "production_applied": false,
+      "key_ids": [
+        "8d3c8072-b173-535f-98a4-8701fa3786fd"
+      ]
+    }
+  ]
+}

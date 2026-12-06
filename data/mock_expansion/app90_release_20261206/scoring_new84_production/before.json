@@ -1,0 +1,1906 @@
+{
+  "checked_at": "2026-12-06T15:01:59.94528+00:00",
+  "content_items": {
+    "count": 484,
+    "digest": "224997768fcc2126a801bf6063eb462f"
+  },
+  "exam_subjects": {
+    "count": 5272,
+    "digest": "30b0b4730b73bbd81ffb5817845e90c0"
+  },
+  "exams": {
+    "count": 298,
+    "digest": "ccbb5851ed0183ccb5331ec311447ddd"
+  },
+  "functions": {
+    "account_benefit_candidates(integer)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "e216b076cfcb4d72559ba544c71af2a1"
+    },
+    "account_benefit_claim(uuid,jsonb)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "28d435421c39957e5546c9e99ee3764f"
+    },
+    "account_benefit_record_existing(uuid,jsonb)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "ea43387884500270cc8c91665be12d6b"
+    },
+    "account_deletion_advance(uuid,uuid,text)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "f6d2edcb74e30fdc5d57cb15a3b52492"
+    },
+    "account_deletion_bind(uuid,jsonb,text,text)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "2ad022cbe5ea8b66f2f0113ce055d5d1"
+    },
+    "account_deletion_cancel()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "53541d2a86ef8ac031c30e54088e5bc1"
+    },
+    "account_deletion_capture_result(uuid,text)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "632c735f0146ddd22dc234311e6f6414"
+    },
+    "account_deletion_claim(integer)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "fc9efe1d56ffb465ce68ced6895d8c45"
+    },
+    "account_deletion_finish(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "fabac3b3b9985e9954f485a07963ef8f"
+    },
+    "account_deletion_health()": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "35267fd266106bd5c626e6064f884ae9"
+    },
+    "account_deletion_maintenance()": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "96376c836684260664b356325698c7b5"
+    },
+    "account_deletion_notification_ack(uuid)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "1ad4b8b75e09962770107b96c62871a8"
+    },
+    "account_deletion_notifications(integer)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "ec59befb802d9fff30caee85ab73d3c1"
+    },
+    "account_deletion_personal(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "18e9e1ffdeec61a8c08e2c4f45185776"
+    },
+    "account_deletion_postconditions(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "9e32294563771ca065a8edff5725a52f"
+    },
+    "account_deletion_provider_result(uuid,uuid,boolean)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "0c4ad22ae7001f06c082cf8709bfce44"
+    },
+    "account_deletion_request()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "4b3872022982544fb8cf0db8d8c067e0"
+    },
+    "account_deletion_restore_manifest()": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "6c5c370c74e76777e9b22d7cf4ed8c85"
+    },
+    "account_deletion_retry(uuid,uuid,text)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "5f1f09278500fbc9455aa13d8d4a9762"
+    },
+    "account_deletion_status()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b9b93a3ad63495974a64c6cd0e9d94b0"
+    },
+    "account_deletion_unbound(integer)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "ee73ecbff93c75b7c18528561f837a9b"
+    },
+    "account_identity_blocked(jsonb)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "42c5052f5cb9e1aaab6fd3af1787646e"
+    },
+    "account_ops_record(text,text,integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "6fbb815adf4c23f63fef6a6938cbd602"
+    },
+    "account_private.activation_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "a7ee951fb65e2cb196abec5d681d6330"
+    },
+    "account_private.allowed(uuid)": {
+      "acl": "{postgres=X/postgres,essay_executor=X/postgres}",
+      "definition_md5": "5bb28e0026f17746239e4369a772a5ce"
+    },
+    "account_private.caller_write_gate()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ecde625ba483333bce0fc0e537547e77"
+    },
+    "account_private.detach_finance(uuid)": {
+      "acl": "{account_erasure_executor=X/account_erasure_executor,postgres=X/account_erasure_executor}",
+      "definition_md5": "394e71f7eb55f593d4b754c436150022"
+    },
+    "account_private.enabled()": {
+      "acl": "{postgres=X/postgres,essay_executor=X/postgres}",
+      "definition_md5": "1c03946e278438c47838876f4f4c4ef1"
+    },
+    "account_private.fenced(uuid,uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "99f3ae7302118166193feb888a505d8a"
+    },
+    "account_private.finance_privacy_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "1fde098316cbb8039a4d75796c623228"
+    },
+    "account_private.guard_request()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ec2b8f8ffcb86b30a001265563b0d16d"
+    },
+    "account_private.lock_subject(uuid)": {
+      "acl": "{postgres=X/postgres,essay_executor=X/postgres}",
+      "definition_md5": "e48a7203c22b570c80e65ed51a7d20c9"
+    },
+    "account_private.personal_write_gate()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "657945f59ed98429a189ac47d46c1a0d"
+    },
+    "account_provider_material(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "616409cb8c85126cf001c589c30defde"
+    },
+    "account_reauth_attest(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "c099fbbb0c628dedc2e76c61f9daccb8"
+    },
+    "account_service_allowed()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "4bc4e4ef8067186bbfb20e6460070cd7"
+    },
+    "account_store_apple_revocation(uuid,text,text)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres,service_role=X/postgres}",
+      "definition_md5": "9d90f729e9a90f28d447694ad7bc114a"
+    },
+    "admin_account_state(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ae688157b00e6fb3e52565ae48d5c30d"
+    },
+    "admin_admission_outcomes(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "2a5dd7b5a9fadbaeb63cfb0a2b48c73e"
+    },
+    "admin_admission_schedule_save(uuid,integer,uuid,jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "140c93a464e4f50b059e6d15589aa981"
+    },
+    "admin_admission_schedules()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "daac7c8f6b2a383c9bfdff797d7f8de8"
+    },
+    "admin_admissions_analytics(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "4806730c461321715806f8b9317ff7fe"
+    },
+    "admin_applications_list(integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "7ff011d6e2cac7a8e81467a7b3c11e60"
+    },
+    "admin_count(text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "634f373facfb8724a7ea9192eac02c3d"
+    },
+    "admin_credit_grant_expiring(uuid,text,integer,text,text,date,text,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "964339cb252831bc021c7dd4eaae2ce5"
+    },
+    "admin_credit_member_list(text,integer,integer,text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ae8398af35bd59befa5d8b0f9403a09b"
+    },
+    "admin_credit_operation_info(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b0c855d794fc0a2abc64399ac5a12637"
+    },
+    "admin_credit_recover(uuid,uuid,integer,text,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b1f4e4618f5ce81b09f529cdac5af224"
+    },
+    "admin_credit_report(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b64250474651ad29b3ec7959fa093f4b"
+    },
+    "admin_credit_snapshot(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "0704946d9d378da925478c39be741795"
+    },
+    "admin_dashboard()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "1fd6396c72605ef36b7f6b1746514b24"
+    },
+    "admin_dashboard_study(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "2a74d4b3612953760d4ae73403cb3f96"
+    },
+    "admin_essay_feedback(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "8b911e983bff137ac51e418cbfc9d12c"
+    },
+    "admin_essay_feedback_result(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "99e4ab315497f4ee8bc4a66e8523ab80"
+    },
+    "admin_essay_feedback_update(uuid,text,text,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "dee8d40461be526971b0cece4a0db56b"
+    },
+    "admin_essay_operations(integer,text,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "7984b71bc248dd487326146413e6664a"
+    },
+    "admin_essay_operations(timestamp with time zone,timestamp with time zone,jsonb,integer,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "3c5616e0e2bb9a734538c960a57f12d0"
+    },
+    "admin_exam_learning(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b592d7baaec386070473520c40e6896b"
+    },
+    "admin_inquiry_detail(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "a7790215660222f5f9f93677223beb9b"
+    },
+    "admin_inquiry_list(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "1c8775e28e6d511e6d1dd6bf77a8d3a4"
+    },
+    "admin_inquiry_reply(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "50c863dd6cc87881cfbf97ccf7467d9d"
+    },
+    "admin_inquiry_set_status(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "e19bfc5f3a2f4d5ff0a352cd9e22f354"
+    },
+    "admin_invite_growth(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "3c7ce8019d438635f4aefeaaace3b2a2"
+    },
+    "admin_lab_dashboard_summary(timestamp with time zone,timestamp with time zone,text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "106662e35875f931e641b417b5bdc212"
+    },
+    "admin_lab_manage_run(uuid,text,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d8292b35fd49688f562a9bf5c90dd77e"
+    },
+    "admin_lab_operation_stats(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "0366cf286b54b59ce0415c2d326db8f7"
+    },
+    "admin_lab_recover_run(uuid,uuid,text,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d50e209bbb9e6fddbe1cf0c4e8650521"
+    },
+    "admin_lab_recovery_operations(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "03bcd5d2563f2f07defc5dfc428ffbe6"
+    },
+    "admin_lab_run_capabilities(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "0b405804182b44684361fad93a189199"
+    },
+    "admin_lab_run_detail(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "33aa5c508c30b50b6d9fd98e78e55f2d"
+    },
+    "admin_lab_run_recovery(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "9daee87f76720be353eb0afe8e97d398"
+    },
+    "admin_lab_runs(uuid,uuid,uuid,text,text,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "1f97d688e1dc842f14ccb0df8f247bda"
+    },
+    "admin_lab_runs_filtered(uuid,uuid,uuid,text,text,integer,text,timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d7ca0f89ea416d237e21ca1afa3fd1f3"
+    },
+    "admin_lab_runs_visible(uuid,uuid,uuid,text,text,integer,text,timestamp with time zone,timestamp with time zone,text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ec5456b6209c0650b2ff33633d6e2d0e"
+    },
+    "admin_lab_set_run_hidden(uuid,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "cd00866070df6466121023d8e922cd8b"
+    },
+    "admin_learning_analytics(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "1fd12f054b54f89a08ae096c5520d077"
+    },
+    "admin_learning_rankings_page(timestamp with time zone,timestamp with time zone,text,integer,integer,text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "da979989a5538504f78d462c1d88969e"
+    },
+    "admin_learning_summary(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "43a9ba9a6e9efc1af321d9a3711b127f"
+    },
+    "admin_manual_credit_grant(uuid,text,integer,text,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "f9d760b2f810c57aa18d7097e5e7f5b3"
+    },
+    "admin_material_sync_request()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "0234c122a61681f9f636f4b5e4554baa"
+    },
+    "admin_material_sync_status()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "01027a2fa0eba1a47091eff3e7c76552"
+    },
+    "admin_math_operations(integer,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "bdbf76eba8f1c0404d494e38d85bbd33"
+    },
+    "admin_member_composition(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "998f5cd89e5def740c50bbfa88e84e73"
+    },
+    "admin_member_credit(uuid,integer,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b6032a54e3d176b553fa29ffa2a81aef"
+    },
+    "admin_member_detail(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "1216b0c49466f9a8338439faf90297a9"
+    },
+    "admin_member_list(text,integer,integer,text,text,text,integer,text,text,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d7817d9029d37b9954267d715eee3c09"
+    },
+    "admin_member_recent_activity(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b670167018e24c2df8969d84cc1349db"
+    },
+    "admin_member_search(text,integer,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "6f88cd6c299a3f65d747e1c0555b966c"
+    },
+    "admin_member_university_activity(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "c88291131fa66b65d4d4a575f6b1376c"
+    },
+    "admin_mobile_purchase_report(timestamp with time zone,timestamp with time zone,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "10bd75665f8734a1a59dd92fa1735d97"
+    },
+    "admin_operations_summary()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d01ae61c8337baa4503dd54af74632bb"
+    },
+    "admin_operator()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "5f3367e86e09801ba438438d2fbb5c89"
+    },
+    "admin_payment_orders(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ec5fc997a57eac200b33b0c82299f000"
+    },
+    "admin_release_report(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "6e76c13ba17c6134f03f3ad41862d610"
+    },
+    "admin_student360(uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "7bbaeb2ac65c3282705b35450083f1a8"
+    },
+    "admin_study_by_school(timestamp with time zone,timestamp with time zone,text,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "19b5a38b4ae9562a07f0f67e7897c7c9"
+    },
+    "admin_support_metrics()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "3f44afa898612c243104633432d6d8e5"
+    },
+    "admin_withdrawal_detail(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "54a6f5a3de78da97f9815ce249844e9f"
+    },
+    "admin_withdrawal_list(text,text,text,integer,integer,jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "f440020ca6610eb287282be8d2d9c027"
+    },
+    "analytics_admin_check()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "5c541ec849f4b0ef171db2f28de223a7"
+    },
+    "analytics_api_cost(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "344cda406e752c35f4fd0c6dcd9e6556"
+    },
+    "analytics_free_credit(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "e957a661bc6ebf76b8c56d45405e671c"
+    },
+    "analytics_funnel(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "cc1b576148fb72cd477a0cd044e5a0fa"
+    },
+    "analytics_kpi_overview(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "01e2db1031a90671ffdb268588cc9d2a"
+    },
+    "analytics_reliability(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "959e46ce2bc0c2817c1dd85aa612e52e"
+    },
+    "analytics_revenue(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "128b5ae4f729808b72a9fb89355bcb1d"
+    },
+    "analytics_university_usage(timestamp with time zone,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "e2fdbdab05239bb8dd0166866b06ddc8"
+    },
+    "capture_mock_grade_derivation()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "2f0f542745e6279e89efe38ad243d012"
+    },
+    "capture_mock_grade_policy_event()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "d9d2244a7b04a2811f279a6d26403578"
+    },
+    "capture_mock_result(uuid,text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "23f2da87f100c52c1e95f59627bce629"
+    },
+    "capture_mock_result_trigger()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "5e3864a9c5978e76574e215ed7a28d55"
+    },
+    "claim_feedback_notifications(integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "00d541b6dcb6df0aecbdeb3f62d91d15"
+    },
+    "claim_inquiry_notifications(integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "f113f16e5526f9d83e29f095164d35b4"
+    },
+    "claim_support_notifications(integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "b12abc2cf039748945c1d0a5ff3a9d54"
+    },
+    "complete_feedback_notification(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "ed3f8c663f46d9dcd15b832eec9e0348"
+    },
+    "complete_inquiry_notification(uuid,uuid,boolean,text)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "70cc62ee5f48f3850e112d8a4e959bd0"
+    },
+    "consume_resource_resolver_quota(uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "583645b8d785fd11fdf0526801aabbc8"
+    },
+    "credit_summary()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "07b273f5d16b6167e9f2a976ab9b0fb4"
+    },
+    "enqueue_feedback_notification()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "a0926d790cfe7d01a435758ed8934d02"
+    },
+    "essay_admin_grant(uuid,integer,text,uuid,text,timestamp with time zone)": {
+      "acl": "{essay_executor=X/essay_executor,essay_finance=X/essay_executor}",
+      "definition_md5": "74d25935dc0f81d98ffaca7cb85724d2"
+    },
+    "essay_beta_daily_claim()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "6eb583ecf72be97f14118afcc2a21d1a"
+    },
+    "essay_beta_daily_claim_v2()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d42554948c9ef2a483ea5466fbd3a6f7"
+    },
+    "essay_beta_daily_status_v2()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "7595725d8816064d0c9eaf533679de8d"
+    },
+    "essay_beta_notice_ack(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ac8338cd5db69a6bba393ccb455c2cc5"
+    },
+    "essay_billing_history_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "367d2b0957d708ffd408890e55ab33b3"
+    },
+    "essay_browse_catalog(text)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "00331d6e407080fe8023460212526e0b"
+    },
+    "essay_claim(uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor,essay_worker=X/essay_executor}",
+      "definition_md5": "c5d2fd6cb290841d3e38e40c85eb399a"
+    },
+    "essay_claim_signup_credit()": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "9e6634e02768178541e20c4b13fecbe7"
+    },
+    "essay_credit_account_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "1466dc181f4100782035c4c7934344f9"
+    },
+    "essay_erase(uuid)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "7e9f0a1996431f1c010ffec20ad81d02"
+    },
+    "essay_evaluation_status(uuid)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "720cb7eadec1f1b1014ca2f9c4def1d9"
+    },
+    "essay_exam_checkpoint(uuid,uuid,uuid,text,text,uuid,jsonb)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "c3bfd5bac836e575beedec18579177f8"
+    },
+    "essay_exam_claim(uuid,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "c464c30ec66964791641febe4e89eea6"
+    },
+    "essay_exam_dispatch_guard(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "930f4cb10efcaffc63d8d74754ec7122"
+    },
+    "essay_exam_finish(uuid,uuid,uuid,jsonb,boolean)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "b2ff3dce059d8a5d6b3652094c6a757a"
+    },
+    "essay_exam_history(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "7c66d90ac4ff913315f44acb6cae1a92"
+    },
+    "essay_exam_history_before_task16g(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ec48b8fce62a762b1ea98e5b138efc5c"
+    },
+    "essay_exam_math_context(uuid,uuid,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "dda597377d4c16fef087b945af64e57f"
+    },
+    "essay_exam_observation(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "27e9f3568ec4a2ee85f8d6686d0acd50"
+    },
+    "essay_exam_preflight(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "dc996ba7263c3fef9cd402fd08709ae9"
+    },
+    "essay_exam_private.assign_cycle()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "c59b9d226ef97acb738728223558931f"
+    },
+    "essay_exam_private.confirmed_answers(uuid,uuid,uuid,jsonb)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "fff4cc704d1ac91250f5ced15b5ef133"
+    },
+    "essay_exam_private.erase_account_runs()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "85fdccfc1f37f9e62fbc97334e2e03b9"
+    },
+    "essay_exam_private.finish(uuid,jsonb,boolean)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "d97e32341f90484d1d3523265172d6a3"
+    },
+    "essay_exam_private.guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ab3a934a0ef0eace656067e19c347d8e"
+    },
+    "essay_exam_private.reserve(uuid,uuid,uuid,jsonb,uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "1260c9d22d3261f84fc4d6247c33707b"
+    },
+    "essay_exam_private.runtime_policy(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "a676584bac85d94ad64ff360aeb201d9"
+    },
+    "essay_exam_question_result(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "2129b0cf5abe0eda950c94b4803f8064"
+    },
+    "essay_exam_quote(uuid,uuid,uuid[],uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "d29c78f391a3da8297729c32b4e971de"
+    },
+    "essay_exam_quote_source(uuid,uuid,uuid[],uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "3ca33b461ce84a0d24ea9efd48ea0c4b"
+    },
+    "essay_exam_recovery_context(uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "e4f9235128e394e397bcff8c998a20af"
+    },
+    "essay_exam_recovery_finish(uuid,text,jsonb,jsonb)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "568ae269482e4689892614bee73afa11"
+    },
+    "essay_exam_recovery_quality_ready()": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "5c4700d3e9147693e4401e279b140a41"
+    },
+    "essay_exam_request_status(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "458f392d7a893c2cf8ba6d33461777a4"
+    },
+    "essay_exam_retry(uuid,uuid,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "b505a07b40ff3bbb9490705adf426164"
+    },
+    "essay_exam_session_checkpoint(uuid,uuid,uuid,text,text,uuid,jsonb)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "f91ff6befbf0e476fbf0b2e374630a52"
+    },
+    "essay_exam_session_claim(uuid,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "a24b1173fbe782846526d228c7b00a64"
+    },
+    "essay_exam_session_ready()": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "a9ae855eaca37f1162513ea3b34f1680"
+    },
+    "essay_exam_session_status(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "9682ead7a6c3ca1faf000f09ea0f1333"
+    },
+    "essay_exam_submit(uuid,uuid,uuid,jsonb,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "71ecb950e4298bd2bc511a57366b6b4c"
+    },
+    "essay_exam_submit_cycle(uuid,uuid,uuid,jsonb,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "c2c2c32d65d54571542400078f9aa928"
+    },
+    "essay_exam_submit_source(uuid,uuid,uuid,jsonb,uuid,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "61321ed3207bd00dd57d9ff564f24c5e"
+    },
+    "essay_feedback_mine(integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "8206f6e114e4a7c9501a3def670b31e7"
+    },
+    "essay_feedback_submit(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "486474ecde199a5b0a7ea5175de54641"
+    },
+    "essay_finalize_failure(uuid,uuid,uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor,essay_worker=X/essay_executor}",
+      "definition_md5": "1b8c08e315725e62c909df242c5f2768"
+    },
+    "essay_finalize_success(uuid,uuid,uuid,jsonb,uuid)": {
+      "acl": "{essay_executor=X/essay_executor,essay_worker=X/essay_executor}",
+      "definition_md5": "51f31da5c692113c00f05a75133a5b3a"
+    },
+    "essay_material_detail(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "2c0ceac23329dae8e5c839c8a99a2ef9"
+    },
+    "essay_material_documents()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "6e185297581d6d3bc91a014f91ea4c92"
+    },
+    "essay_material_list()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "d951276faa80d2566aa106391c0bfca0"
+    },
+    "essay_material_register(text,text,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "854e84f68e3d46ff9c8872146512e9df"
+    },
+    "essay_material_runtime_package(uuid,text)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "ccf30a6441346d6d203f35b7052e0433"
+    },
+    "essay_material_save(uuid,integer,jsonb,text,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "48cd3c07da1ce3fdcc810be9348c23b9"
+    },
+    "essay_math_coaching(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b34e78bd96e1397999760e705cbd94fa"
+    },
+    "essay_open_session(uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "724c4a8a6e8228e4996441ef4c274fed"
+    },
+    "essay_private.admin_relation_ready(text,text[])": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "7be5aca69810f012e563d2abd74d8459"
+    },
+    "essay_private.clock()": {
+      "acl": "{essay_executor=X/essay_executor,postgres=X/essay_executor}",
+      "definition_md5": "6ba208957796c86031be7f150988ee24"
+    },
+    "essay_private.credit_display_action(text,text,integer)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "925c49c23de0dddc7550257aefc64b9b"
+    },
+    "essay_private.credit_display_grant(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "e68d6755ad564e6b779d429a6044547a"
+    },
+    "essay_private.credit_display_kind(text,text,boolean)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "5a6c456f6890ce33794ff260a6e3c925"
+    },
+    "essay_private.credit_post_grant(uuid,integer,text,text,text,text,timestamp with time zone)": {
+      "acl": "{essay_executor=X/essay_executor,postgres=X/essay_executor}",
+      "definition_md5": "0df3300b46a557380e30867e061594bf"
+    },
+    "essay_private.credit_profile_signup()": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "55587b0a508e70cbc1592273c74a7762"
+    },
+    "essay_private.credit_request_v2(uuid,uuid,text)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "71257b5b41e532270100430bfcb70b12"
+    },
+    "essay_private.credit_signup_eligible(uuid)": {
+      "acl": "{postgres=X/postgres,essay_executor=X/postgres}",
+      "definition_md5": "fb370d5a56eefdf93bef77f0b7f002b1"
+    },
+    "essay_private.fence(uuid,uuid,uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "3960cea03c6ccdefac9289187fa3b0aa"
+    },
+    "essay_private.hash(text)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "d21fb8743e7a5039a26ecebd1b5a92e7"
+    },
+    "essay_private.hq_exam_subject(uuid,text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "bf90b51e90f1e6223b80455e8a616a2b"
+    },
+    "essay_private.hq_finding_valid(jsonb)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "0db046c421375948ef7a982b2a641b79"
+    },
+    "essay_private.hq_immutable()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "a0344bf13b96ed71d68c7ac146901e7e"
+    },
+    "essay_private.hq_projection(jsonb)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "b9a4bdb746006ac79954b00e21232300"
+    },
+    "essay_private.hq_rubric_valid(jsonb)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "b265d2ca40320b6615223cf4e36c6ad6"
+    },
+    "essay_private.lock_job(uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "56cff2e8d64fcac1f7986f53211eea6b"
+    },
+    "essay_private.owner(uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "5d6ebbefec51e9b72c133b6647d888a2"
+    },
+    "essay_private.provider_binding_valid(text,jsonb)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "4655cabbdf99ec607198e254c73dceb7"
+    },
+    "essay_private.provider_policy(text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "f5ac8bf0d79d120136812a0e733aae44"
+    },
+    "essay_private.release(uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "e019bddf2af1d0a95f28e7e318112031"
+    },
+    "essay_private.scaffold_claim_v13(uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "80a74bdacee6752ac59a5b9263ea90be"
+    },
+    "essay_private.scaffold_context(uuid,text,jsonb,jsonb)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "2cc51e12a2e8783651ce841d9c329194"
+    },
+    "essay_private.scaffold_envelope_valid(jsonb)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "02740c05fc321e3ae610ce0bcb1cf4f3"
+    },
+    "essay_private.scaffold_finalize_v13(uuid,uuid,uuid,jsonb,uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "af6eeff66d0db31fc6bc3a17a38450a1"
+    },
+    "essay_private.scaffold_legacy_essay_claim(uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "5640b58f86e3c3a42f991d78bd3243ff"
+    },
+    "essay_private.scaffold_legacy_essay_finalize_success(uuid,uuid,uuid,jsonb,uuid)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "3e46a1787983e5d11fc7201997d8a455"
+    },
+    "essay_private.scaffold_legacy_essay_request_evaluation(uuid,uuid,text)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "763f80fc1cf13a7eca79dff5d9dfcc15"
+    },
+    "essay_private.scaffold_request_v13(uuid,uuid,text)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "55e99c79841301e48436a8edc1ee0a28"
+    },
+    "essay_private.scaffold_validate(uuid,jsonb)": {
+      "acl": "{essay_executor=X/essay_executor}",
+      "definition_md5": "7ed80cfabde0e0c6bcad558ca9080510"
+    },
+    "essay_private.uid()": {
+      "acl": "{postgres=X/postgres,essay_executor=X/postgres}",
+      "definition_md5": "8e81f7e29b2d52aec687896d0a7ea8fe"
+    },
+    "essay_product_child_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ae43c0e2d3a1a15cbc3ae3f79e14f885"
+    },
+    "essay_product_draft_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "178355a7378a6970676ffa1af2acda4c"
+    },
+    "essay_product_processing_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "a7559f3135904f27b2e68fe2a75c2fc8"
+    },
+    "essay_product_progress_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "3f0dd98c4b05ebb5faaf42743dd63e45"
+    },
+    "essay_product_reject_update()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "be7868ad49936437d52a7fe0c1366cc7"
+    },
+    "essay_product_terminal_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "dc40b178939b1fdc119c007db28edf8a"
+    },
+    "essay_question_identity_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "5b634bcca516ead399ffd38eee569461"
+    },
+    "essay_reconcile(uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor,essay_worker=X/essay_executor}",
+      "definition_md5": "1f2a603f781b2a8898c72d9610606ba4"
+    },
+    "essay_refund(uuid,text,integer)": {
+      "acl": "{essay_executor=X/essay_executor,essay_finance=X/essay_executor}",
+      "definition_md5": "5f82b9cb5cd645e8e1d084aebf4a36c6"
+    },
+    "essay_registered_questions(uuid)": {
+      "acl": "{postgres=X/postgres,essay_worker=X/postgres}",
+      "definition_md5": "a6e5e68d8bb352d5cef08a03f73fa26c"
+    },
+    "essay_request_evaluation(uuid,uuid,text)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "6449f70939232fb5ed135f4c7af22178"
+    },
+    "essay_request_rewrite(uuid)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "afc5b871a8f8c647bbfb734505b6ebec"
+    },
+    "essay_save_draft(uuid,bigint,text,text,text,integer)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "b85e042902169e1cd99d107206ce0976"
+    },
+    "essay_submit_attempt(uuid,bigint,uuid,text)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "b840138884781b3a3ed1d29168152685"
+    },
+    "essay_timeout(uuid,uuid,uuid,uuid)": {
+      "acl": "{essay_executor=X/essay_executor,essay_worker=X/essay_executor}",
+      "definition_md5": "b5b74d44275a5dc881207e2c0ec4fb13"
+    },
+    "essay_web_runtime_status()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "6b00039eed52c079082498ed0adf2e0d"
+    },
+    "fail_feedback_notification(uuid,uuid,text,boolean)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "d13e10d1d271ad1206196402df62b12f"
+    },
+    "feedback_updated_at()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "51237a2d8b32f2f6f691b24736132312"
+    },
+    "fetch_own_mock_attempt(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "4b1db3b67740bfc2eb5273b3ad1a4bed"
+    },
+    "finish_support_notification(uuid,uuid,text)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "d07fce4621dbf7d6824b0a1ee66a2134"
+    },
+    "grade_cutoff_lookup(uuid)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "47c0193fcc719a412c28041686999b96"
+    },
+    "guard_grade_cutoff_reference()": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "97d33ee55426c5ebcd8c13d6748edeb3"
+    },
+    "guard_mock_grade_derivation()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "5362dc597ec4f859877bead145abb6b8"
+    },
+    "guard_mock_grade_policy()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "4b2858c5fdc8ca10756203f75bdf0ceb"
+    },
+    "iap_post_verified_purchase(uuid,text,text,text,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "b2ed6d8deca59f8cad0b83a1e7f02225"
+    },
+    "inquiry_mine(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b954cb6a044232c0fc217f75b972177c"
+    },
+    "inquiry_submit(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "effb2db2e5f9e94192b1490650a0dca5"
+    },
+    "inquiry_touch()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ea656b50166b66bd80b91412d961f0ad"
+    },
+    "invite_attribute_signup(text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "017fb5155a1a1c26a0505f1ff7aa158c"
+    },
+    "invite_create(text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "6330d535019cb09d03c2867e828ac659"
+    },
+    "invite_lookup(text)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "fcceee1c2c3b6289d5a58aa3f0cdfb9a"
+    },
+    "invite_mark_school_confirmed()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "23f033e51f78c9342e764d78c00175b1"
+    },
+    "invite_my_performance()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "8bf634ca08b6810b283cbdf48454e14c"
+    },
+    "invite_record_visit(text,text,text)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "d96c73e52cc717e059467afbc17d4055"
+    },
+    "invite_refresh_milestones()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "5023284054a9400d82d81c3c459aab75"
+    },
+    "invite_revoke_mine()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "65244c36e3a252907ca6fa1e51a1eedb"
+    },
+    "is_feedback_admin()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "c58317a8bda43bc647ffb82cf72bacd6"
+    },
+    "is_quality_operator()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "08f238d3812583de4259e9a5c941ac6f"
+    },
+    "list_own_mock_results(integer,timestamp with time zone,uuid,integer,integer,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "85419362124c6f025ffcccce7e5bf990"
+    },
+    "math_account_erasure(uuid,uuid,text)": {
+      "acl": "{postgres=X/postgres,account_lifecycle_worker=X/postgres}",
+      "definition_md5": "5391289ff6749f8b9ffb9c3973908af1"
+    },
+    "math_artifact_storage(uuid,uuid,text,bigint,text)": {
+      "acl": "{postgres=X/postgres,math_extraction_worker=X/postgres}",
+      "definition_md5": "f787c06a9bbe3fa32ff64fcebcecebc0"
+    },
+    "math_attempt_detail(uuid)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor}",
+      "definition_md5": "4cd055e0d09c14c0c9afbcd70a952a1a"
+    },
+    "math_catalog(integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "7ed861737f44ab15a481633a1f3c1fdd"
+    },
+    "math_claim_evaluation(uuid)": {
+      "acl": "{math_executor=X/math_executor,math_evaluation_worker=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "5995b8a703765ba47fa5c53df5166e67"
+    },
+    "math_claim_extraction(uuid)": {
+      "acl": "{math_executor=X/math_executor,math_extraction_worker=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "b7f35215c69a404d6c0c1d006f74d7e6"
+    },
+    "math_coaching(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "461c8ba2377e664b973a4ce18fef2868"
+    },
+    "math_coaching_before_task16g(jsonb)": {
+      "acl": "{math_executor=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "4bab7b41ef9e1f68b275d62ca4edd496"
+    },
+    "math_confirm_extraction(uuid,uuid,jsonb)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "aceae69886663dbc585f1cfed133a71a"
+    },
+    "math_evaluation(jsonb)": {
+      "acl": "{postgres=X/postgres,math_evaluation_worker=X/postgres}",
+      "definition_md5": "e5ae91ebe45421588565a537389988d3"
+    },
+    "math_evaluation_detail(uuid)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "c942a6a8c209a9dcb2565f65ded5ee3c"
+    },
+    "math_evaluation_detail_task16f_legacy(uuid)": {
+      "acl": "{math_executor=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "7280e1493dfa49b41e8d3b13b538cb15"
+    },
+    "math_extraction(jsonb)": {
+      "acl": "{postgres=X/postgres,math_extraction_worker=X/postgres}",
+      "definition_md5": "3231436f00d7af7c79baaae3fb89abda"
+    },
+    "math_fail_evaluation(uuid,uuid,text)": {
+      "acl": "{math_executor=X/math_executor,math_evaluation_worker=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "18a7d9560c0788c3ec5129db50898552"
+    },
+    "math_fail_extraction(uuid,uuid,text)": {
+      "acl": "{math_executor=X/math_executor,math_extraction_worker=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "52ecaaf82678db146baa508322626559"
+    },
+    "math_finalize_evaluation(uuid,uuid,jsonb)": {
+      "acl": "{math_executor=X/math_executor,math_evaluation_worker=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "787e25bbab815451c210ed67836c55bb"
+    },
+    "math_finalize_extraction(uuid,uuid,jsonb)": {
+      "acl": "{math_executor=X/math_executor,math_extraction_worker=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "a785f746a94db3b5bcd0833bbf717246"
+    },
+    "math_input(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b90ee777bbfa14c96ab51a737eba7b6e"
+    },
+    "math_learning(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,math_executor=X/postgres}",
+      "definition_md5": "e6bb1be2cab45ef6491007cf027cf6ee"
+    },
+    "math_learning_task16f_legacy(jsonb)": {
+      "acl": "{postgres=X/postgres,math_executor=X/postgres}",
+      "definition_md5": "adf7a0702631b95ccdafe73ebbdb7dd3"
+    },
+    "math_recover_evaluation(uuid)": {
+      "acl": "{postgres=X/postgres,math_evaluation_worker=X/postgres}",
+      "definition_md5": "5cc017fbbd0ba9ca4602827dd0fbeeeb"
+    },
+    "math_register_artifact(uuid,jsonb)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "44a0beec9c72071bc43722d23ebd9c4c"
+    },
+    "math_request_evaluation(uuid,uuid)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "8de2ff7828e8525a479398950530d313"
+    },
+    "math_reveal_hint(uuid,uuid)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "3ac9739fac5ff4114fc1f300286459a8"
+    },
+    "math_reveal_hint_task16f_legacy(uuid,uuid)": {
+      "acl": "{math_executor=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "ec85e379df23d923db1fd7108ce5426e"
+    },
+    "math_session_continue(uuid,uuid,uuid[],uuid,integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ce9af25b11352749414e592131455725"
+    },
+    "math_session_continue_source(uuid,uuid,uuid[],uuid,integer,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d82837fa8c7bb7155f8c69455a80931e"
+    },
+    "math_session_history()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "f8637eeadd794b9383117fd5e977eae4"
+    },
+    "math_session_quote(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d727dd4594da7bfc25fe691451c24392"
+    },
+    "math_session_quote_source(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "7146495b82fdab0bdd5abe61990974b6"
+    },
+    "math_session_read(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ed0aba05e1b87bf5afde2c2d7f607c32"
+    },
+    "math_session_read_before_task16g(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "f61dd1673d4d225ecef1cb2fa6c5546f"
+    },
+    "math_session_retry(uuid,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "83c6f7fe693a2368f73cfe69afa471b3"
+    },
+    "math_session_submit(uuid,uuid,uuid[],uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "3ebfa79e6dce3ca718638227cea53c13"
+    },
+    "math_storage_owner(text,text,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "23888e16e63cc978a20e856285791b48"
+    },
+    "math_storage_worker_read(text,text)": {
+      "acl": "{postgres=X/postgres,math_extraction_worker=X/postgres}",
+      "definition_md5": "1aceb03aa0e05358ba4eb125916a583a"
+    },
+    "math_submit_attempt(jsonb)": {
+      "acl": "{math_executor=X/math_executor,authenticated=X/math_executor,postgres=X/math_executor}",
+      "definition_md5": "e3c2bf35ae1c6260b4c18a0a04b5a71a"
+    },
+    "mock_grade_binding_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "7a2bc36a663fd172741eb6b77d1ffee2"
+    },
+    "mock_result_snapshot_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "0eadb774671b532322239ee98a7636d9"
+    },
+    "my_admission_day_event_action(uuid,text,integer,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "33aeae17b471ad76e3bb0a01027a12ce"
+    },
+    "my_admission_day_events()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "e19f6f6dd7bb91ecbe636f6e0eb18b5d"
+    },
+    "my_application_delete(uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d27ad21f793fe4f951d3055d4c05d9ad"
+    },
+    "my_application_event(uuid,text,timestamp with time zone,uuid,uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "acc3526305dd6981d1ef85b834c9466c"
+    },
+    "my_application_events(uuid,integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "5cc6659d757adf6aec8eb01f869812ac"
+    },
+    "my_application_save(uuid,integer,integer,uuid,text,text,text,uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b321a3612ada8a6f346a68c563d7c933"
+    },
+    "my_applications(integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "fcec97ef2cf3028a0843d25b7a2a1756"
+    },
+    "my_essay_summary()": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b7cc97b844968e01a6e95b79c3d9ff6d"
+    },
+    "my_home_configuration()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "dd86b20e7ef547a061a67459f6252083"
+    },
+    "my_set_primary_day_target(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "8a754bf3f3afba74238f2a52b73eb5aa"
+    },
+    "my_study_summary()": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "fb05ae22eb89f3cce4f0e3fee71a527e"
+    },
+    "notice_admin_list(integer)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "2afbca7bb3c8d8761ee3fb4dbb890651"
+    },
+    "notice_admin_save(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d28fcae4ef35b592fea0f2da73ca2c32"
+    },
+    "notice_admin_save_rich(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "4d16210a58e09ef8c33dec2781bf551f"
+    },
+    "notice_detail(uuid,text)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "105f597e799770bd006dfce97bec425f"
+    },
+    "notice_editor_capability()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d14ff59477d221cc09f4d13d5cefa137"
+    },
+    "notice_list(text,integer,integer)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "b8227d9bfef505c825f04a5148edf839"
+    },
+    "notice_mark_read(uuid,text,timestamp with time zone)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "4bb102835bbf578ddc0308a7f59a4e93"
+    },
+    "notice_media_admin()": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "791d004f8326b7590966d44f8229dbfc"
+    },
+    "notice_media_read(text)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "85b008c374c38de0f17339135091df5e"
+    },
+    "own_mock_result_filters()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "366bc035f76eae3e5b63288ccf215c3d"
+    },
+    "payment_compensate(jsonb)": {
+      "acl": "{postgres=X/postgres,essay_finance=X/postgres}",
+      "definition_md5": "3f8de1ae4f077b6eb1e61a703bf7d159"
+    },
+    "payment_order(jsonb)": {
+      "acl": "{essay_executor=X/essay_executor,authenticated=X/essay_executor}",
+      "definition_md5": "1afb9a07c8688d74517df6b999dc7320"
+    },
+    "payment_process(jsonb)": {
+      "acl": "{essay_executor=X/essay_executor,essay_finance=X/essay_executor}",
+      "definition_md5": "0dcccf66129e06eb3535da797b56f8f6"
+    },
+    "payment_support(jsonb)": {
+      "acl": "{postgres=X/postgres,essay_finance=X/postgres}",
+      "definition_md5": "8d114a9e9fda1c15818cb4edc5f27722"
+    },
+    "preview_mock_grade(uuid)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "fd26973ca6dec7155329e6f0a25dc09c"
+    },
+    "ql_case_detail(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "d2a8ea8edcb2a29c309edcd9c892788e"
+    },
+    "ql_exam_cases(timestamp with time zone,timestamp with time zone,integer,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "c5b97be1c173cb53c5754013d3a35c97"
+    },
+    "ql_exam_detail(uuid,text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "ba5212d005d5d1bab22981cadc35545e"
+    },
+    "ql_exam_submit(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "a1a24e61308f213c6bd3e890106e44d8"
+    },
+    "ql_list_cases(integer,timestamp with time zone,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "8b9530f9af6befd098e36a8d5c246b58"
+    },
+    "ql_list_human_judgments(uuid,integer,timestamp with time zone,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "e73e92af595d86c26df6d4d8543c4d4d"
+    },
+    "ql_review_state(uuid[])": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "f3f2bbdd83a4b0bc13e97f00237e1770"
+    },
+    "ql_submit_human_judgment(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "a4bf2f4fbe52b252cc2920b1587ef43a"
+    },
+    "qlm_case_detail(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "06a6eec442d7ff3f3869b4b74cde82ba"
+    },
+    "qlm_list_cases(integer,timestamp with time zone,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "09e99c01c3b50850e4cf6e3778d847d8"
+    },
+    "qlm_list_human_judgments(uuid,integer,timestamp with time zone,uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "124583c307515ec3d6e4fbcb929fa41e"
+    },
+    "qlm_quality(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "f1a529cb8711e19339b44dedf030e185"
+    },
+    "qlm_review_state(uuid[])": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "83ff91fdc6d6a3db4f27b25d7d706814"
+    },
+    "qlm_submit_human_judgment(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "889b1c7ef0dc0b00c4ca4cd5084efce2"
+    },
+    "recalculate_mock_grade(uuid,text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "063260f362758c13939d114bfebd00cf"
+    },
+    "reclaim_feedback_notification_leases(integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "9f5ac41de26e35a69a17d2ddb524c77d"
+    },
+    "resource_download_policy(uuid)": {
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "95d0acbbac52c1900aebe524937403f3"
+    },
+    "save_my_home_configuration(jsonb,bigint)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "12d3286751b7bc9f11bdc1c9f2e0ff9e"
+    },
+    "scoring_answer_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "bd1763a58680d8b7ee0cb3adbf320809"
+    },
+    "scoring_attempt_consistency()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "4f24164033f597dc939029459ffbc246"
+    },
+    "scoring_attempt_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "1553a4ca46d68421e3c716e0667b56ea"
+    },
+    "scoring_cutoffs_valid(smallint[],integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "fe6cb8d1f897dd99835e6e7aa564f92c"
+    },
+    "scoring_dispatch(text,jsonb,jsonb,smallint[],text)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "3de023620cdb65dc1c02270d0f4a76b0"
+    },
+    "scoring_key_questions(uuid)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "e6d7eab13ec0b233ceeb36c8373172e3"
+    },
+    "scoring_mcq5(jsonb,jsonb,smallint[],text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "684f35cbe7389a1cee473e0a558a2234"
+    },
+    "scoring_mixed_v2(jsonb,jsonb,smallint[],text)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "8cd1805d3feb302311d8214936594f24"
+    },
+    "scoring_mixed_v3_decimal(jsonb,jsonb,smallint[],text)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "7857a0609688b617679ce1550d492fa4"
+    },
+    "scoring_normalize_answers(jsonb,integer)": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "8ed9a92191521d1138ca0b7382e32202"
+    },
+    "scoring_normalize_answers_v2(jsonb,integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "8d14699ab90e498c2cf564b339045956"
+    },
+    "scoring_publication_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "3df911f84f01f84a4da5b70510efa6b5"
+    },
+    "scoring_question_guard()": {
+      "acl": "{postgres=X/postgres}",
+      "definition_md5": "ba11dd39c73af83ec8419d821bc7b85e"
+    },
+    "scoring_source_url(text)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "eebd591d254d6a3fd9973ae5a915fc92"
+    },
+    "scoring_text(text,integer)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "2f41cd23b1551dc45c1c124a3ee1ea99"
+    },
+    "scoring_typed_question_valid(text,smallint[],boolean)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "695440e21442febea7c6276262f5b838"
+    },
+    "set_updated_at()": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "2c1df1f4c0f572e741f8accb9e310bce"
+    },
+    "set_viewed_at()": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "definition_md5": "44d7b6fc92820561a39ca7da4a913a22"
+    },
+    "student_school_card()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "c08ec6f12e25e47aa968eab3ce99ada1"
+    },
+    "student_school_ranking(text,text)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "41c015699d4813a11443aa0fca207bec"
+    },
+    "study_active_milliseconds(jsonb,numeric)": {
+      "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "1ed071a076628eb8a493bc8f847fe04a"
+    },
+    "submit_mock_attempt(uuid,uuid,uuid,uuid,text,jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "0398ce64ce9b320cf870af751c6873be"
+    },
+    "support_admin_detail(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "3460a2c63b8f15a1bb6043f60f5b4ee3"
+    },
+    "support_admin_list(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "339962bb07786c647ccffdc8b46dbcff"
+    },
+    "support_admin_reply(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "c3e55b205d9d4099bbdc4eb49a82c75f"
+    },
+    "support_admin_status(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "2bb0b95db6a18d4d906d55c51466f2a0"
+    },
+    "support_detail(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "f7d8f52fc25340f365e47cf997e46b14"
+    },
+    "support_metrics()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "6b394afced83ff688d16dc5a2880d120"
+    },
+    "support_mine(jsonb)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition_md5": "e38c53a4aaebe340975fe363c4bb4f69"
+    },
+    "user_notification_mark_read(uuid)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "730ac5d60dda957bcbac503368a43f37"
+    },
+    "user_notifications_list(integer,integer,boolean)": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "2c29a2a9487cbd0cd0af82010498c0ff"
+    },
+    "user_notifications_mark_all_read()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "79e1d1618d054ca7781974d68669d345"
+    },
+    "user_notifications_unread_count()": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "definition_md5": "8178424a41dc59cc6e34d269e2997cd3"
+    }
+  },
+  "mock_grade_policies": {
+    "count": 657,
+    "digest": "a429ee69e80448ef394c31235bf016f7"
+  },
+  "policies": "827e4910c7af0be1c30c183efac6a75f",
+  "resources": {
+    "count": 11149,
+    "digest": "638292adcc57e961589c2bce46377c6f"
+  },
+  "rls": {
+    "account_deletion_requests": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "admin_users": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "admission_schedule_events": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "admission_schedule_revisions": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "answer_key_versions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+      "rls": true
+    },
+    "application_schedule_links": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "bookmarks": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+      "rls": true
+    },
+    "content_items": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+      "rls": true
+    },
+    "credit_accounts": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres,account_erasure_executor=r/postgres}",
+      "rls": true
+    },
+    "credit_grants": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres,account_erasure_executor=rw/postgres}",
+      "rls": true
+    },
+    "credit_transactions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=ar/postgres,account_erasure_executor=rw/postgres}",
+      "rls": true
+    },
+    "day_targets": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+      "rls": true
+    },
+    "essay_ai_processing_runs": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_attempts": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_billing_decisions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres}",
+      "rls": true
+    },
+    "essay_drafts": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_evaluation_criteria": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+      "rls": true
+    },
+    "essay_evaluation_dimensions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_evaluation_evidence": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_evaluations": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_exam_resources": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+      "rls": true
+    },
+    "essay_exams": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+      "rls": true
+    },
+    "essay_generated_rewrites": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_improvement_items": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_improvement_progress": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_learning_events": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_practice_sessions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+      "rls": true
+    },
+    "essay_question_evidence": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+      "rls": true
+    },
+    "essay_questions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+      "rls": true
+    },
+    "exam_questions": {
+      "acl": "{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=arwd/postgres}",
+      "rls": true
+    },
+    "exam_subjects": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+      "rls": true
+    },
+    "exams": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+      "rls": true
+    },
+    "feedback_notifications": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=rw/postgres}",
+      "rls": true
+    },
+    "feedback_submissions": {
+      "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+      "rls": true
+    },
+    "grade_cutoff_references": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "grade_cutoff_versions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+      "rls": true
+    },
+    "home_configuration_revisions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "human_quality_findings": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "human_quality_judgments": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "ingestion_quarantine": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "inquiries": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "inquiry_notifications": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "inquiry_replies": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "inquiry_status_events": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "invite_attributions": {
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "invite_tokens": {
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "invite_visits": {
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "math_attempt_artifacts": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_attempts": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=rw/postgres}",
+      "rls": true
+    },
+    "math_billing_bindings": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_canonical_solution_steps": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_canonical_solutions": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_considered_references": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_core": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_error_propagations": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_errors": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_evaluated_paths": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_evaluation_criteria": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_evaluation_profiles": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_evaluation_sources": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_evaluations": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=rw/postgres}",
+      "rls": true
+    },
+    "math_extraction_regions": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_extraction_runs": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_hint_exposures": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_hints": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_problem_sets": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_problems": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_scoring_criteria": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_solution_exposures": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_solution_steps": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_source_artifacts": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "math_step_dependencies": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_step_regions": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+      "rls": true
+    },
+    "math_subproblems": {
+      "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+      "rls": true
+    },
+    "mock_exam_answers": {
+      "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+      "rls": true
+    },
+    "mock_exam_attempts": {
+      "acl": "{postgres=arwdDxtm/postgres,authenticated=d/postgres,service_role=rd/postgres}",
+      "rls": true
+    },
+    "mock_exam_result_snapshots": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "mock_exam_scoring_availability": {
+      "acl": "{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=r/postgres}",
+      "rls": false
+    },
+    "mock_exam_scoring_availability_v3": {
+      "acl": "{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres}",
+      "rls": false
+    },
+    "mock_grade_derivations": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "mock_grade_feature_control": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "mock_grade_policies": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "mock_grade_policy_events": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "mock_grade_reference_bindings": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "payment_events": {
+      "acl": "{postgres=arwdDxtm/postgres,essay_executor=ar/postgres}",
+      "rls": true
+    },
+    "payment_operations": {
+      "acl": "{postgres=arwdDxtm/postgres,essay_executor=arw/postgres}",
+      "rls": true
+    },
+    "payment_orders": {
+      "acl": "{postgres=arwdDxtm/postgres,essay_executor=arw/postgres}",
+      "rls": true
+    },
+    "profiles": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres,essay_executor=r/postgres}",
+      "rls": true
+    },
+    "quality_operators": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=ard/postgres}",
+      "rls": true
+    },
+    "recent_views": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+      "rls": true
+    },
+    "resource_resolver_quota": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "resources": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+      "rls": true
+    },
+    "source_posts": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+      "rls": true
+    },
+    "student_application_events": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+      "rls": true
+    },
+    "student_applications": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+      "rls": true
+    },
+    "student_schedule_actions": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "student_schedule_preferences": {
+      "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres}",
+      "rls": true
+    },
+    "student_target_universities": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+      "rls": true
+    },
+    "study_sessions": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+      "rls": true
+    },
+    "subjects": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "rls": true
+    },
+    "universities": {
+      "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres}",
+      "rls": true
+    },
+    "user_notifications": {
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "rls": true
+    }
+  },
+  "rows": {
+    "answers": {
+      "count": 925,
+      "digest": "46a650e941762c5e6a2b07d6429d9c0f"
+    },
+    "attempts": {
+      "count": 31,
+      "digest": "11d7ad8a09e9b1a695228c32a0de6527"
+    },
+    "cutoffs": {
+      "count": 3486,
+      "digest": "449b3fe6222d639121f73c4b3bb417e2"
+    },
+    "keys": {
+      "count": 1059,
+      "digest": "1951fc0cdf6d016af841219d1dc87419"
+    },
+    "questions": {
+      "count": 26735,
+      "digest": "ff10627acbcffa7a708944bab5ff5369"
+    },
+    "snapshots": {
+      "count": 1,
+      "digest": "11f2e4221db9f8f477e258c73fae7a60"
+    }
+  },
+  "source_posts": {
+    "count": 498,
+    "digest": "4078ae6436ae54d2aa861240b3df6413"
+  }
+}

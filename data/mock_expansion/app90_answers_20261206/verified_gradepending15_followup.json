@@ -1,0 +1,6008 @@
+{
+  "papers": [
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "ca13b993-2ea8-56a1-84ff-c9d3555e2e49",
+      "subject_id": null,
+      "year": 2024,
+      "month": 10,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "수산·해운 산업 기초",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        }
+      ],
+      "answer_key_version_id": "7df5ae00-78ad-52e1-9203-02c94bb96e52",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-80700d38c9352c.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go2/J_susan_hsj_9F91DI92.pdf",
+        "sha256": "a53c7302b996ebb21ea6af8801876bec7703e66da3e81ba133b8e08b3e36ebea",
+        "page": 1,
+        "table_bbox": [
+          71.07057298932757,
+          205.33502197265625,
+          203.45066833496094,
+          241.5360107421875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-bdb1d6b2a42bac.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go2/J_susan_mun_5OO6L3YR.pdf",
+        "sha256": "af98e7f8e603c3515c2691873957e05100510e07239221a4e73e5b00bc5c2e40"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202411152&paperId=24375026&isCorrect=",
+        "file": "202411152-24375026.html",
+        "checked_on": "2026-12-06",
+        "sha256": "03250aa01a0d456e230a9f85a8659fcfbf834cfc2fedad8db96c2c7b79ab148e"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202411152:24375026",
+          "ebs_exam_id": "202411152",
+          "ebs_subject_id": "24375026",
+          "year": 2024,
+          "month": 10,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+          "subject": "수산·해운 산업 기초",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202411152&arOrd=7",
+            "file": "2143c3c5d921a989f6.json",
+            "sha256": "2a95779e40258ac6dd06fed2f9045f2f852d71590e979f39e44cbb9ec8496334"
+          },
+          "registry_ids": [
+            "ca13b993-2ea8-56a1-84ff-c9d3555e2e49"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-24375026"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202411152&paperId=24375026&isCorrect=",
+          "file": "202411152-24375026.html",
+          "checked_on": "2026-12-06",
+          "sha256": "03250aa01a0d456e230a9f85a8659fcfbf834cfc2fedad8db96c2c7b79ab148e"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 20,
+            "points": "2",
+            "answer": 1
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202411152:24375026",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "39623d27-681d-59f5-82e8-cf17b83d8242",
+      "subject_id": null,
+      "year": 2024,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "수산·해운 산업 기초",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "cd5c359f-66c7-59d8-9b05-bc8524958bc2",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-725dfe405ff743.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go3/J_susan_hsj_595ABW64.pdf",
+        "sha256": "6291b38753b798594b2c97bf69831c0710134967b860ab6f5418d2fdb413dbc0",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          319.1810302734375,
+          288.60399373372394,
+          370.27801513671875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-33b55f6a8e85aa.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go3/J_susan_mun_9J93T3UY.pdf",
+        "sha256": "c3875df2b289c0278933df571c7dfe75602788070a46ef4f1f1eec2f863a2a6e"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202410153&paperId=24374964&isCorrect=",
+        "file": "202410153-24374964.html",
+        "checked_on": "2026-12-06",
+        "sha256": "c5d3141f65eaf9214099d08d959bed66d108fa4bc0212a9bb110cf599d8a765d"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202410153:24374964",
+          "ebs_exam_id": "202410153",
+          "ebs_subject_id": "24374964",
+          "year": 2024,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+          "subject": "수산·해운 산업 기초",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202410153&arOrd=7",
+            "file": "c348024bb055f5a3a2.json",
+            "sha256": "480f57db45b62da791ce0f11aba155e075e98d77d027d9a67a65625399fa1441"
+          },
+          "registry_ids": [
+            "39623d27-681d-59f5-82e8-cf17b83d8242"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-24374964"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202410153&paperId=24374964&isCorrect=",
+          "file": "202410153-24374964.html",
+          "checked_on": "2026-12-06",
+          "sha256": "c5d3141f65eaf9214099d08d959bed66d108fa4bc0212a9bb110cf599d8a765d"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 3,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 14,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 2
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202410153:24374964",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": false
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "exam_subject_id": "ed9ec669-b3af-574f-97a3-3f60e51fd348",
+      "subject_id": null,
+      "year": 2024,
+      "month": 9,
+      "grade": 3,
+      "exam_type": "evaluation_mock",
+      "subject_label": "공업 일반",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "d22c57fe-e488-57d3-bdca-ffaf23bdc842",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-d316f8bc9f53a6.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go3/J_gup_hsj_1UN45ELT.pdf",
+        "sha256": "7e1bdedf4c6efe0bf66c70562a2959ef365ae2c544b95cfa48f267d035d606c8",
+        "page": 1,
+        "table_bbox": [
+          73.1199951171875,
+          103.07679748535156,
+          496.30877685546875,
+          135.6367950439453
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-10cf22fdfd01bf.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go3/J_gup_mun_QFK5V78Q.pdf",
+        "sha256": "cc7f412a3ecc9e6e35cd3ff8311de7242276917399ff71cd0c8c2ede00876eaa"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202409043&paperId=24271048&isCorrect=",
+        "file": "202409043-24271048.html",
+        "checked_on": "2026-12-06",
+        "sha256": "1a446c4665f0a66082cba4afed2daa96ea1a1d5de3389c9b963f1c3848776ff9"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202409043:24271048",
+          "ebs_exam_id": "202409043",
+          "ebs_subject_id": "24271048",
+          "year": 2024,
+          "month": 9,
+          "grade": 3,
+          "exam_type": "evaluation_mock",
+          "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+          "subject": "공업 일반",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202409043&arOrd=7",
+            "file": "bc3ed5e9505c6ca3b6.json",
+            "sha256": "c4e12cf641de88c562096cb47a1011a0edfc2e67558bf5a33dab94b776360d49"
+          },
+          "registry_ids": [
+            "ed9ec669-b3af-574f-97a3-3f60e51fd348"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-24271048"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202409043&paperId=24271048&isCorrect=",
+          "file": "202409043-24271048.html",
+          "checked_on": "2026-12-06",
+          "sha256": "1a446c4665f0a66082cba4afed2daa96ea1a1d5de3389c9b963f1c3848776ff9"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 14,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 2
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202409043:24271048",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "exam_subject_id": "09597024-9c3b-5d5e-8657-a9072eca0eb5",
+      "subject_id": null,
+      "year": 2024,
+      "month": 9,
+      "grade": 3,
+      "exam_type": "evaluation_mock",
+      "subject_label": "수산·해운 산업 기초",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        }
+      ],
+      "answer_key_version_id": "f6380fc5-a54f-50cd-9891-be922ec87d3d",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-d7180be6ce8f88.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go3/J_susan_hsj_P78SP63O.pdf",
+        "sha256": "331af8b8c165807236bda2cfb5ce4f1405447006fc26a200feb3aef88868bcbc",
+        "page": 1,
+        "table_bbox": [
+          73.1199951171875,
+          103.07679748535156,
+          496.30877685546875,
+          135.6367950439453
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-f2950493b84c85.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go3/J_susan_mun_3C76ECU8.pdf",
+        "sha256": "52741884caef5d8ee78323dcfb7d3b059e3f8d1bf8a810393af87d0c61aef8ea"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202409043&paperId=24271050&isCorrect=",
+        "file": "202409043-24271050.html",
+        "checked_on": "2026-12-06",
+        "sha256": "35a619d0c52074e471be02e73581b2784b2113fe566ca516a1e3e900fb878c06"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202409043:24271050",
+          "ebs_exam_id": "202409043",
+          "ebs_subject_id": "24271050",
+          "year": 2024,
+          "month": 9,
+          "grade": 3,
+          "exam_type": "evaluation_mock",
+          "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+          "subject": "수산·해운 산업 기초",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202409043&arOrd=7",
+            "file": "bc3ed5e9505c6ca3b6.json",
+            "sha256": "c4e12cf641de88c562096cb47a1011a0edfc2e67558bf5a33dab94b776360d49"
+          },
+          "registry_ids": [
+            "09597024-9c3b-5d5e-8657-a9072eca0eb5"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-24271050"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202409043&paperId=24271050&isCorrect=",
+          "file": "202409043-24271050.html",
+          "checked_on": "2026-12-06",
+          "sha256": "35a619d0c52074e471be02e73581b2784b2113fe566ca516a1e3e900fb878c06"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 8,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "points": "2",
+            "answer": 1
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202409043:24271050",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": false
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "exam_subject_id": "17127cb3-a651-5693-825b-b891771c4d15",
+      "subject_id": null,
+      "year": 2025,
+      "month": 11,
+      "grade": 3,
+      "exam_type": "csat",
+      "subject_label": "수산·해운 산업 기초",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "1e33d52c-0eb9-5d99-b8fc-81f5cb13ad74",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-d9d63d085f329a.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20251113/go3/J_susan_hsj_S2AZPEK4.pdf",
+        "sha256": "64d3a23364d6a526ffcce01686d4ee957f34f7ba337fd690b2608cb5b9a321ea",
+        "page": 1,
+        "table_bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          147.6367950439453
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-26ff543151406c.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20251113/go3/J_susan_mun_13V633GG.pdf",
+        "sha256": "0c29f397c66e68831a4b7fb2fc473b992492237aae2524614020b95199235847"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202511133&paperId=26111875&isCorrect=",
+        "file": "202511133-26111875.html",
+        "checked_on": "2026-12-06",
+        "sha256": "f7d6449c1c9dacfc634745470702cce537719668b321105045d85e5bd3f6a372"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202511133:26111875",
+          "ebs_exam_id": "202511133",
+          "ebs_subject_id": "26111875",
+          "year": 2025,
+          "month": 11,
+          "grade": 3,
+          "exam_type": "csat",
+          "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+          "subject": "수산·해운 산업 기초",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D300&irecord=202511133&arOrd=7",
+            "file": "ca8b416befa55c1a9d.json",
+            "sha256": "044b587ed803a7d40d0c94bbf0d490f72e712b640d214a07878c9e14497f3eaf"
+          },
+          "registry_ids": [
+            "17127cb3-a651-5693-825b-b891771c4d15"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-26111875"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202511133&paperId=26111875&isCorrect=",
+          "file": "202511133-26111875.html",
+          "checked_on": "2026-12-06",
+          "sha256": "f7d6449c1c9dacfc634745470702cce537719668b321105045d85e5bd3f6a372"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 4,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 13,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 14,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 3
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202511133:26111875",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": false
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "7fc57cb0-befb-5596-b2e5-1997d025dbd4",
+      "subject_id": "5ceb7f37-8948-5917-9b79-db71b1d258a8",
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "세계사",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        }
+      ],
+      "answer_key_version_id": "706fe217-b71d-5d10-9dfe-24210b2a694b",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-e51e82fe81df9f.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/s_sks_hsj_3N3JB27A.pdf",
+        "sha256": "cd9542366baaf7904deda43a8640e94f3e07054bc7385625e227fe0e73867059",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.5260009765625,
+          288.6046651204427,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-dceacae413cb98.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/s_sks_mun_5BG18625.pdf",
+        "sha256": "bf36f3092f3c28e34b028ff5912e0ff084a8028cccf029e741b53dc09ebf5a83"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682646&isCorrect=",
+        "file": "202610203-27682646.html",
+        "checked_on": "2026-12-06",
+        "sha256": "5c13430f5762054ddc36be11667dcd826554f0998c130359b9bb565cfff96508"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682646",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682646",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "세계사",
+          "area": "사탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=5",
+            "file": "cca03bc28dbfe49bda.json",
+            "sha256": "2cf1230624dd22a8919f659cdd84834881dda7c1edef2f32a1e8a318b67425ea"
+          },
+          "registry_ids": [
+            "7fc57cb0-befb-5596-b2e5-1997d025dbd4"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682646"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682646&isCorrect=",
+          "file": "202610203-27682646.html",
+          "checked_on": "2026-12-06",
+          "sha256": "5c13430f5762054ddc36be11667dcd826554f0998c130359b9bb565cfff96508"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 8,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 10,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 20,
+            "points": "2",
+            "answer": 1
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682646",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "80fae0b4-40a5-54c1-81d0-a91fc5472b3b",
+      "subject_id": "a22d614a-c6e8-5b83-af9a-ee4c85aeefa5",
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "정치와 법",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "2a942dcb-9623-508a-9f8a-24867bfab755",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-b68c672abc3f1b.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/s_bnj_hsj_U3I57K89.pdf",
+        "sha256": "f751f95b355b896bf0976a5f3f856f045820a9fcdfb12758fc62aacca9114f70",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.5260009765625,
+          288.6046651204427,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-05e6e12f3c8133.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/s_bnj_mun_Y51T1UO9.pdf",
+        "sha256": "3a84a41277a19aa74f764602b796cd501a9b5caf6ed7b0a35657a6241ff01474"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682647&isCorrect=",
+        "file": "202610203-27682647.html",
+        "checked_on": "2026-12-06",
+        "sha256": "b8e7b9ab8e8f0e2e3b27edec9dad78c4e73f870e9aec2abca9b9edd13d812075"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682647",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682647",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "정치와 법",
+          "area": "사탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=5",
+            "file": "cca03bc28dbfe49bda.json",
+            "sha256": "2cf1230624dd22a8919f659cdd84834881dda7c1edef2f32a1e8a318b67425ea"
+          },
+          "registry_ids": [
+            "80fae0b4-40a5-54c1-81d0-a91fc5472b3b"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682647"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682647&isCorrect=",
+          "file": "202610203-27682647.html",
+          "checked_on": "2026-12-06",
+          "sha256": "b8e7b9ab8e8f0e2e3b27edec9dad78c4e73f870e9aec2abca9b9edd13d812075"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 2,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 8,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 3
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682647",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "c68e50df-8198-52cc-b7fb-5e260fba5192",
+      "subject_id": "31171ead-5998-5149-9a79-a62242cf2764",
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "물리학Ⅱ",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "f25d84df-669e-5785-9865-5f2fcf6f9e1b",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-f4fcb53de4f806.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/g_phy2_hsj_DDZ9TZF9.pdf",
+        "sha256": "1016e07ada32ff0abbc06cf449a57ae66001d3ee7b2d1aa50c3d269d2f8e1b4c",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.52664947509766,
+          288.6046651204427,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-5a525eef1c9c8c.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/g_phy2_mun_H75G9SB9.pdf",
+        "sha256": "419047e00c517d029e117c49ba5b3029db49ffb62fe5cc1d46adeff5f91ca2dd"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682651&isCorrect=",
+        "file": "202610203-27682651.html",
+        "checked_on": "2026-12-06",
+        "sha256": "4a0fab5915a629229f6b00c881b5c151284f7cf90ac3bb1dcbf3f4c355f7edcb"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682651",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682651",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "물리학Ⅱ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=6",
+            "file": "e623cd05003e05a871.json",
+            "sha256": "9ebcc3fea7dc5e401bc011c7b82f4be59db225c8dd797eb489df648d49514c33"
+          },
+          "registry_ids": [
+            "c68e50df-8198-52cc-b7fb-5e260fba5192"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682651"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682651&isCorrect=",
+          "file": "202610203-27682651.html",
+          "checked_on": "2026-12-06",
+          "sha256": "4a0fab5915a629229f6b00c881b5c151284f7cf90ac3bb1dcbf3f4c355f7edcb"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 13,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 2
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682651",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "7932b4f4-f688-5159-84c9-e93ffa57d48c",
+      "subject_id": "1897530a-b75f-5785-b7de-dd3c41442a14",
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "지구과학Ⅱ",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "2bd218c3-99f8-5462-bca0-51b87e6c7d76",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-e507cdab816c9d.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/g_ear2_hsj_F916ABX9.pdf",
+        "sha256": "652a817129aa211aa2d0114a58f8c8f9c33efa9437b6e39f8ce14d2291cc3bf7",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.52664947509766,
+          288.6046651204427,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-7db75fa25c9fb3.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/g_ear2_mun_1R2692I3.pdf",
+        "sha256": "087a26092d0e3697b99765e9cc5da45b28531a404973f3b05253bea6bc35bf9f"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682657&isCorrect=",
+        "file": "202610203-27682657.html",
+        "checked_on": "2026-12-06",
+        "sha256": "f5beed358376baa918573e3f83e4bc2dc38c07f46ecd1987a9b7ac2c5dd23277"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682657",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682657",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "지구과학Ⅱ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=6",
+            "file": "e623cd05003e05a871.json",
+            "sha256": "9ebcc3fea7dc5e401bc011c7b82f4be59db225c8dd797eb489df648d49514c33"
+          },
+          "registry_ids": [
+            "7932b4f4-f688-5159-84c9-e93ffa57d48c"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682657"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682657&isCorrect=",
+          "file": "202610203-27682657.html",
+          "checked_on": "2026-12-06",
+          "sha256": "f5beed358376baa918573e3f83e4bc2dc38c07f46ecd1987a9b7ac2c5dd23277"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 14,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 19,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 1
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682657",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "45a45cae-ab53-56db-b742-48301053dfa1",
+      "subject_id": null,
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "농업 기초 기술",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        }
+      ],
+      "answer_key_version_id": "e89a3adc-9022-5171-a943-2f489f5cfd2f",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-3dbcd5ff32983c.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/J_nupgi_hsj_O4RQ5531.pdf",
+        "sha256": "7bc30b8e722dcf1aa1e75654d4f9c36dcd65555e60a1b16d64499092b0f8b001",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.5260009765625,
+          288.60399373372394,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-0b8cc0a4a8cdf7.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/J_nupgi_mun_T75N44M5.pdf",
+        "sha256": "72ab2e4070de5a2786bca7df39dc974a6b95bb92f82d1a62bb98a9d1ae87774b"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682658&isCorrect=",
+        "file": "202610203-27682658.html",
+        "checked_on": "2026-12-06",
+        "sha256": "5d55d530ae17ddc0167f7a46bcdf96f5489617a401ffb6cecee301cfd11acfe8"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682658",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682658",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "농업 기초 기술",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=7",
+            "file": "e1126810c5322e8910.json",
+            "sha256": "e534cef7fb2ff47ba0de0c3a1d60b476872bc0acc11fe4695c8b2b89d89b7152"
+          },
+          "registry_ids": [
+            "45a45cae-ab53-56db-b742-48301053dfa1"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682658"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682658&isCorrect=",
+          "file": "202610203-27682658.html",
+          "checked_on": "2026-12-06",
+          "sha256": "5d55d530ae17ddc0167f7a46bcdf96f5489617a401ffb6cecee301cfd11acfe8"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 2,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 4,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 20,
+            "points": "2",
+            "answer": 4
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682658",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "4f23b1a2-fd07-587a-9625-21926e68f9de",
+      "subject_id": null,
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "공업 일반",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "c409b28f-b6d6-5383-a455-a338ba6c134d",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-c4a82f44777f32.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/J_gup_hsj_Y8HQN738.pdf",
+        "sha256": "79e7ebe721ec1d3a720b18ba46a94b462488aaf9fb9d83d6e0d6807cf0687d5d",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.5260009765625,
+          288.60399373372394,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-1781c9364c32cf.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/J_gup_mun_9G9PRO1V.pdf",
+        "sha256": "33993f3a3c71448f53d42072f4b02edf5a99673f22195c013104fe2f4bf53390"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682659&isCorrect=",
+        "file": "202610203-27682659.html",
+        "checked_on": "2026-12-06",
+        "sha256": "1f0130762f9a7796d6ba9f352ab2cde67e5da640add773629e991dd786f326cb"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682659",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682659",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "공업 일반",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=7",
+            "file": "e1126810c5322e8910.json",
+            "sha256": "e534cef7fb2ff47ba0de0c3a1d60b476872bc0acc11fe4695c8b2b89d89b7152"
+          },
+          "registry_ids": [
+            "4f23b1a2-fd07-587a-9625-21926e68f9de"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682659"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682659&isCorrect=",
+          "file": "202610203-27682659.html",
+          "checked_on": "2026-12-06",
+          "sha256": "1f0130762f9a7796d6ba9f352ab2cde67e5da640add773629e991dd786f326cb"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 8,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 5
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682659",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "2d843090-eb0b-5e77-af89-4a8f143b599d",
+      "subject_id": null,
+      "year": 2026,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "상업 경제",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "8b5c834b-55d1-5cba-bf6f-bba8c95ef16e",
+      "answer_evidence": {
+        "file": "/private/tmp/app90-missing291/current_answer-2198717bcc8f1f.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/J_sangup_hsj_9Q6R5Y7R.pdf",
+        "sha256": "a8221abc0a4f5a64e8bb590c1ce98c50112cb4fd704643be3cba8d1556ea30f5",
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          260.5260009765625,
+          288.60399373372394,
+          311.7440185546875
+        ],
+        "two_readers": true
+      },
+      "question_evidence": {
+        "file": "/private/tmp/app90-missing291/current_question-784ccb6af5207d.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261020/go3/J_sangup_mun_853A981C.pdf",
+        "sha256": "d22ac0f78e001a8d716b947db83e1414fcc1008db5d0f9f6162001987d22d4a8"
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682660&isCorrect=",
+        "file": "202610203-27682660.html",
+        "checked_on": "2026-12-06",
+        "sha256": "ae05b3034640a993ff103d29346151e61c64ead63962a061336489474c29c23a"
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202610203:27682660",
+          "ebs_exam_id": "202610203",
+          "ebs_subject_id": "27682660",
+          "year": 2026,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": null,
+          "subject": "상업 경제",
+          "area": "직탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=7",
+            "file": "e1126810c5322e8910.json",
+            "sha256": "e534cef7fb2ff47ba0de0c3a1d60b476872bc0acc11fe4695c8b2b89d89b7152"
+          },
+          "registry_ids": [
+            "2d843090-eb0b-5e77-af89-4a8f143b599d"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_MAPPING_MISSING"
+          ],
+          "registry_mapping_evidence": {
+            "status": "PLANNED_INSERT_NOT_DEPLOYED",
+            "original_registry_ids": [],
+            "source_subject_key": "ebs-27682660"
+          }
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202610203&paperId=27682660&isCorrect=",
+          "file": "202610203-27682660.html",
+          "checked_on": "2026-12-06",
+          "sha256": "ae05b3034640a993ff103d29346151e61c64ead63962a061336489474c29c23a"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 2,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 11,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 3
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202610203:27682660",
+      "printed_point_checks": 10,
+      "point_issues": [],
+      "point_conflicts": [],
+      "header_checks": {
+        "year": true,
+        "month": true,
+        "subject": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED"
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "774feea3-93d2-596f-990d-43a58168f497",
+      "subject_id": "1897530a-b75f-5785-b7de-dd3c41442a14",
+      "year": 2025,
+      "month": 10,
+      "grade": 3,
+      "exam_type": "national_mock",
+      "subject_label": "지구과학2",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "9b3048ce-5216-5af1-8b3d-f736b11fd176",
+      "answer_evidence": {
+        "title": "2025년 10월 고3_과_지구과학2 정답,해설.pdf 0.13MB",
+        "file": "/private/tmp/legendstudy-mock-evidence/1693_25.pdf",
+        "url": "https://blog.kakaocdn.net/dna/mJI2d/dJMcagRm6CP/AAAAAAAAAAAAAAAAAAAAAMCV-D8qTJqgWVCmNNc6r73TZ_ZRK8lnHclk-sywgnfe/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A03_%EA%B3%BC_%EC%A7%80%EA%B5%AC%EA%B3%BC%ED%95%992%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "d8a494fe6577e4bbe69784a7e045745ecd4799342a9c912a35f2ef5c09f5a985",
+        "bytes": 136795,
+        "page": 1,
+        "table_bbox": [
+          101.34056854248047,
+          271.1658935546875,
+          288.6046651204427,
+          322.26287841796875
+        ]
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202510143&paperId=25927551&isCorrect=",
+        "file": "202510143-25927551.html",
+        "checked_on": "2026-12-06",
+        "sha256": "6e7beac43826e050c4481d184b9c27e365453ebb30602219c37e54160725500e"
+      },
+      "question_evidence": {
+        "title": "2025년 10월 고3_과_지구과학2 문제.pdf 0.91MB",
+        "file": "/private/tmp/legendstudy-mock-evidence/1693_24.pdf",
+        "url": "https://blog.kakaocdn.net/dna/vGqmI/dJMcaklV5Kg/AAAAAAAAAAAAAAAAAAAAAFRf39GYB1d9imVqijA8AiCJrwKyavJpwvqquyjU8glz/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A03_%EA%B3%BC_%EC%A7%80%EA%B5%AC%EA%B3%BC%ED%95%992%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "169735d606ead6bc1cb39f33c2ee652f92b17c98542883f9d39c6c23ede971d5",
+        "bytes": 951502
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202510143:25927551",
+          "ebs_exam_id": "202510143",
+          "ebs_subject_id": "25927551",
+          "year": 2025,
+          "month": 10,
+          "grade": 3,
+          "exam_type": "national_mock",
+          "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+          "subject": "지구과학Ⅱ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D300&irecord=202510143&arOrd=6",
+            "file": "9a9ac7e228b91fbaca.json",
+            "sha256": "fa128e850fe0bdb4efe3aaeb8733bfa901796888c70f4a1840c492654f3dd515"
+          },
+          "registry_ids": [
+            "774feea3-93d2-596f-990d-43a58168f497"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E"
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202510143&paperId=25927551&isCorrect=",
+          "file": "202510143-25927551.html",
+          "checked_on": "2026-12-06",
+          "sha256": "6e7beac43826e050c4481d184b9c27e365453ebb30602219c37e54160725500e"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 10,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 11,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 13,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 14,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 5
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202510143:25927551",
+      "technical_status": "PDF_ANSWER_TWO_READERS_MATCH_CURRENT_EBS_FULL_POINT_TABLE",
+      "printed_point_checks": 10,
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_ready": false,
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED",
+      "source_group": "g3_full_table",
+      "visual_board": "answer-8.png",
+      "visual_cell": 7,
+      "point_issues": [],
+      "point_conflicts": []
+    },
+    {
+      "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "exam_subject_id": "fd249f23-ac0c-5bbf-9e00-f83daf57845f",
+      "subject_id": "d7665f30-741c-5a97-9530-99085fcfc85f",
+      "year": 2024,
+      "month": 10,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "세계지리",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "71c6a144-7ec4-5777-bfb4-2e117b9ab3b2",
+      "answer_evidence": {
+        "title": "2024년 10월 사탐_세계지리 정답,해설.pdf 0.41MB",
+        "file": "/private/tmp/legendstudy-mock-evidence/1647_28.pdf",
+        "url": "https://blog.kakaocdn.net/dna/SSFgV/btsJ92sLVM7/AAAAAAAAAAAAAAAAAAAAAPk8_dPtm0rwmlgD34rfF8FQ7RLukUlOM-9bUwfcA6_e/2024%EB%85%84%2010%EC%9B%94%20%EC%82%AC%ED%83%90_%EC%84%B8%EA%B3%84%EC%A7%80%EB%A6%AC%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "bccdfed82a056bdd7c2a17820a36be7e6659b1f85043c2e2a7d2269f70682560",
+        "bytes": 432794,
+        "page": 1,
+        "table_bbox": [
+          96.22286006382534,
+          235.3809814453125,
+          292.21999104817706,
+          286.6209716796875
+        ]
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202411152&paperId=24375013&isCorrect=",
+        "file": "202411152-24375013.html",
+        "checked_on": "2026-12-06",
+        "sha256": "bbb153f5584a1ce7a86b4a15969d0542562a9c38eb22fb9ca14ed217b498fd5e"
+      },
+      "question_evidence": {
+        "title": "2024년 10월 사탐_세계지리 문제.pdf 3.23MB",
+        "file": "/private/tmp/legendstudy-mock-evidence/1647_27.pdf",
+        "url": "https://blog.kakaocdn.net/dna/w5Wdi/btsJ9On0T4j/AAAAAAAAAAAAAAAAAAAAAH1KQESOxc6ymTlIofmVw6jm4YpMwlyGoWJqmohfHOrT/2024%EB%85%84%2010%EC%9B%94%20%EC%82%AC%ED%83%90_%EC%84%B8%EA%B3%84%EC%A7%80%EB%A6%AC%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "52d70373ac9d6696769d52b897d2813c74ded151013af774e51ac998acb3f1d3",
+        "bytes": 3384019
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202411152:24375013",
+          "ebs_exam_id": "202411152",
+          "ebs_subject_id": "24375013",
+          "year": 2024,
+          "month": 10,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+          "subject": "세계지리",
+          "area": "사탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202411152&arOrd=5",
+            "file": "852ec4e241c22f97db.json",
+            "sha256": "ae6f0c01b1a0649abb7f42c52f1a3f5b9ce9222d5db518e208755f463c744410"
+          },
+          "registry_ids": [
+            "fd249f23-ac0c-5bbf-9e00-f83daf57845f"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E"
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202411152&paperId=24375013&isCorrect=",
+          "file": "202411152-24375013.html",
+          "checked_on": "2026-12-06",
+          "sha256": "bbb153f5584a1ce7a86b4a15969d0542562a9c38eb22fb9ca14ed217b498fd5e"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 4,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 5,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 6,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 7,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 10,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 12,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 13,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 14,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 15,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 17,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 5
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202411152:24375013",
+      "technical_status": "PDF_ANSWER_TWO_READERS_MATCH_CURRENT_EBS_FULL_POINT_TABLE",
+      "printed_point_checks": 10,
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_ready": false,
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED",
+      "point_issues": [],
+      "point_conflicts": []
+    },
+    {
+      "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+      "exam_subject_id": "fd93adc8-a62b-50d2-833f-71d5ba7a7a82",
+      "subject_id": "0764c70f-1f80-555b-ab8d-f81cddd36643",
+      "year": 2025,
+      "month": 10,
+      "grade": 2,
+      "exam_type": "national_mock",
+      "subject_label": "물리학1",
+      "paper_variant": "공통",
+      "question_count": 20,
+      "max_score": "50",
+      "questions": [
+        {
+          "number": 1,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "2"
+        },
+        {
+          "number": 2,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 3,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "2"
+        },
+        {
+          "number": 4,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 5,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 6,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 7,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "2"
+        },
+        {
+          "number": 8,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 9,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 10,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "3"
+        },
+        {
+          "number": 11,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 12,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 13,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "3"
+        },
+        {
+          "number": 14,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        },
+        {
+          "number": 15,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 16,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            4
+          ],
+          "all_credit": false,
+          "raw_answer": "④",
+          "points": "3"
+        },
+        {
+          "number": 17,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            1
+          ],
+          "all_credit": false,
+          "raw_answer": "①",
+          "points": "2"
+        },
+        {
+          "number": 18,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            2
+          ],
+          "all_credit": false,
+          "raw_answer": "②",
+          "points": "2"
+        },
+        {
+          "number": 19,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            3
+          ],
+          "all_credit": false,
+          "raw_answer": "③",
+          "points": "3"
+        },
+        {
+          "number": 20,
+          "answer_type": "multiple_choice",
+          "accepted_answers": [
+            5
+          ],
+          "all_credit": false,
+          "raw_answer": "⑤",
+          "points": "3"
+        }
+      ],
+      "answer_key_version_id": "99cba3ee-5562-5ec0-b8ba-6d0aacc6dd2b",
+      "answer_evidence": {
+        "title": "2025년 10월 고2_과_물리학1 정답,해설.pdf 0.13MB",
+        "file": "/private/tmp/legendstudy-mock-evidence/1694_9.pdf",
+        "url": "https://blog.kakaocdn.net/dna/vXz0K/dJMcaelIBZw/AAAAAAAAAAAAAAAAAAAAAJo9YVb9-yKf_J36K61Cr6UzqpU6xDFuvLKNyNJjPeLt/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A02_%EA%B3%BC_%EB%AC%BC%EB%A6%AC%ED%95%991%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+        "sha256": "dc43c58b24f1c5927130ab85ad261d82c185e74dbf270151cbaa7489600af542",
+        "bytes": 134906,
+        "page": 1,
+        "table_bbox": [
+          56.02557645525251,
+          161.261474609375,
+          188.4388682047526,
+          197.5165023803711
+        ]
+      },
+      "points_evidence": {
+        "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202511142&paperId=25927599&isCorrect=",
+        "file": "202511142-25927599.html",
+        "checked_on": "2026-12-06",
+        "sha256": "bac96f824afffb0e80b2cb577529dfb0dde0fdebf3a6cfec8c1b4d31b61b9ed5"
+      },
+      "question_evidence": {
+        "title": "2025년 10월 고2_과_물리학1 문제.pdf 0.58MB",
+        "file": "/private/tmp/legendstudy-mock-evidence/1694_8.pdf",
+        "url": "https://blog.kakaocdn.net/dna/5UuvP/dJMcain7pTA/AAAAAAAAAAAAAAAAAAAAACqaJZdMpeOrDxZgZ7C-h4gK2eUGEMM0aJnBMussvlQv/2025%EB%85%84%2010%EC%9B%94%20%EA%B3%A02_%EA%B3%BC_%EB%AC%BC%EB%A6%AC%ED%95%991%20%EB%AC%B8%EC%A0%9C.pdf",
+        "sha256": "8cfff771a8523eb6a8dcbfce7b9d1a55f2729eb21422aa1207922833ee431067",
+        "bytes": 609353
+      },
+      "current_ebs_table": {
+        "scope": {
+          "identity": "202511142:25927599",
+          "ebs_exam_id": "202511142",
+          "ebs_subject_id": "25927599",
+          "year": 2025,
+          "month": 10,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+          "subject": "물리학Ⅰ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D200&irecord=202511142&arOrd=6",
+            "file": "78412a7620ee331791.json",
+            "sha256": "194933ef7268dbb2e2fb3f4b7f974f8c0f48081e66f557bd9665b9dae3199723"
+          },
+          "registry_ids": [
+            "fd93adc8-a62b-50d2-833f-71d5ba7a7a82"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E"
+        },
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202511142&paperId=25927599&isCorrect=",
+          "file": "202511142-25927599.html",
+          "checked_on": "2026-12-06",
+          "sha256": "bac96f824afffb0e80b2cb577529dfb0dde0fdebf3a6cfec8c1b4d31b61b9ed5"
+        },
+        "status": "COMPLETE_PUBLIC_TABLE",
+        "questions": [
+          {
+            "number": 1,
+            "points": "2",
+            "answer": 3
+          },
+          {
+            "number": 2,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 3,
+            "points": "2",
+            "answer": 4
+          },
+          {
+            "number": 4,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 5,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 6,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 7,
+            "points": "2",
+            "answer": 5
+          },
+          {
+            "number": 8,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 9,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 10,
+            "points": "3",
+            "answer": 1
+          },
+          {
+            "number": 11,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 12,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 13,
+            "points": "3",
+            "answer": 2
+          },
+          {
+            "number": 14,
+            "points": "3",
+            "answer": 5
+          },
+          {
+            "number": 15,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 16,
+            "points": "3",
+            "answer": 4
+          },
+          {
+            "number": 17,
+            "points": "2",
+            "answer": 1
+          },
+          {
+            "number": 18,
+            "points": "2",
+            "answer": 2
+          },
+          {
+            "number": 19,
+            "points": "3",
+            "answer": 3
+          },
+          {
+            "number": 20,
+            "points": "3",
+            "answer": 5
+          }
+        ],
+        "max_score": "50"
+      },
+      "canonical_identity": "202511142:25927599",
+      "technical_status": "PDF_ANSWER_TWO_READERS_MATCH_CURRENT_EBS_FULL_POINT_TABLE",
+      "printed_point_checks": 10,
+      "visual_review": {
+        "status": "PASS",
+        "scope": "15 original question headers and answer grids rendered; two independent PDF readers and same-exam full EBS answer/point tables agree.",
+        "reviewed_on": "2026-12-07"
+      },
+      "candidate_status": "VERIFIED_SOURCE_CANDIDATE",
+      "production_ready": false,
+      "production_applied": false,
+      "final_correction_review": "CURRENT_PUBLISHER_FULL_TABLE_VERIFIED",
+      "point_issues": [],
+      "point_conflicts": []
+    }
+  ],
+  "production_applied": false
+}

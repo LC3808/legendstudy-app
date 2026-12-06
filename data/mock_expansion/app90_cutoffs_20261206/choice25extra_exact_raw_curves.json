@@ -1,0 +1,879 @@
+{
+  "rows": [
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "cab69960-4bb6-5404-8052-3048137ae715",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        88,
+        80,
+        72,
+        63,
+        50,
+        33,
+        22,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20251014",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+        "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+        "bytes": 134821,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "subject": "언어와 매체",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "b124be8c-09fe-5063-8e88-eeec8c61b091",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        89,
+        82,
+        74,
+        65,
+        52,
+        35,
+        24,
+        20
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20251014",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+        "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+        "bytes": 134821,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "subject": "화법과 작문",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "64b0e721-573a-5770-a964-1d86fec6967c",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        86,
+        78,
+        69,
+        56,
+        38,
+        22,
+        16,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20251014",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+        "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+        "bytes": 134821,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "subject": "기하",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "03db0aab-8344-5572-8202-ad5ac8c1b772",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        82,
+        75,
+        66,
+        53,
+        34,
+        18,
+        12,
+        9
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20251014",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+        "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+        "bytes": 134821,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "subject": "미적분",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "1fb4e17d-5611-5bd5-9d38-e8a2de2dc6f1",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        88,
+        80,
+        70,
+        58,
+        38,
+        22,
+        16,
+        14
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20251014",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+        "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+        "bytes": 134821,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "subject": "확률과 통계",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "6eca0afb-8ee0-5c9b-acba-aef9108beb1e",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        93,
+        87,
+        79,
+        68,
+        52,
+        35,
+        22,
+        16
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260507",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "bytes": 138216,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "subject": "언어와 매체",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "64826663-3673-50a5-9daf-61181bd28374",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        98,
+        92,
+        84,
+        71,
+        57,
+        38,
+        25,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260507",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "bytes": 138216,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "subject": "화법과 작문",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "adf28f0b-ea45-5a9f-ad5f-c562e2b67505",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        82,
+        72,
+        63,
+        44,
+        22,
+        13,
+        9,
+        7
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260507",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "bytes": 138216,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "subject": "기하",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "6ac3800f-ba88-5631-b5d0-ec998a43ceb4",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        81,
+        72,
+        62,
+        43,
+        21,
+        13,
+        9,
+        6
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260507",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "bytes": 138216,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "subject": "미적분",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "a970aa45-0bc5-5a24-9dca-c78f8f3d4037",
+      "exam_subject_id": "5820a9d1-78dd-564c-98a0-282a12bcf7c6",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        84,
+        75,
+        64,
+        45,
+        24,
+        15,
+        12,
+        8
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260507",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+        "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+        "bytes": 138216,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "subject": "확률과 통계",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "exam_subject_id": "e4f9f302-9b51-57e3-a1d8-24bf96baa67e",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        75,
+        68,
+        60,
+        51,
+        40,
+        30,
+        23,
+        18
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260324",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+        "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+        "bytes": 134613,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "subject": "언어와 매체",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "exam_subject_id": "ffa738a9-22b1-5d06-90f0-e343534ffaf3",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        79,
+        72,
+        63,
+        55,
+        44,
+        32,
+        24,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260324",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+        "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+        "bytes": 134613,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "subject": "화법과 작문",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "exam_subject_id": "c55363ef-addf-5562-869e-7fb88042e0a6",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        83,
+        74,
+        64,
+        48,
+        27,
+        16,
+        12,
+        8
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260324",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+        "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+        "bytes": 134613,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "subject": "기하",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "exam_subject_id": "1b1d18e8-88ac-5f1c-8a4e-9859062fdf55",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        81,
+        71,
+        62,
+        46,
+        25,
+        14,
+        10,
+        7
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260324",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+        "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+        "bytes": 134613,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "subject": "미적분",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "d8090b0b-6d41-5a55-805f-2e7f6a424b6e",
+      "exam_subject_id": "1943263b-3465-58d0-a998-d4c2bc5016db",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        84,
+        76,
+        66,
+        49,
+        28,
+        17,
+        13,
+        9
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20260324",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+        "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+        "bytes": 134613,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "subject": "확률과 통계",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "87d0418d-6c72-5047-b25e-5ffcfb901847",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        77,
+        67,
+        59,
+        49,
+        39,
+        29,
+        21,
+        17
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20250326",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+        "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+        "bytes": 139540,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "subject": "언어와 매체",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "87d0418d-6c72-5047-b25e-5ffcfb901847",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        79,
+        69,
+        61,
+        51,
+        42,
+        32,
+        24,
+        20
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20250326",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+        "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+        "bytes": 139540,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "subject": "화법과 작문",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "30cf4829-7d71-528e-8ede-3650b232a6df",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        84,
+        76,
+        66,
+        50,
+        32,
+        19,
+        15,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20250326",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+        "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+        "bytes": 139540,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "subject": "기하",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "30cf4829-7d71-528e-8ede-3650b232a6df",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        82,
+        74,
+        64,
+        48,
+        29,
+        16,
+        12,
+        7
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20250326",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+        "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+        "bytes": 139540,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "subject": "미적분",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "30cf4829-7d71-528e-8ede-3650b232a6df",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        85,
+        77,
+        67,
+        51,
+        33,
+        20,
+        16,
+        11
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20250326",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+        "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+        "bytes": 139540,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "subject": "확률과 통계",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "94301dd5-4de8-5168-ae06-47bb7e698db6",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        91,
+        85,
+        76,
+        67,
+        53,
+        34,
+        22,
+        17
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20261020",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+        "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+        "bytes": 138348,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "subject": "언어와 매체",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "e2183819-912c-531b-b527-aa3103c35a31",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        93,
+        87,
+        79,
+        69,
+        55,
+        36,
+        24,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20261020",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+        "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+        "bytes": 138348,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "subject": "화법과 작문",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "2da95ae3-be1f-515d-ace6-2defb551847b",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        85,
+        78,
+        72,
+        61,
+        38,
+        23,
+        18,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20261020",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+        "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+        "bytes": 138348,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "subject": "기하",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "23c4921f-450a-529b-9410-b6743f09b02e",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        85,
+        77,
+        71,
+        60,
+        37,
+        22,
+        17,
+        12
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20261020",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+        "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+        "bytes": 138348,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "subject": "미적분",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    },
+    {
+      "exam_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "exam_subject_id": "2db49a7f-1d5a-5e5b-a788-aa9490ee6daa",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        88,
+        81,
+        74,
+        63,
+        38,
+        23,
+        18,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "source": {
+        "date": "20261020",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+        "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+        "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+        "bytes": 138348,
+        "name": "종로학원 동일 시험 원점수 등급컷",
+        "publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "subject": "확률과 통계",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "백분위"
+        ],
+        "verification": "Two independent parsers; exact year/month/day publisher page and elective; complete8 bounds. Never mix publishers."
+      }
+    }
+  ]
+}

@@ -1,107 +1,135 @@
 [
   {
-    "version": "20261206113134",
     "name": "app90_grade_policy_decimal_b",
     "sql_md5": "473e7e5d0b9e3b704d451057b0599304",
+    "version": "20261206113134",
     "file": "supabase/migrations/20261206113134_app90_grade_policy_decimal_b.sql",
     "sha256": "e7c991edd2922a3501a6c628367dd42ec69d319c12e3e071ed728587ec334645"
   },
   {
-    "version": "20261206121358",
     "name": "app90_verified_answers_c86",
     "sql_md5": "3203351566d0ec1af84c0c89d5817b04",
+    "version": "20261206121358",
     "file": "supabase/migrations/20261206121358_app90_verified_answers_c86.sql",
     "sha256": "e96e37cddf343da8bd57af1b6d9489b92452322461c5a3c87b0aa5a0befd4564"
   },
   {
-    "version": "20261206121359",
     "name": "app90_verified_grade_policies_d86",
     "sql_md5": "7bab78729f95782bde0c1b40431aa3ae",
+    "version": "20261206121359",
     "file": "supabase/migrations/20261206121359_app90_verified_grade_policies_d86.sql",
     "sha256": "6b8393878d8f8b4e1931532f677df12b083329ffaedf503200b13b11d1b971f3"
   },
   {
-    "version": "20261206121400",
     "name": "app90_verified_scoring_publish_86",
     "sql_md5": "a1d8b4a792c0327f2c2dc65b08044e02",
+    "version": "20261206121400",
     "file": "supabase/migrations/20261206121400_app90_verified_scoring_publish_86.sql",
     "sha256": "2d8ad092a3b85726dccaa77ce45e34c50ae7f84d99c87a9878414c2fae52ce9e"
   },
   {
-    "version": "20261206122702",
     "name": "app90_march_verified_scoring_27",
     "sql_md5": "f5f312f85cfb1604a2136293016b3766",
+    "version": "20261206122702",
     "file": "supabase/migrations/20261206122702_app90_march_verified_scoring_27.sql",
     "sha256": "0adc66137ee27641a476536ad797a5caf6085d6666c7bb7f8200c11515838ae2"
   },
   {
-    "version": "20261206123956",
     "name": "app90_ebs_verified_scoring_18",
     "sql_md5": "7fabaa186ea82ca702a94728d9aaa56d",
+    "version": "20261206123956",
     "file": "supabase/migrations/20261206123956_app90_ebs_verified_scoring_18.sql",
     "sha256": "65af5a332be0af70f8887dae0c39b976165adfef7e87a9ca3709c8fb6a54a4ca"
   },
   {
-    "version": "20261206125351",
     "name": "app90_chemistry_verified_scoring_2",
     "sql_md5": "656e895248d18f31ac80974a25af3d99",
+    "version": "20261206125351",
     "file": "supabase/migrations/20261206125351_app90_chemistry_verified_scoring_2.sql",
     "sha256": "657282cb128eb08b38a3cf552f9048481886fe23e6a60ceb7d8b898cbb902289"
   },
   {
-    "version": "20261206130306",
     "name": "app90_ebs_items_verified_scoring_41",
     "sql_md5": "ab34340d2e0c7974dba8aa2adf341542",
+    "version": "20261206130306",
     "file": "supabase/migrations/20261206130306_app90_ebs_items_verified_scoring_41.sql",
     "sha256": "78020b31cf265862e9d49faf62530643faa74da75c1dd06518d7adb5b6f290c5"
   },
   {
-    "version": "20261206131439",
     "name": "app90_ebs_tamgu_verified_scoring_72",
     "sql_md5": "c117bcb6c0214dd27a685b8f113df4f9",
+    "version": "20261206131439",
     "file": "supabase/migrations/20261206131439_app90_ebs_tamgu_verified_scoring_72.sql",
     "sha256": "d8b9d75fe6e33ca43c4776524da1b55d2a7e2b38c87f37f110ae8f629a5dbf7f"
   },
   {
-    "version": "20261206132635",
     "name": "app90_ebs_recovery_verified_scoring_138",
     "sql_md5": "3faa23ddbd161b03af5badf442db1ed3",
+    "version": "20261206132635",
     "file": "supabase/migrations/20261206132635_app90_ebs_recovery_verified_scoring_138.sql",
     "sha256": "559d7a276a338ce3de212f77ac4f7154139d26cef7c3209cd12195c2ddb39282"
   },
   {
-    "version": "20261206133557",
     "name": "app90_ebs_g3repair_verified_scoring_23",
     "sql_md5": "d8df3a1b2d18016462fb112ee0590497",
+    "version": "20261206133557",
     "file": "supabase/migrations/20261206133557_app90_ebs_g3repair_verified_scoring_23.sql",
     "sha256": "787c860b0753ef63ddc5f3299f85a8ee801f95c46071160c1a4fd88c30e68305"
   },
   {
-    "version": "20261206135003",
     "name": "app90_ebs_scope14_verified_scoring_14",
     "sql_md5": "4301a3089b76b3c2288a17ab0f72b0ce",
+    "version": "20261206135003",
     "file": "supabase/migrations/20261206135003_app90_ebs_scope14_verified_scoring_14.sql",
     "sha256": "5f26fddc2b4612f95fbe7861217d23639e79d4c09abdfa3e152916ff3498947d"
   },
   {
-    "version": "20261206140052",
     "name": "app90_ebs_choice10_verified_scoring_10",
     "sql_md5": "aa1ec7980f7878510dd26ef7d0b3ea65",
+    "version": "20261206140052",
     "file": "supabase/migrations/20261206140052_app90_ebs_choice10_verified_scoring_10.sql",
     "sha256": "c40d1c12155a742db84a5175dd7d16a5a5ecc5000fcf793a51261578be4c2b57"
   },
   {
-    "version": "20261206142003",
     "name": "app90_foreign_verified_scoring_63",
     "sql_md5": "5b9339f425dd9a0b3a3eb2135cf9d7fd",
+    "version": "20261206142003",
     "file": "supabase/migrations/20261206142003_app90_foreign_verified_scoring_63.sql",
     "sha256": "6d946dff202f411e9c92761d25452c0f8a9271da29eca8fa0cababd9bc4e75de"
   },
   {
-    "version": "20261206143450",
     "name": "app90_ebs_shared25_verified_scoring_25",
     "sql_md5": "07ef17466ba1deac19ff51f3caecc4c4",
+    "version": "20261206143450",
     "file": "supabase/migrations/20261206143450_app90_ebs_shared25_verified_scoring_25.sql",
     "sha256": "837535730d03a93c260b00ab26d3138f0957a7f3d8d99363aadfaf1892aeab5e"
+  },
+  {
+    "name": "app90_existing_verified_scoring_97",
+    "sql_md5": "eeaf6567aeb8f39ad3b1034ac059857c",
+    "version": "20261206145443",
+    "file": "supabase/migrations/20261206145443_app90_existing_verified_scoring_97.sql",
+    "sha256": "303c4e6e23a65790b98bc46e9edca1bd77fa578fba929f0a3d4c3e2981e386a9"
+  },
+  {
+    "name": "app90_new_exams_verified_scoring_84",
+    "sql_md5": "2420c8e16f4b1504ec8aa4d601e2f60d",
+    "version": "20261206145954",
+    "file": "supabase/migrations/20261206145954_app90_new_exams_verified_scoring_84.sql",
+    "sha256": "32d709f8af29689f75aca257cbe311834d4b1aa0af19dd482e47ae5afcf48297"
+  },
+  {
+    "name": "app90_choice_extra_verified_scoring_25",
+    "sql_md5": "3df05a1fc6a8ed0f8b6c412594c7caf7",
+    "version": "20261206150808",
+    "file": "supabase/migrations/20261206150808_app90_choice_extra_verified_scoring_25.sql",
+    "sha256": "87471a62c6a972df618153b2872da4ccd0783223850293b8f40fbd86bc155d66"
+  },
+  {
+    "name": "app90_grade_pending_raw_scoring_15",
+    "sql_md5": "5d079cd9e061559b9c0e63e738d4dece",
+    "version": "20261206151548",
+    "file": "supabase/migrations/20261206151548_app90_grade_pending_raw_scoring_15.sql",
+    "sha256": "895d8ddf5652d584ebb50238e52f2200572ac2751bdaaa2cf6efc5b3e769cbe3"
   }
 ]

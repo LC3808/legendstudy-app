@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "Actual anonymous REST; exact Native repository metadata query; no app/device execution",
+  "subjects": 1118,
+  "views": {
+    "mock_exam_scoring_availability": {
+      "paper_variants": 923,
+      "by_grade": {
+        "3": 680,
+        "2": 185,
+        "1": 58
+      },
+      "exam_count": 45
+    },
+    "mock_exam_scoring_availability_v3": {
+      "paper_variants": 946,
+      "by_grade": {
+        "3": 680,
+        "2": 194,
+        "1": 72
+      },
+      "exam_count": 45
+    }
+  }
+}

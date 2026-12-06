@@ -5,7 +5,7 @@ import json,hashlib,uuid,re,argparse
 R=Path(__file__).resolve().parents[1];D=R/'data/mock_expansion/app90_answers_20261206';O=R/'supabase/candidates/app90_answers_20261206'
 def q(x):return "'"+str(x).replace("'","''")+"'"
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'https://legendstudy.com/scoring/three-year-v1/'+x))
-def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot=None):
+def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot=None, unavailable_manifest=None):
  global O
  if output:O=R/output
  raw=(R/input_file if input_file else D/'verified_publish_subset.json').read_bytes();papers=json.loads(raw)['papers'];snapshot=json.loads((Path(registry_snapshot) if registry_snapshot else R/'data/mock_expansion/three_year_20261206/registry_snapshot.json').read_text())['exams'];occ={s['id']:(e,s)for e in snapshot for s in e['subjects']};old={p['exam_subject_id']:p for p in json.loads((R/'data/mock_expansion/three_year_20261206/verified_math_packages.json').read_text())['papers']}
@@ -31,8 +31,11 @@ def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot
   variant=p['paper_variant']
   if variant!='공통':
    labels={'언어와 매체':'국어(언매)','화법과 작문':'국어(화작)','기하':'수학(기하)','미적분':'수학(미적)','확률과 통계':'수학(확통)'}
-   choice=p['current_ebs_table']['scope']['subject'];assert choice in labels and variant==choice+' · 공통' and p['grade']==3
-   if s['label']!=labels[choice]:
+   choice=p['current_ebs_table']['scope']['subject'];assert choice in labels and variant in (choice+' · 공통',choice+' · 홀수형') and p['grade']==3
+   if variant.endswith('홀수형'):assert p['exam_type']=='csat' and '홀수형' in p['answer_evidence']['verified_form']
+   if s['label']==choice:
+    m=p['current_ebs_table']['scope']['registry_mapping_evidence'];assert m['status']=='EXACT_PLANNED_ELECTIVE_REGISTRY' and m['exam_id']==e['id'] and m['exam_subject_id']==s['id'] and m['choice']==choice and m['original_registry_ids']==[]
+   elif s['label']!=labels[choice]:
     area='국어' if choice in ('언어와 매체','화법과 작문') else '수학'
     assert s['label']==area and s['code']==('korean' if area=='국어' else 'math')
     m=p['current_ebs_table']['scope']['registry_mapping_evidence'];assert m['status']=='EXISTING_SHARED_REGISTRY_EXACT_ELECTIVE' and m['original_registry_ids']==[] and m['exam_id']==e['id'] and m['exam_subject_id']==s['id'] and m['choice']==choice
@@ -75,11 +78,23 @@ def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot
  draft=post.replace("k.status='published'and k.is_current and k.verified_at is not null", "k.status='draft'and not k.is_current").replace('ready_keys','visible_keys_expected_zero')
  policy_scope="jsonb_build_object('exam_id',e.content_item_id,'exam_subject_id',s.id,'subject_id',s.subject_id,'execution_year',e.year,'exam_date',e.exam_date,'grade_level',e.grade_level,'curriculum',e.curriculum_version,'paper_variant',k.paper_variant,'max_score',k.max_score)"
  policy_guard=f"do $$begin if(select count(distinct k.id)from public.answer_key_versions k join public.exam_subjects s on s.id=k.exam_subject_id join public.exams e on e.content_item_id=k.content_item_id join public.mock_grade_policies p on p.answer_key_version_id=k.id and p.status='published'and p.is_current and p.scope={policy_scope} where k.id in({ids}))<>{n} then raise exception 'APP90_GRADE_POLICIES_REQUIRED';end if;end$$;"
+ if unavailable_manifest:
+  manifest=json.loads((R/unavailable_manifest).read_text());unavailable={x['key_id']:x for x in manifest['rows']}
+  assert manifest['status']=='EXPLICIT_E_RAW_SCORE_ONLY' and len(unavailable)==len(manifest['rows']) and set(unavailable)=={k['id']for k in keys}
+  assert all(x['raw_table_evidence']['raw_table_status']=='BLOCKED' for x in unavailable.values())
+  assert all(unavailable[p['answer_key_version_id']]['canonical_identity']==p['canonical_identity'] and unavailable[p['answer_key_version_id']]['evidence_tier']=='E' and unavailable[p['answer_key_version_id']]['grade_status']=='unavailable' and unavailable[p['answer_key_version_id']]['reason'] and unavailable[p['answer_key_version_id']]['resolution'] for p in papers)
+  # This exact manifest permits raw-score publication, never an invented grade policy.
+  policy_guard=f"do $$begin if exists(select 1 from public.mock_grade_policies where answer_key_version_id in({ids}))then raise exception 'APP90_UNAVAILABLE_POLICY_CONFLICT';end if;end$$;"
+  (O/'unavailable_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
  publish=f"-- Separate Owner publication approval. D{n} policies must be installed first. No flags automatically enabled.\n"+post.replace('begin read only;', "begin;set local lock_timeout='5s';set local statement_timeout='60s';lock table public.content_items,public.exams,public.exam_subjects in share mode;lock table public.answer_key_versions,public.exam_questions,public.mock_grade_policies in share row exclusive mode;"+f"do $$begin if({matches})<>{n} then raise exception 'APP90_REGISTRY_CHANGED';end if;end$$;"+policy_guard+"do $$begin if not exists(select 1 from public.mock_grade_feature_control where singleton and policy_enabled and decimal_enabled)then raise exception 'APP90_GRADE_FEATURE_ACTIVATION_REQUIRED';end if;end$$;"+f"update public.answer_key_versions set status='published',is_current=true,verified_at=coalesce(verified_at,now())where id in({ids});")
  stop=f"-- Non-destructive withdrawal. Retain question IDs, source evidence, historical attempts and snapshots.\nbegin;set local lock_timeout='5s';lock table public.answer_key_versions in share row exclusive mode;update public.answer_key_versions set is_current=false,status='withdrawn'where id in({ids});commit;select count(*)visible_candidate_keys from public.mock_exam_scoring_availability_v3 where answer_key_version_id in({ids})and availability='scoring_available';\n"
  for name,body in [('00_preflight.sql',pre),('01_seed_draft.sql','\n'.join(statements)+'\n'),('02_verify_draft.sql',draft),('03_publish_after_grade_approval.sql',publish),('04_postflight.sql',post),('05_withdraw_preserve.sql',stop)]: (O/name).write_text(body)
  (O/'package.json').write_text(json.dumps(dict(status='CANDIDATE_NOT_DEPLOYED',papers=len(keys),questions=len(questions),integer_keys=sum(k['scoring_version']=='mixed-v2'for k in keys),decimal_keys=sum(k['scoring_version']=='mixed-v3-decimal'for k in keys),existing_math_key_ids_preserved=sum(p['exam_subject_id']in old for p in papers),existing_ready_replaced=0,grade_cutoffs_created=0,dependency=f'A then B01/B02; draft keys; D{n} policies; separate B feature activation; C publication approval. No automatic global switch.',input_sha256=payload['source_sha256'],source_review_limit='Official current files and checked issuer index as of2026-12-06; no claim about future corrections',sequence=['00_preflight.sql','01_seed_draft.sql','02_verify_draft.sql',f'D{n}_GRADE_POLICY_SEED','03_publish_after_grade_approval.sql','04_postflight.sql'],rollback='05_withdraw_preserve.sql',rollback_history_preserved=True,files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in O.glob('*.sql')}),ensure_ascii=False,indent=2)+'\n')
+ if unavailable_manifest:
+  meta=json.loads((O/'package.json').read_text());meta.update(grade_policy_mode='EXPLICIT_E_RAW_SCORE_ONLY',dependency='Existing A/B; exact source manifest; raw score only; no new grade policies',sequence=['00_preflight.sql','01_seed_draft.sql','02_verify_draft.sql','03_publish_after_grade_approval.sql','04_postflight.sql']);(O/'package.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
+  p=O/'03_publish_after_grade_approval.sql';p.write_text(p.read_text().replace(f'D{n} policies must be installed first.','Exact E manifest: raw score available, grade unavailable. No grade policy is installed.'))
+  meta['files_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in O.glob('*.sql')};(O/'package.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
  (O/'policy_publication_guard.txt').write_text(policy_guard+'\n')
  print('Prepared',len(keys),'keys',len(questions),'questions')
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--input');parser.add_argument('--output');parser.add_argument('--exclude-baseline',help='Independent follow-up must be disjoint from this preserved published batch');parser.add_argument('--registry-snapshot');args=parser.parse_args();build(args.input,args.output,args.exclude_baseline,args.registry_snapshot)
+ parser=argparse.ArgumentParser();parser.add_argument('--input');parser.add_argument('--output');parser.add_argument('--exclude-baseline',help='Independent follow-up must be disjoint from this preserved published batch');parser.add_argument('--registry-snapshot');parser.add_argument('--unavailable-manifest');args=parser.parse_args();build(args.input,args.output,args.exclude_baseline,args.registry_snapshot,args.unavailable_manifest)

@@ -1,0 +1,74 @@
+{
+  "exams": [
+    {
+      "content_item_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "exam_type": "national_mock",
+      "exam_date": "2026-10-20",
+      "curriculum_version": null
+    }
+  ],
+  "masters": [
+    {
+      "id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "code": "korean",
+      "name": "국어",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "code": "math",
+      "name": "수학",
+      "taxonomy_version": "v1",
+      "is_active": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "19043c8d-a336-568d-b84e-b0d583c4c0a6",
+      "source": "cbe_official",
+      "external_post_id": "1581204",
+      "url": "https://mpool.cbe.go.kr/cbe/na/ntt/selectNttInfo.do?mi=11576&nttSn=1581204",
+      "title": "2026학년도 10월 전국연합학력평가 정답 및 해설",
+      "source_status": "available",
+      "parser_version": "app90-official-registry-v1",
+      "raw_metadata": {
+        "official_evidence": {
+          "source": "cbe_official",
+          "external_post_id": "1581204",
+          "title": "2026학년도 10월 전국연합학력평가 정답 및 해설",
+          "url": "https://mpool.cbe.go.kr/cbe/na/ntt/selectNttInfo.do?mi=11576&nttSn=1581204",
+          "exam_date": "2026-10-20",
+          "date_evidence": "Official October administration guides, official_guide_sources.json; not parsed from EBS identifiers",
+          "answers": {
+            "1": {
+              "grade": 1,
+              "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/6A6A4086-8005-325F-BF40-BD04633F3D6C.pdf",
+              "sha256": "88d036bc65b770886f7eb900830fa545676d8385e365e6c9816118c8f4c9d1d2",
+              "pages": 20,
+              "status": 200
+            },
+            "2": {
+              "grade": 2,
+              "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/90827E9B-985B-4E03-DD7A-0556C4774AFD.pdf",
+              "sha256": "3580e0f5a1226e8ef909f8f47057e16af3b595a8b18843046337d4d848fecb44",
+              "pages": 20,
+              "status": 200
+            },
+            "3": {
+              "grade": 3,
+              "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/71268BA7-BCD0-F1EC-8042-EDB0BA5A7BA2.pdf",
+              "sha256": "8084a947eaf3e14d37a08c2f813f1a664d6f6c24263ba2af684a25a4a4329240",
+              "pages": 30,
+              "status": 200
+            }
+          }
+        },
+        "approval": "PENDING"
+      }
+    }
+  ]
+}

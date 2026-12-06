@@ -1,0 +1,1402 @@
+[
+  {
+    "subject": "화법과 작문",
+    "source": {
+      "date": "20250326",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+      "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+      "bytes": 139540
+    },
+    "table_id": "tabCon01_01",
+    "raw_values": [
+      [
+        1,
+        "79"
+      ],
+      [
+        2,
+        "69"
+      ],
+      [
+        3,
+        "61"
+      ],
+      [
+        4,
+        "51"
+      ],
+      [
+        5,
+        "42"
+      ],
+      [
+        6,
+        "32"
+      ],
+      [
+        7,
+        "24"
+      ],
+      [
+        8,
+        "20"
+      ]
+    ],
+    "lower_bounds": [
+      79,
+      69,
+      61,
+      51,
+      42,
+      32,
+      24,
+      20
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "언어와 매체",
+    "source": {
+      "date": "20250326",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+      "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+      "bytes": 139540
+    },
+    "table_id": "tabCon01_02",
+    "raw_values": [
+      [
+        1,
+        "77"
+      ],
+      [
+        2,
+        "67"
+      ],
+      [
+        3,
+        "59"
+      ],
+      [
+        4,
+        "49"
+      ],
+      [
+        5,
+        "39"
+      ],
+      [
+        6,
+        "29"
+      ],
+      [
+        7,
+        "21"
+      ],
+      [
+        8,
+        "17"
+      ]
+    ],
+    "lower_bounds": [
+      77,
+      67,
+      59,
+      49,
+      39,
+      29,
+      21,
+      17
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "확률과 통계",
+    "source": {
+      "date": "20250326",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+      "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+      "bytes": 139540
+    },
+    "table_id": "tabCon02_01",
+    "raw_values": [
+      [
+        1,
+        "85"
+      ],
+      [
+        2,
+        "77"
+      ],
+      [
+        3,
+        "67"
+      ],
+      [
+        4,
+        "51"
+      ],
+      [
+        5,
+        "33"
+      ],
+      [
+        6,
+        "20"
+      ],
+      [
+        7,
+        "16"
+      ],
+      [
+        8,
+        "11"
+      ]
+    ],
+    "lower_bounds": [
+      85,
+      77,
+      67,
+      51,
+      33,
+      20,
+      16,
+      11
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "미적분",
+    "source": {
+      "date": "20250326",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+      "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+      "bytes": 139540
+    },
+    "table_id": "tabCon02_02",
+    "raw_values": [
+      [
+        1,
+        "82"
+      ],
+      [
+        2,
+        "74"
+      ],
+      [
+        3,
+        "64"
+      ],
+      [
+        4,
+        "48"
+      ],
+      [
+        5,
+        "29"
+      ],
+      [
+        6,
+        "16"
+      ],
+      [
+        7,
+        "12"
+      ],
+      [
+        8,
+        "7"
+      ]
+    ],
+    "lower_bounds": [
+      82,
+      74,
+      64,
+      48,
+      29,
+      16,
+      12,
+      7
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "기하",
+    "source": {
+      "date": "20250326",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20250326/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20250326.html",
+      "sha256": "1319f505ee0b33339160de9b10995f12ed0705761336fdb8d2bdc9291e69fffd",
+      "bytes": 139540
+    },
+    "table_id": "tabCon02_03",
+    "raw_values": [
+      [
+        1,
+        "84"
+      ],
+      [
+        2,
+        "76"
+      ],
+      [
+        3,
+        "66"
+      ],
+      [
+        4,
+        "50"
+      ],
+      [
+        5,
+        "32"
+      ],
+      [
+        6,
+        "19"
+      ],
+      [
+        7,
+        "15"
+      ],
+      [
+        8,
+        "10"
+      ]
+    ],
+    "lower_bounds": [
+      84,
+      76,
+      66,
+      50,
+      32,
+      19,
+      15,
+      10
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "화법과 작문",
+    "source": {
+      "date": "20251014",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+      "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+      "bytes": 134821
+    },
+    "table_id": "tabCon01_01",
+    "raw_values": [
+      [
+        1,
+        "89"
+      ],
+      [
+        2,
+        "82"
+      ],
+      [
+        3,
+        "74"
+      ],
+      [
+        4,
+        "65"
+      ],
+      [
+        5,
+        "52"
+      ],
+      [
+        6,
+        "35"
+      ],
+      [
+        7,
+        "24"
+      ],
+      [
+        8,
+        "20"
+      ]
+    ],
+    "lower_bounds": [
+      89,
+      82,
+      74,
+      65,
+      52,
+      35,
+      24,
+      20
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "언어와 매체",
+    "source": {
+      "date": "20251014",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+      "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+      "bytes": 134821
+    },
+    "table_id": "tabCon01_02",
+    "raw_values": [
+      [
+        1,
+        "88"
+      ],
+      [
+        2,
+        "80"
+      ],
+      [
+        3,
+        "72"
+      ],
+      [
+        4,
+        "63"
+      ],
+      [
+        5,
+        "50"
+      ],
+      [
+        6,
+        "33"
+      ],
+      [
+        7,
+        "22"
+      ],
+      [
+        8,
+        "19"
+      ]
+    ],
+    "lower_bounds": [
+      88,
+      80,
+      72,
+      63,
+      50,
+      33,
+      22,
+      19
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "확률과 통계",
+    "source": {
+      "date": "20251014",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+      "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+      "bytes": 134821
+    },
+    "table_id": "tabCon02_01",
+    "raw_values": [
+      [
+        1,
+        "88"
+      ],
+      [
+        2,
+        "80"
+      ],
+      [
+        3,
+        "70"
+      ],
+      [
+        4,
+        "58"
+      ],
+      [
+        5,
+        "38"
+      ],
+      [
+        6,
+        "22"
+      ],
+      [
+        7,
+        "16"
+      ],
+      [
+        8,
+        "14"
+      ]
+    ],
+    "lower_bounds": [
+      88,
+      80,
+      70,
+      58,
+      38,
+      22,
+      16,
+      14
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "미적분",
+    "source": {
+      "date": "20251014",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+      "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+      "bytes": 134821
+    },
+    "table_id": "tabCon02_02",
+    "raw_values": [
+      [
+        1,
+        "82"
+      ],
+      [
+        2,
+        "75"
+      ],
+      [
+        3,
+        "66"
+      ],
+      [
+        4,
+        "53"
+      ],
+      [
+        5,
+        "34"
+      ],
+      [
+        6,
+        "18"
+      ],
+      [
+        7,
+        "12"
+      ],
+      [
+        8,
+        "9"
+      ]
+    ],
+    "lower_bounds": [
+      82,
+      75,
+      66,
+      53,
+      34,
+      18,
+      12,
+      9
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "기하",
+    "source": {
+      "date": "20251014",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20251014/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20251014.html",
+      "sha256": "3738a724a5a23a81d9ab87231510fd8ae2b1af11a84d781135c9b24960c2dae3",
+      "bytes": 134821
+    },
+    "table_id": "tabCon02_03",
+    "raw_values": [
+      [
+        1,
+        "86"
+      ],
+      [
+        2,
+        "78"
+      ],
+      [
+        3,
+        "69"
+      ],
+      [
+        4,
+        "56"
+      ],
+      [
+        5,
+        "38"
+      ],
+      [
+        6,
+        "22"
+      ],
+      [
+        7,
+        "16"
+      ],
+      [
+        8,
+        "13"
+      ]
+    ],
+    "lower_bounds": [
+      86,
+      78,
+      69,
+      56,
+      38,
+      22,
+      16,
+      13
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "화법과 작문",
+    "source": {
+      "date": "20260324",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+      "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+      "bytes": 134613
+    },
+    "table_id": "tabCon01_01",
+    "raw_values": [
+      [
+        1,
+        "79"
+      ],
+      [
+        2,
+        "72"
+      ],
+      [
+        3,
+        "63"
+      ],
+      [
+        4,
+        "55"
+      ],
+      [
+        5,
+        "44"
+      ],
+      [
+        6,
+        "32"
+      ],
+      [
+        7,
+        "24"
+      ],
+      [
+        8,
+        "19"
+      ]
+    ],
+    "lower_bounds": [
+      79,
+      72,
+      63,
+      55,
+      44,
+      32,
+      24,
+      19
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "언어와 매체",
+    "source": {
+      "date": "20260324",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+      "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+      "bytes": 134613
+    },
+    "table_id": "tabCon01_02",
+    "raw_values": [
+      [
+        1,
+        "75"
+      ],
+      [
+        2,
+        "68"
+      ],
+      [
+        3,
+        "60"
+      ],
+      [
+        4,
+        "51"
+      ],
+      [
+        5,
+        "40"
+      ],
+      [
+        6,
+        "30"
+      ],
+      [
+        7,
+        "23"
+      ],
+      [
+        8,
+        "18"
+      ]
+    ],
+    "lower_bounds": [
+      75,
+      68,
+      60,
+      51,
+      40,
+      30,
+      23,
+      18
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "확률과 통계",
+    "source": {
+      "date": "20260324",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+      "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+      "bytes": 134613
+    },
+    "table_id": "tabCon02_01",
+    "raw_values": [
+      [
+        1,
+        "84"
+      ],
+      [
+        2,
+        "76"
+      ],
+      [
+        3,
+        "66"
+      ],
+      [
+        4,
+        "49"
+      ],
+      [
+        5,
+        "28"
+      ],
+      [
+        6,
+        "17"
+      ],
+      [
+        7,
+        "13"
+      ],
+      [
+        8,
+        "9"
+      ]
+    ],
+    "lower_bounds": [
+      84,
+      76,
+      66,
+      49,
+      28,
+      17,
+      13,
+      9
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "미적분",
+    "source": {
+      "date": "20260324",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+      "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+      "bytes": 134613
+    },
+    "table_id": "tabCon02_02",
+    "raw_values": [
+      [
+        1,
+        "81"
+      ],
+      [
+        2,
+        "71"
+      ],
+      [
+        3,
+        "62"
+      ],
+      [
+        4,
+        "46"
+      ],
+      [
+        5,
+        "25"
+      ],
+      [
+        6,
+        "14"
+      ],
+      [
+        7,
+        "10"
+      ],
+      [
+        8,
+        "7"
+      ]
+    ],
+    "lower_bounds": [
+      81,
+      71,
+      62,
+      46,
+      25,
+      14,
+      10,
+      7
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "기하",
+    "source": {
+      "date": "20260324",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260324/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260324.html",
+      "sha256": "af8685e7eec785c465662246d6241f701cc7213aa81ecbb86343a8952552c282",
+      "bytes": 134613
+    },
+    "table_id": "tabCon02_03",
+    "raw_values": [
+      [
+        1,
+        "83"
+      ],
+      [
+        2,
+        "74"
+      ],
+      [
+        3,
+        "64"
+      ],
+      [
+        4,
+        "48"
+      ],
+      [
+        5,
+        "27"
+      ],
+      [
+        6,
+        "16"
+      ],
+      [
+        7,
+        "12"
+      ],
+      [
+        8,
+        "8"
+      ]
+    ],
+    "lower_bounds": [
+      83,
+      74,
+      64,
+      48,
+      27,
+      16,
+      12,
+      8
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "화법과 작문",
+    "source": {
+      "date": "20260507",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+      "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+      "bytes": 138216
+    },
+    "table_id": "tabCon01_01",
+    "raw_values": [
+      [
+        1,
+        "98"
+      ],
+      [
+        2,
+        "92"
+      ],
+      [
+        3,
+        "84"
+      ],
+      [
+        4,
+        "71"
+      ],
+      [
+        5,
+        "57"
+      ],
+      [
+        6,
+        "38"
+      ],
+      [
+        7,
+        "25"
+      ],
+      [
+        8,
+        "19"
+      ]
+    ],
+    "lower_bounds": [
+      98,
+      92,
+      84,
+      71,
+      57,
+      38,
+      25,
+      19
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "언어와 매체",
+    "source": {
+      "date": "20260507",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+      "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+      "bytes": 138216
+    },
+    "table_id": "tabCon01_02",
+    "raw_values": [
+      [
+        1,
+        "93"
+      ],
+      [
+        2,
+        "87"
+      ],
+      [
+        3,
+        "79"
+      ],
+      [
+        4,
+        "68"
+      ],
+      [
+        5,
+        "52"
+      ],
+      [
+        6,
+        "35"
+      ],
+      [
+        7,
+        "22"
+      ],
+      [
+        8,
+        "16"
+      ]
+    ],
+    "lower_bounds": [
+      93,
+      87,
+      79,
+      68,
+      52,
+      35,
+      22,
+      16
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "확률과 통계",
+    "source": {
+      "date": "20260507",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+      "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+      "bytes": 138216
+    },
+    "table_id": "tabCon02_01",
+    "raw_values": [
+      [
+        1,
+        "84"
+      ],
+      [
+        2,
+        "75"
+      ],
+      [
+        3,
+        "64"
+      ],
+      [
+        4,
+        "45"
+      ],
+      [
+        5,
+        "24"
+      ],
+      [
+        6,
+        "15"
+      ],
+      [
+        7,
+        "12"
+      ],
+      [
+        8,
+        "8"
+      ]
+    ],
+    "lower_bounds": [
+      84,
+      75,
+      64,
+      45,
+      24,
+      15,
+      12,
+      8
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "미적분",
+    "source": {
+      "date": "20260507",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+      "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+      "bytes": 138216
+    },
+    "table_id": "tabCon02_02",
+    "raw_values": [
+      [
+        1,
+        "81"
+      ],
+      [
+        2,
+        "72"
+      ],
+      [
+        3,
+        "62"
+      ],
+      [
+        4,
+        "43"
+      ],
+      [
+        5,
+        "21"
+      ],
+      [
+        6,
+        "13"
+      ],
+      [
+        7,
+        "9"
+      ],
+      [
+        8,
+        "6"
+      ]
+    ],
+    "lower_bounds": [
+      81,
+      72,
+      62,
+      43,
+      21,
+      13,
+      9,
+      6
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "기하",
+    "source": {
+      "date": "20260507",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20260507/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20260507.html",
+      "sha256": "b7fee986cef31a2a620c66f0bf69d67da4c6d9044891fb279cc79dd0de6992e8",
+      "bytes": 138216
+    },
+    "table_id": "tabCon02_03",
+    "raw_values": [
+      [
+        1,
+        "82"
+      ],
+      [
+        2,
+        "72"
+      ],
+      [
+        3,
+        "63"
+      ],
+      [
+        4,
+        "44"
+      ],
+      [
+        5,
+        "22"
+      ],
+      [
+        6,
+        "13"
+      ],
+      [
+        7,
+        "9"
+      ],
+      [
+        8,
+        "7"
+      ]
+    ],
+    "lower_bounds": [
+      82,
+      72,
+      63,
+      44,
+      22,
+      13,
+      9,
+      7
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "화법과 작문",
+    "source": {
+      "date": "20261020",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+      "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+      "bytes": 138348
+    },
+    "table_id": "tabCon01_01",
+    "raw_values": [
+      [
+        1,
+        "93"
+      ],
+      [
+        2,
+        "87"
+      ],
+      [
+        3,
+        "79"
+      ],
+      [
+        4,
+        "69"
+      ],
+      [
+        5,
+        "55"
+      ],
+      [
+        6,
+        "36"
+      ],
+      [
+        7,
+        "24"
+      ],
+      [
+        8,
+        "19"
+      ]
+    ],
+    "lower_bounds": [
+      93,
+      87,
+      79,
+      69,
+      55,
+      36,
+      24,
+      19
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "언어와 매체",
+    "source": {
+      "date": "20261020",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+      "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+      "bytes": 138348
+    },
+    "table_id": "tabCon01_02",
+    "raw_values": [
+      [
+        1,
+        "91"
+      ],
+      [
+        2,
+        "85"
+      ],
+      [
+        3,
+        "76"
+      ],
+      [
+        4,
+        "67"
+      ],
+      [
+        5,
+        "53"
+      ],
+      [
+        6,
+        "34"
+      ],
+      [
+        7,
+        "22"
+      ],
+      [
+        8,
+        "17"
+      ]
+    ],
+    "lower_bounds": [
+      91,
+      85,
+      76,
+      67,
+      53,
+      34,
+      22,
+      17
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "확률과 통계",
+    "source": {
+      "date": "20261020",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+      "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+      "bytes": 138348
+    },
+    "table_id": "tabCon02_01",
+    "raw_values": [
+      [
+        1,
+        "88"
+      ],
+      [
+        2,
+        "81"
+      ],
+      [
+        3,
+        "74"
+      ],
+      [
+        4,
+        "63"
+      ],
+      [
+        5,
+        "38"
+      ],
+      [
+        6,
+        "23"
+      ],
+      [
+        7,
+        "18"
+      ],
+      [
+        8,
+        "13"
+      ]
+    ],
+    "lower_bounds": [
+      88,
+      81,
+      74,
+      63,
+      38,
+      23,
+      18,
+      13
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "미적분",
+    "source": {
+      "date": "20261020",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+      "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+      "bytes": 138348
+    },
+    "table_id": "tabCon02_02",
+    "raw_values": [
+      [
+        1,
+        "85"
+      ],
+      [
+        2,
+        "77"
+      ],
+      [
+        3,
+        "71"
+      ],
+      [
+        4,
+        "60"
+      ],
+      [
+        5,
+        "37"
+      ],
+      [
+        6,
+        "22"
+      ],
+      [
+        7,
+        "17"
+      ],
+      [
+        8,
+        "12"
+      ]
+    ],
+    "lower_bounds": [
+      85,
+      77,
+      71,
+      60,
+      37,
+      22,
+      17,
+      12
+    ],
+    "header_evidence": []
+  },
+  {
+    "subject": "기하",
+    "source": {
+      "date": "20261020",
+      "url": "https://web2.jongro.co.kr/service/examResult/ex20261020/go3_resultCut.asp",
+      "file": "/private/tmp/legendstudy-mock-evidence/jongro-20261020.html",
+      "sha256": "2cb19f77e7e8dfa2556adc9b4c3e8d3156fb6c2d10968478c787dd18b3b31883",
+      "bytes": 138348
+    },
+    "table_id": "tabCon02_03",
+    "raw_values": [
+      [
+        1,
+        "85"
+      ],
+      [
+        2,
+        "78"
+      ],
+      [
+        3,
+        "72"
+      ],
+      [
+        4,
+        "61"
+      ],
+      [
+        5,
+        "38"
+      ],
+      [
+        6,
+        "23"
+      ],
+      [
+        7,
+        "18"
+      ],
+      [
+        8,
+        "13"
+      ]
+    ],
+    "lower_bounds": [
+      85,
+      78,
+      72,
+      61,
+      38,
+      23,
+      18,
+      13
+    ],
+    "header_evidence": []
+  }
+]

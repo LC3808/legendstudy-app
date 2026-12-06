@@ -23,11 +23,15 @@ void main() {
     'choice10',
     'foreign63',
     'shared25',
+    'existing97',
+    'new84',
+    'choice25extra',
+    'gradepending15',
   ]) {
     test('existing native history consumes $batch SQL results', () async {
       final fixture = jsonDecode(
         File(
-          'supabase/candidates/app90_cutoffs_${batch}_20261206/flutter_result_fixture.json',
+          'supabase/candidates/app90_${batch == 'gradepending15' ? 'answers' : 'cutoffs'}_${batch}_20261206/flutter_result_fixture.json',
         ).readAsStringSync(),
       ) as Map;
       for (final item in fixture['results'] as List) {
@@ -67,7 +71,14 @@ void main() {
         expect(record.actualGrade, isNull);
         expect(record.best, summary['grade_best']);
         expect(record.worst, summary['grade_worst']);
-        expect(record.cutoffDescription, contains('1등급:'));
+        if (batch == 'gradepending15') {
+          expect(record.gradeKind, 'unavailable');
+          expect(record.best, isNull);
+          expect(record.worst, isNull);
+          expect(record.basis['evidence_tier'], 'E');
+        } else {
+          expect(record.cutoffDescription, contains('1등급:'));
+        }
         expect(
           record.gradeLabel.startsWith('예상'),
           record.gradeKind == 'estimated',
