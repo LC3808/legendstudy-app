@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL. A 성적DB만 운영 적용 DONE(19:45:42 KST)** — [적용·보존·권한·QA](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용). 새필터/목록RPC·snapshot·357참조/capture ON,기존347함수/권한·성적30/답안보존·rollback검사10PASS. iPhone저장/조회/재실행 Owner확인,과거소급0. [APP90 전체 결과](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증):45시험932단위·기존READY192,신규86/2210·A18C68후보미적용. Flutter2761/9SKIP·DB1322/경계3362·Analyze·Android서명AAB/iOSunsignedcompile PASS. 배지G51/H26후보·정책/운영승인대기,무료2↔DB3잔여. 대학심볼/essay_growthHOLD·APP89보존. B/C/D·지급·ACK·배포0. 고1/2 Registry존재·채점공개0 확인. 다음:B/C/D별도승인·잔여자료·출시QA.
+**PARTIAL. 성적A 및 검증 정답/등급174과목·4860문항 운영 연결 DONE**, [운영·보존·잔여 증거](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 고1 62/고2 60/고3 52 신규, A56/C118; 격리2770·운영ROLLBACK696 PASS, 기존성적31/답안925/snapshot1·키443 보존. 45시험932단위 중366READY/566미완료. 17소수키는 기존QA flag OFF로 별도 앱출시대기; 정수157 기존조회연결. A iPhone 저장/조회/재실행 OWNER_CONFIRMED, 확대후실기기NOT_TESTED. 기존Flutter2761/9SKIP·Analyze·빌드결과보존(이번재실행아님). 배지G51/H26후보·정책승인대기,무료2↔DB3잔여·대학심볼/essay_growthHOLD·APP89보존. 배지지급·ACK·앱배포0. 다음:고1/2 추가76등급·18원문/파싱보완,잔여매핑/공식자료·출시QA.
 
 ## 2026-12-02 학생 활성화 제품 검수
 

@@ -19,6 +19,8 @@ not an inferred promotion of a whole roadmap. Current is not historical evidence
 
 ## Task Routing Map
 
+2026-12-06 모의고사 고1·고2 확대: [174과목 운영 연결·366/932 READY·보존·잔여](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 앱 배포0, 전체 PARTIAL.
+
 11/30 개발재개: [Finance·Registry 유효성/첨삭2건/무비용감시안](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증), [APP89 보존·SDK·QA잔여](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증). PITR보류·운영변경0.
 
 학생 활성화(고1·고2 배지·통합알림센터) UI/UX: [Claude 설계·9개 결과물·배지 디자인 시스템·화면 명세](student-activation-ui-20261130.md) → [배지 Catalog25·엔진](study-badge-system-v1-design.md) → [알림 통합 계획/부분실패](notification-loading-fix-20261111.md) → [공지 운영](notices-system.md). IMPLEMENTED/격리TESTED·정책/디자인/운영승인대기. [12/2 독립 다크 배지·실제화면·출시준비](student-activation-ui-20261130.md#2026-12-02-독립-배지-페이지-및-출시-준비), 운영DB·지급·배포0, 별도 신규 릴리스.
