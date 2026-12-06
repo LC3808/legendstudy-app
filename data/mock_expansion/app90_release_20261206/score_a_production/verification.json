@@ -1,5 +1,5 @@
 {
-  "status": "APPLIED_DB_VERIFIED_DEVICE_PENDING",
+  "status": "APPLIED_DB_VERIFIED_IPHONE_RESTORE_OWNER_CONFIRMED",
   "migration": "20261206104542_app90_mock_result_snapshot_a",
   "applied_at_kst": "2026-12-06 19:45:42",
   "scope": "Approved score DB A only; B/C/D grade expansion, badge, credit, deletion ACK, deployments excluded",
@@ -866,7 +866,7 @@
   },
   "device": {
     "account": "existing legendstudy1 QA account",
-    "status": "OWNER_CHECK_PENDING"
+    "status": "IPHONE_RESTORE_OWNER_CONFIRMED"
   },
   "rollback": "04_rollback.sql disables capture/revokes new reads and preserves source and derived records; not executed",
   "historical_backfill": 0,
@@ -907,5 +907,40 @@
     "attempts": 30,
     "snapshots": 0,
     "test_rows_persisted": 0
+  },
+  "owner_device_confirmation": {
+    "date_kst": "2026-12-06",
+    "statement": "재실행까지 확인함",
+    "scope": "Same-account iPhone score save/query/relaunch flow as requested; owner reported, not agent-observed full device suite",
+    "all_filter_combinations": "NOT_TESTED",
+    "android_authenticated_flow": "NOT_TESTED"
+  },
+  "grade_visibility_followup": {
+    "registry_by_grade": {
+      "1": {
+        "exams": 11,
+        "subjects": 65
+      },
+      "2": {
+        "exams": 11,
+        "subjects": 157
+      },
+      "3": {
+        "exams": 19,
+        "subjects": 433
+      }
+    },
+    "published_scoring": {
+      "grade": 3,
+      "exams": 8,
+      "subjects": 186,
+      "keys": 206
+    },
+    "validated_not_applied_by_grade": {
+      "1": 20,
+      "2": 31,
+      "3": 35
+    },
+    "additional_production_mutations": 0
   }
 }
