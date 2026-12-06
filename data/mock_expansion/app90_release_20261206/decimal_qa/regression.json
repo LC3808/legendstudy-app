@@ -15,5 +15,18 @@
     "E": 18
   },
   "legacy_published_grade_versions": 0,
-  "badge_schema_installed": false
+  "badge_schema_installed": false,
+  "additional_grade_database_regression": {
+    "status": "PASS",
+    "checks": 161,
+    "boundary_cases": 1138,
+    "environment": "disposable local PostgreSQL; no production writes"
+  },
+  "android_release_qa": {
+    "status": "BUILT",
+    "bundle": "com.legendstudy.app.app90qa",
+    "version": "1.0.8+90",
+    "sha256": "a91daea13163e4a3a081f1a4377a1c66a98bac14b3969ddc34656deaaa84cbc4",
+    "device": "NOT_TESTED; emulator only connected"
+  }
 }
