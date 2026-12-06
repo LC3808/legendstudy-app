@@ -499,9 +499,9 @@ Owner의 고3만 표시된다는 제보 후 운영 SELECT와 `ScoringRepository.
 
 ## 2026-12-06 고1·고2 포함 정답·등급 운영 연결
 
-**검증 신규407과목·9825문항 운영 연결 DONE / 최근3개년 전체 PARTIAL / 앱 배포0.** Owner가 고1·고2 포함 검증된 신규 정답·배점·등급의 운영 적용과 나머지 자료 보완을 명시 승인했다. 앞 절의 B/C/D 미승인·고1/2 공개0은 당시 이력이며 아래 적용 후 현재 상태가 아니다. 앱·배지·삭제ACK·Credit·소급 성적은 이번 승인 대상이 아니다.
+**검증 신규421과목·10195문항 운영 연결 DONE / 최근3개년 전체 PARTIAL / 앱 배포0.** Owner가 고1·고2 포함 검증된 신규 정답·배점·등급의 운영 적용과 나머지 자료 보완을 명시 승인했다. 앞 절의 B/C/D 미승인·고1/2 공개0은 당시 이력이며 아래 적용 후 현재 상태가 아니다. 앱·배지·삭제ACK·Credit·소급 성적은 이번 승인 대상이 아니다.
 
-소스 [e4b4e50b](https://github.com/LC3808/legendstudy-app/commit/e4b4e50b99120499aaaf20d883136f2eb20a342c) (`codex/app90-data-release-20261206`), [실제 공개 범위와 잔여 목록](https://github.com/LC3808/legendstudy-app/blob/e4b4e50b99120499aaaf20d883136f2eb20a342c/data/mock_expansion/app90_release_20261206/scoring_live_summary/coverage.json), [운영 Migration 11개·원문해시](https://github.com/LC3808/legendstudy-app/blob/e4b4e50b99120499aaaf20d883136f2eb20a342c/data/mock_expansion/app90_release_20261206/scoring_live_summary/migration_history.json). 후보 파일의 CANDIDATE 플래그는 적용 전 동결 근거이며 실제 적용은 별도 receipt/운영 history로 판정한다. 이미 적용된 SQL을 재실행하지 않는다.
+소스 [03055717](https://github.com/LC3808/legendstudy-app/commit/03055717b413e9e568483567be4dde1284afc86c) (`codex/app90-data-release-20261206`), [실제 공개 범위와 잔여 목록](https://github.com/LC3808/legendstudy-app/blob/03055717b413e9e568483567be4dde1284afc86c/data/mock_expansion/app90_release_20261206/scoring_live_summary/coverage.json), [운영 Migration 12개·원문해시](https://github.com/LC3808/legendstudy-app/blob/03055717b413e9e568483567be4dde1284afc86c/data/mock_expansion/app90_release_20261206/scoring_live_summary/migration_history.json). 후보 파일의 CANDIDATE 플래그는 적용 전 동결 근거이며 실제 적용은 별도 receipt/운영 history로 판정한다. 이미 적용된 SQL을 재실행하지 않는다.
 
 ### 운영 적용과 집계
 
@@ -515,11 +515,12 @@ Owner의 고3만 표시된다는 제보 후 운영 SELECT와 `ScoringRepository.
 |고2 탐구 전체 배점·원점수 검수|72|1440|1112 PASS|288 PASS|22:16:40|
 |현재 PDF 복구18 + 고3 검증120|138|3040|2102 PASS|552 PASS|22:30:52|
 |고3 최신 원문·추출 보완|23|485|377 PASS|92 PASS|22:37:46|
-|이번 승인 누적|407|9825|6361 PASS|1628 PASS|2026-12-06|
+|고2 별칭·원점수 보완5 + KICE 제2외국어9|14|370|242 PASS|56 PASS|22:52 운영 사후 검증|
+|이번 승인 누적|421|10195|6603 PASS|1684 PASS|2026-12-06|
 
-고1 **65**, 고2 **147**, 고3 **195** 신규 과목. 절대평가 근거A **75**, 동일 시험 원점수 참고C **332**이며 C를 공식 실제등급으로 표시하지 않는다. 새 D모델·실제 성적표 등급 생성0. 신규389개는 기존 integer view,18개는 decimal v3만 공개한다. 익명 HTTP200: 기존 공개 view832키 / v3 850키(전체 연도 포함, 선택단위 수와 다름). **현재 QA 앱은 MOCK_DECIMAL_SCORING=false**여서 고1 소수12·고2 소수6은 신규 앱의 별도 승인 출시 전 기존 목록에 표시하지 않는다. 기존 정수 목록으로 추가 이용 가능한 범위는 고1 53·고2 141·고3 195과목이다.
+고1 **65**, 고2 **152**, 고3 **204** 신규 과목. 절대평가 근거A **84**, 동일 시험 원점수 참고C **337**이며 C를 공식 실제등급으로 표시하지 않는다. 새 D모델·실제 성적표 등급 생성0. 신규403개는 기존 integer view,18개는 decimal v3만 공개한다. 익명 HTTP200: 기존 공개 view846키 / v3 864키(전체 연도 포함, 선택단위 수와 다름). **현재 QA 앱은 MOCK_DECIMAL_SCORING=false**여서 고1 소수12·고2 소수6은 신규 앱의 별도 승인 출시 전 기존 목록에 표시하지 않는다. 기존 정수 목록으로 추가 이용 가능한 범위는 고1 53·고2 146·고3 204과목이다.
 
-45시험·932선택단위 중 **599 READY /333 미완료**(기존192+신규407). 기존 READY 전부의 최신 등급 근거까지 재검증했다는 뜻은 아니다. Registry 행 수나 전역850키를932 선택단위 분모로 쓰지 않는다. 미등록/정확매핑291, 기존 Registry의 정답·배점·선택별 연결42를 분리한다. 전자는 제2외국어114·직탐85·수학26·사탐21·국어18·과탐18·한국사5·영어4이며, 미등록2026년10월 고1/2/3 및2026년시행 수능4시험96단위를 포함한다. 자료 자체의 미존재로 판정하지 않는다. 최신 근거가 있는 행부터 계속 보완한다.
+45시험·932선택단위 중 **613 READY /319 미완료**(기존192+신규421). 기존 READY 전부의 최신 등급 근거까지 재검증했다는 뜻은 아니다. Registry 행 수나 전역864키를932 선택단위 분모로 쓰지 않는다. 미등록/정확매핑291, 기존 Registry의 정답·배점·선택별 연결28를 분리한다. 전자는 제2외국어114·직탐85·수학26·사탐21·국어18·과탐18·한국사5·영어4이며, 미등록2026년10월 고1/2/3 및2026년시행 수능4시험96단위를 포함한다. 자료 자체의 미존재로 판정하지 않는다. 최신 근거가 있는 행부터 계속 보완한다.
 
 ### 출처 확인과 추가 해결
 
@@ -527,20 +528,21 @@ Owner의 고3만 표시된다는 제보 후 운영 SELECT와 `ScoringRepository.
 - 화학Ⅱ Q5의 HWP 수식글꼴 U+E036은 원본의 **[3점]**이다. 괄호 배점 표기에만 정규화를 제한하고 두 추출기의 배점·합계50을 대조했다. 화학Ⅰ Q16은 **EBS 현재 공식 정정 안내의 전원 정답**이므로 기존 all_credit로 처리했다. 빈칸을 임의 정답으로 만들지 않았다. 원본 PDF·Registry 수정0.
 - EBS TOP15 표가 아닌 **전체 문항별 분석** API의 정확 irecord/paperId를 확인했다. 기존135개 고1/2 미연결 중131개를 새로 연결했다(41+72+18). 최신 정답 첨부를 확인해2025년6월 고2 국어의 보관 PDF 불일치를 해결했고, 표 경계·원문 글꼴 문제는 지정 영역의 두 독립 추출기로 검증했다. 원본은 덮어쓰지 않았다.
 - 고3 전체 문항표178개 중120개+최신 원문 보완23개를 추가 연결했다. 2025년3월 지구과학Ⅰ Q3의 배점 충돌은 PDF 스트림이 오른쪽 Q4의 `[3점]`을 왼쪽 Q3에 붙인 추출 문제였다. 원문 렌더 및 좌/우 지정영역을 두 추출기로 대조했다. Q3 배점은 명시 EBS표2점, Q4는 원문3점이며 미표기 문항에 임의 기본배점을 적용하지 않았다.
-- 잔여에는 선택과목 공통/선택 결합25개, 기존 KICE 미준비9키의 동일ID 보완, 원점수 경계 불완전/이미지 과목명 추출 보완 등이 있다. 2025년10월 고3 지구과학Ⅱ 표의7등급행, 고2 일부8등급행 누락은 인접값으로 생성하지 않았다. 2024년10월 고3 물리Ⅱ·2025년10월 화학Ⅱ·2025년5월 지구과학Ⅱ의 이미지 제목 OCR누락은 실제 원문 제목 확인으로 해결했다. 국어/수학 선택과목에 공통표를 강제로 적용하지 않는다.
+- 잔여에는 선택과목 공통/선택 결합25개,  원점수 경계 불완전/이미지 과목명 추출 보완 등이 있다. 2025년10월 고3 지구과학Ⅱ 표의7등급행, 고2 일부8등급행 누락은 인접값으로 생성하지 않았다. 2024년10월 고3 물리Ⅱ·2025년10월 화학Ⅱ·2025년5월 지구과학Ⅱ의 이미지 제목 OCR누락은 실제 원문 제목 확인으로 해결했다. 국어/수학 선택과목에 공통표를 강제로 적용하지 않는다.
+- 고2 5개는 기존 명시 I 과목 ID를 사용하고 별칭 Registry를 보존했다. 2025년3월·9월 물리I 이미지 제목 OCR 누락은 원문으로 정정했다. 평가원2026년9월 제2외국어/한문9개는 기존 Registry만 존재하고 정답키0건임을 운영 재조회했다. 앞선 “기존 KICE9키” 표현은 잘못된 축약이므로 정정한다. 기존 unmapped subject_id=NULL·시행일NULL을 수정하지 않고 시험/과목ID·원문으로 연결했다. 공식 평가원 채점결과 PDF15쪽 표II-7의 원점수45/40/35/30/25/20/15/10을 두 추출기와 시각검수로 확인해 A9 정책으로 연결했다. 격리fixture의 exam_type/nullable taxonomy를 실제 계약에 맞추고242 PASS 후 적용했다.
 - 교육청2024 전체/2025년3월 공식 통계 XLS·HWP는 평균·표준편차·등급분포 자료이고 문항별 배점 자료가 아니다. 이 자료만으로 배점 또는 원점수 컷을 생성하지 않았다.
 
 ### 보존·권한·실제 검증 한계
 
-[각 적용 receipt](https://github.com/LC3808/legendstudy-app/blob/e4b4e50b99120499aaaf20d883136f2eb20a342c/data/mock_expansion/app90_release_20261206/)에 사전/사후 MD5, 함수 정의/ACL, RLS정책, 정확 payload, rollback test를 보존했다. 기존 키443·문항11170·성적31·답안925·snapshot1·기존등급참조3486의 기존 행 digest 동일. B는 의도한 기존함수5개(guard2/dispatch/submit/list)를 수정하고353개 중348개와 권한을 보존했다. 이후27/18/2/41/72/138/23 batch는 함수·RLS·권한 전체 불변. 동시 자료 변경/충돌 또는 보존 검사 실패 시 단일 트랜잭션 원복을 강제했다. 검증 실패0·비상 운영 원복0.
+[각 적용 receipt](https://github.com/LC3808/legendstudy-app/blob/03055717b413e9e568483567be4dde1284afc86c/data/mock_expansion/app90_release_20261206/)에 사전/사후 MD5, 함수 정의/ACL, RLS정책, 정확 payload, rollback test를 보존했다. 기존 키443·문항11170·성적31·답안925·snapshot1·기존등급참조3486의 기존 행 digest 동일. B는 의도한 기존함수5개(guard2/dispatch/submit/list)를 수정하고353개 중348개와 권한을 보존했다. 이후27/18/2/41/72/138/23/14 batch는 함수·RLS·권한 전체 불변. 동시 자료 변경/충돌 또는 보존 검사 실패 시 단일 트랜잭션 원복을 강제했다. 검증 실패0·비상 운영 원복0.
 
-1628건은 실제 운영 함수에 검수계정 transaction-local identity/authenticated role로 정상·오답·빈답·부분답 제출, 같은UUID 멱등성, 원점수·등급 projection·목록/detail·다른계정 차단·제약을 검증한 결과다. **모든 테스트 쓰기 ROLLBACK, 잔존 테스트 행0**. 실제 JWT·iPhone 직접 터치·로그인 E2E로 확대하지 않는다. A 이후 iPhone 저장/조회/재실행은 앞 절의 OWNER_CONFIRMED이며 이번 데이터 확대 후 새 실기기 검수는 **NOT_TESTED**다.
+1684건은 실제 운영 함수에 검수계정 transaction-local identity/authenticated role로 정상·오답·빈답·부분답 제출, 같은UUID 멱등성, 원점수·등급 projection·목록/detail·다른계정 차단·제약을 검증한 결과다. **모든 테스트 쓰기 ROLLBACK, 잔존 테스트 행0**. 실제 JWT·iPhone 직접 터치·로그인 E2E로 확대하지 않는다. A 이후 iPhone 저장/조회/재실행은 앞 절의 OWNER_CONFIRMED이며 이번 데이터 확대 후 새 실기기 검수는 **NOT_TESTED**다.
 
 기존46/86 SQL·payload는 새 generator에서 바이트 동일 회귀 PASS. 새 소스별 격리 검사와 원복·기록보존 재적용 PASS. 기존 Flutter2761PASS/9SKIP·Analyze·빌드는 직전 소스 결과이며 이번 데이터 적용에서 재실행한 것으로 보고하지 않는다. APP 코드·IPA/AAB·APP89·배포·Store·Provider 호출0. Supabase advisor 기존 경고와 비교해 신규 관련 문제0; 기존 의도된 SECURITY DEFINER 경고를 권한 변경 사유로 삼지 않았다.
 
 ### 실행 방식과 비파괴 복구
 
-MCP Migration 확인창은 Owner에게 표시되지 않았고 expired2회는 DB 변경0이었다. 이미 승인된 정확 SQL을 기존 인증 Supabase CLI로 적용했다. 추가 인증 갱신·권한 우회 없이 SQL 본문과 migration history를 같은 트랜잭션으로 저장했고11개 history MD5가 파일과 일치한다. 138개 전송은 원문 중복으로 HTTP413(실행 전 거절)이 발생해 무변경을 확인했다. 원문을 한 번만 전달하고 동일 트랜잭션에서 실행/이력 기록하는 래퍼를 격리 검증 후 사용했다. 정상 다중SQL·중첩DO·lock·임시테이블·실패 원복·원문 동일 보존 PASS. 제품 RPC 추가0.
+MCP Migration 확인창은 Owner에게 표시되지 않았고 expired2회는 DB 변경0이었다. 이미 승인된 정확 SQL을 기존 인증 Supabase CLI로 적용했다. 추가 인증 갱신·권한 우회 없이 SQL 본문과 migration history를 같은 트랜잭션으로 저장했고12개 history MD5가 파일과 일치한다. 138개 전송은 원문 중복으로 HTTP413(실행 전 거절)이 발생해 무변경을 확인했다. 원문을 한 번만 전달하고 동일 트랜잭션에서 실행/이력 기록하는 래퍼를 격리 검증 후 사용했다. 정상 다중SQL·중첩DO·lock·임시테이블·실패 원복·원문 동일 보존 PASS. 제품 RPC 추가0.
 
 B중지는 기존 `grade_policy_20261206/05_disable.sql`; 각 추가자료는 해당 `app90_answers_{batch}_20261206/05_withdraw_preserve.sql`와 `app90_cutoffs_{batch}_20261206/03_withdraw_preserve.sql`로 새 공개/정책만 중지한다. 기존·신규 이력 삭제/타입 다운캐스트 금지. seed의 중복 방지 때문에 그대로 재실행하지 않으며, 보존한 key/policy가 일치할 때 기존 publish/resume 절차로 복구한다. 과거 성적 소급 F·배지 G/H·무료2·ACK 전환은 실행하지 않았다.
 
