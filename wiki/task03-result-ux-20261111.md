@@ -467,3 +467,25 @@ Android 실기기 없음. **LS_phone Emulator** 별도 QA에서 게스트 홈→
 G/H 남은 정책·5명/전체 dry-run·역사시각UNKNOWN·실행주기2분/batch10/45초·실패재처리는 [배지 최신 절](study-badge-system-v1-design.md#2026-12-06-app90-실행자-및-운영-준비)에 통합했다. G source어댑터가 다른Math/legacy첨삭을 모두포괄한다고 보고하지 않는다. 기존개인알림B는 재설치하지 않는다. J요청량15분/1h/24h 비교와비용절감은 운영전환후검증이다. PITR HOLD/유료추가0.
 
 남은 실제 차단 사항: **A성적조회 미설치, 데이터 미검수/미추출 및932전체확대, B/C/D설치·활성승인, 배지미확정정책/GH운영검수, 무료2 DB일치, J별도전환, 로그인서버저장·양OS업데이트·기존기능실기기QA, 최종활성빌드/Store확인·제출승인**. 따라서 전체적용/출시 DONE으로 표시하지 않는다. 다음 작업은 Owner 승인 단위별 운영 사전조회·적용·비파괴원복 준비 상태를 확인하고 iPhone 필터부터 재검증하는 것이다.
+
+
+## 2026-12-06 성적 DB A 운영 적용
+
+**A 운영 설치·DB 검증 DONE / 같은 계정 iPhone 종단 검수 PENDING.** Owner가 이번 턴에 A 운영 적용과 같은 검수 계정의 필터·저장·조회·재실행 검증을 명시 승인했다. 승인 범위는 성적 DB A이며 B정책·C신규키·D등급컷·과거 소급·배지·무료2·삭제ACK·배포·스토어는 포함하지 않는다. 앞 절의 A RPC 미설치 차단 사항은 아래 시각에 해소했다.
+
+- Migration **`20261206104542_app90_mock_result_snapshot_a`**, **2026-12-06 19:45:42 KST** 적용. [실제 SQL](https://github.com/LC3808/legendstudy-app/blob/f3fdb26d785d65ed48f32a5e8abfe9ef35b99d9f/supabase/migrations/20261206104542_app90_mock_result_snapshot_a.sql), [적용·보존·API 검증 영수증](https://github.com/LC3808/legendstudy-app/blob/f3fdb26d785d65ed48f32a5e8abfe9ef35b99d9f/data/mock_expansion/app90_release_20261206/score_a_production/verification.json).
+- 승인된 A00/01/02/03 본문을 재사용하고, 외곽 BEGIN/COMMIT을 단일 트랜잭션으로 합쳤다. `lock_timeout=5s`, `statement_timeout=45s`, 대상 제출표 짧은 쓰기 잠금과 정답키/참조 읽기잠금 아래 사전/사후 검사를 포함했다. 중간 실패 시 설치·참조 연결이 함께 원복되도록 했다. 검증 실패0·비상 원복 실행0.
+- 사전: 새 객체 부재, 기존 submit/detail/account guard MD5 일치, 기존 RLS 확인, **357 정답키·각8개 같은시험 원점수 참조**의 ID·배점·선택·버전·출처 hash 전수 일치. 새로운 등급값/정답키 생성0.
+- 설치: `mock_grade_reference_bindings`, `mock_exam_result_snapshots` 2테이블·인덱스·RLS, 내부함수4개·트리거3개, `own_mock_result_filters()`/`list_own_mock_results(...)` 조회RPC2개. 01의 capture OFF에서 02의 참조 검증 완료 후 ON으로 전환했다. 신규 제출 시 동일 트랜잭션으로 snapshot을 저장한다.
+- 사후: 기존 **347함수의 본문·실행권한 집계 hash 동일**, 기존 RLS정책 집계·기존 public테이블 RLS/ACL 동일. 성적30건·답안 전체 digest, 기존 정답키·등급참조 digest 동일. 기존 submit/detail 함수 MD5 `da570fe7c3e9614226671287fc2a1e6d` / `4b1db3b67740bfc2eb5273b3ad1a4bed` 불변. 기존 실제등급·학습기록·이용권 UPDATE/DELETE0.
+- 권한: 새 테이블 RLS=true, anon/authenticated/service_role 직접 테이블 grant0. 조회RPC는 authenticated만 허용, anon/service_role 불가, SECURITY DEFINER/빈 search_path/기존 계정 lifecycle 가드. 내부 capture/guard 함수의 API 역할 EXECUTE0. 기존 의도된 authenticated SECURITY DEFINER advisor 경고를 권한 해제 사유로 삼지 않았다.
+- 운영 계약 검사 **10개 PASS**: 기존 legendstudy1·2 검수 계정의 transaction-local identity와 실제 authenticated role을 사용해 새 제출→snapshot→목록/필터→detail 원점수/만점 일치, 동일UUID 재시도, 필터 교집합/빈 결과, 다른계정 차단, 무인증 차단을 확인했다. [검증 SQL](https://github.com/LC3808/legendstudy-app/blob/f3fdb26d785d65ed48f32a5e8abfe9ef35b99d9f/data/mock_expansion/app90_release_20261206/score_a_production/runtime_rollback_test.sql). **모든 테스트 INSERT는 ROLLBACK**, 남은 검사용행0. 실제 JWT·앱 조작 검증으로 보고하지 않는다.
+- 운영 HTTP 확인: 새 RPC2개가 PGRST202가 아닌 **401/42501 권한차단**을 비로그인 요청에 반환했다. API schema cache 등록을 확인했다. 실제 로그인 앱의 정상200은 Owner 기기 결과/후속로그로 별도 확인한다.
+
+과거30건 snapshot 소급은 **미실행**이다. 따라서 신규채점 전 새 성적목록/필터가 비어 있는 것은 가능하지만 조회 실패와는 구분해야 한다. 기존원본과 기기기록은 유지된다. B/C/D를 적용한 것으로 표시하거나 신규86키 공개·3362경계 운영 검증으로 확대하지 않는다.
+
+### 동일 계정 iPhone 검수
+
+현재 별도 LS APP90 QA의 legendstudy1 로그인 유지 상태에서 Owner에게 ①수능LAB 재진입 오류 해소 ②기존공개시험 신규채점·성적표시 ③앱완전종료·재실행 복원을 요청했다. 아직 결과 미수신이므로 **NOT_TESTED / OWNER_CHECK_PENDING**. 기존앱을 지우거나 새 앱을 배포하지 않았고 로그인/비밀번호 변경도 없다. 기존 에뮬레이터 게스트PASS를 이번 운영계정 결과로 전용하지 않는다.
+
+비파괴 장애 대응은 기존 A04 그대로: 새 capture 중지·새RPC authenticated권한회수, 기존·신규 이력 보존. 실패한 기존기능에 영향을 주는 삭제/다운캐스트는 없다. 재개는 보존 객체를 검증한 뒤 A05이며 CREATE TABLE 재실행 금지. 19:48 추가 조회에서 원본30건·snapshot0·테스트행0 유지. 현재 원복 필요 사유 없음.
