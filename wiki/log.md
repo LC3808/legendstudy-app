@@ -1,6 +1,6 @@
 ## 2026-12-06 — 승인된 성적 DB A 운영 적용
 
-19:45:42 KST Migration20261206104542. 2테이블/조회RPC2/357기존참조·captureON. 기존347함수·권한/RLS·성적30/답안보존,authenticated 계약10PASS(테스트rollback). 실제iPhone계정 검수결과대기. B/C/D·과거소급·배지·ACK·배포0. [검증·원복·다음일](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용).
+19:45:42 KST Migration20261206104542. 2테이블/조회RPC2/357기존참조·captureON. 기존347함수·권한/RLS·성적30/답안보존,authenticated 계약10PASS(테스트rollback). iPhone동일계정 재실행까지 Owner확인. 고1/2 Registry는존재하나 채점공개0,후보20/31과목 운영미적용 확인. B/C/D·과거소급·배지·ACK·배포0. [검증·원복·다음일](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용).
 
 
 ## 2026-12-06 — APP90 자료86·수능 LAB 연결·기기 검증

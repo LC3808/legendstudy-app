@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL. A 성적DB만 운영 적용 DONE(19:45:42 KST)** — [적용·보존·권한·QA](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용). 새필터/목록RPC·snapshot·357참조/capture ON,기존347함수/권한·성적30/답안보존·rollback검사10PASS. iPhone동일계정 필터/저장/조회/재실행 Owner확인대기,과거소급0. [APP90 전체 결과](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증):45시험932단위·기존READY192,신규86/2210·A18C68후보미적용. Flutter2761/9SKIP·DB1322/경계3362·Analyze·Android서명AAB/iOSunsignedcompile PASS. 배지G51/H26후보·정책/운영승인대기,무료2↔DB3잔여. 대학심볼/essay_growthHOLD·APP89보존. B/C/D·지급·ACK·배포0. 다음:동일계정실검증,잔여자료·개별SQL/활성승인·최종출시QA.
+**PARTIAL. A 성적DB만 운영 적용 DONE(19:45:42 KST)** — [적용·보존·권한·QA](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용). 새필터/목록RPC·snapshot·357참조/capture ON,기존347함수/권한·성적30/답안보존·rollback검사10PASS. iPhone저장/조회/재실행 Owner확인,과거소급0. [APP90 전체 결과](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증):45시험932단위·기존READY192,신규86/2210·A18C68후보미적용. Flutter2761/9SKIP·DB1322/경계3362·Analyze·Android서명AAB/iOSunsignedcompile PASS. 배지G51/H26후보·정책/운영승인대기,무료2↔DB3잔여. 대학심볼/essay_growthHOLD·APP89보존. B/C/D·지급·ACK·배포0. 고1/2 Registry존재·채점공개0 확인. 다음:B/C/D별도승인·잔여자료·출시QA.
 
 ## 2026-12-02 학생 활성화 제품 검수
 
