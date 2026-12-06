@@ -1,0 +1,911 @@
+{
+  "status": "APPLIED_DB_VERIFIED_DEVICE_PENDING",
+  "migration": "20261206104542_app90_mock_result_snapshot_a",
+  "applied_at_kst": "2026-12-06 19:45:42",
+  "scope": "Approved score DB A only; B/C/D grade expansion, badge, credit, deletion ACK, deployments excluded",
+  "preflight": {
+    "preflight": {
+      "checked_at": "2026-12-06T10:44:42.58822+00:00",
+      "attempt_count": 30,
+      "answers_digest": "107e0a6adaa86caa76364fb8fdf065f4",
+      "attempts_digest": "c4054c818ca13fae82c06b3f228522fe",
+      "original_functions": [
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "hash": "4b1db3b67740bfc2eb5273b3ad1a4bed",
+          "signature": "fetch_own_mock_attempt(uuid)"
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "hash": "da570fe7c3e9614226671287fc2a1e6d",
+          "signature": "submit_mock_attempt(uuid,uuid,uuid,uuid,text,jsonb)"
+        }
+      ],
+      "manual_score_candidates": []
+    }
+  },
+  "postflight": {
+    "postflight": {
+      "rpc_acl": [
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "name": "list_own_mock_results",
+          "config": [
+            "search_path=\"\""
+          ],
+          "security_definer": true
+        },
+        {
+          "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+          "name": "own_mock_result_filters",
+          "config": [
+            "search_path=\"\""
+          ],
+          "security_definer": true
+        }
+      ],
+      "bindings": 357,
+      "snapshots": 0,
+      "checked_at": "2026-12-06T10:45:54.334477+00:00",
+      "answers_digest": "107e0a6adaa86caa76364fb8fdf065f4",
+      "attempts_digest": "c4054c818ca13fae82c06b3f228522fe",
+      "capture_enabled": "O"
+    }
+  },
+  "before": {
+    "checked_at": "2026-12-06 10:45:15.206616+00",
+    "function_count": 347,
+    "functions_acl_digest": "8873b301aafe2d7605ca6ad8da7f92b8",
+    "policies_digest": "a92c9937a3a22b6e6f7ca668bc40028b",
+    "existing_table_security": {
+      "exams": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "profiles": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "subjects": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "bookmarks": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+        "rls": true
+      },
+      "inquiries": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_core": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "resources": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "math_hints": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "admin_users": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "day_targets": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true
+      },
+      "essay_exams": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "math_errors": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_drafts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "recent_views": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+        "rls": true
+      },
+      "source_posts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "universities": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "content_items": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "credit_grants": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres,account_erasure_executor=rw/postgres}",
+        "rls": true
+      },
+      "exam_subjects": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "invite_tokens": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "invite_visits": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_attempts": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=rw/postgres}",
+        "rls": true
+      },
+      "math_problems": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_attempts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "exam_questions": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=arwd/postgres}",
+        "rls": true
+      },
+      "payment_events": {
+        "acl": "{postgres=arwdDxtm/postgres,essay_executor=ar/postgres}",
+        "rls": true
+      },
+      "payment_orders": {
+        "acl": "{postgres=arwdDxtm/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "study_sessions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+        "rls": true
+      },
+      "credit_accounts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres,account_erasure_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_questions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "inquiry_replies": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_evaluations": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=rw/postgres}",
+        "rls": true
+      },
+      "math_subproblems": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_evaluations": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "math_problem_sets": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "math_step_regions": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "mock_exam_answers": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+        "rls": true
+      },
+      "quality_operators": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=ard/postgres}",
+        "rls": true
+      },
+      "mock_exam_attempts": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=d/postgres,service_role=rd/postgres}",
+        "rls": true
+      },
+      "payment_operations": {
+        "acl": "{postgres=arwdDxtm/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "user_notifications": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "answer_key_versions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+        "rls": true
+      },
+      "credit_transactions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=ar/postgres,account_erasure_executor=rw/postgres}",
+        "rls": true
+      },
+      "invite_attributions": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_hint_exposures": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_solution_steps": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_exam_resources": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "feedback_submissions": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+        "rls": true
+      },
+      "ingestion_quarantine": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_evaluated_paths": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_extraction_runs": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "student_applications": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "essay_learning_events": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "grade_cutoff_versions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+        "rls": true
+      },
+      "inquiry_notifications": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "inquiry_status_events": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_billing_bindings": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_scoring_criteria": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "math_source_artifacts": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "feedback_notifications": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=rw/postgres}",
+        "rls": true
+      },
+      "human_quality_findings": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_attempt_artifacts": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_step_dependencies": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_billing_decisions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_improvement_items": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "essay_practice_sessions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "essay_question_evidence": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "grade_cutoff_references": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "human_quality_judgments": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_error_propagations": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_evaluation_sources": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_extraction_regions": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_solution_exposures": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "resource_resolver_quota": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "essay_ai_processing_runs": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "essay_generated_rewrites": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "math_canonical_solutions": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "math_evaluation_criteria": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_evaluation_profiles": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "student_schedule_actions": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "account_deletion_requests": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "admission_schedule_events": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "essay_evaluation_criteria": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_evaluation_evidence": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "application_schedule_links": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "essay_improvement_progress": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "math_considered_references": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "student_application_events": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "essay_evaluation_dimensions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "student_target_universities": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true
+      },
+      "admission_schedule_revisions": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "home_configuration_revisions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "student_schedule_preferences": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "math_canonical_solution_steps": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      }
+    },
+    "attempts": 30,
+    "attempts_digest": "c4054c818ca13fae82c06b3f228522fe",
+    "answers": 880,
+    "answers_digest": "107e0a6adaa86caa76364fb8fdf065f4",
+    "keys_digest": "4dd322996b8a558747e4afb387070ff0",
+    "references_digest": "30697770b77d3f97e88df40a70692fb4"
+  },
+  "after": {
+    "checked_at": "2026-12-06 10:45:57.563829+00",
+    "function_count": 347,
+    "functions_acl_digest": "8873b301aafe2d7605ca6ad8da7f92b8",
+    "policies_digest": "a92c9937a3a22b6e6f7ca668bc40028b",
+    "existing_table_security": {
+      "exams": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "profiles": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "subjects": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "bookmarks": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+        "rls": true
+      },
+      "inquiries": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_core": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "resources": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "math_hints": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "admin_users": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "day_targets": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true
+      },
+      "essay_exams": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "math_errors": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_drafts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "recent_views": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+        "rls": true
+      },
+      "source_posts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "universities": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "content_items": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "credit_grants": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres,account_erasure_executor=rw/postgres}",
+        "rls": true
+      },
+      "exam_subjects": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+        "rls": true
+      },
+      "invite_tokens": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "invite_visits": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_attempts": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=rw/postgres}",
+        "rls": true
+      },
+      "math_problems": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_attempts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "exam_questions": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=arwd/postgres}",
+        "rls": true
+      },
+      "payment_events": {
+        "acl": "{postgres=arwdDxtm/postgres,essay_executor=ar/postgres}",
+        "rls": true
+      },
+      "payment_orders": {
+        "acl": "{postgres=arwdDxtm/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "study_sessions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+        "rls": true
+      },
+      "credit_accounts": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres,account_erasure_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_questions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "inquiry_replies": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_evaluations": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=rw/postgres}",
+        "rls": true
+      },
+      "math_subproblems": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_evaluations": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "math_problem_sets": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "math_step_regions": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "mock_exam_answers": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+        "rls": true
+      },
+      "quality_operators": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=ard/postgres}",
+        "rls": true
+      },
+      "mock_exam_attempts": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=d/postgres,service_role=rd/postgres}",
+        "rls": true
+      },
+      "payment_operations": {
+        "acl": "{postgres=arwdDxtm/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "user_notifications": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "answer_key_versions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+        "rls": true
+      },
+      "credit_transactions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=ar/postgres,account_erasure_executor=rw/postgres}",
+        "rls": true
+      },
+      "invite_attributions": {
+        "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_hint_exposures": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_solution_steps": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_exam_resources": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "feedback_submissions": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+        "rls": true
+      },
+      "ingestion_quarantine": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_evaluated_paths": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_extraction_runs": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "student_applications": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "essay_learning_events": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "grade_cutoff_versions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+        "rls": true
+      },
+      "inquiry_notifications": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "inquiry_status_events": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_billing_bindings": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_scoring_criteria": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "math_source_artifacts": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "feedback_notifications": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=rw/postgres}",
+        "rls": true
+      },
+      "human_quality_findings": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_attempt_artifacts": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_step_dependencies": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_billing_decisions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arw/postgres}",
+        "rls": true
+      },
+      "essay_improvement_items": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "essay_practice_sessions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "essay_question_evidence": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "grade_cutoff_references": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "human_quality_judgments": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "math_error_propagations": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_evaluation_sources": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_extraction_regions": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_solution_exposures": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "resource_resolver_quota": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "essay_ai_processing_runs": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "essay_generated_rewrites": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "math_canonical_solutions": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "math_evaluation_criteria": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "math_evaluation_profiles": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      },
+      "student_schedule_actions": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "account_deletion_requests": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "admission_schedule_events": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "essay_evaluation_criteria": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,essay_executor=r/postgres}",
+        "rls": true
+      },
+      "essay_evaluation_evidence": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "application_schedule_links": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "essay_improvement_progress": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "math_considered_references": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=arw/postgres}",
+        "rls": true
+      },
+      "student_application_events": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "essay_evaluation_dimensions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=r/postgres,essay_executor=arwd/postgres}",
+        "rls": true
+      },
+      "student_target_universities": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=arwd/postgres}",
+        "rls": true
+      },
+      "admission_schedule_revisions": {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "home_configuration_revisions": {
+        "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+        "rls": true
+      },
+      "student_schedule_preferences": {
+        "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres}",
+        "rls": true
+      },
+      "math_canonical_solution_steps": {
+        "acl": "{postgres=arwdDxtm/postgres,math_executor=r/postgres}",
+        "rls": true
+      }
+    },
+    "attempts": 30,
+    "attempts_digest": "c4054c818ca13fae82c06b3f228522fe",
+    "answers": 880,
+    "answers_digest": "107e0a6adaa86caa76364fb8fdf065f4",
+    "keys_digest": "4dd322996b8a558747e4afb387070ff0",
+    "references_digest": "30697770b77d3f97e88df40a70692fb4"
+  },
+  "preservation": {
+    "function_count": true,
+    "functions_acl_digest": true,
+    "policies_digest": true,
+    "existing_table_security": true,
+    "attempts": true,
+    "attempts_digest": true,
+    "answers": true,
+    "answers_digest": true,
+    "keys_digest": true,
+    "references_digest": true
+  },
+  "runtime": {
+    "verification": {
+      "scope": "authenticated role with transaction-local test-account claims; not a real JWT or device test",
+      "checks": [
+        "list/filter contract",
+        "new submit capture",
+        "raw score/max preservation",
+        "detail consistency",
+        "retry idempotency",
+        "filter metadata",
+        "combined filters",
+        "wrong filter empty",
+        "other-account isolation",
+        "missing-identity denied"
+      ],
+      "result": "PASS",
+      "cleanup": "ROLLBACK",
+      "persisted_test_rows": 0
+    }
+  },
+  "device": {
+    "account": "existing legendstudy1 QA account",
+    "status": "OWNER_CHECK_PENDING"
+  },
+  "rollback": "04_rollback.sql disables capture/revokes new reads and preserves source and derived records; not executed",
+  "historical_backfill": 0,
+  "source_sha256": {
+    "00_preflight.sql": "62a3e8b446b35d632ab70fa58eb6935e97c785be7526015f0d16539292096bff",
+    "01_install.sql": "29a72f269e5a0f7b9c54ce5bbaf2496275b512de97f9d8aa2e1431f44e81c0ba",
+    "02_bind_reviewed_cutoffs.sql": "914fcc369526b413a1d01f874469d5cb614597bd391b4a5743516fb365627871",
+    "03_validate.sql": "aeb2bbdf393ef4e4e5755da7c8af431086fb4cd3f5e2d72ceefd3c134ab220ec",
+    "04_rollback.sql": "4251e1c25079b226802b536c2f7a45a566c884214d3e449499d06f9b161e6b11"
+  },
+  "applied_sql_sha256": "9b5914a0eff01587516ad4bcfbff19681917233a3be2afd26746596a08d2a797",
+  "api_anonymous_probe": [
+    {
+      "rpc": "own_mock_result_filters",
+      "status": 401,
+      "code": "42501",
+      "message": "permission denied for function own_mock_result_filters",
+      "expected": "anonymous denied; endpoint resolved, not PGRST202"
+    },
+    {
+      "rpc": "list_own_mock_results",
+      "status": 401,
+      "code": "42501",
+      "message": "permission denied for function list_own_mock_results",
+      "expected": "anonymous denied; endpoint resolved, not PGRST202"
+    }
+  ],
+  "migration_record_md5": "dc3c99e65c34e2278b7f43d2cf4c3c4e",
+  "security": {
+    "new_rpc_authenticated": true,
+    "new_rpc_anon": false,
+    "new_rpc_service_role": false,
+    "internal_api_execute_grants": 0,
+    "direct_api_table_grants": 0,
+    "new_tables_rls": true
+  },
+  "rollback_test_post_counts": {
+    "attempts": 30,
+    "snapshots": 0,
+    "test_rows_persisted": 0
+  }
+}

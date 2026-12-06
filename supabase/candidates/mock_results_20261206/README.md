@@ -1,6 +1,6 @@
 # Mock result snapshot candidate — 2026-12-06
 
-**NOT DEPLOYED. Owner execution only.** Existing APP88/APP89 `submit_mock_attempt` and
+**A DEPLOYED on 2026-12-06 19:45:42 KST with explicit Owner approval** as `20261206104542_app90_mock_result_snapshot_a`. Files00/01/02/03 were executed in one transaction with bounded locks/timeouts; capture is enabled,357 existing reference bindings installed, historical backfill0. Do not re-run installation. Runtime rollback test passed; iPhone same-account end-to-end confirmation is pending. See `data/mock_expansion/app90_release_20261206/score_a_production/verification.json`. B/C/D and other operational packages remain undeployed. Existing APP88/APP89 `submit_mock_attempt` and
 `fetch_own_mock_attempt` signatures, bodies, permissions, immutable attempts/answers are preserved.
 
 1. `00_preflight.sql`: read-only hashes, RLS, source row counts/digests. Stop on drift.
