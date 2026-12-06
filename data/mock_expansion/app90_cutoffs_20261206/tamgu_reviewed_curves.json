@@ -1,0 +1,1270 @@
+{
+  "rows": [
+    {
+      "file": "1647_3.png",
+      "source_sha256": "107e461fc18f7a4e1e4148c6dcc291baf8ab61e0174c0962a23d1c1de8567cc0",
+      "lower_bounds": [
+        47,
+        42,
+        37,
+        31,
+        24,
+        13,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_4.png",
+      "source_sha256": "577897800b17eaff3b388df516b420fbcb50cbb4525c55f571c3ba8c2b3ae832",
+      "lower_bounds": [
+        39,
+        33,
+        26,
+        20,
+        15,
+        11,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_5.png",
+      "source_sha256": "9dce60104ed002b79ea2687be23cd1ab5b4c9018b5556ecac37e48d6abc4353a",
+      "lower_bounds": [
+        45,
+        38,
+        33,
+        27,
+        19,
+        12,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_7.png",
+      "source_sha256": "04f6766266d4981273ffcc66011f59e36b0f34afa640821c2eef321ff8814c7c",
+      "lower_bounds": [
+        45,
+        37,
+        29,
+        21,
+        14,
+        9,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_8.png",
+      "source_sha256": "1fafff840c4f62efc0a9343cf0ff4aef35554d891da5b55fc3bf6bcc52cd07ba",
+      "lower_bounds": [
+        45,
+        37,
+        28,
+        21,
+        14,
+        11,
+        7,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_10.png",
+      "source_sha256": "c45e11a9d11366709c171346b374f244d5b3e825d9f8ae9a12a650821334b012",
+      "lower_bounds": [
+        47,
+        42,
+        36,
+        28,
+        17,
+        11,
+        8,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_9.png",
+      "source_sha256": "82f814e9867954989fd39c9a1f23c53149f0e551e58119fc8d3efd35f4bb70b9",
+      "lower_bounds": [
+        47,
+        39,
+        33,
+        24,
+        14,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_11.png",
+      "source_sha256": "ce4af718c1173bbf7b86f6e734c1b790921154cccd7a404e384d1a1c1009daf4",
+      "lower_bounds": [
+        46,
+        41,
+        36,
+        29,
+        20,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_13.png",
+      "source_sha256": "896bd65edf67cb486996510514c97ee124e25d585b0bd74605a8e699a5b45e4d",
+      "lower_bounds": [
+        44,
+        36,
+        31,
+        25,
+        18,
+        14,
+        10,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_14.png",
+      "source_sha256": "080c6417d52f7b0d51b7225e1b55c3d3bbfb1796672a59a20403b155e18ee6a4",
+      "lower_bounds": [
+        44,
+        37,
+        31,
+        24,
+        18,
+        13,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1647_15.png",
+      "source_sha256": "fe142dd17565cec6f6bd4f926939c0d5a66742bf8a07ccacf44fcc6d5b3c762e",
+      "lower_bounds": [
+        45,
+        39,
+        33,
+        27,
+        19,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_5.png",
+      "source_sha256": "00f6c73962c334cee9622e32372bd24c6e2cc5383b3761606b31beea675c7487",
+      "lower_bounds": [
+        43,
+        37,
+        30,
+        25,
+        20,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_6.png",
+      "source_sha256": "55e79a6bfb834e0613bc9e4a0a816c5caea6b69ffee800b92c4ba6715c378435",
+      "lower_bounds": [
+        41,
+        33,
+        28,
+        22,
+        16,
+        12,
+        9,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_7.png",
+      "source_sha256": "70d0956bf41dd2c8a7db7c7d125a67714a3dbd27cd83710d85ec56f480d3375f",
+      "lower_bounds": [
+        45,
+        41,
+        36,
+        27,
+        22,
+        14,
+        11,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_8.png",
+      "source_sha256": "e2a9a2ca8da0eeac908c60e7fe7aa2c0cf8a2e0881b5afecaf1543a492eec1cb",
+      "lower_bounds": [
+        47,
+        42,
+        36,
+        30,
+        22,
+        16,
+        12,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_9.png",
+      "source_sha256": "2dd1d3bfb76fb62ea718062352d2585400c647fc881d96768f1e76ca274754a9",
+      "lower_bounds": [
+        45,
+        39,
+        31,
+        23,
+        15,
+        11,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_10.png",
+      "source_sha256": "7efbc2759b2378536a81eff8647a8054045ca2a1f2d4282ead52ca9c0c5b5692",
+      "lower_bounds": [
+        46,
+        40,
+        31,
+        22,
+        14,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_12.png",
+      "source_sha256": "319adec8a22f360b07f2e28c6e878a790514479e4db4dc5dc9935a17c7b41bd3",
+      "lower_bounds": [
+        45,
+        40,
+        34,
+        26,
+        19,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_11.png",
+      "source_sha256": "c381e564ee4a712dd34c7c958611c83e81d34af826a080654be45a1aaa9a2f2f",
+      "lower_bounds": [
+        41,
+        33,
+        26,
+        18,
+        13,
+        10,
+        7,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_13.png",
+      "source_sha256": "72f9d20c3f44e1c3b5f44d9bf44e4bd8b299e88c7015fa880f074d1696da0d17",
+      "lower_bounds": [
+        47,
+        41,
+        32,
+        24,
+        18,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1635_15.png",
+      "source_sha256": "b7d31584582ee2ffbdc8380e17cf9c4b1d58c5d1a4f6ff930cca5c311916bff5",
+      "lower_bounds": [
+        44,
+        37,
+        29,
+        23,
+        18,
+        14,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_3.png",
+      "source_sha256": "a9654583a3cf13e1960d517e0bf81d244eae99d642c0da07f67b7a9bd5452ca8",
+      "lower_bounds": [
+        43,
+        38,
+        34,
+        29,
+        23,
+        15,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_4.png",
+      "source_sha256": "bd78378fc5b342c76870b2445c47d91c41312c8c11bea26fb45190c601add08f",
+      "lower_bounds": [
+        45,
+        42,
+        39,
+        34,
+        24,
+        16,
+        12,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_5.png",
+      "source_sha256": "cd1b11ed035334237b713b8054957943ac4cf02d25ea618caeff7f2cd404433b",
+      "lower_bounds": [
+        47,
+        44,
+        39,
+        34,
+        25,
+        16,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_6.png",
+      "source_sha256": "5b90a1e07b3dd9e726143ece8b80d690973452bd14f39fcc099de8f8b5cc506e",
+      "lower_bounds": [
+        45,
+        40,
+        35,
+        30,
+        20,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_7.png",
+      "source_sha256": "755d3aca4dd0ceb8f9799e247c183a8afea471880337b7eece474c593c86c7a3",
+      "lower_bounds": [
+        42,
+        34,
+        28,
+        20,
+        14,
+        11,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_8.png",
+      "source_sha256": "d7b55c93687507eac72ba52d6b74bccab812b2b2c776f8ceb1f29021cc7c210a",
+      "lower_bounds": [
+        43,
+        34,
+        28,
+        21,
+        16,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_10.png",
+      "source_sha256": "79896422884fda6c95d840e62ca02990a6d521ed77a6c47d94b66b16661b1c95",
+      "lower_bounds": [
+        42,
+        36,
+        31,
+        26,
+        19,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_9.png",
+      "source_sha256": "ea6238adb3b3625fce840fb38b99b07906a4333591e7a18ab8f0f99ba8efae7c",
+      "lower_bounds": [
+        44,
+        38,
+        34,
+        27,
+        20,
+        11,
+        10,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_11.png",
+      "source_sha256": "c826b43a684526d06fc70fd748ef6edc10f32a2a9211208470552da9d56b528c",
+      "lower_bounds": [
+        44,
+        39,
+        33,
+        26,
+        17,
+        14,
+        10,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_12.png",
+      "source_sha256": "fdce741623f5c19f27844d6e59f205c3ac5e3d7982bd78cdccd4cad6bf1546e7",
+      "lower_bounds": [
+        47,
+        41,
+        34,
+        27,
+        18,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_13.png",
+      "source_sha256": "f1474c0ca5cf6e919e29f3e10e2337fb929b291e079689c25a176dcb3fd5d674",
+      "lower_bounds": [
+        48,
+        44,
+        39,
+        32,
+        26,
+        21,
+        16,
+        10
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_14.png",
+      "source_sha256": "6760bc65a1b706fbbdf9f18fe255600989d7c6b9b6fb56c6af368a2ba7132634",
+      "lower_bounds": [
+        47,
+        42,
+        38,
+        32,
+        26,
+        20,
+        16,
+        10
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1615_15.png",
+      "source_sha256": "4c928f5f1b48d4909234b0f1578fba21382ab6af6135cfd8ce5e16ce61544ea0",
+      "lower_bounds": [
+        48,
+        45,
+        39,
+        34,
+        31,
+        24,
+        14,
+        10
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_3.png",
+      "source_sha256": "4de8df49b0d997d59fef43c8e43bd986243da4f2d388a77c126eff88ba1ad231",
+      "lower_bounds": [
+        45,
+        39,
+        33,
+        28,
+        20,
+        12,
+        9,
+        3
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_4.png",
+      "source_sha256": "612f58ad7503da676bcd0233b3922f8ff41d0d25297651141f704b203d6f49c2",
+      "lower_bounds": [
+        40,
+        33,
+        26,
+        20,
+        13,
+        10,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_5.png",
+      "source_sha256": "15a9d97f5c7697c82cc3c35dfadeca40641e0456ee5160f4763eeeae33e25729",
+      "lower_bounds": [
+        43,
+        38,
+        32,
+        25,
+        18,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_6.png",
+      "source_sha256": "afb0b017994ec6f28d90b9b7f5770c4bb2ec2ccb43b5b0e35ad3129f499a126a",
+      "lower_bounds": [
+        45,
+        40,
+        33,
+        27,
+        19,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_7.png",
+      "source_sha256": "62311217b9caf97c0b660252ce9669e2851e137300657d0205dd9bd63d7a05e5",
+      "lower_bounds": [
+        43,
+        35,
+        28,
+        21,
+        14,
+        11,
+        9,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_8.png",
+      "source_sha256": "246a95b5cd9dbc06e5a59a33fd67af3ad5d7422942dd9d50068f7c44fc1a4c99",
+      "lower_bounds": [
+        42,
+        35,
+        27,
+        20,
+        15,
+        11,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_10.png",
+      "source_sha256": "7145f4ef659c6c41be8fa29dd6b80fd9b8aa400c0b78c1f5863f2ebec9769bd5",
+      "lower_bounds": [
+        42,
+        37,
+        31,
+        24,
+        15,
+        11,
+        9,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_9.png",
+      "source_sha256": "b66060a7883745a149f0b02f9a17698ead5c529c4b87ca0342dea81c4c5e5b0f",
+      "lower_bounds": [
+        44,
+        36,
+        27,
+        19,
+        13,
+        10,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_11.png",
+      "source_sha256": "3563154680404588af116a8f6a653d7fd2520d263c55449a4f35ed319d36f74e",
+      "lower_bounds": [
+        44,
+        38,
+        30,
+        25,
+        19,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_13.png",
+      "source_sha256": "e85e59c96fa0057b6584c931fc4627dd6bed41d9957b6590b498bc17be78704d",
+      "lower_bounds": [
+        44,
+        40,
+        34,
+        27,
+        20,
+        15,
+        11,
+        9
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_14.png",
+      "source_sha256": "fdeeee67645f9aa663ab2d5c4d56ff74a957e1dc0ace2916f2b78348ed8cf590",
+      "lower_bounds": [
+        43,
+        37,
+        31,
+        25,
+        19,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1694_15.png",
+      "source_sha256": "ab652196f446a67374bb043b6ff41c0f6ccf2fc384ed3ddf8c97074eedf2db6e",
+      "lower_bounds": [
+        42,
+        36,
+        30,
+        22,
+        17,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_4.png",
+      "source_sha256": "516907510f3e787008118fc15b2d13a652d000f29325d72fcf3df4ea079a0644",
+      "lower_bounds": [
+        42,
+        36,
+        30,
+        23,
+        18,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_5.png",
+      "source_sha256": "86e35eeaa2440f9951f0a6f20270d232dbbad9e0de74b5117f58f12b6415fa03",
+      "lower_bounds": [
+        41,
+        34,
+        27,
+        22,
+        16,
+        12,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_6.png",
+      "source_sha256": "ba34656af8aa2431832767d8ad4207388f3cabf9062483cd3979835f2d14aa11",
+      "lower_bounds": [
+        46,
+        40,
+        35,
+        28,
+        19,
+        14,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_8.png",
+      "source_sha256": "39b541b2852acf29090e7f1eaefe4e32c52ff9d57720826a100cbc1897f7a3eb",
+      "lower_bounds": [
+        45,
+        38,
+        30,
+        23,
+        16,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_10.png",
+      "source_sha256": "ec507cbe44434f512598842b2e99de8f555e830fcd1e1d1ca4b3c66e4a0ee3ba",
+      "lower_bounds": [
+        41,
+        34,
+        27,
+        20,
+        14,
+        10,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_11.png",
+      "source_sha256": "c64def630d1a2a76ecda87604f82c7e16330fca37f37ed8da1bc3473d80b3fac",
+      "lower_bounds": [
+        43,
+        36,
+        30,
+        24,
+        18,
+        13,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_13.png",
+      "source_sha256": "35f980c003f21028a8aa20172846bc78517ac43ca22bbdbe78829918d3982287",
+      "lower_bounds": [
+        44,
+        39,
+        32,
+        26,
+        20,
+        16,
+        12,
+        9
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_14.png",
+      "source_sha256": "ae2e17e281ce9e9b645cf4924cdf53603f3ae781293d8c34c455f701b55a7a5c",
+      "lower_bounds": [
+        45,
+        40,
+        33,
+        27,
+        20,
+        15,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1685_15.png",
+      "source_sha256": "47979b5e68723e91cd57cc9d39100a136bb6f47ab63b207a2744fe1f913f0934",
+      "lower_bounds": [
+        45,
+        40,
+        33,
+        26,
+        19,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_3.png",
+      "source_sha256": "3db985f3afdee27b4c3f483a23cc74527de98cfd6b49786ed14ff9f387d5d36b",
+      "lower_bounds": [
+        47,
+        42,
+        38,
+        32,
+        24,
+        15,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_4.png",
+      "source_sha256": "fac8f0c3747d84d6b2c8f11a156bc5c8c31ffc1bb44957b085d5aac2cad6bdf4",
+      "lower_bounds": [
+        45,
+        39,
+        33,
+        25,
+        17,
+        11,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_5.png",
+      "source_sha256": "82c24dfc40469e03421d0a546fbaa7b212691700dcfb95da476979038f756225",
+      "lower_bounds": [
+        44,
+        39,
+        33,
+        26,
+        19,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_6.png",
+      "source_sha256": "62b806f5fed258a088f1d63e375eb75484c91d950eab7dad1a3ee053c74dd9c2",
+      "lower_bounds": [
+        46,
+        42,
+        35,
+        30,
+        22,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_7.png",
+      "source_sha256": "dbbaf2a7f8a307f28d6e8c5707851260dd5c497a72ef0286f6a84df6571fd42d",
+      "lower_bounds": [
+        48,
+        44,
+        38,
+        30,
+        23,
+        13,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_8.png",
+      "source_sha256": "f4533729f27a591f9836a7dcf5d5f2e9a39eb44ab7650e2d5d7adbbe00dd6284",
+      "lower_bounds": [
+        46,
+        42,
+        33,
+        24,
+        16,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_10.png",
+      "source_sha256": "c5ce116583b9acbb6ff2bad13923c6d7881d74f29f31248e5f3d1c92984de153",
+      "lower_bounds": [
+        45,
+        41,
+        34,
+        25,
+        19,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_9.png",
+      "source_sha256": "8017b504e2a3777a73109cb843a3831d41b0cabfbe9efd04a01808f898859e54",
+      "lower_bounds": [
+        48,
+        45,
+        36,
+        28,
+        19,
+        14,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_11.png",
+      "source_sha256": "f5740051f89960a74eee5fdf3db742c4450cf1074689215bbdc7a096dc944b57",
+      "lower_bounds": [
+        44,
+        37,
+        29,
+        23,
+        16,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_12.png",
+      "source_sha256": "cfcb4cbc1ffefba2ed5fb6e8d4b067f0315e4b5484068ec2db3b4195c26005ac",
+      "lower_bounds": [
+        47,
+        39,
+        33,
+        25,
+        17,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_13.png",
+      "source_sha256": "3267c14dbff59dd2f010fd1544a90d0160e10669b546aee7384051489aa2c550",
+      "lower_bounds": [
+        47,
+        42,
+        37,
+        29,
+        22,
+        17,
+        13,
+        10
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_14.png",
+      "source_sha256": "f5527ea009eeedc368f90882c5ad89e57ead4f0b2d286c645565f334229bb181",
+      "lower_bounds": [
+        44,
+        38,
+        31,
+        24,
+        18,
+        13,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1667_15.png",
+      "source_sha256": "7f750d6e1ecf1de311e6595f20f8af23e543cdaa67f0144ac652c8f02c889c06",
+      "lower_bounds": [
+        46,
+        40,
+        33,
+        27,
+        19,
+        13,
+        10,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1662_9.png",
+      "source_sha256": "50ff230e7c6caeba885c53de1361b4d1f337e05545228b060da925ef864db725",
+      "lower_bounds": [
+        42,
+        38,
+        33,
+        28,
+        23,
+        17,
+        12,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1662_12.png",
+      "source_sha256": "26ef632e316880da39b77f5bdf7c66d6db19b8b59ab4a4a7132350582305a118",
+      "lower_bounds": [
+        43,
+        35,
+        28,
+        23,
+        18,
+        13,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1662_5.png",
+      "source_sha256": "f82b2d211d5f6c52957aef8040b50d67732e97b352ea42bbafdfc946f1975c60",
+      "lower_bounds": [
+        48,
+        44,
+        38,
+        33,
+        25,
+        18,
+        13,
+        9
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    },
+    {
+      "file": "1662_6.png",
+      "source_sha256": "1938bab74979cdf4c304e9ece5d051e4bb7b7fdb4e29daabe81d44de66ead918",
+      "lower_bounds": [
+        43,
+        38,
+        32,
+        25,
+        20,
+        14,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Raw column reviewed directly; standard score ignored; same exam/grade/subject, Tier C."
+    }
+  ],
+  "held": [
+    {
+      "exam_subject_id": "fd249f23-ac0c-5bbf-9e00-f83daf57845f",
+      "reason": "SOURCE_RAW_GRADE_8_MISSING",
+      "file": "1647_6.png",
+      "observed": [
+        45,
+        39,
+        32,
+        25,
+        19,
+        13,
+        9,
+        null
+      ]
+    },
+    {
+      "exam_subject_id": "fd93adc8-a62b-50d2-833f-71d5ba7a7a82",
+      "reason": "SOURCE_RAW_GRADE_8_MISSING",
+      "file": "1694_12.png",
+      "observed": [
+        44,
+        40,
+        34,
+        27,
+        20,
+        13,
+        7,
+        null
+      ]
+    },
+    {
+      "exam_subject_id": "1d301038-09e8-57be-a2bb-5e2199704990",
+      "reason": "EXACT_SUBJECT_IMAGE_NOT_MATCHED",
+      "expected_title": "물리학1"
+    },
+    {
+      "exam_subject_id": "f18a221c-7de4-5a5a-b588-c2d1a353b7c7",
+      "reason": "EXACT_SUBJECT_IMAGE_NOT_MATCHED",
+      "expected_title": "물리학1"
+    }
+  ]
+}
