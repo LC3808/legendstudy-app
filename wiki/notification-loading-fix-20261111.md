@@ -1,5 +1,7 @@
 # 알림 화면 무한 로딩 안정화 — 2026-11-11
 
+최신 상태는 [2026-12-06 운영 재확인 및 APP90 준비](#2026-12-06-운영-재확인-및-app90-준비)를 참조한다. 아래 11/11 개인 알림 RPC 부재는 당시 이력이며, B 소비 계약은 12/1 Owner 적용 후 복구된 상태다.
+
 **코드·자동 테스트·빌드 DONE / 실기기 PARTIAL**. 개인 알림 백엔드 활성화는 이번 범위가 아니다.
 브랜치 `codex/task04-applications-app75`, 수정 전 소스 `efb6b59`; 기존 APP75 자동채점·학습·공지사항을 보존한다.
 [공통 공지사항](notices-system.md), [홈 개인화](home-personalization-and-events.md), [04-C 기기 검수](task04c-device-verification-20261111.md)의 후속이다.
@@ -856,3 +858,32 @@ A도Owner가SQL Editor로설치한뒤에만해당버전이력정합화를한다.
 ## 2026-12-01 통합 알림센터 개발
 
 기존 B 운영소비복구 DONE 유지·재설치0. [실제 구현·화면·66개 검사](student-activation-ui-20261130.md#2026-12-01-phase-1-개선-및-phase-24-구현)를 추가했다. 공지와 개인알림 독립조회, 최초공지직접노출,3필터,상태분리,계정cache격리,개인만모두읽음. 제품코드는개발branch 미배포. 배지알림enum/outbox는격리검증후보이며 운영생성0. A ACK 전환·Worker·스케줄은이번변경에포함하지않음.
+
+
+## 2026-12-06 운영 재확인 및 APP90 준비
+
+**B 소비 복구 DONE 유지 / 통합 알림센터 개발 TESTED / 운영 배지 알림 생성·삭제 ACK 전환 APPROVAL_PENDING**. 이번 작업에서 운영 DB·함수·Worker·cron 변경, 알림 강제 ACK, 배포 및 배지 지급은 수행하지 않았다. [비식별 운영 읽기·출시 영수증](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/release_readiness.json).
+
+### 개인 알림 B와 통합 알림센터
+
+12/6 18:31–18:34 KST SELECT로 `user_notifications` 설치·RLS=true와 소비 RPC4개의 SECURITY DEFINER·빈 search_path·authenticated 실행 허용·anon 실행 차단을 재확인했다. anon/authenticated/service_role 직접 테이블 권한은0이다. B를 재설치하지 않았으며 기존 공지 계약을 변경하지 않았다.
+
+현재 함수 MD5: `user_notifications_list` **2c29a2a9487cbd0cd0af82010498c0ff**, `user_notifications_unread_count` **8178424a41dc59cc6e34d269e2997cd3**, `user_notification_mark_read` **730ac5d60dda957bcbac503368a43f37**, `user_notifications_mark_all_read` **79e1d1618d054ca7781974d68669d345**. 이번에 실제 학생 JWT 호출·양OS 앱 전수 검증·기존 공지 RPC9개 해시 전체 비교까지 수행한 것은 아니다. 기존 12/1 Owner 정상 작동 확인 범위를 유지한다.
+
+통합 알림센터의 공지/개인 독립 조회, 전체·서비스 소식·나의 알림, 부분 실패·캐시·계정 격리, 배지 화면 이동은 기존 구현을 재사용했다. 이번 Flutter **4파일38 PASS**는 배지 진입·알림 이동·숨김 정책을 포함한 집중 검증이며 전체 앱 테스트 수치가 아니다. 개인 알림 소비 복구를 알림 생성·배지 운영 지급 완료로 표시하지 않는다.
+
+### 삭제 알림 ACK A — 현재 pending은10건
+
+기존 과거 **8건**은 당시 관측값이다. 이번 읽기 결과는 **ERASED + notification_pending=true 10건**, DELETION_PENDING + pending=false 2건이다. 이를 다시8건으로 고정해서 운영 계획을 작성하지 않는다. pending 각 건은 정상 sink 수신 성공 후 토큰 ACK로 처리해야 하며 강제 ACK나 일괄 초기화는 실행하지 않는다.
+
+토큰V2의 gate/delivery/audit 테이블과 ACK RPC는 여전히 미설치다. 기존 함수 MD5는 유지됐다: `account_private.guard_request()` **ec2b8f8ffcb86b30a001265563b0d16d**, `account_deletion_notifications(integer)` **ec59befb802d9fff30caee85ab73d3c1**, ID-only ACK **1ad4b8b75e09962770107b96c62871a8**. cron job2는 `* * * * *`, active=true. 운영 Supabase Edge `account-deletion-worker`는 v38이며 이번에 재배포하지 않았다.
+
+검토된 토큰 Worker 후보 **710f400**과 [기존 전환 manifest](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/account_notification_ack_recovery/token_v2/rollout/worker-manifest.json)의11파일 해시를 재확인했다. 이전 위험한 ID-only 수정안으로 전환하지 않는다. 전환 순서는 기존 패키지대로 **사전 기준 확인 → 전달 스케줄 정지 → 실행 종료 확인 → DB gate OFF 설치 → 신규 Worker 배포·해시 검증 → 스케줄 복원 → 전달 활성화 → 사후 확인**이다. 실행·배포·스케줄 변경은 별도 Owner 승인 대상이다.
+
+15분·1시간·24시간 요청량/오류 관측은 실제 전환 이후 수행한다. 현재 요청량 감소 및 ACK23514 해소는 **NOT_TESTED**이며, pending 증가만으로 현재 실패율이나 비용을 추정하지 않는다. 기존 source·성공 ACK·audit를 보존하는 rollback/reapply와 개별 재처리 절차를 재사용한다.
+
+### 배지 ACK 및 다른 출시 조건과 분리
+
+배지 축하 확인 `badge_celebration_ack(uuid)`는 사용자 소유 축하의 확인 시각을 기록하는 계약이며, 삭제 알림 토큰 ACK와 다른 기능이다. 배지 H 실행기는 기존 G 지급/outbox 함수를 호출하는 OFF 후보로 구현·격리 검증했으나, 운영 badge schema 자체가 아직 없다. [H26 검증·G 정책 경계](study-badge-system-v1-design.md#2026-12-06-app90-실행자-및-운영-준비)를 따른다. 알림 B4개 설치를 배지 RPC 설치로 간주하지 않는다.
+
+무료 첨삭권도 독립 조건이다. 이번 운영 읽기에서 signup3 함수3개와 신규 공통 helper 부재를 확인했고, APP 후보는2개 안내를 유지한다. [기존 무료2 적용 패키지](signup-credit-policy-two-20261125.md)를 별도 승인 후 적용하며 기존 회원 잔액·원장·재가입 방지 계약을 변경하지 않는다. APP89 IPA/AAB/Archive는 보존했고 스토어 제출은 하지 않았다.

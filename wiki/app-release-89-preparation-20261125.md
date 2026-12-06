@@ -85,3 +85,49 @@ APP89 source `76cc405028308ceddcc76dca77285e6795346640` 및 기존 산출물은 
 신규 개발 source `c9a1d5eef5afa526b366f5b3996cc1cca87e8b14`: Flutter2,745 PASS/9SKIP, Analyze PASS, Android debug/iOS simulator build PASS. 실제 iOS/Android 기기 및 APP88 업데이트 QA NOT_TESTED. 신규 signedIPA/AAB/업로드/제출/승인/출시0. 운영 배지 설치·최종정책·dry-run·실행자 및 실제 DB3/후보안내2 불일치가 잔여다. 성적 DB SQL·소급 별도 승인, 신규22시험 최종정정 검수,45시험 전체자료 준비는 미완료다.
 
 [개발 범위·운영 적용 경계·전체 데이터 현황](task03-result-ux-20261111.md#2026-12-06-최근-3개년-자동채점과-수능-lab-성적-통합). 운영 DB/ACK 전환/배포/스토어 제출은 이번 작업에서 실행하지 않았다.
+
+
+## 2026-12-06 APP90 최종 통합 후보
+
+**PARTIAL — 신규 후보 1.0.8+90, 운영 적용·활성 빌드·스토어 제출 대기.** 작업 브랜치는 `codex/app90-data-release-20261206`이다. 앞 절의 중간 개발 후보 수치와 이번 최종 검증 결과를 구분한다. APP89 승인 기능을 선택 통합하고 학습 성취 배지·통합 알림센터·수능 LAB 성적 기능을 함께 준비했다. 기존 APP89 IPA/AAB/Archive와 출시 APP88은 보존했다. University Collection/Evolution은 HOLD·이번 출시 제외이며 학습 Catalog 25개 중 `essay_growth` HOLD를 제외한 획득 가능 24개 정책 후보를 유지한다.
+
+### 자료 범위와 운영 상태
+
+| 구분 | 최종 확인 |
+| --- | --- |
+| 최근 3개년 공식 시험 범위 | 45시험·932선택 단위. 모든 단위의 자동채점 공개 완료를 뜻하지 않는다. |
+| 기존 운영 READY | Registry 186행 / canonical 선택 단위 192개. 서로 다른 집계 단위를 합산하지 않는다. |
+| 신규 검수 답안 후보 | 86과목·2,210문항, 정수 배점 78키·소수 배점 8키. 기존 46키 및 1,385문항의 ID·payload 보존. |
+| 신규 등급 후보 | 동일 시험·범위에 연결된 A 공식 절대평가 18개 / C 외부 예상 원점수 68개. 실제 학생 확정 등급 또는 AI 품질 검수 결과가 아니다. |
+| 운영 변경 | DB·실제 배지 지급·삭제 ACK 전환·배포·스토어 제출 모두 0건. 신규 86개는 검증된 적용 후보이며 운영 공개 완료가 아니다. |
+
+[C 최종 답안 SQL 및 검증](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_answers_final_20261206/package.json), [D 최종 등급 SQL](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_cutoffs_final_20261206/01_seed_after_answer_keys.sql), [A–J 적용 순서·정책 결정·출시 준비 기록](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/release_readiness.json)을 재사용한다. 최종 86개 패키지가 이전 46개 실행안을 대체하며 두 패키지를 순차 중복 적용하지 않는다. 신규 4시험의 inactive Registry 후보는 별도 적용 단위다.
+
+C 답안 전용 격리 1,055 PASS, 실제 A18/C68 정책과 공개 게이트를 함께 검증한 C/D 통합 1,322 PASS 및 86키 등급 경계 2,224개를 확인했다. 통합 결과에는 답안 검사가 포함되므로 두 PASS 수를 더하지 않는다. 기존 공개 키·사용자 기록·권한 보존, 계정 격리, 제출·재시도, 비파괴 철회와 동일 정책 ID 재적용을 검증했다. G 배지 엔진 51 PASS, H 실행자 26개 고유 시나리오 검증은 운영 지급과 구분한다.
+
+### 최종 빌드 및 QA
+
+| 항목 | 결과와 한계 |
+| --- | --- |
+| 전체 Flutter 테스트 | **2,761 PASS / 9 SKIP**. SKIP을 PASS로 확대하지 않는다. |
+| 정적 분석 | **PASS** |
+| Android release | **서명 AAB 1.0.8+90 빌드 PASS**. 업로드·제출·승인·출시 미수행. |
+| iOS release | **unsigned compile PASS**. 서명 Archive/IPA 생성 또는 배포 완료가 아니다. |
+| iPhone 12 Pro Max | 별도 `com.legendstudy.app.app90qa` 설치·실행 PASS. 기존 앱을 보존했다. Owner의 LAB ‘준비 중’ 제보에 따라 router를 실제 ScoreOverview로 연결하고 재설치·실행 PASS. **수정 화면 진입 후 Owner 필터 오류 확인. A 운영 RPC 미설치로 정상 조회 차단**. |
+| Android 실기기 | 연결된 실기기 없음 — **NOT_TESTED** |
+| Android Emulator `LS_phone` | 게스트로 기존 2026년 6월 한국사 20문항 채점 → 0/50점·9등급 → 수능 LAB 성적 반영을 실제 확인 — **PASS**. 신규 86개 운영 공개나 로그인 계정 저장 검증을 뜻하지 않는다. |
+| 서버 저장·계정 전환 | 실제 계정 E2E **NOT_TESTED**. 격리 DB·자동 테스트와 구분. |
+| 기존 앱 업데이트 | APP88/APP89 → APP90 업데이트 시 세션·초안·학습 기록·다운로드 보존 **NOT_TESTED**. 별도 QA 설치로 대체하지 않는다. |
+
+기본 빌드 설정 `BADGES_RELEASE_ENABLED=false`, `MOCK_DECIMAL_SCORING=false`를 유지했다. 승인된 운영 DB 설치·검증 후 해당 기능을 활성화한 빌드를 별도로 만들고 재검증해야 한다. 현재 AAB·unsigned compile 성공만으로 신규 배지 또는 소수 배점 기능이 운영 활성화됐다고 보고하지 않는다.
+
+### 남은 출시 조건
+
+1. Owner의 배지 미확정 정책 결정, G/H 설치 OFF·dry-run·승인 활성화 순서를 각각 확인한다. 실제 배지 지급은 별도 승인 대상이다.
+2. 성적·등급·답안 후보 SQL을 A–J 기록의 의존 순서대로 검토·적용하고 운영 조회 및 계정별 저장을 확인한다. 승인 전 현재 DB나 기존 사용자 기록을 변경하지 않는다.
+3. 현재 운영 신규 가입 지급 3개와 후보 무료 2개 안내의 불일치를 기존 무료2 패키지로 해결한다. 기존 회원 잔액·원장을 변경하지 않는다.
+4. 삭제 알림 토큰 ACK 전환은 배지 확인 ACK와 별도 작업이다. 현재 pending 10건을 강제 ACK하지 않으며 별도 승인·정상 수신 후 처리한다.
+5. iPhone 수정 화면 Owner 확인, 로그인·계정 전환·서버 저장, 양OS 업데이트 호환성과 기존 공부 타이머·PDF·논술 LAB 실기기 회귀를 마친다. 미수행 항목은 NOT_TESTED로 유지한다.
+6. 운영 적용 이후 활성 빌드와 iOS 서명 산출물을 준비하고 업로드 직전 스토어 버전·빌드 번호 사용 여부를 재확인한다. APP89 원본은 계속 보존한다. **BUILT와 UPLOADED / SUBMITTED / APPROVED / RELEASED를 구분**하며 이번 후보는 스토어 업로드·심사 제출되지 않았다.
+
+19:26 KST 후속: Owner가 수정 화면의 필터 조회 실패를 확인했다. 운영 SELECT에서 `own_mock_result_filters`, `list_own_mock_results`, `mock_exam_result_snapshots`, `mock_grade_reference_bindings` 부재를 확인했으며 기존 detail RPC는 존재한다. 로그인 수능LAB은 정상PASS가 아니라 **BLOCKED_BY_UNDEPLOYED_SCHEMA**. [원인·A 적용 순서](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증). 운영변경0.
