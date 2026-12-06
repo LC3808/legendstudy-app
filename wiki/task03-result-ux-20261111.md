@@ -614,3 +614,5 @@ Owner 최종 지시로 전체932 등급 분류를 운영 읽기 대조. 공식�
 44ac6d44 전체Flutter2776PASS/9SKIP·전체Analyze PASS. 별도LS APP90 QA 동일Dart소스·MOCK_DECIMAL_SCORING=true로 iOS release 빌드/서명/12ProMax 설치 PASS. 운영앱배포0·스토어0·APP89보존. 원격실행은CoreDevice4000/XPC실패; Owner 직접 열기 요청, 실제선택/채점/저장/재실행은 NOT_TESTED. 기존 QA소스 일치와 bundle com.legendstudy.app.app90qa를 확인했다.
 
 배지 schema 운영미설치 재확인; 정책/활성화 승인 경계 유지. 남은18근거 및 기존192 경계검사, Android최종빌드/양OS검수, 배지G/H·무료2·ACK상태와 필요한 승인, 공식Store버전확인이 남아 통합출시 PARTIAL. 기존932정답자료는 재구축하지 않는다.
+
+후속 검증: 별도 Android QA release APK **BUILT**(1.0.8+90, com.legendstudy.app.app90qa, 소수배점 활성), 성적/등급 격리 DB **161 PASS**(경계1138 포함). 빌드 성공과 기기 검증을 구분한다. Android 연결은 emulator만 확인, 실기기 NOT_TESTED. iPhone 수동 QA 응답 대기. fixture 재생성 시각/임의ID만 복원해 제품 변경 없음.
