@@ -1,0 +1,361 @@
+{
+  "rows": [
+    {
+      "file": "1646_4.png",
+      "source_sha256": "e48dcd65b7e37937b83b619f2ad8a2093ca42230571d7f3df4867d92a9a3a70e",
+      "lower_bounds": [
+        45,
+        39,
+        33,
+        24,
+        16,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1646_5.png",
+      "source_sha256": "68a0ce79204db451bb45ce35e00e8873f2817ec18553cd0b45671f1f95703fb2",
+      "lower_bounds": [
+        47,
+        42,
+        33,
+        26,
+        16,
+        11,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1646_11.png",
+      "source_sha256": "ac252cb83c7a0d61028c84aa8df08a8d52340564c18355a3bf0adc9cb427ac39",
+      "lower_bounds": [
+        50,
+        47,
+        42,
+        36,
+        26,
+        16,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1693_4.png",
+      "source_sha256": "267417c6ac5cdad7684098ec09676c94060e3e384f642d2f76edf726ca437c75",
+      "lower_bounds": [
+        44,
+        38,
+        32,
+        24,
+        15,
+        9,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_12.png",
+      "source_sha256": "0045217a0e6aef243e418303c3aecad9aba87db211e9b76b8080ac25a0c4d5c5",
+      "lower_bounds": [
+        46,
+        42,
+        37,
+        29,
+        21,
+        15,
+        11,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_16.png",
+      "source_sha256": "0614c86e9f98e32ec610d54acfa223bcf0e59495437bd9ec18a73998efc90426",
+      "lower_bounds": [
+        43,
+        30,
+        18,
+        14,
+        12,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_13.png",
+      "source_sha256": "fd46d0cf684301315ab429ba1b1dc161ee31a95aeecf375c5dfdc7a4d7e66818",
+      "lower_bounds": [
+        42,
+        36,
+        31,
+        23,
+        16,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_17.png",
+      "source_sha256": "440bb71d884bb3662708075e19168e3d363c5c4e07112c81819de93fce0e6480",
+      "lower_bounds": [
+        39,
+        32,
+        20,
+        14,
+        11,
+        9,
+        7,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_14.png",
+      "source_sha256": "983beb90e4fc4c5f67cb2dfbc5d2561db03b4d4fd90a2ed4bd7f80ec3bc33223",
+      "lower_bounds": [
+        44,
+        39,
+        34,
+        28,
+        21,
+        14,
+        11,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_18.png",
+      "source_sha256": "7fef71e18859e8d88890ad6bf1ee0f16636fbc26c392539292b90e96743f32b0",
+      "lower_bounds": [
+        42,
+        28,
+        19,
+        15,
+        12,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_15.png",
+      "source_sha256": "495a0ab0cff7fb5ed41dca960b0e331c679559240cc59c860d0845ba6f39524d",
+      "lower_bounds": [
+        47,
+        42,
+        36,
+        26,
+        19,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1668_19.png",
+      "source_sha256": "aed59f4eb4b7bb0e7cf269929e1f591bacd7d4ad0ec92e44a4e3c5437484fea0",
+      "lower_bounds": [
+        41,
+        31,
+        20,
+        14,
+        11,
+        8,
+        6,
+        4
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_7.png",
+      "source_sha256": "ed571ad0700d1eabc6921b55a36df6345c1fc1bf96d7292ee3de388fbdd7ac78",
+      "lower_bounds": [
+        42,
+        36,
+        31,
+        25,
+        19,
+        14,
+        10,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_9.png",
+      "source_sha256": "de37fe56a6bada1e2410268309d8bc25a6052dfbb059b39936274addcd53fcca",
+      "lower_bounds": [
+        40,
+        32,
+        25,
+        19,
+        14,
+        10,
+        8,
+        5
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_10.png",
+      "source_sha256": "41a7488d50ad94cdf8429de8afc5dcef44e26ba4cc07f4019ded870d91754985",
+      "lower_bounds": [
+        44,
+        36,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_12.png",
+      "source_sha256": "28c91e36e4a4c87d75260f00db79216d3f09dbeb02c370fb2316b37fba92841f",
+      "lower_bounds": [
+        48,
+        42,
+        33,
+        23,
+        16,
+        12,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_13.png",
+      "source_sha256": "4717707fcc8cccccefe285f0e755f53c0246192297de2ed1e062073fefeca941",
+      "lower_bounds": [
+        47,
+        37,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_15.png",
+      "source_sha256": "a7c62c045f71abc2bd5bfb4ffe576f797f6ce014552a896ecc069752e3ed1e85",
+      "lower_bounds": [
+        44,
+        37,
+        29,
+        22,
+        16,
+        12,
+        8,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_3.png",
+      "source_sha256": "0d31e97ac476b36cc75f5394882804a6f01a756fca26989de172e7a8c933fa20",
+      "lower_bounds": [
+        47,
+        41,
+        32,
+        24,
+        16,
+        11,
+        9,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_5.png",
+      "source_sha256": "8089bb34b63001ca14d9647fef864bda147a7c07c1a95eb072784cfbce3b4f0a",
+      "lower_bounds": [
+        47,
+        41,
+        34,
+        25,
+        18,
+        14,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    },
+    {
+      "file": "1663_6.png",
+      "source_sha256": "5064fc4404cad00b3951a72a20ed2a6a3e584e600645b686eb52e5ab451253f1",
+      "lower_bounds": [
+        47,
+        41,
+        34,
+        25,
+        18,
+        13,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Direct original raw-column review. Tier C expected reference; standard score ignored."
+    }
+  ]
+}

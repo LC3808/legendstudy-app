@@ -68,5 +68,12 @@
     "sql_md5": "3faa23ddbd161b03af5badf442db1ed3",
     "file": "supabase/migrations/20261206132635_app90_ebs_recovery_verified_scoring_138.sql",
     "sha256": "559d7a276a338ce3de212f77ac4f7154139d26cef7c3209cd12195c2ddb39282"
+  },
+  {
+    "version": "20261206133557",
+    "name": "app90_ebs_g3repair_verified_scoring_23",
+    "sql_md5": "d8df3a1b2d18016462fb112ee0590497",
+    "file": "supabase/migrations/20261206133557_app90_ebs_g3repair_verified_scoring_23.sql",
+    "sha256": "787c860b0753ef63ddc5f3299f85a8ee801f95c46071160c1a4fd88c30e68305"
   }
 ]
