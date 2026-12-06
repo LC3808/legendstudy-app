@@ -194,3 +194,99 @@ iPhone12 Pro Max 삭제 없는 설치·실행 PASS, 영수증 `.local/task03c/in
 Framework SHA256 `69bd4e1fc4c917e9483c7476c839bc0a7dcbb9a7d5a9886e70751b8f2d3b9402`.
 APP74 보존 해시 일치. 실제 학생 제출·운영 DB/RPC·WEB·스토어 변경0.
 과목명 후속 실기기 Owner 확인 대기. Android 빌드/실기기 미실행.
+
+## 2026-12-06 최근 3개년 자동채점과 수능 LAB 성적 통합
+
+**PARTIAL / IMPLEMENTED + ISOLATED_TESTED / DEPLOYMENT_PENDING.** Owner는 시행연도 2024·2025·2026의 고1·고2·고3 전국연합·평가원 모의평가·수능을 대상으로 확대하도록 지시했다. 자료 일부를 전체 완료로 표시하지 않는다. 원점수와 해당 시험의 검증된 예상/절대평가 등급을 학생별 성적 기록에 연결한다. 다른 시험의 참고 컷을 이번 시험 등급으로 대입하던 이전 APP74 정책은 신규 표시에서 종료한다. 기존 제출 원본은 수정하지 않는다.
+
+개발 브랜치 `codex/mock-three-year-lab-20261206`, 구현 `c9a1d5eef5afa526b366f5b3996cc1cca87e8b14`. 운영 DB/소급/배지 지급/ACK 전환/WEB 배포/스토어 제출 **0건**. 신규 릴리스 버전·빌드 미확정. 기존 APP88 및 APP89 원본 산출물을 보존했다.
+
+### 지난 실제 출시 이후 작업과 이번 실행
+
+|범위|검증된 상태|운영/출시와의 구분|
+|---|---|---|
+|APP88 1.0.6+88|iOS 11/18·Android 11/17 RELEASED, source `08345b69`|현재 실제 출시 기준, 기존 PDF·학습·MY 기능 유지|
+|APP89 1.0.7+89|D-Day·무료2 안내 BUILT/UNRELEASED, source `76cc4050`|원본 IPA/AAB 보존, 신규 후보에 승인 기능 10경로만 선택 통합|
+|개인 알림 B|12/1 Owner SQL 및 APP 정상 확인, 운영 소비 RPC4개 존재|조회 복구와 알림 생성은 별개|
+|삭제 ACK A|토큰 계약·격리 테스트 준비|운영 전환 승인 대기, 이번 변경 없음|
+|학습 성취 배지·통합알림센터|Native 페이지·홈/MY·개인/공지 독립 조회 구현, 테스트 완료|Catalog25/학생 목표24/essay_growth HOLD; 정책 최종 승인·설치·실행자·dry-run·지급·출시 잔여|
+|대학 심볼/University Evolution|HOLD / DESIGN_REJECTED|이번 출시 후보의 탭·심볼·획득 표시에서 제외, 기존 후보 이력 보존|
+|무료 첨삭권2|기존 패키지 precheck 읽기 PASS, 후보 안내2/실제 지급3|기존 잔액·원장 변경 없이 Owner SQL 적용 후 일치 필요|
+|최근3개년 데이터·성적 DB·수능 LAB|이번 개발·격리 검증|아래 실제 분모 및 차단 항목 참조, 운영 적용 안 함|
+
+기존 활성화 개발·정책·실행자 근거는 [학생 활성화](student-activation-ui-20261130.md#2026-12-06-학습-배지통합-알림센터-및-app89-선택-통합), [Catalog25/정책표](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비), [무료2 패키지](signup-credit-policy-two-20261125.md)를 재사용한다. 오늘 실행 순서는 출시 후보의 HOLD 범위 정리 → 데이터 확보·검수 → 성적 DB 후보 → Native 조회·동기화 상태 → 회귀·빌드다.
+
+### 적용 분모와 데이터 검수
+
+운영 읽기 기준 등록 **41시험·655과목 occurrence**. 시행연도/학년별 시험은 2024 고1/고2/고3 **4/4/7**, 2025 **4/4/7**, 2026 **3/3/5**다. 기존 자동채점 READY는 **186과목·254정답키**. 기존 고3 전기간 전체 공개 17시험·396과목·443키와 이번 최근3개년 분모를 혼동하지 않는다.
+
+기존 미준비469과목 중 고1·고2 수학 **22시험·22과목·660문항·같은 시험 예상 등급컷22세트**의 기술 검수를 완료했다. 두 정답 추출기·두 배점 추출기·실제 PDF 시각 검수·합계100점·객관식/단답형을 확인했다. **출제기관 최종 정정본 대조는 PENDING**, 따라서 신규 운영 공개0. SQL은 `FINAL_CORRECTION_REVIEW_PENDING` 가드로 실행을 막으며, 단순 수동 삭제 후 운영 실행하는 절차가 아니다. 원본 PDF896개/등급컷 이미지367개 확보가 모두 검수 완료라는 뜻은 아니다.
+
+|등록 범위 상태|과목 수|
+|---|---:|
+|기존 운영 READY|186|
+|기술 검수 후보, 최종 정정 대조 대기|22|
+|문제지 미표시 배점의 해당 회차 공식 규칙 확인 필요|331|
+|정답표 파서 미인식|48|
+|복수 정답표 선택 검증|20|
+|문제/정답 PDF 연결 누락·모호|18|
+|공식 1.5/2.5점 등 소수 배점: 기존 정수 계약 미지원|18|
+|기존 평가원 자료 연결 재검토|11|
+|두 추출기 불일치|1|
+
+등록 범위의 실제 준비율 **186/655(28.4%)**는 이번 작업 전후 동일하다. 22후보를 더한208/655를 운영 완료율로 사용하지 않는다. 331건은 텍스트 추출에서 규칙을 확인하지 못한 것이며 공식 문서에 없다는 단정이 아니다. 반점 배점18과목은 실제 자료가 존재하는 엔진 호환성 GAP으로 분리했다. 기존 앱을 보호하는 계약 버전·배점 타입·계산/결과 UI 확장 검증이 선행되어야 한다. [후보와 정확한 차단 사유](https://github.com/LC3808/legendstudy-app/blob/c9a1d5eef5afa526b366f5b3996cc1cca87e8b14/data/mock_expansion/three_year_20261206/README.md).
+
+시험별·과목별 ID/정답/배점/컷/미완료 사유를 담은 [655과목 coverage.csv](https://github.com/LC3808/legendstudy-app/blob/c9a1d5eef5afa526b366f5b3996cc1cca87e8b14/data/mock_expansion/three_year_20261206/coverage.csv), [구조화된 coverage](https://github.com/LC3808/legendstudy-app/blob/c9a1d5eef5afa526b366f5b3996cc1cca87e8b14/data/mock_expansion/three_year_20261206/coverage.json)를 유지한다. 공식 EBS 목록과 교육청 정답 PDF·교육부 최종 정답 발표를 대조해 전체 **45시험**을 확인했다. 2026년 10월 고1/고2/고3 및 11월 수능4회는 Registry 미등록이다. 해당4회의 과목 분모는 아직 미확정이므로 655를 전체45시험의 과목 수로 확대하지 않는다. [공식 발표 근거](https://github.com/LC3808/legendstudy-app/blob/c9a1d5eef5afa526b366f5b3996cc1cca87e8b14/data/mock_expansion/three_year_20261206/official_exam_inventory.json).
+
+기존 자료 재사용: 고3 기존 `task03b/load_data.json`, 같은 시험 등급컷 원본, 기존 자료와 Registry UUID. 신규 공식 정답의 사후 정정 여부 검수는 자동 파싱 성공과 별개다. PDF 제목의 연도/월/학년 확인을 정확한 시행일 확인으로 확대하지 않는다. 운영 41시험의 `exam_date`가 NULL인 상태를 확인했으며, 날짜가 확인되지 않으면 UI는 `시행일 미확인`을 표시한다. 기사 게시일·예정일을 실제 시험일로 넣지 않는다.
+
+### 저장 및 조회 구현
+
+- 기존 `submit_mock_attempt`·`fetch_own_mock_attempt`는 정의·권한 그대로 사용한다. 새 원점수 계산 엔진이나 개인 성적 원본을 중복 생성하지 않는다.
+- 추가 테이블2: `mock_grade_reference_bindings`(기존 근거8행의 고정 버전 연결), `mock_exam_result_snapshots`(기존 attempt에서 파생된 읽기 모델). 원본 답안/배점/제출 시점/정오/정정 정답 이력은 불변이다.
+- 목록 RPC `list_own_mock_results`와 필터 RPC `own_mock_result_filters`: 자신의 계정만, 기존 탈퇴 상태 검사, SECURITY DEFINER/빈 search_path, 직접 쓰기 권한 없음. 서버 전체 결과에 연도·학년·과목 필터를 적용한 뒤 `(submitted_at, attempt_id)` keyset 페이지를 조회한다.
+- 같은 제출 UUID의 재시도는 동일 결과1건, 실제 재응시는 별도 회차. 동시 제출은 직렬화하고 이전 원본의 회차도 예약한다. 실패한 파생 저장은 트랜잭션을 실패 처리하여 기존 앱의 동일 UUID 재시도로 복구한다. 거짓 저장 완료를 표시하지 않는다.
+- 절대 규칙으로 계산한 등급도 발급 성적표의 `actual_grade`와 다르다. 이번 자동 기록의 actual_grade는 NULL, 상대평가 예상/범위와 확정된 절대 규칙을 구분한다. 직접 입력 성적을 자동 기록으로 덮어쓰지 않는다.
+- 기존 443키 중 **357키**에 같은 시험·같은 선택과목·단일 출처8경계 연결. 상대예상336/공식 절대21. 다른 시험 참고79와 절대 근거 상태 미확정7을 제외한다. 초기 개발 중 선택과목 분리 누락으로 산정한342는 정정됐으며 최종357이다. 같은 자료를 DB와 게스트용 Flutter 참조에 사용한다.
+- Native 수능 LAB: 시험 단위 묶음, 시행일/학년/과목/원점수/등급, 서버 필터, 20개 기록 단위 페이지, 기존 결과/답안 상세 진입. 상세 조회는 기존 immutable RPC 재사용. 계정 전환·늦은 응답·재실행에서 이전 계정 데이터를 숨긴다.
+- 결과 화면: 적용 등급컷, 서버 반영 확인/실패/연결 대기 구분, 수능 LAB 바로가기. 상태 재조회는 답안 재제출과 분리한다. 실패 시 동일 계정의 기존 로컬 기록을 보존한다. 불필요한 polling 없음.
+- WEB 채점 화면은 이번에 새로 만들지 않았다. 동일 기존 Backend RPC 및 신규 파생 계약을 격리 검증했으며, WEB 로그인 실사용 제출을 PASS로 표시하지 않는다.
+
+### 운영 패키지 및 소급
+
+[성적 DB 패키지](https://github.com/LC3808/legendstudy-app/tree/c9a1d5eef5afa526b366f5b3996cc1cca87e8b14/supabase/candidates/mock_results_20261206), Migration `20261206072046_mock_result_snapshots.sql`은 **미적용**이다.
+
+Owner 별도 승인 후 실행 순서: `00_preflight`(직전 계약·원본 digest) → `01_install`(capture OFF) → `02_bind_reviewed_cutoffs`(357세트 성공 시 capture ON) → `03_validate` → `06_backfill_dry_run`. 그 뒤 소급 별도 승인 시 `07_backfill_after_approval`. 01~02 사이 원본 제출은 보존되고 소급 dry-run으로 확인한다. 새 자료 seed는 독립된 패키지이며 최종 정정·날짜 검수 상태를 확인해야 한다.
+
+운영 읽기 dry-run **30기록·6계정**, 기존 실제등급0. 정확한 기존 컷 연결19건, 원점수만11건. 기존11건이라는 이전 보고를 현재 분모로 사용하지 않는다. 사용자 UUID/답안 원문을 문서에 출력하지 않았다. 자동 소급 실행0. 과거 메타데이터로 검증되지 않은 제목/컷은 현재 Registry에서 소급했다는 `metadata_origin`을 명시한다.
+
+비파괴 원복: `04_rollback`은 신규 capture 중단·새 RPC 권한 회수, 원본·파생 기록 보존. 재개는 `05_resume`의 보존 설치 검증 후 실행. 기존 DB 함수·공지·배지·권한·Credit 정책을 바꾸지 않는다. 설치/원복/재적용 파일의 존재가 운영 적용 증거는 아니다.
+
+### 일곱 보존 질문
+
+1. 원래 제출시각, 파생 capture 시각, 현재 Registry를 사용한 소급 시점을 분리한다.
+2. 원본 답안·정답키·컷 버전은 보존하고 계산 근거를 snapshot에 고정한다.
+3. 기존 성적 UPDATE/등급 덮어쓰기 없음. 명시적 원본 삭제에만 해당 파생 행 삭제를 따른다.
+4. 기존 auth 사용자 ID를 사용하며 별도 학생 ID를 만들지 않는다.
+5. 이번 결과는 학습 이력이다. 입시 결과·합격 예측·의사결정 데이터로 오인하지 않는다.
+6. 자신의 계정·기존 lifecycle·삭제 정책을 유지한다. 신규 분석/공유 수집 없음.
+7. 예상/절대 계산값은 파생 데이터이며 원점수·발급 실제 등급과 구분한다.
+
+### 검증 및 실제 화면
+
+- 최종 전체 Flutter **2,745 PASS / 9 SKIP / 0 FAIL**. 관련25검사 및 최종 DB 응답 Flutter 계약20검사 PASS. 중간 회귀에서 발견한 계정/온보딩 fixture 불일치와 Material 경고를 수정한 뒤 전체 재실행했다. 과거 APP75 FAIL5를 이번 결과로 대체하지 않는다.
+- 전체 Analyze **PASS**. Android debug APK **PASS**, iOS simulator debug **PASS**. `flutter_tts` SPM 및 Kotlin 향후 지원 경고는 남지만 이번 빌드 실패는 없다. 서명 release 빌드/스토어 업로드와 구분한다.
+- 성적 DB **51 PASS**: 기존443키·11,170문항·3,486컷 재사용,357binding·동시성·멱등·원복·재개, 신규22seed 결합, 대표2시험 실제 SQL 응답의 Flutter 파싱. 신규 자료 SQL **539 PASS**: 실제키 전체 정상/오답/미응답/부분답안/등급 경계, 권한·기존 함수 보존, 운영 차단 가드·비파괴 원복. 모두 일회용 로컬 PostgreSQL, 운영 적용 아님.
+- 학습 배지 DB **51 PASS + queue6 PASS**, 관련 Flutter7파일 **93 PASS**. 배지 정책/운영 활성화와 별개.
+- 실제 Flutter 390px/320px 큰 글씨 수능 LAB 렌더 **2 PASS**, 배지·홈 렌더 **3 PASS**. 큰 글씨 줄바꿈·스크롤 시각 확인.
+- iPhone12ProMax 연결만 확인, 설치/실행/로그인 **NOT_TESTED**. Android 실기기/Emulator 연결0, 실기기 **NOT_TESTED**. APP88→신규 후보 업데이트, 운영 학생 성적 저장, WEB 로그인 제출/결과 **NOT_TESTED**.
+- [실제 실행 기록 및 빌드/소스 해시](https://github.com/LC3808/legendstudy-app/blob/c9a1d5eef5afa526b366f5b3996cc1cca87e8b14/data/mock_expansion/three_year_20261206/client_verification.json). CI 구성/실행 결과를 주장하지 않는다.
+
+[Native 수능 LAB 390px](assets/task03-result-ux/mock-lab-20261206.png) · [320px/2배 글씨](assets/task03-result-ux/mock-lab-large-text-20261206.png). 실제 Flutter 위젯/한글 폰트 렌더이며 **합성 fixture, 운영 학생·실기기 캡처 아님**. 계정·성적·배지 숫자를 운영 실적으로 사용하지 않는다.
+
+### 남은 출시 차단과 다음 작업
+
+1. 3개년 전체 실제 시행 Registry 보완과 남은 과목의 공식 정답·정정·배점·컷 검수. 동일시험의 근거가 없는 값을 생성하지 않는다. 반점 배점 과목은 버전별 호환 설계·검증 필요.
+2. 준비된 DB/데이터 SQL의 Owner 승인·적용 후 실제 계정 저장/재시도/재로그인/조회 검증. 기존 APP88/89 API 보호를 실제 운영에서도 확인한다.
+3. 배지 미확정 정책·5명/전체 dry-run·실행자·운영 지급/알림 활성화, 무료2 DB3↔표시2 불일치 해결. 기존 Owner 비교표를 재사용한다.
+4. 새 릴리스 번호 확정 후 서명 빌드·iOS/Android 실기기·APP88 업데이트 QA·스토어 승인. 이번 디버그/시뮬레이터 빌드는 배포용 IPA/AAB가 아니다.

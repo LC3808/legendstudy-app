@@ -683,3 +683,56 @@ APP89 기존승인기능+학습배지+V3+대학컬렉션+통합알림의 동일 
 **HOLD / DESIGN_REJECTED.** Owner가 실제 대표 시안을 확인한 후 “대학 심볼 뱃지는 보류. 지금 시안 나온거 보니까 영 별로다.”라고 결정했다. 이전 대표안 OWNER_REVIEW_PENDING/승인후확장 계획보다 이 결정이 우선한다. 현재 시안은 채택하지 않으며 추가 조형 수정·나머지 대학 확대·신규 릴리스 반영을 중단한다. 재개 조건은 Owner 별도 결정이다.
 
 개발 후보 f03b199 및 개발 기록 1a645ee는 이력 보존이며 승인/출시 완료가 아니다. 신규 대표 시안·렌더의 공식 main 게시 요청은 최신 보류 지시와 충돌한다는 자동 승인 검토 거절로 실행되지 않았다. 공식 main에는 이 보류 상태만 기록한다. 기존 학습 성취 Catalog25·지급 엔진·통합알림·사용자 이력·APP89 산출물은 보존한다. 운영DB·지급·배포·스토어 변경0. 기존 학습 배지나 알림센터까지 취소하는 결정으로 확대하지 않는다.
+## 2026-12-06 학습 배지·통합 알림센터 및 APP89 선택 통합
+
+기준 공식 Wiki `ef303fdce26eadf4ee5eb65a8289a05789a4c10b`, 개발 시작 HEAD `738fe6ed56b74392cd7b7167aefc9c9f1168309d`, 작업 브랜치 `codex/mock-three-year-lab-20261206`. 해당 기능 commit `10d78f9`, 통합 개발 source `c9a1d5eef5afa526b366f5b3996cc1cca87e8b14`. APP89 원본 source `76cc405028308ceddcc76dca77285e6795346640`, APP88 source `08345b69b1d71c9038be50767bd849a7354d2b8e`를 기준으로 비교했다.
+
+### 실제 구현
+
+- 대학 컬렉션은 Owner HOLD/이번 출시 제외에 따라 `/badges` 학생 화면의 탭·심볼·새 획득 표시에서 제외했다. 기존 후보 코드·원본 이력은 보존한다. 학습 Catalog25와 essay_growth HOLD/활성 분모24 유지.
+- 학습·대학 혼합 축하 배치의 ACK가 숨긴 대학 획득까지 확인 처리하지 않도록 혼합 배치는 보류한다. 순수 학습 축하는 기존 계약으로 표시·ACK한다. 서버 원본 배치나 획득 이력 삭제·변경 없음.
+- APP89의 자동 입시 D-Day/무료2 안내 **10경로**를 `git diff 08345b69 76cc4050 -- lib test integration_test`로 선택 통합했다. 기존 APP89 브랜치·IPA/AAB/Archive·pubspec 버전은 변경하지 않았다. 이는 개발 후보 통합이며 운영·스토어 출시가 아니다.
+- 10경로: `integration_test/admission_day_event_smoke_test.dart`, `lib/features/credits/essay_beta_credit.dart`, `lib/features/home/data/supabase_day_event_repository.dart`, `lib/features/home/day_event_providers.dart`, `lib/features/home/domain/admission_day_event.dart`, `lib/features/home/domain/day_event.dart`, `lib/features/home/domain/day_event_repository.dart`, `lib/features/home/presentation/day_target_card.dart`, `test/admission_day_event_test.dart`, `test/essay_beta_credit_test.dart`.
+- 배지 변경: `lib/features/badges/badge_data.dart`, `lib/features/badges/badge_pages.dart`, `test/university_badge_test.dart`. 지급 엔진·Catalog 조건·배지 SQL 변경 없음.
+
+### 검증 결과
+
+- 배지/대학HOLD/홈MY/통합알림/알림라우팅/APP89 D-Day/무료안내 관련 Flutter7파일 **93 PASS**. 전체 Flutter 결과와 별개다.
+- 기존 배지 엔진을 새 일회용 PG17 DB에서 검증: **51 PASS**, queue 회귀 **6 PASS**. 종료 후 자체 테스트 DB 삭제. 운영 연결 없음.
+- 변경 범위 Analyze **PASS**, `git diff --check` **PASS**.
+- 기존 배지 Owner 패키지7개 단위 SHA256 및 포함 원문 byte 일치 **PASS**, 변경0.
+- 실제 Flutter 위젯 렌더 390px/320px·2x텍스트 **3 PASS**. 실기기·운영 학생 결과가 아닌 합성 fixture. 390px 화면에서 한글/다크페이지/학습분모/대학탭 미노출 시각 확인. 배지 14/24는 fixture이며 실제 운영 수치가 아니다.
+- 렌더: `/private/tmp/legendstudy-release-20261206/badges/dark-direct-390.png`, `home-header-390.png`, `dark-direct-320.png`.
+- 로그: `/private/tmp/release-closeout-final.log`, `/private/tmp/release-closeout-badge-db.log`, `/private/tmp/release-closeout-analyze.log`.
+
+### 운영 읽기 — 수정·지급0
+
+LegendStudy `stlhijzpjfgwwdgunlsd` 읽기 전용 SELECT: 개인 알림 소비 RPC4개 존재. `public.my_badges()`/`public.badge_celebration_ack(uuid)` 미설치. 배지 운영 활성화·지급 완료로 표시하지 않는다.
+
+무료2 helper `essay_private.credit_signup_grant(uuid,text)` 미설치. 기존 실제 지급 경로 `account_benefit_claim(uuid,jsonb)`, `essay_claim_signup_credit()`, `credit_profile_signup()`는 기존3개/v1 정의 그대로다. 함수 해시 각각 `28d435421c39957e5546c9e99ee3764f`, `9e6634e02768178541e20c4b13fecbe7`, `55587b0a508e70cbc1592273c74a7762`로 검증된 기존 preimage와 일치한다.
+
+기존 무료2 `precheck.sql` 원문을 운영 `begin read only ... rollback`으로 실행해 함수6개 정의·owner/ACL·신규helper 미설치 전제 **PASS**. 현재 DB3/APP89후보안내2의 불일치는 여전히 출시 차단이다. 기존 회원 잔액·grant·ledger 변경0.
+
+재사용 실행 패키지: `/Users/woojinchang/development/legendstudy-service-app-20261022/supabase/candidates/signup_credit_two_20261125/{precheck,install,postcheck,rollback}.sql`; 기존 Migration `20261125125051_signup_credit_two.sql`, 준비 구현 commit `30844e7`. Owner 승인 후 precheck→install→postcheck→WEB 안내 전환, 별도 비파괴 rollback 순서. 이번에는 install/rollback/WEB 배포 미실행.
+
+### 남은 결정·운영·출시 차단
+
+기존 정책 비교표를 그대로 재사용한다: [P01–P18](study-badge-system-v1-design.md#2026-12-02-정책-비교-및-운영-준비). 임의 정책 확정 없음.
+
+- P01 첫걸음1초/권장5분, P02 연속일30분 최종조건, P03–05 최초1회/일간·월간 반복, P09 명시적 제외 기준, P12–13 삭제·부정획득 무효화, P14–15 논술 소급·재첨삭 대상 범위, P17 day_8 명칭 및 개별 디자인·정책 최종 승인.
+- KST·중복시간 union·과거 기록 인정·이력 보존·essay_growth HOLD는 기존 확정 원칙으로 유지한다.
+- [실행자·소급 dry-run 준비](study-badge-system-v1-design.md#실행자-및-소급-dry-run-준비): trusted 실행자/주기·배치, 최초5명→전체 dry-run, 실제 지급·알림 활성화는 별도 승인. 기존 엔진/queue를 재개발하지 않았다.
+- [Owner SQL 단위](study-badge-system-v1-design.md#owner-sql-원문-및-순서): 설치OFF, 알림enum, event hook, 실행자, 정책·지급·APP gate를 분리한다.
+- [무료2 정책 패키지](signup-credit-policy-two-20261125.md), [APP89 출시 경계](app-release-89-preparation-20261125.md)와 함께 신규 후보 출시 전 DB/WEB/APP 정책 일치 필요.
+- 최종 전체 Flutter 2,745 PASS/9 SKIP, Analyze/Android debug/iOS simulator build PASS. 서명빌드·실제 기기 및 APP88 업데이트 호환 QA·버전/빌드 결정·스토어 승인은 별도다.
+
+### 기기 연결 읽기 확인
+
+2026-12-06 `adb devices -l`: 연결된 Android 단말·Emulator **0개**. 실제 Android QA **NOT_TESTED**.
+`xcrun devicectl list devices --timeout 15`: iPhone12ProMax **available(paired)**, iPhone17ProMax **unavailable**, 등록 Simulator는 shutdown. iPhone12ProMax는 연결 확인만 했으며 잠금해제·앱설치·실행·로그인·실제 기능 검증은 **NOT_TESTED**. 기존 앱 설치본 변경0. 처음 sandbox 제한으로 adb 조회가 실패해 승인된 host 읽기 재시도로 목록을 확인했다.
+
+### 수능 LAB 한글 실제 Flutter 검수 보조
+
+기존 `MockResultsPanel`/`AppTheme.light` 및 기존 테스트 fixture를 재사용한 임시 하네스 `/private/tmp/legendstudy-release-20261206/render_mock_lab_test.dart`로 390px·1x / 320px·2x **2 PASS**. Pretendard 한글 폰트를 로드했고 운영 학생 데이터가 아닌 합성 검수임을 화면에 표기했다. 시험 단위 국어/수학/한국사 묶음, 예상 등급/등급컷 미확보, 필터·페이지네이션·스크롤을 렌더링했다. 최초 원본의 `common` 내부 variant 문자열은 주 구현자가 공통/홀수형/짝수형 표시로 수정했다. 최종 재렌더 2 PASS, debug banner 제외, 한글·스크롤 시각 확인. 실기기/DB 계약 PASS와 혼동하지 않는다. 검수 화면은 `/private/tmp/legendstudy-release-20261206/mock-lab-390-1x.png`, `mock-lab-320-2x.png`, 각각 `-scrolled.png`다. 저장소 기존 Ahem golden baseline은 변경하지 않았다.
+
+[학습 배지 실제 Flutter](assets/student-activation-20261130/learning-badges-20261206.png) · [홈 실제 Flutter](assets/student-activation-20261130/learning-home-20261206.png). 합성 검수이며 운영 획득/실기기 결과가 아니다. [성적 통합·전체 회귀·잔여](task03-result-ux-20261111.md#2026-12-06-최근-3개년-자동채점과-수능-lab-성적-통합).

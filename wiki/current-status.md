@@ -1,6 +1,10 @@
 # Current Status
 
-공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 아래는 **2026-11-30 운영 읽기 및 산출물 확인 상태**이며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
+공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 브랜치의 사본은 공식 상태를 대신하지 않는다. 각 항목의 마지막 검증 날짜와 범위를 구분하며 외부 운영을 실시간 보증하지 않는다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
+
+## 2026-12-06 학습 배지·모의고사 성적 통합
+
+**PARTIAL / 개발·격리 검증, 운영 미적용.** [실행 결과·45시험 분모·655과목 목록·SQL·출시 차단](task03-result-ux-20261111.md#2026-12-06-최근-3개년-자동채점과-수능-lab-성적-통합). 기존 READY186과목, 신규 수학22과목/660문항 기술검수(최종정정 대조 대기), 나머지447과목·미등록4시험 잔여. 성적 snapshot·계정별RPC·Native LAB 구현,357동일시험컷, 소급30건중19등급/11원점수. Flutter2745PASS/9SKIP·Analyze·Androiddebug/iOSsim PASS, DB51·자료539PASS. 실기기 NOT_TESTED. Catalog25/essay_growth HOLD·대학심볼출시제외·APP89산출물보존. 무료2는DB3불일치잔여. 운영DB/소급/지급/ACK/배포0; 최종정책·OwnerSQL·실기기·출시승인 필요.
 
 ## 2026-12-02 학생 활성화 제품 검수
 
@@ -19,11 +23,7 @@
 
 ## 2026-11-30 개발 재개 검증
 
-- **Finance PASS(갱신토큰·운영읽기)**: 자연주기전환11/29 01:00:35 KST, active만료12/6 01:00:35. 오늘19:00 읽기probe유효. Cloudflare관리인증401로내부실패로그전수/배포최신성 NOT_TESTED. 상태호출·인증강제갱신0.
-- **Registry/LAB PARTIAL**: 수락된essay_worker JWT만료12/26 23:26:04 KST. Owner로그인 discovery/서강availability 정상UI 및하위RPC200. 일반학생·양OS·Pages503전체집계 NOT_TESTED.
-- **첨삭2건 대조 PASS**: 복구후11/27한양·11/28외대각1건completed/result존재. 전체60완료/10실패/2reserved(보관1포함), 신규실패0. [운영근거·인증후속](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증).
-- **APP89 PARTIAL**: 현재후보HEAD b894ffb4, 빌드source76cc4050; 출시88 ancestry/IPA·AAB해시/SDK3.47.6경로확인. 기존산출물재사용, 실기기QA·무료2정책게이트잔여. [재개검증](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증).
-- Owner보고: 유료실적0, 가입둔화·고1/고2꾸준한가입. 계측과구분. 고1/고2학습·장기전환/매출전비용억제, **PITR보류**, Mac정리CLOSED. 신규기능·운영변경0.
+당시 Finance/Registry·첨삭2건·APP89 산출물 확인은 [기존 운영 증거](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증) 및 [보존 checkpoint](history/status-checkpoints.md#2026-12-06-restore-budget-이관--11월30일-재개-확인)에 보존한다. 11/30 읽기 결과를 현재 운영 상태의 실시간 보증으로 확대하지 않는다.
 
 ## APP 실제 출시와 다음 후보
 
@@ -107,6 +107,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
+    "12/6 학습배지·성적 DB·수능 LAB 개발 PARTIAL, 운영 미적용",
     "APP89 QA",
     "품질 콘솔 Q15/Owner 집계 미완료"
   ],
@@ -118,9 +119,12 @@
     "무료2 운영DB",
     "스토어 제출",
     "부분 재생성/상한 활성화",
-    "Q15 DB/Owner 역할 계약"
+    "Q15 DB/Owner 역할 계약",
+    "성적 DB·소급 별도 승인",
+    "배지 최종정책·운영지급"
   ],
   "next": [
+    "45시험 전체자료·신규22최종정정·반점배점 계약·실기기 QA",
     "Registry 재발 방지 및 영향 분석 후속 검토(운영 적용 별도 승인)",
     "q1 승인 후 직전 조건 재확인",
     "APP89 실기기 회귀",
