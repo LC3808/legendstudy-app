@@ -1,3 +1,8 @@
+## 2026-12-06 — APP90 자료86·수능 LAB 연결·기기 검증
+
+구현 `c8987580`. 45시험932선택단위 재정의, 신규86/2210·A18C68 후보, 기존30 dry-run A1C29. Flutter2761/9SKIP·DB1322/경계3362·G51/H26·Android서명AAB/iOSunsignedcompile PASS. LAB준비중route수정·iPhone별도QA. Owner필터실패→운영A RPC부재확인,적용승인대기. Emulator게스트채점/성적복원PASS. 기존APP89/사용자기록보존,운영0. [통합 결과·SQL·남은일](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증).
+
+
 ## 2026-12-06 — 절대평가·자체 추정·소수 배점 구현
 
 구현 `b2a40c0f`. 공식A18키/D3후보·C재사용, DB 이력/소수정확계산·Native연결. Flutter2761/9SKIP·Analyze/개발빌드PASS, DB161/경계618·자료SQL539, 운영0. 키254→206보고정정,655=186+22+13+3+431. 기존30 dry-run A1/C19/E10. [상세·후속·SQL](task03-result-ux-20261111.md#2026-12-06-등급-정책-보완-및-소수-배점).

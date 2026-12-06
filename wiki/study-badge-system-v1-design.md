@@ -1,6 +1,6 @@
 # 학습 배지 v1 — PHASE A 설계, 2026-11-25
 
-최신 상태는 하단 **2026-12-01 PHASE 2 구현**을 참조한다. 다음은 보존한 초기 설계 이력이다. 상태 **DONE(설계 초안) / PLANNED(당시 구현)**. Catalog·조건·등급은 Owner 검토 전 후보다. 운영 DB 설치·지급·이미지 제작 없음. 기존 [Achievement 결정](roadmap-academic-analytics.md#9-achievement--badge-engine), [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md), [Study 계약](study-v1.md)을 재사용한다. 로그인/광고/합격 예측 배지는 금지한다. 공부량은 Behaviour이며 성적 성장의 증거가 아니다.
+최신 상태는 하단 [2026-12-06 APP90 실행자 및 운영 준비](#2026-12-06-app90-실행자-및-운영-준비)를 참조한다. 다음은 보존한 초기 설계 이력이다. 상태 **DONE(설계 초안) / PLANNED(당시 구현)**. Catalog·조건·등급은 Owner 검토 전 후보다. 운영 DB 설치·지급·이미지 제작 없음. 기존 [Achievement 결정](roadmap-academic-analytics.md#9-achievement--badge-engine), [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md), [Study 계약](study-v1.md)을 재사용한다. 로그인/광고/합격 예측 배지는 금지한다. 공부량은 Behaviour이며 성적 성장의 증거가 아니다.
 
 ## 목적과 기존 구조
 
@@ -310,3 +310,49 @@ fixture를 실제 FK형태로 수정하고 서로 다른 account/user ID로 B21�
 기존학습5명 계획을 유지하고 대학용을 별도 결과셋으로 준비한다. 정책버전·cutoff·source digest·canonical사용자/대학·최초달성시각/unknown·제외근거·기존award와차집합을 반환한다. 페이지단위학생batch로 전체계산하며 화면요청과 분리한다. 한 학생여러완료/동일대학WEBAPP/다른대학/실패·취소/명시QA/계정삭제/기록정정/동시live+backfill/이전정책획득/소급알림묶음이 필수검증이다. 운영학생별dry-run과실제지급은 각각별도승인.
 
 최종승인필요: 대학첫유효완료정의·소급범위·무효화/환불시획득보존세부·자산권리/디자인·운영Migration/실행자/지급·버전/빌드/스토어. 대학서열등급은추가하지않는다. 이번 단계 운영DB/지급/활성화/ACK/배포/APP89변경0.
+
+
+## 2026-12-06 APP90 실행자 및 운영 준비
+
+**IMPLEMENTED / TESTED_ISOLATED / 운영 APPROVAL_PENDING**. 학습 Catalog **25개·획득 가능24개**, `essay_growth` HOLD와 기존 ID·등급·획득 이력을 보존한다. 후속 Owner 결정에 따라 **대학 심볼·University Evolution은 HOLD, 이번 학생용 출시 UI에서 제외**한다. 위 12/2 동시 출시·대학 확장 내용은 당시 이력이며 현재 승인으로 사용하지 않는다. 후보 디자인 자료는 삭제하지 않았다.
+
+### H 실행기 — G 엔진 재사용, 설치 OFF
+
+기존 G 엔진의 `process_ready`·`deliver_notifications`를 호출하는 [H 후보 패키지](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badge_executor_20261206/package.json)를 구현했다. G의 7개 SQL 및 정책은 변경하지 않았다. NOLOGIN `legend_badge_executor`에는 private 무인자 `executor_tick()` 호출만 허용하고 원천·획득 테이블 및 직접 지급 함수 권한을 부여하지 않는다. 설치 직후 H gate=false와 cron inactive이며, 이미 승인된 G 정책·활성화와 별도 Owner 승인 참조가 없으면 H 활성화가 차단된다.
+
+| 실행 단계 | 기존 파일/새 H 파일 | 보호 조건 |
+|---|---|---|
+| G | 위 7단위 패키지 재사용 | 설치 OFF, 최종 정책·source hook·알림 enum 승인 분리 |
+| H 사전·설치 | `00_preflight.sql` → `01_install_off.sql` → `02_verify.sql` | 기존 pg_cron·G 계약 확인, role/job/object 충돌 시 중단, OFF 유지 |
+| 읽기 검수 | `06_dry_run_five.sql` → `07_dry_run_page.sql` | 최초5명, 전체는 고정 cutoff/version·UUID cursor로20명씩; 실제 지급 아님 |
+| 별도 활성화 | `03_enable_after_approval.sql` | G의 최종 승인 정책과 활성화가 선행되어야 함. 정책을 자동 확정하지 않음 |
+| 중지·원복 | `04_disable_preserve.sql` | bounded tick 종료 대기→cron OFF→역할 EXECUTE 회수. source/award/history/outbox 보존 |
+| 보존 재적용 | `05_reapply_off.sql` | 초기 CREATE 반복 없이 권한만 복원, 계속 OFF |
+| 운영 수동 점검 | `08_monitor_readonly.sql` | 실패·소진 queue/cron 로그 확인; 일괄 시도횟수 초기화·강제 지급 없음 |
+
+H 중지 후 필요한 경우에만 G 원복을 수행한다. 삭제 알림 ACK Worker와 연결하지 않는다. 후보 주기는 **2분, 사용자10명·알림10건, statement timeout45초**이며 전역 advisory lock으로 겹친 실행을 건너뛴다. 빈 작업은 H 실행 이력 행을 생성하지 않는다. 최대720회의 내부 cron 조회/일이 추가될 수 있으며 pg_cron 자체 실행 로그는 남는다. 실제 운영 부하·로그 보관 및 주기 승인은 미완료이고, 비용 절감 완료로 판정하지 않는다. REST polling·AI·추가 유료 인프라는 추가하지 않았다.
+
+### 이번 소스의 실제 검증
+
+- **G 전체 B01–B51 51 PASS**, 이번 12/6에 다시 실행. [격리 결과](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badges_v1/isolation-results.json). 과거 결과를 복사한 수치가 아니다.
+- G queue starvation 회귀 **6 PASS**. 기존7원문 packet/manifest **7개 일치**.
+- H **26개 고유 시나리오 PASS**. 공통25개를 실제 pg_cron libpq 및 background-worker 양쪽에서 실행하고, 읽기 점검 SQL1개를 background 모드에서 추가 확인했다. **51개 독립 테스트로 합산하지 않는다.** [libpq25](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badge_executor_20261206/isolation-results-off.json) · [background26](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badge_executor_20261206/isolation-results-on.json).
+- H 검증: OFF·권한 차단·동시 tick·10명 배치·중복 지급 방지·원천 오류 격리·알림 실패 후 재시도·비파괴 원복·기록 보존 재적용. 실제 cron에서 발견한 명시적 BEGIN/서브트랜잭션 충돌을 제거하고 재검증했다. 임시 PG17 외 운영 실행은 없다.
+- Flutter 배지 진입·통합 알림·배지 알림 이동·대학 컬렉션 숨김 관련 **4파일38 PASS**. 이 수치를 전체 Flutter 또는 실기기 결과로 확대하지 않는다.
+
+### 승인과 미완료 범위
+
+[P01–P18 기존 비교](#2026-12-02-정책-비교-및-운영-준비)를 재사용한다. 확정된 KST(P06), 구간 union(P07), 유효 과거 기록 인정 원칙(P08), 관리자 일괄 제외 금지(P10), `essay_growth` HOLD(P16)는 다시 결정하지 않는다. 실제 승인 대상은 다음으로 한정한다.
+
+| 대상 | 보존한 현재 후보 | 남은 Owner 결정/구현 경계 |
+|---|---|---|
+| P01·P02 | 첫 유효 완료1초, 연속일30분 후보 | 첫걸음5분 변경 여부 및 최종 유효시간 |
+| P03–P05 | 배지 종류별 평생 최초1회 | 일간·월간 반복 표시를 선택하면 해당 조회/UI는 별도 구현 필요 |
+| P09·P12·P13 | 근거 기반 제외, 일반 정정 시 획득 이력 보존 | 테스트 기록 증거·명시 무효화·삭제 세부 정책 |
+| P14·P15 | `essay_exam_private.runs` 완료/result·동일사용자/시험 parent | 다른 Math/legacy 저장소 소급 adapter는 연결 완료가 아님 |
+| P17·P18 | `day_8` 한계 돌파와 기존 Catalog 유지 | 명칭을 바꿀 경우 승인 및 학습 배지 최종 아트 승인 |
+| 운영 | G/H 후보 OFF | 최종 정책 버전·설치·주기·활성화·실제 소급 지급을 각각 승인 |
+
+전체 dry-run은 읽기 전용 페이지로 수행하며 늦은 원천 정정 때문에 페이지 간 동일 snapshot을 보장하지 않는다. cutoff/version/source digest를 고정·비교하고 변화한 원천은 실제 지급 전에 재검수한다. 정확한 과거 누적 threshold 도달 시각을 입증하지 못하면 `achieved_at=NULL`을 유지한다. 실행 시각을 과거 달성일로 만들지 않는다.
+
+12/6 18:31–18:34 KST 운영 SELECT에서 **badge schema·소비 RPC·실행자는 미설치**, 기존 pg_cron1.6.4 존재를 확인했다. 운영 5명/전체 dry-run·지급·활성화는 **NOT_TESTED**. 무료 첨삭권은 별도 I 패키지로 실제3/후보안내2 불일치가 남아 있으며 배지 정책 변경으로 해결하지 않는다. [출시 영수증·A–J 의존성](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/release_readiness.json). 운영 DB 변경·배지 지급·삭제 ACK 전환·배포·APP89 산출물 변경0.

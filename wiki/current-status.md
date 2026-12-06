@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL / 개발·격리 검증, 운영 미적용.** [최신 등급 정책·소수 배점·검증·SQL](task03-result-ux-20261111.md#2026-12-06-등급-정책-보완-및-소수-배점). A공식절대>B공식원점수>C외부예상>D검증된자체추정, 원본/실제등급 보존·재산출 이력 추가. 45시험중41등록655과목=READY186+수학후보22+소수13+유일해추출3+미해결431. 기존키206(종전254오기정정). 30기록dry-run A1/C19/E10·변경0. Flutter2761PASS/9SKIP·Analyze·Androiddebug/iOSsim PASS, DB161·경계618·자료SQL539 PASS. 실기기 NOT_TESTED. 신규38 최종정정/검수·미등록4·OwnerSQL/활성화/소급·실기기/출시승인 잔여. Catalog25/essay_growth HOLD·대학심볼HOLD·APP89보존,무료2↔DB3잔여. 운영DB/소급/지급/ACK/배포0.
+**PARTIAL / 운영미적용.** [APP90 최신 자료·QA·SQL·차단사항](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증). 45시험932선택단위, 운영41시험/655행/READY186행=192단위. 신규86과목2210문항·A18/C68 검수,승인시READY278/932. 30기록dry-run A1/C29·변경0. Flutter2761PASS/9SKIP·Analyze·서명AndroidAAB/unsignediOScompile PASS, 통합DB1322/경계3362·G51/H26. LAB준비중route수정·별도iPhone QA설치; Owner 필터실패→19:26 운영A조회RPC/저장테이블부재확인,정상PASS아님. Android에뮬레이터 게스트채점→LAB→재실행복원PASS,실계정/업데이트NOT_TESTED. 다음:A성적DB 승인·적용후재검증,잔여자료·G정책/H실행/무료2↔DB3·출시승인. 대학심볼/essay_growth HOLD·APP89보존·운영DB/지급/ACK/배포0.
 
 ## 2026-12-02 학생 활성화 제품 검수
 

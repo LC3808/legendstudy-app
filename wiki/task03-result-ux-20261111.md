@@ -359,3 +359,111 @@ Owner 별도 승인 후 실행 순서: `00_preflight`(직전 계약·원본 dige
 - iOS/Android 실기기, 실제 계정 신규성적 저장·새 DB 적용·APP88 업데이트, WEB 실제 제출 **NOT_TESTED**. 기존 배지 및 통합알림 출시 준비는 보존했으며 운영 지급·무료2정책 DB3불일치 해결·실기기·릴리스 번호/스토어 승인이 남는다.
 
 다음 실행은431과목 자료·정답/배점 검수,38후보 최종정정/해당 시각 검수, 미등록4시험·누락과목 Registry 검증, 부족10기록/등급 E범위 근거 확보다. 준비된 정책/소수 SQL의 운영 적용·활성화·소급은 Owner 별도 승인 전 실행하지 않는다. **전체45시험 확대 완료로 종료하지 않는다.**
+
+
+## 2026-12-06 APP90 자료 확대 및 통합 검증
+
+**전체 PARTIAL / 구현·격리 검증 완료 범위와 운영 미적용을 구분한다.** 구현 `c8987580ef1a7e6af47b416aecfec985a8d2b405`, 개발 브랜치 `codex/app90-data-release-20261206`. 신규 자료 **86과목·2,210문항**과 등급 **A18/C68/E0** 연결 후보를 확정했다. 운영 변경·소급 반영·배지 지급·ACK 전환·배포·스토어 제출·Provider 호출은0. 아래가 앞선 같은 날38후보/655분모/30기록E10 보고를 갱신한다. 기존 자료·ID·사용자 원점수/실제등급·획득 이력·권한·Credit은 보존한다.
+
+### APP88 이후 작업과 오늘의 실제 결과
+
+| 범위 | 현재 구현·검증 | 운영 및 출시 상태 |
+|---|---|---|
+| APP89 승인 기능 | 자동 D-Day, 무료2 안내, 기존 학습·자료·논술·결제 기능 보존. 승인 경로10개 원본과 일치 | 기존1.0.7+89 BUILT / UNRELEASED, 원본 IPA/AAB hash 보존 |
+| 학습 배지 | Catalog25/획득 가능24, Native 다크 페이지·홈/MY·상세·축하·확인 ACK·G 엔진, 이번 H 실행자 추가 | 최종 일부 정책·아트 및 설치/활성화/소급 승인 대기. 대학 심볼/essay_growth HOLD |
+| 통합 알림 | 공지/개인 독립 조회·전체/서비스/개인·캐시·페이지·부분 실패·읽음 | 기존 개인 B4RPC 운영 유지. 새 앱 UI 미출시, 배지 알림 생성 미활성 |
+| 자동채점·등급 | 기존 소수/정수 엔진, A>B>C>D>E 정책, 신규86키·자료 연결, 총124키127정책 Native 입력 | 후보 SQL 및 Flutter 구현. 신규 키·정책 운영 반영0 |
+| 학생 성적·수능 LAB | 기존 snapshot/이력/필터·페이지·답안 상세 재사용. LAB의 남은 준비중 route 수정 | iPhone 필터 조회 실패 재현. 운영 A 저장 테이블/RPC 미설치 |
+| 운영 안정화 | 무료2와 삭제 ACK 토큰 전환 SQL·원복 재사용 | 현재 signup3, token ACK 미설치/pending10. 운영 전환 승인 대기 |
+
+검증·빌드·기기·제한의 [최종 영수증](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/final_integration_verification.json), [A–J SQL·정책 승인표](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/release_readiness.json). 이전 receipt의 source_head는 조사 시작점이며 최종 구현은 위 SHA다.
+
+### 전체 대상과 적용률
+
+EBS 원문 응답345개를 저장·해시 확인하고 기존 Registry와 대조했다. **45시험·932 실제 선택단위**(2024년327/2025년327/2026년278)다. 국어/수학 선택을 각각 세고 홀·짝 정답키/별칭/공통 부모행을 추가 과목으로 세지 않는다. EBS opaque ID를 시행일로 해석하지 않는다. [시험·과목별 정확 ID/근거](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_scope_20261206/scope_report.json).
+
+| 지표 | 현재 운영/등록 기준 | 검증 후보를 승인 적용했을 때 |
+|---|---:|---:|
+| 시험 등록 | 41/45 =91.11% | 별도 비공개 Registry4 적용 시45/45; 채점 가능 의미 아님 |
+| Registry 과목행 | 655행, 실제 선택641단위 대응 | 미등록4의96단위 별도 |
+| 자동채점 READY | 186 Registry행/206키 =192/932 선택단위(20.60%) | +86 =278/932(29.83%) |
+| 등급 근거 데이터 | 후보 포함 A91/B0/C269/D0/E572 =360/932(38.63%) | 운영 등급 활성화율이 아님 |
+| 자동채점+후보 등급 동시 | 기존READY192 중189/932(20.28%) | +86 =275/932(29.51%) |
+| 신규 실제 운영 적용 | 0/86 | DEPLOYMENT_PENDING |
+
+현재 배포 앱 전체의 등급 표시율은 새 정책 후보 비율로 대체하지 않는다. 등록655행 기준 후보 근거는 A91/C263/E301, 기존206키 기준 A20/C183/E3이다. E3은2025년9월 고3 수학 선택3의 공식이 아닌 외부 원점수표8등급 경계가 비어 있는 문제다. 0이나 다른 시험 컷으로 채우지 않는다. [상호 배타적 상세](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/grade_policy_20261206/coverage_by_tier.json).
+
+기존655행은 **운영186 + 검수완료후보86 + 추출후보 검수대기45 + 미추출338**로 분리한다. 최초38 중 최종 검수 통과15(수학10/소수5/유일해0), 미통과23. 그 외 신규 검수71을 더해86이며 중복 합산하지 않는다. 최종86에는 소수8개가 포함된다. A 우선75는 검수18/추출8/미추출49다. [각 문항·원문·정확한 잔여 사유](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_answers_20261206/README.md), [최신 상태표](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_answers_20261206/incremental_coverage.json).
+
+### 자료 출처와 해결한 누락
+
+- 기존41 LegendStudy 시험 게시글의 본문/하단/첨부·이미지523개 확인. 과거367이미지 범위에서 빠졌던 고3자료도 포함했다. **이미지523개 전체의 등급 경계 검수를 끝냈다는 뜻은 아니다.** 미등록4시험의 정확 LegendStudy 게시글 연결은 미완료이며 임의 URL을 만들지 않았다. 공식CBE/Korea.kr·EBS 원문으로 시험 존재/과목/자료를 먼저 대조했다.
+- 기존C155는155/155 원본 게시글 이미지·SHA 일치. 수집 경로 LegendStudy/기존참조이고 원저작 입시기관 귀속은 확인되지 않은 경우 NOT_ATTRIBUTED. 임의로 EBS라 쓰지 않는다.
+- 기존E407 원인 분류: 이미지 추출·검수 대기234, 검증자료 있으나 운영 미연결106, 시험/선택과목 매핑 검수39, 원점수공란·경계누락5, 정확 추가자료 확인23. 여기의 B/D 등은 **원인 분류 문자**이며 등급 근거 A–E와 별개다. 자료 미존재 확정0.
+- 고1/2 국어22컷 직접 이미지 검수, 기존수학22 재사용, 사회/통합탐구·과학 추가검수. 원점수/표준점수 열과 작년컷을 구분하고 0.5점 경계 보존. 같은 시험 종로 HTML13과목/기존18키와2026년5월 과학8을 보완했다. 기관 간 경계를 혼합하지 않는다.
+- 첫 고정46 + 추가40(2024년6월 고1·2 7,2026년5월 고3 19·7월 고3 14). 합본전체색인·PDF 열/문항번호·HWP 독립binary/HTML 추출을 개선했다. 배점은 해당 회차 공식요강의 정확 과목 행/문항수/허용값/만점과 인쇄 배점으로 유일해인 경우만 인정했다. 원래 HWP 페이지 배치의 네이티브 시각 검수는 NOT_TESTED; 독립 값 비교·파생 렌더와 구분한다.
+- 45개 추출후보의 현행 공식정답/정정 대조 미완료와338개 파싱·배점근거·원문연결 미완료를 보존했다. 자료 자체가 없다는 판정으로 치환하지 않았다. 원문 URL/SHA/정정확인 범위는 [출처 검수](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_cutoffs_20261206/README.md), [정답 검수](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_answers_20261206/README.md)에 고정했다.
+
+미등록4는2026년10월 고1 6/고2 14/고3 37,2026년11월 수능39의 총96선택단위다. 기존대학/학생자료를 건드리지 않는 **비공개110행** 후보(원문2/자료4/시험4/과목96/resource4)와 충돌·master고정·원복19검사를 준비했다. 기존master23 재사용, 미연결36은 임의 master 생성하지 않는다. 수능 링크는 정답 확정 공지로만 표시하며 실제 문제지로 위장하지 않는다. [Registry 전용 패키지](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_registry_20261206/README.md). **등록 후보 생성과 채점 준비는 별개다.**
+
+### 자체 추정·기존30건·성적 계약
+
+기존 D3 모델/버전/검증 이력은 보존했다. 같은 시험 C근거가 확보돼 우선순위상 C로 계산되며 신규 D대상 확대0이다. 모델25검사 PASS를 신규 추정 정확도 개선으로 보고하지 않는다. 실학생 성적표 정확도 NOT_TESTED. E에 근거 없이 모델을 생성하지 않았다.
+
+기존30기록 비식별 snapshot의 오프라인 dry-run은 **A1/C29/E0**로 기존E10을 해결했다. 2022년6월 미적분5건도 같은 시험 외부원점수 근거를 확보했으나 최근3개년 분모에 넣지 않는다. 원점수/실제등급/응시기록 변경0, 실제 소급 적용0. [30건 검증](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/grade_policy_20261206/production_grade_dry_run.json).
+
+기존 성적 DB 후보의 사용자 ID/시험/과목/회차/snapshot/원점수·만점/출처·버전/산출이력 계약을 재사용한다. 실제등급은 예상으로 덮어쓰지 않는다. 같은 요청 재시도는 멱등, 재응시는 별도 UUID, 계정별 RLS와 전체조건 cursor pagination을 유지한다. 위 longitudinal 보존7문답 및 기존 정책을 다시 설계하지 않았다.
+
+### 수능 LAB 실제 기기 피드백과 현재 차단 사항
+
+Owner가 iPhone에서 ‘준비 중’을 확인한 원인은 `/lab/csat-mock`에 남은 placeholder였다. MY의 `/lab/scores`는 이미 `ScoreOverviewPage`를 사용했지만 LAB 카드 경로가 연결되지 않았다. 같은 Native 화면으로 연결하고 카드 문구를 ‘모의고사 자동 채점과 성적 기록’으로 수정했다. 내신LAB 준비중은 유지한다. route 직접 진입/뒤로가기·전체 회귀 PASS.
+
+별도 **LS APP90 QA**(`com.legendstudy.app.app90qa`)를 iPhone12ProMax에 설치·실행했다. 기존 LS04C QA1.0.2(67) 보존, 기존 앱 삭제0. 실제APP88 설치 여부를 이 장치 inventory로 보장하지 않는다. QA는 이메일 로그인용 별도 identity이며 Google/Apple 검증이 아니다.
+
+수정 후 Owner는 **‘필터를 불러오지 못했어요. 다시 시도’**를 보고했다. 이는 정상 완료가 아니다. **19:26 KST 운영 SELECT**: `public.own_mock_result_filters()`, `public.list_own_mock_results(...)`, `public.mock_exam_result_snapshots`, `public.mock_grade_reference_bindings` 모두 부재. 기존 `fetch_own_mock_attempt(uuid)`는 존재. 19:00–19:27 로그에는 관련 edge요청3건이 있었고 개인 식별자/토큰은 수집하지 않았다. 원인은 새 A계정조회 계약 미설치다. ‘연결 대기 전용 안내’가 아니라 일반 오류 UI임을 정정했다. **Owner 승인 A00→A01→A02→A03 적용 및 계정 재검증이 필요**하며 임의 SQL 실행0. 로그인된 iPhone 수능LAB E2E는 **BLOCKED_BY_UNDEPLOYED_SCHEMA**, 빈 상태 PASS나 조회 PASS로 확대하지 않는다.
+
+Android 실기기 없음. **LS_phone Emulator** 별도 QA에서 게스트 홈→LAB→수능LAB→모의고사→기존공개2026년6월 고3 한국사20문항→답안1개/미응답19개→0/50·9등급→수능LAB 로컬 반영→완전종료·재실행 복원을 실제 확인했다. 이는 계정 서버 저장이나 신규86키 운영 공개 검증이 아니다. 기존 과목변경 시 타이머80분 선택이 유지된 동작은 관측됐고 공식 시험시간 자동기본값 검증으로 보고하지 않는다.
+
+![Android 에뮬레이터 실제 로컬 성적 복원](assets/task03-result-ux/app90-android-lab-restored.png)
+
+[실제 Android 채점 결과](assets/task03-result-ux/app90-android-local-result.png), [실제 Flutter390px 합성 성적 검수](assets/task03-result-ux/app90-grade-policy-390.png), [320px·글자2배 검수](assets/task03-result-ux/app90-grade-policy-320-2x.png). 합성 성적 이미지는 실제 학생 성적/운영 DB 조회 화면이 아니다.
+
+### 최종 통합 검증 및 빌드
+
+| 검사 | 이번 최종 소스 결과 | 한계 |
+|---|---|---|
+| 전체 Flutter | **2761 PASS / 9 SKIP / 0 FAIL** | 부분38검사 수치를 전체 결과로 쓰지 않음 |
+| Analyze | PASS | 최신패키지 업데이트 안내/기존 플러그인 경고 별도 |
+| 최종 C86/D86 격리 | **1322 PASS** | answer-only1055 포함, 중복합산 금지 |
+| 기존 정책·소수 / 수학 | 161 PASS /539 PASS | 별도 suite, 과거값 복사 아님 |
+| DB→Flutter 등급 경계 | **3362일치** =1138+2224 | 합성 경계 ±0.001, 실제 학생 입력 아님 |
+| 원문 데이터 | 14211 +8144 assertions PASS | 단위테스트/SQL 검사와 합산하지 않음 |
+| Registry inactive4 |19 PASS | 실제 운영 등록0 |
+| 배지 G/H |51 PASS /26 고유검사 PASS | H actual pg_cron libpq/background-worker 모두 격리. 운영설치OFF |
+| Android release |서명 AAB1.0.8+90 BUILT | 업로드0, 배지·소수 feature flag 기본OFF |
+| iOS release |unsigned release compile PASS | 개발서명 별도QA 설치; 배포IPA/Archive BUILT 아님 |
+| 실계정/업데이트 |iPhone 새필터 실패확인; Android 실기기·APP88업데이트 NOT_TESTED | 새DB 설치 후 재검증 필요 |
+
+기존 APP89 IPA/AAB hash·승인기능은 보존했다. 신규 통합릴리스의 버전/빌드 사용 가능 여부는 비공개 Store콘솔 NOT_TESTED. 이번 빌드 기본 `BADGES_RELEASE_ENABLED=false`, `MOCK_DECIMAL_SCORING=false`; 설치/정책/활성화 승인 후 명시적으로 활성화한 최종 배포빌드가 필요하다. 기존 무료2안내/DB3 지급 불일치를 남긴 채 출시하지 않는다.
+
+### Owner 운영 패키지와 정확한 의존 관계
+
+**검토용이며 운영 실행0.** [전체 manifest·각 SQL/검증/원복](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/release_readiness.json). 종전46은 동결 증거이고 **최종86만 선택**한다. 46→86 순차 실행하지 않는다.
+
+|패키지|사용할 기존/최종 파일|순서·원복·승인 경계|
+|---|---|---|
+|A 성적DB|[A README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/mock_results_20261206/README.md)|00사전→01설치→02참조→03검증. capture OFF. 04비파괴중단/05재개. 소급F 별도|
+|B 정책·소수|[B README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/grade_policy_20261206/README.md)|A후00→01정책OFF→02소수OFF→03base41seed→04검증→07preview.06활성 별도승인/05중단|
+|C 최종86|[C SQL manifest](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_answers_final_20261206/package.json)|00→01draft→02검증→D86설치→B활성승인→03공개→04검증.05키철회·기록보존|
+|C Registry4|[별도 inactive4](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_registry_20261206/README.md)|00→01비공개→02검증,03비공개유지.96과목 채점완료 뜻 아님|
+|D 원점수/절대|[D86 README](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/app90_cutoffs_final_20261206/README.md)|C draft후00→01seed→02검증;03정책철회·이력보존. 기존키C18/A2는Bbaseseed|
+|E 모델|B03의 기존D3|새 C우선, 모델별도활성/원천조작0|
+|F 소급|A06 dry-run/A07 승인반영|30건 preview와실제반영분리. 원점수·실제등급·원기록불변|
+|G 학습배지|[기존 G](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badges_v1/)|최종정책승인→preflight→candidate→verify→notification/event연결. 지급OFF|
+|H 실행자|[H SQL manifest](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/supabase/candidates/study_badge_executor_20261206/package.json)|G후00→01OFF→02→5명/페이지20 dry-run.03활성 별도승인,04중단·이력보존|
+|I 무료2|[기존 무료2 Wiki](signup-credit-policy-two-20261125.md)|precheck→install→postcheck. 기존잔액·원장보존. WEB문구반영별도승인|
+|J 삭제ACK|[기존 전환 원문](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지)|실제SupabaseEdge v38→토큰후보. 스케줄정지/종료확인→gateOFF DB→Worker검증→복원→활성. pending10 정상수신후ACK|
+
+G/H 남은 정책·5명/전체 dry-run·역사시각UNKNOWN·실행주기2분/batch10/45초·실패재처리는 [배지 최신 절](study-badge-system-v1-design.md#2026-12-06-app90-실행자-및-운영-준비)에 통합했다. G source어댑터가 다른Math/legacy첨삭을 모두포괄한다고 보고하지 않는다. 기존개인알림B는 재설치하지 않는다. J요청량15분/1h/24h 비교와비용절감은 운영전환후검증이다. PITR HOLD/유료추가0.
+
+남은 실제 차단 사항: **A성적조회 미설치, 데이터 미검수/미추출 및932전체확대, B/C/D설치·활성승인, 배지미확정정책/GH운영검수, 무료2 DB일치, J별도전환, 로그인서버저장·양OS업데이트·기존기능실기기QA, 최종활성빌드/Store확인·제출승인**. 따라서 전체적용/출시 DONE으로 표시하지 않는다. 다음 작업은 Owner 승인 단위별 운영 사전조회·적용·비파괴원복 준비 상태를 확인하고 iPhone 필터부터 재검증하는 것이다.
