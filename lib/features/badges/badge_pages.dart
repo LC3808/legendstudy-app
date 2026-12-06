@@ -7,8 +7,6 @@ import 'badge_catalog.dart';
 import 'badge_data.dart';
 import 'badge_view.dart';
 import 'badge_theme.dart';
-import 'university_badge_page.dart';
-import 'university_badge_view.dart';
 
 const badgeCategoryLabels = {
   BadgeCategory.start: '시작',
@@ -58,36 +56,22 @@ class BadgeExperiencePage extends StatelessWidget {
     child: AnnotatedRegion<SystemUiOverlayStyle>(
       value: BadgeExperienceTheme.systemUi,
       child: Builder(
-        builder: (context) => DefaultTabController(
-          length: 2,
-          child: Scaffold(
-            backgroundColor: BadgeExperienceTheme.background,
-            appBar: AppBar(
-              title: const Text('나의 배지'),
-              bottom: const TabBar(
-                tabs: [
-                  Tab(text: '학습 성취'),
-                  Tab(text: '대학 컬렉션'),
-                ],
-              ),
-              leading: BackButton(
-                onPressed: () {
-                  if (Navigator.of(context).canPop()) {
-                    Navigator.of(context).pop();
-                  } else {
-                    context.go('/home');
-                  }
-                },
-              ),
-              systemOverlayStyle: BadgeExperienceTheme.systemUi,
+        builder: (context) => Scaffold(
+          backgroundColor: BadgeExperienceTheme.background,
+          appBar: AppBar(
+            title: const Text('나의 배지'),
+            leading: BackButton(
+              onPressed: () {
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                } else {
+                  context.go('/home');
+                }
+              },
             ),
-            body: const SafeArea(
-              top: false,
-              child: TabBarView(
-                children: [BadgeCollectionPage(), UniversityCollectionPage()],
-              ),
-            ),
+            systemOverlayStyle: BadgeExperienceTheme.systemUi,
           ),
+          body: const SafeArea(top: false, child: BadgeCollectionPage()),
         ),
       ),
     ),
@@ -157,7 +141,7 @@ class BadgeCollectionPage extends ConsumerWidget {
           if (controller.loading) const LinearProgressIndicator(),
           if (controller.ackFailed)
             const Text('확인 상태를 저장하지 못했어요. 다시 확인을 눌러 주세요.'),
-          for (final celebration in feed.celebrations)
+          for (final celebration in feed.studentCelebrations)
             BadgeCelebrationBanner(
               celebration: celebration,
               feed: feed,
@@ -413,10 +397,14 @@ class _BadgeCelebrationBannerState extends State<BadgeCelebrationBanner> {
               b.earned,
         )
         .toList();
-    final universities = widget.feed.universities.earned
-        .where((b) => widget.celebration.badgeKeys.contains(b.badgeKey))
-        .toList();
-    final count = rows.length + universities.length;
+    // A mixed batch cannot be acknowledged without also acknowledging hidden
+    // university awards. Preserve it until that collection is approved.
+    if (!widget.feed.studentCelebrations.any(
+      (c) => c.id == widget.celebration.id,
+    )) {
+      return const SizedBox.shrink();
+    }
+    final count = rows.length;
     if (count == 0) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -431,13 +419,6 @@ class _BadgeCelebrationBannerState extends State<BadgeCelebrationBanner> {
           ),
           Wrap(
             children: [
-              for (final u in universities)
-                UniversityBadgeView(
-                  sourceId: u.sourceId,
-                  name: u.name,
-                  earned: true,
-                  size: 72,
-                ),
               for (final row in rows)
                 BadgeView(
                   badge: row.definition,
@@ -557,7 +538,7 @@ class BadgeHeaderIcon extends ConsumerWidget {
     if (state.owner == null || feed?.enabled != true) {
       return const SizedBox.shrink();
     }
-    final isNew = feed!.celebrations.isNotEmpty;
+    final isNew = feed!.studentCelebrations.isNotEmpty;
     return IconButton(
       tooltip: isNew ? '나의 배지 · 새로운 획득' : '나의 배지',
       onPressed: () => context.push('/badges'),
@@ -627,7 +608,7 @@ class MyBadgeEntry extends ConsumerWidget {
                       const Icon(Icons.chevron_right),
                     ],
                   ),
-                  if (feed.celebrations.isNotEmpty)
+                  if (feed.studentCelebrations.isNotEmpty)
                     const Text('새로 획득한 배지가 있어요.'),
                   if (earned.isNotEmpty) ...[
                     const SizedBox(height: 12),

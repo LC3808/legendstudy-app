@@ -132,6 +132,17 @@ class BadgeFeed {
   final UniversityBadgeFeed universities;
   Iterable<UserBadge> get eligible => items.where((b) => !b.hold);
   Iterable<UserBadge> get earned => eligible.where((b) => b.earned);
+
+  /// University Collection and essay_growth remain HOLD. Do not expose their
+  /// celebrations or ACK a mixed batch whose hidden awards were not displayed.
+  /// The original feed/history stays intact for a future approved release.
+  Iterable<BadgeCelebration> get studentCelebrations {
+    final visible = earned.map((b) => b.definition.id).toSet();
+    return celebrations.where(
+      (c) => c.badgeKeys.isNotEmpty && c.badgeKeys.every(visible.contains),
+    );
+  }
+
   factory BadgeFeed.fromJson(Object? data) {
     if (data is! Map<String, dynamic> ||
         data['version'] != 'badge-v1' ||

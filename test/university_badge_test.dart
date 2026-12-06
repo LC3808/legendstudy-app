@@ -197,7 +197,7 @@ void main() {
     },
   );
   testWidgets(
-    'two collections and mixed celebration use existing account controller',
+    'student release excludes university collection without deleting candidates',
     (t) async {
       final c = BadgeController('a', fixtures.FakeBadgeApi(), released: true)
         ..feed = BadgeFeed.fromJson(payload());
@@ -214,40 +214,85 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text('학습 성취'), findsOneWidget);
-      expect(find.text('대학 컬렉션'), findsOneWidget);
-      await t.tap(find.text('대학 컬렉션'));
-      await t.pumpAndSettle();
-      expect(find.text('획득 1 / 7'), findsOneWidget);
-      expect(find.text('첫 논술 첨삭 완료'), findsWidgets);
+      expect(find.text('대학 컬렉션'), findsNothing);
+      expect(find.byType(TabBar), findsNothing);
+      expect(find.text('획득 14 / 24 · 58%'), findsOneWidget);
+      expect(find.byType(UniversityBadgeView), findsNothing);
+      expect(c.feed!.universities.items.length, 7);
+      expect(c.feed!.celebrations.single.badgeKeys.length, 2);
       expect(t.takeException(), isNull);
     },
   );
-  testWidgets('mixed achievement celebration uses one acknowledgement', (
-    t,
-  ) async {
-    var calls = 0;
-    final f = BadgeFeed.fromJson(payload());
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: BadgeCelebrationBanner(
-            celebration: f.celebrations.single,
-            feed: f,
-            onAcknowledge: () async {
-              calls++;
-              return true;
-            },
+  testWidgets(
+    'mixed HOLD celebration is retained without invisible acknowledgement',
+    (t) async {
+      var calls = 0;
+      final f = BadgeFeed.fromJson(payload());
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: BadgeCelebrationBanner(
+              celebration: f.celebrations.single,
+              feed: f,
+              onAcknowledge: () async {
+                calls++;
+                return true;
+              },
+            ),
           ),
         ),
+      );
+      expect(find.byType(UniversityBadgeView), findsNothing);
+      expect(find.text('확인'), findsNothing);
+      expect(f.studentCelebrations, isEmpty);
+      expect(f.celebrations.single.badgeKeys.length, 2);
+      expect(calls, 0);
+    },
+  );
+  testWidgets('HOLD awards do not light the student new-award indicator', (
+    t,
+  ) async {
+    final c = BadgeController('a', fixtures.FakeBadgeApi(), released: true)
+      ..feed = BadgeFeed.fromJson(payload());
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          badgesReleaseProvider.overrideWithValue(true),
+          badgeControllerProvider.overrideWith((_) => c),
+        ],
+        child: const MaterialApp(home: Scaffold(body: BadgeHeaderIcon())),
       ),
     );
-    expect(find.text('새 배지 2개를 획득했어요!'), findsOneWidget);
-    expect(find.byType(UniversityBadgeView), findsOneWidget);
-    await t.tap(find.text('확인'));
-    await t.pumpAndSettle();
-    expect(calls, 1);
+    expect(find.byKey(const ValueKey('badge-new-dot')), findsNothing);
+    expect(c.feed!.celebrations.single.badgeKeys.length, 2);
   });
+  testWidgets(
+    'learning-only celebration remains visible and acknowledges once',
+    (t) async {
+      var calls = 0;
+      final j = payload();
+      (j['pending_celebrations'] as List).single['badge_keys'] = ['total_100'];
+      final f = BadgeFeed.fromJson(j);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: BadgeCelebrationBanner(
+              celebration: f.celebrations.single,
+              feed: f,
+              onAcknowledge: () async {
+                calls++;
+                return true;
+              },
+            ),
+          ),
+        ),
+      );
+      expect(find.text('새 배지 1개를 획득했어요!'), findsOneWidget);
+      await t.tap(find.text('확인'));
+      await t.pumpAndSettle();
+      expect(calls, 1);
+    },
+  );
   testWidgets(
     'all semantic representatives render earned and locked at small and large sizes',
     (t) async {
