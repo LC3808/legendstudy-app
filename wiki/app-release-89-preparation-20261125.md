@@ -75,3 +75,13 @@ Owner 지시에 따라 통합 알림센터·배지는 별도 신규 릴리스로
 APP89 후보/IPA/AAB/Archive 미변경. 학생 활성화 개발 `5aea2f3`는 APP88 기반이고 APP89 D-Day/무료2 안내10경로는 미통합이다. 신규후보에 선택 통합 후 회귀해야 하며 이번 Wiki 게시는 제품병합/출시가 아니다. 버전/빌드번호와89 독립출시 여부는Owner결정. [정확한 범위 및 QA한계](student-activation-ui-20261130.md#신규-릴리스-통합-경계).
 
 - 12/2 최종준비: IPA/AAB SHA256재확인동일,기존10경로통합patch-checkPASS/실제통합0. 운영무료2helper없음/기존가입3지급확인→2개문구정합해결전출시금지. [전체QA·운영근거](student-activation-ui-20261130.md#2026-12-02-전체-출시-준비-검증).
+
+## 2026-12-06 신규 개발 후보 선택 통합
+
+APP89 source `76cc405028308ceddcc76dca77285e6795346640` 및 기존 산출물은 BUILT/UNRELEASED 그대로 보존했다. 새 개발 브랜치 `codex/mock-three-year-lab-20261206`에 기존 D-Day/무료2 안내10경로와 학습 배지·통합알림·수능 LAB 성적 기능을 선택 통합했다. University Collection/Evolution은 HOLD·이번 출시 제외다. 이 개발 후보는 최종 스토어 버전/빌드 미정이며 APP89 원본을 대체하거나 배포하지 않았다.
+
+12/6 재확인 원본 IPA SHA256 `28bf4601491e0f5f0f35785e2240960a9fd10f970b1d643cc13e80cbe0c68e5d`, AAB `ec01a477de470036da208352dfd0b140b324c1d442ed6c06148bfb6a05c87567`. Archive 변경0.
+
+신규 개발 source `c9a1d5eef5afa526b366f5b3996cc1cca87e8b14`: Flutter2,745 PASS/9SKIP, Analyze PASS, Android debug/iOS simulator build PASS. 실제 iOS/Android 기기 및 APP88 업데이트 QA NOT_TESTED. 신규 signedIPA/AAB/업로드/제출/승인/출시0. 운영 배지 설치·최종정책·dry-run·실행자 및 실제 DB3/후보안내2 불일치가 잔여다. 성적 DB SQL·소급 별도 승인, 신규22시험 최종정정 검수,45시험 전체자료 준비는 미완료다.
+
+[개발 범위·운영 적용 경계·전체 데이터 현황](task03-result-ux-20261111.md#2026-12-06-최근-3개년-자동채점과-수능-lab-성적-통합). 운영 DB/ACK 전환/배포/스토어 제출은 이번 작업에서 실행하지 않았다.

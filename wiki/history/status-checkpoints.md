@@ -2065,3 +2065,13 @@ Post-Wave1 [Personalization planning](../home-personalization-and-events.md#pers
 [TASK17 LIVE거절·일시중지](../payment-live-activation-20261104.md).
 
 WEB 이용권통일,APP/DB불변. [검증](../payment-app-foundation.md#task17-web-전체-이용권-통일--2026-11-02).
+
+## 2026-12-06 restore budget 이관 — 11월30일 재개 확인
+
+### 2026-11-30 개발 재개 검증
+
+- **Finance PASS(갱신토큰·운영읽기)**: 자연주기전환11/29 01:00:35 KST, active만료12/6 01:00:35. 오늘19:00 읽기probe유효. Cloudflare관리인증401로내부실패로그전수/배포최신성 NOT_TESTED. 상태호출·인증강제갱신0.
+- **Registry/LAB PARTIAL**: 수락된essay_worker JWT만료12/26 23:26:04 KST. Owner로그인 discovery/서강availability 정상UI 및하위RPC200. 일반학생·양OS·Pages503전체집계 NOT_TESTED.
+- **첨삭2건 대조 PASS**: 복구후11/27한양·11/28외대각1건completed/result존재. 전체60완료/10실패/2reserved(보관1포함), 신규실패0. [운영근거·인증후속](../finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증).
+- **APP89 PARTIAL**: 현재후보HEAD b894ffb4, 빌드source76cc4050; 출시88 ancestry/IPA·AAB해시/SDK3.47.6경로확인. 기존산출물재사용, 실기기QA·무료2정책게이트잔여. [재개검증](../app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증).
+- Owner보고: 유료실적0, 가입둔화·고1/고2꾸준한가입. 계측과구분. 고1/고2학습·장기전환/매출전비용억제, **PITR보류**, Mac정리CLOSED. 신규기능·운영변경0.
