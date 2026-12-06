@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL / 개발·격리 검증, 운영 미적용.** [실행 결과·45시험 분모·655과목 목록·SQL·출시 차단](task03-result-ux-20261111.md#2026-12-06-최근-3개년-자동채점과-수능-lab-성적-통합). 기존 READY186과목, 신규 수학22과목/660문항 기술검수(최종정정 대조 대기), 나머지447과목·미등록4시험 잔여. 성적 snapshot·계정별RPC·Native LAB 구현,357동일시험컷, 소급30건중19등급/11원점수. Flutter2745PASS/9SKIP·Analyze·Androiddebug/iOSsim PASS, DB51·자료539PASS. 실기기 NOT_TESTED. Catalog25/essay_growth HOLD·대학심볼출시제외·APP89산출물보존. 무료2는DB3불일치잔여. 운영DB/소급/지급/ACK/배포0; 최종정책·OwnerSQL·실기기·출시승인 필요.
+**PARTIAL / 개발·격리 검증, 운영 미적용.** [최신 등급 정책·소수 배점·검증·SQL](task03-result-ux-20261111.md#2026-12-06-등급-정책-보완-및-소수-배점). A공식절대>B공식원점수>C외부예상>D검증된자체추정, 원본/실제등급 보존·재산출 이력 추가. 45시험중41등록655과목=READY186+수학후보22+소수13+유일해추출3+미해결431. 기존키206(종전254오기정정). 30기록dry-run A1/C19/E10·변경0. Flutter2761PASS/9SKIP·Analyze·Androiddebug/iOSsim PASS, DB161·경계618·자료SQL539 PASS. 실기기 NOT_TESTED. 신규38 최종정정/검수·미등록4·OwnerSQL/활성화/소급·실기기/출시승인 잔여. Catalog25/essay_growth HOLD·대학심볼HOLD·APP89보존,무료2↔DB3잔여. 운영DB/소급/지급/ACK/배포0.
 
 ## 2026-12-02 학생 활성화 제품 검수
 
