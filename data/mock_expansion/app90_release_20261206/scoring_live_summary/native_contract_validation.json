@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "tests_passed": 84,
+  "tests_passed": 85,
   "sdk": "Flutter3.47 / Dart3.13.3",
   "test_files": [
     "app90_data_connection_contract_test.dart",

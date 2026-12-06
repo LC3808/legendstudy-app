@@ -1,0 +1,1508 @@
+{
+  "schema_version": 1,
+  "operations": "CANDIDATE_ONLY_NOT_PRODUCTION",
+  "answer_source_sha256": "e205db1ca8a050a70f4ac9b4b4380b88fb31c42060b64f542398c3729b373db1",
+  "policies": [
+    {
+      "id": "978a0ee6-4aa5-5ea6-8221-4621f9bd518c",
+      "key_id": "32d8c290-e8c1-5f8e-a40b-68ae19d22311",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "exam_subject_id": "c0c78475-fe2d-5877-b82b-9c0e49fb05be",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "언어와 매체 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        93,
+        86,
+        78,
+        68,
+        56,
+        40,
+        27,
+        19
+      ],
+      "upper_bounds": [
+        94,
+        87,
+        79,
+        69,
+        57,
+        42,
+        28,
+        20
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/c5qnb0/btsKb0O3x72/AAAAAAAAAAAAAAAAAAAAAFotKjvkhVGNwt1vkPyUCtO5dsOut6ODoKI1iD-T12J0/img.png",
+        "post_url": "https://legendstudy.com/1646",
+        "sha256": "53bb1d7cbf124599bed000fce1c801ea9ddbf0fd927055e67e5f6664542cd7e8",
+        "file": "1646_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "be9e95e5-1e45-54b5-a8b2-1dc80c01b024",
+      "key_id": "0c228e86-cc38-5ad8-b71e-856c4e9b2c7b",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "exam_subject_id": "c0c78475-fe2d-5877-b82b-9c0e49fb05be",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "화법과 작문 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        96,
+        88,
+        78,
+        68,
+        56,
+        40,
+        27,
+        19
+      ],
+      "upper_bounds": [
+        97,
+        90,
+        82,
+        72,
+        60,
+        45,
+        31,
+        24
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/c5qnb0/btsKb0O3x72/AAAAAAAAAAAAAAAAAAAAAFotKjvkhVGNwt1vkPyUCtO5dsOut6ODoKI1iD-T12J0/img.png",
+        "post_url": "https://legendstudy.com/1646",
+        "sha256": "53bb1d7cbf124599bed000fce1c801ea9ddbf0fd927055e67e5f6664542cd7e8",
+        "file": "1646_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "043f181e-3837-597d-bc56-a83fcfba55cf",
+      "key_id": "b29548a1-d660-532a-a70c-68f834f784df",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "exam_subject_id": "c377854f-c33a-58e7-b6c2-c259f0efca14",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "기하 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        81,
+        71,
+        59,
+        44,
+        23,
+        13,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        82,
+        72,
+        61,
+        46,
+        25,
+        13,
+        10,
+        7
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/ZvD59/btsKb27dPpX/AAAAAAAAAAAAAAAAAAAAAGRbc7YV2ExEb6uHTosYE07Uf4v53Wzlji6gh8oVlzB4/img.png",
+        "post_url": "https://legendstudy.com/1646",
+        "sha256": "a6c7cb0c542209a4921b63447500f4b2c858175b8a7b7fe8737b6d5cf2a64116",
+        "file": "1646_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "465fffe3-4782-5984-8ce4-92f721163559",
+      "key_id": "6c254372-3e9f-5925-8bbf-73b2c54b5470",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "exam_subject_id": "c377854f-c33a-58e7-b6c2-c259f0efca14",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "미적분 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        81,
+        71,
+        60,
+        45,
+        24,
+        13,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        82,
+        72,
+        61,
+        46,
+        25,
+        14,
+        10,
+        7
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/ZvD59/btsKb27dPpX/AAAAAAAAAAAAAAAAAAAAAGRbc7YV2ExEb6uHTosYE07Uf4v53Wzlji6gh8oVlzB4/img.png",
+        "post_url": "https://legendstudy.com/1646",
+        "sha256": "a6c7cb0c542209a4921b63447500f4b2c858175b8a7b7fe8737b6d5cf2a64116",
+        "file": "1646_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "5f46f2e6-5314-598e-a8be-3cff27e83ba0",
+      "key_id": "8662e781-72aa-58f3-8d18-37ca1c20cd93",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "exam_subject_id": "c377854f-c33a-58e7-b6c2-c259f0efca14",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "확률과 통계 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        84,
+        74,
+        63,
+        48,
+        27,
+        16,
+        12,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        76,
+        64,
+        49,
+        28,
+        17,
+        13,
+        10
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/ZvD59/btsKb27dPpX/AAAAAAAAAAAAAAAAAAAAAGRbc7YV2ExEb6uHTosYE07Uf4v53Wzlji6gh8oVlzB4/img.png",
+        "post_url": "https://legendstudy.com/1646",
+        "sha256": "a6c7cb0c542209a4921b63447500f4b2c858175b8a7b7fe8737b6d5cf2a64116",
+        "file": "1646_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "be6c5750-96bf-52bb-b621-d2be6f9e6994",
+      "key_id": "2e5f04a0-41f0-52e6-a38e-d15e160f7c59",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+        "exam_subject_id": "890a1498-6dca-5da5-bd3b-2dfc275a00dc",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "언어와 매체 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        92,
+        86,
+        78,
+        67,
+        51,
+        32,
+        21,
+        17
+      ],
+      "upper_bounds": [
+        93,
+        87,
+        80,
+        69,
+        53,
+        34,
+        23,
+        19
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bn6wk6/btsILqVdX1i/AAAAAAAAAAAAAAAAAAAAAIe9MgfI4jqT_0fTl6wsxyK5f5rhB96j1nMQA-EE70aF/img.png",
+        "post_url": "https://legendstudy.com/1621",
+        "sha256": "088708d20e6acad1c5690b3e2af2582395d871bcc62ec87dced7904f3c40f2b4",
+        "file": "1621_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "0b743f50-fa6f-52ef-86b5-d6108e067c9f",
+      "key_id": "1efc2f05-83e2-52d8-a12a-4bc5f872d8bd",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+        "exam_subject_id": "890a1498-6dca-5da5-bd3b-2dfc275a00dc",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "화법과 작문 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        94,
+        88,
+        80,
+        69,
+        53,
+        34,
+        23,
+        19
+      ],
+      "upper_bounds": [
+        95,
+        89,
+        82,
+        71,
+        55,
+        36,
+        25,
+        21
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bn6wk6/btsILqVdX1i/AAAAAAAAAAAAAAAAAAAAAIe9MgfI4jqT_0fTl6wsxyK5f5rhB96j1nMQA-EE70aF/img.png",
+        "post_url": "https://legendstudy.com/1621",
+        "sha256": "088708d20e6acad1c5690b3e2af2582395d871bcc62ec87dced7904f3c40f2b4",
+        "file": "1621_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "adcc5802-b7a0-5b84-bcb5-4554972504a1",
+      "key_id": "0f6dd8a3-6e80-5bb1-8dd7-11f7715de83f",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+        "exam_subject_id": "c775cfcd-2b45-5c26-82e6-d5d0b5746046",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "기하 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        80,
+        68,
+        57,
+        41,
+        25,
+        17,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        81,
+        70,
+        59,
+        43,
+        27,
+        19,
+        15,
+        11
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bmxgDv/btsILSjDTxm/AAAAAAAAAAAAAAAAAAAAAK1ofcsmeXaiTi6QDJ969OpPmNry6DT3hcwIMF8LBPuq/img.png",
+        "post_url": "https://legendstudy.com/1621",
+        "sha256": "34712a3d3d6233c37dc8445737d6306ea9bc4257e0bc53e11480b2f9e5b950df",
+        "file": "1621_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "bc6f9f2b-cd62-56d1-80d6-87591867771b",
+      "key_id": "52f866e6-f9d5-5c49-8ecd-363480605854",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+        "exam_subject_id": "c775cfcd-2b45-5c26-82e6-d5d0b5746046",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "미적분 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        76,
+        65,
+        53,
+        37,
+        22,
+        15,
+        11,
+        7
+      ],
+      "upper_bounds": [
+        79,
+        68,
+        57,
+        41,
+        25,
+        17,
+        13,
+        9
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bmxgDv/btsILSjDTxm/AAAAAAAAAAAAAAAAAAAAAK1ofcsmeXaiTi6QDJ969OpPmNry6DT3hcwIMF8LBPuq/img.png",
+        "post_url": "https://legendstudy.com/1621",
+        "sha256": "34712a3d3d6233c37dc8445737d6306ea9bc4257e0bc53e11480b2f9e5b950df",
+        "file": "1621_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "3f802797-ea04-500a-b9d1-4fae3229e2aa",
+      "key_id": "98635222-cb74-570d-96eb-89b889ceb448",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "ee882126-9421-5a61-9a4c-f3fa4cd67ff1",
+        "exam_subject_id": "c775cfcd-2b45-5c26-82e6-d5d0b5746046",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "확률과 통계 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        74,
+        62,
+        46,
+        30,
+        22,
+        19,
+        15
+      ],
+      "upper_bounds": [
+        86,
+        75,
+        64,
+        48,
+        31,
+        23,
+        20,
+        15
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bmxgDv/btsILSjDTxm/AAAAAAAAAAAAAAAAAAAAAK1ofcsmeXaiTi6QDJ969OpPmNry6DT3hcwIMF8LBPuq/img.png",
+        "post_url": "https://legendstudy.com/1621",
+        "sha256": "34712a3d3d6233c37dc8445737d6306ea9bc4257e0bc53e11480b2f9e5b950df",
+        "file": "1621_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "6c5882ad-fb7f-5a5b-a609-21f2b3f8ac45",
+      "key_id": "b25a19fb-10ae-552d-b748-6b040f32d2d7",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+        "exam_subject_id": "c898c7a8-42ca-54ea-ab96-7bf64491581b",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "언어와 매체 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        94,
+        88,
+        77,
+        66,
+        52,
+        36,
+        22,
+        15
+      ],
+      "upper_bounds": [
+        95,
+        89,
+        79,
+        68,
+        54,
+        38,
+        24,
+        16
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/UgKcG/btsHitASVel/AAAAAAAAAAAAAAAAAAAAAMSTgY9lX4hmf3CbSC4rnRH9wtkAhOafyqV7inJXupR9/img.png",
+        "post_url": "https://legendstudy.com/1617",
+        "sha256": "898e985fc82ef762a1dca64beea4fee5c108ba9068a7ecfcb259bfc28a5b4cab",
+        "file": "1617_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "3e3f448b-6500-5ba0-8c1e-2aadea4ae77b",
+      "key_id": "8e26112b-db24-5a55-9637-55193e87e5a4",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+        "exam_subject_id": "c898c7a8-42ca-54ea-ab96-7bf64491581b",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "화법과 작문 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        96,
+        89,
+        79,
+        67,
+        53,
+        37,
+        23,
+        16
+      ],
+      "upper_bounds": [
+        97,
+        91,
+        81,
+        70,
+        56,
+        40,
+        26,
+        18
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/UgKcG/btsHitASVel/AAAAAAAAAAAAAAAAAAAAAMSTgY9lX4hmf3CbSC4rnRH9wtkAhOafyqV7inJXupR9/img.png",
+        "post_url": "https://legendstudy.com/1617",
+        "sha256": "898e985fc82ef762a1dca64beea4fee5c108ba9068a7ecfcb259bfc28a5b4cab",
+        "file": "1617_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "0cbeecc7-69b7-5d2a-81a1-e2ab7cba58e0",
+      "key_id": "38d1b0cc-71f9-51bd-9c31-a6fd63913826",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+        "exam_subject_id": "6d00542c-7f2b-5056-9987-106b6a857fa3",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "기하 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        74,
+        63,
+        49,
+        35,
+        23,
+        17,
+        13,
+        10
+      ],
+      "upper_bounds": [
+        76,
+        65,
+        51,
+        37,
+        25,
+        18,
+        14,
+        11
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bzj0uj/btsHkhlSWrg/AAAAAAAAAAAAAAAAAAAAAIWFoWW3eVJKpd2pdpxUvhR-jnNQtBEuvg5gNTqFvGqT/img.png",
+        "post_url": "https://legendstudy.com/1617",
+        "sha256": "a0dd7ad11036d634a6eb3d4d39a66f2b7db35980bfd83d478e928fdb3d2eb7b4",
+        "file": "1617_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "80daaecc-b6d0-53db-a5d8-9ea4dd3a54f9",
+      "key_id": "2c24f6cd-b647-5509-a64f-8d240ea76f40",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+        "exam_subject_id": "6d00542c-7f2b-5056-9987-106b6a857fa3",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "미적분 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        73,
+        62,
+        48,
+        34,
+        22,
+        16,
+        12,
+        9
+      ],
+      "upper_bounds": [
+        75,
+        64,
+        50,
+        36,
+        24,
+        17,
+        13,
+        9
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bzj0uj/btsHkhlSWrg/AAAAAAAAAAAAAAAAAAAAAIWFoWW3eVJKpd2pdpxUvhR-jnNQtBEuvg5gNTqFvGqT/img.png",
+        "post_url": "https://legendstudy.com/1617",
+        "sha256": "a0dd7ad11036d634a6eb3d4d39a66f2b7db35980bfd83d478e928fdb3d2eb7b4",
+        "file": "1617_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "126c6093-a76b-512b-ad4a-1a9c368eda1b",
+      "key_id": "5fca0d66-4dc2-5e10-8c79-0c541acb5cd5",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "cccd8253-5280-5a3a-a1d4-bffd7fe7f60d",
+        "exam_subject_id": "6d00542c-7f2b-5056-9987-106b6a857fa3",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "확률과 통계 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        76,
+        65,
+        51,
+        37,
+        25,
+        19,
+        15,
+        12
+      ],
+      "upper_bounds": [
+        78,
+        67,
+        53,
+        39,
+        27,
+        21,
+        16,
+        13
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bzj0uj/btsHkhlSWrg/AAAAAAAAAAAAAAAAAAAAAIWFoWW3eVJKpd2pdpxUvhR-jnNQtBEuvg5gNTqFvGqT/img.png",
+        "post_url": "https://legendstudy.com/1617",
+        "sha256": "a0dd7ad11036d634a6eb3d4d39a66f2b7db35980bfd83d478e928fdb3d2eb7b4",
+        "file": "1617_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "d1753ece-75e1-5339-a06a-663547925880",
+      "key_id": "1c6f188e-db79-5d97-ad88-cb406f6223d1",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+        "exam_subject_id": "ab68778e-fb9c-5e9c-b545-3eca1a6e691a",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "언어와 매체 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        84,
+        77,
+        67,
+        57,
+        46,
+        34,
+        22,
+        16
+      ],
+      "upper_bounds": [
+        84,
+        77,
+        67,
+        57,
+        46,
+        34,
+        22,
+        16
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/vFwe8/btsGba8255E/AAAAAAAAAAAAAAAAAAAAAPi7r_KtCDaMTuIIbD3M_am0aFVYN4s-hZsyTYnxeFIm/img.png",
+        "post_url": "https://legendstudy.com/1614",
+        "sha256": "933c721a4ef3566391d53529f723643b9384990e4b44d984bbdebd4b503d7f50",
+        "file": "1614_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "f6ae88eb-04b2-5ac2-9749-826ff855fe0b",
+      "key_id": "ee6ad7dc-e6dd-5c7f-8071-47d5b4e0143c",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+        "exam_subject_id": "ab68778e-fb9c-5e9c-b545-3eca1a6e691a",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "화법과 작문 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        79,
+        70,
+        60,
+        48,
+        36,
+        25,
+        19
+      ],
+      "upper_bounds": [
+        87,
+        79,
+        70,
+        60,
+        48,
+        36,
+        25,
+        19
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/vFwe8/btsGba8255E/AAAAAAAAAAAAAAAAAAAAAPi7r_KtCDaMTuIIbD3M_am0aFVYN4s-hZsyTYnxeFIm/img.png",
+        "post_url": "https://legendstudy.com/1614",
+        "sha256": "933c721a4ef3566391d53529f723643b9384990e4b44d984bbdebd4b503d7f50",
+        "file": "1614_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "7ce79b17-e899-5997-8377-6356d3e7e623",
+      "key_id": "8cc36f2d-0d8b-50fd-afe2-a350f6d2fd44",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+        "exam_subject_id": "099b661d-dfe5-5647-ba31-c772ae1766cc",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "기하 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        80,
+        68,
+        57,
+        43,
+        26,
+        16,
+        11,
+        7
+      ],
+      "upper_bounds": [
+        80,
+        68,
+        57,
+        43,
+        26,
+        16,
+        11,
+        7
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/ewAtBg/btsGbW3vE3u/AAAAAAAAAAAAAAAAAAAAAKdVFnOO01zjkjq3Lk6oNKeWuA-n499W_pPTWnoP4-Zz/img.png",
+        "post_url": "https://legendstudy.com/1614",
+        "sha256": "806c242dab21c66585ec8663cd7ed2a327810e59bf4552da72ff895261b18b95",
+        "file": "1614_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "dbb6483a-56d4-5693-8498-cd7a87250306",
+      "key_id": "40f12580-f199-5258-b290-dab2f4ab3a75",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+        "exam_subject_id": "099b661d-dfe5-5647-ba31-c772ae1766cc",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "미적분 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        79,
+        67,
+        56,
+        42,
+        25,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        79,
+        67,
+        56,
+        42,
+        25,
+        15,
+        10,
+        5
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/ewAtBg/btsGbW3vE3u/AAAAAAAAAAAAAAAAAAAAAKdVFnOO01zjkjq3Lk6oNKeWuA-n499W_pPTWnoP4-Zz/img.png",
+        "post_url": "https://legendstudy.com/1614",
+        "sha256": "806c242dab21c66585ec8663cd7ed2a327810e59bf4552da72ff895261b18b95",
+        "file": "1614_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "dbe7fbbf-57de-5dcc-941e-3928b43c166e",
+      "key_id": "f5e89ee8-24e2-5db2-8a9c-a159b4edd543",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "06e75b5b-d67b-5ad5-9a8c-f6cef3d39d95",
+        "exam_subject_id": "099b661d-dfe5-5647-ba31-c772ae1766cc",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2024,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "확률과 통계 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        82,
+        70,
+        59,
+        44,
+        28,
+        18,
+        12,
+        8
+      ],
+      "upper_bounds": [
+        82,
+        70,
+        59,
+        44,
+        28,
+        18,
+        12,
+        8
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/ewAtBg/btsGbW3vE3u/AAAAAAAAAAAAAAAAAAAAAKdVFnOO01zjkjq3Lk6oNKeWuA-n499W_pPTWnoP4-Zz/img.png",
+        "post_url": "https://legendstudy.com/1614",
+        "sha256": "806c242dab21c66585ec8663cd7ed2a327810e59bf4552da72ff895261b18b95",
+        "file": "1614_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "1922b7bd-2d11-5aec-b38d-dc56831d7fd0",
+      "key_id": "eeeeda7e-72b7-520a-9825-07b329645e2b",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+        "exam_subject_id": "0e7caa5b-5573-56c5-bba3-f699a199f540",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2025,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "언어와 매체 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        94,
+        87,
+        79,
+        69,
+        54,
+        38,
+        24,
+        19
+      ],
+      "upper_bounds": [
+        95,
+        89,
+        82,
+        72,
+        57,
+        41,
+        27,
+        22
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bAtpiE/btsNRJDMx4U/AAAAAAAAAAAAAAAAAAAAAMRpqvIe7MJZx7fInO6hKgWrXxvOM2hetVAOf-43Nb5P/img.png",
+        "post_url": "https://legendstudy.com/1664",
+        "sha256": "619c364713b0d1726541411bb4b30834b47c895128e1c0d447eefd86dc679fef",
+        "file": "1664_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "9866d635-d41b-543f-8547-75140b999a71",
+      "key_id": "ebe41bf7-4cf2-5b67-bb57-5a84a21f2ffb",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+        "exam_subject_id": "0e7caa5b-5573-56c5-bba3-f699a199f540",
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "execution_year": 2025,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "화법과 작문 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        96,
+        89,
+        81,
+        70,
+        55,
+        39,
+        25,
+        20
+      ],
+      "upper_bounds": [
+        97,
+        91,
+        84,
+        74,
+        59,
+        43,
+        29,
+        24
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bAtpiE/btsNRJDMx4U/AAAAAAAAAAAAAAAAAAAAAMRpqvIe7MJZx7fInO6hKgWrXxvOM2hetVAOf-43Nb5P/img.png",
+        "post_url": "https://legendstudy.com/1664",
+        "sha256": "619c364713b0d1726541411bb4b30834b47c895128e1c0d447eefd86dc679fef",
+        "file": "1664_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "cf1c3c99-9eda-59b0-a87d-98bccc1a69ad",
+      "key_id": "7fdc0fe9-421f-589d-926d-859b969ee2ed",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+        "exam_subject_id": "d55a143c-2e72-5378-81d2-239bc358a4dc",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2025,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "기하 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        79,
+        69,
+        58,
+        41,
+        25,
+        16,
+        11,
+        8
+      ],
+      "upper_bounds": [
+        81,
+        72,
+        61,
+        45,
+        28,
+        18,
+        13,
+        9
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/DlQq7/btsNTG6riwN/AAAAAAAAAAAAAAAAAAAAAHhxWrcasbvf8CUxppBxb85Hd2GTIfqyaglRY22lsK0U/img.png",
+        "post_url": "https://legendstudy.com/1664",
+        "sha256": "ed001a91cda733147a2353c2fd8e6b26c6d9c378113e1b5628620c54cde550a0",
+        "file": "1664_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "e76e2243-9039-5240-bb13-6cd24021cd2a",
+      "key_id": "1e71d144-363c-5a5d-9cc6-131d94c2e620",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+        "exam_subject_id": "d55a143c-2e72-5378-81d2-239bc358a4dc",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2025,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "미적분 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        76,
+        67,
+        55,
+        38,
+        23,
+        14,
+        10,
+        7
+      ],
+      "upper_bounds": [
+        79,
+        71,
+        59,
+        43,
+        27,
+        16,
+        11,
+        8
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/DlQq7/btsNTG6riwN/AAAAAAAAAAAAAAAAAAAAAHhxWrcasbvf8CUxppBxb85Hd2GTIfqyaglRY22lsK0U/img.png",
+        "post_url": "https://legendstudy.com/1664",
+        "sha256": "ed001a91cda733147a2353c2fd8e6b26c6d9c378113e1b5628620c54cde550a0",
+        "file": "1664_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "27fa9b56-12b2-5e10-955b-4afd939bc417",
+      "key_id": "38f37bcd-9729-548e-8cf9-4be381c3ba8e",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "de5f7728-40b7-5e3a-8e5d-9c4bcab0ec4f",
+        "exam_subject_id": "d55a143c-2e72-5378-81d2-239bc358a4dc",
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "execution_year": 2025,
+        "exam_date": null,
+        "grade_level": 3,
+        "curriculum": null,
+        "paper_variant": "확률과 통계 · 공통",
+        "max_score": 100
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        80,
+        70,
+        59,
+        42,
+        26,
+        16,
+        12,
+        9
+      ],
+      "upper_bounds": [
+        82,
+        74,
+        62,
+        46,
+        29,
+        19,
+        14,
+        10
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/DlQq7/btsNTG6riwN/AAAAAAAAAAAAAAAAAAAAAHhxWrcasbvf8CUxppBxb85Hd2GTIfqyaglRY22lsK0U/img.png",
+        "post_url": "https://legendstudy.com/1664",
+        "sha256": "ed001a91cda733147a2353c2fd8e6b26c6d9c378113e1b5628620c54cde550a0",
+        "file": "1664_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    }
+  ],
+  "excluded": []
+}

@@ -27,14 +27,14 @@ def main():
  src=args.input;papers=read(src)['papers'];keypayload=read(args.answer_package/'payload.json');keys={k['id']:k for k in keypayload['keys']}
  registry={e['id']:e for e in read(args.registry_snapshot)['exams']};absolute=read(args.absolute_policies)['policies'];math=read(R/'data/mock_expansion/three_year_20261206/reviewed_math_cutoffs.json')['rows'];korean=read(D/'verified_legendstudy_curves.json')['rows'];images=read(D/'image_table_audit.json')['tables'];external=read(D/'may_science_external_curves.json')['rows']+(read(args.external_curves)['rows'] if args.external_curves else []);assert len({c['exam_subject_id']for c in external})==len(external);policies=[];excluded=[];new_curves=[]
  choice_curves=read(args.choice_curves)['rows'] if args.choice_curves else []
- assert len({c['exam_subject_id'] for c in choice_curves})==len(choice_curves)
+ assert len({(c['exam_subject_id'],c['paper_variant']) for c in choice_curves})==len(choice_curves)
  for p in papers:
   upper=None
   k=keys[p['answer_key_version_id']];e=registry[p['exam_id']];sub=next(s for s in e['subjects'] if s['id']==p['exam_subject_id']);assert (k['exam_subject_id'],k['content_item_id'],k['paper_variant'],k['question_count'],k['max_score'])==(sub['id'],e['id'],p['paper_variant'],p['question_count'],int(p['max_score']));assert sub['subject_id']==p['subject_id']
   scope=dict(exam_id=e['id'],exam_subject_id=sub['id'],subject_id=sub['subject_id'],execution_year=e['year'],exam_date=e['date'],grade_level=e['grade'],curriculum=e.get('curriculum_version'),paper_variant=k['paper_variant'],max_score=k['max_score'])
   aps=[a for a in absolute if a['exam_subject_id']==sub['id'] and a['minimum_scores'] is not None and a['paper_variant']==k['paper_variant']]
-  if any(c['exam_subject_id']==sub['id'] for c in choice_curves):
-   c=next(c for c in choice_curves if c['exam_subject_id']==sub['id']);assert c['status']=='VISUALLY_VERIFIED' and c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant'] and c['max_score']==k['max_score']
+  if any(c['exam_subject_id']==sub['id'] and c['paper_variant']==k['paper_variant'] for c in choice_curves):
+   c=next(c for c in choice_curves if c['exam_subject_id']==sub['id'] and c['paper_variant']==k['paper_variant']);assert c['status']=='VISUALLY_VERIFIED' and c['exam_id']==e['id'] and c['subject_id']==sub['subject_id'] and c['paper_variant']==k['paper_variant'] and c['max_score']==k['max_score']
    assert hashlib.sha256((Path('/private/tmp/legendstudy-mock-evidence/cutoffs')/c['source']['file']).read_bytes()).hexdigest()==c['source']['sha256']
    tier='C';bounds=c['lower_bounds'];upper=c['upper_bounds'];method=c['method_version'];source=c['source'];new_curves.append(c)
   elif aps:

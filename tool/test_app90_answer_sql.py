@@ -33,14 +33,15 @@ def main():
    for f in json.loads((R/'data/mock_expansion/task03b/production_schema_contract.json').read_text())['account_dependencies']:
     sql(f['definition']);fn=f['name']if'.'in f['name'].split('(')[0]else'public.'+f['name'];sql('revoke all on function '+fn+' from public,anon,authenticated,service_role;')
    a,b,src=uid('a'),uid('b'),uid('src');sql(f"insert into auth.users values('{a}'),('{b}');insert into source_posts(id,source,external_post_id,url,title)values('{src}','synthetic','app90','https://example.invalid/app90','Isolated');")
-   seen_e=set();seen_s=set()
+   seen_e=set();seen_s=set();seen_es=set()
    for p in papers:
     e=registry[p['exam_id']];s=next(s for s in e['subjects']if s['id']==p['exam_subject_id']);cid=e['id'];sid=s['id'];sub=s['subject_id']
     if sub is not None and sub not in seen_s:
      sql(f"insert into subjects(id,code,name,taxonomy_version,is_active)values('{sub}',{q(s['code'])},{q(s['label'])},'replay',true);");seen_s.add(sub)
     if cid not in seen_e:
      sql(f"insert into content_items(id,source_post_id,source_content_key,slug,content_type,title,source_url,is_active)values('{cid}','{src}','{cid}','{cid}','exam',{q(e['title'])},{q(e['url'])},true);insert into exams(content_item_id,year,exam_month,grade_level,exam_type)values('{cid}',{e['year']},{e['month']},{e['grade']},{q(e['type'])});");seen_e.add(cid)
-    if sid not in planned_subjects:sql(f"insert into exam_subjects(id,content_item_id,source_subject_key,raw_subject_label,subject_id,taxonomy_version,mapping_status,verified_at,is_active)values('{sid}','{cid}','{sid}',{q(s['label'])},{q(sub) if sub is not None else 'null'},{q('replay') if sub is not None else 'null'},{q('verified') if sub is not None else q('unmapped')},{'now()' if sub is not None else 'null'},true);")
+    if sid not in planned_subjects and sid not in seen_es:sql(f"insert into exam_subjects(id,content_item_id,source_subject_key,raw_subject_label,subject_id,taxonomy_version,mapping_status,verified_at,is_active)values('{sid}','{cid}','{sid}',{q(s['label'])},{q(sub) if sub is not None else 'null'},{q('replay') if sub is not None else 'null'},{q('verified') if sub is not None else q('unmapped')},{'now()' if sub is not None else 'null'},true);")
+    seen_es.add(sid)
    # An existing unrelated published key and real-shaped attempt predate all new installation.
    oldkey=uid('old-key');oldsub=uid('old-sub');cid=papers[0]['exam_id'];sql(f"insert into exam_subjects(id,content_item_id,source_subject_key,raw_subject_label,is_active)values('{oldsub}','{cid}','old','Preserved',true);insert into answer_key_versions(id,exam_subject_id,content_item_id,paper_variant,version,question_count,max_score,source_name,source_url,source_digest,fetched_at,scoring_version,verification_status)values('{oldkey}','{oldsub}','{cid}','공통',1,1,100,'Preserved','https://example.invalid/old',repeat('1',64),now(),'mixed-v2','READY');insert into exam_questions(answer_key_version_id,question_number,answer_type,accepted_answers,all_credit,points,question_id)values('{oldkey}',1,'multiple_choice',array[1]::smallint[],false,100,gen_random_uuid());update answer_key_versions set is_current=true,status='published',verified_at=now()where id='{oldkey}';")
    oldattempt=uid('old-attempt');sql(f"set role authenticated;set request.jwt.claim.sub='{a}';select submit_mock_attempt('{oldattempt}',null,'{oldkey}',null,'mixed-v2','[{{\"question_number\":1,\"choice\":1}}]');")
@@ -56,7 +57,8 @@ def main():
     full=full.rstrip()[:-len('commit;')]+"select count(*) from public.mock_exam_scoring_availability_v3 where availability='scoring_available';rollback;"
     full_result=sql(full)
     check('exact production transaction installs all keys then rolls back',full_result.splitlines()[-1]==str(n+1))
-    check('exact transaction rollback leaves no new subjects',sql("select count(*)from exam_subjects where id in("+','.join(q(x)+'::uuid' for x in planned_subjects)+");")=='0')
+    if planned_subjects:check('exact transaction rollback leaves no new subjects',sql("select count(*)from exam_subjects where id in("+','.join(q(x)+'::uuid' for x in planned_subjects)+");")=='0')
+    check('exact transaction rollback leaves no new keys',sql("select count(*)from answer_key_versions where id in("+','.join(q(k['id'])+'::uuid' for k in payload['keys'])+");")=='0')
    if registry_package:
     before_registry=fp()
     tables=['source_posts','content_items','exams','exam_subjects','resources']

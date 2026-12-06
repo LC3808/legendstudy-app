@@ -4,31 +4,31 @@
     "status": "PARTIAL",
     "total_exams": 45,
     "canonical_subject_units": 932,
-    "operational_ready_units": 686,
-    "remaining_units": 246,
-    "new_keys": 494,
-    "new_questions": 12445,
+    "operational_ready_units": 711,
+    "remaining_units": 221,
+    "new_keys": 519,
+    "new_questions": 13345,
     "new_by_grade": {
       "1": 65,
       "2": 152,
-      "3": 277
+      "3": 302
     },
     "new_grade_tiers": {
-      "C": 347,
+      "C": 372,
       "A": 147
     },
-    "new_integer_keys": 476,
+    "new_integer_keys": 501,
     "new_decimal_keys": 18,
-    "global_public_legacy": 919,
-    "global_public_v3": 937,
+    "global_public_legacy": 944,
+    "global_public_v3": 962,
     "grade_coverage_note": "Old ready units are not all revalidated grade policies. New exact key policies have live rollback submit/list checks; do not label all ready units grade-complete.",
     "app_deployment": false,
     "decimal_client": "Current installed QA flag OFF; decimal keys need separately authorized app release.",
     "remaining_reason_counts": {
       "INCOMPLETE_RAW_GRADE_BOUNDARIES": 3,
       "EXACT_SUBJECT_REGISTRY_PENDING": 102,
-      "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING": 30,
       "EXACT_ELECTIVE_RAW_GRADE_BASIS_PENDING": 15,
+      "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING": 5,
       "EXAM_AND_SUBJECT_REGISTRY_PENDING": 96
     }
   },
@@ -4486,12 +4486,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "32d8c290-e8c1-5f8e-a40b-68ae19d22311"
+      ],
+      "operational_registry_ids": [
+        "c0c78475-fe2d-5877-b82b-9c0e49fb05be"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202410153:24374937",
@@ -4513,12 +4515,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "0c228e86-cc38-5ad8-b71e-856c4e9b2c7b"
+      ],
+      "operational_registry_ids": [
+        "c0c78475-fe2d-5877-b82b-9c0e49fb05be"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202410153:24374939",
@@ -4540,12 +4544,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "b29548a1-d660-532a-a70c-68f834f784df"
+      ],
+      "operational_registry_ids": [
+        "c377854f-c33a-58e7-b6c2-c259f0efca14"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202410153:24374940",
@@ -4567,12 +4573,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "6c254372-3e9f-5925-8bbf-73b2c54b5470"
+      ],
+      "operational_registry_ids": [
+        "c377854f-c33a-58e7-b6c2-c259f0efca14"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202410153:24374941",
@@ -4594,12 +4602,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "8662e781-72aa-58f3-8d18-37ca1c20cd93"
+      ],
+      "operational_registry_ids": [
+        "c377854f-c33a-58e7-b6c2-c259f0efca14"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202410153:24374942",
@@ -6776,12 +6786,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "2e5f04a0-41f0-52e6-a38e-d15e160f7c59"
+      ],
+      "operational_registry_ids": [
+        "890a1498-6dca-5da5-bd3b-2dfc275a00dc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202407113:24086364",
@@ -6803,12 +6815,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "1efc2f05-83e2-52d8-a12a-4bc5f872d8bd"
+      ],
+      "operational_registry_ids": [
+        "890a1498-6dca-5da5-bd3b-2dfc275a00dc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202407113:24086366",
@@ -6830,12 +6844,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "0f6dd8a3-6e80-5bb1-8dd7-11f7715de83f"
+      ],
+      "operational_registry_ids": [
+        "c775cfcd-2b45-5c26-82e6-d5d0b5746046"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202407113:24086367",
@@ -6857,12 +6873,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "52f866e6-f9d5-5c49-8ecd-363480605854"
+      ],
+      "operational_registry_ids": [
+        "c775cfcd-2b45-5c26-82e6-d5d0b5746046"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202407113:24086368",
@@ -6884,12 +6902,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "98635222-cb74-570d-96eb-89b889ceb448"
+      ],
+      "operational_registry_ids": [
+        "c775cfcd-2b45-5c26-82e6-d5d0b5746046"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202407113:24086369",
@@ -8715,12 +8735,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "b25a19fb-10ae-552d-b748-6b040f32d2d7"
+      ],
+      "operational_registry_ids": [
+        "c898c7a8-42ca-54ea-ab96-7bf64491581b"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202404303:23875853",
@@ -8742,12 +8764,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "8e26112b-db24-5a55-9637-55193e87e5a4"
+      ],
+      "operational_registry_ids": [
+        "c898c7a8-42ca-54ea-ab96-7bf64491581b"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202404303:23875857",
@@ -8769,12 +8793,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "38d1b0cc-71f9-51bd-9c31-a6fd63913826"
+      ],
+      "operational_registry_ids": [
+        "6d00542c-7f2b-5056-9987-106b6a857fa3"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202404303:23875855",
@@ -8796,12 +8822,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "2c24f6cd-b647-5509-a64f-8d240ea76f40"
+      ],
+      "operational_registry_ids": [
+        "6d00542c-7f2b-5056-9987-106b6a857fa3"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202404303:23875856",
@@ -8823,12 +8851,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "5fca0d66-4dc2-5e10-8c79-0c541acb5cd5"
+      ],
+      "operational_registry_ids": [
+        "6d00542c-7f2b-5056-9987-106b6a857fa3"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202404303:23875858",
@@ -9439,12 +9469,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "1c6f188e-db79-5d97-ad88-cb406f6223d1"
+      ],
+      "operational_registry_ids": [
+        "ab68778e-fb9c-5e9c-b545-3eca1a6e691a"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202403283:23713969",
@@ -9466,12 +9498,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "ee6ad7dc-e6dd-5c7f-8071-47d5b4e0143c"
+      ],
+      "operational_registry_ids": [
+        "ab68778e-fb9c-5e9c-b545-3eca1a6e691a"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202403283:23713971",
@@ -9493,12 +9527,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "8cc36f2d-0d8b-50fd-afe2-a350f6d2fd44"
+      ],
+      "operational_registry_ids": [
+        "099b661d-dfe5-5647-ba31-c772ae1766cc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202403283:23713972",
@@ -9520,12 +9556,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "40f12580-f199-5258-b290-dab2f4ab3a75"
+      ],
+      "operational_registry_ids": [
+        "099b661d-dfe5-5647-ba31-c772ae1766cc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202403283:23713970",
@@ -9547,12 +9585,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "f5e89ee8-24e2-5db2-8a9c-a159b4edd543"
+      ],
+      "operational_registry_ids": [
+        "099b661d-dfe5-5647-ba31-c772ae1766cc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202403283:23713973",
@@ -18722,12 +18762,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "eeeeda7e-72b7-520a-9825-07b329645e2b"
+      ],
+      "operational_registry_ids": [
+        "0e7caa5b-5573-56c5-bba3-f699a199f540"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202504303:25045543",
@@ -18749,12 +18791,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "ebe41bf7-4cf2-5b67-bb57-5a84a21f2ffb"
+      ],
+      "operational_registry_ids": [
+        "0e7caa5b-5573-56c5-bba3-f699a199f540"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202504303:25045545",
@@ -18776,12 +18820,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "7fdc0fe9-421f-589d-926d-859b969ee2ed"
+      ],
+      "operational_registry_ids": [
+        "d55a143c-2e72-5378-81d2-239bc358a4dc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202504303:25045546",
@@ -18803,12 +18849,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "1e71d144-363c-5a5d-9cc6-131d94c2e620"
+      ],
+      "operational_registry_ids": [
+        "d55a143c-2e72-5378-81d2-239bc358a4dc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202504303:25045547",
@@ -18830,12 +18878,14 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "operational_registry_ids": [],
-      "remaining_reasons": [
-        "EXISTING_SHARED_REGISTRY_ELECTIVE_MAPPING_PENDING"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "38f37bcd-9729-548e-8cf9-4be381c3ba8e"
+      ],
+      "operational_registry_ids": [
+        "d55a143c-2e72-5378-81d2-239bc358a4dc"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202504303:25045548",

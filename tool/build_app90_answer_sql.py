@@ -9,7 +9,7 @@ def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot
  global O
  if output:O=R/output
  raw=(R/input_file if input_file else D/'verified_publish_subset.json').read_bytes();papers=json.loads(raw)['papers'];snapshot=json.loads((Path(registry_snapshot) if registry_snapshot else R/'data/mock_expansion/three_year_20261206/registry_snapshot.json').read_text())['exams'];occ={s['id']:(e,s)for e in snapshot for s in e['subjects']};old={p['exam_subject_id']:p for p in json.loads((R/'data/mock_expansion/three_year_20261206/verified_math_packages.json').read_text())['papers']}
- n=len(papers);assert n>0 and len({p['answer_key_version_id']for p in papers})==n and len({p['exam_subject_id']for p in papers})==n
+ n=len(papers);assert n>0 and len({p['answer_key_version_id']for p in papers})==n and len({(p['exam_subject_id'],p['paper_variant'])for p in papers})==n
  if exclude_baseline:
   prior=json.loads((R/exclude_baseline).read_text())['papers'];assert not {p['exam_subject_id']for p in prior}.intersection(p['exam_subject_id']for p in papers),'FOLLOWUP_OVERLAPS_BASELINE'
  elif input_file:
@@ -31,7 +31,11 @@ def build(input_file=None, output=None, exclude_baseline=None, registry_snapshot
   variant=p['paper_variant']
   if variant!='공통':
    labels={'언어와 매체':'국어(언매)','화법과 작문':'국어(화작)','기하':'수학(기하)','미적분':'수학(미적)','확률과 통계':'수학(확통)'}
-   choice=p['current_ebs_table']['scope']['subject'];assert choice in labels and variant==choice+' · 공통' and s['label']==labels[choice] and p['grade']==3
+   choice=p['current_ebs_table']['scope']['subject'];assert choice in labels and variant==choice+' · 공통' and p['grade']==3
+   if s['label']!=labels[choice]:
+    area='국어' if choice in ('언어와 매체','화법과 작문') else '수학'
+    assert s['label']==area and s['code']==('korean' if area=='국어' else 'math')
+    m=p['current_ebs_table']['scope']['registry_mapping_evidence'];assert m['status']=='EXISTING_SHARED_REGISTRY_EXACT_ELECTIVE' and m['original_registry_ids']==[] and m['exam_id']==e['id'] and m['exam_subject_id']==s['id'] and m['choice']==choice
    parts=p['answer_evidence']['tables'];assert len(parts)==2 and all(x['two_readers'] and x['ebs_match'] for x in parts)
    assert sorted(x['number'] for part in parts for x in part['questions'])==list(range(1,p['question_count']+1))
 

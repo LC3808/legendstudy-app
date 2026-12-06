@@ -22,6 +22,7 @@ void main() {
     'scope14',
     'choice10',
     'foreign63',
+    'shared25',
   ]) {
     test('existing native history consumes $batch SQL results', () async {
       final fixture = jsonDecode(
