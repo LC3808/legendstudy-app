@@ -1,3 +1,5 @@
-PASS frozen46 and frozen86 answer SQL/payload and grade SQL/payload byte preservation.
-Command: python3 tool/test_app90_generator_preservation.py
-No production calls.
+Prepared 46 keys 1385 questions
+new key policies 46 {'C': 32, 'A': 14} excluded 0
+Prepared 86 keys 2210 questions
+new key policies 86 {'C': 68, 'A': 18} excluded 0
+PASS frozen46 and frozen86 answer SQL/payload and grade SQL/payload byte preservation

@@ -27,7 +27,7 @@ def build(input_file=None, output=None, exclude_baseline=None):
    assert t['source']['sha256']==p['points_evidence']['sha256']
    assert all(a['number']==b['number'] and a['accepted_answers']==[b['answer']] and not a['all_credit'] and Decimal(a['points'])==Decimal(b['points']) for a,b in zip(p['questions'],t['questions']))
   e,s=occ[p['exam_subject_id']];assert e['id']==p['exam_id']and e['year']==p['year']and e['month']==p['month']and e['grade']==p['grade']and s['subject_id']==p['subject_id']and not s['keys']
-  assert p['paper_variant']=='공통'and p['exam_type']=='national_mock'
+  assert p['paper_variant']=='공통' and p['exam_type']==e['type'] and p['exam_type'] in ('national_mock','evaluation_mock')
   if p['exam_subject_id']in old:assert p['answer_key_version_id']==old[p['exam_subject_id']]['answer_key_version_id']
   else:assert p['answer_key_version_id']==str(uuid.uuid5(uuid.NAMESPACE_URL,'https://legendstudy.com/scoring/app90-answer-20261206/'+p['exam_subject_id']+':common:v1'))
   qs=p['questions'];count=p['question_count'];maximum=Decimal(str(p['max_score']));assert len(qs)==count and [x['number']for x in qs]==list(range(1,count+1))and sum(Decimal(str(x['points']))for x in qs)==maximum

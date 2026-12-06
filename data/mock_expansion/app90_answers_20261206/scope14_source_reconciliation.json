@@ -1,0 +1,5478 @@
+{
+  "G2": {
+    "rows": [
+      {
+        "scope": {
+          "identity": "202411152:24375019",
+          "ebs_exam_id": "202411152",
+          "ebs_subject_id": "24375019",
+          "year": 2024,
+          "month": 10,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+          "subject": "물리학Ⅰ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202411152&arOrd=6",
+            "file": "3b821a2b1a031d636b.json",
+            "sha256": "aa3a3cd4e4d0a6b7adfc5101d191a10dcfa9d94ffc6bb16a1cb9da9fee0bccd9"
+          },
+          "registry_ids": [
+            "e955750d-7725-59e9-bdff-91ccd4153314"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS"
+          ],
+          "alias_registry_ids_preserved": [
+            "828cad43-4fba-5e93-9d42-9636442af408",
+            "e955750d-7725-59e9-bdff-91ccd4153314"
+          ],
+          "exact_variant_binding": "Existing same taxonomy IDs; use explicit subject I registry label; preserve unnumbered alias without mutation."
+        },
+        "official_list": {
+          "ebs_subject_id": "24375019",
+          "ebs_exam_id": "202411152",
+          "title": "고2 10월 학평(경기) 물리학Ⅰ",
+          "urls": {
+            "P": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go2/g_phy1_mun_OU6XJSXK.pdf",
+            "J": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/mobile/h2_m_g_phy1_ans_MBE869E4.png",
+            "H": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go2/g_phy1_hsj_8CNYRY6H.pdf"
+          },
+          "list_source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D200&yearList=2024&monthList=10&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=1",
+            "cache_file": "list-2024-10-g2-1.html",
+            "sha256": "244f25e18c0c1dc585f498feb7300b8aab68fd05c7421c795082ac6ff1f735fd"
+          }
+        },
+        "current_question": {
+          "file": "/private/tmp/app90-g2final/current_question-c54cce96d3932a.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go2/g_phy1_mun_OU6XJSXK.pdf",
+          "sha256": "d4e9125164f8a4dcbb164e11d68159a9da892d43a30b2dc3df1d7e565d40856b"
+        },
+        "current_answer": {
+          "file": "/private/tmp/app90-g2final/current_answer-672747495b74ad.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241015/go2/g_phy1_hsj_8CNYRY6H.pdf",
+          "sha256": "582a329eb2d42580879ef9760867bdbcff60f9aa7b9d8b04368e827663427881"
+        },
+        "tables": [
+          {
+            "page": 1,
+            "bbox": [
+              100.3815689086914,
+              263.64501953125,
+              287.6456807454427,
+              314.86199951171875
+            ],
+            "matches_ebs": true,
+            "other_match": true,
+            "questions": [
+              {
+                "number": 1,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 2,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 3,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 4,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 5,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 6,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 7,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 8,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 9,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 10,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 11,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 12,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 13,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 14,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 15,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 16,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 17,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 18,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 19,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 20,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              }
+            ]
+          }
+        ],
+        "selected_table": {
+          "page": 1,
+          "bbox": [
+            100.3815689086914,
+            263.64501953125,
+            287.6456807454427,
+            314.86199951171875
+          ],
+          "matches_ebs": true,
+          "other_match": true,
+          "questions": [
+            {
+              "number": 1,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 2,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 3,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 4,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 5,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 6,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 7,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 8,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 9,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 10,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 11,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 12,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 13,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 14,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 15,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 16,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 17,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 18,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 19,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 20,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            }
+          ]
+        }
+      },
+      {
+        "scope": {
+          "identity": "202409042:24271091",
+          "ebs_exam_id": "202409042",
+          "ebs_subject_id": "24271091",
+          "year": 2024,
+          "month": 9,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
+          "subject": "생명과학Ⅰ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202409042&arOrd=6",
+            "file": "b8d511c22b9cb48e00.json",
+            "sha256": "5f8b9385c8a178c9484b4574307971c88a3cb5637fe9fbc9466fe2928a4b05de"
+          },
+          "registry_ids": [
+            "87fecd16-bf02-5db1-936f-07314dfe807a"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS"
+          ],
+          "alias_registry_ids_preserved": [
+            "87fecd16-bf02-5db1-936f-07314dfe807a",
+            "a51de82e-85e3-5823-a0ab-00dd001366b2"
+          ],
+          "exact_variant_binding": "Existing same taxonomy IDs; use explicit subject I registry label; preserve unnumbered alias without mutation."
+        },
+        "official_list": {
+          "ebs_subject_id": "24271091",
+          "ebs_exam_id": "202409042",
+          "title": "고2 9월 학평(인천) 생명과학Ⅰ",
+          "urls": {
+            "P": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_bio1_mun_73BN2U8P.pdf",
+            "J": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/mobile/h2_m_g_bio1_ans_4ZKYMHWQ.png",
+            "H": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_bio1_hsj_71AVNZ57.pdf"
+          },
+          "list_source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D200&yearList=2024&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=2",
+            "cache_file": "list-2024-09-g2-2.html",
+            "sha256": "1fcd310bc6e2a8b5cbcd3fb01284ba5013a0133cae2ca75087de805df9b3f5ec"
+          }
+        },
+        "current_question": {
+          "file": "/private/tmp/app90-g2final/current_question-b5496bef97c271.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_bio1_mun_73BN2U8P.pdf",
+          "sha256": "49441328734a8b4bad82a6af40827b311c46a69358551b5cf1d4e6ce75d833f9"
+        },
+        "current_answer": {
+          "file": "/private/tmp/app90-g2final/current_answer-55e88dfa3fd67b.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_bio1_hsj_71AVNZ57.pdf",
+          "sha256": "97c294b51406fcedb0b9316b0cb71038e96d9a1f1e955cccd4ef4e46770c9d8f"
+        },
+        "tables": [
+          {
+            "page": 1,
+            "bbox": [
+              92.23057447160993,
+              249.61102294921875,
+              295.67665608723956,
+              312.2239990234375
+            ],
+            "matches_ebs": true,
+            "other_match": true,
+            "questions": [
+              {
+                "number": 1,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 2,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 3,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 4,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 5,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 6,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 7,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 8,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 9,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 10,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 11,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 12,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 13,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 14,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 15,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 16,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 17,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 18,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 19,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 20,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              }
+            ]
+          }
+        ],
+        "selected_table": {
+          "page": 1,
+          "bbox": [
+            92.23057447160993,
+            249.61102294921875,
+            295.67665608723956,
+            312.2239990234375
+          ],
+          "matches_ebs": true,
+          "other_match": true,
+          "questions": [
+            {
+              "number": 1,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 2,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 3,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 4,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 5,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 6,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 7,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 8,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 9,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 10,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 11,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 12,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 13,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 14,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 15,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 16,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 17,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 18,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 19,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 20,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            }
+          ]
+        }
+      },
+      {
+        "scope": {
+          "identity": "202409042:24271092",
+          "ebs_exam_id": "202409042",
+          "ebs_subject_id": "24271092",
+          "year": 2024,
+          "month": 9,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "6c9af780-a06e-5015-8c84-e65dec58c04a",
+          "subject": "지구과학Ⅰ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202409042&arOrd=6",
+            "file": "b8d511c22b9cb48e00.json",
+            "sha256": "5f8b9385c8a178c9484b4574307971c88a3cb5637fe9fbc9466fe2928a4b05de"
+          },
+          "registry_ids": [
+            "17430100-f66d-5e00-bbb5-8f0407b9699f"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS"
+          ],
+          "alias_registry_ids_preserved": [
+            "17430100-f66d-5e00-bbb5-8f0407b9699f",
+            "c2a46543-c637-58f1-91df-7e75a885e1d3"
+          ],
+          "exact_variant_binding": "Existing same taxonomy IDs; use explicit subject I registry label; preserve unnumbered alias without mutation."
+        },
+        "official_list": {
+          "ebs_subject_id": "24271092",
+          "ebs_exam_id": "202409042",
+          "title": "고2 9월 학평(인천) 지구과학Ⅰ",
+          "urls": {
+            "P": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_ear1_mun_C665FU1O.pdf",
+            "J": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/mobile/h2_m_g_ear1_ans_W6ULA8P8.png",
+            "H": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_ear1_hsj_3I21W3B2.pdf"
+          },
+          "list_source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D200&yearList=2024&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=2",
+            "cache_file": "list-2024-09-g2-2.html",
+            "sha256": "1fcd310bc6e2a8b5cbcd3fb01284ba5013a0133cae2ca75087de805df9b3f5ec"
+          }
+        },
+        "current_question": {
+          "file": "/private/tmp/app90-g2final/current_question-916b8975fc71fc.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_ear1_mun_C665FU1O.pdf",
+          "sha256": "ae43679144e202307260b7779eee758563323311541c2deb3500ecc1d6715ed0"
+        },
+        "current_answer": {
+          "file": "/private/tmp/app90-g2final/current_answer-700776f101a2cb.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go2/g_ear1_hsj_3I21W3B2.pdf",
+          "sha256": "3407a192adc1e842bf29a84aa8ce6a6119eb9e6423d5ce5b1a5a3118fb20c9a8"
+        },
+        "tables": [
+          {
+            "page": 1,
+            "bbox": [
+              92.23057447160993,
+              249.61102294921875,
+              295.67665608723956,
+              312.2239990234375
+            ],
+            "matches_ebs": true,
+            "other_match": true,
+            "questions": [
+              {
+                "number": 1,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 2,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 3,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 4,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 5,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 6,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 7,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 8,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 9,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 10,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 11,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 12,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 13,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 14,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 15,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 16,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 17,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 18,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 19,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 20,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              }
+            ]
+          }
+        ],
+        "selected_table": {
+          "page": 1,
+          "bbox": [
+            92.23057447160993,
+            249.61102294921875,
+            295.67665608723956,
+            312.2239990234375
+          ],
+          "matches_ebs": true,
+          "other_match": true,
+          "questions": [
+            {
+              "number": 1,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 2,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 3,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 4,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 5,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 6,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 7,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 8,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 9,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 10,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 11,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 12,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 13,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 14,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 15,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 16,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 17,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 18,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 19,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 20,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            }
+          ]
+        }
+      },
+      {
+        "scope": {
+          "identity": "202509032:25764344",
+          "ebs_exam_id": "202509032",
+          "ebs_subject_id": "25764344",
+          "year": 2025,
+          "month": 9,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
+          "subject": "물리학Ⅰ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D200&irecord=202509032&arOrd=6",
+            "file": "c010fcf9f345d4e4c5.json",
+            "sha256": "943b12686f11d63168fefe49a1dcb358e1c7c70d03e537ba1b1ab0a62e278e7f"
+          },
+          "registry_ids": [
+            "1d301038-09e8-57be-a2bb-5e2199704990"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE"
+          ]
+        },
+        "official_list": {
+          "ebs_subject_id": "25764344",
+          "ebs_exam_id": "202509032",
+          "title": "고2 9월 학평(인천) 물리학Ⅰ",
+          "urls": {
+            "P": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go2/g_phy1_mun_4AMJQG2L_1.pdf",
+            "J": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/mobile/h2_m_g_phy1_ans_T12HR7CD.png",
+            "H": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go2/g_phy1_hsj_U86J3E6S_1.pdf"
+          },
+          "list_source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D200&yearList=2025&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=1",
+            "cache_file": "list-2025-09-g2-1.html",
+            "sha256": "719ee60b3aee6e6d62c22a67205f3db768720eef63909104574875c521b0221f"
+          }
+        },
+        "current_question": {
+          "file": "/private/tmp/app90-g2final/current_question-75a9086133b621.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go2/g_phy1_mun_4AMJQG2L_1.pdf",
+          "sha256": "5216527ee8b0efe8c92c26639d3cb5a72246a0463b3a9a2c10a9609a898ad68f"
+        },
+        "current_answer": {
+          "file": "/private/tmp/app90-g2final/current_answer-b56df871b6ba61.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go2/g_phy1_hsj_U86J3E6S_1.pdf",
+          "sha256": "7eac52bf4ba4baf39a230242e3b0f5cf0e6d362d2af987924e833d8f986c4a6a"
+        },
+        "tables": [],
+        "selected_table": {
+          "page": 1,
+          "bbox": [
+            56.55999755859375,
+            204.86708068847656,
+            207.20726013183594,
+            249.54701232910156
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 2,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 3,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 4,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 5,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 6,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 7,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 8,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 9,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 10,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 11,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 12,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 13,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 14,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 15,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 16,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 17,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 18,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 19,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 20,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            }
+          ],
+          "matches_ebs": true,
+          "other_match": true,
+          "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+        }
+      },
+      {
+        "scope": {
+          "identity": "202503262:24886882",
+          "ebs_exam_id": "202503262",
+          "ebs_subject_id": "24886882",
+          "year": 2025,
+          "month": 3,
+          "grade": 2,
+          "exam_type": "national_mock",
+          "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
+          "subject": "물리학Ⅰ",
+          "area": "과탐",
+          "source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D200&irecord=202503262&arOrd=6",
+            "file": "d2c8f3e7e0ad5bbba4.json",
+            "sha256": "af3e7129784befa32a28c754b4458a517c58e335d692f3232127ea3b1b919d3b"
+          },
+          "registry_ids": [
+            "f18a221c-7de4-5a5a-b588-c2d1a353b7c7"
+          ],
+          "published_ready_key_ids": [],
+          "new_verified_candidate": false,
+          "candidate_evidence_tier": "E",
+          "operational_ready": false,
+          "operational_key_ids": [],
+          "remaining_reasons": [
+            "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE"
+          ]
+        },
+        "official_list": {
+          "ebs_subject_id": "24886882",
+          "ebs_exam_id": "202503262",
+          "title": "고2 3월 학평(서울) 물리학Ⅰ",
+          "urls": {
+            "P": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go2/g_phy1_mun_N3TUF4KD.pdf",
+            "J": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/mobile/h2_m_g_phy1_ans_12D87K42.png",
+            "H": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go2/g_phy1_hsj_356273E9.pdf"
+          },
+          "list_source": {
+            "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D200&yearList=2025&monthList=03&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=1",
+            "cache_file": "list-2025-03-g2-1.html",
+            "sha256": "161580ddedfa307f9643734461a15684f46c422b57aef741b22eea1dc8e7e3f2"
+          }
+        },
+        "current_question": {
+          "file": "/private/tmp/app90-g2final/current_question-e92f6f7fa79616.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go2/g_phy1_mun_N3TUF4KD.pdf",
+          "sha256": "6479a89b160eedf33b48c5b48f5f2c31ca9ab627544b01a88e038cc1bb804034"
+        },
+        "current_answer": {
+          "file": "/private/tmp/app90-g2final/current_answer-b452677c219938.pdf",
+          "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go2/g_phy1_hsj_356273E9.pdf",
+          "sha256": "1f7c39b9410b696679eb6c1f901bc6feda0b2f3767c12c9fd82f24078fd4847a"
+        },
+        "tables": [
+          {
+            "page": 1,
+            "bbox": [
+              89.24957166399274,
+              291.8330078125,
+              276.29567464192706,
+              343.00897216796875
+            ],
+            "matches_ebs": true,
+            "other_match": true,
+            "questions": [
+              {
+                "number": 1,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 2,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 3,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 4,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 5,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 6,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 7,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 8,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 9,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 10,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 11,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 12,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 13,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 14,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  4
+                ],
+                "all_credit": false,
+                "raw_answer": "④"
+              },
+              {
+                "number": 15,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 16,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  2
+                ],
+                "all_credit": false,
+                "raw_answer": "②"
+              },
+              {
+                "number": 17,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  3
+                ],
+                "all_credit": false,
+                "raw_answer": "③"
+              },
+              {
+                "number": 18,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              },
+              {
+                "number": 19,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  1
+                ],
+                "all_credit": false,
+                "raw_answer": "①"
+              },
+              {
+                "number": 20,
+                "answer_type": "multiple_choice",
+                "accepted_answers": [
+                  5
+                ],
+                "all_credit": false,
+                "raw_answer": "⑤"
+              }
+            ]
+          }
+        ],
+        "selected_table": {
+          "page": 1,
+          "bbox": [
+            89.24957166399274,
+            291.8330078125,
+            276.29567464192706,
+            343.00897216796875
+          ],
+          "matches_ebs": true,
+          "other_match": true,
+          "questions": [
+            {
+              "number": 1,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 2,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 3,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 4,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 5,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 6,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 7,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 8,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 9,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 10,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 11,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 12,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 13,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 14,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                4
+              ],
+              "all_credit": false,
+              "raw_answer": "④"
+            },
+            {
+              "number": 15,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 16,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                2
+              ],
+              "all_credit": false,
+              "raw_answer": "②"
+            },
+            {
+              "number": 17,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                3
+              ],
+              "all_credit": false,
+              "raw_answer": "③"
+            },
+            {
+              "number": 18,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            },
+            {
+              "number": 19,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                1
+              ],
+              "all_credit": false,
+              "raw_answer": "①"
+            },
+            {
+              "number": 20,
+              "answer_type": "multiple_choice",
+              "accepted_answers": [
+                5
+              ],
+              "all_credit": false,
+              "raw_answer": "⑤"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "KICE9": [
+    {
+      "exam_subject_id": "89c9d38d-9c51-5665-a44b-e0e3b5f9aed0",
+      "scope": {
+        "identity": "202609023:27504500",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504500",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "독일어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "89c9d38d-9c51-5665-a44b-e0e3b5f9aed0"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504500",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 독일어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_gr_mun_7T3W64P4.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_gr_ans_8X9R2ET7.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_gr_hsj_6VE6J2L8.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_gr_hsj_6VE6J2L8.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-c4e63836987f0d.pdf",
+        "sha256": "f973d99874acaf52126d645dd7b389ef807373c9fd114549d2f4458bcb712722"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-79a5da8bf91d9d.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_gr_mun_7T3W64P4.pdf",
+        "sha256": "e227d868294e2f21526b6ff3fd8f6e064364b7a547bbd8bd33b1c6b5e6076617"
+      }
+    },
+    {
+      "exam_subject_id": "138d7960-4413-5f92-b31d-3af8f8b4ed50",
+      "scope": {
+        "identity": "202609023:27504501",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504501",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "프랑스어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "138d7960-4413-5f92-b31d-3af8f8b4ed50"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504501",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 프랑스어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_fr_mun_8RVI91Q5.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_fr_ans_L7Z5A9JU.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_fr_hsj_D4A6FP9A.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_fr_hsj_D4A6FP9A.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-bef33f3ab8dd87.pdf",
+        "sha256": "4247bf32c692ae29182b8787406b8bb60784146fb29311b8cb83a9cb7fb72fb3"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-81daf8d9d58c4b.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_fr_mun_8RVI91Q5.pdf",
+        "sha256": "0d09306d49ac7e8d8e5b0767fa50ca6339f4e7fea1f04e5b5b5e2b5e1d89c83b"
+      }
+    },
+    {
+      "exam_subject_id": "00f46448-52ed-5c0e-a1ce-b256a15641ec",
+      "scope": {
+        "identity": "202609023:27504502",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504502",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "스페인어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "00f46448-52ed-5c0e-a1ce-b256a15641ec"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504502",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 스페인어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_sp_mun_9PYPV8OA.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_sp_ans_M4I4PBO6.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_sp_hsj_862634SQ.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_sp_hsj_862634SQ.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-ca255ed42deac3.pdf",
+        "sha256": "8808416fb8cb9dd11175c3a6af37e15b058ece27465bf42194f94c0d586f943e"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-b0f6fbe140f430.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_sp_mun_9PYPV8OA.pdf",
+        "sha256": "94c57ba1f9469d4a566a8455b4958bf3d2e2ed1de16f03547e9af5b44ef7a901"
+      }
+    },
+    {
+      "exam_subject_id": "30d41273-3d75-5176-9fcd-4a3d07e3e309",
+      "scope": {
+        "identity": "202609023:27504503",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504503",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "중국어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "30d41273-3d75-5176-9fcd-4a3d07e3e309"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504503",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 중국어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ch_mun_91A4569I.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_ch_ans_IPYZ5OR9.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ch_hsj_TIS39M94.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ch_hsj_TIS39M94.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-44fcf18d3e2b6f.pdf",
+        "sha256": "b25c8d9c012ae59febb1941d2d44be77141552b4f9b8901fc58bf9f06cb044fc"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-0d15d1e1778845.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ch_mun_91A4569I.pdf",
+        "sha256": "060590d57509dcf6d66217497233211a3040318f5af5511ad2a4403aa94981e7"
+      }
+    },
+    {
+      "exam_subject_id": "609257cf-62be-53fe-b9a6-7bcbb0403bde",
+      "scope": {
+        "identity": "202609023:27504504",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504504",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "일본어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "609257cf-62be-53fe-b9a6-7bcbb0403bde"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504504",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 일본어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ja_mun_68468492.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_ja_ans_691FHE1E.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ja_hsj_SGCK9ZZT.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ja_hsj_SGCK9ZZT.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-0f32f92224d43d.pdf",
+        "sha256": "d71cfd89f6e54670b229152127392d133d7825e88626c011b6a2a9c318404de9"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-8c36f60efb946e.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ja_mun_68468492.pdf",
+        "sha256": "1b096a4c15723237bb0e51c11f5351b8f29d180eac9e53113534dc851aaa797c"
+      }
+    },
+    {
+      "exam_subject_id": "d486bdb4-b90b-541b-bb42-bb5e595b5654",
+      "scope": {
+        "identity": "202609023:27504505",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504505",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "러시아어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "d486bdb4-b90b-541b-bb42-bb5e595b5654"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504505",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 러시아어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ru_mun_3E42O4PD.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_ru_ans_96BD7582.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ru_hsj_A69C863Z.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ru_hsj_A69C863Z.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-0356d559301b7a.pdf",
+        "sha256": "41552817acd7aa0ddf29a08091790d12e5efec0928a077db4d88caab771856a7"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-f7cdf396c61745.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ru_mun_3E42O4PD.pdf",
+        "sha256": "7ae6f3492ca8423a4604fcd113d35066995f31c16c0f44dddcc533a8f27ca6ea"
+      }
+    },
+    {
+      "exam_subject_id": "9151a9bc-8d64-5ebe-85b2-a913aa3d460f",
+      "scope": {
+        "identity": "202609023:27504506",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504506",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "아랍어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "9151a9bc-8d64-5ebe-85b2-a913aa3d460f"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504506",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 아랍어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ar_mun_SOGIZKH2.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_ar_ans_83CU13LF.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ar_hsj_7B4I2DG7.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ar_hsj_7B4I2DG7.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-d60cd057b5202f.pdf",
+        "sha256": "d186376e38200c6553059245d7717033fbbc4079e10bf03358a6d6afadafd8f9"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          91.26000213623047,
+          109.44721221923828,
+          510.6888122558594,
+          164.33676147460938
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-192a86c8998d57.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_ar_mun_SOGIZKH2.pdf",
+        "sha256": "e0cf958ed38730fa2dbaab043faee86b4075fa7fe0da2b18f0ce2960d1d66965"
+      }
+    },
+    {
+      "exam_subject_id": "609799d4-9dde-5c18-b838-c20f8a2edaf1",
+      "scope": {
+        "identity": "202609023:27504507",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504507",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "베트남어Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "609799d4-9dde-5c18-b838-c20f8a2edaf1"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504507",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 베트남어Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_vit_mun_ZE1987P1.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_vit_ans_Q84RM436.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_vit_hsj_1X345PTH.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_vit_hsj_1X345PTH.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-1d6cce408ec759.pdf",
+        "sha256": "7de4b4715c1e24667f93788054f8fe11b0a85673a99ab53bb70bd15b069c97bf"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.1199951171875,
+          115.07679748535156,
+          508.30877685546875,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-96249faa7f17e0.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_vit_mun_ZE1987P1.pdf",
+        "sha256": "ccac81cc22239901e89264c30a5d56da9d7a3f253a66479c5b56a531ebc4c956"
+      }
+    },
+    {
+      "exam_subject_id": "ea3bff9c-9cf9-5317-ade0-552a3fb466b3",
+      "scope": {
+        "identity": "202609023:27504508",
+        "ebs_exam_id": "202609023",
+        "ebs_subject_id": "27504508",
+        "year": 2026,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "subject": "한문Ⅰ",
+        "area": "제2외국어",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202609023&arOrd=8",
+          "file": "1a1955507bcd284939.json",
+          "sha256": "6b8d0539318448a247027c17d033f48b2dddec98a23d8ee7f7caaa9d6057d0d3"
+        },
+        "registry_ids": [
+          "ea3bff9c-9cf9-5317-ade0-552a3fb466b3"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E"
+      },
+      "reason": "REGISTRY_PDF_PAIR_MISSING",
+      "official_list": {
+        "ebs_subject_id": "27504508",
+        "ebs_exam_id": "202609023",
+        "title": "고3 9월 모평(평가원) 한문Ⅰ",
+        "urls": {
+          "P": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_han_mun_G5U3K3NB.pdf",
+          "J": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/mobile/h3_m_2nd_han_ans_73F6DG5L.png",
+          "H": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_han_hsj_ULIB8816.pdf"
+        },
+        "list_source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=09&arOrd=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8&subjIdList=firstEnter&sort=recent&currentPage=3",
+          "cache_file": "list-2026-09-g3-3.html",
+          "sha256": "d7cd294681f7f96c19a57107a622462821fb2234938ec92e04de8ebb2bc4b73e"
+        }
+      },
+      "current_answer": {
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_han_hsj_ULIB8816.pdf",
+        "file": "/private/tmp/app90-ebs-current/answer-d8656c4e0a90e6.pdf",
+        "sha256": "c90eedaa7c6c2b5488a287fdb094ae37cd539ee20ab24c11e344b8310d3493b8"
+      },
+      "tables": [],
+      "selected_table": {
+        "page": 1,
+        "bbox": [
+          85.5999984741211,
+          115.07679748535156,
+          508.7887878417969,
+          165.27679443359375
+        ],
+        "questions": [
+          {
+            "number": 1,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 2,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 3,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 4,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 5,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 6,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 7,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 8,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 9,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 10,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 11,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 12,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 13,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 14,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 15,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 16,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 17,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 18,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 19,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 20,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 21,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 22,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 23,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              5
+            ],
+            "all_credit": false,
+            "raw_answer": "⑤"
+          },
+          {
+            "number": 24,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 25,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              2
+            ],
+            "all_credit": false,
+            "raw_answer": "②"
+          },
+          {
+            "number": 26,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 27,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          },
+          {
+            "number": 28,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              1
+            ],
+            "all_credit": false,
+            "raw_answer": "①"
+          },
+          {
+            "number": 29,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              4
+            ],
+            "all_credit": false,
+            "raw_answer": "④"
+          },
+          {
+            "number": 30,
+            "answer_type": "multiple_choice",
+            "accepted_answers": [
+              3
+            ],
+            "all_credit": false,
+            "raw_answer": "③"
+          }
+        ],
+        "matches_ebs": true,
+        "other_match": true,
+        "extraction": "First-page answer grid visually confirmed; circled glyph bounds scope; two independent text extractors, consecutive explicit question numbers."
+      },
+      "current_question": {
+        "file": "/private/tmp/app90-ebs-current/question-05b69afdcdd5e2.pdf",
+        "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260902/go3/2nd_han_mun_G5U3K3NB.pdf",
+        "sha256": "a9554768c6267591adf1b1ce9fb3229fc5d86ec150550d0950cca18b4f406970"
+      }
+    }
+  ],
+  "KICE_grade_table": [
+    [
+      "등급",
+      "독일어Ⅰ",
+      null,
+      null,
+      "프랑스어Ⅰ",
+      null,
+      null,
+      "스페인어Ⅰ",
+      null,
+      null
+    ],
+    [
+      null,
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)",
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)",
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)"
+    ],
+    [
+      "1",
+      "45",
+      "77",
+      "12.88",
+      "45",
+      "17",
+      "2.23",
+      "45",
+      "118",
+      "12.34"
+    ],
+    [
+      "2",
+      "40",
+      "104",
+      "17.39",
+      "40",
+      "83",
+      "10.89",
+      "40",
+      "180",
+      "18.83"
+    ],
+    [
+      "3",
+      "35",
+      "109",
+      "18.23",
+      "35",
+      "157",
+      "20.60",
+      "35",
+      "141",
+      "14.75"
+    ],
+    [
+      "4",
+      "30",
+      "74",
+      "12.37",
+      "30",
+      "160",
+      "21.00",
+      "30",
+      "107",
+      "11.19"
+    ],
+    [
+      "5",
+      "25",
+      "54",
+      "9.03",
+      "25",
+      "102",
+      "13.39",
+      "25",
+      "108",
+      "11.30"
+    ],
+    [
+      "6",
+      "20",
+      "45",
+      "7.53",
+      "20",
+      "69",
+      "9.06",
+      "20",
+      "94",
+      "9.83"
+    ],
+    [
+      "7",
+      "15",
+      "46",
+      "7.69",
+      "15",
+      "73",
+      "9.58",
+      "15",
+      "113",
+      "11.82"
+    ],
+    [
+      "8",
+      "10",
+      "57",
+      "9.53",
+      "10",
+      "76",
+      "9.97",
+      "10",
+      "70",
+      "7.32"
+    ],
+    [
+      "9",
+      "10미만",
+      "32",
+      "5.35",
+      "10미만",
+      "25",
+      "3.28",
+      "10미만",
+      "25",
+      "2.62"
+    ],
+    [
+      "등급",
+      "중국어Ⅰ",
+      null,
+      null,
+      "일본어Ⅰ",
+      null,
+      null,
+      "러시아어Ⅰ",
+      null,
+      null
+    ],
+    [
+      null,
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)",
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)",
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)"
+    ],
+    [
+      "1",
+      "45",
+      "81",
+      "5.58",
+      "45",
+      "207",
+      "10.83",
+      "45",
+      "35",
+      "17.16"
+    ],
+    [
+      "2",
+      "40",
+      "244",
+      "16.82",
+      "40",
+      "264",
+      "13.81",
+      "40",
+      "34",
+      "16.67"
+    ],
+    [
+      "3",
+      "35",
+      "269",
+      "18.54",
+      "35",
+      "255",
+      "13.34",
+      "35",
+      "33",
+      "16.18"
+    ],
+    [
+      "4",
+      "30",
+      "216",
+      "14.89",
+      "30",
+      "209",
+      "10.94",
+      "30",
+      "23",
+      "11.27"
+    ],
+    [
+      "5",
+      "25",
+      "129",
+      "8.89",
+      "25",
+      "195",
+      "10.20",
+      "25",
+      "19",
+      "9.31"
+    ],
+    [
+      "6",
+      "20",
+      "124",
+      "8.55",
+      "20",
+      "189",
+      "9.89",
+      "20",
+      "12",
+      "5.88"
+    ],
+    [
+      "7",
+      "15",
+      "157",
+      "10.82",
+      "15",
+      "223",
+      "11.67",
+      "15",
+      "8",
+      "3.92"
+    ],
+    [
+      "8",
+      "10",
+      "160",
+      "11.03",
+      "10",
+      "245",
+      "12.82",
+      "10",
+      "25",
+      "12.25"
+    ],
+    [
+      "9",
+      "10미만",
+      "71",
+      "4.89",
+      "10미만",
+      "124",
+      "6.49",
+      "10미만",
+      "15",
+      "7.35"
+    ],
+    [
+      "등급",
+      "아랍어Ⅰ",
+      null,
+      null,
+      "베트남어Ⅰ",
+      null,
+      null,
+      "한문Ⅰ",
+      null,
+      null
+    ],
+    [
+      null,
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)",
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)",
+      "등급\n구분\n점수",
+      "인원\n(명)",
+      "비율\n(%)"
+    ],
+    [
+      "1",
+      "45",
+      "21",
+      "8.24",
+      "45",
+      "6",
+      "10.17",
+      "45",
+      "38",
+      "2.31"
+    ],
+    [
+      "2",
+      "40",
+      "4",
+      "1.57",
+      "40",
+      "10",
+      "16.95",
+      "40",
+      "127",
+      "7.71"
+    ],
+    [
+      "3",
+      "35",
+      "7",
+      "2.75",
+      "35",
+      "2",
+      "3.39",
+      "35",
+      "191",
+      "11.60"
+    ],
+    [
+      "4",
+      "30",
+      "6",
+      "2.35",
+      "30",
+      "1",
+      "1.69",
+      "30",
+      "297",
+      "18.03"
+    ],
+    [
+      "5",
+      "25",
+      "13",
+      "5.10",
+      "25",
+      "1",
+      "1.69",
+      "25",
+      "370",
+      "22.47"
+    ],
+    [
+      "6",
+      "20",
+      "42",
+      "16.47",
+      "20",
+      "5",
+      "8.47",
+      "20",
+      "315",
+      "19.13"
+    ],
+    [
+      "7",
+      "15",
+      "84",
+      "32.94",
+      "15",
+      "8",
+      "13.56",
+      "15",
+      "180",
+      "10.93"
+    ],
+    [
+      "8",
+      "10",
+      "64",
+      "25.10",
+      "10",
+      "17",
+      "28.81",
+      "10",
+      "91",
+      "5.53"
+    ],
+    [
+      "9",
+      "10미만",
+      "14",
+      "5.49",
+      "10미만",
+      "9",
+      "15.25",
+      "10미만",
+      "38",
+      "2.31"
+    ]
+  ],
+  "KICE_grade_source_sha256": "9dc6f486cde8ca1aeca7811ef925730a1d2592d3d79544a739a0c5fff2bc1b49",
+  "KICE_existing_keys": "Registry snapshot keys=null; production preflight must independently require no key conflicts. Earlier reason label EXISTING_KICE_NOT_READY_REUSE_REQUIRED describes existing Registry, not existing answer keys."
+}

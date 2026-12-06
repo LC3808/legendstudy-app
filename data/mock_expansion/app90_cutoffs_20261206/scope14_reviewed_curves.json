@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "file": "1635_16.png",
+      "source_sha256": "c51e60195bc19080a61aaeb0471fbc781dc4338379cf3360f151981e361efdfd",
+      "lower_bounds": [
+        44,
+        37,
+        31,
+        24,
+        19,
+        14,
+        10,
+        8
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact raw column, not standard score; expected reference tier C."
+    },
+    {
+      "file": "1635_17.png",
+      "source_sha256": "b828b2cf43b752a9a9f64b9c2b4d1b9dda545d316d2e187425b56a6fdfb73470",
+      "lower_bounds": [
+        44,
+        39,
+        32,
+        26,
+        18,
+        12,
+        9,
+        7
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact raw column, not standard score; expected reference tier C."
+    },
+    {
+      "file": "1647_12.png",
+      "source_sha256": "0dc4e4eb0230954c67e8e279a00ca9fee6a25d4e9d0e2d46bba2820ae5677397",
+      "lower_bounds": [
+        50,
+        44,
+        38,
+        29,
+        19,
+        14,
+        10,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact raw column, not standard score; expected reference tier C."
+    },
+    {
+      "file": "1662_3.png",
+      "source_sha256": "3fc50173d96680eed3cecd184766128330469f62687f688300282fcb48d671b3",
+      "lower_bounds": [
+        47,
+        42,
+        35,
+        29,
+        22,
+        17,
+        13,
+        9
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact raw column, not standard score; expected reference tier C."
+    },
+    {
+      "file": "1685_12.png",
+      "source_sha256": "f8c6e18bbfb3300da6c5d045113d3cd4fbe08f5124362ff3b318f41a86cf5a3e",
+      "lower_bounds": [
+        43,
+        37,
+        30,
+        22,
+        15,
+        11,
+        8,
+        6
+      ],
+      "status": "VISUALLY_VERIFIED",
+      "reviewed_on": "2026-12-06",
+      "note": "Exact raw column, not standard score; expected reference tier C."
+    }
+  ]
+}

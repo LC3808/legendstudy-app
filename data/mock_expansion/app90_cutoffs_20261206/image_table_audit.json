@@ -6091,7 +6091,7 @@
       "original_filename": null,
       "sha256": "3fc50173d96680eed3cecd184766128330469f62687f688300282fcb48d671b3",
       "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
-      "title": null,
+      "title": "물리학1",
       "headers": [
         "등급",
         "만점",
@@ -6110,7 +6110,9 @@
         13,
         9
       ],
-      "status": "RAW_OCR_COMPLETE_UNREVIEWED"
+      "status": "RAW_OCR_COMPLETE_UNREVIEWED",
+      "original_ocr_title": null,
+      "title_review": "Original image directly reviewed 2026-12-06; explicit 물리학 I heading, OCR omission corrected."
     },
     {
       "post_url": "https://legendstudy.com/1662",
@@ -9485,7 +9487,7 @@
       "original_filename": null,
       "sha256": "f8c6e18bbfb3300da6c5d045113d3cd4fbe08f5124362ff3b318f41a86cf5a3e",
       "exam_id": "76362ded-26e2-5bd5-973f-b99af74f73f6",
-      "title": null,
+      "title": "물리학1",
       "headers": [
         "등급",
         "만점",
@@ -9505,7 +9507,9 @@
         null,
         null
       ],
-      "status": "RAW_IMAGE_EXTRACTION_REVIEW"
+      "status": "RAW_IMAGE_EXTRACTION_REVIEW",
+      "original_ocr_title": null,
+      "title_review": "Original image directly reviewed 2026-12-06; explicit 물리학 I heading, OCR omission corrected."
     },
     {
       "post_url": "https://legendstudy.com/1685",

@@ -4,32 +4,30 @@
     "status": "PARTIAL",
     "total_exams": 45,
     "canonical_subject_units": 932,
-    "operational_ready_units": 599,
-    "remaining_units": 333,
-    "new_keys": 407,
-    "new_questions": 9825,
+    "operational_ready_units": 613,
+    "remaining_units": 319,
+    "new_keys": 421,
+    "new_questions": 10195,
     "new_by_grade": {
       "1": 65,
-      "2": 147,
-      "3": 195
+      "2": 152,
+      "3": 204
     },
     "new_grade_tiers": {
-      "C": 332,
-      "A": 75
+      "C": 337,
+      "A": 84
     },
-    "new_integer_keys": 389,
+    "new_integer_keys": 403,
     "new_decimal_keys": 18,
-    "global_public_legacy": 832,
-    "global_public_v3": 850,
+    "global_public_legacy": 846,
+    "global_public_v3": 864,
     "grade_coverage_note": "Old ready units are not all revalidated grade policies. New exact key policies have live rollback submit/list checks; do not label all ready units grade-complete.",
     "app_deployment": false,
     "decimal_client": "Current installed QA flag OFF; decimal keys need separately authorized app release.",
     "remaining_reason_counts": {
-      "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE": 5,
-      "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS": 3,
+      "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE": 3,
       "REGISTRY_MAPPING_MISSING": 291,
       "ANSWER_TABLE_NOT_UNIQUE:0": 19,
-      "EXISTING_KICE_NOT_READY_REUSE_REQUIRED": 9,
       "EXACT_REGISTRY_QUESTION_PDF_MISSING": 2,
       "EXACT_REGISTRY_ANSWER_PDF_MISSING": 4
     }
@@ -1094,11 +1092,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "aed34e78-3e99-5564-98a2-c6e2327b9657"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202411152:24375020",
@@ -1965,11 +1963,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "a1898707-a158-58a3-aadd-e1040170ddb2"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202409042:24271092",
@@ -1994,11 +1992,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "REGISTRY_LINKED_PDF_PAIR_MISSING_OR_AMBIGUOUS"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "7dd4c869-b887-53e8-b883-1e1ff5f5c429"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202406042:23972233",
@@ -11040,11 +11038,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "5e2938fb-8cc6-5ab2-9153-668475225af1"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202509032:25764345",
@@ -11992,11 +11990,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "UNPRINTED_POINTS_REQUIRE_OFFICIAL_RULE"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "7c54525a-a1ef-5777-8098-4367fd816429"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202503262:24886883",
@@ -22722,11 +22720,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "7bc54ed7-634d-5779-8637-67acc038f0de"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504501",
@@ -22750,11 +22748,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "0c4ca689-a165-5653-b592-47a9d1ba37e3"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504502",
@@ -22778,11 +22776,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "1b5c8081-a3ef-5dc7-b5c6-d127b33798c3"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504503",
@@ -22806,11 +22804,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "ab3e91c8-aef4-5b03-8b92-6bc736e59921"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504504",
@@ -22834,11 +22832,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "b2a3cd57-786e-5bfa-adc5-ca67e5bfcd12"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504505",
@@ -22862,11 +22860,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "f0e8946f-801e-5d84-a6dd-6de89b46bd12"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504506",
@@ -22890,11 +22888,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "19483765-6346-53ce-a6a1-f2bbb35d9f14"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504507",
@@ -22918,11 +22916,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "402eeeba-cb55-50f1-9969-22c94fe5a191"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202609023:27504508",
@@ -22946,11 +22944,11 @@
       "published_ready_key_ids": [],
       "new_verified_candidate": false,
       "candidate_evidence_tier": "E",
-      "operational_ready": false,
-      "operational_key_ids": [],
-      "remaining_reasons": [
-        "EXISTING_KICE_NOT_READY_REUSE_REQUIRED"
-      ]
+      "operational_ready": true,
+      "operational_key_ids": [
+        "694de169-626a-52bb-89dc-7f5e5c811c67"
+      ],
+      "remaining_reasons": []
     },
     {
       "identity": "202607083:27171684",

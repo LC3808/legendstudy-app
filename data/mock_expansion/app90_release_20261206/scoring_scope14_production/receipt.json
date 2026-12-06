@@ -1,0 +1,29 @@
+{
+  "status": "PRODUCTION_APPLIED_VERIFIED",
+  "date_kst": "2026-12-06",
+  "project_id": "stlhijzpjfgwwdgunlsd",
+  "new_keys": 14,
+  "questions": 370,
+  "by_grade": {
+    "2": 5,
+    "3": 9
+  },
+  "integer_keys": 14,
+  "decimal_keys": 0,
+  "grade_tiers": {
+    "C": 5,
+    "A": 9
+  },
+  "preserved": [
+    "rows",
+    "functions",
+    "rls",
+    "policies"
+  ],
+  "isolated_assertions_pass": 242,
+  "production_rolled_back_cases": 56,
+  "test_mutations_committed": 0,
+  "app_deployment": false,
+  "device_qa": "NOT_TESTED",
+  "provider_calls": 0
+}
