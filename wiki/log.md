@@ -6216,3 +6216,7 @@ Owner 승인으로 B/C/D 및 후속27/18/2/41, 총174과목4860문항 공개. �
 - 2026-12-08: Owner 지적에 LAB 서비스 설명 복원149bb773·후속import정리, Flutter13/analyze/양OS QA빌드설치PASS. Android 실제카드 확인·B→A 기존6건복원PASS. iPhone 새문구시각검수NT. [근거](task03-result-ux-20261111.md#2026-12-08-lab-설명-복원-및-계정-복귀-검수).
 
 - 2026-12-08 00:38 KST: LAB개편DONE유지. 배지G/H OFF·awards/outbox/jobs/runs0 및ACKpending0/claim10/ACK10/max1 재확인. 기존1106명dry-run30명82개 재사용,실제지급결정표/P04·P05GAP/출시게이트를기존문서에통합. Android A→B→A격리PASS근거구분,1h/24h미도래NT. 운영쓰기/새배포0.
+
+- 2026-12-08: 반복성취최소증분8b54e706·기존엔진재사용·격리93PASS. 최신동일snapshot1106명→30명82개/기간48행/묶음30건,버전/hash고정·승인/원천변경/실패원복검증. 운영추가설치·지급·알림·활성화0, iPhoneLAB문구OwnerPASS. [승인패키지](study-badge-system-v1-design.md#2026-12-08-p04p05-최소-보완-및-최종-소급-승인-패키지).
+
+- 2026-12-08 01:08 KST: 삭제ACK1h PASS(tokenACK10/204·23514=0·pending0·max1·소진0,v39 HTTP59/200). 24h12/9 00:06:52미도래NT,재배포0. [관측근거](notification-loading-fix-20261111.md#2026-12-08-1시간-운영-관측-pass).

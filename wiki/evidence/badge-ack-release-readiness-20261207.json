@@ -505,5 +505,91 @@
     "QA1_result_count": 6,
     "QA2_result_count": 0,
     "record_mutations": 0
+  },
+  "period_followup_20261208": {
+    "implementation": "8b54e706",
+    "isolated_tests": {
+      "periods": 28,
+      "existing_engine": 56,
+      "payout_packet": 9
+    },
+    "production_patch_applied": false,
+    "actual_awards": 0,
+    "actual_notifications": 0,
+    "preview": {
+      "version": "badge-final-preview-20261208-v1",
+      "cutoff": "2026-12-07T15:57:49.340964+00:00",
+      "manifest_sha256": "73560a6c61e65102730d31a88db35f4971a67f08f3a09fe6fbf132bf469ee0c6",
+      "source_fingerprint": "4238b2250260391b26a6757e1037b642",
+      "source_counts": {
+        "awards": 0,
+        "essay_completed": 60,
+        "explicit_exclusions": 0,
+        "study": 131,
+        "study_included": 121,
+        "users": 1106
+      },
+      "evaluated_users": 1106,
+      "target_users": 30,
+      "awards": 82,
+      "per_badge": {
+        "day_1": 11,
+        "day_3": 10,
+        "start_first": 18,
+        "start_hour": 12,
+        "streak_3": 2,
+        "day_5": 5,
+        "day_8": 3,
+        "total_10": 4,
+        "essay_first": 13,
+        "essay_revision": 4
+      },
+      "per_grade": {
+        "bronze": 60,
+        "silver": 14,
+        "gold": 5,
+        "platinum": 3
+      },
+      "unknown_achieved_at": 47,
+      "period_count": 48,
+      "period_by_badge": {
+        "day_1": 19,
+        "day_3": 16,
+        "day_5": 9,
+        "day_8": 4
+      },
+      "max_bundles": 30,
+      "source_invalid": 0,
+      "production_applied": false
+    },
+    "ios_lab_copy": "OWNER_CONFIRMED_PASS",
+    "android_account_isolation": "PASS_REUSED",
+    "ios_account_isolation": "NOT_TESTED",
+    "approval_required": [
+      "period_patch_off_install",
+      "frozen_backfill_and_grouped_notification"
+    ],
+    "automatic_payout": "OFF"
+  },
+  "ack_one_hour_20261208": {
+    "window_start": "2026-12-08T00:06:52.059+09:00",
+    "window_end": "2026-12-08T01:06:52.059+09:00",
+    "before_ack_requests": 498,
+    "before_ack_failed": 498,
+    "token_ack_requests": 10,
+    "token_ack_failed": 0,
+    "claim_rpc_requests": 60,
+    "claim_rpc_failed": 0,
+    "postgres_23514": 0,
+    "worker_v39_http200": 59,
+    "worker_http_errors": 0,
+    "pending": 0,
+    "claimed": 10,
+    "acknowledged": 10,
+    "max_attempts": 1,
+    "exhausted": 0,
+    "forced_ack": 0,
+    "observation_24h": "NOT_TESTED_NOT_YET_DUE",
+    "observation_24h_due": "2026-12-09T00:06:52+09:00"
   }
 }

@@ -937,3 +937,12 @@ Owner 승인할 범위: **기존job2 일시정지 + 검증된 tokenV2 DB OFF 설
 
 
 2026-12-08 00:37:40 KST 읽기 재확인: gateON, job2기존매분/commandhash동일, pending0, claim10/ACK10, acknowledged10/10, maxattempt1, exhausted0. 기존15분로그증거를 보존하며 이번조회는 추가DB상태확인이다. 1시간 관측예정01:06:52 및24시간12/9 00:06:52는 아직미도래·NOT_TESTED. 추가배포/재활성/강제ACK0.
+
+
+### 2026-12-08 1시간 운영 관측 PASS
+
+정확한창00:06:52.059–01:06:52.059 KST: tokenACK10건모두204/실패0,claim RPC60건모두200,account_ops_record70건모두204. 직전1시간23:06:52.059–00:06:52.059에는legacyACK498건모두400,old조회50건/새조회1건·ops543건. ACK요청498→10(약98.0%감소),관측창에유지보수중단이포함되므로일일/월간비용으로외삽하지않음.
+
+Postgres로그268건중23514=0. function_edge_logs의해당Worker v39관측59건모두HTTP200, function_logs30건level=log/오류level0. 01:07:41 KST DB실조회pending0,claim10/ACK10/acknowledged10,maxattempt1,exhausted0,gateON·기존job2매분/hash동일. 최초10건후중복처리0. 재배포/강제ACK0. 로그수집지연가능성과HTTP200만으로내부동작을보증할수없는한계는DB감사와함께대조했다.
+
+**24시간관측12/9 00:06:52 KST는미도래·NOT_TESTED**. 운영전환구현DONE/15분·1시간PASS,장기관측까지CLOSED로확대하지않음. 자동감시/예약실행을설치한것은아니다.

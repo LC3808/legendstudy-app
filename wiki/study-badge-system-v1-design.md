@@ -468,15 +468,15 @@ Owner 최신 지시: 반복 성취 정책은재승인하지않고최소구현, �
 
 보존7항: (1) KST달성날짜/월과최초관측시각·원천cutoff를분리, 정확한과거시각불명NULL유지. (2) Study/Essay원본무수정. (3) 최초성취행보존+정정/명시무효화감사append,현재유효충족만projection갱신. (4) auth.users UUID/FK재사용. (5) 학습성취이며성적/입시결과로변환하지않음. (6) private RLS·클라이언트/service_role직접접근차단·기존탈퇴cascade유지. (7) 원천구간union기반파생이력과원본사실구분.
 
-[증분Migration](../supabase/candidates/study_badge_periods_20261208/20261207155103_badge_period_history_bundle_candidate.sql): private기간성취/감사2테이블+원복함수정의보존1테이블,기간별후보/동기화/개별무효화함수3개,횟수private view1개,기존process_one에일별캐시동기화호출및소급묶음가드추가. 기존Catalog/정책/실행기/RPC응답/Flutter변경0. 같은user/badge/day또는month유일키,월첫날고정. `period_totals`에서ACTIVE날짜·월·횟수조회. 일반정정·삭제는source_qualifies=false와감사기록으로남기고기존성취를자동회수하지않음. 명시무효화는사유·승인참조·실행자를보존하며재처리로자동복원하지않음. 평생배지무효화와기간성취무효화는별도명시절차.
+[증분Migration](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/20261207155103_badge_period_history_bundle_candidate.sql): private기간성취/감사2테이블+원복함수정의보존1테이블,기간별후보/동기화/개별무효화함수3개,횟수private view1개,기존process_one에일별캐시동기화호출및소급묶음가드추가. 기존Catalog/정책/실행기/RPC응답/Flutter변경0. 같은user/badge/day또는month유일키,월첫날고정. `period_totals`에서ACTIVE날짜·월·횟수조회. 일반정정·삭제는source_qualifies=false와감사기록으로남기고기존성취를자동회수하지않음. 명시무효화는사유·승인참조·실행자를보존하며재처리로자동복원하지않음. 평생배지무효화와기간성취무효화는별도명시절차.
 
 기존사용자별묶음엔진재사용+`source=backfill` 사용자유일index. 같은소급재시도는추가지급0, 이미확정된묶음후새배지를다시backfill하려는분할실행은전체사용자처리를실패시켜조용한추가지급/두번째알림을막는다. live는기존계약. 읽음과축하ACK분리·ACK멱등/계정소유유지. 별도기기에서도동일축하ID의확인상태를공유하며미확인축하는보존한다.
 
-검증: 신규반복/권한/경계/동시성/원복28PASS + 기존G회귀56PASS + 실제생성지급후보승인/원천변경/정확한대상/알림/재실행검사9PASS = **격리93PASS**. 최초회귀B25는알림enum을미리설치한테스트설정오류였고,기존스위트의의도적실패조건을복원후56PASS. 모든PASS는로컬PostgreSQL이며운영실제지급PASS가아니다. [신규](../supabase/candidates/study_badge_periods_20261208/isolation-results.json) · [회귀](../supabase/candidates/study_badge_periods_20261208/regression-results.json) · [지급후보](../supabase/candidates/study_badge_periods_20261208/payout-packet-test-results.json).
+검증: 신규반복/권한/경계/동시성/원복28PASS + 기존G회귀56PASS + 실제생성지급후보승인/원천변경/정확한대상/알림/재실행검사9PASS = **격리93PASS**. 최초회귀B25는알림enum을미리설치한테스트설정오류였고,기존스위트의의도적실패조건을복원후56PASS. 모든PASS는로컬PostgreSQL이며운영실제지급PASS가아니다. [신규](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/isolation-results.json) · [회귀](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/regression-results.json) · [지급후보](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/payout-packet-test-results.json).
 
 ### 고정된 최종 승인 후보 목록
 
-**snapshot 2026-12-08 00:57:49.340964 KST**, 전체1,106명동일read-only repeatable-read snapshot 재대조. 기존예상목록의단순복사가아님. [집계/해시](../supabase/candidates/study_badge_periods_20261208/final-preview-summary.json).
+**snapshot 2026-12-08 00:57:49.340964 KST**, 전체1,106명동일read-only repeatable-read snapshot 재대조. 기존예상목록의단순복사가아님. [집계/해시](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/final-preview-summary.json).
 
 - 30명/82개(학습65·논술17), Bronze60/Silver14/Gold5/Platinum3/Legend0. 배지별start_first18/start_hour12/total_10 4/streak_3 2/day_1 11/day_3 10/day_5 5/day_8 3/essay_first13/essay_revision4,나머지0.
 - 반복성취48행: day_1 19/day_3 16/day_5 9/day_8 4,월간0. 이는서로다른48날짜가아니라사용자·배지·기간조합48개. 월간2개월/경계는격리PASS.
@@ -487,12 +487,12 @@ Owner 최신 지시: 반복 성취 정책은재승인하지않고최소구현, �
 
 ### 정확한 적용·지급·중단 순서
 
-1. **추가Migration 별도승인** → [preflight](../supabase/candidates/study_badge_periods_20261208/preflight.sql) 모든boolean true/기존awards·celebrations·outbox0 확인. 운영engine MD5 a45a29db452aca46704a18054d24e20a 불일치시중단.
-2. 위증분Migration → [verify](../supabase/candidates/study_badge_periods_20261208/verify.sql). G/H/cron OFF,신규이력0·기존획득/알림0·RLS/권한유지. 기존G/H초기Migration재실행금지.
-3. [preview](../supabase/candidates/study_badge_periods_20261208/preview.sql)로최신원천대조. 변경시목록재발행;동일이면위대상목록+원천hash를승인범위로고정.
-4. **실제소급/묶음알림 별도승인** → [생성기](../supabase/candidates/study_badge_periods_20261208/build_approval_packet.py)로비공개목록과원자적SQL생성. 명시적승인설정 `badge.owner_payout_approval=APPROVED:<manifest SHA256>` 없으면중단. 생성기는DB에접속하거나실행하지않음.
+1. **추가Migration 별도승인** → [preflight](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/preflight.sql) 모든boolean true/기존awards·celebrations·outbox0 확인. 운영engine MD5 a45a29db452aca46704a18054d24e20a 불일치시중단.
+2. 위증분Migration → [verify](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/verify.sql). G/H/cron OFF,신규이력0·기존획득/알림0·RLS/권한유지. 기존G/H초기Migration재실행금지.
+3. [preview](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/preview.sql)로최신원천대조. 변경시목록재발행;동일이면위대상목록+원천hash를승인범위로고정.
+4. **실제소급/묶음알림 별도승인** → [생성기](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/build_approval_packet.py)로비공개목록과원자적SQL생성. 명시적승인설정 `badge.owner_payout_approval=APPROVED:<manifest SHA256>` 없으면중단. 생성기는DB에접속하거나실행하지않음.
 5. 생성SQL은serializable1transaction·원천hash/모든gateOFF/기존지급0/미처리job0 검사→기존엔진수동처리→사용자별badge ID/수량·총82/기간48/묶음30검증→개인알림30검증→G지급/알림OFF복귀. H/cron은계속OFF. 하나라도실패하면COMMIT하지않고전체ROLLBACK. 새로운자동지급을켠상태로끝내지않음.
 6. **소급commit후에는이력을삭제해원복하지않음.** 원본/획득/감사/알림보존,모든gateOFF·추가전달중단. 잘못된개별지급은기존명시무효화승인절차. 승인된원천이바뀐경우재실행하지말고재검토.
 7. G OFF에서는학생배지feed도OFF이므로실제화면검수는별도가시성/활성화승인단계. 해당단계를완료한것으로보고하지않음. 자동지급은소급결과·실계정배지/읽음/축하ACK검증후별도승인.
 
-증분비파괴[rollback](../supabase/candidates/study_badge_periods_20261208/rollback.sql)은H/G/cron OFF·실행종료후기존process_one정의복원,기간이력/감사/묶음유일제약보존. 적용후다른함수변경이있으면hash검사로중단. [reapply](../supabase/candidates/study_badge_periods_20261208/reapply.sql)는기록을지우지않고함수만재연결,OFF유지. [패키지해시](../supabase/candidates/study_badge_periods_20261208/package.json). 신규운영Migration·실제소급·알림발송·활성화는이번턴0.
+증분비파괴[rollback](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/rollback.sql)은H/G/cron OFF·실행종료후기존process_one정의복원,기간이력/감사/묶음유일제약보존. 적용후다른함수변경이있으면hash검사로중단. [reapply](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/reapply.sql)는기록을지우지않고함수만재연결,OFF유지. [패키지해시](https://github.com/LC3808/legendstudy-app/blob/8b54e706/supabase/candidates/study_badge_periods_20261208/package.json). 신규운영Migration·실제소급·알림발송·활성화는이번턴0.
