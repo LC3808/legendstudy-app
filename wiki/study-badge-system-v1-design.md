@@ -356,3 +356,37 @@ H 중지 후 필요한 경우에만 G 원복을 수행한다. 삭제 알림 ACK 
 전체 dry-run은 읽기 전용 페이지로 수행하며 늦은 원천 정정 때문에 페이지 간 동일 snapshot을 보장하지 않는다. cutoff/version/source digest를 고정·비교하고 변화한 원천은 실제 지급 전에 재검수한다. 정확한 과거 누적 threshold 도달 시각을 입증하지 못하면 `achieved_at=NULL`을 유지한다. 실행 시각을 과거 달성일로 만들지 않는다.
 
 12/6 18:31–18:34 KST 운영 SELECT에서 **badge schema·소비 RPC·실행자는 미설치**, 기존 pg_cron1.6.4 존재를 확인했다. 운영 5명/전체 dry-run·지급·활성화는 **NOT_TESTED**. 무료 첨삭권은 별도 I 패키지로 실제3/후보안내2 불일치가 남아 있으며 배지 정책 변경으로 해결하지 않는다. [출시 영수증·A–J 의존성](https://github.com/LC3808/legendstudy-app/blob/c8987580ef1a7e6af47b416aecfec985a8d2b405/data/mock_expansion/app90_release_20261206/release_readiness.json). 운영 DB 변경·배지 지급·삭제 ACK 전환·배포·APP89 산출물 변경0.
+
+## 2026-12-07 — 최종 검수 A/B 및 운영 승인 패키지 C
+
+**제출 준비 DONE / 운영 설치·지급 미실행.** 무료2 CLOSED를 재개하지 않는다. 기존 V2 Native BadgeView/Catalog 그대로 활성24개의 획득/미획득을 나란히 실제 Flutter로 렌더했다. [24개 양상태 검수판](assets/student-activation-20261130/active24-states-20261207.png) · [실제 컬렉션](assets/student-activation-20261130/collection-final-20261207.png). 합성 검수이며 운영획득이나 기기 캡처가 아니다. 렌더 test1 PASS, 변경 테스트 파일 Analyze PASS. 디자인/ID/지급조건 변경0. Catalog25·essay_growth HOLD 유지.
+
+### B. Owner 미확정 항목만
+
+| 정책 ID | 현재 구현 기준 | 권장 최종 기준 | 근거 | 승인 이후 변경 범위 |
+|---|---|---|---|---|
+| P01 | 첫 유효 완료1초 | 첫 공부 완료5분 | 실수로 시작·종료한 기록과 성취 구분; 기존 권장안 재사용 | 정책버전의 최소시간·상세문구·경계테스트, 소급 예상건수 재계산 |
+| P02 | KST일 union30분 연속일 | 현재30분 유지 | 단순 로그인 대신 실제학습; 기존 계산 재사용 | 정책 승인값 고정, 엔진 재개발 없음 |
+| P03–P05 | 종류별 평생 최초1회 | 현재 최초1회 유지, 반복 지급/횟수 UI 출시 제외 | 중복방지·기존 이력 유지, 신규 기능 금지 | 승인 기록만; 반복 설계 미실행 |
+| P09 | source ID별 근거 기반 exclusion | 명시적으로 확인한 QA/무효 기록만 제외 | 관리자라는 이유만으로 정상 학습 제외 금지 | 근거·Owner 참조가 있는 제외목록만 입력, 원천삭제 없음 |
+| P12–P13 | 일반 정정은 획득 보존, 명시 무효화는 감사이력 | 현행 유지; 오류·부정은 사유 확인 후 개별 무효화 | 과거 정상성취 보존·일괄회수 방지 | 운영 절차 승인, 무효화/재처리 실제 실행 별도 |
+| P14–P15 | essay_exam_private.runs completed/result 및 동일사용자·시험 parent | 검증된 현재 소스만 첫첨삭·재첨삭 인정; 미연결 Math/legacy 소급은 보류 | 출처 불명 완료를 지급 사실로 만들지 않음 | 소스 범위 확정, 기존 adapter 유지·미연결 범위 명시 |
+| P17–P18 | day_8 ‘한계 돌파’, 기존 Catalog25/등급/명칭 | 현재 명칭·등급 및 제출한24 아트 유지 | 추가 디자인/명칭 탐색 없이 출시 완성 | Owner 최종 확인 기록만 |
+
+P06 KST/P07 겹친시간 union/P08 유효 과거기록 인정/P10 관리자 일괄제외 금지/P16 HOLD는 이미 확정되어 재승인 대상 아님. P11 dirty 집계는 기존 구현·운영 hook 연결 검증 대상이며 신규 정책결정 아님.
+
+### C. 현재 상태와 정확한 승인 단위
+
+2026-12-07 22:26 KST SELECT: badge schema/my_badges/celebration ACK/executor **모두 미설치**. 설치·활성화·지급0. 학습 원천 **47명·124건**은 참고 집계이며 지급 대상/건수가 아니다. 엔진 dry_run 함수가 존재하지 않아 기존5명·전체 dry-run SQL을 실행할 수 없다. 무단 설치나 별도 계산엔진으로 우회하지 않았다. **예상 지급건수 NOT_COMPUTED**(0건 아님). 미확정 P01·제외범위·논술소스에 따라 결과가 달라진다.
+
+승인/실행 순서(기존 파일 원문 재사용):
+1. **정책·아트 선택**: 위 표 확정. P01 변경이면 policy version/문구/경계검증 후 적용 SQL diff 확인. 아직 정책값을 임의 변경하지 않음.
+2. **설치 OFF 승인**: G preflight → `20261201130901_badge_engine_candidate.sql` → verify. [7단위 원문](../supabase/candidates/study_badges_v1/owner-package.sql)은 주석 묶음으로 일괄실행 금지. notifications/awards/approved OFF 확인.
+3. **읽기 dry-run**: [5명](../supabase/candidates/study_badge_executor_20261206/06_dry_run_five.sql) → 고정 cutoff/정책version/UUID cursor [전체20명 페이지](../supabase/candidates/study_badge_executor_20261206/07_dry_run_page.sql). 최초5명은 bounded 첫 eligible IDs이며 대표성은 별도 확인. 실제 지급 없음. 학생별 원자료는 비공개, 합계/배지별 건수만 Wiki. 원천변경 digest가 다르면 지급전 재검수.
+4. **알림·event·실행기 OFF 설치 승인**: G notification-extension → attach-events → H00/01/02. 현재 개인알림 enum에 badge_earned/target badge가 없어 연결 전 추가 필요. 공지복제/기존 알림 재설치 없음.
+5. **dry-run 승인 후 live 활성화 승인**: 최종 G policy approved/control.enabled 및 알림 gate 승인 참조 확정 → H [03 활성화](../supabase/candidates/study_badge_executor_20261206/03_enable_after_approval.sql). H는 G승인/활성 없으면 차단. 기존G활성화 실행문은 정책선택 후 확정할 부분이며 이번에 미확정 값을 담은 실행가능 SQL로 위장하지 않음.
+6. **과거 소급 실제 지급**은 별도 승인된 대상/건수/cutoff로 큐에 넣는다. 신규live와 backfill을 구분하고 최초달성시각 불명은NULL, 실행시각으로 조작 금지.
+
+부하: 기존 후보2분cron, tick당 사용자10명/알림10건,45초 timeout·전역잠금. 최대720회 tick/일, 빈 작업의 앱 이력행 생성0(기존cron로그는 발생). 원천124건이라는 수치만으로 전체사용자/논술 부하나 비용을 단정하지 않음. 최초5명 dry-run 시간·행수를 측정 후 전체페이지 진행. AI/추가유료인프라 없음.
+
+비파괴 원복: H [04_disable_preserve](../supabase/candidates/study_badge_executor_20261206/04_disable_preserve.sql)로실행중지→tick종료확인→G [rollback](../supabase/candidates/study_badges_v1/rollback.sql) OFF/hook분리. award/history/outbox/학습원본보존. 재적용은 H05+G reapply OFF로복구, CREATE초기설치 반복금지. 기존G51/H26/회귀 근거를 재사용하며 이번실행으로 재시험했다고 보고하지 않는다.

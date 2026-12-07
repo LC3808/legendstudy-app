@@ -634,6 +634,7 @@ void main() {
       addTearDown(t.view.resetDevicePixelRatio);
       for (final screen in [
         'all25',
+        'active24-states',
         'collection',
         'detail',
         'locked-detail',
@@ -647,7 +648,9 @@ void main() {
         'collection-full',
         'small',
       ]) {
-        t.view.physicalSize = screen == 'all25'
+        t.view.physicalSize = screen == 'active24-states'
+            ? const Size(1000, 2400)
+            : screen == 'all25'
             ? const Size(1000, 2200)
             : screen == 'collection-full'
             ? const Size(390, 4400)
@@ -668,6 +671,60 @@ void main() {
                 : ['start_first', 'total_100'],
           );
         final child = switch (screen) {
+          'active24-states' => ColoredBox(
+            color: const Color(0xFF141619),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Wrap(
+                spacing: 16,
+                runSpacing: 20,
+                children: [
+                  for (final b in badgeReviewCatalog.where((b) => !b.isHold))
+                    SizedBox(
+                      width: 304,
+                      height: 270,
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              BadgeView(
+                                badge: b,
+                                state: BadgeVisualState.earned,
+                                size: 140,
+                              ),
+                              BadgeView(
+                                badge: b,
+                                state: BadgeVisualState.locked,
+                                size: 140,
+                              ),
+                            ],
+                          ),
+                          Text(
+                            b.name,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                            ),
+                          ),
+                          Text(
+                            b.id,
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 12,
+                            ),
+                          ),
+                          const Text(
+                            '획득 / 미획득 · 합성 검수',
+                            style: TextStyle(color: Colors.grey, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
           'all25' => ColoredBox(
             color: const Color(0xFF141619),
             child: Padding(

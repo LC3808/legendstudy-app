@@ -887,3 +887,22 @@ A도Owner가SQL Editor로설치한뒤에만해당버전이력정합화를한다.
 배지 축하 확인 `badge_celebration_ack(uuid)`는 사용자 소유 축하의 확인 시각을 기록하는 계약이며, 삭제 알림 토큰 ACK와 다른 기능이다. 배지 H 실행기는 기존 G 지급/outbox 함수를 호출하는 OFF 후보로 구현·격리 검증했으나, 운영 badge schema 자체가 아직 없다. [H26 검증·G 정책 경계](study-badge-system-v1-design.md#2026-12-06-app90-실행자-및-운영-준비)를 따른다. 알림 B4개 설치를 배지 RPC 설치로 간주하지 않는다.
 
 무료 첨삭권도 독립 조건이다. 이번 운영 읽기에서 signup3 함수3개와 신규 공통 helper 부재를 확인했고, APP 후보는2개 안내를 유지한다. [기존 무료2 적용 패키지](signup-credit-policy-two-20261125.md)를 별도 승인 후 적용하며 기존 회원 잔액·원장·재가입 방지 계약을 변경하지 않는다. APP89 IPA/AAB/Archive는 보존했고 스토어 제출은 하지 않았다.
+
+## 2026-12-07 — 통합센터 확인 및 삭제 ACK 승인 패키지 D
+
+읽기확인: 개인알림 소비4RPC 존재, user_notifications RLS=true. list/읽음/모두읽음/개수 함수는 auth.uid·account_allowed·본인 user_id 조건 유지. 읽음단건은coalesce로최초시각보존, 모두읽음은미읽음만변경. 기존 공지 함수 조회완료; 이번 공지/개인알림 쓰기0. badge_earned/target badge enum 및 badge_celebration_ack 미설치라 **운영 배지알림 연동 미완료**. Native통합센터 기존테스트 근거유지, 실제계정센터 최종QA NOT_TESTED. 알림 read_at과 배지축하 확인ACK는독립.
+
+현재 삭제ACK: Edge **v38 ACTIVE**, ID-only ACK/guard기존hash유지, tokenV2/gate없음. ERASED+pending10건, DELETION_PENDING+pending=false2건. cron job2 매분active, 최근15분 enqueue15건 succeeded, netqueue0. **enqueue성공은sink수신·ACK성공이 아님**. 기존23514 결함이 있는원본유지 확인; 이번15분실제23514 로그건수는미계측. 대기10건강제ACK0.
+
+Owner 승인할 범위: **기존job2 일시정지 + 검증된 tokenV2 DB OFF 설치 + 검증된 Worker710f400 배포 + 동일스케줄 복원 + 전달활성화**. 새 sink/재전송대상/권한확대 없음. 과거ID-only수정안 적용금지. [기존12단계 원문·명령](#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지)을 그대로 사용한다.
+
+| 단계 | 기존 패키지·실행 | 정상/중단 기준 |
+|---|---|---|
+| 사전 | token_v2/preflight.sql + Worker download/manifest | version38·원본hash·job2기준 일치; 불일치 중단 |
+| 정지/종료 | rollout/pause-cron.sql → drain-check.sql | job2 OFF, queue0 + 마지막Edge실행종료; 보수적10분창,420초+종료로그, 불명확시 DB진행금지 |
+| DB OFF | token_v2/20261201042231_account_notification_token_recovery.sql | 전달gate OFF·보호trigger/권한·기존데이터보존 |
+| Worker | 기존710f400 후보 deploy→download→verify_worker.py after | sink payload유지·claim token전달·실제배포hash일치 |
+| 재개 | resume-cron.sql → token_v2/activate.sql | 스케줄기존값, 새토큰계약만활성; 기존10건 정상수신후ACK |
+| 관측 | 기존postcheck/observe-logs |15분/1시간/24시간23514·pending·재전송·요청량 비교; 비용절감은관측후판정 |
+
+실제 SQL 파일명과 원문은 token_v2/rollout 및 기존12단계절 참조. 예상 영향은삭제dispatch 및 알림의 유지보수창 지연이며사용자 원장/배지/학습 변경없음. 실행종료를입증하지못하면무기한방치하지않고Owner에알린다. 실패시스케줄OFF→drain→실패변경만원복; 정상sink전달이력·토큰audit보존, 강제ACK/횟수일괄초기화금지. DB와Worker의조합이일치하기전재개금지. 소진8회는기존read-only점검→event fingerprint확인→권한있는관리자의개별retry-one만허용. 이번운영전환0.
