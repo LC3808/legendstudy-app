@@ -1,6 +1,6 @@
 # 신규 무료 첨삭권 2개 정책 — 2026-11-25
 
-현재: 2026-12-07 무료2 운영 DB 적용 DONE. WEB은3개 안내가 남아 PARTIAL, 실제 가입 UI/스토어 업데이트 NOT_TESTED. 아래11/25 결과는 당시 이력이며 최신 운영 결과는 마지막 절을 따른다. 기존 회원·원장 변경0, 실결제/환불0. 이 문서는 [기존 G1 계약](essay-lab-server-transactions.md)과 [베타 안내](essay-beta-credit-design-20261027.md)의 신규 지급 수량만 후속 변경한다.
+현재: 2026-12-07 무료2 운영 DB 적용 DONE. WEB도2개 안내 배포 DONE, 실제 가입 UI/스토어 업데이트 NOT_TESTED. 아래11/25 결과는 당시 이력이며 최신 운영 결과는 마지막 절을 따른다. 기존 회원·원장 변경0, 실결제/환불0. 이 문서는 [기존 G1 계약](essay-lab-server-transactions.md)과 [베타 안내](essay-beta-credit-design-20261027.md)의 신규 지급 수량만 후속 변경한다.
 
 ## Owner 결정과 단일 기준
 
@@ -67,3 +67,14 @@ rollback은 미래 지급만3으로 복구하고 기존2/3 이력을 보존한�
 [운영 검증 영수증](../supabase/candidates/signup_credit_two_20261125/production-applied-20261207.json) · [롤백 전용 검수 SQL](../supabase/candidates/signup_credit_two_20261125/production-runtime-rollback-20261207.sql). 기존 미래 지급3 원복 SQL 준비, 실행0. 실제 기존 사용자 대상으로 지급 호출하지 않음.
 
 **표시 잔여:** 운영 공개 `https://lab.legendstudy.com/pricing` HTML에는 여전히 **신규 가입3 이용권 무료**. 따라서 WEB·DB 일치 FAIL. APP 후보는2개 안내와 실제 지급이 일치하지만 출시88의 고정3 문구는 기존 바이너리이며 신규 출시까지 남는다. 이번 DB 승인으로 WEB/APP 배포·배지/삭제ACK 전환은 실행하지 않았다. 다음 작업은 기존 WEB 무료2 준비본의 정책 문구 반영 및 공개 응답 재검증; 신규 개발/정책 재승인 문제와 구분한다.
+
+## 2026-12-07 — WEB 무료2 안내 운영 배포 완료
+
+**WEB·DB 신규 지급2 일치 DONE.** Owner의 WEB 수정·배포 승인에 따라 기존 준비본 `712ff3a`가 포함된 실제 운영 소스 `513e641`을 재사용했다. 공통2·베타 가입안내·기존 지급분 보존·v2 이력표시는 기존 구현 그대로, `제공 예정/NOT_IMPLEMENTED` 표시만 실제 활성 상태로 정정했다. WEB source **dd71b63fe7c57264c3375e250fdab467dea4186f**, Production **224662a3-98c7-4e7f-9e42-28706965c6e0**, 배포 성공 **2026-12-07 21:11:14 KST**. 기존 Wrangler 인증 자동갱신으로 접근 복구; Finance/Registry Secret 교체0.
+
+- 운영 `https://lab.legendstudy.com/pricing/`, `/terms/`, `/refund/` HTTP200·신규2 표시 PASS. 약관 기존지급분·잔량보존·소진후재지급없음 PASS. `/essay-lab/` HTTP200, 가입안내 component 기존2 및 실제 배포 manifest 연결 PASS. 종료 베타 dialog를 강제로 열거나 실사용자의 상태를 변경하지 않았다. 로그인 후 dialog 수동 UI는 NOT_TESTED.
+- 관련4 suites **81 PASS**, TypeScript·ESLint·webpack production build·Pages Functions compile PASS. 기존 준비본을 전면 재개발하지 않았다.
+- 대상 밖 정적자산2723개 보존, 기존 hash 자산 덮어쓰기0, 전체 manifest 계획일치, Functions source변경0·라우팅동일, Production/Preview 설정동일. DB는 읽기만 수행했고 실제 신규2 helper 활성 확인. credit계정1075/grant1088/원장1211/payment_events50/orders23/operations13 전체행 해시 이전 적용 전과 동일. 기존회원잔액·지급이력·결제 변경0.
+- APP 배포·스토어제출·배지지급·삭제ACK전환0. APP 후보2 안내 유지, 이미 출시된88 고정문구는 이번 WEB 배포로 변경되지 않는다.
+
+[WEB 운영 검증 영수증](evidence/signup-two-web-production-20261207.json). WEB 소스·배포 스크립트 commit/push 완료. 무료2 DB의 기존 위절 운영 검증을 재사용했으며 운영 회원에게 재지급 호출하지 않았다. 이전 불일치 보고는 위 배포로 해소됐다.

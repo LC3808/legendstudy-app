@@ -6190,3 +6190,5 @@ Owner 승인으로 B/C/D 및 후속27/18/2/41, 총174과목4860문항 공개. �
 - 2026-12-07: Android 소수배점 QA release 빌드 PASS, 성적/등급 DB161검사·경계1138 PASS. 실제 기기 E2E는 별도 대기.
 
 - 2026-12-07: Owner 승인 무료2 Migration 운영 적용. 사전/사후·6테이블 hash 보존·롤백 신규지급2/중복방지 PASS. 검수잔존0. WEB3 안내 불일치 및 실제 UI NOT_TESTED 기록. 배지/ACK/배포0.
+
+- 2026-12-07 21:11 KST: 무료2 WEB 배포224662a3, source dd71b63. 운영 요금·약관·환불2/기존지급보존 PASS, 81tests/타입/빌드 PASS, DB6테이블 hash동일, APP배포0.
