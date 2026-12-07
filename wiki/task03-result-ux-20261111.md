@@ -652,3 +652,25 @@ Owner 최종 지시로 전체932 등급 분류를 운영 읽기 대조. 공식�
 | 기존보존 | 공부타이머/기록·논술LAB기존결과·이용권잔액·자동D-Day·APP89승인기능. 비교전후화면기록;운영학생기록임의수정금지 |
 
 E18은신규15+기존2025/9고3수학3으로유지,914/932. 기존source_inventory로18의시험ID/학년도/원문연결을대조했고2026/10고3 7개는해당인벤토리에닷컴원문매핑없음(공식자료전체부재라는뜻아님). [닷컴1686](https://legendstudy.com/1686)의2025/9수학문제/등급컷하단이미지출처를추가확인했으나이미지내용과선택별8경계검증은완료하지않아신규공개0. 기존정답932·정책914재구축0,근거없는D생성0.
+
+### 2026-12-07 Android 실기기 로그인 후 검증
+
+Galaxy S8(SM-G950N), Android9, LS APP90 QA 1.0.8(90), 별도 ID `com.legendstudy.app.app90qa`. 기존 운영 `com.legendstudy.app` 및 다른 QA 설치본 보존. 준비 release APK가 무서명이어서 최초 설치 NO_CERTIFICATES 실패 후 원본은 그대로 두고 `/private/tmp/ls-app90-qa-device-signed.apk`에 개발용 서명(v2/v3 검증 PASS)을 적용해 설치·실행 PASS. 스토어용 서명/운영 배포가 아니다.
+
+Owner 직접 로그인 후 22:41–22:52 KST 실제 UI 검증:
+
+| 항목 | 결과 |
+|---|---|
+| 로그인·홈·수능 LAB 최초 조회 | PASS. 필터 오류 없음, 성적0건 정상 빈 상태 |
+| 학년 선택 | 고1/고2/고3 실제 목록 노출 PASS; 고3 채점까지 검증한 것은 아님 |
+| 2026년6월 고1 통합사회 | Q1=5,Q2=3,Q3=5, 나머지22개 빈답 → 4.5/50점·예상9등급·정답3개 PASS |
+| 2026년6월 고2 통합과학 | Q1=1,Q2=2,Q3=4, 나머지22개 빈답 → 5/50점·예상9등급·정답3개 PASS |
+| 성적 저장·재실행 | 두 시험 각각 ‘수능 LAB 저장 확인’ 표시. 각각 force-stop/재실행 후 서버 목록에서 같은 점수·등급·1회차 복원 PASS; 최종 목록 두 시험, 중복 표시 없음 |
+| 공부시간 보존 | 두 시험 모두 ‘공부시간에 포함’ OFF로 검수. 기존 기록 수정·삭제 없음; 원장 전체 DB 비교를 수행한 것은 아님 |
+| 통합 알림센터 | 최초 진입 공지 직접 노출 PASS. 나의 알림 정상0건·무한로딩/오류없음 PASS. 실제 읽음 대상이 없어 읽음 쓰기는 NOT_TESTED |
+| 배지 | 현 QA 홈에 배지 진입 없음; 기존 release flag 및 운영 엔진 OFF 범위와 구분. 실기기 획득/ACK NOT_TESTED |
+| 잔여 | 고3 영어/한국사 절대평가, D추정(현재운영D0), 계정전환, 네트워크실패, 무료2 안내창, 배지 활성 후 흐름 NOT_TESTED |
+
+검수 계정의 성적2건은 사용자 승인된 정상 앱 제출로 생성했다. 임의 삭제하지 않았다. DB schema/정책·잔액·배지 지급·ACK전환·운영배포 변경0. 실제 UI 저장·복원 검증이며 DB 관리자 SELECT를 이번 검증에 추가하지 않았다.
+
+증거: [고1 결과](assets/student-activation-20261130/android-g1-result-20261207.png), [고2 결과](assets/student-activation-20261130/android-g2-result-20261207.png), [재실행 후 두 성적](assets/student-activation-20261130/android-restored-20261207.png), [공지 직접노출](assets/student-activation-20261130/android-notifications-20261207.png), [개인 알림0건](assets/student-activation-20261130/android-notifications-empty-20261207.png).
