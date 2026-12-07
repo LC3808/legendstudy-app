@@ -6212,3 +6212,5 @@ Owner 승인으로 B/C/D 및 후속27/18/2/41, 총174과목4860문항 공개. �
 - 2026-12-08: Owner확정P01 5분 반영,G/H운영OFF설치·RLS/ACL/기존원본보존. 전체1,106명dry-run→30명82개, 실제지급/알림0. P04/P05반복달성이력최소GAP보고. 삭제tokenV2/v39전환·정상수신10건ACK/pending0, 시간대별관측분리. E18수학전체컷추가후보는원출처검증전미적용. Flutter범위50/G56/H26/AnalyzePASS.
 
 - 2026-12-08 00:22 KST: 삭제ACK15분검증PASS(ACK149실패→10성공,23514=0,pending0),1h/24h미도래. Android실제QA1→QA2/완전재실행격리PASS, 원래QA1성적6건/QA2빈목록일치.
+
+- 2026-12-08: Owner 지적에 LAB 서비스 설명 복원149bb773·후속import정리, Flutter13/analyze/양OS QA빌드설치PASS. Android 실제카드 확인·B→A 기존6건복원PASS. iPhone 새문구시각검수NT. [근거](task03-result-ux-20261111.md#2026-12-08-lab-설명-복원-및-계정-복귀-검수).
