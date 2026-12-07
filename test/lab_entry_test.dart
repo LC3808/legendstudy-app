@@ -107,7 +107,10 @@ void main() {
           await tester.ensureVisible(find.byType(LegendStudyLabEntry));
           await tester.pumpAndSettle();
           expect(find.text('웹에서 이용하기 ↗'), findsNothing);
-          expect(find.text('논술 LAB은 웹페이지에서 보면 더 편해요.'), findsOneWidget);
+          expect(
+            find.text('긴 답안을 작성하거나 결과를 자세히 살펴볼 때는 웹에서 더 편리하게 이용할 수 있어요.'),
+            findsOneWidget,
+          );
           expect(find.text('이용 가능'), findsNothing);
           expect(
             tester.getTopLeft(find.text('수능 LAB')).dy,

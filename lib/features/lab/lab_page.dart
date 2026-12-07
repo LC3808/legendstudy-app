@@ -28,7 +28,8 @@ class LabPage extends StatelessWidget {
       const _LabServiceCard(
         icon: Icons.assessment_outlined,
         title: '수능 LAB',
-        subtitle: '모의고사 자동 채점과 성적 기록',
+        subtitle: '모의고사·수능 성적을 바탕으로 영역별 강점과 보완점을 살펴보세요.',
+        note: '모의고사·수능 준비를 위한 나만의 학습 저장소',
         available: true,
         route: '/lab/csat-mock',
       ),
@@ -36,7 +37,8 @@ class LabPage extends StatelessWidget {
       const _LabServiceCard(
         icon: Icons.school_outlined,
         title: '내신 LAB',
-        subtitle: '내신 성적 기반 강점·보완 분석 (관심 대학 기준)',
+        subtitle: '관심 대학을 기준으로 내신 성적의 강점과 보완점을 분석해요.',
+        note: '내신 준비를 위한 나만의 학습 저장소',
         available: false,
         route: '/lab/school-record',
       ),
@@ -51,37 +53,25 @@ class _LabServiceCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    required this.note,
     required this.available,
     required this.route,
   });
   final IconData icon;
   final String title;
   final String subtitle;
+  final String note;
   final bool available;
   final String route;
 
   @override
-  Widget build(BuildContext context) => LsCard(
-    child: ListTile(
-      minTileHeight: 104,
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(icon),
-      title: Row(
-        children: [
-          Flexible(child: Text(title, style: AppTokens.cardTitle)),
-          if (!available) ...[
-            const SizedBox(width: AppTokens.space8),
-            const LabStatusBadge(available: false),
-          ],
-        ],
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 2),
-        child: Text(subtitle, style: AppTokens.secondary),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(route),
-    ),
+  Widget build(BuildContext context) => LabEntryCard(
+    icon: icon,
+    title: title,
+    description: subtitle,
+    note: note,
+    route: route,
+    status: available ? null : const LabStatusBadge(available: false),
   );
 }
 
@@ -96,6 +86,7 @@ class LabStatusBadge extends StatelessWidget {
     final fg = available ? AppTokens.primaryInk : AppTokens.textSecondary;
     return Semantics(
       label: label,
+      excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         decoration: BoxDecoration(
