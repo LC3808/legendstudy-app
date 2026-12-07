@@ -143,3 +143,10 @@ Owner 승인으로 A만19:45:42 KST 운영 적용·DB계약 검증 DONE. Migrati
 [신규740채점단위·전체932 연결](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결)은 기존APP89 IPA/AAB/Archive 변경이나 APP 배포가 아니다. 현재QA의 소수채점 flag는 OFF여서23개 소수키는 별도 승인된 활성빌드가 필요하다. 기존 정수조회 계약 보존, 새 실기기검수 NOT_TESTED. 배지·무료2·ACK 운영조건을 완료로 확대하지 않는다.
 
 최종 채점 데이터 연결은932/932단위이나 등급E15는 준비중이며 기존192의 최신등급 전수재검증 아님. Native 실제 공개 메타데이터/학년 조회 PASS, 확대 후 실기기 NOT_TESTED. 이번 후속 Flutter89PASS·scoped Analyze는 전체 회귀/출시검증을 대체하지 않는다.
+
+
+## 2026-12-08 배지 OFF 설치 및 삭제 ACK 전환 후 후보 상태
+
+APP89 기존IPA/AAB/Archive 보존. 새스토어업로드/제출/승인/출시0. 별도QA 앱 iOS·Android 모두1.0.8(90), 현재설치LAB통일소스40f771b9이며스토어출시본이아니다. 이번P01 5분안내·SQL수정소스9690b527은IMPLEMENTED/변경범위TESTED, 새APP빌드/배포는수행하지않았다. 과거절의 무료2·성적RPC부재·고1/2자료미연결/소수OFF 차단은 최신[성적기록](task03-result-ux-20261111.md)과[무료2CLOSED](signup-credit-policy-two-20261125.md)결과로대체한다. 932키·914등급/E18, Android고1/2소수·절대평가경계·서버저장/복원, iPhone기존성적복원Owner확인·LAB UI통일결과보존.
+
+배지G/H운영OFF설치·전체dry-run은DONE, 실제소급/자동지급/획득알림은미승인·비활성. P04/P05반복성취이력GAP와실제아트Owner확인을남긴다. 삭제ACK tokenV2/v39전환·대기10건정상수신ACK완료,1h/24h관측별도. Android계정A→B/재실행격리PASS, B→A확인대기; iPhone잔여·기존운영앱업데이트호환성NOT_TESTED. 전체릴리스회귀PASS로확대하지않는다. **출시후보확정APPROVAL_PENDING**, 기존APP89를임의대체하지않는다.

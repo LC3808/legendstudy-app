@@ -26,7 +26,7 @@
 
 | 기존 ID | 명칭 | 분류/기존 등급 후보 | 획득 조건 후보 | 데이터 원천 | 소급 인정 | 진행률 | 지급 시점 | Owner 승인 | 구현 상태 |
 |---|---|---|---|---|---|---|---|---|---|
-| `start_first` | 첫걸음 | 시작/행동 / Bronze | 첫 유효 완료 공부 기록(1초 이상) | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 유효 완료 기록 0/1 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
+| `start_first` | 첫걸음 | 시작/행동 / Bronze | 첫 공부 5분 이상 완료 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | 유효 완료 기록 0/1 | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
 | `start_hour` | 학습의 시작 | 시작/행동 / Bronze | 누적1시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
 | `total_10` | 작은 성취 | 누적/행동 / Bronze | 누적10시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
 | `total_30` | 꾸준한 노력 | 누적/행동 / Silver | 누적30시간 | S: 서버 완료 study_sessions·KST union | 가능: 유효 원본 존재시 | min(누적초/목표초,1) | 동기화 완료 후 job 확정 | 조건후보·Owner 미승인 | DESIGNED / 미구현 |
@@ -405,3 +405,43 @@ Owner 결정은 다음 세 단위로 구분한다.
 통합센터의 기존공지·개인알림 조회와 배지 생성/축하ACK를 구분한다. 일반 개인알림 읽음이 배지축하ACK를 대신하지 않으며, 반대도 동일하다. 알림실패가 award를 취소하지 않는 기존outbox 계약을 재사용한다. 운영 badge enum/engine/ACK 미설치(최근확인12/7 22:26)이므로 실제 배지알림 연동은 NOT_TESTED. 이번 운영쓰기·배지지급0.
 
 실행 순서·원복은 위 C의 기존 정확한 파일을 사용한다. 설치OFF 승인만으로03_enable_after_approval 또는 과거 소급을 실행하지 않는다. 삭제ACK 운영전환은 별도 [D 패키지](notification-loading-fix-20261111.md#2026-12-07--통합센터-확인-및-삭제-ack-승인-패키지-d)이며 배지 승인과 합쳐 해석하지 않는다.
+
+
+## 2026-12-08 — Owner 정책 확정 및 운영 OFF 설치
+
+2026-12-07 Owner는 P01 5분, P02 KST 일30분, P03 평생최초1회, P04/P05 반복 달성 날짜·월·횟수 기록, P06–P11 기존 원칙, P12 정당한 획득 보존/P13 명시적 무효화 감사, P14/P15 검증된 Essay 완료·재첨삭, P16 essay_growth HOLD, P17 명칭/P18 디자인체계를 확정했다. P18 실제 Flutter 최종 아트 확인은 별도이며 신규 디자인을 만들지 않는다. 앞선 미승인 표는 이 결정으로 대체한다.
+
+G 정책v1은 운영 최초 설치 전 first_session_ms=300000·approved=true로 반영했다. 지급 control은 enabled=false/notifications_enabled=false/policy_version=NULL. dry-run 정책 승인과 지급 활성화를 구분한다. Catalog ID25/활성24/HOLD1 유지. APP 상세 5분 안내와 Catalog 문구 일치. 초기 Wiki 문구 정합성 실패를 수정한 뒤 변경범위 Flutter50 PASS, Analyze PASS. 전체 앱/실기기 재검증으로 확대하지 않는다. G 기존51+5분경계4+제외계정매핑1=56 PASS, H26 PASS.
+
+**P04/P05 GAP:** daily는 현재 원천에서 재산출하는 projection이고 awards는 평생최초만 보존한다. 반복 달성 날짜·월·누적 횟수를 감사 가능한 이력으로 보존하는 계약은 없다. 최소 후속 변경은 private period-achievement `(user_id,badge_key,period_kind,period_start)` 유일키, 정책버전·근거·최초판정시각 및 정정 감사, 해당 이력에서 횟수 집계이다. awards/celebration/outbox 재발급 없이 기존 엔진에 연결한다. 이번에는 사용자 지시대로 범위만 보고하며 해당 이력/새UI를 임의 설치하지 않았다. 실제 활성화 전 보완 범위를 확정해야 한다.
+
+운영 설치: G 2026-12-07 23:55:27 KST, H 설치 후 2026-12-08 00:00:58 KST 검증. H job3 `*/2 * * * *` **active=false**, executor/control 모두OFF. G알림 타입 확장·소스 이벤트 연결 포함, 실제 awards/outbox0. H 처음 설치는 cron 명시 username에 요구되는 superuser 제한으로 전체ROLLBACK; 현재 사용자 선택 NULL로 최소 수정하고 H26 격리PASS 후 재적용. 역할 확대 없음. NOLOGIN executor는 tick만 허용, 직접grant/award INSERT 불가. RLS 미설정0, 공개 badge RPC authenticated만 허용, anon/service_role 불가.
+
+보존7항: 원본 발생시각 유지, 원천학습/첨삭 사실 무수정, policyversion·파생집계 분리, user/account 연결 유지, 성취를 점수/합격 예측으로 전환하지 않음, 기존권한/보존정책 유지, 획득시각 불명확은NULL로 표시한다. dry-run 제외 집계는 Essay account_id와 authuser를 혼동하지 않도록 기존 credit_accounts 매핑을 사용한다.
+
+적용 전후 기존public/account_private 함수322·RLS122 동일, study131행·credits1076행·공지0행 digest 동일. 변경된 기존 constraint는 승인된 user_notifications_type/target_type 두 개뿐이다. 소급 지급·live·알림 활성화0. H04 disable→G rollback은 원본/획득이력을 삭제하지 않으며 재적용도OFF다. 실제 운영 원복은 실행하지 않았고 격리 원복·재적용을 검증했다.
+
+### 운영 dry-run 결과 — 지급 아님
+
+고정 cutoff `2026-12-07T14:57:46.010001Z`, 정책1. 첫5명 미달성0개; 이어 전체1,106명, 20명씩56개 데이터페이지+종료확인1페이지. 근거별 대표5명(연속4일/논술완료/누적56,973초/첫공부787초/미달성)을 실제 전체결과에서 재선정하여 metrics와 비교했다. 오류·SOURCE_INVALID0. 실제 지급0.
+
+| 항목 | 결과 |
+|---|---:|
+| 예상 획득 사용자 | 30 / 1,106 |
+| 예상 지급 | 82 |
+| 학습 / 논술 | 65 / 17 |
+| Bronze / Silver / Gold / Platinum / Legend | 60 / 14 / 5 / 3 / 0 |
+| 정확한 과거 획득시점 미복원 | 47(NULL 유지) |
+| 기존 지급/중복 제안 | 0 / 0 |
+| 명시적 제외 / 미완료 / 역전·24h초과 원천 | 0 / 0 / 0 |
+| 실제 알림 | 0 |
+
+배지별: start_first18, start_hour12, total_10 4, streak_3 2, day_1 11, day_3 10, day_5 5, day_8 3, essay_first13, essay_revision4; 나머지0. 사용자별0개1,076명/1개14명/2개4명/3개2명/4개4명/5개2명/7개4명. 단계별 하위 목표 누락0. 학습131건 중 합산OFF10건은 기존 명시적 플래그에 따라 제외하고 포함121건의 유효구간을 사용했다. 이 플래그만으로 QA라고 단정하지 않는다. 별도 명시적 QA 제외 evidence가 아직 등록되지 않아 임의 계정명으로 제외하지 않았다. 이82개는 현재 유효 원천 기준 예상이며 실제 지급 전 QA 근거와 원천 변경을 재확인한다.
+
+성공 페이지 CLI 경과 합202.34초, 최대4.28초(네트워크·인증 포함, DB CPU시간 아님), 동시실행1·페이지30초 timeout. 중간CLI대기1회는 DB실행중 쿼리0 확인 후 중단하고 완료cursor부터 재개; 중복페이지0. DB CPU/메모리 실측 NOT_TESTED. 소스별 고정cutoff 및 digest를 보존하되 여러페이지는 동일 snapshot이 아니므로 실제 지급 직전 재평가한다.
+
+활성화 승인은 아직 요청 가능한 최종 완료 상태가 아니다: P04/P05 최소 이력보완과 QA 근거 확인을 먼저 닫고, 소급 지급은 사용자별 묶음 축하 최대30건 또는 무알림 방식 중 확정된 방식으로 별도 승인한다. 82건의 개별 팝업/알림을 임의 발송하지 않는다. 설치·dry-run과 지급·활성화를 구분한다.
+
+구현 및 적용 SQL 근거: [9690b527](https://github.com/LC3808/legendstudy-app/commit/9690b527). 운영 설치는 검증된 후보 원문을 CLI `db query`로 실행한 실제 결과이며, 파일 존재나 Git만으로 설치를 판정하지 않았다.
+
+대표5명 EXPLAIN ANALYZE(read-only) 추가측정: DB실행16.21ms, shared hit2058/read0/write0/temp0. CPU/메모리 전체시계열 측정은 아니며 전체1,106명처리시간으로외삽하지않는다.

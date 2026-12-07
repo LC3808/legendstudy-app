@@ -718,3 +718,12 @@ Owner 최신UI추가지시: 기존LAB수정CLOSED이후 논술·수능·내신 �
 
 
 카드통일 최종검증: Analyze PASS, iOS QA build60.1초/Android47.7초 PASS, 양기기별도QA업데이트·실행성공. Android실제접근성bounds의세ListTile 높이 모두312px(3x=104dp), 큰논술버튼없음·공통화살표진입·웹안내유지 확인. [실제Android화면](assets/student-activation-20261130/android-lab-unified-20261207.png). iPhone최신카드외관Owner확인은NOT_TESTED이며, 그전버전의성적복원OwnerPASS와분리한다. 계정2 직접로그인을 요청했고 응답전계정전환QA는NOT_TESTED. 운영기존앱업데이트·E18전등급근거·배지활성화후검수는남은출시차단/승인사항이다.
+
+
+### 2026-12-08 E18 추가 근거 및 잔여 QA
+
+수학3의 추가 [전체1–8등급 표 후보](https://jwmath.tistory.com/666)를 확인했다. 2025-09-03 시행2026학년도임을 원문과 대조: 확통86/81/71/58/43/25/17/13, 미적83/78/68/54/39/21/13/10, 기하85/80/70/57/42/23/16/12. 단, 원출처·산출/수정 시점 및 하위경계 독립 확인이 남았다. 게시자의 “확정” 표현을 KICE 공식 원점수로 전환하지 않는다. [EBS 역대조회](https://www.ebsi.co.kr/ebs/xip/xipa/retrievePastGrdCutWrongAnswerRate.ebs)는 공개 접속 WAF 차단으로 실제 하위경계 확인불가, 우회하지 않았다. 기존당일20시1–3등급과 섞지 않는다. source_audit_final/math_202509_followup_20261208.json에 후보를 보존, 운영 추가연결0·914/932/E18 유지.
+
+양실기기 설치 앱 확인: iPhone12ProMax 및 AndroidSM-G950N 모두 별도 `com.legendstudy.app.app90qa` 1.0.8(90). 운영 앱 업데이트 호환성과는 별개이다. 계정 전환은 실제 두 계정 로그인 완료 근거가 있어야 PASS이며 기존 단일계정 재실행 보존결과를 확대하지 않는다. 배지 OFF 설치 후 실제획득·알림·신규확인ACK는 활성화 전 NOT_TESTED다.
+
+Android 잔여계정검수(2026-12-08): Owner가QA1→QA2로직접로그인, 설정이메일QA2확인. QA2수능LAB정상빈목록, 서버QA1=6/QA2=0과일치. 별도QA앱force-stop→재실행→LAB재진입후에도빈목록·조회오류0·QA1성적노출0. [실제재실행화면](assets/student-activation-20261130/android-account2-restored-20261208.png). **A→B 및B재실행PASS**, B→A는Owner재로그인확인대기. 기존QA2잔액3개는과거이력그대로표시하며무료2신규가입정책오류로오인하지않는다. 가입/지급/원장수정0.

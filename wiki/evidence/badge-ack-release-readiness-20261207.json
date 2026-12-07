@@ -253,5 +253,257 @@
   "android_connected": false,
   "dry_run": "NOT_RUN: G not installed; no independent engine",
   "award_count": "NOT_COMPUTED",
-  "render": "actual Flutter synthetic fixture; 1 PASS"
+  "render": "actual Flutter synthetic fixture; 1 PASS",
+  "badge_off_install_20261208": {
+    "owner_approval": "2026-12-07",
+    "runtime": {
+      "checked_at": "2026-12-07T15:00:58.552267+00:00",
+      "control": {
+        "enabled": false,
+        "notifications_enabled": false,
+        "policy_version": null,
+        "singleton": true
+      },
+      "counts": {
+        "awards": 0,
+        "catalog": 25,
+        "eligible": 24,
+        "exclusions": 0,
+        "outbox": 0
+      },
+      "eligible_users": 1106,
+      "executor": {
+        "approval_reference": null,
+        "enabled": false,
+        "executor_owner": "postgres",
+        "job_id": 3,
+        "singleton": true
+      },
+      "executor_permissions": {
+        "grant": false,
+        "tick": true,
+        "write": false
+      },
+      "job": {
+        "active": false,
+        "jobid": 3,
+        "owner": "postgres",
+        "schedule": "*/2 * * * *"
+      },
+      "policy": [
+        {
+          "approved": true,
+          "created_at": "2026-12-07T14:55:27.867059+00:00",
+          "definition": {
+            "correction": "preserve",
+            "excluded_records": "explicit_evidence_only",
+            "first_session_ms": 300000,
+            "periodicity": "lifetime",
+            "streak_day_ms": 1800000
+          },
+          "version": 1
+        }
+      ],
+      "rpcs": [
+        {
+          "anon": false,
+          "authenticated": true,
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "name": "my_badges()",
+          "service": false
+        },
+        {
+          "anon": false,
+          "authenticated": true,
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "name": "badge_celebration_ack(uuid)",
+          "service": false
+        }
+      ],
+      "unprotected": 0
+    },
+    "dry_run": {
+      "users": 1106,
+      "evaluated_users": 1106,
+      "user_new_award_count_distribution": {
+        "0": 1076,
+        "5": 2,
+        "1": 14,
+        "7": 4,
+        "4": 4,
+        "3": 2,
+        "2": 4
+      },
+      "proposed_new_awards": 82,
+      "per_badge": {
+        "day_1": 11,
+        "day_3": 10,
+        "start_first": 18,
+        "start_hour": 12,
+        "streak_3": 2,
+        "day_5": 5,
+        "day_8": 3,
+        "total_10": 4,
+        "essay_first": 13,
+        "essay_revision": 4
+      },
+      "per_grade": {
+        "bronze": 60,
+        "silver": 14,
+        "gold": 5,
+        "platinum": 3
+      },
+      "already_awarded": 0,
+      "unknown_achieved_at": 47,
+      "source_invalid_users": 0,
+      "explicitly_excluded_records": 0,
+      "incomplete_study_records": 0,
+      "invalid_study_bounds": 0,
+      "production_applied": false
+    },
+    "cutoff": "2026-12-07T14:57:46.010001+00:00",
+    "dry_run_pages": 57,
+    "cli_seconds_sum": 202.34,
+    "max_page_cli_seconds": 4.28,
+    "payouts": 0,
+    "notifications_sent": 0,
+    "cpu_metrics": "NOT_TESTED",
+    "source_rows_preserved": {
+      "study_sessions": 131,
+      "credit_accounts": 1076,
+      "notices": 0
+    },
+    "original_functions_preserved": 322,
+    "original_rls_preserved": 122,
+    "tests": {
+      "G": 56,
+      "H": 26,
+      "flutter_scope": 50,
+      "analyze": "PASS"
+    },
+    "limitations": [
+      "period achievement audit ledger P04/P05 missing",
+      "47 historical threshold timestamps unknown",
+      "explicit exclusions0; no inferred test-account blanket exclusions",
+      "cross-page fixed cutoff is not a transaction snapshot",
+      "production activation and historical awards not approved"
+    ],
+    "source_quality": {
+      "study_completed": 131,
+      "study_count": 131,
+      "study_explicit_not_total": 10,
+      "study_included": 121,
+      "study_invalid_bounds": 0,
+      "study_null_include": 0
+    },
+    "representative5_explain": {
+      "execution_ms": 16.21,
+      "shared_hits": 2058,
+      "shared_reads": 0,
+      "shared_writes": 0,
+      "temp_blocks": 0
+    }
+  },
+  "ack_production_transition_20261208": {
+    "owner_approved": true,
+    "worker_before": 38,
+    "worker_after": 39,
+    "runtime_files_verified": 11,
+    "other_edge_versions_changed": 0,
+    "enabled_at": "2026-12-07T15:06:52.059638Z",
+    "state": {
+      "audit": {
+        "ack": 10,
+        "claim": 10,
+        "enable": 1
+      },
+      "checked_at": "2026-12-07T15:08:14.961373+00:00",
+      "delivery": {
+        "acknowledged": 10,
+        "count": 10,
+        "exhausted": 0,
+        "max_attempts": 1
+      },
+      "gate": {
+        "enabled": true,
+        "singleton": true
+      },
+      "job": {
+        "active": true,
+        "hash": "6be7fb9e0541eea0c0644bffb35a0fbf",
+        "schedule": "* * * * *"
+      },
+      "pending": 0
+    },
+    "sink_notification_http200": 10,
+    "protected_request_rows": 12,
+    "protected_request_digest_preserved": true,
+    "pre_15min": {
+      "start": "2026-12-07T14:41:00Z",
+      "end": "2026-12-07T14:56:00Z",
+      "requests": 501,
+      "ack": 149,
+      "ack_failures": 149
+    },
+    "observations": {
+      "15min": {
+        "status": "PASS",
+        "start": "2026-12-07T15:06:52.059638Z",
+        "end": "2026-12-07T15:21:52.059638Z",
+        "total_requests": 379,
+        "ack_requests": 10,
+        "ack_failures": 0,
+        "postgres_23514": 0,
+        "sink_notification_200": 10,
+        "state": {
+          "audit": {
+            "ack": 10,
+            "claim": 10,
+            "enable": 1
+          },
+          "checked_at": "2026-12-07T15:22:16.624808+00:00",
+          "delivery": {
+            "acknowledged": 10,
+            "count": 10,
+            "exhausted": 0,
+            "max_attempts": 1
+          },
+          "gate": {
+            "enabled": true,
+            "singleton": true
+          },
+          "job": {
+            "active": true,
+            "hash": "6be7fb9e0541eea0c0644bffb35a0fbf",
+            "schedule": "* * * * *"
+          },
+          "pending": 0
+        }
+      },
+      "1h": {
+        "status": "NOT_TESTED",
+        "due_kst": "2026-12-08T01:06:52+09:00"
+      },
+      "24h": {
+        "status": "NOT_TESTED",
+        "due_kst": "2026-12-09T00:06:52+09:00"
+      }
+    },
+    "forced_ack": 0
+  },
+  "android_account_switch_20261208": {
+    "qa_version": "1.0.8(90)",
+    "A_to_B": "PASS",
+    "B_relaunch": "PASS",
+    "B_to_A": "NOT_TESTED",
+    "QA1_result_count": 6,
+    "QA2_result_count": 0,
+    "record_mutations": 0
+  }
 }
