@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 출시 잔여 QA/활성화.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android고1/2소수·영어/한국사경계·저장/복원·회차PASS, iPhone기존성적복원OwnerPASS. Android A→B/재실행격리PASS,B→A대기·운영앱업데이트·iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): P01–P18확정, G/H운영OFF설치DONE. 1,106명dry-run→30명82개(학습65/논술17), 실제지급/알림0. P04/P05반복이력GAP·QA근거확인·소급/live별도승인. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분23514·ACK실패0,1h/24h미도래. 기존원본·권한보존. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. 다음:시간대별ACK관측·반복성취최소보완·QA/E18근거.
+**PARTIAL — 출시 잔여 QA/활성화.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android고1/2소수·영어/한국사경계·저장/복원·회차PASS, iPhone기존성적복원OwnerPASS. Android A→B/재실행격리/B→A 6건복원PASS·운영앱업데이트·iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): P01–P18확정, G/H운영OFF설치DONE. 1,106명dry-run→30명82개(학습65/논술17), 실제지급/알림0. P04/P05반복이력GAP·QA근거확인·소급/live별도승인. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분23514·ACK실패0,1h/24h미도래. 기존원본·권한보존. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. 다음:시간대별ACK관측·반복성취최소보완·QA/E18근거.
 
 ## 2026-12-02 학생 활성화 제품 검수
 

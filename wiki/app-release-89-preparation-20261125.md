@@ -150,3 +150,6 @@ Owner 승인으로 A만19:45:42 KST 운영 적용·DB계약 검증 DONE. Migrati
 APP89 기존IPA/AAB/Archive 보존. 새스토어업로드/제출/승인/출시0. 별도QA 앱 iOS·Android 모두1.0.8(90), 현재설치LAB통일소스40f771b9이며스토어출시본이아니다. 이번P01 5분안내·SQL수정소스9690b527은IMPLEMENTED/변경범위TESTED, 새APP빌드/배포는수행하지않았다. 과거절의 무료2·성적RPC부재·고1/2자료미연결/소수OFF 차단은 최신[성적기록](task03-result-ux-20261111.md)과[무료2CLOSED](signup-credit-policy-two-20261125.md)결과로대체한다. 932키·914등급/E18, Android고1/2소수·절대평가경계·서버저장/복원, iPhone기존성적복원Owner확인·LAB UI통일결과보존.
 
 배지G/H운영OFF설치·전체dry-run은DONE, 실제소급/자동지급/획득알림은미승인·비활성. P04/P05반복성취이력GAP와실제아트Owner확인을남긴다. 삭제ACK tokenV2/v39전환·대기10건정상수신ACK완료,1h/24h관측별도. Android계정A→B/재실행격리PASS, B→A확인대기; iPhone잔여·기존운영앱업데이트호환성NOT_TESTED. 전체릴리스회귀PASS로확대하지않는다. **출시후보확정APPROVAL_PENDING**, 기존APP89를임의대체하지않는다.
+
+
+후속 LAB 설명 복원: 149bb773의 서비스 설명/보조문구 및 P01 5분 안내를 별도 양OS QA1.0.8(90)에 빌드·설치했다. Android 실제 카드 확인PASS, iPhone 실행PASS/새 문구 시각확인NOT_TESTED. Android B→A 기존6건 복원PASS로 계정 전환 검수 종료. [최신 증거](task03-result-ux-20261111.md#2026-12-08-lab-설명-복원-및-계정-복귀-검수). QA 업데이트는 운영앱 업데이트/스토어 출시가 아니다.

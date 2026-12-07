@@ -727,3 +727,12 @@ Owner 최신UI추가지시: 기존LAB수정CLOSED이후 논술·수능·내신 �
 양실기기 설치 앱 확인: iPhone12ProMax 및 AndroidSM-G950N 모두 별도 `com.legendstudy.app.app90qa` 1.0.8(90). 운영 앱 업데이트 호환성과는 별개이다. 계정 전환은 실제 두 계정 로그인 완료 근거가 있어야 PASS이며 기존 단일계정 재실행 보존결과를 확대하지 않는다. 배지 OFF 설치 후 실제획득·알림·신규확인ACK는 활성화 전 NOT_TESTED다.
 
 Android 잔여계정검수(2026-12-08): Owner가QA1→QA2로직접로그인, 설정이메일QA2확인. QA2수능LAB정상빈목록, 서버QA1=6/QA2=0과일치. 별도QA앱force-stop→재실행→LAB재진입후에도빈목록·조회오류0·QA1성적노출0. [실제재실행화면](assets/student-activation-20261130/android-account2-restored-20261208.png). **A→B 및B재실행PASS**, B→A는Owner재로그인확인대기. 기존QA2잔액3개는과거이력그대로표시하며무료2신규가입정책오류로오인하지않는다. 가입/지급/원장수정0.
+
+
+### 2026-12-08 LAB 설명 복원 및 계정 복귀 검수
+
+Owner가 설명 삭제를 지적하여 카드 통일의 범위를 정정했다. 논술에는 대학별 평가 기준·답안 점검/고쳐쓰기 설명과 긴 답안/상세 결과는 웹에서 편리하다는 안내를 복원했다. 수능에는 영역별 강점/보완점 및 모의고사·수능 학습 저장소, 내신에는 관심 대학 기준 강점/보완점 및 학습 저장소를 표시한다. 내신 준비중/최하단 순서, 기존 내부 진입을 유지한다. 큰 파란 버튼·외부 웹 링크 버튼은 추가하지 않았다. 공통 카드의 고정 최소높이를 제거하고 제목/설명/보조설명을 같은 구성으로 배치했다.
+
+구현149bb773 및 후속 unused import 정리. 관련 Flutter13PASS, 두 구현파일 analyze PASS, Android debug/iOS release QA 빌드 PASS. 별도QA com.legendstudy.app.app90qa 1.0.8(90)에 삭제 없이 설치·실행했다. Android 실제 세 카드 설명/준비중 표시·잘림 없음 확인([화면](assets/student-activation-20261130/android-lab-purpose-20261208.png)). iPhone 설치/실행 PASS, 새 설명의 Owner 시각 검수 NOT_TESTED. 최초 빌드는 pubspec 기본88이어서 Android downgrade 거절·데이터변경 없음; 90 명시 재빌드로 해결했다. iOS 최초 서명 완료 전 설치 실패도 순차 서명/설치로 해결했다. 운영앱/APP89/Store 변경0.
+
+Owner가 legendstudy1로 재로그인한 후 기존6건 모두 실제 화면 확인: 한국사9/10점, 영어19/20점, 고2통합과학5점, 고1통합사회4.5점. [복귀화면 하단](assets/student-activation-20261130/android-account1-restored-20261208.png). **A→B→A 계정격리 PASS**. 기존QA2는0건, QA1은6건; 이번 검사에서 신규 성적 생성/삭제 없음. 공식 운영앱의 Store 업데이트 호환성으로 확대하지 않는다.
