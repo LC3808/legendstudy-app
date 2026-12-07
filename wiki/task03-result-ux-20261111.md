@@ -736,3 +736,6 @@ Owner가 설명 삭제를 지적하여 카드 통일의 범위를 정정했다. 
 구현149bb773 및 후속 unused import 정리. 관련 Flutter13PASS, 두 구현파일 analyze PASS, Android debug/iOS release QA 빌드 PASS. 별도QA com.legendstudy.app.app90qa 1.0.8(90)에 삭제 없이 설치·실행했다. Android 실제 세 카드 설명/준비중 표시·잘림 없음 확인([화면](assets/student-activation-20261130/android-lab-purpose-20261208.png)). iPhone 설치/실행 PASS, 새 설명의 Owner 시각 검수 NOT_TESTED. 최초 빌드는 pubspec 기본88이어서 Android downgrade 거절·데이터변경 없음; 90 명시 재빌드로 해결했다. iOS 최초 서명 완료 전 설치 실패도 순차 서명/설치로 해결했다. 운영앱/APP89/Store 변경0.
 
 Owner가 legendstudy1로 재로그인한 후 기존6건 모두 실제 화면 확인: 한국사9/10점, 영어19/20점, 고2통합과학5점, 고1통합사회4.5점. [복귀화면 하단](assets/student-activation-20261130/android-account1-restored-20261208.png). **A→B→A 계정격리 PASS**. 기존QA2는0건, QA1은6건; 이번 검사에서 신규 성적 생성/삭제 없음. 공식 운영앱의 Store 업데이트 호환성으로 확대하지 않는다.
+
+
+2026-12-08 Owner가iPhone LAB세카드문구에“잘 보여”확인: 새설명시각검수OWNER_CONFIRMED/PASS. Android계정격리A→B→A기존PASS보존. iPhone계정전환질문은Owner가중복검수를원하지않아추가요청중단; iPhone별도격리를수행했다고확대하지않고NOT_TESTED유지. 새성적제출/기존성적수정0.
