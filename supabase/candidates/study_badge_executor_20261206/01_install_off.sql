@@ -40,7 +40,8 @@ end$$;
 revoke all on function badge_private.executor_tick()from public,anon,authenticated,service_role;
 grant usage on schema badge_private to legend_badge_executor;
 grant execute on function badge_private.executor_tick()to legend_badge_executor;
+-- NULL username selects the invoking owner; an explicit username requires superuser.
 insert into badge_private.executor_control(singleton,enabled,job_id,executor_owner)
 select true,false,cron.schedule_in_database('legendstudy-badge-v1','*/2 * * * *',
- 'SET LOCAL ROLE legend_badge_executor; SET LOCAL statement_timeout=''45s''; SELECT badge_private.executor_tick();',current_database(),current_user,false),current_user;
+ 'SET LOCAL ROLE legend_badge_executor; SET LOCAL statement_timeout=''45s''; SELECT badge_private.executor_tick();',current_database(),NULL,false),current_user;
 commit;

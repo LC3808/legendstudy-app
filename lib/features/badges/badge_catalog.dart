@@ -28,7 +28,7 @@ const badgeReviewCatalog = <BadgeDefinition>[
     name: '첫걸음',
     category: BadgeCategory.start,
     grade: BadgeGrade.bronze,
-    condition: '첫 유효 완료 공부 기록(1초 이상)',
+    condition: '첫 공부 5분 이상 완료',
     value: '',
     unit: '',
   ),

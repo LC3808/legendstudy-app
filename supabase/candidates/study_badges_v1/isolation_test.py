@@ -35,7 +35,7 @@ check('B02 private grants blocked','permission denied' in sql('set role authenti
 check('B03 anonymous RPC denied','permission denied' in sql('set role anon;select public.my_badges()',True))
 sql(f"insert into account_private.blocked values('{v}')")
 check('B04 pending/deleting account blocked',bool(sql(f"set request.jwt.claim.sub='{v}';set role authenticated;select public.my_badges()",True)))
-sql('update badge_private.control set enabled=true,policy_version=1');enqueue(u)
+sql('update badge_private.policies set approved=false;update badge_private.control set enabled=true,policy_version=1');enqueue(u)
 check('B05 policy unapproved cannot grant',bool(sql(f"select badge_private.process_one('{u}')",True)) and json.loads(api(u))['enabled']==False)
 # Explicit test-only approval. This is not an Owner policy approval or production activation.
 sql('update badge_private.policies set approved=true;update badge_private.control set enabled=true,policy_version=1')
@@ -145,3 +145,16 @@ process(e)
 check('B50 owner mapped essay grants exactly once',any(x['badge_key']=='essay_first'and x['state']=='earned'for x in json.loads(api(e))['items']))
 sql(f"update credit_accounts set user_id=null where id='{ea}';update essay_exam_private.runs set completed_at=completed_at where id='{parent}'")
 check('B51 erased credit owner cannot backfill',metrics(e)['essay_first']==0 and metrics(u)['essay_first']==0)
+
+# Owner-approved P01 change: interval union in a completed valid session.
+p01=uid();short=session(p01,end='2026-11-30 10:05+09',seg='[[0,299999]]')
+check('P01a 299999ms below first threshold',metrics(p01)['first']==0)
+sql(f"update study_sessions set active_segments='[[0,300000],[0,300000]]'where id='{short}'")
+check('P01b 300000ms union qualifies exactly once',metrics(p01)['first']==1 and metrics(p01)['total']==300)
+enqueue(p01);check('P01c one first award',process(p01)['new_awards']==1)
+enqueue(p01);check('P01d retry no duplicate award or celebration',process(p01)['new_awards']==0 and sql(f"select count(*)from badge_private.celebrations where user_id='{p01}'")=='1')
+
+# Preview exclusion accounting uses the same auth-owner mapping as eligibility.
+sql(f"update credit_accounts set user_id='{e}' where id='{ea}';insert into badge_private.exclusions(source_kind,source_id,reason,approval_reference)values('essay','{parent}','verified isolated QA','isolated-test')")
+preview=json.loads(sql("select badge_private.dry_run(null,100,'2026-12-01 10:00+09',1)"))
+check('P09a excluded essay preview maps credit account to auth owner',next(i for i in preview['items']if i['user_id']==e)['excluded_records']==1 and next(i for i in preview['items']if i['user_id']==p01)['excluded_records']==0)

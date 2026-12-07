@@ -22,8 +22,8 @@ END SOURCE 01
 */
 
 /* UNIT 02: 20261201130901_badge_engine_candidate.sql
-SEPARATE OWNER APPROVAL: initial install, disabled; policy pending; no schedule.
-SHA256 c1ed5dee370894c64a09a4556bcd9475562d0badb6e46cb014604b7623371b8e
+SEPARATE OWNER APPROVAL: initial install, disabled; Owner policy approved; no schedule.
+SHA256 468c6a0030921f527d8a20bfbdc1368e0541f5047c54b267e360e84f602ad6af
 BEGIN SOURCE 02
 -- REVIEW CANDIDATE. Owner approval required. No schedule/producer attachment/activation.
 -- Catalog/policies are candidates, installed disabled. Existing study/essay/notices unchanged.
@@ -38,11 +38,11 @@ revoke all on schema badge_private from public,anon,authenticated,service_role;
 create table badge_private.control(singleton boolean primary key default true check(singleton), enabled boolean not null default false, notifications_enabled boolean not null default false,policy_version integer);
 insert into badge_private.control values(true,false,false,null);
 create table badge_private.policies(version integer primary key, approved boolean not null default false, definition jsonb not null, created_at timestamptz not null default clock_timestamp());
--- Values remain unapproved candidates. No implicit adoption of the recommended 5min change.
-insert into badge_private.policies values(1,false,'{"first_session_ms":1000,"streak_day_ms":1800000,"periodicity":"lifetime","correction":"preserve","excluded_records":"explicit_evidence_only"}',clock_timestamp());
+-- Owner 2026-12-07 policy approval. Installation remains OFF; no payout approval.
+insert into badge_private.policies values(1,true,'{"first_session_ms":300000,"streak_day_ms":1800000,"periodicity":"lifetime","correction":"preserve","excluded_records":"explicit_evidence_only"}',clock_timestamp());
 create table badge_private.catalog(badge_key text not null,rule_version integer not null,number integer not null,title text not null,category text not null,grade text not null,condition text not null,metric text not null,threshold numeric,unit text not null,hold boolean not null default false,primary key(badge_key,rule_version),foreign key(rule_version) references badge_private.policies(version));
 insert into badge_private.catalog values
-('start_first',1,1,'첫걸음','start','bronze','첫 유효 완료 공부 기록(1초 이상)','first',1,'',false),
+('start_first',1,1,'첫걸음','start','bronze','첫 공부 5분 이상 완료','first',1,'',false),
 ('start_hour',1,2,'학습의 시작','start','bronze','누적1시간','total',3600,'HOUR',false),
 ('total_10',1,3,'작은 성취','total','bronze','누적10시간','total',36000,'HOURS',false),
 ('total_30',1,4,'꾸준한 노력','total','silver','누적30시간','total',108000,'HOURS',false),
@@ -230,9 +230,9 @@ begin
  items=items||jsonb_build_array(jsonb_build_object('user_id',u.id,'status','SOURCE_INVALID','sqlstate',sqlstate,'suggestions','[]'::jsonb));last_id=u.id;continue;
  end;
  select coalesce(jsonb_agg(jsonb_build_object('badge_key',c.badge_key,'grade',c.grade,'already_awarded',exists(select 1 from badge_private.awards a where a.user_id=u.id and a.badge_key=c.badge_key),'achieved_at',case when metric in('first','essay_first','essay_revision')then m->(metric||'_at')else null end)),'[]')into suggestions from badge_private.catalog c where rule_version=p_version and not hold and coalesce((m->>case when metric in('day','month','streak')then 'max_'||metric else metric end)::numeric,0)>=threshold;
- items=items||jsonb_build_array(jsonb_build_object('user_id',u.id,'suggestions',suggestions,'source_digest',m->>'source_digest','status','EVALUATED','excluded_records',(select count(*)from badge_private.exclusions e where(e.source_kind='study'and exists(select 1 from public.study_sessions s where s.id=e.source_id and s.user_id=u.id))or(e.source_kind='essay'and exists(select 1 from essay_exam_private.runs r where r.id=e.source_id and r.account_id=u.id))),'incomplete_study_records',(select count(*)from public.study_sessions s where s.user_id=u.id and s.ended_at is null),'invalid_study_bounds',(select count(*)from public.study_sessions s where s.user_id=u.id and(s.ended_at<=s.started_at or s.ended_at-s.started_at>interval '24 hours'))));last_id=u.id;
+ items=items||jsonb_build_array(jsonb_build_object('user_id',u.id,'suggestions',suggestions,'source_digest',m->>'source_digest','status','EVALUATED','excluded_records',(select count(*)from badge_private.exclusions e where(e.source_kind='study'and exists(select 1 from public.study_sessions s where s.id=e.source_id and s.user_id=u.id))or(e.source_kind='essay'and exists(select 1 from essay_exam_private.runs r join public.credit_accounts ca on ca.id=r.account_id where r.id=e.source_id and ca.user_id=u.id))),'incomplete_study_records',(select count(*)from public.study_sessions s where s.user_id=u.id and s.ended_at is null),'invalid_study_bounds',(select count(*)from public.study_sessions s where s.user_id=u.id and(s.ended_at<=s.started_at or s.ended_at-s.started_at>interval '24 hours'))));last_id=u.id;
  end loop;
- return jsonb_build_object('version','badge-dry-run-v1','policy_status','POLICY_APPROVAL_PENDING','cutoff',p_cutoff,'rule_version',p_version,'next_after',last_id,'items',items);
+ return jsonb_build_object('version','badge-dry-run-v1','policy_status',case when (select approved from badge_private.policies where version=p_version) then 'POLICY_APPROVED' else 'POLICY_APPROVAL_PENDING' end,'cutoff',p_cutoff,'rule_version',p_version,'next_after',last_id,'items',items);
 end$$;
 -- Durable awards/outbox exist before delivery. No badge re-evaluation on delivery retry.
 create function badge_private.deliver_notifications(p_limit integer default 20)
@@ -263,7 +263,7 @@ declare u uuid=auth.uid();ctrl badge_private.control;items jsonb;celebrations js
 begin
  if u is null or not account_private.allowed(u)then raise insufficient_privilege;end if;
  select * into ctrl from badge_private.control where singleton;
- if not ctrl.enabled or not exists(select 1 from badge_private.policies where version=ctrl.policy_version and approved) then return jsonb_build_object('version','badge-v1','enabled',false,'policy_status','POLICY_APPROVAL_PENDING','as_of',statement_timestamp(),'items','[]'::jsonb,'pending_celebrations','[]'::jsonb);end if;
+ if not ctrl.enabled or not exists(select 1 from badge_private.policies where version=ctrl.policy_version and approved) then return jsonb_build_object('version','badge-v1','enabled',false,'policy_status','ACTIVATION_PENDING','as_of',statement_timestamp(),'items','[]'::jsonb,'pending_celebrations','[]'::jsonb);end if;
  select coalesce(jsonb_agg(jsonb_build_object('badge_key',c.badge_key,'rule_version',c.rule_version,'title',c.title,'category',c.category,'grade',c.grade,'condition',c.condition,'threshold',c.threshold,'value',case when c.metric in('day','month','streak') and (p.computed_at at time zone 'Asia/Seoul')::date<>(statement_timestamp()at time zone 'Asia/Seoul')::date then null else p.value end,'progress',case when c.hold or p.value is null or(c.metric in('day','month','streak')and(p.computed_at at time zone 'Asia/Seoul')::date<>(statement_timestamp()at time zone 'Asia/Seoul')::date)then null else least(1,p.value/nullif(c.threshold,0))end,'state',case when c.hold then 'hold'when a.state='REVOKED'then 'revoked'when a.id is not null then 'earned'when p.value>0 then 'progress'else 'locked'end,'achieved_at',a.achieved_at,'awarded_at',a.awarded_at,'award_id',a.id,'source',a.source,'period_unit',c.unit,'metric_unit',case when c.metric in('total','day','month')then 'seconds'when c.metric='streak'then 'days'else 'count'end,'computed_at',p.computed_at)order by c.number),'[]') into items from badge_private.catalog c left join badge_private.progress p on p.badge_key=c.badge_key and p.user_id=u and p.rule_version=c.rule_version left join badge_private.awards a on a.badge_key=c.badge_key and a.user_id=u where c.rule_version=ctrl.policy_version;
  select coalesce(jsonb_agg(jsonb_build_object('id',id,'badge_keys',badge_keys,'source',source,'created_at',created_at)order by created_at,id),'[]')into celebrations from badge_private.celebrations where user_id=u and acknowledged_at is null;
  return jsonb_build_object('version','badge-v1','enabled',true,'policy_status','APPROVED','as_of',statement_timestamp(),'items',items,'pending_celebrations',celebrations);

@@ -1,5 +1,5 @@
 {
-  "status": "REVIEW_ONLY_NOT_APPROVED",
+  "status": "OWNER_APPROVED_OFF_INSTALL_20261207",
   "execution": "copy-one-source-unit",
   "units": [
     {
@@ -11,8 +11,8 @@
     {
       "unit": "02",
       "source": "20261201130901_badge_engine_candidate.sql",
-      "sha256": "c1ed5dee370894c64a09a4556bcd9475562d0badb6e46cb014604b7623371b8e",
-      "bytes": 31835
+      "sha256": "468c6a0030921f527d8a20bfbdc1368e0541f5047c54b267e360e84f602ad6af",
+      "bytes": 31969
     },
     {
       "unit": "03",

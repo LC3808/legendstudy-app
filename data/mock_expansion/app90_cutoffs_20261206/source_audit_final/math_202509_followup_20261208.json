@@ -1,0 +1,49 @@
+{
+  "status": "UNVERIFIED_SOURCE_CANDIDATE_NOT_PRODUCTION",
+  "exam_date": "2025-09-03",
+  "academic_year": 2026,
+  "source": "https://jwmath.tistory.com/666",
+  "author_publication_date": "2025-09-03",
+  "observed_at_kst": "2026-12-08",
+  "raw_thresholds_g1_to_g8": {
+    "확률과통계": [
+      86,
+      81,
+      71,
+      58,
+      43,
+      25,
+      17,
+      13
+    ],
+    "미적분": [
+      83,
+      78,
+      68,
+      54,
+      39,
+      21,
+      13,
+      10
+    ],
+    "기하": [
+      85,
+      80,
+      70,
+      57,
+      42,
+      23,
+      16,
+      12
+    ]
+  },
+  "limitations": [
+    "Published table does not establish upstream calculation provenance or revision vintage",
+    "The page labels these confirmed but raw-score thresholds are not KICE official boundaries; do not relabel as official",
+    "Independent lower-bound verification pending",
+    "EBS historical public page returned WAF block; no bypass attempted",
+    "Different data publisher/observation time must not be merged with prior EBS 20:00 partial curve"
+  ],
+  "secondary_upper4_only": "https://happystd.tistory.com/entry/2025년-9월-고3-대학수학능력시험-모의평가기하",
+  "production_changes": 0
+}

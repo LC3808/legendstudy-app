@@ -20,7 +20,7 @@ const badgeCategoryLabels = {
 // Presentation copy only; Catalog and grant thresholds are unchanged.
 String badgeConditionLabel(BadgeDefinition b, {bool detailed = false}) {
   if (b.id == 'start_first') {
-    return detailed ? '첫 공부를 1초 이상 완료하면 획득해요.' : '첫 공부 완료';
+    return detailed ? '첫 공부를 5분 이상 완료하면 획득해요.' : '첫 공부 완료';
   }
   if (b.id == 'start_hour' || b.category == BadgeCategory.total) {
     return '누적 ${b.value}시간';

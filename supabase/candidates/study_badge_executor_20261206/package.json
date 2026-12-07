@@ -1,7 +1,7 @@
 {
-  "status": "CANDIDATE_NOT_DEPLOYED",
+  "status": "PRODUCTION_INSTALLED_OFF_20261208",
   "install_off": true,
-  "policy_approved": false,
+  "policy_approved": true,
   "production_grants": 0,
   "sequence": [
     "00_preflight.sql",
@@ -21,9 +21,8 @@
   ],
   "schedule_candidate": "*/2 * * * *; batch10; timeout45s; maximum720 idle queries/day; no external request or AI",
   "owner_approval_required": [
-    "G policy/version activation",
-    "H installation",
-    "H interval and activation",
+    "G payout/version activation",
+    "H execution and notification activation",
     "historical award/backfill execution"
   ],
   "limitations": [
@@ -33,7 +32,7 @@
   ],
   "files": {
     "00_preflight.sql": "e0031c967883771b630904e2e72f0763cb8feadb3e98cd7f837f477efcb473df",
-    "01_install_off.sql": "e01717e33d97ae91812c366ded63feb8819ece23c1303cfaf2ef1ed9fc290a11",
+    "01_install_off.sql": "90ccb268d5d271df8d166b4085f299b4d369275b4abd960d79f041a73c342093",
     "02_verify.sql": "f68b646499fe96f3e6333645540232c40127541e550cbcd0b483a6deefd3a0a3",
     "03_enable_after_approval.sql": "f221ba2fe97debac7681fdb12852b99c8d619cee38927edbc3c97f470ececf5a",
     "04_disable_preserve.sql": "6eec8463547d7a0f6dc22783cbade4ec1ead7f289fedfd7f06e6176bc10449c8",
@@ -47,7 +46,7 @@
     "https://supabase.com/docs/guides/cron/quickstart",
     "https://github.com/citusdata/pg_cron"
   ],
-  "source_contract": "Existing G seven units unchanged; compare preflight definitions with reviewed G. H does not approve or rewrite P01–P18.",
+  "source_contract": "G final Owner-approved P01 5min policy installed OFF; H uses invoking cron owner (NULL username), no role or payout expansion.",
   "tests": {
     "scenario_count": 26,
     "modes": [
@@ -58,7 +57,7 @@
       "isolation-results-off.json",
       "isolation-results-on.json"
     ],
-    "production_runtime": "NOT_TESTED",
+    "production_runtime": "Installed OFF verified; active scheduler NOT_TESTED",
     "local_upstream_cron_sha": "5cedfa472ccc83567aa23ec645925ed8489a7797",
     "production_cron_version_observed": "1.6.4",
     "candidate_sql_changed_after_test": false,
@@ -73,7 +72,7 @@
     "prerequisites": "Local PostgreSQL17, compiled official pg_cron staging. Runner refuses to overwrite any existing host extension file and removes only its own temporary files in finally."
   },
   "known_limits": [
-    "Final policy approval/G activation SQL cannot be finalized until P01–P18 decisions; H does not choose a policy.",
+    "P01–P18 approved 2026-12-07; P04/P05 period achievement ledger gap must be resolved before production payout.",
     "Actual production role/cron owner must match preflight; pause if any unexpected grants or namespace/job/role collision.",
     "Dry-run pages use stable cutoff but separate source snapshots; late corrections need rerun before grants.",
     "Historical cumulative crossing timestamp unknown remains NULL.",
