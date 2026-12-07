@@ -1,3 +1,7 @@
+## 2026-12-07 — 배지·ACK 승인 단위 및 잔여 성적 QA
+
+배지24검수판/미확정정책·OFF설치/dry-run·실지급 분리, 삭제ACK독립전환범위 최종제출. 기존G/H16파일hash일치. Android영어19/20·한국사9/10경계와저장/재실행회차PASS, iPhone기존성적재실행Owner확인. Owner후속LAB카드통일35PASS,기존설계재탐색0. 운영배포/배지/ACK변경0. [실제검수·E18부분근거·잔여](task03-result-ux-20261111.md#2026-12-07--잔여-절대평가-및-저장복원-qa).
+
 ## 2026-12-07 — iPhone QA 후속 UI 수정
 
 과목 선택과 시험시간 동기화, root 결과 overlay→수능 LAB 이동 수정. Owner LAB순서/문구/논술CTA 간소화 반영. 변경범위50PASS·Analyze/양OS QA빌드PASS·iPhone시간/성적이동Owner확인, 운영데이터/배포0. [근거·검수 상태](task03-result-ux-20261111.md#2026-12-07--owner-iphone-qa-시간-설정성적-이동-및-lab-간소화).

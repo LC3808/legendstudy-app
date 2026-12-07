@@ -693,3 +693,28 @@ Android 고3 영어 2026년6월(2027학년도6월모의평가) Q1~10 정답·나
 
 
 수정본 검증 업데이트: 구현 `b6a3afb3`, iOS release build60.5초/Android release APK58.0초 PASS. 별도 QA 번들1.0.8(90)를 양 기기에 데이터 유지 업데이트했다. iPhone12ProMax 원격 설치·실행 성공 후 Owner가 “정상작동”으로 **통합사회 선택→탐구30분**, **기존 시험 결과→수능 LAB 성적 목록** 두 항목을 직접 확인했다(OWNER_CONFIRMED/PASS). 계정전환·운영앱 업데이트·배지 활성화 검증까지 확대하지 않는다. Android 기존20점 영어 결과와 소수 결과는 보존하며 수정 후 잔여 경계 검수는 별도 진행한다. 운영 앱 배포/스토어 제출0.
+
+
+### 2026-12-07 — 잔여 절대평가 및 저장·복원 QA
+
+APP90 QA 1.0.8(90), Android Galaxy S8 실제 검수. 이전 PASS(고1/고2 소수)를 반복하지 않고 고3 경계를 추가했다. 모든 신규 응시는 공부시간 합산 OFF. 검수 계정의 새 응시 성적만 정상 앱 제출로 저장했고 기존 성적/공부시간/이용권은 수정하지 않았다.
+
+| 시험 | 답안 (나머지 빈답) | 실제 결과 | 상태 |
+|---|---|---|---|
+| 2026년6월 시행 2027학년도6월모의평가 영어 | Q1~10 정답(기존 검수) |20/100·8등급 | 기존PASS 유지 |
+| 같은 영어 새회차 | Q1=2,Q2=1,Q3=3,Q4=5,Q5=3,Q6=1,Q7=1,Q8=4,Q11=4 |19/100·9등급,9정답36빈답 | PASS |
+| 같은 모의평가 한국사 | Q1=2,Q2=5,Q3=2,Q5=4 |10/50·7등급 | PASS |
+| 같은 한국사 새회차 | Q1=2,Q2=5,Q3=2,Q4=1 |9/50·8등급 | PASS |
+
+‘예상’ 접두사 없이 절대등급 표시. QA 앱 force-stop→재실행→수능LAB에서 **영어20점1회차/19점2회차, 한국사10점1회차/9점2회차**가 별도로 조회됨. 실제 서버저장/복원/재응시회차 PASS이며 단순UI이동 확인과 구분한다. [영어19](assets/student-activation-20261130/android-english19-20261207.png) · [한국사10](assets/student-activation-20261130/android-history10-20261207.png) · [한국사9](assets/student-activation-20261130/android-history9-20261207.png) · [재실행4결과](assets/student-activation-20261130/android-absolute-restored-20261207.png).
+
+iPhone: Owner에게 기존고1통합사회4.5/50·예상9등급의LAB표시 및 완전종료/재실행 복원을 요청했고, “앱 다시 실행해도 데이터는 남아 있음” 응답. 해당 기존성적 저장·복원 **OWNER_CONFIRMED/PASS**. 이번에iOS새답안 제출을 다시 실행한 것은 아니며, 고3절대경계/계정전환을 PASS로 확대하지 않는다.
+
+E18: [EBS 2025-09-03 원문](https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&postId=30004428752)에서2026학년도9월모평 선택별원점수1~3등급 확인: 확통85/81/71, 미적81/78/68, 기하84/80/70(당일20시 예상치). 기존닷컴자료의원점수'-'와구분하여 출처일시보존. 4~8등급 경계 미확보이므로 완성된C곡선으로 운영연결하지 않음. 다른연도 또는UNION사설시험 결과를 섞지 않는다. **914/932, E18 유지**, 자료부재가아닌부분근거확보3으로정리. D엄격모델 후보0, pooled후보3은historical publication vintage/실학생일치 검증미완료이므로운영D0유지.
+
+운영 버전 업데이트 호환성: 별도bundle+개발서명 QA의데이터유지 설치와 공식com.legendstudy.app의Store업데이트는 다르다. 후자는 **NOT_TESTED**이며 동일bundle/배포서명의최종후보 및실제기존설치본 업데이트 검수가 필요하다. 기존APP89·운영설치본보존. 현재출시후보1.0.8(90)는QA후보이며신규Store번호/제출확정아님.
+
+Owner 최신UI추가지시: 기존LAB수정CLOSED이후 논술·수능·내신 배너통일 요청을 좁은후속으로반영. 논술전용FilledButton제거, 세카드같은ListTile/최소104dp/좌측아이콘/우측chevron, 카드전체내부진입. 큰글씨는내용높이에맞춰확장하여잘리지않음. 기존웹안내유지·외부버튼없음. 관련LAB/논술진입35PASS(전체Flutter결과와구분), 정적분석/빌드/기기최신증거는후속기록.
+
+
+카드통일 최종검증: Analyze PASS, iOS QA build60.1초/Android47.7초 PASS, 양기기별도QA업데이트·실행성공. Android실제접근성bounds의세ListTile 높이 모두312px(3x=104dp), 큰논술버튼없음·공통화살표진입·웹안내유지 확인. [실제Android화면](assets/student-activation-20261130/android-lab-unified-20261207.png). iPhone최신카드외관Owner확인은NOT_TESTED이며, 그전버전의성적복원OwnerPASS와분리한다. 계정2 직접로그인을 요청했고 응답전계정전환QA는NOT_TESTED. 운영기존앱업데이트·E18전등급근거·배지활성화후검수는남은출시차단/승인사항이다.
