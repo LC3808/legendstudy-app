@@ -1,0 +1,35 @@
+begin;
+set local statement_timeout='30s';
+create temporary table signup_qa_result(result jsonb);
+do $$
+declare u uuid=gen_random_uuid();v uuid=gen_random_uuid();m jsonb;g uuid;g2 uuid;n bigint;bal bigint;
+begin
+ m=jsonb_build_array(jsonb_build_object('version','qa1207','marker',encode(sha256(u::text::bytea),'hex')));
+ insert into auth.users(id,email,email_confirmed_at,created_at,updated_at) values(u,'signup2-qa-'||u||'@example.invalid',now(),now(),now()),(v,'signup2-qa-'||v||'@example.invalid',now(),now(),now());
+ insert into public.profiles(id) values(u),(v);
+ perform set_config('role','account_lifecycle_worker',true);
+ perform public.account_benefit_claim(u,m);
+ perform public.account_benefit_claim(u,m);
+ perform set_config('role','postgres',true);
+ select grant_id into g from account_private.benefit_delivery where subject_id=u;
+ select sum(t.balance_delta),count(*) into bal,n from public.credit_transactions t join public.credit_accounts a on a.id=t.account_id where a.user_id=u;
+ if bal<>2 or n<>1 or g is null then raise exception 'NEW_TWO_OR_DUPLICATE_FAILED';end if;
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ perform set_config('role','authenticated',true);
+ g2=public.essay_claim_signup_credit();
+ perform set_config('request.jwt.claim.sub','',true);
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ if public.essay_claim_signup_credit() is distinct from g2 then raise exception 'RELOGIN_GRANT_CHANGED';end if;
+ perform set_config('role','postgres',true);
+ if g2 is distinct from g then raise exception 'SELF_CLAIM_CHANGED';end if;
+ perform set_config('request.jwt.claim.sub','',true);
+ perform set_config('role','account_lifecycle_worker',true);
+ perform public.account_benefit_claim(v,m);
+ perform set_config('role','postgres',true);
+ if exists(select 1 from public.credit_accounts where user_id=v) then raise exception 'REJOIN_DOUBLE_GRANT';end if;
+ select sum(t.balance_delta),count(*) into bal,n from public.credit_transactions t join public.credit_accounts a on a.id=t.account_id where a.user_id=u;
+ if bal<>2 or n<>1 then raise exception 'RELOGIN_DUPLICATE';end if;
+ insert into signup_qa_result values(jsonb_build_object('new_signup_quantity',bal,'ledger_rows',n,'repeated_worker_claim','PASS','authenticated_self_claim','PASS','session_identity_reset_claim','PASS','same_marker_second_subject','PASS','environment','production functions with transaction-local roles; synthetic users; ROLLBACK; not UI login'));
+end$$;
+select result from signup_qa_result;
+rollback;

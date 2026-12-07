@@ -1,6 +1,6 @@
 # 신규 무료 첨삭권 2개 정책 — 2026-11-25
 
-상태: 구현·격리 검증 DONE, 운영 DB/WEB 전환 PARTIAL(Owner DB 적용 승인 대기), APP 스토어 업데이트 NOT TESTED. 운영에서 현재 지급되는 수량은 아직3개다. 기존 회원·원장 변경0, 실결제/환불0. 이 문서는 [기존 G1 계약](essay-lab-server-transactions.md)과 [베타 안내](essay-beta-credit-design-20261027.md)의 신규 지급 수량만 후속 변경한다.
+현재: 2026-12-07 무료2 운영 DB 적용 DONE. WEB은3개 안내가 남아 PARTIAL, 실제 가입 UI/스토어 업데이트 NOT_TESTED. 아래11/25 결과는 당시 이력이며 최신 운영 결과는 마지막 절을 따른다. 기존 회원·원장 변경0, 실결제/환불0. 이 문서는 [기존 G1 계약](essay-lab-server-transactions.md)과 [베타 안내](essay-beta-credit-design-20261027.md)의 신규 지급 수량만 후속 변경한다.
 
 ## Owner 결정과 단일 기준
 
@@ -55,3 +55,15 @@ DB 적용 후 WEB 요금/약관 안내와 기존 공지 기능으로 신규 지�
 AGENTS §4와 이번 Owner 지시에 따라 **DB 적용 승인 및 Owner 실행이 남았다**. 승인 전 운영 DB 변경 금지. SQL 성공 확인 후 WEB을 배포해 지급3/안내2 불일치를 방지한다. WEB 운영 배포·브라우저 확인은 따라서 아직 수행하지 않았다. APP은 다음 별도 스토어 업데이트에 포함한다.
 
 rollback은 미래 지급만3으로 복구하고 기존2/3 이력을 보존한다. 예전 함수 전체를 복원하면 이미2개 받은 계정의 재호출 충돌이 생기므로 호환 wrapper를 유지한다. 실제 원복도 Owner 결정 후 수행한다. 신규 정상 가입이 조사 이후 발생하면 과거 전체 건수를 강제로 복구하지 않는다.
+
+## 2026-12-07 — Owner 승인 후 무료2 운영 적용
+
+**운영 DB DONE / WEB 표시 불일치 PARTIAL / 실제 가입·재로그인 UI NOT_TESTED.** Owner가 신규 가입 무료2 변경의 직접 운영 적용·검증을 승인했다. 기존 `fee6af5237`의 install/Migration 원문을 SHA256 `8b94bb4cfa0a4669e2e47ec068e870eef1d65099c13f048e7bd43f52ec8cdda2` 그대로 재사용했다. 사전 함수6개 body/owner/ACL 검사가 통과했고 당시 signup 1,073건 모두3개, helper 미설치였다. 동일 승인 재요청 없이 단일 transaction 적용; 사후 확인 **2026-12-07 20:47:44 KST**. `20261125125051_signup_credit_two` 이력 등록 확인(설치 SQL 재실행0).
+
+변경: private `credit_signup_grant(uuid,text)` 신규2 및 기존3 진입점 연결. 원 grant 반환·소진 후 재지급 방지·`essay_signup_3_v1` 재가입 방지 namespace 보존. RPC ACL/owner/security/search_path 및 임시 권한 원복 검사 PASS; helper anon/authenticated/service_role 직접 실행 차단.
+
+보존: credit_accounts1,075 / grants1,088 / transactions1,211 / payment_events50 / payment_orders23 / payment_operations13 — 적용 전·후·검수 롤백 후 전체행 해시 동일. 기존 회원 잔액/무료지급/원장/결제 UPDATE·DELETE 없음. 운영의 합성 신규2계정을 단일 트랜잭션에서 기존 lifecycle 역할로 호출해 신규2개·원장1건, 중복 worker claim, authenticated 본인 claim, 인증주체 해제·재설정 후 claim, 같은 marker 다른계정 재가입0건 확인. **모든 검수 쓰기 ROLLBACK, auth 검수잔존0**. 이는 실제 운영 함수/권한 검증이며 이메일가입·실제 JWT 재로그인/UI E2E로 확대하지 않는다.
+
+[운영 검증 영수증](../supabase/candidates/signup_credit_two_20261125/production-applied-20261207.json) · [롤백 전용 검수 SQL](../supabase/candidates/signup_credit_two_20261125/production-runtime-rollback-20261207.sql). 기존 미래 지급3 원복 SQL 준비, 실행0. 실제 기존 사용자 대상으로 지급 호출하지 않음.
+
+**표시 잔여:** 운영 공개 `https://lab.legendstudy.com/pricing` HTML에는 여전히 **신규 가입3 이용권 무료**. 따라서 WEB·DB 일치 FAIL. APP 후보는2개 안내와 실제 지급이 일치하지만 출시88의 고정3 문구는 기존 바이너리이며 신규 출시까지 남는다. 이번 DB 승인으로 WEB/APP 배포·배지/삭제ACK 전환은 실행하지 않았다. 다음 작업은 기존 WEB 무료2 준비본의 정책 문구 반영 및 공개 응답 재검증; 신규 개발/정책 재승인 문제와 구분한다.

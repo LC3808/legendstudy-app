@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 채점 데이터 연결 DONE, 등급/출시 잔여.** [최종 운영 증거](task03-result-ux-20261111.md#전-학년-정답배점-연결-최종-대조--12월6일-승인-후속): 45시험932/932단위 채점연결(기존192+신규740·18880문항). 신규 고1 72/고2 194/고3 474,A165/C560/E15. E15는 원점수만 제공,등급준비중. 격리11668·운영ROLLBACK2960·Flutter89·Analyze PASS,기존성적31/답안925/snapshot1·키443/권한 보존. 소수23키는 QA flag OFF로 별도출시대기. 실제기존API 고1 58/고2 185/고3 680형 조회;932단위와 형수 구분. A iPhone재실행 OWNER_CONFIRMED,확대후기기 NOT_TESTED. 배지G51/H26정책대기·무료2↔DB3·대학심볼/essay_growthHOLD·APP89보존. 배지·ACK·앱배포0. 12/7 전체등급 A181/C733/E18(기존3추가),Flutter2776/9SKIP·Analyze PASS. 소수QA iOS설치완료/기기흐름대기. 다음:E18·통합출시검증.
+**PARTIAL — 채점 데이터 연결 DONE, 등급/출시 잔여.** [최종 운영 증거](task03-result-ux-20261111.md#전-학년-정답배점-연결-최종-대조--12월6일-승인-후속): 45시험932/932단위 채점연결(기존192+신규740·18880문항). 신규 고1 72/고2 194/고3 474,A165/C560/E15. E15는 원점수만 제공,등급준비중. 격리11668·운영ROLLBACK2960·Flutter89·Analyze PASS,기존성적31/답안925/snapshot1·키443/권한 보존. 소수23키는 QA flag OFF로 별도출시대기. 실제기존API 고1 58/고2 185/고3 680형 조회;932단위와 형수 구분. A iPhone재실행 OWNER_CONFIRMED,확대후기기 NOT_TESTED. 배지G51/H26정책대기·무료2 DB DONE·WEB3불일치·대학심볼/essay_growthHOLD·APP89보존. 배지·ACK·앱배포0. 12/7 전체등급 A181/C733/E18(기존3추가),Flutter2776/9SKIP·Analyze PASS. 소수QA iOS설치완료/기기흐름대기. 다음:E18·통합출시검증.
 
 ## 2026-12-02 학생 활성화 제품 검수
 
@@ -29,13 +29,13 @@
 
 **iOS/Android 1.0.6, Build88 RELEASED.** iOS11/18,Android11/17 출시. 출시 소스 `08345b69b1d71c9038be50767bd849a7354d2b8e`. 최종 포함 기능·제외·QA 한계의 단일 참조는 [88 릴리스 기록](pdf-white-screen-hotfix-20261117.md)이다. PDF/학습/기존 학교TOP10/MY 개선을 재개발 대상으로 등록하지 않는다.
 
-[1.0.7+89](app-release-89-preparation-20261125.md)는 출시88을 포함한 `76cc4050` 후보로 D-Day 및 무료2 안내가 BUILT/UNRELEASED다. 양OS 빌드·자동검증 완료와 실기기88→89 업데이트·스토어 출시를 구분한다. 업로드·제출은 아직0이며 승인 필요. 무료2 DB 미적용 상태에서 정책 적용 완료로 안내하지 않는다.
+[1.0.7+89](app-release-89-preparation-20261125.md)는 출시88을 포함한 `76cc4050` 후보로 D-Day 및 무료2 안내가 BUILT/UNRELEASED다. 양OS 빌드·자동검증 완료와 실기기88→89 업데이트·스토어 출시를 구분한다. 업로드·제출은 아직0이며 승인 필요. 무료2 DB는12/7 적용완료, WEB3 안내가 남아 전체표시일치는 PARTIAL.
 
 ## 운영 상태와 DB
 
 - WEB: 동일 소스 `513e641f`/Pages `6ac93a1b` Secret 저장 후 재배포, 기존 품질V1 및 정적3207경로 보존. [배포·검증](quality-console-v1-20261125.md). 후속 문서 HEAD를 배포 소스와 혼동하지 않는다.
 - Essay Worker: `29f4f6cc-433f-4e8e-8da4-9ca5710f2e71`,11/22 배포·11/25 확인. 관리자 복구/정확 인용 보정 운영, 부분 재생성·신규 상한은 비활성. [런타임](admin-recovery-runtime-fix-20261122.md).
-- DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은 승인 대기. 모든 migration이 적용됐다는 뜻은 아니다.
+- DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은12/7 APPLIED. WEB3 안내잔여. 모든 migration이 적용됐다는 뜻은 아니다.
 - 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
 
 ## 진행·미완료·승인·다음 작업
@@ -43,7 +43,7 @@
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
 3. APP89 실기기 업데이트·PDF/로그인/학습/수동 및 자동 D-Day 회귀. 스토어 제출 별도 승인.
-4. 무료2 신규 지급 정책은 [준비된 SQL/검증/원복](signup-credit-policy-two-20261125.md) Owner 승인·적용 후 확인. 기존 지급분/원장 보존.
+4. 무료2 신규 지급 정책은 [준비된 SQL/검증/원복](signup-credit-policy-two-20261125.md) 12/7 적용·보존검증 DONE, WEB3 안내후속.
 5. [품질V1](quality-console-v1-20261125.md) PARTIAL:70요청118문항 대조,내용20요청38문항 검토. Q15 개별 저장·Owner 집계·나머지 내용/Claude 검토 미완료. 새 DB는 exact SQL 준비 후 별도 승인.
 6. 아주·인하 자료의 부족 범위와 [통합 후속](integrated-followup-20261125.md) QA. 배지·OCR·수리 확장·Evidence ID는 구현/설계/활성화를 각각 구분한다.
 
@@ -85,7 +85,7 @@
   },
   "unreleased": [
     "자동 입시 D-Day APP",
-    "무료2 안내 APP/운영 DB 정책 승인 대기"
+    "무료2 DB 적용완료; WEB3 안내잔여"
   ],
   "web": {
     "source": "513e641fe3bec9f33906ca37a5e828f64702ac09",
@@ -98,7 +98,7 @@
     "finance_version": "d14a757e-5b46-448c-8b66-325d181c2a9f",
     "evidence": "project-cross-review-20261125.md"
   },
-  "db": "D-Day/관리자 복구 APPLIED; 무료2 APPROVAL_PENDING; 전체 migration 전수 인증 아님",
+  "db": "D-Day/관리자 복구 APPLIED; 무료2 APPLIED; WEB 문구 PARTIAL; 전체 migration 전수 인증 아님",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
   "development": {
@@ -116,7 +116,7 @@
   ],
   "approval": [
     "q1 실제 복구",
-    "무료2 운영DB",
+    "무료2 WEB 문구",
     "스토어 제출",
     "부분 재생성/상한 활성화",
     "Q15 DB/Owner 역할 계약",
@@ -128,7 +128,7 @@
     "Registry 재발 방지 및 영향 분석 후속 검토(운영 적용 별도 승인)",
     "q1 승인 후 직전 조건 재확인",
     "APP89 실기기 회귀",
-    "무료2 DB 승인 패키지 검토"
+    "무료2 WEB 표시 정합성 후속"
   ]
 }
 ```
