@@ -1,0 +1,257 @@
+{
+  "read_only": true,
+  "status": {
+    "ack_gate": null,
+    "ack_v2": null,
+    "at": "2026-12-07T13:26:06.674958+00:00",
+    "badge_ack": null,
+    "badge_rpc": null,
+    "badge_schema": null,
+    "cron": [
+      {
+        "active": true,
+        "id": 1,
+        "name": "legendstudy_feedback_notification_worker",
+        "schedule": "* * * * *"
+      },
+      {
+        "active": true,
+        "id": 2,
+        "name": "legendstudy_account_deletion_dispatch_worker",
+        "schedule": "* * * * *"
+      }
+    ],
+    "executor": null,
+    "functions": [
+      {
+        "anon": false,
+        "args": "p_batch_size integer",
+        "authenticated": false,
+        "hash": "b12abc2cf039748945c1d0a5ff3a9d54",
+        "name": "claim_support_notifications"
+      },
+      {
+        "anon": false,
+        "args": "p_id uuid, p_token uuid, p_error text",
+        "authenticated": false,
+        "hash": "d07fce4621dbf7d6824b0a1ee66a2134",
+        "name": "finish_support_notification"
+      },
+      {
+        "anon": false,
+        "args": "",
+        "authenticated": false,
+        "hash": "a0926d790cfe7d01a435758ed8934d02",
+        "name": "enqueue_feedback_notification"
+      },
+      {
+        "anon": false,
+        "args": "p_limit integer",
+        "authenticated": false,
+        "hash": "ec59befb802d9fff30caee85ab73d3c1",
+        "name": "account_deletion_notifications"
+      },
+      {
+        "anon": false,
+        "args": "p_id uuid",
+        "authenticated": false,
+        "hash": "1ad4b8b75e09962770107b96c62871a8",
+        "name": "account_deletion_notification_ack"
+      },
+      {
+        "anon": false,
+        "args": "p_notification_id uuid, p_claim_token uuid, p_error_code text, p_retryable boolean",
+        "authenticated": false,
+        "hash": "d13e10d1d271ad1206196402df62b12f",
+        "name": "fail_feedback_notification"
+      },
+      {
+        "anon": false,
+        "args": "p_lease_seconds integer",
+        "authenticated": false,
+        "hash": "9f5ac41de26e35a69a17d2ddb524c77d",
+        "name": "reclaim_feedback_notification_leases"
+      },
+      {
+        "anon": false,
+        "args": "p_batch_size integer",
+        "authenticated": false,
+        "hash": "00d541b6dcb6df0aecbdeb3f62d91d15",
+        "name": "claim_feedback_notifications"
+      },
+      {
+        "anon": false,
+        "args": "p_notification_id uuid, p_claim_token uuid",
+        "authenticated": false,
+        "hash": "ed3f8c663f46d9dcd15b832eec9e0348",
+        "name": "complete_feedback_notification"
+      },
+      {
+        "anon": false,
+        "args": "p_notice_id uuid, p_channel text, p_updated_at timestamp with time zone",
+        "authenticated": true,
+        "hash": "4bb102835bbf578ddc0308a7f59a4e93",
+        "name": "notice_mark_read"
+      },
+      {
+        "anon": false,
+        "args": "p_offset integer",
+        "authenticated": true,
+        "hash": "2afbca7bb3c8d8761ee3fb4dbb890651",
+        "name": "notice_admin_list"
+      },
+      {
+        "anon": false,
+        "args": "p jsonb",
+        "authenticated": true,
+        "hash": "d28fcae4ef35b592fea0f2da73ca2c32",
+        "name": "notice_admin_save"
+      },
+      {
+        "anon": true,
+        "args": "p_channel text, p_offset integer, p_limit integer",
+        "authenticated": true,
+        "hash": "b8227d9bfef505c825f04a5148edf839",
+        "name": "notice_list"
+      },
+      {
+        "anon": true,
+        "args": "p_notice_id uuid, p_channel text",
+        "authenticated": true,
+        "hash": "105f597e799770bd006dfce97bec425f",
+        "name": "notice_detail"
+      },
+      {
+        "anon": true,
+        "args": "object_name text",
+        "authenticated": true,
+        "hash": "85b008c374c38de0f17339135091df5e",
+        "name": "notice_media_read"
+      },
+      {
+        "anon": false,
+        "args": "p_campaign uuid",
+        "authenticated": true,
+        "hash": "ac8338cd5db69a6bba393ccb455c2cc5",
+        "name": "essay_beta_notice_ack"
+      },
+      {
+        "anon": true,
+        "args": "",
+        "authenticated": true,
+        "hash": "791d004f8326b7590966d44f8229dbfc",
+        "name": "notice_media_admin"
+      },
+      {
+        "anon": false,
+        "args": "p jsonb",
+        "authenticated": true,
+        "hash": "4d16210a58e09ef8c33dec2781bf551f",
+        "name": "notice_admin_save_rich"
+      },
+      {
+        "anon": false,
+        "args": "",
+        "authenticated": true,
+        "hash": "d14ff59477d221cc09f4d13d5cefa137",
+        "name": "notice_editor_capability"
+      },
+      {
+        "anon": false,
+        "args": "p_id uuid",
+        "authenticated": true,
+        "hash": "730ac5d60dda957bcbac503368a43f37",
+        "name": "user_notification_mark_read"
+      },
+      {
+        "anon": false,
+        "args": "",
+        "authenticated": true,
+        "hash": "79e1d1618d054ca7781974d68669d345",
+        "name": "user_notifications_mark_all_read"
+      },
+      {
+        "anon": false,
+        "args": "",
+        "authenticated": true,
+        "hash": "8178424a41dc59cc6e34d269e2997cd3",
+        "name": "user_notifications_unread_count"
+      },
+      {
+        "anon": false,
+        "args": "p_batch_size integer",
+        "authenticated": false,
+        "hash": "f113f16e5526f9d83e29f095164d35b4",
+        "name": "claim_inquiry_notifications"
+      },
+      {
+        "anon": false,
+        "args": "p_notification uuid, p_token uuid, p_ok boolean, p_error text",
+        "authenticated": false,
+        "hash": "70cc62ee5f48f3850e112d8a4e959bd0",
+        "name": "complete_inquiry_notification"
+      },
+      {
+        "anon": false,
+        "args": "p_limit integer, p_offset integer, p_unread_only boolean",
+        "authenticated": true,
+        "hash": "2c29a2a9487cbd0cd0af82010498c0ff",
+        "name": "user_notifications_list"
+      }
+    ],
+    "notification_rls": true,
+    "pending": [
+      {
+        "n": 2,
+        "notification_pending": false,
+        "state": "DELETION_PENDING"
+      },
+      {
+        "n": 10,
+        "notification_pending": true,
+        "state": "ERASED"
+      }
+    ],
+    "study_records": 124,
+    "study_users": 47
+  },
+  "contracts": {
+    "ack_hash": "1ad4b8b75e09962770107b96c62871a8",
+    "consumer_definitions": [
+      "CREATE OR REPLACE FUNCTION public.user_notification_mark_read(p_id uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid = auth.uid(); touched integer;\nbegin\n    if u is null then raise sqlstate 'PT401' using message='UNAUTHENTICATED'; end if;\n    if not account_private.allowed(u) then raise sqlstate 'PT403' using message='ACCOUNT_UNAVAILABLE'; end if;\n    if p_id is null then raise sqlstate 'PT422' using message='INVALID_NOTIFICATION'; end if;\n    update public.user_notifications\n       set read_at = coalesce(read_at, clock_timestamp())\n     where id = p_id and user_id = u;\n    get diagnostics touched = row_count;\n    return touched = 1;\nend$function$\n",
+      "CREATE OR REPLACE FUNCTION public.user_notifications_list(p_limit integer DEFAULT 20, p_offset integer DEFAULT 0, p_unread_only boolean DEFAULT false)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n    u uuid = auth.uid();\n    bounded integer := least(greatest(coalesce(p_limit, 20), 1), 50);\n    skipped integer := least(greatest(coalesce(p_offset, 0), 0), 5000);\n    items jsonb;\n    unread integer;\nbegin\n    if u is null then raise sqlstate 'PT401' using message='UNAUTHENTICATED'; end if;\n    if not account_private.allowed(u) then raise sqlstate 'PT403' using message='ACCOUNT_UNAVAILABLE'; end if;\n    select coalesce(jsonb_agg(row_to_json(x)::jsonb order by x.created_at desc, x.id desc), '[]'::jsonb)\n      into items\n      from (\n        select n.id, n.type, n.title, n.body, n.target_type, n.target_id,\n               n.created_at, n.read_at, (n.read_at is not null) as is_read\n          from public.user_notifications n\n         where n.user_id = u\n           and (not coalesce(p_unread_only, false) or n.read_at is null)\n         order by n.created_at desc, n.id desc\n         limit bounded offset skipped\n      ) x;\n    select count(*)::integer into unread\n      from public.user_notifications where user_id = u and read_at is null;\n    return jsonb_build_object(\n        'dto_version', 'notification-v1',\n        'as_of', clock_timestamp(),\n        'limit', bounded,\n        'offset', skipped,\n        'unread', unread,\n        'items', items\n    );\nend$function$\n",
+      "CREATE OR REPLACE FUNCTION public.user_notifications_mark_all_read()\n RETURNS integer\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid = auth.uid(); touched integer;\nbegin\n    if u is null then raise sqlstate 'PT401' using message='UNAUTHENTICATED'; end if;\n    if not account_private.allowed(u) then raise sqlstate 'PT403' using message='ACCOUNT_UNAVAILABLE'; end if;\n    update public.user_notifications\n       set read_at = clock_timestamp()\n     where user_id = u and read_at is null;\n    get diagnostics touched = row_count;\n    return touched;\nend$function$\n",
+      "CREATE OR REPLACE FUNCTION public.user_notifications_unread_count()\n RETURNS integer\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid = auth.uid(); n integer;\nbegin\n    if u is null then raise sqlstate 'PT401' using message='UNAUTHENTICATED'; end if;\n    if not account_private.allowed(u) then raise sqlstate 'PT403' using message='ACCOUNT_UNAVAILABLE'; end if;\n    select count(*)::integer into n\n      from public.user_notifications where user_id = u and read_at is null;\n    return n;\nend$function$\n"
+    ],
+    "guard_hash": "ec2b8f8ffcb86b30a001265563b0d16d",
+    "notification_constraint": [
+      "CHECK (((char_length(body) >= 1) AND (char_length(body) <= 400)))",
+      "UNIQUE (user_id, dedupe_key)",
+      "CHECK (((char_length(dedupe_key) >= 1) AND (char_length(dedupe_key) <= 200)))",
+      "PRIMARY KEY (id)",
+      "CHECK (((read_at IS NULL) OR (read_at >= created_at)))",
+      "CHECK (((target_id IS NULL) OR (target_type IS NOT NULL)))",
+      "CHECK (((target_type IS NULL) OR (target_type = ANY (ARRAY['inquiry'::text, 'essay_evaluation'::text, 'math_evaluation'::text, 'payment_order'::text, 'credit_history'::text, 'essay_lab'::text]))))",
+      "CHECK (((char_length(title) >= 1) AND (char_length(title) <= 120)))",
+      "CHECK ((type = ANY (ARRAY['inquiry_reply'::text, 'essay_evaluation_complete'::text, 'math_evaluation_complete'::text, 'payment_complete'::text, 'credit_grant'::text, 'low_credit_notification'::text, 'credit_expiry'::text, 'payment_refund'::text, 'account_notice'::text, 'admission_schedule'::text, 'dday'::text, 'service_notice'::text])))",
+      "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    ],
+    "queued": 0,
+    "recent_dispatch": [
+      {
+        "n": 15,
+        "status": "succeeded"
+      }
+    ]
+  },
+  "device": {
+    "name": "iPhone12ProMax",
+    "bundle": "com.legendstudy.app.app90qa",
+    "version": "1.0.8",
+    "build": "90"
+  },
+  "android_connected": false,
+  "dry_run": "NOT_RUN: G not installed; no independent engine",
+  "award_count": "NOT_COMPUTED",
+  "render": "actual Flutter synthetic fixture; 1 PASS"
+}
