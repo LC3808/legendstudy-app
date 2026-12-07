@@ -674,3 +674,22 @@ Owner 직접 로그인 후 22:41–22:52 KST 실제 UI 검증:
 검수 계정의 성적2건은 사용자 승인된 정상 앱 제출로 생성했다. 임의 삭제하지 않았다. DB schema/정책·잔액·배지 지급·ACK전환·운영배포 변경0. 실제 UI 저장·복원 검증이며 DB 관리자 SELECT를 이번 검증에 추가하지 않았다.
 
 증거: [고1 결과](assets/student-activation-20261130/android-g1-result-20261207.png), [고2 결과](assets/student-activation-20261130/android-g2-result-20261207.png), [재실행 후 두 성적](assets/student-activation-20261130/android-restored-20261207.png), [공지 직접노출](assets/student-activation-20261130/android-notifications-20261207.png), [개인 알림0건](assets/student-activation-20261130/android-notifications-empty-20261207.png).
+
+
+### 2026-12-07 — Owner iPhone QA: 시간 설정·성적 이동 및 LAB 간소화
+
+Owner가 고1 통합사회 선택 후 시간 preset이 국어로 남는 문제와 결과 화면의 성적 기록 버튼 무반응을 보고했다. 기존 Android 소수 채점/저장/재실행 PASS를 취소하지 않으며, 이번 UI 오류를 별도 회귀 범위로 관리한다.
+
+- 원인/수정: `choosePaper`는 채점 데이터·제목만 바꾸고 시간 preset을 갱신하지 않았다. 기존 Registry 과목 group으로 국어80/수학100/영어70/한국사30/탐구30분을 선택하며, FormField도 갱신한다. 통합사회·통합과학은 기존 탐구 preset 사용. 과목명으로 등급 정책을 결정하지 않는다.
+- 결과 화면은 root Navigator에 올려졌는데 버튼은 뒤쪽 LAB branch에 push했다. root 결과 overlay를 닫은 뒤 `/lab/scores`로 이동한다. 저장/재제출 로직은 변경하지 않는다.
+- Owner UX: LAB 순서 논술 → 수능 → 내신. 수능의 이용 가능 뱃지 제거, 내신 준비 중 유지. 논술 시작 CTA 글자·여백 축소(48dp 터치 유지), 웹 버튼 제거, “논술 LAB은 웹페이지에서 보면 더 편해요.” 안내.
+- 실제 자동 테스트: LAB/UI31, 과목별 실제시간·root overlay 이동3, 성적 조회/격리16 = 50 PASS. Analyze PASS. 전체 Flutter 검증으로 확대하지 않는다.
+- 운영 DB·등급 정책·기존 성적·사용자 기록·배지/삭제ACK·스토어 변경 없음. 데이터 계층 변경이 없는 UI/탐색 수정이다.
+- 별도 QA `com.legendstudy.app.app90qa` 1.0.8(90) 수정 빌드/설치와 Owner 재확인은 아래 최신 증거를 따른다. 운영 앱 및 APP89 산출물을 보존한다.
+
+이번 잔여 QA의 근거 확인: 2026년6월 고1 통합사회 원본 `legendstudy.com/1707` 등급표의 8등급 하한9.5, 고2 통합과학 `legendstudy.com/1709` 하한6.5. 원점수·표준점수의 9등급 구간을 직접 확인했다. 기존 4.5/50 및5/50은 C 예상9등급과 일치하며 절대평가로 바꾸지 않는다. 2025년9월 고3 수학 `legendstudy.com/1686` 원본은 표준점수만 있고 확통/미적/기하 원점수 칸이 '-'이다. 표준점수를 원점수로 대입하지 않는다. E18 해결 완료로 집계하지 않는다.
+
+Android 고3 영어 2026년6월(2027학년도6월모의평가) Q1~10 정답·나머지빈답으로20/100·8등급을 실기기 확인했다. 공부시간합산OFF. 19점 경계/한국사/계정전환/운영앱 업데이트 보존은 아직 해당 실기기 PASS가 아니다. iOS Owner의 시간/이동 오류 보고는 채점·복원 전수 PASS를 의미하지 않는다.
+
+
+수정본 검증 업데이트: 구현 `b6a3afb3`, iOS release build60.5초/Android release APK58.0초 PASS. 별도 QA 번들1.0.8(90)를 양 기기에 데이터 유지 업데이트했다. iPhone12ProMax 원격 설치·실행 성공 후 Owner가 “정상작동”으로 **통합사회 선택→탐구30분**, **기존 시험 결과→수능 LAB 성적 목록** 두 항목을 직접 확인했다(OWNER_CONFIRMED/PASS). 계정전환·운영앱 업데이트·배지 활성화 검증까지 확대하지 않는다. Android 기존20점 영어 결과와 소수 결과는 보존하며 수정 후 잔여 경계 검수는 별도 진행한다. 운영 앱 배포/스토어 제출0.

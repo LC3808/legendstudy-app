@@ -1,3 +1,7 @@
+## 2026-12-07 — iPhone QA 후속 UI 수정
+
+과목 선택과 시험시간 동기화, root 결과 overlay→수능 LAB 이동 수정. Owner LAB순서/문구/논술CTA 간소화 반영. 변경범위50PASS·Analyze/양OS QA빌드PASS·iPhone시간/성적이동Owner확인, 운영데이터/배포0. [근거·검수 상태](task03-result-ux-20261111.md#2026-12-07--owner-iphone-qa-시간-설정성적-이동-및-lab-간소화).
+
 ## 2026-12-06 — 승인된 성적 DB A 운영 적용
 
 19:45:42 KST Migration20261206104542. 2테이블/조회RPC2/357기존참조·captureON. 기존347함수·권한/RLS·성적30/답안보존,authenticated 계약10PASS(테스트rollback). iPhone동일계정 재실행까지 Owner확인. 고1/2 Registry는존재하나 채점공개0,후보20/31과목 운영미적용 확인. B/C/D·과거소급·배지·ACK·배포0. [검증·원복·다음일](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용).
