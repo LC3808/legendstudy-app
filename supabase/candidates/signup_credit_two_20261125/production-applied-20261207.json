@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-07",
+  "project": "stlhijzpjfgwwdgunlsd",
+  "source_commit": "fee6af5237dfcf5a8ff05aceea6ed69feaeb4f9c",
+  "migration": "20261125125051_signup_credit_two",
+  "sql_sha256": "8b94bb4cfa0a4669e2e47ec068e870eef1d65099c13f048e7bd43f52ec8cdda2",
+  "precheck": "PASS",
+  "postcheck": "PASS",
+  "before": [
+    {
+      "digest": "204ad0a03f597c8fe0e89d32eb32632d",
+      "n": 1075,
+      "name": "credit_accounts"
+    },
+    {
+      "digest": "e613770890a670d00f0a9f0285fe937b",
+      "n": 1088,
+      "name": "credit_grants"
+    },
+    {
+      "digest": "ae593f2c0d87a6ce08490a3fa644b830",
+      "n": 1211,
+      "name": "credit_transactions"
+    },
+    {
+      "digest": "b8b0316dd2291de1b1242733191503ea",
+      "n": 50,
+      "name": "payment_events"
+    },
+    {
+      "digest": "fc0a359d282b92dc810dd76560ba8a63",
+      "n": 23,
+      "name": "payment_orders"
+    },
+    {
+      "digest": "8ce41ef299b5e095570be4cfb8be6d52",
+      "n": 13,
+      "name": "payment_operations"
+    }
+  ],
+  "after": [
+    {
+      "digest": "204ad0a03f597c8fe0e89d32eb32632d",
+      "n": 1075,
+      "name": "credit_accounts"
+    },
+    {
+      "digest": "e613770890a670d00f0a9f0285fe937b",
+      "n": 1088,
+      "name": "credit_grants"
+    },
+    {
+      "digest": "ae593f2c0d87a6ce08490a3fa644b830",
+      "n": 1211,
+      "name": "credit_transactions"
+    },
+    {
+      "digest": "b8b0316dd2291de1b1242733191503ea",
+      "n": 50,
+      "name": "payment_events"
+    },
+    {
+      "digest": "fc0a359d282b92dc810dd76560ba8a63",
+      "n": 23,
+      "name": "payment_orders"
+    },
+    {
+      "digest": "8ce41ef299b5e095570be4cfb8be6d52",
+      "n": 13,
+      "name": "payment_operations"
+    }
+  ],
+  "runtime": {
+    "authenticated_self_claim": "PASS",
+    "environment": "production functions with transaction-local roles; synthetic users; ROLLBACK; not UI login",
+    "ledger_rows": 1,
+    "new_signup_quantity": 2,
+    "repeated_worker_claim": "PASS",
+    "same_marker_second_subject": "PASS",
+    "session_identity_reset_claim": "PASS"
+  },
+  "final": {
+    "functions": [
+      {
+        "acl": [
+          "essay_executor=X/essay_executor",
+          "authenticated=X/essay_executor"
+        ],
+        "md5": "7e8dca6a76c7d6793fb913a43172dc3b",
+        "signature": "essay_claim_signup_credit()"
+      },
+      {
+        "acl": [
+          "essay_executor=X/essay_executor"
+        ],
+        "md5": "421c24cf9c69482afa24456af923dc77",
+        "signature": "essay_private.credit_profile_signup()"
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "account_lifecycle_worker=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "md5": "56ef0a7923ee941d7c33c9e5c8b8e0c5",
+        "signature": "account_benefit_claim(uuid,jsonb)"
+      },
+      {
+        "acl": [
+          "essay_executor=X/essay_executor",
+          "postgres=X/essay_executor"
+        ],
+        "md5": "222f131fb23194aaabae451f16d8f9cb",
+        "signature": "essay_private.credit_signup_grant(uuid,text)"
+      }
+    ],
+    "migration": {
+      "name": "signup_credit_two",
+      "version": "20261125125051"
+    },
+    "private_helper_hidden": true,
+    "test_users_remaining": 0,
+    "two_active": true,
+    "verified_at_kst": "2026-12-07T20:47:44.815665"
+  },
+  "web_public_pricing": "MISMATCH: 신규 가입 3 이용권 무료 at https://lab.legendstudy.com/pricing",
+  "app_candidate_notice": "2; lib/features/credits/essay_beta_credit.dart",
+  "ui_signup_relogin": "NOT_TESTED",
+  "production_deployments": 0
+}
