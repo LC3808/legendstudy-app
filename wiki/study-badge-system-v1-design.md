@@ -381,12 +381,12 @@ P06 KST/P07 겹친시간 union/P08 유효 과거기록 인정/P10 관리자 일�
 
 승인/실행 순서(기존 파일 원문 재사용):
 1. **정책·아트 선택**: 위 표 확정. P01 변경이면 policy version/문구/경계검증 후 적용 SQL diff 확인. 아직 정책값을 임의 변경하지 않음.
-2. **설치 OFF 승인**: G preflight → `20261201130901_badge_engine_candidate.sql` → verify. [7단위 원문](../supabase/candidates/study_badges_v1/owner-package.sql)은 주석 묶음으로 일괄실행 금지. notifications/awards/approved OFF 확인.
-3. **읽기 dry-run**: [5명](../supabase/candidates/study_badge_executor_20261206/06_dry_run_five.sql) → 고정 cutoff/정책version/UUID cursor [전체20명 페이지](../supabase/candidates/study_badge_executor_20261206/07_dry_run_page.sql). 최초5명은 bounded 첫 eligible IDs이며 대표성은 별도 확인. 실제 지급 없음. 학생별 원자료는 비공개, 합계/배지별 건수만 Wiki. 원천변경 digest가 다르면 지급전 재검수.
+2. **설치 OFF 승인**: G preflight → `20261201130901_badge_engine_candidate.sql` → verify. [7단위 원문](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badges_v1/owner-package.sql)은 주석 묶음으로 일괄실행 금지. notifications/awards/approved OFF 확인.
+3. **읽기 dry-run**: [5명](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badge_executor_20261206/06_dry_run_five.sql) → 고정 cutoff/정책version/UUID cursor [전체20명 페이지](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badge_executor_20261206/07_dry_run_page.sql). 최초5명은 bounded 첫 eligible IDs이며 대표성은 별도 확인. 실제 지급 없음. 학생별 원자료는 비공개, 합계/배지별 건수만 Wiki. 원천변경 digest가 다르면 지급전 재검수.
 4. **알림·event·실행기 OFF 설치 승인**: G notification-extension → attach-events → H00/01/02. 현재 개인알림 enum에 badge_earned/target badge가 없어 연결 전 추가 필요. 공지복제/기존 알림 재설치 없음.
-5. **dry-run 승인 후 live 활성화 승인**: 최종 G policy approved/control.enabled 및 알림 gate 승인 참조 확정 → H [03 활성화](../supabase/candidates/study_badge_executor_20261206/03_enable_after_approval.sql). H는 G승인/활성 없으면 차단. 기존G활성화 실행문은 정책선택 후 확정할 부분이며 이번에 미확정 값을 담은 실행가능 SQL로 위장하지 않음.
+5. **dry-run 승인 후 live 활성화 승인**: 최종 G policy approved/control.enabled 및 알림 gate 승인 참조 확정 → H [03 활성화](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badge_executor_20261206/03_enable_after_approval.sql). H는 G승인/활성 없으면 차단. 기존G활성화 실행문은 정책선택 후 확정할 부분이며 이번에 미확정 값을 담은 실행가능 SQL로 위장하지 않음.
 6. **과거 소급 실제 지급**은 별도 승인된 대상/건수/cutoff로 큐에 넣는다. 신규live와 backfill을 구분하고 최초달성시각 불명은NULL, 실행시각으로 조작 금지.
 
 부하: 기존 후보2분cron, tick당 사용자10명/알림10건,45초 timeout·전역잠금. 최대720회 tick/일, 빈 작업의 앱 이력행 생성0(기존cron로그는 발생). 원천124건이라는 수치만으로 전체사용자/논술 부하나 비용을 단정하지 않음. 최초5명 dry-run 시간·행수를 측정 후 전체페이지 진행. AI/추가유료인프라 없음.
 
-비파괴 원복: H [04_disable_preserve](../supabase/candidates/study_badge_executor_20261206/04_disable_preserve.sql)로실행중지→tick종료확인→G [rollback](../supabase/candidates/study_badges_v1/rollback.sql) OFF/hook분리. award/history/outbox/학습원본보존. 재적용은 H05+G reapply OFF로복구, CREATE초기설치 반복금지. 기존G51/H26/회귀 근거를 재사용하며 이번실행으로 재시험했다고 보고하지 않는다.
+비파괴 원복: H [04_disable_preserve](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badge_executor_20261206/04_disable_preserve.sql)로실행중지→tick종료확인→G [rollback](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badges_v1/rollback.sql) OFF/hook분리. award/history/outbox/학습원본보존. 재적용은 H05+G reapply OFF로복구, CREATE초기설치 반복금지. 기존G51/H26/회귀 근거를 재사용하며 이번실행으로 재시험했다고 보고하지 않는다.
