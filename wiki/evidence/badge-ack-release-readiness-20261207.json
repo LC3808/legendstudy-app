@@ -507,11 +507,11 @@
     "record_mutations": 0
   },
   "period_followup_20261208": {
-    "implementation": "8b54e706",
+    "implementation": "af572be4",
     "isolated_tests": {
       "periods": 28,
       "existing_engine": 56,
-      "payout_packet": 9
+      "payout_packet": 10
     },
     "production_patch_applied": false,
     "actual_awards": 0,
@@ -567,7 +567,7 @@
     "ios_account_isolation": "NOT_TESTED",
     "approval_required": [
       "period_patch_off_install",
-      "frozen_backfill_and_grouped_notification"
+      "frozen_backfill_grouped_notification_and_student_feed_on_with_executor_off"
     ],
     "automatic_payout": "OFF"
   },
