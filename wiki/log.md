@@ -1,6 +1,6 @@
 ## 2026-12-07 — iPhone QA 후속 UI 수정
 
-과목 선택과 시험시간 동기화, root 결과 overlay→수능 LAB 이동 수정. Owner LAB순서/문구/논술CTA 간소화 반영. 변경범위50PASS·AnalyzePASS, 운영데이터/배포0. [근거·검수 상태](task03-result-ux-20261111.md#2026-12-07--owner-iphone-qa-시간-설정성적-이동-및-lab-간소화).
+과목 선택과 시험시간 동기화, root 결과 overlay→수능 LAB 이동 수정. Owner LAB순서/문구/논술CTA 간소화 반영. 변경범위50PASS·Analyze/양OS QA빌드PASS·iPhone시간/성적이동Owner확인, 운영데이터/배포0. [근거·검수 상태](task03-result-ux-20261111.md#2026-12-07--owner-iphone-qa-시간-설정성적-이동-및-lab-간소화).
 
 ## 2026-12-06 — 승인된 성적 DB A 운영 적용
 
