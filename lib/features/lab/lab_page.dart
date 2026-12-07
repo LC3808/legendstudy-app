@@ -21,18 +21,9 @@ class LabPage extends StatelessWidget {
       const AnalyticsView(AnalyticsEvents.essayLabView, onceKey: 'lab_view'),
       const AppHeader(title: 'LAB'),
       const CreditBalanceCard(showTopUp: true, compact: true),
-      // Owner order (2026-10-09): 논술 LAB first (live, primary CTA), then
-      // 내신 LAB, then 수능 LAB.
+      // Owner order (2026-12-07): 논술 → 수능 → 내신.
       const LegendStudyLabEntry(),
       const EssayFeedback(bugOnly: true),
-      const SizedBox(height: 12),
-      const _LabServiceCard(
-        icon: Icons.school_outlined,
-        title: '내신 LAB',
-        subtitle: '내신 성적 기반 강점·보완 분석 (관심 대학 기준)',
-        available: false,
-        route: '/lab/school-record',
-      ),
       const SizedBox(height: 12),
       const _LabServiceCard(
         icon: Icons.assessment_outlined,
@@ -40,6 +31,14 @@ class LabPage extends StatelessWidget {
         subtitle: '모의고사 자동 채점과 성적 기록',
         available: true,
         route: '/lab/csat-mock',
+      ),
+      const SizedBox(height: 12),
+      const _LabServiceCard(
+        icon: Icons.school_outlined,
+        title: '내신 LAB',
+        subtitle: '내신 성적 기반 강점·보완 분석 (관심 대학 기준)',
+        available: false,
+        route: '/lab/school-record',
       ),
     ],
   );
@@ -69,8 +68,10 @@ class _LabServiceCard extends StatelessWidget {
       title: Row(
         children: [
           Flexible(child: Text(title, style: AppTokens.cardTitle)),
-          const SizedBox(width: AppTokens.space8),
-          LabStatusBadge(available: available),
+          if (!available) ...[
+            const SizedBox(width: AppTokens.space8),
+            const LabStatusBadge(available: false),
+          ],
         ],
       ),
       subtitle: Padding(

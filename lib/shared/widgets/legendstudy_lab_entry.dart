@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/links/external_link.dart';
-import '../../core/links/service_links.dart';
 import '../../core/theme/app_theme.dart';
 import 'shell_widgets.dart';
 
@@ -19,18 +17,21 @@ class LegendStudyLabEntry extends StatelessWidget {
       children: [
         // Primary: in-app native 논술 LAB route (not an external URL).
         FilledButton(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            textStyle: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
           onPressed: () => context.push('/lab/essay'),
           child: const Text('논술 LAB 시작하기'),
         ),
         const SizedBox(height: AppTokens.space12),
         Text(
-          '긴 답안을 작성하거나 첨삭 결과를 자세히 살펴볼 때는 웹에서도 더 편리하게 이용할 수 있어요.',
+          '논술 LAB은 웹페이지에서 보면 더 편해요.',
           style: AppTokens.caption.copyWith(color: AppTokens.textSecondary),
-        ),
-        // Secondary: the same 논술 LAB on the web, opened in an external browser.
-        ExternalLinkButton(
-          uri: legendStudyLabEntryUri(legendStudyLabUrl),
-          label: '웹에서 이용하기 ↗',
         ),
       ],
     ),

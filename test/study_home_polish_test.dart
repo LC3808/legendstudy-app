@@ -306,7 +306,11 @@ void main() {
           expect(c.mockSetup!.plannedSeconds, 4800);
           expect(find.text('시험 시간'), findsOneWidget);
           await capture(tester, 'mock-setup-$tag');
-          final dropdown = find.byKey(const Key('mock-duration'));
+          final dropdown = find.byWidgetPredicate(
+            (w) =>
+                w is DropdownButtonFormField<String> &&
+                w.key.toString().contains('mock-duration-'),
+          );
           final labels = tester.widget<DropdownButtonFormField<String>>(
             dropdown,
           );

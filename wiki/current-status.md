@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 채점 데이터 연결 DONE, 등급/출시 잔여.** [최종 운영 증거](task03-result-ux-20261111.md#전-학년-정답배점-연결-최종-대조--12월6일-승인-후속): 45시험932/932단위 채점연결(기존192+신규740·18880문항). 격리11668·운영ROLLBACK2960·Flutter89·Analyze PASS,기존성적31/답안925/snapshot1·키443/권한 보존. 소수23키는12/7 QA활성·별도출시대기. 실제기존API 고1 58/고2 185/고3 680형 조회;932단위와 형수 구분. A iPhone재실행 OWNER_CONFIRMED,확대후기기 NOT_TESTED. 배지G51/H26정책대기·무료2 CLOSED·실기기표시QA이관·대학심볼/essay_growthHOLD·APP89보존. 배지·ACK·앱배포0. 12/7 전체등급 A181/C733/E18(기존3추가),Flutter2776/9SKIP·Analyze PASS. Android 고1/2 소수채점·저장·재실행/공지 PASS. iOS확대QA대기. 다음:E18·통합출시검증. 12/7 [배지A–C](study-badge-system-v1-design.md#2026-12-07--최종-검수-ab-및-운영-승인-패키지-c)·[기기E](task03-result-ux-20261111.md#2026-12-07-owner-실기기-체크리스트-e)제출.
+**PARTIAL — 채점 데이터 연결 DONE, 등급/출시 잔여.** [최종 운영 증거](task03-result-ux-20261111.md#전-학년-정답배점-연결-최종-대조--12월6일-승인-후속): 45시험932/932단위 채점연결(기존192+신규740·18880문항). 격리11668·운영ROLLBACK2960·Flutter89·Analyze PASS,기존성적31/답안925/snapshot1·키443/권한 보존. 소수23키는12/7 QA활성·별도출시대기. 실제기존API 고1 58/고2 185/고3 680형 조회;932단위와 형수 구분. A iPhone재실행 OWNER_CONFIRMED,확대후기기 NOT_TESTED. 배지G51/H26정책대기·무료2 CLOSED·실기기표시QA이관·대학심볼/essay_growthHOLD·APP89보존. 배지·ACK·앱배포0. 12/7 전체등급 A181/C733/E18(기존3추가),Flutter2776/9SKIP·Analyze PASS. Android 고1/2 소수채점·저장·재실행/공지 PASS. iOS시간/성적이동 오류수정50PASS·QA재확인대기. 다음:E18·통합출시검증. 12/7 [배지A–C](study-badge-system-v1-design.md#2026-12-07--최종-검수-ab-및-운영-승인-패키지-c)·[기기E](task03-result-ux-20261111.md#2026-12-07-owner-실기기-체크리스트-e)제출.
 
 ## 2026-12-02 학생 활성화 제품 검수
 

@@ -76,12 +76,15 @@ void main() {
   });
 
   group('논술 LAB entry (app-first)', () {
-    testWidgets('primary is app-internal CTA, web is secondary', (t) async {
-      await t.pumpWidget(_host(const LegendStudyLabEntry()));
-      await t.pumpAndSettle();
-      expect(find.text('논술 LAB 시작하기'), findsOneWidget);
-      expect(find.text('웹에서 이용하기 ↗'), findsOneWidget);
-      expect(find.textContaining('웹에서도 더 편리하게'), findsOneWidget);
-    });
+    testWidgets(
+      'primary is app-internal CTA, web is an informational caption',
+      (t) async {
+        await t.pumpWidget(_host(const LegendStudyLabEntry()));
+        await t.pumpAndSettle();
+        expect(find.text('논술 LAB 시작하기'), findsOneWidget);
+        expect(find.text('웹에서 이용하기 ↗'), findsNothing);
+        expect(find.text('논술 LAB은 웹페이지에서 보면 더 편해요.'), findsOneWidget);
+      },
+    );
   });
 }

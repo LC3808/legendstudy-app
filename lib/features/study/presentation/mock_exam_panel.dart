@@ -134,6 +134,12 @@ class _MockExamPanelState extends State<MockExamPanel> {
           selectedPaper = value;
           title.text = papers[value].title;
           subject.text = papers[value].subjectLabel ?? '과목 정보 없음';
+          preset = MockSetup.presets.containsKey(papers[value].group)
+              ? papers[value].group
+              : '사용자 지정';
+          if (MockSetup.presets.containsKey(preset)) {
+            minutes.text = '${MockSetup.presets[preset]}';
+          }
         });
         refreshSetup();
       }
@@ -385,7 +391,7 @@ class _MockExamPanelState extends State<MockExamPanel> {
           ],
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            key: const Key('mock-duration'),
+            key: ValueKey('mock-duration-$preset'),
             initialValue: preset,
             isExpanded: true,
             isDense: true,

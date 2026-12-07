@@ -432,7 +432,16 @@ class _MockResultSyncNoticeState extends ConsumerState<MockResultSyncNotice> {
         ] else
           Text('수능 LAB 저장 확인 · ${record!.gradeLabel}'),
         TextButton(
-          onPressed: () => context.push('/lab/scores'),
+          onPressed: () {
+            final router = GoRouter.of(context);
+            // Results can be an imperative route above the tab shell.
+            // Remove that overlay before switching to the LAB branch.
+            Navigator.of(
+              context,
+              rootNavigator: true,
+            ).popUntil((route) => route.isFirst);
+            router.go('/lab/scores');
+          },
           child: const Text('수능 LAB 성적 기록 보기'),
         ),
       ],
