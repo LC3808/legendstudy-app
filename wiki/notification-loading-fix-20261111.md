@@ -909,3 +909,26 @@ Owner 승인할 범위: **기존job2 일시정지 + 검증된 tokenV2 DB OFF 설
 ### 2026-12-07 최종 승인 요청 범위 확정
 
 배지 OFF 설치/지급 승인과 독립적으로 **삭제ACK job2 정지→실행종료입증→tokenV2 DB OFF설치→검증된710f400 Worker배포→동일스케줄복원→전달ON** 한 단위를 제출한다. 기존12단계 SQL/명령·원복을 재사용하며 새 SQL/Worker 개발0. 최근관측 pending10건은 실행 직전 재조회하고 정상sink수신 후 토큰ACK만 허용한다. 기존8건이라는 과거 숫자에 고정하지 않는다. 운영승인 전 스케줄/DB/Worker 변경0. 전환 후15분·1h·24h 실제23514·pending·재전송·전체대비요청량으로 판정한다. 배지확인ACK와 별개이며 이 승인으로배지지급·앱배포를 수행하지 않는다.
+
+
+## 2026-12-08 — 토큰 ACK 운영 전환
+
+2026-12-07 Owner 승인으로 기존12단계 전환을 실행했다. 위험한 ID-only 후보 미적용, 검증된 tokenV2 DB/Worker710f400 재사용. 사전 guard/legacy list/ACK3해시·job2 schedule/command해시·미설치상태 모두일치. old Worker v38 다운로드11파일/후보11파일 일치.
+
+전환 중 두 운영 역할 제한을 확인했다. 삭제pause/resume의 cron.job FOR UPDATE는 postgres의 managed table UPDATE권한이 없어 실패·전체ROLLBACK. 직접 권한을 추가하지 않고 transaction advisory lock + 기존 cron.alter_job 소유자검사 + 변경후정합성검사를 사용하도록 최소수정, ROLLBACK 실행으로 원상태복구 확인 후 실제정지했다. badge H의 명시 username superuser 제한과는 별개이다.
+
+2026-12-07 23:57:04 KST job2 OFF/queue0. 마지막old dispatch23:56:02.625 KST HTTP200/v38. 2026-12-08 00:04:05 KST 재조회 OFF/queue0, 새호출없음, queue0확인이후420초이상+마지막실행종료 입증 후 DB gateOFF설치. Worker만 v38→**v39**, actualdownload11해시PASS, no-verify-jwt 기존false유지, 다른EdgeFunction 버전변경0. 배포경로는Supabase이며Cloudflare가아님.
+
+기존job2 `* * * * *`/command hash `6be7fb9e0541eea0c0644bffb35a0fbf` 복원. 00:06:02 KST v39 dispatch200, gateOFF/pending10/claim0/ACK0 확인 후 검증된activate.sql 실행. 정상cron두번에 최대5건씩수신, 00:08:14 KST **claim10/ACK10/pending0/소진0/maxattempt1**. sink `/notification` HTTP200 10건/v29, dispatch200/v39와일치. 강제ACK·횟수초기화0.
+
+보존: 탈퇴12행에서notification_pending만제외한원본digest 전후동일. 기존학습131·credit1076·공지0행digest동일, 기존RLS122동일. 기존함수변경은승인된guard/list/id-onlyACK3개뿐; 나머지보존. 신규token RPC/privateaudit는승인된변경. 외부payload에token추가없음. 운영원복실행0, 기존비파괴rollback/reapply보존. 실패시스케줄정지→drain→Worker/DB호환조합원복, 기록삭제/강제ACK금지.
+
+전환전15분(23:41–23:56 KST) edge전체501/legacyACK149/실패149. 이번10건정상처리만으로월간비용절감완료를판정하지않는다. 15분/1시간/24시간동일정의의오류·요청량비교가필요하며미도래관측은NOT_TESTED다. 배지확인ACK와무관하며실제배지지급0.
+
+구현 및 적용 SQL 근거: [9690b527](https://github.com/LC3808/legendstudy-app/commit/9690b527). 운영 설치는 검증된 후보 원문을 CLI `db query`로 실행한 실제 결과이며, 파일 존재나 Git만으로 설치를 판정하지 않았다.
+
+### 15분 운영 관측 PASS / 장기 관측 미도래
+
+활성화 실제시각 **2026-12-08 00:06:52.059 KST**. 00:06:52–00:21:52 고정15분: edge전체379, tokenACK10/실패0, postgres23514=0, sink정상수신10. pending0·claim10/ACK10·각1회·소진0 유지. 최초10건이후 반복수신없음. 전환전동일15분ACK149(모두실패)→10(모두성공), 해당ACK요청93.3%감소. 전체501→379는동시간사용량차이를포함하므로전부이번수정효과나월간비용절감으로단정하지않는다.
+
+**1시간(12/8 01:06:52 KST), 24시간(12/9 00:06:52 KST)은 NOT_TESTED**. 로컬현재턴에서아직도래하지않았으며예약관측을설치했다는주장도하지않는다. 다음확인에는기존verify.sql/동일로그집계를사용하고강제ACK하지않는다. 장기관측미완료를DB/Worker전환실패와혼동하지않는다.

@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 자료 연결 DONE, 출시 승인·잔여 QA.** [운영/검수 상세](task03-result-ux-20261111.md): 45시험932/932 채점연결. 등급A181/C733/E18, 신규재구축0. Android고1/2소수채점·저장·재실행/공지PASS, 추가고3영어19→9/20→8·한국사9→8/10→7 및저장·재실행1/2회차PASS. iPhone시간/성적이동·기존성적재실행복원Owner확인; 새제출·계정전환·운영앱업데이트잔여. [배지24아트·미확정정책·OFF설치/dry-run 승인](study-badge-system-v1-design.md#2026-12-07-출시-준비--최종-승인-단위-통합), [삭제ACK별도전환승인](notification-loading-fix-20261111.md#2026-12-07-최종-승인-요청-범위-확정) 제출. 지급예상NOT_COMPUTED·live/backfill별도승인. 무료2CLOSED, 대학심볼/UniversityEvolution/essay_growthHOLD. APP89보존, APP90 1.0.8(90) QA후보; Store확정·배포0. 배지·삭제ACK운영변경0. 다음:정책/OFF설치·ACK독립승인, 계정격리·업데이트QA·E18보완.
+**PARTIAL — 출시 잔여 QA/활성화.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android고1/2소수·영어/한국사경계·저장/복원·회차PASS, iPhone기존성적복원OwnerPASS. Android A→B/재실행격리PASS,B→A대기·운영앱업데이트·iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): P01–P18확정, G/H운영OFF설치DONE. 1,106명dry-run→30명82개(학습65/논술17), 실제지급/알림0. P04/P05반복이력GAP·QA근거확인·소급/live별도승인. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분23514·ACK실패0,1h/24h미도래. 기존원본·권한보존. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. 다음:시간대별ACK관측·반복성취최소보완·QA/E18근거.
 
 ## 2026-12-02 학생 활성화 제품 검수
 
@@ -12,7 +12,7 @@
 
 ## 2026-12-01 알림 복구·A 전환 준비
 
-[B 조회복구 DONE·Owner14:21 KST 확인/A 최종실행원문](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지): B 객체/권한·개인RPC200·공지9개기존계약일치,Migration이력미등록 PARTIAL(재적용금지). A 실제대상Supabase Edge v38; Cloudflare403은별도. 운영진단보존후보710f400/Worker63PASS,SQL A01–18재사용. 운영DB/Worker/스케줄 변경0·승인대기. [Claude네온/센터](student-activation-ui-20261130.md)·APP89보존/PITRHOLD. 다음:B이력보완승인;A 유지보수창승인·원문순서적용후15분/1h/24h관측. 양OS전수·생성기능·비용절감 NOT_TESTED.
+[B 조회복구 DONE](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지) 유지(재적용금지). A는2026-12-08 Owner승인으로Supabase tokenV2/v39전환·정상수신10건ACK완료. 기존Cloudflare403은별도이며이번배포대상이아님. [실제운영전환·관측](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환) 참조. 1h/24h·월간비용절감은미검증. APP89/Claude설계/PITRHOLD 보존.
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 
