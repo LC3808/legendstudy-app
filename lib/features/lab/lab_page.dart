@@ -63,6 +63,7 @@ class _LabServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LsCard(
     child: ListTile(
+      minTileHeight: 104,
       contentPadding: EdgeInsets.zero,
       leading: Icon(icon),
       title: Row(

@@ -390,3 +390,18 @@ P06 KST/P07 겹친시간 union/P08 유효 과거기록 인정/P10 관리자 일�
 부하: 기존 후보2분cron, tick당 사용자10명/알림10건,45초 timeout·전역잠금. 최대720회 tick/일, 빈 작업의 앱 이력행 생성0(기존cron로그는 발생). 원천124건이라는 수치만으로 전체사용자/논술 부하나 비용을 단정하지 않음. 최초5명 dry-run 시간·행수를 측정 후 전체페이지 진행. AI/추가유료인프라 없음.
 
 비파괴 원복: H [04_disable_preserve](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badge_executor_20261206/04_disable_preserve.sql)로실행중지→tick종료확인→G [rollback](https://github.com/LC3808/legendstudy-app/blob/62ed171a/supabase/candidates/study_badges_v1/rollback.sql) OFF/hook분리. award/history/outbox/학습원본보존. 재적용은 H05+G reapply OFF로복구, CREATE초기설치 반복금지. 기존G51/H26/회귀 근거를 재사용하며 이번실행으로 재시험했다고 보고하지 않는다.
+
+
+### 2026-12-07 출시 준비 — 최종 승인 단위 통합
+
+Owner가 LAB UI를 CLOSED로 확정했다(구현 f08517a8/공식5818d218). 배지 UI/정책을 새로 설계하지 않고 위 활성24개 실제 Flutter 검수판과 P01–P18 비교를 최종 제출한다. 이번 재확인은 G 원문7개+H 실행기9개 **16/16 manifest SHA 일치**이며 격리 테스트를 새로 실행했다는 뜻이 아니다. 기존G51/H26 근거를 유지한다.
+
+Owner 결정은 다음 세 단위로 구분한다.
+
+1. **정책·아트**: 위 미확정 표의 권장안(첫걸음5분/P02 일30분/평생최초1회/증거기반QA제외/정상획득보존·개별무효화/검증된Essay소스/현재24아트·명칭)을 승인하거나 변경할 항목만 지정. 첫걸음5분을 승인하면 현재1초 구현의 policy·표시·경계테스트를 먼저 반영한 뒤 설치한다. 현재값을 이미5분이라고 보고하지 않는다.
+2. **배지 운영 준비 설치**: G 설치·알림확장·event hook 및 H 실행기를 OFF로 설치하고,5명/전체페이지 dry-run을 수행하는 범위. 실제지급·알림생성·live cron 활성·과거소급지급은 포함하지 않는다. 설치 직전 DB 정의/권한/이름 충돌 확인 후 적용, H02/Gverify로 OFF 확인. dry-run은 고정cutoff·정책version·원천digest와 함께 집계한다. 첫5 eligible IDs가 대표성 있는지 별도 확인한다.
+3. **실제지급 활성**: dry-run의 대상/배지별수/학생별수/경과시간 및 제외근거를 본 뒤 별도 승인. live와 과거backfill을 분리한다. 현재 예상건수 NOT_COMPUTED. 신규배지획득·축하·홈/MY·알림·확인ACK·중복방지는 활성후 실계정 검수 대상이다.
+
+통합센터의 기존공지·개인알림 조회와 배지 생성/축하ACK를 구분한다. 일반 개인알림 읽음이 배지축하ACK를 대신하지 않으며, 반대도 동일하다. 알림실패가 award를 취소하지 않는 기존outbox 계약을 재사용한다. 운영 badge enum/engine/ACK 미설치(최근확인12/7 22:26)이므로 실제 배지알림 연동은 NOT_TESTED. 이번 운영쓰기·배지지급0.
+
+실행 순서·원복은 위 C의 기존 정확한 파일을 사용한다. 설치OFF 승인만으로03_enable_after_approval 또는 과거 소급을 실행하지 않는다. 삭제ACK 운영전환은 별도 [D 패키지](notification-loading-fix-20261111.md#2026-12-07--통합센터-확인-및-삭제-ack-승인-패키지-d)이며 배지 승인과 합쳐 해석하지 않는다.

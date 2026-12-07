@@ -4,7 +4,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 채점 데이터 연결 DONE, 등급/출시 잔여.** [최종 운영 증거](task03-result-ux-20261111.md#전-학년-정답배점-연결-최종-대조--12월6일-승인-후속): 45시험932/932단위 채점연결(기존192+신규740·18880문항). 격리11668·운영ROLLBACK2960·Flutter89·Analyze PASS,기존성적31/답안925/snapshot1·키443/권한 보존. 소수23키는12/7 QA활성·별도출시대기. 실제기존API 고1 58/고2 185/고3 680형 조회;932단위와 형수 구분. A iPhone재실행 OWNER_CONFIRMED,확대후기기 NOT_TESTED. 배지G51/H26정책대기·무료2 CLOSED·실기기표시QA이관·대학심볼/essay_growthHOLD·APP89보존. 배지·ACK·앱배포0. 12/7 전체등급 A181/C733/E18(기존3추가),Flutter2776/9SKIP·Analyze PASS. Android 고1/2 소수채점·저장·재실행/공지 PASS. iOS시간/성적이동수정50PASS·Owner기기PASS. 다음:E18·통합출시검증. 12/7 [배지A–C](study-badge-system-v1-design.md#2026-12-07--최종-검수-ab-및-운영-승인-패키지-c)·[기기E](task03-result-ux-20261111.md#2026-12-07-owner-실기기-체크리스트-e)제출.
+**PARTIAL — 자료 연결 DONE, 출시 승인·잔여 QA.** [운영/검수 상세](task03-result-ux-20261111.md): 45시험932/932 채점연결. 등급A181/C733/E18, 신규재구축0. Android고1/2소수채점·저장·재실행/공지PASS, 추가고3영어19→9/20→8·한국사9→8/10→7 및저장·재실행1/2회차PASS. iPhone시간/성적이동·기존성적재실행복원Owner확인; 새제출·계정전환·운영앱업데이트잔여. [배지24아트·미확정정책·OFF설치/dry-run 승인](study-badge-system-v1-design.md#2026-12-07-출시-준비--최종-승인-단위-통합), [삭제ACK별도전환승인](notification-loading-fix-20261111.md#2026-12-07-최종-승인-요청-범위-확정) 제출. 지급예상NOT_COMPUTED·live/backfill별도승인. 무료2CLOSED, 대학심볼/UniversityEvolution/essay_growthHOLD. APP89보존, APP90 1.0.8(90) QA후보; Store확정·배포0. 배지·삭제ACK운영변경0. 다음:정책/OFF설치·ACK독립승인, 계정격리·업데이트QA·E18보완.
 
 ## 2026-12-02 학생 활성화 제품 검수
 
