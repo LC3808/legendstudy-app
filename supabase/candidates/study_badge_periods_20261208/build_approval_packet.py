@@ -36,6 +36,6 @@ for i in targets:
 sql+=f" if(select count(*)from badge_private.awards)<>{len(aw)} or(select count(*)from badge_private.period_attainments)<>{len(m['periods'])} or(select count(*)from badge_private.celebrations)<>{len(targets)} then raise exception 'FINAL_COUNT_MISMATCH';end if;\n"
 sql+=" update badge_private.control set notifications_enabled=true;\n actual=badge_private.deliver_notifications(50);\n"
 sql+=f" if actual<>{len(targets)} or(select count(*)from badge_private.notification_outbox where delivered_at is not null)<>{len(targets)} then raise exception 'BUNDLE_DELIVERY_MISMATCH';end if;\n"
-sql+=" update badge_private.control set enabled=false,notifications_enabled=false;\nend$payout$;\ncommit;\n-- Executor/cron remain OFF. Student badge feed remains OFF until separate visibility/activation approval.\n"
+sql+=" update badge_private.control set enabled=true,notifications_enabled=false;\nend$payout$;\ncommit;\n-- Student feed/event queue ON is part of this one-time payout approval. Executor/cron/automatic notifications remain OFF.\n"
 a.private_dir.joinpath('approved-payout-candidate.sql').write_text(sql)
 print(json.dumps(summary,ensure_ascii=False))
