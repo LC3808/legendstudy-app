@@ -177,7 +177,12 @@ void main() {
             final major =
                 card.level == LsSurfaceLevel.major &&
                 element.findAncestorWidgetOfExactType<LsCard>() == null;
-            expect(surface.color, AppTokens.surface);
+            expect(
+              surface.color,
+              card.level == LsSurfaceLevel.flat
+                  ? Colors.transparent
+                  : AppTokens.surface,
+            );
             expect(
               surface.border,
               card.level == LsSurfaceLevel.flat

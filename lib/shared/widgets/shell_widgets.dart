@@ -117,8 +117,12 @@ class LsCard extends StatelessWidget {
         context.findAncestorWidgetOfExactType<LsCard>() == null;
     return Container(
       decoration: BoxDecoration(
-        color: AppTokens.surface,
-        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+        color: level == LsSurfaceLevel.flat
+            ? Colors.transparent
+            : AppTokens.surface,
+        borderRadius: BorderRadius.circular(
+          level == LsSurfaceLevel.flat ? 0 : AppTokens.radiusMd,
+        ),
         border: level == LsSurfaceLevel.flat
             ? null
             : Border.all(
@@ -130,7 +134,9 @@ class LsCard extends StatelessWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+        borderRadius: BorderRadius.circular(
+          level == LsSurfaceLevel.flat ? 0 : AppTokens.radiusMd,
+        ),
         child: Padding(padding: padding, child: child),
       ),
     );
