@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Run only the prebuilt APP90 QA profile test; no uninstall/data-reset interface."""
+import argparse
+import plistlib
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+QA_ID = 'com.legendstudy.app.app90qa'
+ANDROID = 'ce021712a597b93505'
+IOS = '00008101-001C39E02E61001E'
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def command(sdk, binary, device):
+    if device not in (ANDROID, IOS):
+        raise ValueError('Unverified device; update the allowlist only after Owner confirmation.')
+    return [str(Path(sdk) / 'bin/flutter'), 'drive', '--profile', '--no-dds',
+            '--keep-app-running', '--use-application-binary=' + str(Path(binary).resolve()),
+            '--driver=test_driver/badge_final_device_driver.dart',
+            '--target=integration_test/badge_final_device_test.dart', '-d', device]
+
+
+def require_qa(identity):
+    if identity != QA_ID:
+        raise ValueError('Only the separate APP90 QA ID is allowed; operational apps are blocked.')
+
+
+def output(args):
+    return subprocess.check_output(args, text=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--sdk', type=Path, required=True)
+    p.add_argument('--binary', type=Path, required=True)
+    p.add_argument('--device', required=True, choices=[ANDROID, IOS])
+    p.add_argument('--aapt', type=Path)
+    p.add_argument('--check', action='store_true')
+    a = p.parse_args()  # No arbitrary command, extra flags, uninstall or clear-data.
+    binary = a.binary.resolve(strict=True)
+    cmd = command(a.sdk, binary, a.device)
+    if a.device == ANDROID:
+        if binary.suffix != '.apk' or a.aapt is None:
+            p.error('Android requires a prebuilt QA APK and --aapt.')
+        match = re.search(r"package: name='([^']+)'", output([str(a.aapt), 'dump', 'badging', str(binary)]))
+        require_qa(match.group(1) if match else None)
+        devices = output(['adb', 'devices']).splitlines()
+        if not any(line.split() == [ANDROID, 'device'] for line in devices):
+            p.error('Verified Android device is not available.')
+    else:
+        with (binary / 'Info.plist').open('rb') as f:
+            require_qa(plistlib.load(f).get('CFBundleIdentifier'))
+        subprocess.run(['codesign', '--verify', '--deep', '--strict', str(binary)], check=True)
+        output(['xcrun', 'devicectl', 'device', 'info', 'details', '--device', IOS])
+    print('QA_ID_VERIFIED; PREBUILT_ONLY; KEEP_APP_RUNNING; NO_RESET_OR_UNINSTALL', flush=True)
+    if a.check:
+        return 0
+    # Flutter receives the already-inspected artifact, not the project namespace.
+    # Keep-app-running prevents FlutterDriverService.stop from uninstalling it.
+    return subprocess.call(cmd, cwd=ROOT)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))
