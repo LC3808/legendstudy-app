@@ -1177,3 +1177,7 @@ Owner 첨부 지시서의 Light & Refined 네이티브 UI를 구현한다. PHASE
 ## 2026-12-08 Claude 리뷰 제품 판단 및 PHASE3 승인
 
 Owner는1차독립리뷰 PASS WITH FIXES를 수용하고 시험명에 없는 실제시행일/학년/학년도만표시, NULL날짜문구미복원, 원형타이머의분단위비자동Semantics, 일반light/배지독립dark유지 및회색nav배경미복원을 결정했다. 리뷰수정후PHASE3 홈/자료/학습/통계/MY를 기존데이터·메뉴보존으로 승인한다. PHASE4는실제Flutter방향검수후이며 운영지급/활성화/Store승인과구분한다. [구현·검증](student-activation-ui-20261130.md#2026-12-08-claude-독립-리뷰-반영-및-phase-3).
+
+## 2026-12-08 Owner: APP90 PHASE4·5 범위 승인
+
+PHASE3와 통계 개선을 보존하며 기존 하위 화면·공통 모달까지 디자인 일관성을 확대한다. 서비스 설명/기능/데이터 계약 및 독립 다크 배지는 유지. 최종 화면 Owner 승인 이후 확정하며, 이번 승인은 운영DB·배지 지급/live·스토어 제출 권한을 추가하지 않는다. [구현 증거](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보).

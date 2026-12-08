@@ -852,3 +852,57 @@ Owner 실제 화면 피드백: 오늘/이번 주/이번 달·평균·지난주 �
 [390px 실제 Flutter 렌더](assets/student-activation-20261130/app90-review-phase3-20261208/trends-readable-390-1x.png) · [320px](assets/student-activation-20261130/app90-review-phase3-20261208/trends-readable-320-1x.png) · [320px 200%](assets/student-activation-20261130/app90-review-phase3-20261208/trends-readable-320-2x.png). 합성 검수 데이터이며 실기기 화면이 아니다.
 
 변경은 presentation만 해당한다. 7가지 보존 검토: 발생/정정 시각·원본·이력·사용자 identity·학습 사실 구분·권한/보존기간 모두 변경0; 파생 집계 계산식/KST/중복시간 제외/평균 분모도 변경0. DB/Provider/운영 변경0. 집계11+PHASE3 화면15=26 PASS, Analyze PASS. PATH의 구 SDK 실행은 의존성 검사에서 중단됐으며 프로젝트 기존 Flutter3.47.7로 재실행했다. 이번 변경 양OS 재빌드/기기설치 NOT_TESTED(Owner 연결 불가), PHASE4/스토어 HOLD 유지.
+
+## 2026-12-08 APP90 PHASE4·5 최종 통합 후보
+
+**PHASE4 IMPLEMENTED / PHASE5 자동 검증 TESTED·양OS BUILT / 실기기 NOT_TESTED / 최종 시각 승인 OWNER_APPROVAL_PENDING.** 제품 `56348388`, 테스트 보완 포함 후보 `1b19415a12f7b2121fda8b68ddc12ef906deb320`. 기존 PHASE3/학습 통계 기간별 행 구분을 보존했다. 이번 범위에 DB·Worker·지급·스토어 변경은 없다.
+
+### 구현 및 일관성 검수
+
+| 범위 | 최소 변경 및 보존 |
+|---|---|
+| 자료 상세/PDF | 시험 정보 LsCard, PDF 제목 2줄/다운로드 영역 구분. 기존 일반 ‘자료 상세’ 헤더 생략 정책·PDF 엔진·저장·열람 동작 유지 |
+| 통합 알림센터 | 읽음/미읽음 배경·점·날짜·본문 위계, 얇은 구분선. 공지/개인 독립 조회 및 읽음/배지 ACK 로직 유지 |
+| 논술 LAB | 기존 승인 서비스 설명/웹 안내 유지, 목록 진입·이용권·기록 동선 유지. 첨삭 결과 UX 변경 없음 |
+| 내신 LAB | 준비 상태·설명·비활성 CTA 유지. 큰 글자에서 버튼 높이 유연화 |
+| 설정 | 기존 메뉴 그룹/구분선을 유지하고 중첩 카드 제거, 아이콘 정돈. 계정/학습 설정 기능 유지 |
+| 공통 모달 | 공통 흰 배경·본문/제목 토큰·20px 곡률 사용. 동작 변경 없음 |
+| 전체 연결 | Light & Refined 배경/Blue 조작색/Orange 브랜드 역할, 기존 경계·그림자·필터·AppBar·내비게이션 유지. Precision Neon 독립 다크 테마 유지 |
+
+Longitudinal 보존 검토: 원본 학습/성적 데이터 변경0, 사용자·대학·시험 ID 변경0, 과거/수정 이력 변경0, 계산/집계 의미 변경0, 도메인 간 데이터 결합 추가0, 개인정보/접근권한 변경0, 파생 UI만 변경하며 저장/UPDATE 의미 추가0.
+
+### 실제 Flutter 검수 화면
+
+모두 **합성 검수 데이터로 production Flutter 위젯을 렌더**했다. 운영 데이터·실기기 캡처가 아니다. PDF는 합성 1페이지 문서를 실제 PDFium/PdfViewer로 열었다. 배지는 검수 Provider에서만 활성화했고 운영 지급을 켜지 않았다. 한글 호스트 렌더는 PreviewKorean/Pretendard 대체 폰트 사용으로 기기 글꼴 최종 확인이 남는다.
+
+[통합 검수판](assets/student-activation-20261130/app90-phase45-20261208/overview.png) · [화면 인덱스](assets/student-activation-20261130/app90-phase45-20261208/render-index.json) · [빌드 증거](assets/student-activation-20261130/app90-phase45-20261208/build-receipt.json)
+
+- [홈 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/01-home.png)
+- [자료 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/02-materials.png)
+- [자료 상세 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/03-detail.png)
+- [PDF 열람 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/04-pdf.png)
+- [공부 타이머 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/05-timer.png)
+- [학습 통계 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/06-trends.png)
+- [모의고사 설정 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/07-setup.png)
+- [모의고사 응시 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/08-running.png)
+- [OMR 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/09-omr.png)
+- [채점 결과 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/10-result.png)
+- [LAB 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/11-lab.png)
+- [수능 LAB 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/12-scores.png)
+- [논술 LAB 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/13-essay.png)
+- [내신 LAB 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/14-school.png)
+- [MY 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/15-my.png)
+- [알림센터 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/16-notifications.png)
+- [배지 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/17-badges.png)
+- [설정 개별 화면](assets/student-activation-20261130/app90-phase45-20261208/18-settings.png)
+
+320px/200% 변형과 공통 모달·PDF 오류 상태도 같은 자산 폴더에 보존한다. 배지 컬렉션은 스크롤 상단 캡처이며 전체 Catalog 재디자인 검수판이 아니다.
+
+### 검증 및 남은 범위
+
+- 최신 제품 전체 Flutter **2,841 PASS / 9 SKIP**, Analyze PASS. 후보1b19415a의 fixture 보완까지 포함한 최종 전체 재실행도 **2,841 PASS / 9 SKIP** (109초), Analyze **0 issues** (9.3초).
+- PHASE1/2 22 + PHASE3 15 + PHASE4 24 = **61 PASS**, native PDF 1 PASS 별도. 390px/320px/320px·글자200%, 상태/클릭/스크롤 회귀 포함. OS 스크린리더/실기기 터치 전수 검수 PASS로 확대하지 않는다.
+- 1.0.8(90) Android debug APK, iOS release QA app **BUILT**. 제품 lib는 56348388과 동일; 후속 후보는 test만 보완. APP89/이전 APP90 QA 빌드 산출물 보존.
+- iPhone12ProMax QA 설치 PASS, 원격 실행은 Locked 거절 → 최신 실기기 화면/기능 **NOT_TESTED**. Android adb 목록0 → 설치/실기기 **NOT_TESTED**. Owner 재연결 요청 반복하지 않음.
+- 실제 출시 차단: Owner 최종 시각 승인, Claude2 전체 변경 리뷰, 최신 양OS 기기/운영앱 업데이트 회귀, 기존 배지 추가OFF설치·소급·live 승인 게이트와 활성화 후 검수. E18 보완/삭제ACK24h관측은 기존 별도 후속이며 이번 UI 검증으로 완료 처리하지 않는다.
+- 운영 배포·스토어 제출 HOLD, 무료2 CLOSED·대학 심볼/Evolution/essay_growth HOLD 유지.

@@ -365,3 +365,7 @@ Analyze PASS; badge/personal19PASS; MY render12PASS at360×640/428×926 and1×/2
 Guest/configured/unset profiles, card padding and >=48px action rows checked.
 2× PNG inspected; no overflow. New centering/density Owner visual spot-check pending.
 Then separate Wiki EOD closeout; not completed here.
+
+## 2026-12-08 PHASE4·5 적용
+
+자료 상세/PDF·알림·논술/내신·설정·공통Dialog/BottomSheet에 기존 Light & Refined 토큰을 확대했다. 신규 디자인 콘셉트/일반 다크모드 없음. [18개 실제 Flutter 렌더 및 검증](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보). 최종 시각 승인/실기기 확인은 아직 완료 아님.

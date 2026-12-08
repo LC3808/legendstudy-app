@@ -6241,3 +6241,7 @@ Owner 승인으로 B/C/D 및 후속27/18/2/41, 총174과목4860문항 공개. �
 ## 2026-12-08 학습 통계 가독성 후속
 
 기간별 합계 행·색상·구분선 및 주간 비교 별도 카드로 보완. 계산/기록 불변, 집계·화면26 PASS/Analyze PASS. [실제 Flutter 렌더·검증 범위](student-activation-ui-20261130.md#2026-12-08-학습-통계-요약-가독성-보완). 양OS 신규빌드/실기기 NOT_TESTED.
+
+## 2026-12-08 APP90 PHASE4·5
+
+제품56348388/검수후보1b19415a — 하위화면·공통모달 최소 확대,18개 합성 actualFlutter렌더,전체2841PASS/9SKIP·AnalyzePASS·양OSQA BUILT. iPhone12설치PASS/Locked·Android미연결로실기기NOT_TESTED. 출시88→후보전체Claude2리뷰범위준비,리뷰실행미완료. 운영/지급/Store0. [상세](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보).

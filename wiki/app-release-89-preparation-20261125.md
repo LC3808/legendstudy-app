@@ -198,3 +198,24 @@ Source `22e67a62`, version1.0.8/build90. Android debug APK/iOS development-signe
 전체Flutter2816PASS/9SKIP·AnalyzePASS. 리뷰R1–R3/긴필터 보완 및 PHASE3 홈·자료·학습/통계·MY 실제Flutter전후/작은화면/200% 검증. [개별화면·발견사항·보존범위](student-activation-ui-20261130.md#2026-12-08-claude-독립-리뷰-반영-및-phase-3).
 
 신규소스 기기설치/실기기/OS스크린리더/운영앱업데이트 **NOT_TESTED**. 설치직전기기연결해제, Owner ‘지금 연결 어려움’ 확인. 이전기기PASS와구분. 최신빌드재연결검수→PHASE3방향확인→PHASE4→최종전체변경Claude2차독립리뷰가남았다. 배지추가설치·실지급·live승인경계, E18별도보완, 삭제ACK24h관측후속유지. UI작업으로DB/운영배포/지급/Store변경0. 스토어제출HOLD.
+
+## 2026-12-08 PHASE4·5 통합 후보 및 Claude 2차 리뷰 범위
+
+후보 `1b19415a12f7b2121fda8b68ddc12ef906deb320` (제품56348388), QA **1.0.8(90)**. [검수 및 빌드 기록](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보). Android BUILT/기기NOT_TESTED, iOS BUILT/12ProMax QA설치PASS·Locked실행실패/기기NOT_TESTED. UPLOADED·SUBMITTED·APPROVED·RELEASED 아님. APP89 76cc4050/1.0.7(89) BUILT·UNRELEASED 보존.
+
+Claude2는 **준비 완료 / 리뷰 실행 NOT_TESTED**. 실제 출시 APP88 `08345b69b1d71c9038be50767bd849a7354d2b8e` → 후보 `1b19415a12f7b2121fda8b68ddc12ef906deb320` 전체 diff가 범위다. ancestry 확인PASS. UI만 또는 직전PHASE3만 리뷰하지 않는다. diff에 대규모 원문/산출물/Wiki 포함: lib 제품 변경53파일과 데이터/SQL/Worker/테스트를 분리해 읽되 제외로 간주하지 않는다.
+
+| 리뷰 영역 | 기존 코드·근거 및 확인 포인트 |
+|---|---|
+| UI/UX 전체 | lib/core/theme,shared/widgets,app/router·navigation_shell,각presentation; 설명/접근성/내비게이션 보존 |
+| 자동 D-Day | lib/features/home/day_event*,domain,repository; 학년도·KST·표시 기준 |
+| 전 학년·소수·등급 | lib/features/study/scoring,official_mock_selector,ingestion/candidates; decimal exactness·914/932·E18·추정 표시 |
+| 성적 DB/수능 LAB | mock_result_history,scoring_repository,lab/mock_results_panel 및 SQL; 응시 회차·계정 격리·재실행 |
+| 배지·P04/P05·소급 | lib/features/badges,study_badge candidates; 평생1회·기간이력·OFF gate·dry-run·묶음1건·원복 |
+| 통합 알림센터 | notifications controller/models/page,기존 RPC; 부분 실패·읽음·신규배지ACK |
+| 계정 삭제 ACK | APP diff만으로 대체 금지. token_v2 rollout manifest 및 실제 통합소스710f400/운영v39 대조; 오래된5f7dfa7 재배포금지. [운영 근거](notification-loading-fix-20261111.md) |
+| 무료2 | [CLOSED 정책/WEB·DB 근거](signup-credit-policy-two-20261125.md),credits/essay_beta_credit; 재실행/SQL재적용 금지 |
+| 인증·권한·격리 | 전체 변경의 RLS/RPC/owner 조건/캐시초기화; Android 과거계정격리PASS와 최신 후보 구분 |
+| 업데이트 호환성 | APP88→APP90 저장자료/성적/학습/로그인/잔액 보존; 별도QA bundle설치를 운영앱 업데이트검증으로 간주하지 않음 |
+
+리뷰 재현: `git diff --stat 08345b69..1b19415a12f7b2121fda8b68ddc12ef906deb320`, `git diff 08345b69..1b19415a12f7b2121fda8b68ddc12ef906deb320 -- lib test supabase tool android ios pubspec.yaml pubspec.lock`. 외부WEB/운영Worker는 위 기존 공식문서 소스·manifest와 별도 대조. 새 리뷰 인수인계 문서 생성 없음. 실제 출시 차단 항목은 UI 문서의 최신 항목을 따른다.
