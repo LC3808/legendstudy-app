@@ -329,3 +329,10 @@ iPhone 잔여채점/소수배점/저장복원/실계정격리, 양OS 실제배�
 22:48:13KST H·2분cron·G알림전달 활성화 DONE. [첫2회 성공/기존기록보존/관측예약](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화). 기존 승인 패키지 대기 항목은 해소됐고 15분/1h/24h 및 실제 신규조건 자동지급 E2E는 아직 NOT_TESTED. Owner 디자인/실제adminACK PASS 보존,reviewACKNULL 정상미확인.
 
 제품59aaab2f·기존 정식 AAB/IPA/해시/필수ON 설정·APP89/QA 산출물 유지, 재빌드0. Android 운영APP88 로그인 후 실제표시/서버 대조는 대기 중이며 서버수량으로 복원PASS 처리하지 않는다. 삭제 전 원본로컬 상태 복원 불입증은 유지. 동일앱 업데이트는 Android Play서명 호환 경로 및 iOS 실제 업데이트 미실행, 내부테스트 업로드/기존운영앱 변경은 별도 Owner 확인 필요. 미완료 iPhone채점/소수배점/저장복원·실계정흐름/무료2/WEBAPP 범위는 위 기록대로 NOT_TESTED, 이미 완료된 디자인/QA/계정격리 검증은 반복하지 않는다. 삭제ACK24h12/9 00:10 예약 유지. 출시 차단 해소 전 Store제출 승인 요청/제출 없음.
+
+
+### 2026-12-08 현재 후보 메타데이터 구분
+
+현재 제품 소스59aaab2f의 pubspec은1.0.6+88이며 정식 빌드 override 산출물은1.0.8(90)이다. 제품코드/버전파일을 재작성하거나 재빌드하지 않는다. current-status JSON의 candidate.version/build는 기존검사기의 소스 pubspec 대조값(1.0.6/88), artifact_version/artifact_build는 실제 정식산출물(1.0.8/90)로 명시한다. 현재후보 source/branch는59aaab2f/codex/app90-data-release-20261206, BUILT/UNRELEASED. 이는 운영APP88이나 보존APP89를 현재후보로 지정한 것이 아니다. 기존 정식 필수ON 설정·서명·SHA256 근거 보존.
+
+기기 보호check 통과 후 Android 운영 com.legendstudy.app1.0.6(88)/Play설치를 읽기로 확인했다. 현재시스템UI만 노출되어 로그인 후 서버/표시 대조는 NOT_TESTED, Owner에게 잠금해제/운영앱MY 요청. 실제 업데이트 설치/내부테스트 업로드 승인과 잔여실기기검증은 미완료다. 운영앱삭제/초기화/강제ACK/재빌드0. 배지1h12/8 23:49·삭제ACK24h12/9 00:10·배지24h12/9 22:49 기존예약ACTIVE 확인, 중복생성0.

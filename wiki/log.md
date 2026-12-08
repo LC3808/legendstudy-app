@@ -6309,3 +6309,8 @@ Owner OFF해제/명시승인 후 패키지9SHA·운영함수4MD5·권한/단일c
 ## 2026-12-08 배지 자동 지급 15분 관측
 
 23:04:54KST 확인:고정15분cron7/7성공·평균18.478ms/최대39.651ms,경계후1회성공별도. 30명82개/기간48·신규0·대기/실패/중복/미전달0·reviewACKNULL. 무처리안정성PASS/실제신규지급E2E NOT_TESTED. 15분예약종료,1h/24h유지. [근거](study-badge-system-v1-design.md#2026-12-08-자동-지급-15분-관측).
+
+
+## 2026-12-08 현재 출시 요약 정합성 정리
+
+current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNRELEASED로 일치. APP89/이전JSON은 history에보존, 완료된배지정책/소급/활성화를승인대기에서제거, WEB12/7근거반영. 기존3관측예약ACTIVE확인·중복예약0. 보호실행기check PASS 후 Android com.legendstudy.app1.0.6(88)/Play설치확인; 시스템UI만노출되어로그인후복원대조미완료. 재설치/초기화/재빌드/운영쓰기/Store0.
