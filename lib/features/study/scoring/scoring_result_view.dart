@@ -65,8 +65,11 @@ class ScoringResultView extends StatelessWidget {
                       key: ValueKey('review-jump-$n'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: color,
-                        side: BorderSide(color: color),
-                        minimumSize: const Size(56, 48),
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                        ),
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                       ),
                       onPressed: () => openAnswers(context, n),
                       child: Text('$n번'),
@@ -95,8 +98,7 @@ class ScoringResultView extends StatelessWidget {
           key: const Key('score-summary-banner'),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: const Color(0xFFEAF2FA),
-            border: Border.all(color: AppTokens.info, width: 1.5),
+            color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -107,10 +109,10 @@ class ScoringResultView extends StatelessWidget {
                 child: ExcludeSemantics(
                   child: Text(
                     '${score.rawScore} / ${score.maxScore}점',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
-                      color: AppTokens.info,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                 ),
@@ -136,7 +138,7 @@ class ScoringResultView extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 23,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF8E4600),
+                    color: AppTokens.primaryInk,
                   ),
                 ),
                 Material(
@@ -199,7 +201,7 @@ class ScoringResultView extends StatelessWidget {
           icon: const Icon(Icons.fact_check_outlined),
           label: const Text('답안 확인'),
           style: FilledButton.styleFrom(
-            backgroundColor: AppTokens.textPrimary,
+            backgroundColor: AppTokens.primary,
             foregroundColor: Colors.white,
             minimumSize: const Size(48, 52),
           ),
@@ -341,7 +343,9 @@ class _AnswerCard extends StatelessWidget {
                 : a.submitted == null
                 ? Colors.white
                 : const Color(0xFFFFF4F4),
-            border: Border.all(color: color, width: 1.2),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(

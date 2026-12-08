@@ -41,16 +41,16 @@ class StudyPage extends ConsumerWidget {
                       selected: study.mockSelected == entry.$1,
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(48, 56),
+                          minimumSize: const Size(48, 48),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
                             vertical: 12,
                           ),
                           side: BorderSide(
                             color: study.mockSelected == entry.$1
-                                ? AppTokens.textPrimary
+                                ? AppTokens.primary
                                 : AppTokens.cardBorder,
-                            width: study.mockSelected == entry.$1 ? 2 : 1,
+                            width: 1,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),

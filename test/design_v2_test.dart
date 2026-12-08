@@ -59,7 +59,7 @@ void main() {
       (AppTokens.textPrimary, AppTokens.background),
       (AppTokens.textSecondary, AppTokens.surface),
       (AppTokens.primaryInk, AppTokens.primarySoft),
-      (AppTokens.textPrimary, AppTokens.primary),
+      (AppTokens.surface, AppTokens.primary),
       (AppTokens.dangerInk, AppTokens.surface),
     ]) {
       expect(contrast(pair.$1, pair.$2), greaterThanOrEqualTo(4.5));

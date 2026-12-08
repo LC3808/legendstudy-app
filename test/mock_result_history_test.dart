@@ -83,11 +83,13 @@ void main() {
   test(
     'decimal SQL result and derived policy round-trip without losing precision',
     () async {
-      final fixture = jsonDecode(
-        File(
-          'supabase/candidates/grade_policy_20261206/decimal_flutter_fixture.json',
-        ).readAsStringSync(),
-      ) as Map;
+      final fixture =
+          jsonDecode(
+                File(
+                  'supabase/candidates/grade_policy_20261206/decimal_flutter_fixture.json',
+                ).readAsStringSync(),
+              )
+              as Map;
       final summary = Map<String, dynamic>.from(fixture['summary'] as Map);
       final detail = Map<String, dynamic>.from(fixture['detail'] as Map);
       final repo = SupabaseScoringRepository(
@@ -120,11 +122,13 @@ void main() {
   test(
     'real isolated SQL response round-trips through Flutter result detail',
     () async {
-      final fixture = jsonDecode(
-        File(
-          'supabase/candidates/mock_results_20261206/flutter_contract_fixture.json',
-        ).readAsStringSync(),
-      ) as Map;
+      final fixture =
+          jsonDecode(
+                File(
+                  'supabase/candidates/mock_results_20261206/flutter_contract_fixture.json',
+                ).readAsStringSync(),
+              )
+              as Map;
       for (final raw in fixture['results'] as List) {
         final item = raw as Map;
         final summary = Map<String, dynamic>.from(item['summary'] as Map);
@@ -167,8 +171,10 @@ void main() {
       '등급 산출 준비 중',
     );
     expect(
-      MockResultRecord.fromJson({...resultRow(), 'grade_kind': 'confirmed'})
-          .gradeLabel,
+      MockResultRecord.fromJson({
+        ...resultRow(),
+        'grade_kind': 'confirmed',
+      }).gradeLabel,
       '2등급',
     );
     expect(
@@ -184,37 +190,40 @@ void main() {
       throwsFormatException,
     );
   });
-  test('own RPC uses server filters and exclusive keyset cursor, no user supplied identity', () async {
-    final requests = <http.Request>[];
-    final repo = SupabaseScoringRepository(
-      config,
-      MockClient((r) async {
-        requests.add(r);
-        return http.Response(
-          jsonEncode([resultRow()]),
-          200,
-          headers: {'content-type': 'application/json; charset=utf-8'},
-        );
-      }),
-      owner: 'A',
-      token: 'test-token',
-    );
-    final rows = await repo.results(
-      MockResultQuery(
-        year: 2026,
-        gradeLevel: 2,
-        subjectId: 'subject',
-        beforeAt: DateTime.utc(2026, 12, 7),
-        beforeId: 'z',
-      ),
-    );
-    expect(rows.single.rawScore, 88);
-    final body = jsonDecode(requests.single.body) as Map;
-    expect(body['p_year'], 2026);
-    expect(body['p_grade_level'], 2);
-    expect(body.containsKey('user_id'), false);
-    expect(requests.single.url.path, endsWith('/rpc/list_own_mock_results'));
-  });
+  test(
+    'own RPC uses server filters and exclusive keyset cursor, no user supplied identity',
+    () async {
+      final requests = <http.Request>[];
+      final repo = SupabaseScoringRepository(
+        config,
+        MockClient((r) async {
+          requests.add(r);
+          return http.Response(
+            jsonEncode([resultRow()]),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+        owner: 'A',
+        token: 'test-token',
+      );
+      final rows = await repo.results(
+        MockResultQuery(
+          year: 2026,
+          gradeLevel: 2,
+          subjectId: 'subject',
+          beforeAt: DateTime.utc(2026, 12, 7),
+          beforeId: 'z',
+        ),
+      );
+      expect(rows.single.rawScore, 88);
+      final body = jsonDecode(requests.single.body) as Map;
+      expect(body['p_year'], 2026);
+      expect(body['p_grade_level'], 2);
+      expect(body.containsKey('user_id'), false);
+      expect(requests.single.url.path, endsWith('/rpc/list_own_mock_results'));
+    },
+  );
   test('duplicate/out-of-order/foreign filter result fails closed', () async {
     for (final data in [
       [resultRow(), resultRow()],
@@ -366,7 +375,8 @@ void main() {
       );
       await mount(t, history);
       expect(find.text('2026년 6월 고2 모의고사'), findsOneWidget);
-      expect(find.textContaining('88 / 100점 · 예상 2등급'), findsOneWidget);
+      expect(find.text('88 / 100점'), findsOneWidget);
+      expect(find.text('예상 2등급'), findsNWidgets(2));
       await t.tap(find.byKey(const Key('score-grade-filter')));
       await t.pumpAndSettle();
       await t.tap(find.text('고1').last);
@@ -380,13 +390,16 @@ void main() {
     final history = HistoryFake('A')..fail = true;
     await mount(t, history);
     expect(find.textContaining('불러오지 못했어요'), findsOneWidget);
-    expect(find.text('이 조건에 맞는 저장된 성적이 없어요.'), findsNothing);
+    expect(find.text('아직 저장된 성적이 없어요.'), findsNothing);
     history
       ..fail = false
       ..rows = [];
     await t.tap(find.text('다시 시도'));
     await t.pumpAndSettle();
-    expect(find.text('이 조건에 맞는 저장된 성적이 없어요.'), findsOneWidget);
+    expect(find.text('아직 저장된 성적이 없어요.'), findsOneWidget);
+    expect(find.text('1페이지'), findsNothing);
+    expect(find.text('다음'), findsNothing);
+    expect(find.text('모의고사 시작하기'), findsOneWidget);
   });
   testWidgets('pagination cursor uses last visible row, not extra lookahead', (
     t,
@@ -480,41 +493,44 @@ void main() {
       expect(history.queries.length, 1);
     },
   );
-  test('filter metadata is one authenticated call; duplicate subject IDs fail closed', () async {
-    final calls = <String>[];
-    final repo = SupabaseScoringRepository(
-      config,
-      MockClient((r) async {
-        calls.add(r.url.path);
-        return http.Response(
-          jsonEncode({
-            'years': [2026, 2024],
-            'grade_levels': [1, 3],
-            'subjects': [
-              {'id': 'math', 'label': 'Mathematics'},
-            ],
-          }),
-          200,
-        );
-      }),
-      owner: 'A',
-      token: 'x',
-    );
-    final filters = await repo.filters();
-    expect(filters.years, [2026, 2024]);
-    expect(calls.single, endsWith('/rpc/own_mock_result_filters'));
-    expect(
-      () => MockResultFilters.fromJson({
-        'years': <int>[],
-        'grade_levels': <int>[],
-        'subjects': [
-          {'id': 'math', 'label': 'Math A'},
-          {'id': 'math', 'label': 'Math B'},
-        ],
-      }),
-      throwsFormatException,
-    );
-  });
+  test(
+    'filter metadata is one authenticated call; duplicate subject IDs fail closed',
+    () async {
+      final calls = <String>[];
+      final repo = SupabaseScoringRepository(
+        config,
+        MockClient((r) async {
+          calls.add(r.url.path);
+          return http.Response(
+            jsonEncode({
+              'years': [2026, 2024],
+              'grade_levels': [1, 3],
+              'subjects': [
+                {'id': 'math', 'label': 'Mathematics'},
+              ],
+            }),
+            200,
+          );
+        }),
+        owner: 'A',
+        token: 'x',
+      );
+      final filters = await repo.filters();
+      expect(filters.years, [2026, 2024]);
+      expect(calls.single, endsWith('/rpc/own_mock_result_filters'));
+      expect(
+        () => MockResultFilters.fromJson({
+          'years': <int>[],
+          'grade_levels': <int>[],
+          'subjects': [
+            {'id': 'math', 'label': 'Math A'},
+            {'id': 'math', 'label': 'Math B'},
+          ],
+        }),
+        throwsFormatException,
+      );
+    },
+  );
   testWidgets(
     'filter failure does not hide loaded records and has independent retry',
     (t) async {

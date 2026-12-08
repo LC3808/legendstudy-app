@@ -76,22 +76,18 @@ void main() {
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
     await (FontLoader('DevicePreview')..addFont(
-          File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
-              .readAsBytes()
-              .then(ByteData.sublistView),
+          File(
+            '/System/Library/Fonts/AppleSDGothicNeo.ttc',
+          ).readAsBytes().then(ByteData.sublistView),
         ))
         .load();
   });
-  test('brand confirmed, no peach selections, actual contrast', () {
-    expect(AppTokens.primary, const Color(0xFFFFA300));
-    expect(AppTokens.brand, AppTokens.primary);
-    expect(AppTokens.primarySoft, AppTokens.cardBorder);
-    expect(
-      contrast(AppTokens.primary, AppTokens.textPrimary),
-      greaterThan(4.5),
-    );
-    expect(contrast(AppTokens.primary, Colors.white), lessThan(3));
-    expect(AppTheme.light.colorScheme.onPrimary, AppTokens.textPrimary);
+  test('APP90 blue UI preserves orange brand assets and readable contrast', () {
+    expect(AppTokens.brand, const Color(0xFFFFA300));
+    expect(AppTokens.primary, const Color(0xFF2563EB));
+    expect(AppTokens.primarySoft, const Color(0xFFEFF6FF));
+    expect(contrast(AppTokens.primary, Colors.white), greaterThan(4.5));
+    expect(AppTheme.light.colorScheme.onPrimary, Colors.white);
   });
   test(
     'provided dates only: prior/next/following skip school closure and weekend',
@@ -433,14 +429,29 @@ void main() {
             ),
             findsOneWidget,
           );
-          final totalText = t.widget<Text>(find.text('총 ${studyDuration(totals.fold<int>(0, (sum, value) => sum + value))}'));
-          final maxText = t.widget<Text>(find.text('일 최대 ${studyDuration(studyChartCeiling(totals).toInt())}'));
+          final totalText = t.widget<Text>(
+            find.text(
+              '총 ${studyDuration(totals.fold<int>(0, (sum, value) => sum + value))}',
+            ),
+          );
+          final maxText = t.widget<Text>(
+            find.text(
+              '일 최대 ${studyDuration(studyChartCeiling(totals).toInt())}',
+            ),
+          );
           expect(totalText.style!.fontWeight, FontWeight.w700);
           expect(totalText.style!.color, AppTokens.textPrimary);
           expect(maxText.style!.color, AppTokens.textSecondary);
           expect(find.text('·'), findsOneWidget);
-          final header = t.widget<Wrap>(find.ancestor(of: find.text('이번 주'), matching: find.byType(Wrap)).first);
-          expect(header.children[1], isA<Text>()); // Total follows week without a dot.
+          final header = t.widget<Wrap>(
+            find
+                .ancestor(of: find.text('이번 주'), matching: find.byType(Wrap))
+                .first,
+          );
+          expect(
+            header.children[1],
+            isA<Text>(),
+          ); // Total follows week without a dot.
           final ratio = studyChartCeiling(totals) == 0
               ? 0
               : studyChartAverage(totals) / studyChartCeiling(totals);

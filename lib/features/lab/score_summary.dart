@@ -99,7 +99,6 @@ class ScoreOverviewPage extends ConsumerWidget {
     final owner = auth.value?.userId;
     return ShellPage(
       children: [
-        const SectionHeader('수능 LAB 성적 기록'),
         if (auth.hasError) ...[
           const Text('로그인 상태를 확인하지 못했어요.'),
           TextButton(
@@ -117,13 +116,14 @@ class ScoreOverviewPage extends ConsumerWidget {
           Text(mockScoreSummary(study.attempts)),
           ScoringHistory(study: study),
         ],
-        TextButton(
-          onPressed: () {
-            study.selectMock(true);
-            context.go('/study');
-          },
-          child: const Text('모의고사로 가기'),
-        ),
+        if (owner == null)
+          TextButton(
+            onPressed: () {
+              study.selectMock(true);
+              context.go('/study');
+            },
+            child: const Text('모의고사로 가기'),
+          ),
       ],
     );
   }

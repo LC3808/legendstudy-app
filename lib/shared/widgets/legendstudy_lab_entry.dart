@@ -29,7 +29,7 @@ class LabEntryCard extends StatelessWidget {
       minVerticalPadding: 0,
       title: Row(
         children: [
-          Icon(icon, size: 22),
+          Icon(icon, size: 22, color: Theme.of(context).colorScheme.primary),
           const SizedBox(width: 8),
           Expanded(child: Text(title, style: AppTokens.cardTitle)),
           if (status != null) ...[status!, const SizedBox(width: 8)],
@@ -37,14 +37,11 @@ class LabEntryCard extends StatelessWidget {
         ],
       ),
       subtitle: Padding(
-        padding: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.only(top: 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              description,
-              style: AppTokens.secondary.copyWith(color: AppTokens.textPrimary),
-            ),
+            Text(description, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 6),
             Text(note, style: AppTokens.secondary.copyWith(fontSize: 13)),
           ],

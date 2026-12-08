@@ -113,6 +113,14 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                   ],
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: LinearProgressIndicator(
+                  value: draft.answered / draft.answers.length,
+                  semanticsLabel:
+                      '답안 입력 ${draft.answered} / ${draft.answers.length}문항',
+                ),
+              ),
               TextButton(
                 onPressed: () => showModalBottomSheet<void>(
                   context: context,
@@ -222,22 +230,10 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                                             style: TextButton.styleFrom(
                                               minimumSize: const Size(48, 48),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? const Color(0xFF161616)
-                                                  : null,
-                                              disabledForegroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? Colors.white
-                                                  : null,
-                                              disabledBackgroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? const Color(0xFF161616)
-                                                  : null,
                                               foregroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? Colors.white
-                                                  : AppTokens.textPrimary,
+                                                  AppTokens.textPrimary,
+                                              disabledForegroundColor:
+                                                  AppTokens.textSecondary,
                                             ),
                                             onPressed: enabled
                                                 ? () => c.selectAnswer(
@@ -248,11 +244,54 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                                                         : choice,
                                                   )
                                                 : null,
-                                            child: Text(
-                                              ['①', '②', '③', '④', '⑤'][choice -
-                                                  1],
-                                              style: const TextStyle(
-                                                fontSize: 18,
+                                            child: Container(
+                                              key: ValueKey(
+                                                'answer-mark-$n-$choice',
+                                              ),
+                                              alignment: Alignment.center,
+                                              width:
+                                                  (32 *
+                                                          MediaQuery.textScalerOf(
+                                                            context,
+                                                          ).scale(1))
+                                                      .clamp(32, 44),
+                                              height:
+                                                  (32 *
+                                                          MediaQuery.textScalerOf(
+                                                            context,
+                                                          ).scale(1))
+                                                      .clamp(32, 44),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color:
+                                                    draft.answers[n - 1] ==
+                                                        choice
+                                                    ? AppTokens.primary
+                                                    : null,
+                                                border: Border.all(
+                                                  color:
+                                                      draft.answers[n - 1] ==
+                                                          choice
+                                                      ? AppTokens.primary
+                                                      : AppTokens.cardBorder,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                '$choice',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  height: 1.1,
+                                                  fontWeight:
+                                                      draft.answers[n - 1] ==
+                                                          choice
+                                                      ? FontWeight.w700
+                                                      : FontWeight.w400,
+                                                  color:
+                                                      draft.answers[n - 1] ==
+                                                          choice
+                                                      ? Colors.white
+                                                      : AppTokens.textPrimary,
+                                                ),
                                               ),
                                             ),
                                           ),

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/supabase/supabase_providers.dart';
+import '../../core/theme/app_theme.dart';
+import '../../shared/widgets/compact_filter.dart';
 import '../study/application/study_controller.dart';
 import '../study/scoring/mock_result_history.dart';
 import '../study/scoring/scoring_models.dart';
@@ -121,31 +123,29 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
     for (final row in rows) {
       grouped.putIfAbsent(row.examId, () => []).add(row);
     }
+    final filtered = year != null || grade != null || subject != null;
     final sortedYears = years.toList()..sort((a, b) => b.compareTo(a));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('자동채점한 성적을 계정에 저장하고 시험별로 모아 보여드려요.'),
+        const Text('자동채점한 성적을 시험별로 모아 보여드려요.', style: AppTokens.secondary),
         const SizedBox(height: 12),
         Wrap(
-          spacing: 12,
+          spacing: 8,
           runSpacing: 8,
           children: [
-            DropdownButton<int>(
+            CompactFilter<int>(
               key: const Key('score-year-filter'),
               value: year,
-              hint: const Text('시행 연도 전체'),
+              hint: const Text('연도 전체'),
               items: [
-                const DropdownMenuItem<int>(
-                  value: null,
-                  child: Text('시행 연도 전체'),
-                ),
+                const DropdownMenuItem<int>(value: null, child: Text('연도 전체')),
                 for (final v in sortedYears)
                   DropdownMenuItem(value: v, child: Text('$v년')),
               ],
               onChanged: loading ? null : (v) => filter(() => year = v),
             ),
-            DropdownButton<int>(
+            CompactFilter<int>(
               key: const Key('score-grade-filter'),
               value: grade,
               hint: const Text('학년 전체'),
@@ -156,7 +156,7 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
               ],
               onChanged: loading ? null : (v) => filter(() => grade = v),
             ),
-            DropdownButton<String>(
+            CompactFilter<String>(
               key: const Key('score-subject-filter'),
               value: subject,
               hint: const Text('과목 전체'),
@@ -186,9 +186,44 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
             ScoringHistory(study: widget.study),
         ] else ...[
           if (rows.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
-              child: Text('이 조건에 맞는 저장된 성적이 없어요.'),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 40),
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.assessment_outlined,
+                    size: 36,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    filtered ? '선택한 조건에 해당하는 성적이 없어요.' : '아직 저장된 성적이 없어요.',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  if (!filtered)
+                    const Text(
+                      '모의고사를 채점하면\n시험별 성적을 확인할 수 있어요.',
+                      textAlign: TextAlign.center,
+                      style: AppTokens.secondary,
+                    ),
+                  const SizedBox(height: 20),
+                  FilledButton(
+                    onPressed: filtered
+                        ? () => filter(() {
+                            year = null;
+                            grade = null;
+                            subject = null;
+                          })
+                        : () {
+                            widget.study.selectMock(true);
+                            context.go('/study');
+                          },
+                    child: Text(filtered ? '필터 초기화' : '모의고사 시작하기'),
+                  ),
+                ],
+              ),
             ),
           for (final group in grouped.values)
             Card(
@@ -201,17 +236,12 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                       scoringDisplayTitle(group.first.title),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    Text(group.first.examContext),
+                    if (group.first.examDate != null)
+                      Text(group.first.examDate!, style: AppTokens.caption),
+                    const SizedBox(height: 8),
                     for (final record in group)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(
-                          '${record.subject ?? '과목 미확인'}${record.variantLabel.isEmpty ? '' : ' · ${record.variantLabel}'}',
-                        ),
-                        subtitle: Text(
-                          '${record.rawScore} / ${record.maxScore}점 · ${record.gradeLabel}\n${record.attemptNumber}회차',
-                        ),
-                        trailing: const Icon(Icons.chevron_right),
+                      _ScoreRecordRow(
+                        record: record,
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => MockResultDetailPage(
@@ -225,44 +255,122 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                 ),
               ),
             ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              TextButton(
-                onPressed: cursors.length > 1
-                    ? () {
-                        cursors.removeLast();
-                        load();
-                      }
-                    : null,
-                child: const Text('이전'),
-              ),
-              Text('${cursors.length}페이지'),
-              TextButton(
-                onPressed: hasNext
-                    ? () {
-                        cursors.add(rows.last);
-                        load();
-                      }
-                    : null,
-                child: const Text('다음'),
-              ),
-            ],
-          ),
-          TextButton.icon(
-            onPressed: () {
-              cursors
-                ..clear()
-                ..add(null);
-              load();
-            },
-            icon: const Icon(Icons.refresh),
-            label: const Text('성적 새로고침'),
-          ),
+          if (cursors.length > 1 || hasNext)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: cursors.length > 1
+                      ? () {
+                          cursors.removeLast();
+                          load();
+                        }
+                      : null,
+                  child: const Text('이전'),
+                ),
+                Text('${cursors.length}페이지'),
+                TextButton(
+                  onPressed: hasNext
+                      ? () {
+                          cursors.add(rows.last);
+                          load();
+                        }
+                      : null,
+                  child: const Text('다음'),
+                ),
+              ],
+            ),
+          if (rows.isNotEmpty)
+            TextButton(
+              onPressed: () {
+                widget.study.selectMock(true);
+                context.go('/study');
+              },
+              child: const Text('모의고사로 가기'),
+            ),
+          if (rows.isNotEmpty)
+            TextButton.icon(
+              onPressed: () {
+                cursors
+                  ..clear()
+                  ..add(null);
+                load();
+              },
+              icon: const Icon(Icons.refresh),
+              label: const Text('성적 새로고침'),
+            ),
         ],
       ],
     );
   }
+}
+
+/// Keeps scores comparable while allowing large accessibility text to reflow.
+class _ScoreRecordRow extends StatelessWidget {
+  const _ScoreRecordRow({required this.record, required this.onTap});
+  final MockResultRecord record;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final stacked = MediaQuery.textScalerOf(context).scale(14) > 20;
+          final identity = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${record.subject ?? '과목 미확인'}${record.variantLabel.isEmpty ? '' : ' · ${record.variantLabel}'}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text('${record.attemptNumber}회차', style: AppTokens.caption),
+            ],
+          );
+          final result = Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${record.rawScore} / ${record.maxScore}점',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              Text(
+                record.gradeLabel,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          );
+          if (stacked) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: identity),
+                    const Icon(Icons.chevron_right, size: 20),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                result,
+              ],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: identity),
+              result,
+              const SizedBox(width: 8),
+              const Icon(Icons.chevron_right, size: 20),
+            ],
+          );
+        },
+      ),
+    ),
+  );
 }
 
 class MockResultDetailPage extends ConsumerStatefulWidget {

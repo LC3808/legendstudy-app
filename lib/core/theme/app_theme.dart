@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
-/// Owner-confirmed icon brand #FFA300 with neutral selection surfaces. Functional color roles, never per-screen accents.
+/// APP90 Light & Refined UI. The original orange brand artwork is preserved.
 abstract final class AppTokens {
-  static const primary = Color(0xFFFFA300);
-  static const primaryDark = Color(0xFF9A5800);
-  static const primarySoft = Color(0xFFE6E9EE);
+  static const primary = Color(0xFF2563EB);
+  static const primaryDark = Color(0xFF1D4ED8);
+  static const primarySoft = Color(0xFFEFF6FF);
   static const brand = Color(0xFFFFA300);
-  static const background = Color(0xFFF4F6F8);
+  static const background = Color(0xFFF8FAFC);
   static const surface = Color(0xFFFFFFFF);
   static const surfaceWarm = surface; // Compatibility alias for existing cards.
-  static const textPrimary = Color(0xFF1B2A4A);
+  static const textPrimary = Color(0xFF17233B);
   static const textSecondary = Color(0xFF5B6472);
   static const textTertiary = Color(0xFF8A93A3);
   // Palette orange is a fill, not small text on white. Accessible ink variants.
-  static const primaryInk = Color(0xFFA94B00);
+  static const primaryInk = Color(0xFF1D4ED8);
   static const dangerInk = Color(0xFFB42332);
   static const info = Color(0xFF2563A8);
   static const success = Color(0xFF1F9D57);
@@ -21,15 +21,15 @@ abstract final class AppTokens {
   static const danger = Color(0xFFE5484D);
   static const disabled = Color(0xFFC2C7D0);
   static const divider = Color(0xFFEDF0F3);
-  static const cardBorder = Color(0xFFE6E9EE);
+  static const cardBorder = Color(0xFFE2E8F0);
   // Major groups share the exact Owner-approved Home shadow; depth is fixed.
-  static const majorSurfaceBorder = Color(0xFFC4CCD7);
+  static const majorSurfaceBorder = cardBorder;
   static const majorSurfaceShadow = [
-    BoxShadow(color: Color(0x0D1B2A4A), offset: Offset(0, 2), blurRadius: 4),
+    BoxShadow(color: Color(0x0617233B), offset: Offset(0, 2), blurRadius: 4),
   ];
   static const homeCardVerticalPadding = space8;
   static const homeCardGap = space8;
-  static const navigationIndicator = primarySoft;
+  static const navigationIndicator = Colors.transparent;
   static const space2 = 2.0, space4 = 4.0, space8 = 8.0, space12 = 12.0;
   static const space16 = 16.0, space20 = 20.0, space24 = 24.0, space32 = 32.0;
   static const radiusSm = 10.0,
@@ -38,8 +38,8 @@ abstract final class AppTokens {
       radiusPill = 999.0;
   static const iconSize = 24.0, iconDense = 20.0, iconNav = 22.0;
   static const pageTitle = TextStyle(
-    fontSize: 24,
-    fontWeight: FontWeight.w800,
+    fontSize: 27,
+    fontWeight: FontWeight.w700,
     height: 1.25,
   );
   static const hero = TextStyle(
@@ -89,7 +89,7 @@ abstract final class AppTheme {
           brightness: Brightness.light,
         ).copyWith(
           primary: AppTokens.primary,
-          onPrimary: AppTokens.textPrimary,
+          onPrimary: AppTokens.surface,
           primaryContainer: AppTokens.primarySoft,
           onPrimaryContainer: AppTokens.textPrimary,
           secondary: AppTokens.primaryInk,
@@ -121,6 +121,12 @@ abstract final class AppTheme {
         foregroundColor: AppTokens.textPrimary,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
+        scrolledUnderElevation: 0,
+        titleTextStyle: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: AppTokens.textPrimary,
+        ),
       ),
       iconTheme: const IconThemeData(
         size: AppTokens.iconSize,
@@ -130,7 +136,7 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         color: AppTokens.surface,
         surfaceTintColor: Colors.transparent,
-        elevation: 1,
+        elevation: 0,
         shadowColor: const Color(0x0F141E32),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTokens.radiusMd),
@@ -173,6 +179,24 @@ abstract final class AppTheme {
           borderSide: const BorderSide(color: AppTokens.primaryInk, width: 2),
         ),
       ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? AppTokens.primaryInk
+                : AppTokens.textSecondary,
+          ),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? AppTokens.primarySoft
+                : AppTokens.surface,
+          ),
+          side: const WidgetStatePropertyAll(
+            BorderSide(color: AppTokens.cardBorder),
+          ),
+        ),
+      ),
       chipTheme: ChipThemeData(
         backgroundColor: AppTokens.surface,
         selectedColor: AppTokens.primarySoft,
@@ -185,6 +209,8 @@ abstract final class AppTheme {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       ),
       navigationBarTheme: NavigationBarThemeData(
+        height: 64,
+        elevation: 0,
         backgroundColor: AppTokens.surface,
         indicatorColor: AppTokens.navigationIndicator,
         iconTheme: WidgetStateProperty.resolveWith(
@@ -214,7 +240,7 @@ abstract final class AppTheme {
           minimumSize: const Size(48, 48),
         ),
       ),
-      // Owner Oct10: navy primary, neutral secondary; brand accents remain.
+      // Primary action and secondary outline share sizing, not visual weight.
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppTokens.textPrimary, // navy label (high contrast)
@@ -229,7 +255,7 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           foregroundColor: AppTokens.surface,
-          backgroundColor: AppTokens.textPrimary,
+          backgroundColor: AppTokens.primary,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           minimumSize: const Size(48, 48),
           shape: shape,
