@@ -74,7 +74,7 @@ class ProfilePage extends ConsumerWidget {
                         data: (p) => Row(
                           children: [
                             SizedBox(
-                              width: 72,
+                              width: 56,
                               child: ProfileAvatar(
                                 key: ValueKey(currentUserId),
                               ),
@@ -88,7 +88,7 @@ class ProfilePage extends ConsumerWidget {
                                     p?.displayName ?? '닉네임 설정',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .titleMedium,
+                                        .titleLarge,
                                   ),
                                   if (p?.displayName?.trim().isNotEmpty != true)
                                     TextButton(
@@ -104,8 +104,8 @@ class ProfilePage extends ConsumerWidget {
                     : GuestAccountPrompt(onLogin: () => context.push('/auth')),
               ),
               if (auth.value?.isAuthenticated == true) ...[
+                const Divider(height: 24),
                 const LearningInfoRow(),
-                const CreditBalanceCard(showTopUp: true, showHistory: true),
               ],
             ],
           ),
@@ -113,6 +113,11 @@ class ProfilePage extends ConsumerWidget {
         if (!auth.isLoading &&
             !auth.hasError &&
             auth.value?.isAuthenticated == true) ...[
+          const SizedBox(height: 12),
+          const LsCard(
+            padding: _myCardPadding,
+            child: CreditBalanceCard(showTopUp: true, showHistory: true),
+          ),
           const ProfileCompletionCard(),
           const SectionHeader('학습'),
           Consumer(
@@ -158,16 +163,19 @@ class ProfilePage extends ConsumerWidget {
               children: [
                 LsListRow(
                   title: '저장한 자료',
+                  icon: Icons.bookmark_border,
                   onTap: () => context.push('/my/saved'),
                 ),
                 const Divider(),
                 LsListRow(
                   title: '최근 본 자료',
+                  icon: Icons.history,
                   onTap: () => context.push('/my/recent'),
                 ),
                 const Divider(),
                 LsListRow(
                   title: '다운로드한 자료',
+                  icon: Icons.download_outlined,
                   onTap: () => context.push('/my/downloads'),
                 ),
               ],

@@ -236,8 +236,8 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                       scoringDisplayTitle(group.first.title),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    if (group.first.examDate != null)
-                      Text(group.first.examDate!, style: AppTokens.caption),
+                    if (group.first.examContext.isNotEmpty)
+                      Text(group.first.examContext, style: AppTokens.caption),
                     const SizedBox(height: 8),
                     for (final record in group) ...[
                       if (record != group.first) const Divider(height: 1),

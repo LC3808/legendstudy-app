@@ -46,27 +46,27 @@ class HomeGreeting extends ConsumerWidget {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppTokens.space12),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // Keep full-sized text and 48dp actions on compact/large-text layouts.
-          if (constraints.maxWidth < 320 ||
-              MediaQuery.textScalerOf(context).scale(16) > 22) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                greeting,
-                Align(alignment: Alignment.centerRight, child: actions),
-              ],
-            );
-          }
-          return Row(
+      padding: const EdgeInsets.only(bottom: AppTokens.space16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
             children: [
-              Expanded(child: greeting),
+              Text(
+                'LegendStudy+',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               actions,
             ],
-          );
-        },
+          ),
+          const SizedBox(height: 16),
+          greeting,
+          const SizedBox(height: 6),
+          const Text('오늘의 학습을 차근차근 이어가세요.', style: AppTokens.secondary),
+        ],
       ),
     );
   }
@@ -89,7 +89,10 @@ class HomeStudyCard extends ConsumerWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               const Text('오늘 공부', style: AppTokens.secondary),
-              Text(studyDuration(study.week.last), style: AppTokens.hero),
+              Text(
+                studyDuration(study.week.last),
+                style: AppTokens.hero.copyWith(color: AppTokens.primary),
+              ),
             ],
           )
         : Text(study.summary);

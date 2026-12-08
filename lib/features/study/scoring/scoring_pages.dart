@@ -99,9 +99,14 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                   children: [
                     Semantics(
                       label: '남은 시간',
-                      child: Text(
-                        timerDigits(c.remainingMs.clamp(0, 43200000)),
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      value:
+                          '${(c.remainingMs.clamp(0, 43200000) / 60000).ceil()}분',
+                      liveRegion: false,
+                      child: ExcludeSemantics(
+                        child: Text(
+                          timerDigits(c.remainingMs.clamp(0, 43200000)),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
                     Text('답안 ${draft.answered} / ${draft.answers.length}'),

@@ -93,6 +93,8 @@ class ScoringResultView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ExamTitleBanner(title: attempt.title, subject: attempt.subject),
+        if (storedResult?.examContext.isNotEmpty == true)
+          Text(storedResult!.examContext, style: AppTokens.caption),
         const SizedBox(height: 20),
         Container(
           key: const Key('score-summary-banner'),

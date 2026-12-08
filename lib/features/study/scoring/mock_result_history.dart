@@ -1,4 +1,5 @@
 import 'scoring_models.dart';
+import 'scoring_display_title.dart';
 
 /// Server-owned projection. Never confused with a self-entered official result.
 class MockResultRecord {
@@ -161,11 +162,12 @@ class MockResultRecord {
             : basis['method'] == 'internal_estimate'
             ? '추정 '
             : '예상 '}${best == worst ? '$best' : '$best~$worst'}등급';
-  String get examContext => [
-    examDate ?? '시행일 미확인',
-    if (gradeLevel != null) '고$gradeLevel',
-    if (academicYear != null && academicYear != year) '$academicYear학년도',
-  ].join(' · ');
+  String get examContext => scoringExamContext(
+    title,
+    examDate: examDate,
+    gradeLevel: gradeLevel,
+    academicYear: academicYear,
+  );
 }
 
 class MockResultQuery {

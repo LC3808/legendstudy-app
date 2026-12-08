@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:legendstudy_app/features/study/scoring/scoring_display_title.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -45,6 +47,45 @@ class PreviewScoring extends FakeScoring {
 Future<void> Function(String, WidgetTester)? nativeCapture;
 
 void main() {
+  test('verified exam metadata omits missing date and duplicate identity', () {
+    expect(
+      scoringExamContext(
+        '2027학년도 고3 6월 모의평가',
+        gradeLevel: 3,
+        academicYear: 2027,
+      ),
+      isEmpty,
+    );
+    expect(
+      scoringExamContext(
+        '6월 모의평가',
+        gradeLevel: 3,
+        academicYear: 2027,
+        examDate: '2026-06-04',
+      ),
+      '2026-06-04 · 고3 · 2027학년도',
+    );
+    expect(
+      scoringExamContext(
+        '2026년 6월 고등학교 2학년 시험',
+        gradeLevel: 2,
+        academicYear: 2026,
+      ),
+      '2026학년도',
+    );
+    expect(
+      scoringExamContext(
+        '2026학년도 고2 시험',
+        gradeLevel: 2,
+        academicYear: 2026,
+        examDate: '  ',
+      ),
+      isEmpty,
+    );
+    expect(scoringExamContext('고1 모의고사', gradeLevel: 1), isEmpty);
+    expect(scoringExamContext('시험', examDate: null), isEmpty);
+    expect(scoringExamContext('고10 시험', gradeLevel: 1), '고1');
+  });
   const render = bool.fromEnvironment('UI_RENDER');
   const stage = String.fromEnvironment('UI_STAGE', defaultValue: 'after');
   setUpAll(() async {
@@ -53,9 +94,9 @@ void main() {
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
     await (FontLoader('PreviewKorean')..addFont(
-          File(
-            '/System/Library/Fonts/AppleSDGothicNeo.ttc',
-          ).readAsBytes().then(ByteData.sublistView),
+          File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
+              .readAsBytes()
+              .then(ByteData.sublistView),
         ))
         .load();
   });
@@ -83,8 +124,9 @@ void main() {
             addTearDown(t.view.resetPhysicalSize);
             addTearDown(t.view.resetDevicePixelRatio);
           }
+          final clock = TestClock();
           final c = StudyController(
-            TestClock(),
+            clock,
             TestStore(),
             () => TestRepo('A'),
             ticking: false,
@@ -135,11 +177,14 @@ void main() {
           } else {
             body = SingleChildScrollView(
               padding: const EdgeInsets.all(20),
-              child: MockExamPanel(
-                study: c,
-                start: c.startMock,
-                notifications: TestAlerts(),
-                startBusy: false,
+              child: ListenableBuilder(
+                listenable: c,
+                builder: (context, _) => MockExamPanel(
+                  study: c,
+                  start: c.startMock,
+                  notifications: TestAlerts(),
+                  startBusy: false,
+                ),
               ),
             );
           }
@@ -238,6 +283,74 @@ void main() {
               image.dispose();
             });
           }
+          // Reach and operate core controls; absence of overflow alone is insufficient.
+          if (name == '02-scores') {
+            expect(find.text('86 / 100점'), findsOneWidget);
+            expect(find.text('예상 2등급'), findsNWidgets(2));
+            final filter = find.byType(DropdownButton<int>).first;
+            await t.ensureVisible(filter);
+            expect(filter.hitTestable(), findsOneWidget);
+            await t.tap(filter);
+            await t.pumpAndSettle();
+            expect(find.text('2026년').last.hitTestable(), findsOneWidget);
+            await t.tap(find.text('2026년').last);
+            await t.pumpAndSettle();
+            expect(history.queries.last.year, 2026);
+          } else if (name == '04-setup') {
+            final start = find.widgetWithText(FilledButton, '시험 시작');
+            await t.ensureVisible(start);
+            expect(start.hitTestable(), findsOneWidget);
+            await t.tap(start);
+            await t.pumpAndSettle();
+            expect(c.draft, isNotNull);
+          } else if (name == '06-omr') {
+            final option = find.byKey(const ValueKey('answer-9-5'));
+            await t.ensureVisible(option);
+            expect(option.hitTestable(), findsOneWidget);
+            await t.tap(option);
+            await t.pumpAndSettle();
+            expect(c.draft!.answers!.answers[8], 5);
+            expect(find.text('답안 9 / 45'), findsOneWidget);
+            final submit = find.widgetWithText(FilledButton, '제출하고 채점하기');
+            await t.ensureVisible(submit);
+            expect(submit.hitTestable(), findsOneWidget);
+            await t.tap(submit);
+            await t.pumpAndSettle();
+            expect(find.text('시험을 제출할까요?'), findsOneWidget);
+          } else if (name == '07-result') {
+            final score = c.attempts.single.result!;
+            expect(
+              find.text('${score.rawScore} / ${score.maxScore}점'),
+              findsOneWidget,
+            );
+            final answers = find.widgetWithText(FilledButton, '답안 확인');
+            await t.ensureVisible(answers);
+            expect(answers.hitTestable(), findsOneWidget);
+            await t.tap(answers);
+            await t.pumpAndSettle();
+            expect(find.byType(ScoringAnswersPage), findsOneWidget);
+          } else if (name == '05-running') {
+            final handle = t.ensureSemantics();
+            final timer = find.bySemanticsLabel('남은 시험 시간');
+            expect(timer, findsOneWidget);
+            expect(t.getSemantics(timer).getSemanticsData().value, '80분');
+            expect(
+              t
+                  .getSemantics(timer)
+                  .getSemanticsData()
+                  .flagsCollection
+                  .isLiveRegion,
+              isFalse,
+            );
+            expect(find.bySemanticsLabel('01:20:00'), findsNothing);
+            clock.advance(1000);
+            await c.tick();
+            await t.pumpAndSettle();
+            expect(t.getSemantics(timer).getSemanticsData().value, '80분');
+            expect(find.text('01:19:59'), findsOneWidget);
+            handle.dispose();
+          }
+          expect(t.takeException(), isNull);
           await t.pumpWidget(const SizedBox());
         },
       );

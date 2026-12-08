@@ -35,7 +35,8 @@ class StudyPage extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 12),
             child: Row(
               children: [
-                for (final entry in [(false, '공부 타이머'), (true, '모의고사')])
+                for (final entry in [(false, '공부 타이머'), (true, '모의고사')]) ...[
+                  if (entry.$1) const SizedBox(width: 8),
                   Expanded(
                     child: Semantics(
                       selected: study.mockSelected == entry.$1,
@@ -72,6 +73,7 @@ class StudyPage extends ConsumerWidget {
                       ),
                     ),
                   ),
+                ],
               ],
             ),
           ),
@@ -208,35 +210,71 @@ class StudyTimerDisplay extends StatelessWidget {
       TimerPhase.idle => '대기 상태',
     };
     final minutes = study.elapsedMs ~/ 60000;
-    return Semantics(
-      label: phase == TimerPhase.idle
-          ? '공부 타이머, 대기 상태, 0시간 0분 0초'
-          : '공부 타이머, $label, ${minutes ~/ 60}시간 ${minutes % 60}분',
-      child: ExcludeSemantics(
-        child: Column(
-          children: [
-            LayoutBuilder(
-              builder: (context, box) {
-                final scale = MediaQuery.textScalerOf(context).scale(1);
-                final size = (box.maxWidth / (4.9 * scale)).clamp(24.0, 48.0);
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: Text(
-                    timerDigits(study.elapsedMs),
-                    key: const Key('study-clock'),
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: size,
-                      fontWeight: FontWeight.w700,
-                      color: AppTokens.textPrimary,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+    return Center(
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.all(16),
+        constraints: const BoxConstraints(maxWidth: 256),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppTokens.primarySoft,
+          border: Border.all(
+            color: phase == TimerPhase.running
+                ? AppTokens.primary
+                : AppTokens.cardBorder,
+            width: 3,
+          ),
+        ),
+        child: AspectRatio(
+          aspectRatio: 1,
+          child: Center(
+            child: Semantics(
+              label: phase == TimerPhase.idle
+                  ? '공부 타이머, 대기 상태, 0시간 0분 0초'
+                  : '공부 타이머, $label, ${minutes ~/ 60}시간 ${minutes % 60}분',
+              child: ExcludeSemantics(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.timer_outlined,
+                      color: AppTokens.primary,
+                      size: 24,
                     ),
-                  ),
-                );
-              },
+                    LayoutBuilder(
+                      builder: (context, box) {
+                        final scale = MediaQuery.textScalerOf(context).scale(1);
+                        final size = (box.maxWidth / (4.9 * scale)).clamp(
+                          24.0,
+                          48.0,
+                        );
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            timerDigits(study.elapsedMs),
+                            key: const Key('study-clock'),
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: size,
+                              fontWeight: FontWeight.w700,
+                              color: AppTokens.textPrimary,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    Text(
+                      label,
+                      style: const TextStyle(color: AppTokens.textSecondary),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            Text(label, style: const TextStyle(color: AppTokens.textSecondary)),
-          ],
+          ),
         ),
       ),
     );

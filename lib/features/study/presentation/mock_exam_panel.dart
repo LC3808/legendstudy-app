@@ -514,44 +514,51 @@ class _MockExamPanelState extends State<MockExamPanel> {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),
           child: Center(
-            child: SizedBox.square(
-              dimension: 240,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox.expand(
-                    child: CircularProgressIndicator(
-                      value: (remaining / (d.mock!.plannedSeconds * 1000))
-                          .clamp(0.0, 1.0),
-                      strokeWidth: 7,
-                      strokeCap: StrokeCap.round,
-                      backgroundColor: AppTokens.primarySoft,
-                      semanticsLabel: '남은 시험 시간',
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Text('남은 시간', style: AppTokens.secondary),
-                        const SizedBox(height: 8),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            timerDigits(((remaining + 999) ~/ 1000) * 1000),
-                            key: const Key('mock-clock'),
-                            style: const TextStyle(
-                              fontSize: 44,
-                              fontWeight: FontWeight.w700,
-                              fontFeatures: [FontFeature.tabularFigures()],
-                            ),
-                          ),
+            child: Semantics(
+              label: '남은 시험 시간',
+              value: '${(remaining / 60000).ceil()}분',
+              liveRegion: false,
+              child: ExcludeSemantics(
+                child: SizedBox.square(
+                  dimension: 240,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox.expand(
+                        child: CircularProgressIndicator(
+                          value: (remaining / (d.mock!.plannedSeconds * 1000))
+                              .clamp(0.0, 1.0),
+                          strokeWidth: 7,
+                          strokeCap: StrokeCap.round,
+                          backgroundColor: AppTokens.primarySoft,
+                          semanticsLabel: '남은 시험 시간',
                         ),
-                      ],
-                    ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text('남은 시간', style: AppTokens.secondary),
+                            const SizedBox(height: 8),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                timerDigits(((remaining + 999) ~/ 1000) * 1000),
+                                key: const Key('mock-clock'),
+                                style: const TextStyle(
+                                  fontSize: 44,
+                                  fontWeight: FontWeight.w700,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

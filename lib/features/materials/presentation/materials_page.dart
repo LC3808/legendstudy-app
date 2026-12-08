@@ -198,6 +198,10 @@ class _MaterialsPageState extends ConsumerState<MaterialsPage> {
     return ShellPage(
       children: [
         const AppHeader(title: '자료 찾기'),
+        const Padding(
+          padding: EdgeInsets.only(bottom: 16),
+          child: Text('필요한 시험 자료를 검색하고 저장해 두세요.', style: AppTokens.secondary),
+        ),
         LsCard(
           key: const Key('materials-search-surface'),
           padding: const EdgeInsets.all(AppTokens.space12),
@@ -418,7 +422,7 @@ class SearchResultTile extends StatelessWidget {
   final ResourceSearchItem item;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppTokens.space8),
+    padding: const EdgeInsets.only(bottom: AppTokens.space12),
     child: LsCard(
       level: LsSurfaceLevel.nested,
       padding: EdgeInsets.zero,
@@ -434,6 +438,19 @@ class SearchResultTile extends StatelessWidget {
             children: [
               Row(
                 children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppTokens.primarySoft,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.description_outlined,
+                      color: AppTokens.primary,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       materialTypeLabel(
@@ -455,8 +472,6 @@ class SearchResultTile extends StatelessWidget {
                   item.content.title,
                   item.content.contentType,
                 ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               if (item.exam != null && examSummary(item.exam!).isNotEmpty)

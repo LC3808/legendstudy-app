@@ -28,13 +28,18 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
     if (!study.ready) return const Center(child: CircularProgressIndicator());
     return ShellPage(
       children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: IconButton(
-            tooltip: '공부 추이 새로고침',
-            onPressed: () => ref.invalidate(trendRemoteProvider(range)),
-            icon: const Icon(Icons.refresh),
-          ),
+        Row(
+          children: [
+            const Expanded(child: AppHeader(title: '학습 통계')),
+            Align(
+              alignment: Alignment.centerRight,
+              child: IconButton(
+                tooltip: '공부 추이 새로고침',
+                onPressed: () => ref.invalidate(trendRemoteProvider(range)),
+                icon: const Icon(Icons.refresh),
+              ),
+            ),
+          ],
         ),
         Wrap(
           spacing: 8,
@@ -102,51 +107,85 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  '${switch (period) {
-                    TrendPeriod.daily => '오늘',
-                    TrendPeriod.weekly => '이번 주',
-                    TrendPeriod.monthly => '이번 달',
-                  }} ${studyDuration(totals.last)}',
-                  style: Theme.of(context).textTheme.titleLarge,
+                LsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        '${switch (period) {
+                          TrendPeriod.daily => '오늘',
+                          TrendPeriod.weekly => '이번 주',
+                          TrendPeriod.monthly => '이번 달',
+                        }} ${studyDuration(totals.last)}',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      const Text('현재 기간은 진행 중이에요.'),
+                      const Divider(height: 24),
+                      Text(
+                        '오늘 ${studyDuration(summary[0])} · 이번 주 ${studyDuration(summary[1])} · 이번 달 ${studyDuration(summary[2])}',
+                      ),
+                      Text(
+                        '이번 주 하루 평균 ${studyDuration(summary[1] ~/ day.weekday)} (월요일~오늘)',
+                      ),
+                      Text(
+                        '지난주 전체 ${studyDuration(summary[3])} · 현재까지 ${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
+                      ),
+                      const Text('진행 중인 이번 주와 완료된 지난주를 비교해요.'),
+                    ],
+                  ),
                 ),
-                const Text('현재 기간은 진행 중이에요.'),
-                Text(
-                  '오늘 ${studyDuration(summary[0])} · 이번 주 ${studyDuration(summary[1])} · 이번 달 ${studyDuration(summary[2])}',
-                ),
-                Text(
-                  '이번 주 하루 평균 ${studyDuration(summary[1] ~/ day.weekday)} (월요일~오늘)',
-                ),
-                Text(
-                  '지난주 전체 ${studyDuration(summary[3])} · 현재까지 ${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
-                ),
-                const Text('진행 중인 이번 주와 완료된 지난주를 비교해요.'),
-                const SizedBox(height: 12),
-                StudyGoals(study: study, today: summary[0], week: summary[1]),
-                const Divider(),
-                const Text('선택한 현재 기간의 과목별 공부시간'),
-                for (final entry in subjects.entries)
-                  Text('${entry.key} · ${studyDuration(entry.value)}'),
-                if (subjects.containsKey('과목 겹침'))
-                  const Text('다른 기기의 서로 다른 과목이 겹친 시간은 한 번만 별도로 계산해요.'),
-                if (subjects.isEmpty) const Text('아직 과목별 공부 기록이 없어요.'),
                 const SizedBox(height: 16),
-                Text(
-                  '${dates.first.month}.${dates.first.day} ~ ${day.month}.${day.day}',
+                LsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('학습 추이', topPadding: 0),
+                      Text(
+                        '${dates.first.month}.${dates.first.day} ~ ${day.month}.${day.day}',
+                      ),
+                      StudyBarChart(
+                        dailyDetails: period == TrendPeriod.daily,
+                        labels: trendLabels(period, dates),
+                        descriptions: dates
+                            .map((d) => '${d.year}.${d.month}.${d.day}')
+                            .toList(),
+                        totals: totals,
+                      ),
+                      if (max == 0) const Text('아직 공부 기록이 없어요.'),
+                      const Divider(),
+                      Text(trendComment(records, day, period)),
+                      const SizedBox(height: 8),
+                      const Text(
+                        '완료된 기간의 총 공부시간을 비교해요. 이번 기간과 진행 중인 기록은 비교에서 제외해요.',
+                      ),
+                    ],
+                  ),
                 ),
-                StudyBarChart(
-                  dailyDetails: period == TrendPeriod.daily,
-                  labels: trendLabels(period, dates),
-                  descriptions: dates
-                      .map((d) => '${d.year}.${d.month}.${d.day}')
-                      .toList(),
-                  totals: totals,
+                const SizedBox(height: 16),
+                LsCard(
+                  child: StudyGoals(
+                    study: study,
+                    today: summary[0],
+                    week: summary[1],
+                  ),
                 ),
-                if (max == 0) const Text('아직 공부 기록이 없어요.'),
-                const Divider(),
-                Text(trendComment(records, day, period)),
-                const SizedBox(height: 8),
-                const Text('완료된 기간의 총 공부시간을 비교해요. 이번 기간과 진행 중인 기록은 비교에서 제외해요.'),
+                const SizedBox(height: 16),
+                LsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('과목별 공부시간', topPadding: 0),
+                      const Text('선택한 현재 기간의 과목별 공부시간'),
+                      for (final entry in subjects.entries)
+                        Text('${entry.key} · ${studyDuration(entry.value)}'),
+                      if (subjects.containsKey('과목 겹침'))
+                        const Text('다른 기기의 서로 다른 과목이 겹친 시간은 한 번만 별도로 계산해요.'),
+                      if (subjects.isEmpty) const Text('아직 과목별 공부 기록이 없어요.'),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
               ],
             );
           },
