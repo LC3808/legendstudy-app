@@ -1,3 +1,7 @@
+## 2026-12-08 — APP90 공통 디자인 및 우선 7화면
+
+구현 `c9f70f01`: Light Refined 공통 테마·LAB/성적/모의고사/OMR/결과. 실제 Flutter 전후7·크기/큰글자21PASS, 전체2799PASS/9SKIP·AnalyzePASS. 새 빌드/실기기NOT_TESTED, 운영변경0. Owner 방향 확인 후 PHASE3/4, 기존 기능·배지·설명 보존. [검수판](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2).
+
 ## 2026-12-07 — 배지·ACK 승인 단위 및 잔여 성적 QA
 
 배지24검수판/미확정정책·OFF설치/dry-run·실지급 분리, 삭제ACK독립전환범위 최종제출. 기존G/H16파일hash일치. Android영어19/20·한국사9/10경계와저장/재실행회차PASS, iPhone기존성적재실행Owner확인. Owner후속LAB카드통일35PASS,기존설계재탐색0. 운영배포/배지/ACK변경0. [실제검수·E18부분근거·잔여](task03-result-ux-20261111.md#2026-12-07--잔여-절대평가-및-저장복원-qa).

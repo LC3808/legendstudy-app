@@ -736,3 +736,57 @@ LegendStudy `stlhijzpjfgwwdgunlsd` 읽기 전용 SELECT: 개인 알림 소비 RP
 기존 `MockResultsPanel`/`AppTheme.light` 및 기존 테스트 fixture를 재사용한 임시 하네스 `/private/tmp/legendstudy-release-20261206/render_mock_lab_test.dart`로 390px·1x / 320px·2x **2 PASS**. Pretendard 한글 폰트를 로드했고 운영 학생 데이터가 아닌 합성 검수임을 화면에 표기했다. 시험 단위 국어/수학/한국사 묶음, 예상 등급/등급컷 미확보, 필터·페이지네이션·스크롤을 렌더링했다. 최초 원본의 `common` 내부 variant 문자열은 주 구현자가 공통/홀수형/짝수형 표시로 수정했다. 최종 재렌더 2 PASS, debug banner 제외, 한글·스크롤 시각 확인. 실기기/DB 계약 PASS와 혼동하지 않는다. 검수 화면은 `/private/tmp/legendstudy-release-20261206/mock-lab-390-1x.png`, `mock-lab-320-2x.png`, 각각 `-scrolled.png`다. 저장소 기존 Ahem golden baseline은 변경하지 않았다.
 
 [학습 배지 실제 Flutter](assets/student-activation-20261130/learning-badges-20261206.png) · [홈 실제 Flutter](assets/student-activation-20261130/learning-home-20261206.png). 합성 검수이며 운영 획득/실기기 결과가 아니다. [성적 통합·전체 회귀·잔여](task03-result-ux-20261111.md#2026-12-06-최근-3개년-자동채점과-수능-lab-성적-통합).
+
+## 2026-12-08 APP90 Light Refined PHASE 1 2
+
+**IMPLEMENTED / TESTED — Owner 디자인 방향 확인 대기, 전체 UI 개편 PARTIAL.** 구현 `c9f70f01`. 최신 Owner 첨부 지시서 26항에 따라 공통 디자인 시스템과 7개 우선 화면을 실제 Flutter로 구현했다. 기존 LAB UI 종료 결정은 이번 명시적 개편 범위에서 대체되지만 서비스 설명·기능·이동 경로는 보존한다. Owner 방향 확인 전 PHASE 3/4 확대, 최종 출시 빌드 및 스토어 제출을 진행하지 않는다.
+
+### 변경과 보존 범위
+
+- UI primary `#2563EB`, soft `#EFF6FF`, background `#F8FAFC`, text `#17233B`, border `#E2E8F0`. 기존 브랜드 오렌지·로고 보존. AppBar/하단 내비게이션/버튼/필터의 공통 대비·크기·위계 정리.
+- LAB 전체 카드 진입, 논술→수능→내신 순서, 서비스 설명·웹 이용 안내 보존. 큰 독립 논술 CTA를 다시 만들지 않았다.
+- 성적 목록의 시험/점수/등급 위계, 큰 글자 시 세로 재배치, 초기 빈 목록과 필터 결과 없음 구분. 기존 응시 회차·계정별 조회·페이지네이션·재시도 보존.
+- 시험 설정 순서 정리, 내부 variant `common` 노출 제거. 실제 남은 시간 기반 타이머 링, 기존 일시정지/제출/취소 유지.
+- OMR은 48dp 터치 영역과 32dp 선택 표시를 분리하고 큰 글자에서는 표시를 확대한다. 답안 수 진행률·기존 Semantics·정지 상태·채점 계약 유지.
+- 결과 화면은 기존 실제 score/grade/status를 표시한다. 새로운 분석·추천·가상 통계는 만들지 않았다.
+- 학습 배지 원형 Precision Neon/독립 다크 페이지/24 active·25 Catalog, 모든 HOLD 유지. 신규 디자인·지급 조건·DB/API 변경 없음.
+
+### 실제 Flutter 검수판
+
+다음은 production widget을 테스트 Scaffold에 넣어 캡처한 실제 Flutter 렌더다. 운영 사용자 데이터·실기기 스크린샷이 아니며 동일한 합성 fixture로 전후를 비교했다. 시험명/12점·90점 fixture 등은 공식 채점 근거로 사용하지 않는다. 전체 앱 shell/하단 탭이 포함된 기기 검수와 구분한다.
+
+| 화면 | 전후 비교 | 개선 화면 |
+|---|---|---|
+| LAB 메인 | [전후](assets/student-activation-20261130/app90-refined-20261208/01-lab-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/01-lab-after.png) |
+| 성적 목록 | [전후](assets/student-activation-20261130/app90-refined-20261208/02-scores-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/02-scores-after.png) |
+| 성적 빈 상태 | [전후](assets/student-activation-20261130/app90-refined-20261208/03-empty-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/03-empty-after.png) |
+| 모의고사 설정 | [전후](assets/student-activation-20261130/app90-refined-20261208/04-setup-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/04-setup-after.png) |
+| 응시 타이머 | [전후](assets/student-activation-20261130/app90-refined-20261208/05-running-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/05-running-after.png) |
+| OMR | [전후](assets/student-activation-20261130/app90-refined-20261208/06-omr-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/06-omr-after.png) |
+| 채점 결과 | [전후](assets/student-activation-20261130/app90-refined-20261208/07-result-comparison.png) | [Flutter](assets/student-activation-20261130/app90-refined-20261208/07-result-after.png) |
+
+[LAB·성적 모음](assets/student-activation-20261130/app90-refined-20261208/lab-scores.png) · [시험 흐름 모음](assets/student-activation-20261130/app90-refined-20261208/exam-flow.png).
+
+### 검증과 한계
+
+- 전체 `./tool/flutterw test --no-pub`: **2,799 PASS / 9 SKIP**. 최초 회귀의 이전 색상·테두리·중복 제목 기대값 9건은 새 승인 디자인에 맞춰 수정하고 재실행 PASS. 기존 동작·저장·계정 격리 검증은 보존.
+- `./tool/flutterw analyze --no-pub`: **PASS**, issue 0.
+- 실제 렌더: 7화면 × 390px/1x, 320px/1x, 320px/2x = **21 PASS**. baseline 390px 7 PASS. 최신 OMR/공통 표면 회귀 포함 별도 묶음 **28 PASS**. 이 수치는 전체 테스트에 중복 포함되므로 합산하지 않는다.
+- 초기 320px/2x 성적 행 overflow를 세로 배치로 수정. OMR progress Semantics의 잘못된 문자열 값을 수정 후 PASS. 48dp 답안 터치·읽기 상태 유지.
+- 일반 앱은 기존 light theme만 제공한다. 전역 dark mode **NOT_TESTED / 미지원 기존 상태**이며 배지 로컬 dark를 보존했다. 이번 작업을 앱 전체 다크모드 완료로 보고하지 않는다.
+- 변경 소스의 Android/iOS 새 빌드·실기기 설치·OS 스크린리더·운영 앱 업데이트 호환성은 **NOT_TESTED**. 기존 QA 기기 결과를 새 UI 결과로 확대하지 않는다. 기존 APP89/APP90 QA 산출물 덮어쓰기 없음.
+- 운영 DB·Migration·Worker·배지 지급·활성화·배포·스토어 변경 **0**. P04/P05 증분 설치/실제 지급/live의 별도 승인 경계 유지. ACK 24시간 관측 예정 시각은 2026-12-09 00:06:52 KST이며 본 UI 검증으로 관측 완료를 주장하지 않는다.
+
+### Longitudinal 보존 검토
+
+1. 새 사실 수집 없음: 기존 시험/응시/학습 표시만 변경한다.
+2. 원본·시간: 원본 답안, 점수, 획득 시각, 타이머 시간 계산을 수정하지 않는다.
+3. 정정/이력: UPDATE·삭제·응시 합치기 없음. 모든 회차를 유지한다.
+4. 식별자: 기존 user/exam/attempt/Registry ID와 계정별 repository를 재사용한다.
+5. 집계 의미: 응시 진행률만 기존 answered/total로 계산하며 성적 예측을 새로 만들지 않는다.
+6. 개인정보·권한: 새 권한·개인정보 노출 없음. 검수 이미지는 합성 데이터만 사용한다.
+7. 후속 활용: 공식/예상/추정/미확보 등급 출처와 API 계약 보존, 저장소·엔진 변경 없음.
+
+### 다음 실행 조건
+
+Owner가 위 실제 7개 화면의 방향을 확인하면 PHASE 3(홈·자료·학습/통계·MY), PHASE 4(나머지 화면)로 확대한다. 이후 PHASE 5 전체 표면·모드·양OS 실기기·업데이트 호환 검증 및 최종 release 후보를 만든다. 디자인 방향 승인과 배지 지급/활성화·스토어 승인은 서로 다른 결정이다.
