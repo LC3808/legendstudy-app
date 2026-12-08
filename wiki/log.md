@@ -6321,3 +6321,8 @@ current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNR
 ## 2026-12-08 APP90 Owner 출시 산출물 전달 및 개발 종료
 
 기존59aa/1.0.8(90) AAB·IPA해시일치/서명확인, Archive및ZIP을 Downloads 정식전달폴더에보존하고Finder열기. QA구분·스토어별한국어설명 전달. 재빌드/운영변경0. Owner직접업로드/심사제출 예정,실제결과 RELEASE_CONFIRMATION_PENDING; 미검증기록/3관측예약유지. [산출물](app-release-89-preparation-20261125.md#2026-12-08-owner-직접-업로드용-최종-산출물-전달).
+
+
+## 2026-12-08 배지 자동 지급 1시간 관측
+
+23:49:49KST읽기:고정1시간cron30/30성공·평균17.026ms/최대39.651ms. 30명82개/기간48·신규0·실패/중복/대기/미전달0·reviewACKNULL. 무처리안정성PASS/실제신규지급E2E NOT_TESTED. 1h예약완료삭제,배지/삭제ACK24h예약유지·운영변경0. [근거](study-badge-system-v1-design.md#2026-12-08-자동-지급-1시간-관측).
