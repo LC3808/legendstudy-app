@@ -336,3 +336,38 @@ iPhone 잔여채점/소수배점/저장복원/실계정격리, 양OS 실제배�
 현재 제품 소스59aaab2f의 pubspec은1.0.6+88이며 정식 빌드 override 산출물은1.0.8(90)이다. 제품코드/버전파일을 재작성하거나 재빌드하지 않는다. current-status JSON의 candidate.version/build는 기존검사기의 소스 pubspec 대조값(1.0.6/88), artifact_version/artifact_build는 실제 정식산출물(1.0.8/90)로 명시한다. 현재후보 source/branch는59aaab2f/codex/app90-data-release-20261206, BUILT/UNRELEASED. 이는 운영APP88이나 보존APP89를 현재후보로 지정한 것이 아니다. 기존 정식 필수ON 설정·서명·SHA256 근거 보존.
 
 기기 보호check 통과 후 Android 운영 com.legendstudy.app1.0.6(88)/Play설치를 읽기로 확인했다. 현재시스템UI만 노출되어 로그인 후 서버/표시 대조는 NOT_TESTED, Owner에게 잠금해제/운영앱MY 요청. 실제 업데이트 설치/내부테스트 업로드 승인과 잔여실기기검증은 미완료다. 운영앱삭제/초기화/강제ACK/재빌드0. 배지1h12/8 23:49·삭제ACK24h12/9 00:10·배지24h12/9 22:49 기존예약ACTIVE 확인, 중복생성0.
+
+
+### 2026-12-08 Owner 직접 업로드용 최종 산출물 전달
+
+Owner가 직접 스토어 업로드/심사 제출 진행을 결정했다. 에이전트 개발작업 종료, 실제 업로드/제출 결과는 미수신이며 **RELEASE_CONFIRMATION_PENDING**. BUILT를 UPLOADED/SUBMITTED/RELEASED로 올리지 않는다. 기존 미검증 QA/업데이트/복원 기록은 유지한다. 배지ON·기존3관측예약 유지, 추가운영변경0.
+
+Finder 전달 폴더 `/Users/woojinchang/Downloads/LegendStudy_APP90_1.0.8_90_59aaab2f`를 열었다. 원본 `/private/tmp/app90-59aa-release` AAB/IPA 및 build/ios/archive/Runner.xcarchive 보존. 다운로드폴더는 QA가 아닌 정식 제품59aaab2f의1.0.8(90)/com.legendstudy.app 산출물만 포함한다. 재빌드0, 복사한 AAB/IPA 해시원본일치.
+
+| 파일(위 폴더 기준) | 크기 bytes | SHA256 |
+| --- | ---: | --- |
+| app90.aab | 102883708 | 37a42be7bbb71bfc69cbe5d38f4e4318af1a03defc89d30b89b359cf033a3482 |
+| legendstudy_app.ipa | 34667071 | 85041469df05b11c62c1da6d426e63ac195b595b271e2a7ce2093254015defda |
+| Runner.xcarchive.zip | 64015282 | d5629f1e867dfbc560c06f8afcd12569936988912d18d34b349638c18dc733d9 |
+
+Runner.xcarchive는 디렉터리248파일/217986783bytes(내용합계); 단일파일SHA 대신 위운반ZIP SHA 및 archive-files.sha256 manifest SHA `ccca0fc62653e4716fa854e90ddff49271b413dd19239ff1c226fd09253504d0`로 식별한다. Archive 자체 Apple Development:woojin chang(7P4MAL37T7), export IPA Apple Distribution:Copacabana Co.(VUKFS69GB4). 양쪽 codesign deep/strict 검증PASS(키체인접근 허용상태). IPA AppStoreConnect export, Archive버전1.0.8/90. AAB jarsigner jar verified, 기존upload인증서C00F4260…CFB8EF1 일치. JDK의 self-signed/타임스탬프 부재 및 JarInputStream ZIP순서 경고는 보존하며 Play 업로드검증PASS로 확대하지 않는다. 파일 변경/재서명0.
+
+production/BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true/ACCOUNT_DELETION_ENABLED=true 재확인. 성적저장·통합알림센터·신규배지ACK 기존경로 보존. QA별도ID com.legendstudy.app.app90qa 및 기존QA파일은 제출대상이 아니다.
+
+Google Play 업데이트 설명:
+
+- 더 깔끔해진 화면과 명확한 구분으로 학습 정보를 편하게 확인하세요.
+- 최근 3개년 모의고사 자동 채점과 소수 배점 지원으로 성적을 관리하세요.
+- 수능 LAB에서 저장한 성적을 모아보세요.
+- 학습 성취 배지와 알림으로 쌓여가는 성장을 확인하세요.
+- 수능 D-Day와 학습 통계, 자료 열람 화면을 개선했어요.
+
+App Store 업데이트 설명:
+
+공부의 기록과 성장을 더 편하게 확인하세요.
+
+• 앱 전반의 화면과 글자, 정보 구분을 개선했어요.
+• 최근 3개년 모의고사 자동 채점과 소수 배점을 지원해요.
+• 수능 LAB에서 저장한 성적을 모아볼 수 있어요.
+• 학습 성취 배지와 신규 획득 알림을 만나보세요.
+• 수능 D-Day, 학습 통계와 자료 열람의 사용성을 개선했어요.

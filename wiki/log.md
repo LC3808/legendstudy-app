@@ -6316,3 +6316,8 @@ Owner OFF해제/명시승인 후 패키지9SHA·운영함수4MD5·권한/단일c
 ## 2026-12-08 현재 출시 요약 정합성 정리
 
 current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNRELEASED로 일치. APP89/이전JSON은 history에보존, 완료된배지정책/소급/활성화를승인대기에서제거, WEB12/7근거반영. 기존3관측예약ACTIVE확인·중복예약0. 보호실행기check PASS 후 Android com.legendstudy.app1.0.6(88)/Play설치확인; 시스템UI만노출되어로그인후복원대조미완료. 재설치/초기화/재빌드/운영쓰기/Store0.
+
+
+## 2026-12-08 APP90 Owner 출시 산출물 전달 및 개발 종료
+
+기존59aa/1.0.8(90) AAB·IPA해시일치/서명확인, Archive및ZIP을 Downloads 정식전달폴더에보존하고Finder열기. QA구분·스토어별한국어설명 전달. 재빌드/운영변경0. Owner직접업로드/심사제출 예정,실제결과 RELEASE_CONFIRMATION_PENDING; 미검증기록/3관측예약유지. [산출물](app-release-89-preparation-20261125.md#2026-12-08-owner-직접-업로드용-최종-산출물-전달).
