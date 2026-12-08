@@ -2,11 +2,11 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 사본은 공식 상태가 아니다. 검증 시점·범위를 구분한다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-[12/8 최종네온](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증): 디자인승인·2842PASS/9SKIP. Android검수도구가APP88삭제→Play88재설치;로컬보존미확인·업데이트NOT_TESTED.
+[12/8 최종네온](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증): 디자인승인·2842PASS/9SKIP. APP88재설치·세션미복원,admin서버기록존재/ACK저장. [잔여](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분).
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 출시 잔여 QA/활성화.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): P01–P18확정, G/H운영OFF설치DONE. v3승인소급30명82개/기간48/묶음각30 지급DONE,H·cronOFF. 증분격리94PASS·추가Migration/소급DONE,live별도승인. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분/1h 23514·ACK실패0,24h미도래. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 전체2841PASS/9SKIP·AnalyzePASS. 양OSQA BUILT,Android최신QA설치/홈확인·업데이트/시각승인잔여·Claude2종료(P0–P2=0/P3=1). [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
+**PARTIAL — 출시 잔여 QA/활성화.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): v3승인소급30명82개/기간48/묶음각30 지급DONE,H·cronOFF. 증분격리94PASS·추가Migration/소급DONE,live별도승인. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분/1h 23514·ACK실패0,24h미도래. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA BUILT,Android최신QA설치/홈확인·업데이트/시각승인잔여·Claude2종료(P0–P2=0/P3=1). [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
 
 ## 2026-12-02 학생 활성화 제품 검수
 
