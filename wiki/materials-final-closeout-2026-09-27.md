@@ -277,3 +277,9 @@ Owner 복구 승인에 따라 2026년6월1707·9월1712의 누락된 answer_expl
 [적용SQL](../supabase/candidates/english_resources_recovery_20261208/01_applied.sql) · [공개REST검증](../supabase/candidates/english_resources_recovery_20261208/verified_public_response.json) · [비파괴숨김원복](../supabase/candidates/english_resources_recovery_20261208/02_rollback_visibility.sql). 트랜잭션에서 기존두시험resources24행전후동일검증PASS,추가2건만허용. anon RLS SELECT2건 및 QA설정공개REST HTTP200/2건PASS. 사용자/성적/정답키/문제/듣기변경0,앱배포0. 실제기기PDF열람은NOT_TESTED. 자료상세재진입으로갱신하며구동중Provider캐시가남으면앱재실행.
 
 보존검토7항: 원본시점/해시보존,기존행UPDATE없음,사용자identity/학습이력/도메인결합/권한/계산의미변경없음. 공식PDF2개의기존시험과목연결만추가. 정답표나성적엔진수정없음.
+
+### 2026-12-08 Owner 반려: 영어 단독 자료 요구 / 합본 철회
+
+위 복구 DONE 판정 철회. Owner는 레전드스터디 영어 단독 정답·해설을 요청했으며 교육청 전과목 합본 대체를 반려했다. 추가한2건만02_rollback_visibility.sql로is_active=false처리·실조회확인. 기존문제/듣기/성적변경0. **PARTIAL: 영어 단독 PDF 연결 미완료.**
+
+1707/1712 PC·모바일 원문 재조회: 단독PDF 명칭(0.31MB/0.37MB)은 존재하나href는각듣기Box와동일. Box공개메타데이터로각2026년6월/9월고1영어듣기mp3단일file임을확인(폴더아님). 레전드스터디 단독PDF의 실제정상주소미확인. Owner가확인한게시글주소를요청중. 임의합본재연결/외부자료대체하지않는다. 기존공식자료를확인하지않고운영복구완료라고보고한판단오류를정정한다.
