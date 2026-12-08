@@ -502,3 +502,12 @@ Owner 최신 지시: 반복 성취 정책은재승인하지않고최소구현, �
 ### 2026-12-08 소급 목록 v2 보존
 
 UI QA와 독립적으로 준비한 기존 읽기 dry-run의 09:56:20.409726 KST snapshot은 1,107명 검증/30명/82개/기간48행으로, v1보다 대상 검사 사용자1명 증가했지만 지급 집계는 동일하다. 버전 `badge-final-preview-20261208-v2`, manifest SHA256 `244791fe4ff7a56cb03aeff6baab0f36c4da16c88eca07c6175bccf1df5a18c7`, source fingerprint `a1db2390775122463d41641326d461c1`. 학습65/논술17·묶음축하/알림각최대30 유지. 사용자별 목록은 비공개 로컬 보존, Git에 개인ID 미게시. 이 날짜/시각 이후 실시간 상태 보증 아님. v1승인을 v2에 임의 승계하지 않으며 실제 적용 직전 재조회·hash대조 및 추가Migration/소급/live 별도 승인이 필요하다. 이번 기기 QA에서 운영 재설치·실제 지급·활성화0. 기존94PASS 검증을 다시 개발하지 않았다.
+
+
+## 2026-12-08 P04/P05 운영 OFF 설치 및 v3
+
+Owner가 추가Migration OFF설치만 명시승인. 기존package8파일SHA256전부일치, SQL4aaf972c9d263074994a3d2edccf9269a37d6bdf11c2e71c6c7d3c675e8d9f0a 원문적용. preflight engine/gates/executor/cron/initial 모두true·기존지급/축하/outbox0. Supabase migration20261208103238 badge_period_history_bundle_owner_approved_off 성공. verify: engine_connected/RLS/일반사용자무효화차단/private조회차단 모두true, 지급·알림·실행기·cron OFF, period/awards/outbox0. 기본G/H재설치없음. 기존원본학습/첨삭/잔액UPDATE없음. 비파괴rollback/reapply 기존패키지유지, 운영원복실행안함.
+
+원천hash가v2와변경되어 기존읽기preview/생성기를재사용해 v3작성(19:33:26KST). 1109명/30명82개(학습65·논술17),기간48,묶음각최대30,과거시각불명47NULL. Bronze60/Silver14/Gold5/Platinum3. 배지별집계는기존v2동일. source84e8ae5ca74041fd5bb19937e141ef9b, manifest SHA256441fd895d90686fad88d78d0fa042b22ee8032022ab8b1366c52db74fe4de257. 버전badge-final-preview-20261208-v3. 비공개목록/SQL /private/tmp/app90-final-badge-v3, Git개인ID미게시. 실제소급미실행/알림0/liveOFF. 지급직전원천변경시중단후새목록확정.
+
+실제지급승인범위: v3명시대상·최초1회82개·기간48·사용자묶음축하/개인알림각최대30·학생조회/원천queue ON. 실행기/cron/자동알림OFF유지. 현재이범위는승인대기이며 OFF설치승인을지급승인으로확대하지않음. 기존94격리PASS·Claude정적리뷰보존; 이번별도독립Postgres실행NOT_TESTED.
