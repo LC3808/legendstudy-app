@@ -251,3 +251,14 @@ Android 기존별도QA에 e403 APK install -r SUCCESS, 19:30:19 업데이트/1.0
 APP88→후보의 동일bundle·서명 업데이트는 NOT_TESTED. QA의별도bundle로대체불가. Android는Play서명동일내부테스트경로, iOS는동일앱TestFlight등업데이트경로에서 세션/학습/성적/저장/설정/D-Day/잔액 전후를확인해야한다. 운영앱삭제/초기화0. VoiceOver/TalkBack·iPhone잔여채점·무료2로그인표시·최종디자인승인 및정식서명후보는잔여.
 
 배지 추가OFF설치는별도승인후완료: [운영증거·v3후보](study-badge-system-v1-design.md#2026-12-08-p04p05-운영-off-설치-및-v3). 실제지급/live는미승인. ACK현재11/11·pending0·소진0,24h관측은12/9 00:06:52이후. 기존예약00:10 유지. 무료2 CLOSED/WEB배포근거보존, 새WEB실계정종합검증NOT_TESTED. E18추가검증완료0/기존914연결보존.
+
+
+## 2026-12-08 v3 실제 지급 및 release 설정 보완
+
+[승인v3지급](study-badge-system-v1-design.md#2026-12-08-v3-승인-소급-지급-완료):30명82개/기간48/묶음축하30·알림30,누락·추가·중복0. 조회ON/H·cronOFF. 검수계정1/2는실제대상0이므로양OS획득·읽음·ACK검증은권한있는대상계정확보전NOT_TESTED.
+
+첨부9항승인에따라공통 tool/store-release REQUIRED에MOCK_DECIMAL_SCORING=true 추가. Android/iOS공통경로로명시OFF입력도출시필수ON으로정규화,기존설정보존. 오프라인release설정4PASS·diff checkPASS. 실제정식서명AAB/IPA는아직미확정이며출시PASS아님. 이번제품Dart변경0,전체Flutter재실행없음/기존2841PASS9SKIP보존;변경은빌드wrapper뿐으로독립전체리뷰재실행없음.
+
+기존QA빌드iOS DART_DEFINES에BADGES_RELEASE_ENABLED없음(코드defaultfalse)확인. 운영지급과앱조회gate를구분하고동일제품e403소스의별도QA에BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true로양OS빌드준비. 기존APP89/기존QA산출물보존. APP88동일서명업데이트/Store제출은미실행.
+
+배지ON QA: 양OS build/install PASS(1.0.8/90,별도bundle),source e403f2cd 동일·BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true. Android APK SHA2564e9577a281f97273d2cbeb3320af16664efdb5adf569a2708cb605377785b1bc, iOS Runner SHA256bfb262ed45e8063d57263fd40ef8bdb1743725569982ffb79c5abbb16d521c7e. 별도보존 /private/tmp/app90-badge-liveqa-20261208. Store wrapper변경46bd2d76는Dart QA소스변경아님. 기기설치를실제지급대상UI검증PASS로확대하지않음.

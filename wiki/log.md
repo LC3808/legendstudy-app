@@ -6265,3 +6265,7 @@ Owner지정원문재조회로단독4페이지PDF확인,기존2ID유지교체. �
 
 ### 2026-12-08 APP90 최종 실행 점검
 Claude리뷰종료/P2철회Owner수용. DBdecimalON·QAON/Store설정미확정 구분. Owner별도승인 P04/P05 OFF설치·검증PASS, 지급0; 원천변경으로v3 1109명/30명82개/기간48 재확정. Android최신QA설치/홈확인,계정격리중복요청중단. [상세](app-release-89-preparation-20261125.md#2026-12-08-최종-실행-점검-및-리뷰-종료). 실제지급/live/Store0.
+
+
+### 2026-12-08 배지 v3 실제 소급 승인 실행
+직전원천/manifest일치·기존SQL동일확인후30명82개/기간48·묶음축하/알림각30 COMMIT. 누락/추가/중복0,원천hash보존,조회ON/H·cronOFF. QA1/2비대상으로실제획득/읽음/ACK기기검증잔여. 정식release공통소수ON설정4PASS. [지급근거](study-badge-system-v1-design.md#2026-12-08-v3-승인-소급-지급-완료).
