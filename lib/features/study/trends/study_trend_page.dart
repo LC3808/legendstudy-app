@@ -111,27 +111,65 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        '${switch (period) {
-                          TrendPeriod.daily => '오늘',
-                          TrendPeriod.weekly => '이번 주',
-                          TrendPeriod.monthly => '이번 달',
-                        }} ${studyDuration(totals.last)}',
-                        style: Theme.of(context).textTheme.titleLarge,
+                      const SectionHeader('공부시간 합계', topPadding: 0),
+                      _TimeRow(
+                        label: '오늘',
+                        value: studyDuration(summary[0]),
+                        accent: const Color(0xFF1D4ED8),
+                        highlighted: period == TrendPeriod.daily,
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '이번 주',
+                        value: studyDuration(summary[1]),
+                        accent: const Color(0xFF0F766E),
+                        highlighted: period == TrendPeriod.weekly,
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '이번 달',
+                        value: studyDuration(summary[2]),
+                        accent: const Color(0xFF6D28D9),
+                        highlighted: period == TrendPeriod.monthly,
                       ),
                       const SizedBox(height: 8),
-                      const Text('현재 기간은 진행 중이에요.'),
-                      const Divider(height: 24),
                       Text(
-                        '오늘 ${studyDuration(summary[0])} · 이번 주 ${studyDuration(summary[1])} · 이번 달 ${studyDuration(summary[2])}',
+                        '현재까지 누적된 공부시간이에요.',
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                LsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('이번 주 살펴보기', topPadding: 0),
+                      _TimeRow(
+                        label: '하루 평균',
+                        value: studyDuration(summary[1] ~/ day.weekday),
+                        detail: '월요일~오늘 기준',
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '지난주 전체',
+                        value: studyDuration(summary[3]),
+                        detail: '지난 월요일~일요일',
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '지난주 전체 대비',
+                        value:
+                            '${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
+                        detail: '이번 주 현재까지',
+                        accent: const Color(0xFF1D4ED8),
+                      ),
+                      const SizedBox(height: 8),
                       Text(
-                        '이번 주 하루 평균 ${studyDuration(summary[1] ~/ day.weekday)} (월요일~오늘)',
+                        '진행 중인 이번 주와 완료된 지난주를 비교해요.',
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
-                      Text(
-                        '지난주 전체 ${studyDuration(summary[3])} · 현재까지 ${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
-                      ),
-                      const Text('진행 중인 이번 주와 완료된 지난주를 비교해요.'),
                     ],
                   ),
                 ),
@@ -191,6 +229,81 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
           },
         ),
       ],
+    );
+  }
+}
+
+/// Labels and values remain paired even at large accessibility text sizes.
+class _TimeRow extends StatelessWidget {
+  const _TimeRow({
+    required this.label,
+    required this.value,
+    this.detail,
+    this.accent,
+    this.highlighted = false,
+  });
+  final String label;
+  final String value;
+  final String? detail;
+  final Color? accent;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = accent ?? theme.colorScheme.onSurface;
+    return Semantics(
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        decoration: BoxDecoration(
+          color: highlighted ? color.withValues(alpha: 0.07) : null,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final stacked =
+                constraints.maxWidth < 250 ||
+                MediaQuery.textScalerOf(context).scale(16) > 22;
+            final caption = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (detail != null) ...[
+                  const SizedBox(height: 4),
+                  Text(detail!, style: theme.textTheme.bodySmall),
+                ],
+              ],
+            );
+            final amount = Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
+            );
+            if (stacked) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [caption, const SizedBox(height: 8), amount],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(child: caption),
+                const SizedBox(width: 12),
+                Flexible(child: amount),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
