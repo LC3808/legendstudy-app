@@ -224,3 +224,30 @@ Claude2는 **준비 완료 / 리뷰 실행 NOT_TESTED**. 실제 출시 APP88 `08
 ## 2026-12-08 최종 폴리싱 리뷰 후보
 
 제품 후보 `e403f2cd6d9ff98bc83726013391196adf25f5ca`. 위 Claude2 영역별 전체 리뷰표를 그대로 재사용하며 종료 SHA를 이 후보로 갱신한다. 실제 출시 APP88→후보 전체 범위, `git diff 08345b69..e403f2cd6d9ff98bc83726013391196adf25f5ca -- lib test supabase tool android ios pubspec.yaml pubspec.lock`. [최신 검증·18화면·출시 차단](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱). QA1.0.8(90), 운영 RELEASED 아님. 기존 APP89 산출물 및 운영 계약 보존.
+
+
+## 2026-12-08 최종 실행 점검 및 리뷰 종료
+
+Owner 최종지시로 Claude1/2·잔여리뷰 종료 수용: P0/P1/P2=0, P3=1. P2-01은 현재932조합 정수만점으로 철회; numeric 만점Migration 없음. P3 ACL자료는 비밀노출발견없음/기존증거·Git이력보존, 향후 최소권한결과·해시만 기록. Claude 독립 Flutter3.47.5 전체2841PASS/9기존SKIP/0FAIL·Analyze0은 Owner 전달 결과이며 이번 재실행 결과와 구분. 제품 e403f2cd 보존, 새제품수정0.
+
+### 소수 배점 출시 설정 구분
+
+| 구분 | 확인 상태 |
+|---|---|
+| Migration 초기값/코드 기본값 | 초기 OFF와 bool.fromEnvironment 기본false는 현재운영값이 아님 |
+| 실제운영DB | 12/8 19:29KST policy_enabled=true,decimal_enabled=true, 이번변경0 |
+| 양OS 별도QA | qa.local.json MOCK_DECIMAL_SCORING=true, production Backend; Android debug/iOS release QA. Store서명후보 아님 |
+| Android/iOS 정식release | 현재 checkout config/store-rc.local.json 없음. 최종AAB/IPA 설정 NOT_TESTED |
+| 활성조건 | APP빌드flag true→v3 availability + DBdecimal=true + READY/current published key. 개인별신규rollout추가없음 |
+
+현재 운영스위치를 다시 켤 필요 없음. 정식빌드시 기존 production config에 MOCK_DECIMAL_SCORING=true를 명시하고 tool/store-release의 동일config로 양OS를 빌드한다. wrapper는 기존필드를보존하며 decimal을강제로켜지않으므로 누락방지 사전검사가 필요하다. 최종버전/서명/소스확정후 빌드·검수, 제출은별도승인. DB타입변경/추가Migration 불필요.
+
+기존 운영응답을 원본 APP88 parser와 APP90 parser로 대조: legacy1160개 양쪽PASS, v3 1183개 APP90 PASS, 2.3+2.2 정확4.5 PASS. 932단위/946key에는 소수만점0·배점합불일치0,소수문항key23. legacy는소수버전미노출/정수points유지. 이는현재응답호환이며 운영앱위업데이트PASS 아님. 이번 store-release 오프라인검사3PASS.
+
+### 기기·출시 잔여
+
+Android 기존별도QA에 e403 APK install -r SUCCESS, 19:30:19 업데이트/1.0.8(90)·실행/홈렌더확인. 화면꺼짐의첫검은캡처는재기동후홈조회로해소; 모든화면/실계정전수PASS아님. iPhone기존설치/실행PASS 보존, Owner legendstudy1 확인. Android계정격리기존PASS 유지, Owner지시로 iPhone중복격리생략(미실행을PASS로확대안함). 신규시험/성적삭제0.
+
+APP88→후보의 동일bundle·서명 업데이트는 NOT_TESTED. QA의별도bundle로대체불가. Android는Play서명동일내부테스트경로, iOS는동일앱TestFlight등업데이트경로에서 세션/학습/성적/저장/설정/D-Day/잔액 전후를확인해야한다. 운영앱삭제/초기화0. VoiceOver/TalkBack·iPhone잔여채점·무료2로그인표시·최종디자인승인 및정식서명후보는잔여.
+
+배지 추가OFF설치는별도승인후완료: [운영증거·v3후보](study-badge-system-v1-design.md#2026-12-08-p04p05-운영-off-설치-및-v3). 실제지급/live는미승인. ACK현재11/11·pending0·소진0,24h관측은12/9 00:06:52이후. 기존예약00:10 유지. 무료2 CLOSED/WEB배포근거보존, 새WEB실계정종합검증NOT_TESTED. E18추가검증완료0/기존914연결보존.
