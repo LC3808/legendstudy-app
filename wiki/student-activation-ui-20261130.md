@@ -843,3 +843,12 @@ PHASE1/2 리뷰 수정 후 개별 화면: [LAB](assets/student-activation-202611
 공식 main 복원 기준 배지G/H OFF 설치·dry-run30명82개·P04/P05 기간48행 예상과 소급 목록을 보존한다. 이번 UI 작업으로 추가Migration/실지급/live를 실행하지 않았으며 재승인 요청도 하지 않는다. 삭제ACK v39/tokenV2 전환 및15분/1h 기록 보존;24h 예정12/9 00:06:52 KST 관측을 이번에 완료했다고 주장하지 않는다. 무료2CLOSED,45시험932조합/등급914·E18별도, 대학심볼/Evolution/essay_growthHOLD 유지.
 
 다음 단계는 PHASE3 위 화면 Owner 방향 검수→PHASE4, 기기 재연결 후 신규소스 QA, 기존 별도 배지 지급/활성화 승인, 최종 릴리스후보의 Claude2차 전체변경 리뷰다. PHASE1리뷰와 자동테스트를 전체 출시 승인으로 확대하지 않는다. 스토어 제출HOLD.
+
+
+## 2026-12-08 학습 통계 요약 가독성 보완
+
+Owner 실제 화면 피드백: 오늘/이번 주/이번 달·평균·지난주 비교가 한 문단처럼 보여 구분되지 않았다. 공부시간 합계는 기간별 독립 행·구분선·파랑/청록/보라 수치로 표시하고, 주간 평균/지난주 합계/현재 차이는 별도 카드로 분리했다. 선택 기간은 옅은 배경으로 표시하며 작은 화면·큰 글자에서는 라벨과 수치를 세로 배치한다. 완료된 지난주와 진행 중 이번 주 비교라는 설명을 유지한다.
+
+[390px 실제 Flutter 렌더](assets/student-activation-20261130/app90-review-phase3-20261208/trends-readable-390-1x.png) · [320px](assets/student-activation-20261130/app90-review-phase3-20261208/trends-readable-320-1x.png) · [320px 200%](assets/student-activation-20261130/app90-review-phase3-20261208/trends-readable-320-2x.png). 합성 검수 데이터이며 실기기 화면이 아니다.
+
+변경은 presentation만 해당한다. 7가지 보존 검토: 발생/정정 시각·원본·이력·사용자 identity·학습 사실 구분·권한/보존기간 모두 변경0; 파생 집계 계산식/KST/중복시간 제외/평균 분모도 변경0. DB/Provider/운영 변경0. 집계11+PHASE3 화면15=26 PASS, Analyze PASS. PATH의 구 SDK 실행은 의존성 검사에서 중단됐으며 프로젝트 기존 Flutter3.47.7로 재실행했다. 이번 변경 양OS 재빌드/기기설치 NOT_TESTED(Owner 연결 불가), PHASE4/스토어 HOLD 유지.
