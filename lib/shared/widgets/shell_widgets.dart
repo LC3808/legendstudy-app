@@ -155,9 +155,15 @@ class LsListRow extends StatelessWidget {
 }
 
 class SettingsGroup extends StatelessWidget {
-  const SettingsGroup({required this.title, required this.children, super.key});
+  const SettingsGroup({
+    required this.title,
+    required this.children,
+    this.framed = true,
+    super.key,
+  });
   final String title;
   final List<Widget> children;
+  final bool framed;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppTokens.space20),
@@ -171,12 +177,24 @@ class SettingsGroup extends StatelessWidget {
             child: Text(title, style: AppTokens.caption),
           ),
         ),
-        LsCard(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.space16,
-            vertical: AppTokens.space8,
-          ),
-          child: Column(
+        if (framed)
+          LsCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTokens.space16,
+              vertical: AppTokens.space8,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < children.length; i++) ...[
+                  if (i > 0) const Divider(),
+                  children[i],
+                ],
+              ],
+            ),
+          )
+        else
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = 0; i < children.length; i++) ...[
@@ -185,7 +203,6 @@ class SettingsGroup extends StatelessWidget {
               ],
             ],
           ),
-        ),
       ],
     ),
   );

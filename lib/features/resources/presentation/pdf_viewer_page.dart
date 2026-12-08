@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/ephemeral_pdf_loader.dart';
+import '../../../core/theme/app_theme.dart';
 import 'pdf_download_action.dart';
 import '../data/trusted_resolver_client.dart';
 
@@ -93,18 +94,33 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     final usable =
         delivery?.kind == ResourceDeliveryKind.externalFile && uri != null;
     return Scaffold(
-      appBar: AppBar(title: Text(args?.title ?? '자료 보기')),
+      appBar: AppBar(
+        title: Text(
+          args?.title ?? '자료 보기',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       bottomNavigationBar: args?.resourceId == null
           ? null
           : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: PdfDownloadAction(
-                  resourceId: args!.resourceId!,
-                  postId: sourceFallback?.path.replaceAll('/', '') ?? '',
-                  resourceType: args.resourceType,
-                  screen: 'pdf_viewer',
-                  contentSlug: args.contentSlug,
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: AppTokens.surface,
+                  border: Border(top: BorderSide(color: AppTokens.divider)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: PdfDownloadAction(
+                    resourceId: args!.resourceId!,
+                    postId: sourceFallback?.path.replaceAll('/', '') ?? '',
+                    resourceType: args.resourceType,
+                    screen: 'pdf_viewer',
+                    contentSlug: args.contentSlug,
+                  ),
                 ),
               ),
             ),

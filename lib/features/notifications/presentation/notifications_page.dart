@@ -283,7 +283,7 @@ class _SourceStatus<T> extends StatelessWidget {
     }
     if (source.error == null) return const SizedBox.shrink();
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppTokens.primarySoft,
@@ -342,7 +342,13 @@ class _CenterTile extends StatelessWidget {
     label: unread ? '읽지 않음' : '읽음',
     button: true,
     child: Card(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 8),
+      elevation: 0,
+      color: unread ? AppTokens.primarySoft : AppTokens.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+        side: const BorderSide(color: AppTokens.divider),
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
@@ -366,7 +372,7 @@ class _CenterTile extends StatelessWidget {
                       width: 7,
                       height: 7,
                       decoration: const BoxDecoration(
-                        color: AppTokens.danger,
+                        color: AppTokens.primary,
                         shape: BoxShape.circle,
                       ),
                     ),

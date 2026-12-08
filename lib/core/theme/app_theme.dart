@@ -147,6 +147,28 @@ abstract final class AppTheme {
           side: const BorderSide(color: AppTokens.cardBorder, width: 1.25),
         ),
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppTokens.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+        ),
+        titleTextStyle: AppTokens.sectionTitle.copyWith(
+          color: AppTokens.textPrimary,
+        ),
+        contentTextStyle: AppTokens.body.copyWith(
+          color: AppTokens.textSecondary,
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppTokens.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppTokens.radiusLg),
+          ),
+        ),
+      ),
       listTileTheme: const ListTileThemeData(
         minVerticalPadding: 8,
         minTileHeight: 48,
