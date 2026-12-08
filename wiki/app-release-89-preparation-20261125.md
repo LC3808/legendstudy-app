@@ -185,3 +185,7 @@ Owner 최신 전체 UI 지시로 이전 LAB 디자인 종료 범위는 설명/�
 ## 2026-12-08 PHASE1/2 QA 기기 설치
 
 소스 b0e70b8b, 1.0.8(90), 별도 com.legendstudy.app.app90qa. Android debug/iOS release BUILT·INSTALLED·실행PASS, 검수 harness는 Android debug/iOS profile. [실제 기기 fixture 각7개](student-activation-ui-20261130.md#2026-12-08-phase-1-2-양os-실기기-디자인-검수) 확보 후 일반 QA 앱복원. UPLOADED/SUBMITTED/APPROVED/RELEASED 아님. 기존APP89보존. 디자인미승인·PHASE3미착수·실계정잔여QA/운영업데이트호환성NOT_TESTED, StoreHOLD. 이 업데이트는 앞 절의 새 QA빌드NOT_TESTED만 해소한다.
+
+### 2026-12-08 경계선 보강 QA
+
+소스fe1f22f4,테스트정합1094cd0b. 양OS별도QA1.0.8(90) build/installPASS, Android실행·표면확인, iPhone잠금으로launch검수NOT_TESTED. 전체2799PASS/9SKIP·AnalyzePASS. [가독성수정](student-activation-ui-20261130.md#2026-12-08-owner-실기기-피드백-경계선-보강). StoreHOLD·기존APP89보존.
