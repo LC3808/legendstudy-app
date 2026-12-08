@@ -511,3 +511,20 @@ Owner가 추가Migration OFF설치만 명시승인. 기존package8파일SHA256�
 원천hash가v2와변경되어 기존읽기preview/생성기를재사용해 v3작성(19:33:26KST). 1109명/30명82개(학습65·논술17),기간48,묶음각최대30,과거시각불명47NULL. Bronze60/Silver14/Gold5/Platinum3. 배지별집계는기존v2동일. source84e8ae5ca74041fd5bb19937e141ef9b, manifest SHA256441fd895d90686fad88d78d0fa042b22ee8032022ab8b1366c52db74fe4de257. 버전badge-final-preview-20261208-v3. 비공개목록/SQL /private/tmp/app90-final-badge-v3, Git개인ID미게시. 실제소급미실행/알림0/liveOFF. 지급직전원천변경시중단후새목록확정.
 
 실제지급승인범위: v3명시대상·최초1회82개·기간48·사용자묶음축하/개인알림각최대30·학생조회/원천queue ON. 실행기/cron/자동알림OFF유지. 현재이범위는승인대기이며 OFF설치승인을지급승인으로확대하지않음. 기존94격리PASS·Claude정적리뷰보존; 이번별도독립Postgres실행NOT_TESTED.
+
+
+## 2026-12-08 v3 승인 소급 지급 완료
+
+Owner가 v3 실제소급·사용자별묶음축하/알림각1건·학생조회ON을명시승인, H실행기/cron/자동전달은OFF. 직전 manifest SHA256441fd895d90686fad88d78d0fa042b22ee8032022ab8b1366c52db74fe4de257 및 원천84e8ae5ca74041fd5bb19937e141ef9b 일치,30대상82badge/48period,기존지급0·모든gateOFF확인. 기존생성기로재생성한SQL과승인후보byte동일. 승인참조를transaction-local로설정하고기존serializable SQL1회실행·COMMIT성공.
+
+실제:30명82개(학습65/논술17),Bronze60/Silver14/Gold5/Platinum3,기간48. manifest별사용자/배지키 대조 누락0/추가0/중복0. 기간키도누락0/추가0. 묶음축하30/개인알림30/outbox전달30/미전달0/전달오류0/중복묶음0/중복알림0. 과거시각NULL47보존. 지급후신규awards만제외해재계산한원천hash는지급전과동일(사용자/학습/첨삭/계정매핑/제외원천보존). 이용권·결제원장변경SQL없음.
+
+최종G enabled=true/notifications_enabled=false, H enabled=false/cron.active=false. 조회/원천queue만ON,자동지급/자동전달OFF. 축하ACK초기0이며알림생성만으로ACK하지않음. 최초소급SQL 재실행금지; 승인목록보존,향후원복은gate정지/감사보존이며지급이력삭제금지.
+
+APP88출시소스08345b69의 알림model은badge를unknown/null route로파싱,탭은읽음RPC후이동안함. badge ACK호출없으므로APP90용축하보존. 운영readRPC는user_notifications.read_at만,배지ACK는본인celebrations.acknowledged_at만변경. 코드/운영정의호환확인PASS,APP88실기기알림탭NOT_TESTED.
+
+검수계정legendstudy1/2는승인목록대상아님/실제획득각0. legendstudy1권한의read-only RPC검사: enabled=true,Catalog25,본인earned0/pending0;다른30명배지미노출. 이는관리DB에서JWT sub+authenticated role 계약검사이며앱로그인E2E아님. 실제대상중검수권한확보계정로그인을요청함. 권한없는학생대상대리로그인/ACK0,검수위한추가지급0. 읽음/신규ACK/묶음축하/재실행 양OS실계정은NOT_TESTED.
+
+### 자동 활성화 준비 및 남은 조건
+
+실제대상계정의조회·읽음·ACK·재실행검증후별도승인. 기존H 03_enable_after_approval.sql 재사용:2분cron,NOLOGIN최소권한,advisory lock중복방지,1tick최대10처리/10알림·45초timeout,개별재시도상한5/지수backoff최대1시간. G notifications_enabled를켜는범위는자동알림승인에명시해야하며H활성화만으로켜지지않음. 기존08_monitor_readonly로queue/failed/outbox/실행오류15분·1시간·24시간점검. 04_disable_preserve로H/cron정지하고G알림OFF;원천/획득/감사보존. 추가인프라0,최대720tick/일이며실제CPU/비용은활성후관측전확정불가. 이번H활성화실행0.
