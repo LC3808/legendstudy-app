@@ -1012,3 +1012,12 @@ QA 1.0.8(90), 별도 bundle `com.legendstudy.app.app90qa`; 양OS 빌드/기기 �
 Claude2 범위는 실제 출시 APP88 `08345b69b1d71c9038be50767bd849a7354d2b8e`부터 위 제품 후보까지 전체 변경. 기존 [영역별 리뷰 표](app-release-89-preparation-20261125.md#2026-12-08-phase45-통합-후보-및-claude-2차-리뷰-범위)를 재사용한다. APP 외 WEB/DB/Worker(710f400/v39/tokenV2) 근거를 별도 대조하고 UI만으로 축소하지 않는다. 리뷰 준비 DONE, 실제 Claude2 실행 NOT_TESTED.
 
 최신 후보 빌드: Android debug APK / iOS release 구성 별도 QA 앱 **BUILT PASS**(1.0.8/90). iPhone12ProMax QA 설치PASS, 실행은 Locked 오류로 차단, Android adb 목록0. 실제 화면/사용자 흐름은 NOT_TESTED. 일반 본문 #17233B/배경 #F8FAFC 대비14.98:1, 보조문구 #5B6472 대비5.72:1; 변경한 Blue/Teal/Purple/Indigo와 8% 옅은 배경 대비4.63~6.94:1. 이는 지정 색상 쌍의 계산 결과이며 전체 앱 접근성 인증이 아니다.
+
+
+## 2026-12-08 지급 후 QA 배지 조회 및 홈 액션 수정
+
+Owner review@ 검수에서배지알림2개지만컬렉션준비중·홈액션왼쪽쏠림보고. 19:56스크린샷은이전QA BADGES_RELEASE_ENABLED누락상태와일치. DB재지급안함:review본인RPC earned essay_first/essay_revision2개·pending1 정상. 조회ON QA양OS설치후후속홈정렬1fdb05ed 적용. 기존Wrap의폭이내용폭으로축소되어spaceBetween이작동하지않던문제:LayoutBuilder에서가용폭에따라Row(spaceBetween)또는제목아래Align(right)액션행. 작은화면320/글자200%·기존홈18PASS,Analyze0. 버튼내부4px인셋대신실제액션그룹경계를회귀기준으로사용. 기존아이콘순서/설명/기능보존.
+
+정식공통빌드에도BADGES_RELEASE_ENABLED=true 명시해QA와동일누락방지(서버자동지급과별개). release설정4PASS. review승인검수계정의실제운영RPC를authenticated role로호출:읽음은축하pending1유지,ACK후pending0·중복ACK성공. transaction ROLLBACK으로실제축하미소진보존. 실제기기묶음축하/ACK조작PASS와구분.
+
+최종수정QA1.0.8(90) 양OS빌드/설치PASS, 제품Dart1fdb05ed(이후wrapper dab11b21). Android SHA256 d513b4bdfb4644bee713148c4f219734504d45caa786a7bed33ea5a6dfb3222a, iOS Runner 2d18638c8ac27262f2558b6a76df0c47446a0bcae09583241e1217ca478ef069. 별도보존 /private/tmp/app90-header-fixed-20261208. Owner실제화면최종확인은대기,Store제출0.

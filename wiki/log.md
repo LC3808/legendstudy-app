@@ -6271,3 +6271,7 @@ Claude리뷰종료/P2철회Owner수용. DBdecimalON·QAON/Store설정미확정 �
 
 ### 2026-12-08 배지 v3 실제 소급 승인 실행
 직전원천/manifest일치·기존SQL동일확인후30명82개/기간48·묶음축하/알림각30 COMMIT. 누락/추가/중복0,원천hash보존,조회ON/H·cronOFF. QA1/2비대상으로실제획득/읽음/ACK기기검증잔여. 정식release공통소수ON설정4PASS. [지급근거](study-badge-system-v1-design.md#2026-12-08-v3-승인-소급-지급-완료).
+
+
+### 2026-12-08 review 실계정 QA 피드백
+배지지급2개정상/이전QA조회flag누락확인,ON QA설치·정식wrapper재발방지. 홈액션오른쪽정렬1fdb05ed·18PASS/Analyze0. review운영읽음/ACK독립·멱등RPC검증PASS(rollback보존),실기기ACK는잔여. [상세](student-activation-ui-20261130.md#2026-12-08-지급-후-qa-배지-조회-및-홈-액션-수정).
