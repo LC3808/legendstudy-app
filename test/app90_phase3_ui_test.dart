@@ -1,3 +1,7 @@
+import 'package:legendstudy_app/features/badges/badge_data.dart';
+
+import 'badge_native_test.dart' as badges;
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -36,6 +40,11 @@ void main() {
   const stage = String.fromEnvironment('UI_STAGE', defaultValue: 'after');
   setUpAll(() async {
     if (!render) return;
+    for (final family in ['Roboto', 'Pretendard']) {
+      await (FontLoader(
+        family,
+      )..addFont(rootBundle.load('fonts/Pretendard-SemiBold.otf'))).load();
+    }
     await (FontLoader(
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
@@ -80,6 +89,14 @@ void main() {
         final container = ProviderContainer(
           retry: (_, _) => null,
           overrides: [
+            badgesReleaseProvider.overrideWithValue(true),
+            badgeControllerProvider.overrideWith(
+              (ref) => BadgeController(
+                name == 'my' ? 'fixture' : null,
+                badges.FakeBadgeApi(),
+                released: true,
+              )..feed = badges.fixture(),
+            ),
             authStateProvider.overrideWith(
               (ref) =>
                   Stream.value(AuthStatus(name == 'my' ? 'fixture' : null)),
@@ -182,6 +199,24 @@ void main() {
         if (name == 'my') {
           await t.ensureVisible(find.text('다운로드한 자료'));
           expect(find.text('다운로드한 자료').hitTestable(), findsOneWidget);
+          await t.pumpAndSettle();
+          if (render) {
+            await t.runAsync(() async {
+              final image =
+                  await (frame.currentContext!.findRenderObject()
+                          as RenderRepaintBoundary)
+                      .toImage(pixelRatio: 2);
+              final data = await image.toByteData(
+                format: ui.ImageByteFormat.png,
+              );
+              final dir = Directory('/private/tmp/app90-phase3-$stage')
+                ..createSync(recursive: true);
+              File(
+                '${dir.path}/my-groups-${size.$1.toInt()}-${size.$2.toInt()}x.png',
+              ).writeAsBytesSync(data!.buffer.asUint8List());
+              image.dispose();
+            });
+          }
         }
         if (name == 'trends') {
           await t.tap(find.text('월별'));

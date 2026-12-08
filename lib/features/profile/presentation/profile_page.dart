@@ -124,7 +124,7 @@ class ProfilePage extends ConsumerWidget {
             builder: (context, ref, _) {
               final study = ref.watch(studyControllerProvider);
               return LsCard(
-                level: LsSurfaceLevel.flat,
+                level: LsSurfaceLevel.group,
                 padding: _myCardPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -150,10 +150,11 @@ class ProfilePage extends ConsumerWidget {
               );
             },
           ),
+          const SizedBox(height: 16),
           const MyBadgeEntry(),
           const SectionHeader('LAB'),
           const LsCard(
-            level: LsSurfaceLevel.flat,
+            level: LsSurfaceLevel.group,
             padding: _myCardPadding,
             child: MyScoreSummary(),
           ),
@@ -163,7 +164,7 @@ class ProfilePage extends ConsumerWidget {
           const ApplicationsEntry(),
           const SectionHeader('나의 자료'),
           LsCard(
-            level: LsSurfaceLevel.flat,
+            level: LsSurfaceLevel.group,
             padding: _myCardPadding,
             child: Column(
               children: [

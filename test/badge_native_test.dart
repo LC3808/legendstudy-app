@@ -544,7 +544,7 @@ void main() {
       final c = BadgeController('a', FakeBadgeApi(), released: true)
         ..feed = fixture();
       await mount(t, const MyBadgeEntry(), c);
-      expect(find.text('14 / 24'), findsOneWidget);
+      expect(find.text('획득 14 / 24'), findsOneWidget);
       expect(find.byType(BadgeView), findsNWidgets(4));
       for (final view in t.widgetList<BadgeView>(find.byType(BadgeView))) {
         expect(view.state, BadgeVisualState.earned);
@@ -799,8 +799,12 @@ void main() {
                         as RenderRepaintBoundary)
                     .toImage(pixelRatio: 2);
             final data = await image.toByteData(format: ui.ImageByteFormat.png);
-            final dir = Directory('/private/tmp/activation-badge-ui-renders-v3')
-              ..createSync(recursive: true);
+            final dir = Directory(
+              const String.fromEnvironment(
+                'BADGE_UI_RENDER_DIR',
+                defaultValue: '/private/tmp/activation-badge-ui-renders-v3',
+              ),
+            )..createSync(recursive: true);
             File('${dir.path}/$name.png')
                 .writeAsBytesSync(data!.buffer.asUint8List());
             image.dispose();

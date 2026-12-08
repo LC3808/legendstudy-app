@@ -345,7 +345,11 @@ class _CenterTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       elevation: 0,
       color: unread ? AppTokens.primarySoft : AppTokens.surface,
-      shape: const Border(bottom: BorderSide(color: AppTokens.divider)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+        side: const BorderSide(color: AppTokens.groupBorder),
+      ),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),

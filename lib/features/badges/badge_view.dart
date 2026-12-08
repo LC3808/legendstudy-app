@@ -1,9 +1,12 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import 'badge_catalog.dart';
 import 'semantic_geometry.dart';
+
+enum BadgeNeonIntensity { original, refined, vivid }
 
 enum BadgeVisualState { locked, progress, earned, newlyEarned, hold }
 
@@ -26,11 +29,13 @@ class BadgeView extends StatelessWidget {
     this.progress = 0,
     this.size = 120,
     this.semanticGeometry = false,
+    this.neonIntensity = BadgeNeonIntensity.refined,
   });
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, size;
   final bool semanticGeometry;
+  final BadgeNeonIntensity neonIntensity;
 
   BadgeVisualState get effectiveState =>
       badge.isHold ? BadgeVisualState.hold : state;
@@ -69,6 +74,7 @@ class BadgeView extends StatelessWidget {
                   s,
                   safeProgress,
                   value,
+                  neonIntensity: neonIntensity,
                   semanticGeometry:
                       semanticGeometry || SemanticGeometryPreview.of(context),
                 ),
@@ -88,11 +94,13 @@ class PrecisionMedalPainter extends CustomPainter {
     this.progress,
     this.illumination, {
     this.semanticGeometry = false,
+    this.neonIntensity = BadgeNeonIntensity.refined,
   });
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, illumination;
   final bool semanticGeometry;
+  final BadgeNeonIntensity neonIntensity;
   bool get geometry => semanticGeometry && semanticBadgeIds.contains(badge.id);
   static const center = Offset(100, 100);
   // Owner requested only these seven representatives before whole-Catalog restyle.
@@ -346,6 +354,63 @@ class PrecisionMedalPainter extends CustomPainter {
           ..strokeCap = StrokeCap.round
           ..strokeWidth = 2,
       );
+    }
+    // Shared, earned-only illumination. Original artwork and unearned states
+    // are identical across review variants; no continuous animation is added.
+    if (lit && neonIntensity != BadgeNeonIntensity.original) {
+      final gain = neonIntensity == BadgeNeonIntensity.vivid ? 1.5 : 1.0;
+      canvas.drawCircle(
+        center,
+        85.1,
+        Paint()
+          ..color = lightColor.withValues(alpha: .34 * gain * illumination)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.8
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
+      );
+      canvas.drawCircle(
+        center,
+        85.1,
+        Paint()
+          ..color = Color.lerp(
+            lightColor,
+            Colors.white,
+            .82,
+          )!.withValues(alpha: .7 * illumination)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = neonIntensity == BadgeNeonIntensity.vivid ? 1.0 : .85,
+      );
+      canvas.drawCircle(
+        center,
+        73,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              lightColor.withValues(alpha: .075 * gain * illumination),
+              lightColor.withValues(alpha: 0),
+            ],
+          ).createShader(const Rect.fromLTWH(27, 27, 146, 146)),
+      );
+      // Draw the same semantic path into a soft light layer beneath its crisp
+      // original stroke, preserving the symbol rather than replacing it.
+      {
+        canvas.saveLayer(
+          const Rect.fromLTWH(16, 16, 168, 168),
+          Paint()
+            ..color = Colors.white.withValues(alpha: .32 * gain * illumination)
+            ..imageFilter = ui.ImageFilter.blur(sigmaX: 1.7, sigmaY: 1.7),
+        );
+        if (geometry) {
+          paintSemanticGeometry(canvas, badge.id, lightColor, true);
+        } else if (badge.value.isNotEmpty) {
+          _categoryMark(canvas, lightColor);
+        } else if (badge.id == 'start_first') {
+          _mountain(canvas, lightColor);
+        } else {
+          _essay(canvas, lightColor);
+        }
+        canvas.restore();
+      }
     }
     if (!geometry && badge.grade == BadgeGrade.legend) {
       _crown(canvas, activeMetal);
@@ -682,6 +747,7 @@ class PrecisionMedalPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant PrecisionMedalPainter oldDelegate) =>
+      oldDelegate.neonIntensity != neonIntensity ||
       oldDelegate.semanticGeometry != semanticGeometry ||
       oldDelegate.badge != badge ||
       oldDelegate.state != state ||

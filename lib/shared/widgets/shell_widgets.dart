@@ -97,7 +97,7 @@ class SectionHeader extends StatelessWidget {
 
 /// major: actionable/important panel; nested: outlined subgroup;
 /// flat: ordinary information grouped by spacing rather than another frame.
-enum LsSurfaceLevel { major, nested, flat }
+enum LsSurfaceLevel { major, nested, flat, group }
 
 class LsCard extends StatelessWidget {
   const LsCard({
@@ -128,6 +128,8 @@ class LsCard extends StatelessWidget {
             : Border.all(
                 color: major
                     ? AppTokens.majorSurfaceBorder
+                    : level == LsSurfaceLevel.group
+                    ? AppTokens.groupBorder
                     : AppTokens.cardBorder,
               ),
         boxShadow: major ? AppTokens.majorSurfaceShadow : null,

@@ -23,9 +23,10 @@ abstract final class AppTokens {
   static const divider = Color(0xFFB8C4D3);
   static const cardBorder = Color(0xFFA6B4C7);
   // Owner device review: visible boundaries with restrained shared depth.
-  static const majorSurfaceBorder = cardBorder;
+  static const majorSurfaceBorder = Color(0xFFC2CDDB);
+  static const groupBorder = Color(0xFFCAD3DF);
   static const majorSurfaceShadow = [
-    BoxShadow(color: Color(0x1417233B), offset: Offset(0, 2), blurRadius: 6),
+    BoxShadow(color: Color(0x0C17233B), offset: Offset(0, 2), blurRadius: 5),
   ];
   static const homeCardVerticalPadding = space8;
   static const homeCardGap = space8;

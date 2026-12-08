@@ -1,3 +1,5 @@
+import '../../core/theme/app_theme.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -582,11 +584,14 @@ class MyBadgeEntry extends ConsumerWidget {
       );
     final first = feed.eligible.where((b) => !b.revoked).firstOrNull;
     return Theme(
-      data: BadgeExperienceTheme.dark,
+      data: Theme.of(context),
       child: Builder(
         builder: (context) => Material(
-          color: BadgeExperienceTheme.background,
-          borderRadius: BorderRadius.circular(16),
+          color: AppTokens.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+            side: const BorderSide(color: AppTokens.groupBorder),
+          ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () => context.push('/badges'),
@@ -604,9 +609,14 @@ class MyBadgeEntry extends ConsumerWidget {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
-                      Text('${earned.length} / ${feed.eligible.length}'),
+                      const Text('전체보기', style: AppTokens.caption),
                       const Icon(Icons.chevron_right),
                     ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '획득 ${earned.length} / ${feed.eligible.length}',
+                    style: AppTokens.cardTitle,
                   ),
                   if (feed.studentCelebrations.isNotEmpty)
                     const Text('새로 획득한 배지가 있어요.'),

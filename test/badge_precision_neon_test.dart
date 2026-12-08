@@ -173,6 +173,93 @@ void main() {
           });
         }
 
+        t.view.physicalSize = const Size(1080, 1500);
+        await capture(
+          'neon-comparison.png',
+          ColoredBox(
+            color: const Color(0xff141619),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Precision Neon · 합성 Flutter 검수',
+                    style: TextStyle(color: Colors.white, fontSize: 26),
+                  ),
+                  const SizedBox(height: 16),
+                  const Row(
+                    children: [
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            'A 기존',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            'B 강화',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            'C 더 강하게',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  for (final grade in BadgeGrade.values.where(
+                    (g) => g != BadgeGrade.hold,
+                  )) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      grade.name.toUpperCase(),
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                    Row(
+                      children: [
+                        for (final intensity in BadgeNeonIntensity.values)
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                for (final state in [
+                                  BadgeVisualState.earned,
+                                  BadgeVisualState.locked,
+                                ])
+                                  BadgeView(
+                                    badge: badgeReviewCatalog.firstWhere(
+                                      (b) => b.grade == grade,
+                                    ),
+                                    state: state,
+                                    neonIntensity: intensity,
+                                    size: 158,
+                                  ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                  const Text(
+                    '각 쌍: 획득 / 미획득 · 미획득 효과 동일',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        t.view.physicalSize = const Size(1100, 1000);
+
         for (final b in badgeReviewCatalog.where(
           (b) => PrecisionMedalPainter.revisedIds.contains(b.id),
         )) {
