@@ -39,6 +39,18 @@ class ReleaseConfigTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertNotIn(value, result.stderr)
 
+    def test_decimal_enabled_for_both_release_targets(self):
+        for platform in ('android', 'ios'):
+            for value in (False, 'false', True):
+                config = self.fixture()
+                config['MOCK_DECIMAL_SCORING'] = value
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / 'config.json'
+                    path.write_text(json.dumps(config))
+                    result = subprocess.run([str(SCRIPT), platform, '--check', '--config', str(path)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0)
+                self.assertIn('MOCK_DECIMAL_SCORING=true', result.stdout)
+
     def test_false_string_is_not_truthy(self):
         config = self.fixture()
         config['APPLE_OAUTH_ENABLED'] = 'false'
