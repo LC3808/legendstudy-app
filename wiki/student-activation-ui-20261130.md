@@ -957,3 +957,58 @@ Longitudinal 보존 검토: 원본 학습/성적 데이터 변경0, 사용자·�
 - iPhone12ProMax QA 설치 PASS, 원격 실행은 Locked 거절 → 최신 실기기 화면/기능 **NOT_TESTED**. Android adb 목록0 → 설치/실기기 **NOT_TESTED**. Owner 재연결 요청 반복하지 않음.
 - 실제 출시 차단: Owner 최종 시각 승인, Claude2 전체 변경 리뷰, 최신 양OS 기기/운영앱 업데이트 회귀, 기존 배지 추가OFF설치·소급·live 승인 게이트와 활성화 후 검수. E18 보완/삭제ACK24h관측은 기존 별도 후속이며 이번 UI 검증으로 완료 처리하지 않는다.
 - 운영 배포·스토어 제출 HOLD, 무료2 CLOSED·대학 심볼/Evolution/essay_growth HOLD 유지.
+
+
+## 2026-12-08 APP90 최종 정보 위계 폴리싱
+
+**구현/자동검증 DONE, 시각 승인 OWNER_APPROVAL_PENDING, 출시 PARTIAL.** 시작 `6922cd5d`, 제품 후보 `e403f2cd6d9ff98bc83726013391196adf25f5ca`. 43항 통합 지시를 기존 PHASE4·5 위에 최소 변경으로 반영했다. 1차 리뷰 R1~R4, 검색 필터, 타이머 Semantics, 기존 승인 설명을 보존한다. 별도의 디자인/인수인계 문서는 생성하지 않았다.
+
+| 화면/영역 | 실제 변경 또는 보존 |
+|---|---|
+| 공통 표면 | 주요 카드의 명확한 경계·약한 그림자를 보존. 일반 정보는 명시적 flat 모드(투명·무테·무그림자); 전역 테두리를 일괄 제거하지 않음 |
+| 홈 | 브랜드 제목 위계와 기출→성적 관리 제품 목적을 명확화. 실제 오늘 공부시간, 홈 편집/숨김/순서/D-Day 선택 및 오류 상태 계산 보존 |
+| 자료 | 검색 도구 외곽 중첩 테두리 제거, 결과는 구분선 목록. 제목/과목/첨부 종류/저장·페이지네이션·검색 debounce 유지 |
+| 자료 상세/PDF | 첨부별 두꺼운 반복 프레임을 하단 구분선으로 정리. 개별 문제/정답/해설/PDF/외부 열람 및 실제 PDF 엔진 보존 |
+| 통계 | 오늘을 주요 수치로, 주·월을 색상+텍스트로 분리. 좁은 폭/200%에서 세로 배치. 기존 차트를 주간 설명보다 먼저 표시. 평균/지난주/차이와 진행 기간 설명 유지 |
+| LAB | 동일 카드 구조·전체 탭 영역, 논술 Indigo/수능 Blue/내신 Teal 아이콘 배경. 논술→수능→내신 순서·서비스 설명·웹 이용 안내·준비 상태 보존 |
+| 논술/내신 | 기존 승인된 설명/대학 선택/기록/이용권/구매/실제 서비스 상태 및 준비 상태 유지. 새 CTA/첨삭 결과 재설계 없음 |
+| MY | 프로필/이용권 중요 카드는 유지하고 학습·LAB·자료 그룹의 중복 프레임 제거. 기존 계정/학교/배지/지원/설정 메뉴 유지 |
+| 알림센터 | 외곽 카드 대신 하단 구분선, 미읽음 배경·점·굵기·Semantics 유지. 공지/개인 독립조회·읽음·배지 ACK 변경0 |
+| 타이머/모의고사/OMR/성적/설정/배지 | 기존 PHASE1~4 유지. 24개 배지·Catalog25·essay_growth HOLD·독립 다크 테마 및 채점/저장/라우팅 변경0 |
+
+### 검수 이미지
+
+모두 **실제 Flutter 위젯 + 기존 동일 합성 fixture**다. 운영 학생 데이터/인증정보가 아니며 실기기 캡처로 간주하지 않는다. PDF도 합성 문서를 PDFium으로 렌더했다. 호스트 한글 대체 폰트와 실제 기기 글꼴 차이는 기기 검수가 필요하다.
+
+[18개 전체 검수판](assets/student-activation-20261130/app90-polish-20261208/overview.png) · [전체 인덱스](assets/student-activation-20261130/app90-polish-20261208/render-index.json) · [빌드 증거](assets/student-activation-20261130/app90-polish-20261208/build-receipt.json). 전체판은 3열, 개별 이미지는 780px 원본. 이전 검수판은 변경하지 않았다.
+
+| 주요 화면 | 개별 이미지 | 동일 fixture 전후 비교 |
+|---|---|---|
+| 홈 | [현재](assets/student-activation-20261130/app90-polish-20261208/01-home.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-01-home.png) |
+| 자료 | [현재](assets/student-activation-20261130/app90-polish-20261208/02-materials.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-02-materials.png) |
+| 자료 상세 | [현재](assets/student-activation-20261130/app90-polish-20261208/03-detail.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-03-detail.png) |
+| 학습 통계 | [현재](assets/student-activation-20261130/app90-polish-20261208/06-trends.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-06-trends.png) |
+| LAB | [현재](assets/student-activation-20261130/app90-polish-20261208/11-lab.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-11-lab.png) |
+| 논술 LAB | [현재](assets/student-activation-20261130/app90-polish-20261208/13-essay.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-13-essay.png) |
+| MY | [현재](assets/student-activation-20261130/app90-polish-20261208/15-my.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-15-my.png) |
+| 알림센터 | [현재](assets/student-activation-20261130/app90-polish-20261208/16-notifications.png) | [이전/개선](assets/student-activation-20261130/app90-polish-20261208/compare-16-notifications.png) |
+
+### 검증과 보존 범위
+
+- 최신 전체 Flutter **2841 PASS / 9 SKIP**, Analyze **0 issues**. 렌더/작은 화면/200% 61 + 실제 PDFium 1 = **62 PASS**. 360/428px·200% 실제 조작/메뉴/기존 카드 계약 회귀 81 PASS는 마지막 flat 배경 변경 전 별도 점검이며, 이후 전체 테스트에 포함해 재확인했다.
+- 기존 9 SKIP 유지, 신규 SKIP0. 실운영 읽기 opt-in/로컬 결과 fixture 미설정(`additional_operating_result`, `approved_essay_result`, `essay_live_local`, `task03c_live_scoring`, `catalog_news_live`, `search_public_readonly`) 조건이다. 운영 테스트를 켜기 위해 인증/사용자 데이터를 추가하지 않았다.
+- 첫 전체 실행에서 과거 모든 표면에 테두리를 요구하던 검사 및 200% D-Day 버튼을 스크롤 없이 탭하던 검사가 실패했다. 일반 정보 flat 정책 기대값을 명시하고 버튼을 실제로 스크롤 노출한 후 D-Day 관리→추가 동작까지 검증했다. 테스트/기능 삭제로 숨기지 않았다. 논술 추가 제목은 채택하지 않고 기존 화면 높이를 보존했다.
+- 화면 폭/긴 한국어/필터·시험명/키보드/스크롤·터치 동작/선택 Semantics는 기존 전체 테스트 유지. 단순 overflow 없음만으로 접근성 전체 PASS라 하지 않는다. OS VoiceOver/TalkBack와 실기기 색상/터치 전수 검사는 **NOT_TESTED**.
+- Longitudinal 7항: 원본 기록/사용자·시험ID/발생·수정시각/이력/집계·유효성/권한·보존/저장 UPDATE 의미 모두 변경0. 이번 diff는 presentation 및 검증뿐. Provider·API·타이머·폴링·백그라운드·저장·지급·ACK·결제 계약 변경0.
+
+### 출시와 기존 운영 준비
+
+QA 1.0.8(90), 별도 bundle `com.legendstudy.app.app90qa`; 양OS 빌드/기기 결과는 위 build-receipt의 최신 소스 기준이다. APP89 및 직전 APP90 산출물 보존. 운영 배포·업로드·스토어 제출0.
+
+출시 차단: (1) Owner 최종 시각 승인 (2) 최신 양OS 실제 화면/주요 흐름 및 OS 접근성 QA (3) APP88→최종후보 동일 bundle 업데이트에서 세션·설정·D-Day·저장·학습·성적·잔액 보존 검증 (4) Claude2 전체 변경 READ-ONLY 리뷰/발견 결함 처리 (5) 배지 추가 Migration/소급·자동 지급 별도 승인 및 실계정 배지/묶음알림/확인ACK 검증. QA 앱 별도 설치는 운영 앱 업데이트 PASS가 아니다. 업데이트는 기존 앱 삭제/초기화 없이 승인된 서명 후보 덮어쓰기 및 전후 비교가 필요하며 이번에는 수행하지 않았다.
+
+배지 기존 OFF 설치 상태와 후보 `badge-final-preview-20261208-v1`(1,106명 검증/30명/82개/기간48건)을 보존한다. 이번 UI 작업은 운영 DB 재검증/소급 지급/실행기·cron ON이 아니다. 실제 지급 시 원천·해시 재검사 후 사용자별 묶음 축하/알림 각1건. 추가 Migration·실제 지급·자동 지급은 별도 승인 경계 유지. 무료2 CLOSED, 대학 심볼/Evolution/샤/essay_growth HOLD. 등급914/932·E18 잔여 근거 보완 상태 보존, 이번 추가 등급 연결0. 삭제 ACK15분/1시간 기존 PASS를 보존하며 24시간은 12/9 00:06:52 KST 이후 관측해야 하므로 이번에는 NOT_TESTED.
+
+Claude2 범위는 실제 출시 APP88 `08345b69b1d71c9038be50767bd849a7354d2b8e`부터 위 제품 후보까지 전체 변경. 기존 [영역별 리뷰 표](app-release-89-preparation-20261125.md#2026-12-08-phase45-통합-후보-및-claude-2차-리뷰-범위)를 재사용한다. APP 외 WEB/DB/Worker(710f400/v39/tokenV2) 근거를 별도 대조하고 UI만으로 축소하지 않는다. 리뷰 준비 DONE, 실제 Claude2 실행 NOT_TESTED.
+
+최신 후보 빌드: Android debug APK / iOS release 구성 별도 QA 앱 **BUILT PASS**(1.0.8/90). iPhone12ProMax QA 설치PASS, 실행은 Locked 오류로 차단, Android adb 목록0. 실제 화면/사용자 흐름은 NOT_TESTED. 일반 본문 #17233B/배경 #F8FAFC 대비14.98:1, 보조문구 #5B6472 대비5.72:1; 변경한 Blue/Teal/Purple/Indigo와 8% 옅은 배경 대비4.63~6.94:1. 이는 지정 색상 쌍의 계산 결과이며 전체 앱 접근성 인증이 아니다.

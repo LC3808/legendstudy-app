@@ -23,7 +23,7 @@ not an inferred promotion of a whole roadmap. Current is not historical evidence
 
 11/30 개발재개: [Finance·Registry 유효성/첨삭2건/무비용감시안](finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증), [APP89 보존·SDK·QA잔여](app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증). PITR보류·운영변경0.
 
-APP90 전체 UI/UX: [PHASE1/2 실제 Flutter·회귀·Owner 방향 검수](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2) → [공통 디자인](design-system.md). [Claude 리뷰 반영·PHASE3 검수](student-activation-ui-20261130.md#2026-12-08-claude-독립-리뷰-반영-및-phase-3), PHASE4는 방향 확인 후. [양OS QA설치·개별7화면 검수](student-activation-ui-20261130.md#2026-12-08-phase-1-2-양os-실기기-디자인-검수), 실제계정 QA와 구분.
+APP90 전체 UI/UX: [PHASE1/2 실제 Flutter·회귀·Owner 방향 검수](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2) → [공통 디자인](design-system.md). [Claude 리뷰 반영·PHASE3 검수](student-activation-ui-20261130.md#2026-12-08-claude-독립-리뷰-반영-및-phase-3), PHASE4·5 구현/폴리싱 후 최종 시각 검수 대기. [양OS QA설치·개별7화면 검수](student-activation-ui-20261130.md#2026-12-08-phase-1-2-양os-실기기-디자인-검수), 실제계정 QA와 구분.
 
 학생 활성화(고1·고2 배지·통합알림센터) UI/UX: [Claude 설계·9개 결과물·배지 디자인 시스템·화면 명세](student-activation-ui-20261130.md) → [배지 Catalog25·엔진](study-badge-system-v1-design.md) → [알림 통합 계획/부분실패](notification-loading-fix-20261111.md) → [공지 운영](notices-system.md). IMPLEMENTED/격리TESTED·정책/디자인/운영승인대기. [12/2 독립 다크 배지·실제화면·출시준비](student-activation-ui-20261130.md#2026-12-02-독립-배지-페이지-및-출시-준비), 운영DB·지급·배포0, 별도 신규 릴리스.
 
@@ -438,3 +438,5 @@ P0 Claude 최종 인수인계(사용량5% 중단): [현재 배포·37묶음·17�
 
 
 APP90 PHASE4·5: [최종 통합 후보·18개 Flutter 검수판](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보) · [출시88 이후 Claude2 전체 리뷰 범위](app-release-89-preparation-20261125.md#2026-12-08-phase45-통합-후보-및-claude-2차-리뷰-범위).
+
+APP90 최신 폴리싱: [18개별·8전후·전체 검증·출시 게이트](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱).
