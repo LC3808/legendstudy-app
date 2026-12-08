@@ -177,3 +177,7 @@ E18은932채점·914등급을유지하는부분기능잔여이며전체출시준
 삭제ACK1시간관측PASS(12/8 01:06:52종료창),24시간은12/9 00:06:52미도래. 배지증분/지급후보94PASS는서버격리테스트이며새전체Flutter회귀/실기기배지지급검증으로확대하지않음. 이번실기기추가결과는iPhoneLAB문구OwnerPASS뿐,실제소급·획득알림·자동지급·Store0.
 
 소급승인후조회가능성보완af572be4: 일회성지급승인에학생배지조회·원천queue ON포함,자동실행H/cron/알림전달OFF유지. 현재실제운영변경0.
+
+## 2026-12-08 APP90 UI 개편 출시 게이트
+
+Owner 최신 전체 UI 지시로 이전 LAB 디자인 종료 범위는 설명/기능 보존 전제 아래 재개. 구현 `c9f70f01`은 PHASE1/2 후보(2799PASS/9SKIP·AnalyzePASS)이며 release BUILT/UPLOADED/SUBMITTED/RELEASED가 아니다. [7개 화면](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2) 방향 확인 후 나머지 화면을 확대하고 새 release source/version/build를 확정한다. 기존 APP89 및 설치된 APP90 QA1.0.8(90)는 보존; 새 UI 실기기/업데이트 호환성 NOT_TESTED. 실제 차단: 디자인 방향·후속 화면·기기QA·배지 증분/지급/live 승인 및 검증·최종 스토어 승인. E18은 별도 보완하며 이를 전면 중단 조건으로 삼지 않는다. ACK24h는12/9 00:06:52KST 관측 예정, 아직 미도래. 운영변경/새 배포0.
