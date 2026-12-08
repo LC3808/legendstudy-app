@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'badge_catalog.dart';
 import 'semantic_geometry.dart';
 
-enum BadgeNeonIntensity { original, refined, vivid }
+enum BadgeNeonIntensity { original, refined, vivid, tube }
 
 enum BadgeVisualState { locked, progress, earned, newlyEarned, hold }
 
@@ -29,13 +29,15 @@ class BadgeView extends StatelessWidget {
     this.progress = 0,
     this.size = 120,
     this.semanticGeometry = false,
-    this.neonIntensity = BadgeNeonIntensity.refined,
+    this.neonIntensity = BadgeNeonIntensity.tube,
+    this.lightSurface = false,
   });
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, size;
   final bool semanticGeometry;
   final BadgeNeonIntensity neonIntensity;
+  final bool lightSurface;
 
   BadgeVisualState get effectiveState =>
       badge.isHold ? BadgeVisualState.hold : state;
@@ -75,6 +77,7 @@ class BadgeView extends StatelessWidget {
                   safeProgress,
                   value,
                   neonIntensity: neonIntensity,
+                  lightSurface: lightSurface,
                   semanticGeometry:
                       semanticGeometry || SemanticGeometryPreview.of(context),
                 ),
@@ -94,13 +97,15 @@ class PrecisionMedalPainter extends CustomPainter {
     this.progress,
     this.illumination, {
     this.semanticGeometry = false,
-    this.neonIntensity = BadgeNeonIntensity.refined,
+    this.neonIntensity = BadgeNeonIntensity.tube,
+    this.lightSurface = false,
   });
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, illumination;
   final bool semanticGeometry;
   final BadgeNeonIntensity neonIntensity;
+  final bool lightSurface;
   bool get geometry => semanticGeometry && semanticBadgeIds.contains(badge.id);
   static const center = Offset(100, 100);
   // Owner requested only these seven representatives before whole-Catalog restyle.
@@ -357,7 +362,7 @@ class PrecisionMedalPainter extends CustomPainter {
     }
     // Shared, earned-only illumination. Original artwork and unearned states
     // are identical across review variants; no continuous animation is added.
-    if (lit && neonIntensity != BadgeNeonIntensity.original) {
+    if (lit && neonIntensity != BadgeNeonIntensity.original && !tube) {
       final gain = neonIntensity == BadgeNeonIntensity.vivid ? 1.5 : 1.0;
       canvas.drawCircle(
         center,
@@ -412,6 +417,20 @@ class PrecisionMedalPainter extends CustomPainter {
         canvas.restore();
       }
     }
+    if (tube) {
+      _neonPath(
+        canvas,
+        Path()..addOval(Rect.fromCircle(center: center, radius: 85.1)),
+        width: 1.7,
+      );
+      if (badge.grade == BadgeGrade.legend) {
+        _neonPath(
+          canvas,
+          Path()..addOval(Rect.fromCircle(center: center, radius: 77.3)),
+          width: 1.1,
+        );
+      }
+    }
     if (!geometry && badge.grade == BadgeGrade.legend) {
       _crown(canvas, activeMetal);
     }
@@ -421,7 +440,18 @@ class PrecisionMedalPainter extends CustomPainter {
             badge.grade == BadgeGrade.legend)) {
       _laurel(canvas, activeMetal.withValues(alpha: lit ? .8 : .35));
     }
-    if (geometry) paintSemanticGeometry(canvas, badge.id, activeMetal, lit);
+    if (geometry) {
+      paintSemanticGeometry(
+        canvas,
+        badge.id,
+        activeMetal,
+        lit,
+        drawNeon: tube
+            ? (c, path, width) =>
+                  _neonPath(c, path, width: width.clamp(.65, 1.4))
+            : null,
+      );
+    }
     if (badge.value.isNotEmpty) {
       if (!geometry) _categoryMark(canvas, activeMetal);
       _text(
@@ -465,6 +495,90 @@ class PrecisionMedalPainter extends CustomPainter {
     canvas.restore();
   }
 
+  bool get tube => lit && neonIntensity == BadgeNeonIntensity.tube;
+  double get glowScale => lightSurface ? .3 : 1;
+
+  // Same path at every layer: ambient, coloured halo, tube, white-hot core.
+  void _neonPath(Canvas c, Path path, {double width = 1.5}) {
+    final gain = badge.grade == BadgeGrade.legend ? 1.12 : 1.0;
+    for (final layer in [
+      (width + 3.2, 5.0, .32 * glowScale, lightColor),
+      (width + 1.8, 1.8, .68 * glowScale, lightColor),
+      (width + .7, .35, .92, lightColor),
+      (width * .55, 0.0, 1.0, Color.lerp(lightColor, Colors.white, .93)!),
+    ]) {
+      final paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = layer.$1
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round
+        ..color = layer.$4.withValues(
+          alpha: (layer.$3 * illumination * gain).clamp(0, 1),
+        );
+      if (layer.$2 > 0) {
+        paint.maskFilter = MaskFilter.blur(BlurStyle.normal, layer.$2);
+      }
+      c.drawPath(path, paint);
+    }
+  }
+
+  void _symbolPath(Canvas c, Path path, Paint paint) {
+    if (tube) {
+      _neonPath(c, path, width: 1.25);
+    } else {
+      c.drawPath(path, paint);
+    }
+  }
+
+  void _symbolLine(Canvas c, Offset a, Offset b, Paint paint) {
+    if (!tube) {
+      c.drawLine(a, b, paint);
+      return;
+    }
+    _neonPath(
+      c,
+      Path()
+        ..moveTo(a.dx, a.dy)
+        ..lineTo(b.dx, b.dy),
+      width: 1.25,
+    );
+  }
+
+  void _symbolCircle(Canvas c, Offset at, double radius, Paint paint) {
+    if (!tube) {
+      c.drawCircle(at, radius, paint);
+      return;
+    }
+    _neonPath(
+      c,
+      Path()..addOval(Rect.fromCircle(center: at, radius: radius)),
+      width: 1.25,
+    );
+  }
+
+  void _symbolRRect(Canvas c, RRect rect, Paint paint) {
+    if (!tube) {
+      c.drawRRect(rect, paint);
+      return;
+    }
+    _neonPath(c, Path()..addRRect(rect), width: 1.25);
+  }
+
+  void _symbolArc(
+    Canvas c,
+    Rect rect,
+    double start,
+    double sweep,
+    bool useCenter,
+    Paint paint,
+  ) {
+    if (tube) {
+      _neonPath(c, Path()..addArc(rect, start, sweep), width: 1.25);
+    } else {
+      c.drawArc(rect, start, sweep, useCenter, paint);
+    }
+  }
+
   void _text(
     Canvas c,
     String text,
@@ -475,6 +589,52 @@ class PrecisionMedalPainter extends CustomPainter {
     FontWeight weight, {
     double spacing = 0,
   }) {
+    if (tube) {
+      final primary = fontSize >= 40;
+      final layers = primary
+          ? [
+              (4.0, 3.4, .55 * glowScale),
+              (1.6, 1.0, .7 * glowScale),
+              (0.0, 0.0, 1.0),
+            ]
+          : [(0.0, 0.0, 1.0)];
+      for (final layer in layers) {
+        final paint = Paint()
+          ..style = layer.$1 == 0 ? PaintingStyle.fill : PaintingStyle.stroke
+          ..strokeWidth = layer.$1
+          ..color =
+              (layer.$1 == 0
+                      ? Color.lerp(
+                          lightColor,
+                          Colors.white,
+                          primary ? .94 : .65,
+                        )!
+                      : lightColor)
+                  .withValues(alpha: layer.$3 * illumination);
+        if (layer.$2 > 0) {
+          paint.maskFilter = MaskFilter.blur(BlurStyle.normal, layer.$2);
+        }
+        final textPainter = TextPainter(
+          text: TextSpan(
+            text: text,
+            style: TextStyle(
+              fontFamily: 'Pretendard',
+              fontSize: fontSize,
+              fontWeight: weight,
+              letterSpacing: spacing,
+              foreground: paint,
+              height: 1,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        textPainter.paint(
+          c,
+          Offset(x - textPainter.width / 2, y - textPainter.height / 2),
+        );
+      }
+      return;
+    }
     final tp = TextPainter(
       text: TextSpan(
         text: text,
@@ -506,27 +666,29 @@ class PrecisionMedalPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     if (badge.category == BadgeCategory.streak ||
         badge.category == BadgeCategory.month) {
-      c.drawRRect(
+      _symbolRRect(
+        c,
         RRect.fromRectAndRadius(
           const Rect.fromLTWH(91, 48, 18, 15),
           const Radius.circular(2),
         ),
         pen,
       );
-      c.drawLine(const Offset(91, 53), const Offset(109, 53), pen);
-      c.drawLine(const Offset(95, 45), const Offset(95, 50), pen);
-      c.drawLine(const Offset(105, 45), const Offset(105, 50), pen);
+      _symbolLine(c, const Offset(91, 53), const Offset(109, 53), pen);
+      _symbolLine(c, const Offset(95, 45), const Offset(95, 50), pen);
+      _symbolLine(c, const Offset(105, 45), const Offset(105, 50), pen);
       if (badge.category == BadgeCategory.month) {
-        c.drawLine(const Offset(95, 58), const Offset(105, 58), pen);
+        _symbolLine(c, const Offset(95, 58), const Offset(105, 58), pen);
       }
     } else {
-      c.drawCircle(const Offset(100, 56), 8, pen);
-      c.drawLine(const Offset(100, 56), const Offset(100, 50), pen);
-      c.drawLine(const Offset(100, 56), const Offset(104, 58), pen);
+      _symbolCircle(c, const Offset(100, 56), 8, pen);
+      _symbolLine(c, const Offset(100, 56), const Offset(100, 50), pen);
+      _symbolLine(c, const Offset(100, 56), const Offset(104, 58), pen);
       if (badge.category == BadgeCategory.day) {
         for (var i = 0; i < 8; i++) {
           final a = math.pi * i / 4;
-          c.drawLine(
+          _symbolLine(
+            c,
             Offset(100 + math.cos(a) * 11, 56 + math.sin(a) * 11),
             Offset(100 + math.cos(a) * 13, 56 + math.sin(a) * 13),
             pen,
@@ -549,7 +711,8 @@ class PrecisionMedalPainter extends CustomPainter {
       ..lineTo(89, 112)
       ..lineTo(76, 103)
       ..close();
-    c.drawPath(
+    _symbolPath(
+      c,
       p,
       Paint()
         ..shader = LinearGradient(
@@ -558,14 +721,16 @@ class PrecisionMedalPainter extends CustomPainter {
           end: Alignment.bottomRight,
         ).createShader(const Rect.fromLTWH(48, 74, 103, 48)),
     );
-    c.drawLine(
+    _symbolLine(
+      c,
       const Offset(112, 75),
       const Offset(112, 53),
       Paint()
         ..color = color
         ..strokeWidth = 1.6,
     );
-    c.drawPath(
+    _symbolPath(
+      c,
       Path()
         ..moveTo(113, 53)
         ..quadraticBezierTo(121, 48, 131, 53)
@@ -577,7 +742,8 @@ class PrecisionMedalPainter extends CustomPainter {
           : (Paint()..color = color),
     );
     if (revised && lit) {
-      c.drawLine(
+      _symbolLine(
+        c,
         const Offset(114, 53),
         const Offset(126, 53),
         Paint()
@@ -593,7 +759,8 @@ class PrecisionMedalPainter extends CustomPainter {
       ..color = color
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
-    c.drawPath(
+    _symbolPath(
+      c,
       Path()
         ..moveTo(65, 80)
         ..quadraticBezierTo(85, 75, 100, 84)
@@ -604,10 +771,11 @@ class PrecisionMedalPainter extends CustomPainter {
         ..close(),
       pen,
     );
-    c.drawLine(const Offset(100, 85), const Offset(100, 117), pen);
+    _symbolLine(c, const Offset(100, 85), const Offset(100, 117), pen);
     if (revised) {
       for (var i = 0; i < 3; i++) {
-        c.drawLine(
+        _symbolLine(
+          c,
           Offset(70, 89.0 + i * 6),
           Offset(91, 92.0 + i * 6),
           Paint()
@@ -623,14 +791,16 @@ class PrecisionMedalPainter extends CustomPainter {
       ..lineTo(140, 65)
       ..lineTo(123, 88)
       ..close();
-    c.drawPath(
+    _symbolPath(
+      c,
       nib,
       Paint()
         ..shader = LinearGradient(
           colors: [color, const Color(0xfff8f1db), color],
         ).createShader(const Rect.fromLTWH(103, 59, 37, 44)),
     );
-    c.drawLine(
+    _symbolLine(
+      c,
       const Offset(105, 101),
       const Offset(127, 74),
       Paint()
@@ -638,22 +808,25 @@ class PrecisionMedalPainter extends CustomPainter {
         ..strokeWidth = 1,
     );
     if (revised) {
-      c.drawLine(
+      _symbolLine(
+        c,
         const Offset(113, 79),
         const Offset(134, 60),
         Paint()
           ..color = lit ? const Color(0xffffedca) : color
           ..strokeWidth = .7,
       );
-      c.drawCircle(
+      _symbolCircle(
+        c,
         const Offset(124, 77),
         1.5,
         Paint()..color = const Color(0xff26313b),
       );
     }
     if (badge.id == 'essay_revision') {
-      c.drawArc(const Rect.fromLTWH(60, 52, 60, 60), 3.6, 1.9, false, pen);
-      c.drawPath(
+      _symbolArc(c, const Rect.fromLTWH(60, 52, 60, 60), 3.6, 1.9, false, pen);
+      _symbolPath(
+        c,
         Path()
           ..moveTo(102, 49)
           ..lineTo(111, 51)
@@ -664,7 +837,8 @@ class PrecisionMedalPainter extends CustomPainter {
   }
 
   void _crown(Canvas c, Color color) {
-    c.drawPath(
+    _symbolPath(
+      c,
       Path()
         ..moveTo(84, 62)
         ..lineTo(80, 47)
@@ -678,7 +852,8 @@ class PrecisionMedalPainter extends CustomPainter {
           ? _polished(color, const Rect.fromLTWH(80, 41, 40, 24))
           : (Paint()..color = color),
     );
-    c.drawLine(
+    _symbolLine(
+      c,
       const Offset(86, 65),
       const Offset(114, 65),
       Paint()
@@ -695,7 +870,8 @@ class PrecisionMedalPainter extends CustomPainter {
         c.save();
         c.translate(x, y);
         c.rotate(side * (.4 + i * .17));
-        c.drawPath(
+        _symbolPath(
+          c,
           Path()
             ..moveTo(0, 0)
             ..quadraticBezierTo(-7, -6, -3, -13)
@@ -705,7 +881,8 @@ class PrecisionMedalPainter extends CustomPainter {
               : (Paint()..color = color),
         );
         if (revised) {
-          c.drawLine(
+          _symbolLine(
+            c,
             const Offset(0, -1),
             const Offset(-2, -10),
             Paint()
@@ -747,6 +924,7 @@ class PrecisionMedalPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant PrecisionMedalPainter oldDelegate) =>
+      oldDelegate.lightSurface != lightSurface ||
       oldDelegate.neonIntensity != neonIntensity ||
       oldDelegate.semanticGeometry != semanticGeometry ||
       oldDelegate.badge != badge ||

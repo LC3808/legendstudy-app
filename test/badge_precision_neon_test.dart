@@ -173,7 +173,7 @@ void main() {
           });
         }
 
-        t.view.physicalSize = const Size(1080, 1500);
+        t.view.physicalSize = const Size(500, 1000);
         await capture(
           'neon-comparison.png',
           ColoredBox(
@@ -184,8 +184,8 @@ void main() {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text(
-                    'Precision Neon · 합성 Flutter 검수',
-                    style: TextStyle(color: Colors.white, fontSize: 26),
+                    'Precision Neon · 104dp / 합성 검수',
+                    style: TextStyle(color: Colors.white, fontSize: 20),
                   ),
                   const SizedBox(height: 16),
                   const Row(
@@ -193,7 +193,7 @@ void main() {
                       Expanded(
                         child: Center(
                           child: Text(
-                            'A 기존',
+                            'A 기존 C안',
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
@@ -201,15 +201,7 @@ void main() {
                       Expanded(
                         child: Center(
                           child: Text(
-                            'B 강화',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: Center(
-                          child: Text(
-                            'C 더 강하게',
+                            'B 다층 네온',
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
@@ -226,7 +218,10 @@ void main() {
                     ),
                     Row(
                       children: [
-                        for (final intensity in BadgeNeonIntensity.values)
+                        for (final intensity in [
+                          BadgeNeonIntensity.vivid,
+                          BadgeNeonIntensity.tube,
+                        ])
                           Expanded(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -241,7 +236,7 @@ void main() {
                                     ),
                                     state: state,
                                     neonIntensity: intensity,
-                                    size: 158,
+                                    size: 104,
                                   ),
                               ],
                             ),
@@ -347,7 +342,7 @@ void main() {
               children: [
                 const Text(
                   'LegendStudy · Precision Neon',
-                  style: TextStyle(color: Colors.white, fontSize: 26),
+                  style: TextStyle(color: Colors.white, fontSize: 20),
                 ),
                 const Text(
                   '실제 Flutter 렌더 · 개별 디자인 검수 후보 · 정책 값은 공식 Catalog 기준',

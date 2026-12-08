@@ -13,7 +13,35 @@ const semanticBadgeIds = {
 
 /// Meaning-bearing geometry, in the existing medal's 200-unit coordinate space.
 /// Central number space is deliberately left clear. No asset/network/grant logic.
-void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
+void paintSemanticGeometry(
+  Canvas c,
+  String id,
+  Color metal,
+  bool lit, {
+  void Function(Canvas, Path, double)? drawNeon,
+}) {
+  void drawPath(Path path, Paint paint) {
+    if (drawNeon != null && lit) {
+      drawNeon(c, path, paint.strokeWidth);
+    } else {
+      c.drawPath(path, paint);
+    }
+  }
+
+  void drawArc(
+    Rect rect,
+    double start,
+    double sweep,
+    bool center,
+    Paint paint,
+  ) {
+    if (drawNeon != null && lit) {
+      drawNeon(c, Path()..addArc(rect, start, sweep), paint.strokeWidth);
+    } else {
+      c.drawArc(rect, start, sweep, center, paint);
+    }
+  }
+
   final paint = Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = .85
@@ -32,10 +60,22 @@ void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
   ).createShader(const Rect.fromLTWH(20, 20, 160, 160));
   Offset polar(double radius, double angle) =>
       center + Offset(math.cos(angle), math.sin(angle)) * radius;
-  void line(Offset a, Offset b) => c.drawLine(a, b, paint);
+  void line(Offset a, Offset b) {
+    if (drawNeon == null || !lit) {
+      c.drawLine(a, b, paint);
+      return;
+    }
+    drawPath(
+      Path()
+        ..moveTo(a.dx, a.dy)
+        ..lineTo(b.dx, b.dy),
+      paint,
+    );
+  }
+
   void path(List<Offset> pts, {bool close = false}) {
     final p = Path()..addPolygon(pts, close);
-    c.drawPath(p, paint);
+    drawPath(p, paint);
   }
 
   if (id == 'total_10') {
@@ -67,14 +107,14 @@ void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
       }
     }
     for (final x in [82.0, 118.0]) {
-      c.drawArc(
+      drawArc(
         Rect.fromCenter(center: Offset(x, 100), width: 110, height: 138),
         -.88,
         1.76,
         false,
         paint,
       );
-      c.drawArc(
+      drawArc(
         Rect.fromCenter(center: Offset(x, 100), width: 110, height: 138),
         math.pi - .88,
         1.76,
@@ -82,7 +122,7 @@ void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
         paint,
       );
     }
-    c.drawArc(
+    drawArc(
       const Rect.fromLTWH(73, 144, 54, 38),
       math.pi,
       math.pi,
@@ -90,7 +130,7 @@ void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
       paint..strokeWidth = 2,
     );
     for (var i = 0; i < 3; i++) {
-      c.drawArc(
+      drawArc(
         Rect.fromLTWH(43, 153 + i * 5, 114, 28),
         math.pi,
         math.pi,
@@ -190,7 +230,7 @@ void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
           polar(55, a + .78).dx,
           polar(55, a + .78).dy,
         );
-      c.drawPath(petal, paint);
+      drawPath(petal, paint);
     }
   } else if (id == 'total_1000') {
     // Architectural LS seal: paired pillars and a connected ascending bridge.
@@ -206,7 +246,7 @@ void paintSemanticGeometry(Canvas c, String id, Color metal, bool lit) {
     ]);
     paint.strokeWidth = .7;
     for (final r in [64.0, 72.0]) {
-      c.drawArc(
+      drawArc(
         Rect.fromCircle(center: center, radius: r),
         .25,
         math.pi - .5,

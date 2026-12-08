@@ -545,6 +545,9 @@ void main() {
         ..feed = fixture();
       await mount(t, const MyBadgeEntry(), c);
       expect(find.text('획득 14 / 24'), findsOneWidget);
+      for (final view in t.widgetList<BadgeView>(find.byType(BadgeView))) {
+        expect(view.lightSurface, isTrue);
+      }
       expect(find.byType(BadgeView), findsNWidgets(4));
       for (final view in t.widgetList<BadgeView>(find.byType(BadgeView))) {
         expect(view.state, BadgeVisualState.earned);

@@ -630,6 +630,7 @@ class MyBadgeEntry extends ConsumerWidget {
                             BadgeView(
                               badge: badge.definition,
                               state: BadgeVisualState.earned,
+                              lightSurface: true,
                               size: ((constraints.maxWidth - 24) / 4).clamp(
                                 40,
                                 80,
