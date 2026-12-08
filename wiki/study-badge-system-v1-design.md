@@ -595,3 +595,12 @@ Owner가 최신 UI 검수 기간의 OFF 유지 지시를 해제하고 H 실행�
 | 24시간 | 12/9 22:48:13 | 12/9 22:49 | 808b9e92-d6e9-43f1-8ef9-a978402d5d4d |
 
 기존08 기준 실행횟수/시간·처리·지급·기간·중복·실패/재시도·queue·outbox·알림생성/전달·부하를 관측한다. 중대한 지급/중복/권한/부하 오류가 검증되면 기존04로H/cron 비파괴 중단 및G알림OFF, 정상 지급/원천/감사/미전달 보존. 관측을 위한 재지급·강제ACK·실패횟수 초기화 금지. 삭제ACK의12/9 00:10 예약은 별개로 유지한다.
+
+
+### 2026-12-08 자동 지급 15분 관측
+
+23:04:54 KST 읽기 관측 완료. 고정창은22:48:13.508754~23:03:13.508754 KST(15분), 현재 snapshot과 구분한다. 고정창 cron3 실행7회(22:50~23:02), succeeded7/failed0, 평균18.478ms/최대39.651ms. 경계 이후23:04 실행1회도 succeeded/11.572ms로 총8회이며15분 집계에는 포함하지 않는다. H/G알림ON·단일cron3/2분 유지.
+
+현재30명82개/기간48 보존, complete30/attempt0/last_errorNULL, 대기·실패·중복·미전달·재시도소진0. 활성화 이후 신규award/period/celebration/전달 모두0, executor_runs0(idle 무감사 계약). 따라서15분 신규증가도0이며 실제 신규 유효조건→지급/알림 E2E는 NOT_TESTED. review ACK NULL 유지, 운영 쓰기/소급/강제ACK0. 현재 DB Lock대기0/active1(관측 쿼리 포함). 고정창 Supabase edge_logs198건·function_edge_logs53건, response.status_code 기준HTTP5xx0. 이는 Supabase 로그 범위이며 별도 Cloudflare Worker CPU/메모리 및 장기부하 검증은 NOT_TESTED; 무부하 tick 성공을 유효이벤트 부하PASS로 확대하지 않는다.
+
+**15분 무처리 운영 안정성 PASS**, 실제 신규지급 E2E NOT_TESTED. 중단 조건 미발견으로ON 유지. 15분1회예약은 관측완료 후 종료하며1h/24h·삭제ACK24h 예약은 유지한다.
