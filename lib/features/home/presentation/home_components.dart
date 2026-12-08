@@ -38,6 +38,7 @@ class HomeGreeting extends ConsumerWidget {
       ),
     );
     final actions = Row(
+      key: const ValueKey('home-header-actions'),
       mainAxisSize: MainAxisSize.min,
       children: [
         notificationEntry ?? const NotificationBell(),
@@ -50,20 +51,36 @@ class HomeGreeting extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            children: [
-              Text(
-                'LegendStudy+',
-                style: AppTokens.pageTitle.copyWith(
-                  color: AppTokens.textPrimary,
-                  letterSpacing: -.6,
-                ),
-              ),
-              actions,
-            ],
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final titleStyle = AppTokens.pageTitle.copyWith(
+                color: AppTokens.textPrimary,
+                letterSpacing: -.6,
+              );
+              final title = Text('LegendStudy+', style: titleStyle);
+              final measurement = TextPainter(
+                text: TextSpan(text: 'LegendStudy+', style: titleStyle),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+              )..layout();
+              final fits =
+                  measurement.width + 12 + 48 * 3 <= constraints.maxWidth;
+              measurement.dispose();
+              if (fits) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [title, actions],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  title,
+                  const SizedBox(height: 8),
+                  Align(alignment: Alignment.centerRight, child: actions),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 16),
           greeting,
