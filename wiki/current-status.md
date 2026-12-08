@@ -2,7 +2,7 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 사본은 공식 상태가 아니다. 검증 날짜·범위를 구분하며 실시간 운영 보증은 아니다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-[12/8 고1영어6·9월 정답해설2건 복구](materials-final-closeout-2026-09-27.md#2026-12-08-고1-영어-정답해설-복구): REST PASS.
+[12/8 고1영어 합본철회·단독자료미연결](materials-final-closeout-2026-09-27.md#2026-12-08-고1-영어-정답해설-복구): PARTIAL.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
