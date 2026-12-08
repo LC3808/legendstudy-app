@@ -1,0 +1,80 @@
+{
+  "kind": "actual Flutter widgets / synthetic fixtures",
+  "source": "1b19415a12f7b2121fda8b68ddc12ef906deb320",
+  "screens": [
+    {
+      "file": "01-home.png",
+      "label": "홈"
+    },
+    {
+      "file": "02-materials.png",
+      "label": "자료"
+    },
+    {
+      "file": "03-detail.png",
+      "label": "자료 상세"
+    },
+    {
+      "file": "04-pdf.png",
+      "label": "PDF 열람"
+    },
+    {
+      "file": "05-timer.png",
+      "label": "공부 타이머"
+    },
+    {
+      "file": "06-trends.png",
+      "label": "학습 통계"
+    },
+    {
+      "file": "07-setup.png",
+      "label": "모의고사 설정"
+    },
+    {
+      "file": "08-running.png",
+      "label": "모의고사 응시"
+    },
+    {
+      "file": "09-omr.png",
+      "label": "OMR"
+    },
+    {
+      "file": "10-result.png",
+      "label": "채점 결과"
+    },
+    {
+      "file": "11-lab.png",
+      "label": "LAB"
+    },
+    {
+      "file": "12-scores.png",
+      "label": "수능 LAB"
+    },
+    {
+      "file": "13-essay.png",
+      "label": "논술 LAB"
+    },
+    {
+      "file": "14-school.png",
+      "label": "내신 LAB"
+    },
+    {
+      "file": "15-my.png",
+      "label": "MY"
+    },
+    {
+      "file": "16-notifications.png",
+      "label": "알림센터"
+    },
+    {
+      "file": "17-badges.png",
+      "label": "배지"
+    },
+    {
+      "file": "18-settings.png",
+      "label": "설정"
+    }
+  ],
+  "product_source": "5634838843102f9c8863ac525b388b546fd03f82",
+  "device_capture": false
+}

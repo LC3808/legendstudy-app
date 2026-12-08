@@ -436,3 +436,5 @@ WEB 성장 대시보드·통합 History/결과: [정책·배포·검증범위](e
 P0 Claude 최종 인수인계(사용량5% 중단): [현재 배포·37묶음·17후보·재개순서](essay-lab-claude-handoff-20261024.md).
 
 
+
+APP90 PHASE4·5: [최종 통합 후보·18개 Flutter 검수판](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보) · [출시88 이후 Claude2 전체 리뷰 범위](app-release-89-preparation-20261125.md#2026-12-08-phase45-통합-후보-및-claude-2차-리뷰-범위).
