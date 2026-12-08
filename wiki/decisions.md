@@ -1195,3 +1195,8 @@ Owner 통합 지시: Light & Refined 유지, 중요한 정보/클릭 카드·입
 ## 2026-12-08 Precision Neon C안 기준 및 튜브 발광
 
 Owner는C안을기본으로선택하고기존원형/심볼/등급/조건을보존하면서중앙심볼·핵심숫자까지다층네온으로보완하도록결정했다. Tesla이미지는발광표현참고만,로고/형태복제금지. MY는밝은표면과약한주변광,독립컬렉션dark유지. 최종개선안시각확인후전체회귀/양OS빌드/기기/성능검증. 지급기록보존·임의ACK금지·실행기/cronOFF·StoreHOLD. [구현/검수](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수).
+
+
+## 2026-12-08 Precision Neon 최종 확정
+
+Owner는 기존 원형·다층 튜브 발광·중앙 Semantic Geometry·핵심 숫자·등급색·획득/미획득 대비를 최종 채택했다. 추가 발광 탐색/메달 재설계 종료. 활성24/Catalog25·독립차콜·MY밝은미리보기 유지, 주변 타이포그래피/여백만 최소 정돈. review ACK 임의처리/추가소급 금지, 실행기·cron OFF·자동활성화 별도승인·Store HOLD. [최종 검증](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증).

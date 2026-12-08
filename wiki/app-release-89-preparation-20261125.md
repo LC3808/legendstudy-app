@@ -262,3 +262,26 @@ APP88→후보의 동일bundle·서명 업데이트는 NOT_TESTED. QA의별도bu
 기존QA빌드iOS DART_DEFINES에BADGES_RELEASE_ENABLED없음(코드defaultfalse)확인. 운영지급과앱조회gate를구분하고동일제품e403소스의별도QA에BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true로양OS빌드준비. 기존APP89/기존QA산출물보존. APP88동일서명업데이트/Store제출은미실행.
 
 배지ON QA: 양OS build/install PASS(1.0.8/90,별도bundle),source e403f2cd 동일·BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true. Android APK SHA2564e9577a281f97273d2cbeb3320af16664efdb5adf569a2708cb605377785b1bc, iOS Runner SHA256bfb262ed45e8063d57263fd40ef8bdb1743725569982ffb79c5abbb16d521c7e. 별도보존 /private/tmp/app90-badge-liveqa-20261208. Store wrapper변경46bd2d76는Dart QA소스변경아님. 기기설치를실제지급대상UI검증PASS로확대하지않음.
+
+## 2026-12-08 최종 Precision Neon 후보 및 설치 보존 사고
+
+최종 제품 소스 `59aaab2f0810bdd531911b5ba59e27695a99383c`는 `4b9bcb9e` 주변 UI 정돈에 정지 메달 DPR 캐시를 추가한다. 디자인은 Owner 승인한 다층 네온을 그대로 사용한다. 전체2842PASS/9SKIP·AnalyzePASS, 합성 실제기기 양OS Profile·상세/축하/테마복귀 PASS. [시각/성능/설치 사고 근거](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증).
+
+**설치 보존 FAILED:** Flutter drive 기본 종료정리가 Android 기존APP88을 삭제했다. Google Play1.0.6(88) 재설치/실행은 완료했으나 로컬 로그인/학습/저장자료/설정 복원은 확인되지 않았다. 복원 후 D-Day/학교 미설정 표시. 서버데이터변경0. 신규설치를 업데이트PASS로 처리하지 않는다. iPhone 운영APP88 설치는 보존됨. 앞으로 QA ID 사전확인·기빌드산출물·keep-app-running 필수.
+
+정식 bundle `com.legendstudy.app`의 Play서명과 로컬 upload서명이 달라 기존APP88에 로컬AAB/APK로 직접 업데이트하는 검증은 불가하다. 동일Play/TestFlight 경로의 업데이트 호환성은 **NOT_TESTED**, 승인된 업로드 없이 수행하지 않는다. QA 별도bundle `com.legendstudy.app.app90qa` 설치를 운영업데이트로 간주하지 않는다. 기존APP89 및 이전QA/4b9bcb9e 서명산출물은 보존한다.
+
+출시잔여: 실제review 묶음확인 ACK(NULL) 불일치/Owner실검증, 자동실행기·2분cron·신규전달 활성화 별도승인 및 적용후관측, APP88동일앱업데이트 보존, iPhone잔여채점/무료2실로그인안내/WEB·APP실계정연계/VoiceOver·TalkBack 미확인 범위, 삭제ACK24h(12/9 00:06:52 이후 00:10 1회예약), 최종Owner출시승인. 이미통과한 Android계정격리 등은 재검수 요구하지 않는다. E18은 별도 보완이며 다른출시준비를 중단시키지 않는다. Store **HOLD**, 추가운영지급/ACK쓰기/자동활성/업로드/제출0.
+
+### 최신 서명 산출물 — 59aaab2f
+
+2026-12-08 빌드: 양OS **1.0.8(90), BUILT**, UPLOADED/SUBMITTED/APPROVED/RELEASED 아님. wrapper SDK3.47.6, production config 기존 항목 유지, BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true/ACCOUNT_DELETION_ENABLED=true 확인. 성적저장·통합알림·신규배지ACK 기존계약/경로 보존. 최종수신/ACK 실계정완료와 빌드설정 확인은 별개다.
+
+| 산출물 | SHA256 | 근거 |
+|---|---|---|
+| `/private/tmp/app90-59aa-release/app90.aab` (102883708 bytes) | `37a42be7bbb71bfc69cbe5d38f4e4318af1a03defc89d30b89b359cf033a3482` | upload signing, com.legendstudy.app |
+| `/private/tmp/app90-59aa-release/legendstudy_app.ipa` (34667071 bytes) | `85041469df05b11c62c1da6d426e63ac195b595b271e2a7ce2093254015defda` | app-store-connect export, Apple Distribution Copacabana VUKFS69GB4, codesign deep/strict PASS |
+
+QA SDK3.47.7·별도ID·동일버전90 일반앱은 `/private/tmp/app90-59aa-qa/`에 보존. iPhone 정상설치/실행 및 표시명 **LS APP90 QA** 확인. 실기기 합성 Profile 이후 일반 main.dart로 복원했다. 정식release와 QA 서명/ID는 다르며 QA 설치가 운영 배포는 아니다. 이전 `/private/tmp/app90-final-neon-release/` 4b9 후보는 보존하되 최신결과로 사용하지 않는다.
+
+Android 일반 QA APK도 QA ID 사전확인 후 `adb install -r` Success/Activity 실행 완료. 직후 운영 APP88 version88 설치 유지 확인. 양OS 일반 QA 최신설치·실행은 PASS이며 실제 review 로그인/ACK 전과정, 운영 업데이트·장기간 GPU 관측까지 PASS로 확대하지 않는다.

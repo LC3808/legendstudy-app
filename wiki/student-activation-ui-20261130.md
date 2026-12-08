@@ -1084,3 +1084,38 @@ MY `lightSurface=true`: ambient/halo 강도0.3,코어/메달은유지. 독립dar
 운영DB쓰기/재지급/ACK소진/활성화/스토어제출0. 직전20:26KST읽기근거30명82개/기간48,조회ON·전달/H/cronOFF,reviewACKNULL보존;이번UI턴에서새실시간DB인증을한것은아니다. 새요청도자동활성화별도승인/OFF를명시했다.
 
 최종시각확인후전체Flutter회귀→양OS최신QA빌드/실기기→24개렌더링성능→정식release설정확인. 이번소스의해당항목은 **NOT_TESTED**. 기존배지조회/소수채점ON releasewrapper는보존하되새서명산출물은생성하지않았다. 이전QA/APP89보존,StoreHOLD. 데이터7질문은[직전보존검토](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보)와동일:새사실/저장/UPDATE/identity/권한/derived원본화변경0.
+
+
+## 2026-12-08 Precision Neon 최종 확정 및 출시 검증
+
+Owner 최종 디자인 승인 후 UI 제품 `4b9bcb9e4530d15e4f0d20ddf671e575da110454`, 렌더링 최적화 포함 최종 제품 `59aaab2f0810bdd531911b5ba59e27695a99383c`. 메달 geometry·미획득 디자인·24활성/25Catalog·조건·데이터 계약 변경0. MY 보조문구 bodySmall/400, 상세 등급색·날짜/보조정보 위계·6dp 둥근 진행막대·다음목표 영역, 묶음 확인 버튼 우측정렬/최소88×48dp·내부간격/하단간격만 정돈. 기존 읽음/ACK 경로·Light & Refined·그룹경계 보존.
+
+보존7문답: 새 historical fact0, 기존 원본/시간복원근거 유지, UPDATE/삭제0, identity/소속 변경0, 기존 Learning 성취의 표시만 변경, 개인정보/권한/동의/retention 변경0, 파생 진행률의 원본 저장0. 운영 효과를 UI/합성시험으로 증명하지 않는다.
+
+### 실제 Flutter 합성 검수
+
+[상세](student-activation-ui-20261130/final-neon-20261208/detail.png) · [묶음 축하](student-activation-ui-20261130/final-neon-20261208/celebration.png) · [MY 밝은 미리보기](student-activation-ui-20261130/final-neon-20261208/my.png) · [컬렉션](student-activation-ui-20261130/final-neon-20261208/collection.png). 14개획득/24분모는 메모리 fixture이며 review계정의 실제2개와 구분한다. 실제 Flutter 렌더링/기기 frame 성능/운영 사용자 E2E를 구분한다.
+
+### 전체 회귀
+
+최종전체 Flutter **2841PASS/9SKIP/0FAIL**, Analyze **PASS**. QA SDK3.47.7와 store wrapper SDK3.47.6 각각 전체2841/9 통과. 배지 계정격리/읽음·ACK독립/실패재시도/작은화면/200%/의미정보/독립dark복원 기존검사를 보존했다. 최초실행9실패는 이전 표면 변경의 stale 기대값(MY group8/공통shadow1); 승인된 groupBorder/majorSurfaceBorder/0x0C·blur5를 정확히 검사하도록 보정, 삭제/skip추가/기능assert약화0. 합성 렌더 포함 badge_native 24PASS(기본23+export1), release config4PASS.
+
+### 운영 경계
+
+21:24:18 KST 읽기:30명82개/기간48, 조회ON,notifications_enabled=false,실행기false,cron3inactive. review 배지2개·알림read_at=19:56:20KST·celebration ACK=NULL. Owner의 과거확인/재실행보고와 서버ACK불일치는 미해결이며 임의ACK/소진/재지급0. 실제계정 ACK E2E는 NOT_TESTED, 자동활성화 APPROVAL_PENDING.
+
+### 실기기 검수 도구의 설치 보존 사고 — 2026-12-08
+
+Flutter `drive --profile`의 기본 종료 정리가 앱을 uninstall하는 동작을 사전에 차단하지 못했다. 첫 Android Profile 빌드 전에 application package가 QA applicationId 대신 namespace `com.legendstudy.app`로 캐시되었고, 빌드 후 QA를 실행했지만 종료 정리는 기존 운영 APP88을 대상으로 수행했다. 이후 QA도 기본 정리로 삭제됐다. 이는 승인된 기존 운영 앱 보존 조건을 위반한 검수 도구 사용 오류다.
+
+21:48:29 KST Google Play 기존 배포본 `com.legendstudy.app` 1.0.6(88) 재설치 및 Activity 실행 확인. **복구는 앱 바이너리 재설치에 한정**하며, 기존 로컬 로그인/학습 기록/저장 자료/설정 보존·복원은 미확인이다. 복원 직후 홈은 D-Day 미설정/학교 미설정 상태로 표시됐다. 기존 개인 설정 복원은 확인되지 않았다. 서버 DB 변경0. 신규 설치를 업데이트 호환성 PASS로 대체하지 않는다. 기존 설치 보존은 FAILED, APP88→APP90 업데이트 호환성은 NOT_TESTED. iPhone 기존 운영 APP88 설치 유지 확인; QA는 동일한 표시명 ‘레전드스터디+’로 설치되어 있어 재실행했고, 후속 QA 표시는 ‘LS APP90 QA’로 구분한다.
+
+재발 방지: Profile 산출물을 먼저 빌드하고 실제 package/bundle ID가 QA ID인지 검증한 뒤 `flutter drive --use-application-binary=<검증된 QA 산출물> --keep-app-running`으로만 실행한다. 테스트 헤더에 이 요구를 명시한다. 운영 앱 삭제·기존 데이터 소진을 수반하는 검수는 금지한다.
+
+### 다층 발광 성능 보완
+
+승인된 painter의 모양·색·레이어는 유지하고, 정지한 획득 메달만 현재 기기 DPR의 bitmap으로 한 번 렌더링해 재사용한다. 화면 이탈/조건/DPR 변경 시 폐기하며 global/user cache가 아니다. 미획득·진행 중 reveal은 기존 vector 경로를 유지한다. 캐시 재사용/DPR invalidation/disposal 회귀 추가. 최신 전체 **2842PASS/9SKIP**, Analyze PASS, 합성 Flutter 렌더24PASS. 앞선 양 SDK2841PASS와 최신 캐시 변경 결과를 구분한다.
+
+Android Galaxy S8 실제 Profile·합성24개 모두 획득 상태 스크롤: 최초 tube raster 평균43.916ms → bitmap11.925ms, p90 17.284ms. 최신 동일 실행의 vivid는 평균17.457ms/p90 34.728ms. tube missed budget71/431으로 0-jank PASS는 아니다. 실제 GPU 전력/장시간 열부하 미측정. iPhone 12 Pro Max 캐시 전 tube198.839ms로 성능 결함 확인 후 최신 bitmap **평균1.492ms/p90 1.712ms/최악5.11ms, missed0/458**. 동일 실행 vivid 평균24.934ms/p90 28.563ms. Profile 스크롤·상세·합성축하ACK·MY밝은복귀 통과. `--keep-app-running` 종료로 앱 유지 확인. [수치 근거](student-activation-ui-20261130/final-neon-20261208/device-performance.json). 실제 운영 계정/ACK 데이터는 사용하지 않았다.
+
+실제 기기 합성 화면: [iOS 컬렉션](student-activation-ui-20261130/final-neon-20261208/ios-collection.png) · [iOS 상세](student-activation-ui-20261130/final-neon-20261208/ios-detail.png) · [iOS MY 복귀](student-activation-ui-20261130/final-neon-20261208/ios-my-light-restored.png) · [Android 컬렉션](student-activation-ui-20261130/final-neon-20261208/android-collection.png) · [Android 상세](student-activation-ui-20261130/final-neon-20261208/android-detail.png) · [Android MY 복귀](student-activation-ui-20261130/final-neon-20261208/android-my-light-restored.png). 테스트 harness SafeArea는 밝은 바깥 여백이며 실제 독립 배지 페이지의 차콜 화면과 구분한다.

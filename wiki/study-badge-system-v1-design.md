@@ -551,3 +551,10 @@ Owner가review 확인/재실행후2개유지·축하재표시없음을보고하�
 ### 2026-12-08 최신 UI 지시 및 운영 보존 확인
 
 Owner 첨부40b09065…는네온/MY시각보완과실행기·cronOFF유지를명시. 앞선활성화승인이력은보존하되이번UI범위에서ON변경0. 20:26:53 KST read-only:30명82개/기간48,조회ON·신규알림전달OFF·H OFF·cron3inactive. review acknowledged_at=NULL 유지(사용자확인/재실행보고와서버불일치미해결). 강제ACK/재지급/중복알림0. [시각후보·검증·다음순서](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보).
+
+
+### 2026-12-08 최종 디자인 확정 후 자동 활성화 패키지 보존
+
+Owner 최신 지시에 따라 실행기/cron OFF 및 별도활성화승인 유지. 21:24:18KST 읽기: recipients30/awards82/periods48, G조회true/G알림false/Hfalse/job3false, review 배지2·알림읽음19:56:20·acknowledged_atNULL. 실제클라이언트 확인 뒤 서버 ACK/재실행 일치가 선행 조건이며 임의RPC ACK 금지.
+
+기존 v3 지급/03 enable/04 disable/08 monitor 패키지를 재사용한다. 최종 승인대상은 **H실행기ON + 기존2분cron3 ON + G 신규획득알림 자동전달ON** 세 항목이며 추가소급/정책변경/스토어제출은 제외. 적용직전 소스·함수해시·cron정의·권한·미처리/오류·원천/지급수와 실제 review ACK를 재확인한다. 승인참조를 기록한 기존03 트랜잭션에 G notifications_enabled=true를 명시해야 한다(03 단독은 알림을 켜지 않음). 적용후 동일정의로 15분·1시간·24시간 queue/outbox/retry/error/중복/부하 관측, 오류 시 04로H/cron중지·G알림OFF·원천/획득/감사보존. **이번 활성화 실행0**, 관측 시작시각 미생성; 삭제ACK24h와 별개다.
