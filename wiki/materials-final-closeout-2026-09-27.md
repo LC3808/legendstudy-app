@@ -267,3 +267,13 @@ random question/answer PDFs; Essay2020+ year and university searches, split and
 combined/guide CTAs, and Busan1593 actual open. **PASS → MATERIALS CLOSED**.
 Then STOP until a separate Essay LAB Phase0 instruction. Do not start analytics,
 new Materials audit phases or unrelated development before the device test.
+
+## 2026-12-08 고1 영어 정답·해설 복구
+
+Owner 복구 승인에 따라 2026년6월1707·9월1712의 누락된 answer_explanation **2건 운영 INSERT 완료**. 원문 PDF 명칭의 href가 듣기 Box와 동일했고 9월수집/검수 기록부터 누락이 존재했다. 최근UI삭제가 아니며, 기존 채점근거 공식PDF는 정상 확보되어 있었다. 기존 답안키 source_url/digest를 재사용했다.
+
+공식 교육청 전과목 합본: 6월15페이지/영어8쪽부터,9월16페이지/영어10쪽부터. HTTP200·PDF magic·SHA256기존답안키일치·PDFKit실제영어정답45개/해설페이지시각확인PASS. 원문을변형하거나새정답생성하지않음. 표시명에합본/페이지명시.
+
+[적용SQL](../supabase/candidates/english_resources_recovery_20261208/01_applied.sql) · [공개REST검증](../supabase/candidates/english_resources_recovery_20261208/verified_public_response.json) · [비파괴숨김원복](../supabase/candidates/english_resources_recovery_20261208/02_rollback_visibility.sql). 트랜잭션에서 기존두시험resources24행전후동일검증PASS,추가2건만허용. anon RLS SELECT2건 및 QA설정공개REST HTTP200/2건PASS. 사용자/성적/정답키/문제/듣기변경0,앱배포0. 실제기기PDF열람은NOT_TESTED. 자료상세재진입으로갱신하며구동중Provider캐시가남으면앱재실행.
+
+보존검토7항: 원본시점/해시보존,기존행UPDATE없음,사용자identity/학습이력/도메인결합/권한/계산의미변경없음. 공식PDF2개의기존시험과목연결만추가. 정답표나성적엔진수정없음.

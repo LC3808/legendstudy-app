@@ -6247,3 +6247,7 @@ Owner 승인으로 B/C/D 및 후속27/18/2/41, 총174과목4860문항 공개. �
 ## 2026-12-08 APP90 PHASE4·5
 
 제품56348388/검수후보1b19415a — 하위화면·공통모달 최소 확대,18개 합성 actualFlutter렌더,전체2841PASS/9SKIP·AnalyzePASS·양OSQA BUILT. iPhone12설치PASS/Locked·Android미연결로실기기NOT_TESTED. 출시88→후보전체Claude2리뷰범위준비,리뷰실행미완료. 운영/지급/Store0. [상세](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보).
+
+## 2026-12-08 고1영어자료복구
+
+Owner승인:1707/1712 정답·해설2건운영추가,기존공식채점근거PDF재사용·hash/영어페이지검증PASS,anon/공개REST2건PASS. 기존자료24행보존·성적/앱배포0. [근거](materials-final-closeout-2026-09-27.md#2026-12-08-고1-영어-정답해설-복구).

@@ -2,6 +2,8 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 사본은 공식 상태가 아니다. 검증 날짜·범위를 구분하며 실시간 운영 보증은 아니다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
+[12/8 고1영어6·9월 정답해설2건 복구](materials-final-closeout-2026-09-27.md#2026-12-08-고1-영어-정답해설-복구): REST PASS.
+
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
 **PARTIAL — 출시 잔여 QA/활성화.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. 양OS기존성적QA·Android절대평가경계PASS. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): P01–P18확정, G/H운영OFF설치DONE. dry-run v2→30명82개, 지급0. P04/P05증분격리94PASS·기간48행예상,추가Migration/소급/live별도승인. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분/1h 23514·ACK실패0,24h미도래. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. [APP90 PHASE4·5](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보): 하위화면·모달확대·18렌더,전체2841PASS/9SKIP·AnalyzePASS·양OSQA BUILT. iPhone12설치PASS/Locked·Android미연결→실기기NOT_TESTED. 최종시각승인·Claude2전체리뷰·업데이트QA대기. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
