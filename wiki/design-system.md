@@ -374,3 +374,8 @@ Then separate Wiki EOD closeout; not completed here.
 ## 2026-12-08 최종 표면 위계
 
 Owner 통합 지시에 따라 일반 정보/목록은 `LsSurfaceLevel.flat`(투명·무테·무그림자)과 구분선으로 묶고, 주요 카드·입력 경계는 기존 값을 유지한다. 자료 결과, MY 일반 그룹, 통계 보조설명에 명시적으로 적용한다. LAB의 Indigo/Blue/Teal은 서비스 구분이며 브랜드 Orange/기능 Blue 역할을 대체하지 않는다. 통계 오늘/주/월은 색상만이 아니라 라벨·수치·위계로 구분한다. [최신 렌더 및 검증](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱). 이전 카드 일괄 프레임 정책과 충돌하는 일반 정보 표면만 이 결정으로 대체한다.
+
+
+## 2026-12-08 Owner 실기기 보완 후보
+
+주요 표면 `#C2CDDB`/약한 shadow, 그룹 `#CAD3DF`/1dp/14dp/무그림자. 입력·필터 `#A6B4C7`, 내부 divider `#B8C4D3` 유지. MY 배지 미리보기는 white, 독립 컬렉션은 기존 dark. MY 일반메뉴는 flat 대신 그룹 외곽+내부 구분선. 공통 배지 earned-only A/B/C 발광 비교, B 검수 후보이며 최종 Owner 승인 전이다. [근거와 렌더](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보).

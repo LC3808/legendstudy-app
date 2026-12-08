@@ -6283,3 +6283,8 @@ Owner배지2개/홈정렬PASS,운영알림read저장·축하ACK미확인으로�
 
 ### 2026-12-08 자동 지급 활성화 승인·사전검사 일시중단
 Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불일치발견,원인확인전변경보류·재승인불필요. 기존82지급/기간48/모든자동OFF보존. [근거](study-badge-system-v1-design.md#2026-12-08-자동-활성화-승인-및-사전검사-불일치).
+
+
+## 2026-12-08 — Owner 네온·MY·홈·알림 시각 보완
+
+제품16690f2d,공통발광A/B/C·밝은MY배지·그룹경계·홈표면·센터radius. [실제Flutter10이미지/98PASS/Analyze/승인단계](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보). 최신양OS빌드/실기기/전체회귀NOT_TESTED(디자인확인후). 20:26KST30명82개/기간48보존,실행기·cron·신규전달OFF,reviewACKNULL. 운영쓰기/Store0.

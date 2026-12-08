@@ -2,7 +2,7 @@
 
 공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 사본은 공식 상태가 아니다. 검증 시점·범위를 구분한다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-[12/8 고1영어 단독PDF2건복구](materials-final-closeout-2026-09-27.md#2026-12-08-고1-영어-정답해설-복구): resolver/PDF PASS.
+[12/8 Owner 시각보완 후보](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보): 98PASS·시각승인대기.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
