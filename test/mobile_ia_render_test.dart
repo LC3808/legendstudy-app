@@ -190,6 +190,8 @@ void main() {
                   : Border.all(
                       color: major
                           ? AppTokens.majorSurfaceBorder
+                          : card.level == LsSurfaceLevel.group
+                          ? AppTokens.groupBorder
                           : AppTokens.cardBorder,
                     ),
             );
