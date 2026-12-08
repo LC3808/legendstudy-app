@@ -362,7 +362,8 @@ void main() {
           expect(c.scoringSetup!.availability.examSubjectId, '2026-english');
           expect(find.text('세부 과목 · 선택과목'), findsNothing);
           await tap(find.widgetWithText(ChoiceChip, '기타'));
-          expect(find.text('일본어 · common'), findsOneWidget);
+          expect(find.text('일본어'), findsOneWidget);
+          expect(find.textContaining('common'), findsNothing);
           expect(c.scoringSetup!.availability.examSubjectId, '2026-japanese');
           await tap(find.byKey(const ValueKey('official-year-2026')));
           await tap(find.text('2025년').last);
