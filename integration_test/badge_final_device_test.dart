@@ -1,6 +1,10 @@
 // Synthetic native acceptance/performance test. No backend initialization,
 // authentication, device preferences or production ACK writes.
+// DEVICE SAFETY: prebuild and verify the QA bundle ID, then run flutter drive
+// with --use-application-binary=<verified QA artifact> --keep-app-running.
+// Default drive cleanup can uninstall an existing app via a stale package ID.
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -79,7 +83,7 @@ void main() {
           ),
         ),
       );
-      await binding.watchPerformance(() async {
+      Future<void> scroll() async {
         for (var i = 0; i < 8; i++) {
           await t.fling(
             find.byType(GridView),
@@ -88,7 +92,54 @@ void main() {
           );
           await t.pumpAndSettle();
         }
-      }, reportKey: 'scroll_${intensity.name}');
+      }
+
+      if (Platform.isIOS) {
+        // iOS VM timeline self-connection can stall; collect the same engine
+        // FrameTiming events directly, with a bounded flush and explicit count.
+        final frames = <ui.FrameTiming>[];
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        binding.addTimingsCallback(frames.addAll);
+        try {
+          await scroll();
+          await Future<void>.delayed(const Duration(seconds: 2));
+        } finally {
+          binding.removeTimingsCallback(frames.addAll);
+        }
+        expect(frames, isNotEmpty, reason: 'No native engine frame timings');
+        Map<String, dynamic> summarize(List<double> values, String kind) {
+          values.sort();
+          return {
+            'average_frame_${kind}_time_millis':
+                values.reduce((a, b) => a + b) / values.length,
+            '90th_percentile_frame_${kind}_time_millis':
+                values[(values.length * .9).ceil() - 1],
+            'worst_frame_${kind}_time_millis': values.last,
+            'missed_frame_${kind}_budget_count': values
+                .where((v) => v > 1000 / 60)
+                .length,
+          };
+        }
+
+        binding.reportData ??= {};
+        binding.reportData!['scroll_${intensity.name}'] = {
+          'measurement': 'engine FrameTiming; 60Hz budget; no GC timeline',
+          'frame_count': frames.length,
+          ...summarize(
+            frames.map((f) => f.buildDuration.inMicroseconds / 1000).toList(),
+            'build',
+          ),
+          ...summarize(
+            frames.map((f) => f.rasterDuration.inMicroseconds / 1000).toList(),
+            'rasterizer',
+          ),
+        };
+      } else {
+        await binding.watchPerformance(
+          scroll,
+          reportKey: 'scroll_${intensity.name}',
+        );
+      }
       expect(t.takeException(), isNull);
     }
     var converted = false;

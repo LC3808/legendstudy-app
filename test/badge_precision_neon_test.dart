@@ -106,6 +106,39 @@ void main() {
     },
   );
   testWidgets(
+    'static raster is reused, invalidated at DPR change, and disposed',
+    (t) async {
+      Widget host(double ratio, BadgeVisualState state) => MaterialApp(
+        home: MediaQuery(
+          data: MediaQueryData(devicePixelRatio: ratio),
+          child: BadgeView(badge: byId['total_100']!, state: state),
+        ),
+      );
+      PrecisionMedalPainter painter() => t
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((w) => w.painter)
+          .whereType<PrecisionMedalPainter>()
+          .single;
+      await t.pumpWidget(host(2, BadgeVisualState.earned));
+      final first = painter().cachedRaster!;
+      expect(first.width, 240);
+      await t.pumpWidget(host(2, BadgeVisualState.earned));
+      expect(identical(painter().cachedRaster, first), isTrue);
+      await t.pumpWidget(host(3, BadgeVisualState.earned));
+      expect(first.debugDisposed, isTrue);
+      final second = painter().cachedRaster!;
+      expect(second.width, 360);
+      await t.pumpWidget(host(3, BadgeVisualState.locked));
+      expect(second.debugDisposed, isTrue);
+      expect(painter().cachedRaster, isNull);
+      await t.pumpWidget(host(3, BadgeVisualState.earned));
+      final last = painter().cachedRaster!;
+      await t.pumpWidget(const SizedBox());
+      expect(last.debugDisposed, isTrue);
+      expect(t.takeException(), isNull);
+    },
+  );
+  testWidgets(
     'All Catalog states, small size, themes and 2x text scale render offline',
     (t) async {
       for (final theme in [ThemeData.light(), ThemeData.dark()]) {

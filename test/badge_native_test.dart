@@ -330,7 +330,12 @@ void main() {
                 )
               : ThemeData(brightness: brightness, fontFamily: 'Pretendard'),
           home: MediaQuery(
-            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            data: MediaQueryData(
+              textScaler: TextScaler.linear(scale),
+              devicePixelRatio: const bool.fromEnvironment('BADGE_UI_RENDER')
+                  ? 2
+                  : 1,
+            ),
             child: Scaffold(
               appBar: AppBar(title: const Text('나의 배지')),
               body: child,

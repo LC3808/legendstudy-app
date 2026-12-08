@@ -70,7 +70,8 @@ class BadgeView extends StatelessWidget {
             curve: Curves.easeOutCubic,
             builder: (_, value, _) => SizedBox.square(
               dimension: size,
-              child: CustomPaint(
+              child: _MedalRaster(
+                size: size,
                 painter: PrecisionMedalPainter(
                   badge,
                   s,
@@ -90,6 +91,58 @@ class BadgeView extends StatelessWidget {
   }
 }
 
+/// Owns only this mounted medal's native-resolution bitmap. Animated reveal and
+/// locked medals retain the original vector painter; no global/user-data cache.
+class _MedalRaster extends StatefulWidget {
+  const _MedalRaster({required this.painter, required this.size});
+  final PrecisionMedalPainter painter;
+  final double size;
+  @override
+  State<_MedalRaster> createState() => _MedalRasterState();
+}
+
+class _MedalRasterState extends State<_MedalRaster> {
+  ui.Image? _image;
+  PrecisionMedalPainter? _source;
+  double? _pixels;
+
+  @override
+  Widget build(BuildContext context) {
+    final source = widget.painter;
+    final pixels = (widget.size * MediaQuery.devicePixelRatioOf(context))
+        .ceilToDouble();
+    final cache = source.tube && source.illumination == 1 && pixels > 0;
+    if (!cache ||
+        _pixels != pixels ||
+        _source == null ||
+        source.shouldRepaint(_source!)) {
+      _image?.dispose();
+      _image = null;
+      _source = source;
+      _pixels = pixels;
+      if (cache) {
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder)..scale(pixels / widget.size);
+        source.paint(canvas, Size.square(widget.size));
+        final picture = recorder.endRecording();
+        _image = picture.toImageSync(pixels.toInt(), pixels.toInt());
+        picture.dispose();
+      }
+    }
+    return CustomPaint(
+      isComplex: !cache,
+      willChange: source.illumination < 1,
+      painter: _image == null ? source : source.withRaster(_image!),
+    );
+  }
+
+  @override
+  void dispose() {
+    _image?.dispose();
+    super.dispose();
+  }
+}
+
 class PrecisionMedalPainter extends CustomPainter {
   PrecisionMedalPainter(
     this.badge,
@@ -99,7 +152,9 @@ class PrecisionMedalPainter extends CustomPainter {
     this.semanticGeometry = false,
     this.neonIntensity = BadgeNeonIntensity.tube,
     this.lightSurface = false,
+    this.cachedRaster,
   });
+  final ui.Image? cachedRaster;
   final BadgeDefinition badge;
   final BadgeVisualState state;
   final double progress, illumination;
@@ -217,8 +272,28 @@ class PrecisionMedalPainter extends CustomPainter {
           ..strokeWidth = width,
       );
 
+  PrecisionMedalPainter withRaster(ui.Image image) => PrecisionMedalPainter(
+    badge,
+    state,
+    progress,
+    illumination,
+    semanticGeometry: semanticGeometry,
+    neonIntensity: neonIntensity,
+    lightSurface: lightSurface,
+    cachedRaster: image,
+  );
+
   @override
   void paint(Canvas canvas, Size size) {
+    if (cachedRaster case final image?) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        Offset.zero & size,
+        Paint()..filterQuality = FilterQuality.low,
+      );
+      return;
+    }
     canvas.save();
     canvas.scale(size.width / 200, size.height / 200);
     final activeMetal = lit ? metal : const Color(0xff58616a);
@@ -924,6 +999,7 @@ class PrecisionMedalPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant PrecisionMedalPainter oldDelegate) =>
+      cachedRaster != oldDelegate.cachedRaster ||
       oldDelegate.lightSurface != lightSurface ||
       oldDelegate.neonIntensity != neonIntensity ||
       oldDelegate.semanticGeometry != semanticGeometry ||
