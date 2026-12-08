@@ -2075,3 +2075,81 @@ WEB 이용권통일,APP/DB불변. [검증](../payment-app-foundation.md#task17-w
 - **첨삭2건 대조 PASS**: 복구후11/27한양·11/28외대각1건completed/result존재. 전체60완료/10실패/2reserved(보관1포함), 신규실패0. [운영근거·인증후속](../finance-auth-renewal-20261117.md#2026-11-30-개발-재개-읽기-검증).
 - **APP89 PARTIAL**: 현재후보HEAD b894ffb4, 빌드source76cc4050; 출시88 ancestry/IPA·AAB해시/SDK3.47.6경로확인. 기존산출물재사용, 실기기QA·무료2정책게이트잔여. [재개검증](../app-release-89-preparation-20261125.md#2026-11-30-재개-준비-재검증).
 - Owner보고: 유료실적0, 가입둔화·고1/고2꾸준한가입. 계측과구분. 고1/고2학습·장기전환/매출전비용억제, **PITR보류**, Mac정리CLOSED. 신규기능·운영변경0.
+
+
+## 2026-12-08 APP89 구조화 요약 보존
+
+아래는 11/30 기준으로 남아 있던 정합성 수정 전 요약이다. 현재 후보/승인 판단에 사용하지 않는다. APP89 산출물은 보존하며 현재 후보는 APP90이다.
+
+```json
+{
+  "wiki_branch": "main",
+  "last_verified": "2026-11-30",
+  "release_record": "pdf-white-screen-hotfix-20261117.md",
+  "candidate": {
+    "version": "1.0.7",
+    "build": 89,
+    "source": "76cc405028308ceddcc76dca77285e6795346640",
+    "branch": "codex/operations-commercial-20261113",
+    "state": "BUILT",
+    "release_state": "UNRELEASED",
+    "evidence": "app-release-89-preparation-20261125.md"
+  },
+  "unreleased": [
+    "자동 입시 D-Day APP",
+    "무료2 DB 적용완료; WEB2 일치확인"
+  ],
+  "web": {
+    "source": "513e641fe3bec9f33906ca37a5e828f64702ac09",
+    "deployment": "6ac93a1b-15a8-488a-99c0-b306213683f1",
+    "state": "DEPLOYED",
+    "evidence": "finance-auth-renewal-20261117.md"
+  },
+  "worker": {
+    "essay_version": "29f4f6cc-433f-4e8e-8da4-9ca5710f2e71",
+    "finance_version": "d14a757e-5b46-448c-8b66-325d181c2a9f",
+    "evidence": "project-cross-review-20261125.md"
+  },
+  "db": "D-Day/관리자 복구 APPLIED; 무료2 APPLIED; WEB 표시 DONE; 전체 migration 전수 인증 아님",
+  "payment": "Toss LIVE 유지,이번 변경0",
+  "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
+  "development": {
+    "app": "codex/operations-commercial-20261113",
+    "backend": "codex/material-service-app-20261022",
+    "web": "codex/lab-admin-operations-20261114"
+  },
+  "work": [
+    "12/6 승인 채점932단위 운영연결, 등급E15·소수앱연결·기기QA PARTIAL",
+    "APP89 QA",
+    "품질 콘솔 Q15/Owner 집계 미완료"
+  ],
+  "blocked": [
+    "Cloudflare 관리로그 접근401; 운영Finance/LAB실패와구분"
+  ],
+  "approval": [
+    "q1 실제 복구",
+    "스토어 제출",
+    "부분 재생성/상한 활성화",
+    "Q15 DB/Owner 역할 계약",
+    "과거 성적 소급 별도 승인",
+    "배지 최종정책·운영지급"
+  ],
+  "next": [
+    "E15 근거 보완·소수23 앱출시 연결·확대 후 실기기 QA",
+    "Registry 재발 방지 및 영향 분석 후속 검토(운영 적용 별도 승인)",
+    "q1 승인 후 직전 조건 재확인",
+    "APP89 실기기 회귀",
+    "무료2 WEB 배포·정합성 확인완료"
+  ]
+}
+```
+
+
+## 2026-12-08 Registry 복구 상세 상태 보존
+
+## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
+
+- **DONE — Owner 정상 작동 확인.** `ESSAY_REGISTRY_WORKER_JWT` 저장 후 23:39:58 KST Production `6ac93a1b` 재배포 성공. 정적3207경로·Functions 라우팅·Production/Preview 설정 동일. 이후 Owner가 “확인 완료, 정상 작동.”으로 복구를 확인했다. [배포·Owner 확인](../finance-auth-renewal-20261117.md#owner-정상-작동-확인--2026-11-26).
+- 기존 원인은 Pages Registry JWT 만료에 따른 discovery/availability503이다. Finance 설정 변경 없음. 이번 주 신규 요청0·마지막 정상 요청11/22 17:53 KST는 당시 Owner 보고이며 장애 시작/영향 건수 산정 근거로 확대하지 않는다.
+- Owner 확인에 기기·계정·실제 제출 여부의 개별 명시는 없다. 별도 학생 API HTTP200 계측, 양OS 실기기 전수 검증, 실제 첨삭 제출/완료까지 PASS로 확대하지 않는다. 에이전트의 실제 제출·기존 요청 재실행·이용권/원장 변경0.
+- 로그 기반 영향 분석과 Registry 자동 갱신·감시는 후속 과제다. 이번 정상 복구 확인은 신규 기능·운영 자동화·기존 학생 요청 재실행의 추가 승인이 아니다.

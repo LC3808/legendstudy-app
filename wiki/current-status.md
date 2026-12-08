@@ -10,7 +10,7 @@
 
 ## 2026-12-02 학생 활성화 제품 검수
 
-**대학 심볼 배지 HOLD — Owner 최신 결정.** 현재 시안 미승인/DESIGN_REJECTED, 추가 디자인·전체 대학 확대·출시 반영 보류. 개발 후보는 보존하며 삭제/운영 적용하지 않는다. 학습 성취 배지·통합알림센터의 기존 작업은 유지한다. [보류 결정](student-activation-ui-20261130.md#2026-12-02-owner-대학-심볼-배지-보류). 기존 [V3·대학후보 근거](student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보)는 당시 상태이며 대학 디자인 진행 근거로 사용하지 않는다. Catalog25·APP89 산출물·무료2정책 조건 보존, 운영DB/지급/ACK/배포0. 재개는 Owner 별도 결정 후.
+**대학 심볼 배지 HOLD — Owner 최신 결정.** 현재 시안 미승인/DESIGN_REJECTED, 추가 디자인·전체 대학 확대·출시 반영 보류. 개발 후보는 보존하며 삭제/운영 적용하지 않는다. 학습 성취 배지·통합알림센터의 기존 작업은 유지한다. [보류 결정](student-activation-ui-20261130.md#2026-12-02-owner-대학-심볼-배지-보류). 기존 [V3·대학후보 근거](student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보)는 당시 상태이며 대학 디자인 진행 근거로 사용하지 않는다. Catalog25·APP89 산출물·무료2정책 조건 보존, 대학배지 운영변경0. 재개는 Owner 별도 결정 후.
 
 ## 2026-12-01 알림 복구·A 전환 준비
 
@@ -18,10 +18,7 @@
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 
-- **DONE — Owner 정상 작동 확인.** `ESSAY_REGISTRY_WORKER_JWT` 저장 후 23:39:58 KST Production `6ac93a1b` 재배포 성공. 정적3207경로·Functions 라우팅·Production/Preview 설정 동일. 이후 Owner가 “확인 완료, 정상 작동.”으로 복구를 확인했다. [배포·Owner 확인](finance-auth-renewal-20261117.md#owner-정상-작동-확인--2026-11-26).
-- 기존 원인은 Pages Registry JWT 만료에 따른 discovery/availability503이다. Finance 설정 변경 없음. 이번 주 신규 요청0·마지막 정상 요청11/22 17:53 KST는 당시 Owner 보고이며 장애 시작/영향 건수 산정 근거로 확대하지 않는다.
-- Owner 확인에 기기·계정·실제 제출 여부의 개별 명시는 없다. 별도 학생 API HTTP200 계측, 양OS 실기기 전수 검증, 실제 첨삭 제출/완료까지 PASS로 확대하지 않는다. 에이전트의 실제 제출·기존 요청 재실행·이용권/원장 변경0.
-- 로그 기반 영향 분석과 Registry 자동 갱신·감시는 후속 과제다. 이번 정상 복구 확인은 신규 기능·운영 자동화·기존 학생 요청 재실행의 추가 승인이 아니다.
+11/26 Owner 정상 작동 확인으로 DONE. [당시 상세·QA 한계](history/status-checkpoints.md#2026-12-08-registry-복구-상세-상태-보존) 보존. 영향 분석·만료 감시는 후속이며 신규 운영 적용 별도 승인.
 
 ## 2026-11-30 개발 재개 검증
 
@@ -31,7 +28,7 @@
 
 **iOS/Android 1.0.6, Build88 RELEASED.** iOS11/18,Android11/17 출시. 출시 소스 `08345b69b1d71c9038be50767bd849a7354d2b8e`. 최종 포함 기능·제외·QA 한계의 단일 참조는 [88 릴리스 기록](pdf-white-screen-hotfix-20261117.md)이다. PDF/학습/기존 학교TOP10/MY 개선을 재개발 대상으로 등록하지 않는다.
 
-[1.0.7+89](app-release-89-preparation-20261125.md)는 출시88을 포함한 `76cc4050` 후보로 D-Day 및 무료2 안내가 BUILT/UNRELEASED다. 양OS 빌드·자동검증 완료와 실기기88→89 업데이트·스토어 출시를 구분한다. 업로드·제출은 아직0이며 승인 필요. 무료2 DB·WEB은12/7 적용·배포 일치 확인.
+**현재 후보 APP90 1.0.8(90)**: 제품 `59aaab2f`, 양OS 정식서명 BUILT/UNRELEASED·업로드/제출0. [산출물·설정·잔여](app-release-89-preparation-20261125.md). 과거 APP89 1.0.7(89)/`76cc4050`은 보존 후보이며 현재 출시 대상이 아니다. [이전 JSON](history/status-checkpoints.md#2026-12-08-app89-구조화-요약-보존).
 
 ## 운영 상태와 DB
 
@@ -44,8 +41,8 @@
 
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
-3. APP89 실기기 업데이트·PDF/로그인/학습/수동 및 자동 D-Day 회귀. 스토어 제출 별도 승인.
-4. [무료2 CLOSED](signup-credit-policy-two-20261125.md): SQL재실행·반복조사 금지, 표시 실기기QA만 이관. 다음은 배지확정·센터QA·삭제ACK전환준비·E18·성적기기QA·릴리스후보.
+3. APP90 실제 잔여 실기기QA·Android 복원·88→90 동일앱업데이트. 기존 PASS 반복 금지, Store HOLD.
+4. [무료2 CLOSED](signup-credit-policy-two-20261125.md): SQL재실행·반복조사 금지, 표시 실기기QA만 이관. 배지확정/지급/활성화·삭제ACK전환 완료. 남은 관측·E18·실기기QA는 구분.
 5. [품질V1](quality-console-v1-20261125.md) PARTIAL:70요청118문항 대조,내용20요청38문항 검토. Q15 개별 저장·Owner 집계·나머지 내용/Claude 검토 미완료. 새 DB는 exact SQL 준비 후 별도 승인.
 6. 아주·인하 자료의 부족 범위와 [통합 후속](integrated-followup-20261125.md) QA. 배지·OCR·수리 확장·Evidence ID는 구현/설계/활성화를 각각 구분한다.
 
@@ -54,7 +51,7 @@
 - 로컬 환경 정리11/28 CLOSED: 최종 APFS 누적+180.95GB, 여유194.81GB. SDK4/Simulator5/Runtime2 유지. 3.32중복 통합·고유 이력/설정 보존·경로 검증PASS. [결과·다음 정상 빌드/로컬DB 기동 확인](development-storage-cleanup-20261128.md). 제품/운영 변경0; 추가 대규모 정리 없음.
 
 - 공식 문서와 출시된 APP 기준: `origin/main`. main은 출시88을 포함한다. 이후 Wiki 커밋은 버전 증가나 운영 배포가 아니다.
-- APP 후보89: `codex/operations-commercial-20261113`; 운영/SQL/Worker: `codex/material-service-app-20261022`; WEB 별도 저장소: `codex/lab-admin-operations-20261114`.
+- 현재 APP90: `codex/app90-data-release-20261206`; 보존 APP89: `codex/operations-commercial-20261113`; 운영/SQL/Worker: `codex/material-service-app-20261022`; WEB 별도 저장소: `codex/lab-admin-operations-20261114`.
 - 작업 전 원격 main의 AGENTS/index/current를 읽고 실제 branch/HEAD와 출시 ancestry를 확인한다. 오래된 작업 branch 전체를 APP에 덮어쓰지 않는다.
 - 종료 시 작업 결과를 공식 main Wiki에 선택 통합하고 원격 일치 검사를 한다. 다른 기능의 미커밋 변경을 섞지 않는다.
 
@@ -74,62 +71,65 @@
 ```json
 {
   "wiki_branch": "main",
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-08",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": {
-    "version": "1.0.7",
-    "build": 89,
-    "source": "76cc405028308ceddcc76dca77285e6795346640",
-    "branch": "codex/operations-commercial-20261113",
+    "version": "1.0.6",
+    "build": 88,
+    "source": "59aaab2f0810bdd531911b5ba59e27695a99383c",
+    "branch": "codex/app90-data-release-20261206",
     "state": "BUILT",
     "release_state": "UNRELEASED",
-    "evidence": "app-release-89-preparation-20261125.md"
+    "evidence": "app-release-89-preparation-20261125.md",
+    "artifact_version": "1.0.8",
+    "artifact_build": 90,
+    "version_scope": "version/build는 소스 pubspec; artifact_*는 정식 빌드 override"
   },
   "unreleased": [
-    "자동 입시 D-Day APP",
-    "무료2 DB 적용완료; WEB2 일치확인"
+    "APP90 UI/배지/성적/소수채점/D-Day; 정식 AAB·IPA BUILT, 업로드·제출0"
   ],
   "web": {
-    "source": "513e641fe3bec9f33906ca37a5e828f64702ac09",
-    "deployment": "6ac93a1b-15a8-488a-99c0-b306213683f1",
+    "source": "dd71b63fe7c57264c3375e250fdab467dea4186f",
+    "deployment": "224662a3-98c7-4e7f-9e42-28706965c6e0",
     "state": "DEPLOYED",
-    "evidence": "finance-auth-renewal-20261117.md"
+    "evidence": "signup-credit-policy-two-20261125.md"
   },
   "worker": {
     "essay_version": "29f4f6cc-433f-4e8e-8da4-9ca5710f2e71",
     "finance_version": "d14a757e-5b46-448c-8b66-325d181c2a9f",
     "evidence": "project-cross-review-20261125.md"
   },
-  "db": "D-Day/관리자 복구 APPLIED; 무료2 APPLIED; WEB 표시 DONE; 전체 migration 전수 인증 아님",
+  "db": "기존 설치/무료2/소급30명82개·기간48 DONE; H·2분cron·G알림ON;15mPASS;1h/24h예약;전체migration 인증 아님",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
   "development": {
-    "app": "codex/operations-commercial-20261113",
+    "app": "codex/app90-data-release-20261206",
     "backend": "codex/material-service-app-20261022",
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "12/6 승인 채점932단위 운영연결, 등급E15·소수앱연결·기기QA PARTIAL",
-    "APP89 QA",
-    "품질 콘솔 Q15/Owner 집계 미완료"
+    "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
+    "배지1h/24h·삭제ACK24h 관측예약 유지",
+    "품질 Q15/Owner 집계·E18 별도 보완"
   ],
   "blocked": [
-    "Cloudflare 관리로그 접근401; 운영Finance/LAB실패와구분"
+    "Android 삭제 전 로컬 원본 복원 불입증",
+    "동일앱업데이트:서명 호환 공식 테스트 경로/실행 미완료",
+    "잔여 실기기 QA·운영 관측 미완료"
   ],
   "approval": [
+    "스토어 제출 HOLD",
+    "공식 내부테스트 업로드/운영앱 업데이트 설치",
     "q1 실제 복구",
-        "스토어 제출",
     "부분 재생성/상한 활성화",
     "Q15 DB/Owner 역할 계약",
-    "과거 성적 소급 별도 승인",
-    "배지 최종정책·운영지급"
+    "과거 성적 소급 별도 승인"
   ],
   "next": [
-    "E15 근거 보완·소수23 앱출시 연결·확대 후 실기기 QA",
-    "Registry 재발 방지 및 영향 분석 후속 검토(운영 적용 별도 승인)",
-    "q1 승인 후 직전 조건 재확인",
-    "APP89 실기기 회귀",
-    "무료2 WEB 배포·정합성 확인완료"
+    "Android 운영APP88 로그인 후 서버/표시 대조",
+    "동일앱88→90 및 실제 잔여 기기QA",
+    "기존 1h/24h 관측; 신규조건 없으면 자동지급E2E NOT_TESTED",
+    "Registry 재발 방지/영향 분석 후속(별도 승인)"
   ]
 }
 ```
