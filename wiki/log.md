@@ -6288,3 +6288,8 @@ Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불�
 ## 2026-12-08 — Owner 네온·MY·홈·알림 시각 보완
 
 제품16690f2d,공통발광A/B/C·밝은MY배지·그룹경계·홈표면·센터radius. [실제Flutter10이미지/98PASS/Analyze/승인단계](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보). 최신양OS빌드/실기기/전체회귀NOT_TESTED(디자인확인후). 20:26KST30명82개/기간48보존,실행기·cron·신규전달OFF,reviewACKNULL. 운영쓰기/Store0.
+
+
+## 2026-12-08 — C안 기반 다층 네온
+
+제품4c15d0c7,기존심볼Path/숫자/링네온·MY주변광분리. [104dp비교/24개/상세/축하](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수). 회귀54/렌더2PASS·AnalyzePASS·미획득7PNG동일. 최종시각확인/전체회귀/새양OS빌드/실기기성능미완료. 운영쓰기/ACK소진/Store0.

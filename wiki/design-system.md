@@ -379,3 +379,8 @@ Owner 통합 지시에 따라 일반 정보/목록은 `LsSurfaceLevel.flat`(투�
 ## 2026-12-08 Owner 실기기 보완 후보
 
 주요 표면 `#C2CDDB`/약한 shadow, 그룹 `#CAD3DF`/1dp/14dp/무그림자. 입력·필터 `#A6B4C7`, 내부 divider `#B8C4D3` 유지. MY 배지 미리보기는 white, 독립 컬렉션은 기존 dark. MY 일반메뉴는 flat 대신 그룹 외곽+내부 구분선. 공통 배지 earned-only A/B/C 발광 비교, B 검수 후보이며 최종 Owner 승인 전이다. [근거와 렌더](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보).
+
+
+## 2026-12-08 C안 기반 네온 튜브 후보
+
+Owner C선택은직전B검수기본을대체. 공통tube표현으로심볼/숫자/링의색상주변광과백색core를분리,미획득기존표현유지. MY주변광0.3·dark1.0,단위문자glow없음. [104dp 비교·검증·최종시각승인대기](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수).

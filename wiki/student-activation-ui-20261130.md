@@ -1056,3 +1056,31 @@ Owner review@ 검수에서배지알림2개지만컬렉션준비중·홈액션왼
 데이터 보존 7질문 검토: 새 historical fact 없음; 기존 원본/출처 복원 경로 유지; DB UPDATE/이력 손실 없음; 동일 계정 identity 유지; 기존 Learning 성취 표시만 변경; 권한/동의/retention 변경0; UI 파생표현을 DB 원본으로 저장하지 않음.
 
 20:26:53 KST 운영 read-only:30명82개/기간48 보존, 조회ON, 신규알림전달OFF·실행기OFF·cronOFF. review 축하 acknowledged_at=NULL 유지. 사용자 재실행 보고와 서버ACK 불일치는 미해결이며 수동ACK/재지급/중복알림0. 최신 첨부23항의 OFF 조건을 이번 작업에 적용한다. 앞선 활성화 승인 이력은 보존하되 이번 UI 작업에서 자동 활성화를 수행하지 않았다. 실제 활성화 전 ACK 불일치 해결 및 실행 경계 확인 필요.
+
+
+## 2026-12-08 C안 기반 다층 네온 튜브 검수
+
+Owner 첨부a2c8f106…: 앞선C안을기준으로선택했으나최종발광은중앙심볼/숫자까지보완. Tesla첨부는광원의표현참고이며로고/고유형태/명칭/자산복제0. 제품소스 `4c15d0c7`. 이전MY밝은표면/그룹/홈/알림변경보존. **개선안최종시각승인대기**.
+
+공통Painter의`BadgeNeonIntensity.tube`가검수기본. 기존C=`vivid`는비교용으로보존. 기존Path좌표/의미를유지하고획득상태만ambient→색상halo→tube→백색core로중첩한다. 산/깃발·시계·책/펜·월계수·왕관은기존면의윤곽과선을재사용. 숫자는등급색blur2층+선명한corefill,단위/보조문자는glow없이고정위계유지. 기존SemanticGeometry의선/arc도동일공통네온함수를선택적으로사용하며기존preview선택계약은유지한다. Legend이중링·금색,나머지등급색/형태/배열/조건보존. 25Catalog/24활성/HOLD보존.
+
+MY `lightSurface=true`: ambient/halo 강도0.3,코어/메달은유지. 독립dark에는1.0. 기존최근4개정렬/실제feed/신규표시/라우팅보존,지속애니메이션추가0,RepaintBoundary/shouldRepaint조건유지. 새네온효과의실기기GPU/배터리·24개스크롤프레임성능은 **NOT_TESTED**. 실제측정전성능PASS를주장하지않는다.
+
+### 실제 Flutter 검수판
+
+모든이미지는 **합성테스트데이터**. 실제review계정의2개지급과다르다. 비교판각배지104logical px,같은배경/크기/동일배지로 A기존C vs B다층네온. 2배캡처이므로원본PNG의배지208px는앱104dp에대응한다. 실제기기촬영물아님.
+
+- [기존C / 다층네온: 5등급·획득/미획득](student-activation-ui-20261130/neon-tube-20261208/comparison.png)
+- [활성24개 전체 획득/미획득](student-activation-ui-20261130/neon-tube-20261208/active24.png)
+- [모바일 컬렉션](student-activation-ui-20261130/neon-tube-20261208/collection.png)
+- [밝은 MY 미리보기](student-activation-ui-20261130/neon-tube-20261208/my.png)
+- [배지 상세](student-activation-ui-20261130/neon-tube-20261208/detail.png)
+- [묶음 축하](student-activation-ui-20261130/neon-tube-20261208/celebration.png)
+
+### 검증 / 유지 / 남은 순서
+
+관련회귀 **54PASS**:badge native/precision/entry·notification navigation/center53 + 기존학습Semantic대표작은/큰크기1. 실제Flutter렌더생성2PASS는별도. Analyze PASS. MY의lightSurface선택검증포함. 작은화면/글자확대·계정격리·ACK독립·dark복귀등기존범위보존. 미획득대표7개 PNG를직전검수판과비교해 **BYTE_IDENTICAL**(start_first,total_100,total_1000,streak_3,streak_7,streak_30,essay_first). Catalog변경0.
+
+운영DB쓰기/재지급/ACK소진/활성화/스토어제출0. 직전20:26KST읽기근거30명82개/기간48,조회ON·전달/H/cronOFF,reviewACKNULL보존;이번UI턴에서새실시간DB인증을한것은아니다. 새요청도자동활성화별도승인/OFF를명시했다.
+
+최종시각확인후전체Flutter회귀→양OS최신QA빌드/실기기→24개렌더링성능→정식release설정확인. 이번소스의해당항목은 **NOT_TESTED**. 기존배지조회/소수채점ON releasewrapper는보존하되새서명산출물은생성하지않았다. 이전QA/APP89보존,StoreHOLD. 데이터7질문은[직전보존검토](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보)와동일:새사실/저장/UPDATE/identity/권한/derived원본화변경0.
