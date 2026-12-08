@@ -219,3 +219,8 @@ Claude2는 **준비 완료 / 리뷰 실행 NOT_TESTED**. 실제 출시 APP88 `08
 | 업데이트 호환성 | APP88→APP90 저장자료/성적/학습/로그인/잔액 보존; 별도QA bundle설치를 운영앱 업데이트검증으로 간주하지 않음 |
 
 리뷰 재현: `git diff --stat 08345b69..1b19415a12f7b2121fda8b68ddc12ef906deb320`, `git diff 08345b69..1b19415a12f7b2121fda8b68ddc12ef906deb320 -- lib test supabase tool android ios pubspec.yaml pubspec.lock`. 외부WEB/운영Worker는 위 기존 공식문서 소스·manifest와 별도 대조. 새 리뷰 인수인계 문서 생성 없음. 실제 출시 차단 항목은 UI 문서의 최신 항목을 따른다.
+
+
+## 2026-12-08 최종 폴리싱 리뷰 후보
+
+제품 후보 `e403f2cd6d9ff98bc83726013391196adf25f5ca`. 위 Claude2 영역별 전체 리뷰표를 그대로 재사용하며 종료 SHA를 이 후보로 갱신한다. 실제 출시 APP88→후보 전체 범위, `git diff 08345b69..e403f2cd6d9ff98bc83726013391196adf25f5ca -- lib test supabase tool android ios pubspec.yaml pubspec.lock`. [최신 검증·18화면·출시 차단](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱). QA1.0.8(90), 운영 RELEASED 아님. 기존 APP89 산출물 및 운영 계약 보존.

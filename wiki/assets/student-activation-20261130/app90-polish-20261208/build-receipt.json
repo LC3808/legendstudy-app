@@ -1,0 +1,32 @@
+{
+  "source": "e403f2cd6d9ff98bc83726013391196adf25f5ca",
+  "version": "1.0.8",
+  "build": "90",
+  "bundle": "com.legendstudy.app.app90qa",
+  "source_sync": "diff -qr lib QA/lib: identical",
+  "android": "BUILT / device NOT_TESTED (adb list empty)",
+  "ios": "BUILT / iPhone12ProMax QA install PASS / launch Locked / device UI NOT_TESTED",
+  "production_change": false,
+  "validation": {
+    "full_flutter": {
+      "pass": 2841,
+      "skip": 9,
+      "fail": 0,
+      "elapsed_seconds": 96
+    },
+    "analyze": "0 issues",
+    "render_tests": 62,
+    "physical_os_accessibility": "NOT_TESTED",
+    "update_from_production": "NOT_TESTED"
+  },
+  "artifacts": {
+    "android": {
+      "path": "/private/tmp/app90-polish-artifacts/app90.apk",
+      "sha256": "25b288b785dd4e016424d449d28c8cab6e529152c24af1b8575d7c1bdab18b7d"
+    },
+    "ios_executable": {
+      "path": "/private/tmp/app90-polish-artifacts/LSAPP90QA.app/Runner",
+      "sha256": "ad6273698862d4d4ac253077f1cd3e3196b9e371987a055a05c6d8250d0e15ba"
+    }
+  }
+}

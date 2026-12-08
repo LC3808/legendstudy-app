@@ -4,7 +4,7 @@
 
 Owner 실기기 피드백 반영: 경계가 배경에 묻히지 않도록 테두리 `#A6B4C7`, 구분선 `#B8C4D3`/1dp. 기본 Card 테두리1.25dp·elevation1.5, 주요 표면/배너 약한 공통 그림자. 성적 응시 행 사이 구분선을 제공한다. 기존 배치·설명·행동 계약은 보존한다.
 
-Owner 최신 개편 지시에 따라 UI primary는 `#2563EB`, soft `#EFF6FF`, background `#F8FAFC`, text `#17233B`, border `#A6B4C7`로 구현했다. 아래 과거 orange/navy CTA 결정과 충돌하는 UI 색상은 이 후보가 대체한다. 브랜드 오렌지·로고 및 원형 Precision Neon 배지는 보존한다. 최소 48dp 답안 터치, 경량 테두리, 공통 AppBar/버튼/필터/내비게이션을 사용한다. 일반 앱 light 전용과 배지 로컬 dark를 구분한다. PHASE1/2 리뷰 보완·PHASE3 홈/자료/학습/통계/MY 구현·회귀 통과. PHASE4는 PHASE3 실제 화면 Owner 검수 후 진행. [실제 7개 화면과 검증](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2).
+Owner 최신 개편 지시에 따라 UI primary는 `#2563EB`, soft `#EFF6FF`, background `#F8FAFC`, text `#17233B`, border `#A6B4C7`로 구현했다. 아래 과거 orange/navy CTA 결정과 충돌하는 UI 색상은 이 후보가 대체한다. 브랜드 오렌지·로고 및 원형 Precision Neon 배지는 보존한다. 최소 48dp 답안 터치, 경량 테두리, 공통 AppBar/버튼/필터/내비게이션을 사용한다. 일반 앱 light 전용과 배지 로컬 dark를 구분한다. PHASE1/2 리뷰 보완·PHASE3 홈/자료/학습/통계/MY 구현·회귀 통과. PHASE4·5 및 최종 폴리싱 구현 완료, Owner 최종 시각 승인 대기. [실제 7개 화면과 검증](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2).
 
 ## Owner UI refinement — 2026-10-10
 
@@ -369,3 +369,8 @@ Then separate Wiki EOD closeout; not completed here.
 ## 2026-12-08 PHASE4·5 적용
 
 자료 상세/PDF·알림·논술/내신·설정·공통Dialog/BottomSheet에 기존 Light & Refined 토큰을 확대했다. 신규 디자인 콘셉트/일반 다크모드 없음. [18개 실제 Flutter 렌더 및 검증](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보). 최종 시각 승인/실기기 확인은 아직 완료 아님.
+
+
+## 2026-12-08 최종 표면 위계
+
+Owner 통합 지시에 따라 일반 정보/목록은 `LsSurfaceLevel.flat`(투명·무테·무그림자)과 구분선으로 묶고, 주요 카드·입력 경계는 기존 값을 유지한다. 자료 결과, MY 일반 그룹, 통계 보조설명에 명시적으로 적용한다. LAB의 Indigo/Blue/Teal은 서비스 구분이며 브랜드 Orange/기능 Blue 역할을 대체하지 않는다. 통계 오늘/주/월은 색상만이 아니라 라벨·수치·위계로 구분한다. [최신 렌더 및 검증](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱). 이전 카드 일괄 프레임 정책과 충돌하는 일반 정보 표면만 이 결정으로 대체한다.
