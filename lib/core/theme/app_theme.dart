@@ -20,12 +20,12 @@ abstract final class AppTokens {
   static const warning = Color(0xFFE8A400);
   static const danger = Color(0xFFE5484D);
   static const disabled = Color(0xFFC2C7D0);
-  static const divider = Color(0xFFEDF0F3);
-  static const cardBorder = Color(0xFFE2E8F0);
-  // Major groups share the exact Owner-approved Home shadow; depth is fixed.
+  static const divider = Color(0xFFB8C4D3);
+  static const cardBorder = Color(0xFFA6B4C7);
+  // Owner device review: visible boundaries with restrained shared depth.
   static const majorSurfaceBorder = cardBorder;
   static const majorSurfaceShadow = [
-    BoxShadow(color: Color(0x0617233B), offset: Offset(0, 2), blurRadius: 4),
+    BoxShadow(color: Color(0x1417233B), offset: Offset(0, 2), blurRadius: 6),
   ];
   static const homeCardVerticalPadding = space8;
   static const homeCardGap = space8;
@@ -132,14 +132,19 @@ abstract final class AppTheme {
         size: AppTokens.iconSize,
         color: AppTokens.textSecondary,
       ),
-      dividerTheme: const DividerThemeData(color: AppTokens.divider, space: 1),
+      dividerTheme: const DividerThemeData(
+        color: AppTokens.divider,
+        space: 1,
+        thickness: 1,
+      ),
       cardTheme: CardThemeData(
         color: AppTokens.surface,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        shadowColor: const Color(0x0F141E32),
+        elevation: 1.5,
+        shadowColor: const Color(0x3317233B),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+          side: const BorderSide(color: AppTokens.cardBorder, width: 1.25),
         ),
       ),
       listTileTheme: const ListTileThemeData(

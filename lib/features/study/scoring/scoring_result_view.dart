@@ -99,6 +99,8 @@ class ScoringResultView extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primaryContainer,
+            border: Border.all(color: AppTokens.cardBorder, width: 1.25),
+            boxShadow: AppTokens.majorSurfaceShadow,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(

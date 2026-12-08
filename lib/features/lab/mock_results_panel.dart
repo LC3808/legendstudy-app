@@ -239,7 +239,8 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                     if (group.first.examDate != null)
                       Text(group.first.examDate!, style: AppTokens.caption),
                     const SizedBox(height: 8),
-                    for (final record in group)
+                    for (final record in group) ...[
+                      if (record != group.first) const Divider(height: 1),
                       _ScoreRecordRow(
                         record: record,
                         onTap: () => Navigator.of(context).push(
@@ -251,6 +252,7 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                           ),
                         ),
                       ),
+                    ],
                   ],
                 ),
               ),

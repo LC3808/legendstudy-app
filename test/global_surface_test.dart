@@ -6,9 +6,9 @@ import 'package:legendstudy_app/shared/widgets/shell_widgets.dart';
 void main() {
   test('APP90 keeps subtle shared depth without nested shadows', () {
     expect(AppTokens.majorSurfaceShadow, const [
-      BoxShadow(color: Color(0x0617233B), offset: Offset(0, 2), blurRadius: 4),
+      BoxShadow(color: Color(0x1417233B), offset: Offset(0, 2), blurRadius: 6),
     ]);
-    expect(AppTokens.majorSurfaceBorder, const Color(0xFFE2E8F0));
+    expect(AppTokens.majorSurfaceBorder, const Color(0xFFA6B4C7));
     expect(AppTokens.primary, const Color(0xFF2563EB));
   });
 
