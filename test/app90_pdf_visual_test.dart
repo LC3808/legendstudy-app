@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ffi' show Abi;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -33,6 +34,22 @@ void main() {
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
     Pdfrx.cacheDirectoryPath = Directory.systemTemp.path;
+    // flutter_tester does not expose native asset lookup to PDFium's worker.
+    // Reuse the dependency's already-built host library; no download or fake PDF engine.
+    final host =
+        '${Platform.isMacOS ? 'mac' : 'linux'}-${Abi.current().toString().contains('arm64') ? 'arm64' : 'x64'}';
+    final suffix = Platform.isMacOS ? 'libpdfium.dylib' : 'libpdfium.so';
+    final native = Directory('.dart_tool/hooks_runner/shared/pdfium_dart/build')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('/$host/$suffix'))
+        .toList();
+    expect(
+      native,
+      isNotEmpty,
+      reason: 'PDFium host asset must be built before the viewer smoke test',
+    );
+    Pdfrx.pdfiumModulePath = native.last.absolute.path;
     await t.runAsync(() async {
       await pdfrxFlutterInitialize().timeout(const Duration(seconds: 15));
     });

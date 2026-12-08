@@ -42,6 +42,12 @@ void main() {
     await (FontLoader(
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+    await (FontLoader('Pretendard')..addFont(
+          File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
+              .readAsBytes()
+              .then(ByteData.sublistView),
+        ))
+        .load();
     await (FontLoader('PreviewKorean')..addFont(
           File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
               .readAsBytes()
@@ -157,6 +163,7 @@ void main() {
               'student@example.test',
             ),
             studyControllerProvider.overrideWith((ref) => study),
+            badgesReleaseProvider.overrideWithValue(true),
             badgeControllerProvider.overrideWith((ref) => badge),
             contentDetailProvider('fixture').overrideWith(
               (ref) async => const ContentItem(
