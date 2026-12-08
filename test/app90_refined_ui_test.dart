@@ -42,6 +42,8 @@ class PreviewScoring extends FakeScoring {
   ];
 }
 
+Future<void> Function(String, WidgetTester)? nativeCapture;
+
 void main() {
   const render = bool.fromEnvironment('UI_RENDER');
   const stage = String.fromEnvironment('UI_STAGE', defaultValue: 'after');
@@ -58,7 +60,9 @@ void main() {
         .load();
   });
   for (final size in [(390.0, 1.0), (320.0, 1.0), (320.0, 2.0)]) {
-    if (stage == 'before' && size.$1 != 390) continue;
+    if ((stage == 'before' || nativeCapture != null) && size.$1 != 390) {
+      continue;
+    }
     for (final name in [
       '01-lab',
       '02-scores',
@@ -71,12 +75,14 @@ void main() {
       testWidgets(
         'APP90 $name ${size.$1}px ${size.$2}x actual Flutter presentation',
         (t) async {
-          t.view.physicalSize = Size(size.$1, 844);
-          t.view.devicePixelRatio = 1;
-          t.platformDispatcher.textScaleFactorTestValue = size.$2;
-          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-          addTearDown(t.view.resetPhysicalSize);
-          addTearDown(t.view.resetDevicePixelRatio);
+          if (nativeCapture == null) {
+            t.view.physicalSize = Size(size.$1, 844);
+            t.view.devicePixelRatio = 1;
+            t.platformDispatcher.textScaleFactorTestValue = size.$2;
+            addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+            addTearDown(t.view.resetPhysicalSize);
+            addTearDown(t.view.resetDevicePixelRatio);
+          }
           final c = StudyController(
             TestClock(),
             TestStore(),
@@ -214,6 +220,7 @@ void main() {
             await t.pumpAndSettle();
           }
           expect(t.takeException(), isNull);
+          if (nativeCapture != null) await nativeCapture!(name, t);
           if (render) {
             await t.runAsync(() async {
               final image =
