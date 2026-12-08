@@ -570,3 +570,28 @@ Owner “이미 확인했어” 이후 서버와 요청로그를 대조: **admin
 실행직전 소스/정책/함수해시/cron정의/권한/실제ACK/대기열/원천변화 재확인. 현재함수MD5: executor_tick `f805f422c2d12a32bdebac1474b946c0`, process_one `b6353d0c98eb6df54b78c99377cdf192`, process_ready `234b5ea94265a7c9151b87159a23fbaa`, deliver_notifications `b4ddd87d28429c5fdc488b21eecff862`. 현재값을 기록한 것이며 다음 실행 때 동일성을 다시 검증한다.
 
 03은G알림을켜지않으므로 승인참조 포함 트랜잭션에 명시해야함. 중단은04로H/cron정지·권한회수 및 G알림OFF, 기존원천/획득/기간/감사/미전달보존. 재가동은권한상태까지재확인. 적용후15분/1h/24h에처리수·대기시간·오류·재시도소진·중복·알림지연·DB/Worker부하를동일기준관측하고 이상시중단. 현재0대기/기존dry-run은ON운영부하검증을대체하지않는다. **승인대기/OFF 유지**, 관측시작시각미생성.
+
+
+## 2026-12-08 자동 지급 및 신규 알림 운영 활성화
+
+Owner가 최신 UI 검수 기간의 OFF 유지 지시를 해제하고 H 실행기·기존 2분 cron·G 신규 획득 알림 자동 전달 ON을 명시 승인했다. admin 실제 ACK PASS가 근거이며 review ACK NULL은 정상 미확인 상태로 보존한다. 위 과거 승인대기/OFF 기록은 당시 이력이다. 제품59aaab2f와 정책P01~P18은 변경하지 않았다.
+
+### 적용 전후 검증
+
+22:45:48 KST 사전검증: 기존 executor 패키지 SQL 9개 SHA256 일치, 위 4개 운영 함수 MD5 일치, cron 단일 job3/정의/최소권한 일치. executor NOLOGIN·비superuser·비BYPASSRLS, tick만 실행 가능하고 anon/authenticated의 tick 및 직접 지급 권한 없음. 30명82개·반복48, queue complete30/attempt0, pending·failed·미전달·중복0. 승인 패키지와 일치하여 기존03을 재사용하고 G notifications_enabled=true를 동일 트랜잭션에 명시했다. 기존04/08 중단·관측 계약을 유지한다.
+
+**실제 적용 2026-12-08 22:48:13.508754 KST**: H ON, cron3 ON(`*/2 * * * *`), G 신규알림전달 ON. G 학생조회/원천queue ON 유지. 승인 참조 `OWNER_APP90_AUTO_BADGES_20261208_59aaab2f_1a5d0867`. 실행 SQL `/private/tmp/app90-enable-approved-20261208.sql` SHA256 `8e9de9232ed414a483df1b1f43f63681f1dff2853de53bdf476e4f43f54542db`. 함수·정책·권한 변경, 소급 재실행, 강제 ACK, 제품 코드 변경 없음.
+
+실제 cron 첫 실행22:50:00 KST(run209391) succeeded/19.558ms, 두 번째22:52:00(run209396) succeeded/39.651ms. 기존 명령의45초timeout/10사용자·10알림한도 유지, 실제2분 간격 PASS. 22:52:35 조회에서도30명82개/기간48, complete30/attempt0, pending·failed·미전달·중복0, review ACK NULL. executor_runs는 idle tick에서 생성하지 않으므로0이 정상이며 cron 이력과 구분한다. 활성화 후 처리·신규지급·반복추가·신규알림전달은0: 아직 신규 유효조건 발생이 관측되지 않아 실제 신규 지급 E2E는 NOT_TESTED. 임의 원천/지급으로 성공을 만들지 않는다. 첫2회 DB 실행시간은 확인했으나 장기 DB/Worker 부하 PASS로 확대하지 않는다.
+
+### 초기 운영 관측 예약
+
+현재 채팅의 1회 heartbeat 예약 ACTIVE 및 target_thread_id 확인. 실제 관측 전 결과는 NOT_TESTED이며 예정시간은 모두 KST다.
+
+| 관측 | 기준 경과 시각 | 예약 시각 | 예약 ID |
+| --- | --- | --- | --- |
+| 15분 | 12/8 23:03:13 | 12/8 23:04 | 80493d61-5c57-4ba5-879a-20cd32334f33 |
+| 1시간 | 12/8 23:48:13 | 12/8 23:49 | 6cb0598d-b704-4831-9008-cc872d234306 |
+| 24시간 | 12/9 22:48:13 | 12/9 22:49 | 808b9e92-d6e9-43f1-8ef9-a978402d5d4d |
+
+기존08 기준 실행횟수/시간·처리·지급·기간·중복·실패/재시도·queue·outbox·알림생성/전달·부하를 관측한다. 중대한 지급/중복/권한/부하 오류가 검증되면 기존04로H/cron 비파괴 중단 및G알림OFF, 정상 지급/원천/감사/미전달 보존. 관측을 위한 재지급·강제ACK·실패횟수 초기화 금지. 삭제ACK의12/9 00:10 예약은 별개로 유지한다.

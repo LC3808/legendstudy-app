@@ -322,3 +322,10 @@ Android Play인증서 SHA256 `4d9694e8525102cf3f65193bbc8c4061212a43b63d2c150616
 위59aa AAB/IPA의 byte수·SHA256 모두 재계산 일치. IPA com.legendstudy.app/1.0.8/90, AAB upload서명 SHA 확인. 정식 iOS compile defines production/BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true 유지; Android는 기존 store wrapper의 필수ON 설정 및 동일서명산출물 근거 보존. QA 설정으로 대체하지 않는다. 성적저장·알림센터·ACK는 별도 신규flag가 아닌 기존경로/계약이며 실제기기E2E 미실행을 설정PASS로 확대하지 않는다.
 
 iPhone 잔여채점/소수배점/저장복원/실계정격리, 양OS 실제배지 흐름 전수, 무료2 실제로그인안내, WEB·APP 실제계정 연계, 동일앱업데이트는 **NOT_TESTED**인 범위만 유지. 과거PASS/Owner중복생략은 보존. 삭제ACK24h는00:06:52 경계 미도래,00:10 기존1회예약 ACTIVE 확인; 관측완료 아님. 실행기/cron OFF·추가지급0·Store HOLD.
+
+
+### 2026-12-08 자동 지급 활성화 후 출시 잔여
+
+22:48:13KST H·2분cron·G알림전달 활성화 DONE. [첫2회 성공/기존기록보존/관측예약](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화). 기존 승인 패키지 대기 항목은 해소됐고 15분/1h/24h 및 실제 신규조건 자동지급 E2E는 아직 NOT_TESTED. Owner 디자인/실제adminACK PASS 보존,reviewACKNULL 정상미확인.
+
+제품59aaab2f·기존 정식 AAB/IPA/해시/필수ON 설정·APP89/QA 산출물 유지, 재빌드0. Android 운영APP88 로그인 후 실제표시/서버 대조는 대기 중이며 서버수량으로 복원PASS 처리하지 않는다. 삭제 전 원본로컬 상태 복원 불입증은 유지. 동일앱 업데이트는 Android Play서명 호환 경로 및 iOS 실제 업데이트 미실행, 내부테스트 업로드/기존운영앱 변경은 별도 Owner 확인 필요. 미완료 iPhone채점/소수배점/저장복원·실계정흐름/무료2/WEBAPP 범위는 위 기록대로 NOT_TESTED, 이미 완료된 디자인/QA/계정격리 검증은 반복하지 않는다. 삭제ACK24h12/9 00:10 예약 유지. 출시 차단 해소 전 Store제출 승인 요청/제출 없음.
