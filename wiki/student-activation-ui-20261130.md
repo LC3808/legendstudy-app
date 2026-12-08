@@ -790,3 +790,41 @@ LegendStudy `stlhijzpjfgwwdgunlsd` 읽기 전용 SELECT: 개인 알림 소비 RP
 ### 다음 실행 조건
 
 Owner가 위 실제 7개 화면의 방향을 확인하면 PHASE 3(홈·자료·학습/통계·MY), PHASE 4(나머지 화면)로 확대한다. 이후 PHASE 5 전체 표면·모드·양OS 실기기·업데이트 호환 검증 및 최종 release 후보를 만든다. 디자인 방향 승인과 배지 지급/활성화·스토어 승인은 서로 다른 결정이다.
+
+## 2026-12-08 PHASE 1 2 양OS 실기기 디자인 검수
+
+Owner는 PHASE1/2 최종 디자인 승인을 보류하고 양OS QA 설치와 개별 화면을 요청했다. **양OS QA BUILT/INSTALLED, 실제 기기 fixture 렌더 각 7 PASS; 디자인 OWNER_REVIEW_PENDING.** PHASE3 미착수, Store HOLD 유지. 앱 구현은 `b0e70b8b`의 lib와 바이트 단위 동일하며, 추가 커밋 `aec7b97c`는 기존 검수 테스트의 기기 캡처 진입점/드라이버만 추가한다.
+
+### QA 빌드 및 데이터 경계
+
+- Android Galaxy S8 SM-G950N: debug APK 1.0.8(90), 기존 별도 `com.legendstudy.app.app90qa`에 `adb install -r` 성공. 운영 `com.legendstudy.app` 변경 없음.
+- iPhone12ProMax: release QA 1.0.8(90), 동일 별도 bundle, 기존 개발 서명 검증 후 install PASS. 첫 실행은 잠금으로 실패했으나 이후 설치/실행 성공. 원형 배지 등 제품 소스 변경0.
+- 일반 QA 앱과 별도로 테스트 진입점을 잠시 실행하여 **실제 기기의 Flutter 엔진/화면 크기/폰트로 production widget을 캡처**했다. iOS profile, Android debug; 7개의 메모리 내 합성 fixture, 서버 호출/성적 저장/학습 기록 변경0. 완료 후 양기기에 일반 QA 앱을 복원했다.
+- 개별 PNG는 iOS1284×2778, Android1080×2076 Flutter surface 원본이다. 합성 점수12/90·86/88 등은 실제 공식 시험 데이터가 아니다. 앱 shell/상태바를 포함한 전체 사용자 여정 검수와 구분한다.
+- Android 일반 앱 LAB은 실제 정상 진입 및 설명 노출을 추가 확인했다. 현재 일반 QA 앱은 로그아웃 상태로 성적 화면에 로그인 전 안내를 표시했다. 이번에 실제 계정의 기존6건 조회/서버저장/재실행을 다시 PASS로 보고하지 않는다. 원본 학습/성적/계정/권한 변경 명령 없음.
+- 인증된 실제 사용자 흐름, 운영 앱→APP90 Store 업데이트, VoiceOver/TalkBack 전수, 전체 dark mode는 이번 범위에서 **NOT_TESTED**. 기존 검증 결과는 해당 과거 빌드 근거로 보존.
+- 일반 QA 산출물은 로컬 `app90-phase12-qa-20261208` 별도 보관. APP89/기존 release archive 덮어쓰기 없음. 소수 배점 QA 플래그 true, 기존 production 공개 config 재사용. QA 번들 Google/Apple OAuth까지 검증했다는 뜻이 아니다.
+
+### 개별 원본 이미지
+
+각 링크는 축소 통합판이 아닌 단일 화면 원본이다. 다음 14장은 **실기기 + 합성 데이터**이며 앞 절의 데스크톱 Flutter 검수판과 구분한다.
+
+| 화면 | iPhone12ProMax | Android Galaxy S8 | 기존 합성 검수판 |
+|---|---|---|---|
+| LAB 메인 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/01-lab.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/01-lab.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/01-lab-after.png) |
+| 수능 LAB 성적 목록 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/02-scores.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/02-scores.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/02-scores-after.png) |
+| 수능 LAB 빈 상태 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/03-empty.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/03-empty.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/03-empty-after.png) |
+| 모의고사 설정 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/04-setup.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/04-setup.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/04-setup-after.png) |
+| 모의고사 응시 중 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/05-running.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/05-running.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/05-running-after.png) |
+| OMR 답안 입력 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/06-omr.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/06-omr.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/06-omr-after.png) |
+| 자동 채점 결과 | [iOS](assets/student-activation-20261130/app90-device-20261208/ios/07-result.png) | [Android](assets/student-activation-20261130/app90-device-20261208/android/07-result.png) | [Flutter desktop](assets/student-activation-20261130/app90-refined-20261208/07-result-after.png) |
+
+[Android 일반 앱 LAB 실제 화면](assets/student-activation-20261130/app90-device-20261208/android-live/01-lab.png) · [빌드 해시 및 검수 영수증](assets/student-activation-20261130/app90-device-20261208/receipt.json).
+
+### 검증 결과와 다음 단계
+
+- iPhone 실제 fixture 시나리오7 PASS, Android7 PASS. 각 로그의9는 setUpAll/tearDownAll을 포함하므로 시나리오9개로 집계하지 않는다.
+- Android 캡처의 최초 실패는 surface 변환 후 pump 누락 및 테스트별 자동 surface 복원을 반영하지 않은 테스트 도구 문제였다. 각 테스트에서 변환·프레임 갱신 후 캡처하도록 수정하고 7개 모두 PASS. 제품 로직 수정0.
+- iOS 테스트 종료 후 driver의 stop 경고는 정상 QA 앱 재설치/launch 성공으로 정리했다. 테스트 완료와 최종 앱 실행을 각각 확인.
+- 기존 테스트 callback 변경 후21PASS, Analyze PASS. 기존 전체2799PASS/9SKIP는 앞 단계 결과로 보존하며 이번에 전체 suite를 재실행했다고 주장하지 않는다.
+- 이번 기기 렌더는 디자인 검수 자료다. Owner 최종 디자인 확인 후 PHASE3 확대. 현재 신규 배지 지급/활성화·DB변경·운영배포·스토어제출0.

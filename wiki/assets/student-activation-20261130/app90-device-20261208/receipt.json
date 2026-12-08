@@ -1,0 +1,18 @@
+{
+  "source": "b0e70b8b",
+  "version": "1.0.8",
+  "build": "90",
+  "bundle": "com.legendstudy.app.app90qa",
+  "android_apk_sha256": "f186d8f8c3a3bd7c7ca18a748d07ad20df6f70724d366ed965d239722459ae54",
+  "ios_framework_sha256": "b486df6a4ed8d66c3f3e4c610872ccc7a4afae383bba743c8a496bedd935b5f1",
+  "store_uploaded": false,
+  "qa_only": true,
+  "production_changed": false,
+  "captured_on": "2026-12-08",
+  "ios_device": "iPhone 12 Pro Max",
+  "android_device": "Galaxy S8 SM-G950N",
+  "fixture_data": "synthetic in-memory; production widgets; no server writes",
+  "ios_fixture_scenarios_pass": 7,
+  "android_fixture_scenarios_pass": 7,
+  "store_submission": "HOLD"
+}

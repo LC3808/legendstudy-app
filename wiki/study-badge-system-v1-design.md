@@ -498,3 +498,7 @@ Owner 최신 지시: 반복 성취 정책은재승인하지않고최소구현, �
 증분비파괴[rollback](https://github.com/LC3808/legendstudy-app/blob/af572be4/supabase/candidates/study_badge_periods_20261208/rollback.sql)은H/G/cron OFF·실행종료후기존process_one정의복원,기간이력/감사/묶음유일제약보존. 적용후다른함수변경이있으면hash검사로중단. [reapply](https://github.com/LC3808/legendstudy-app/blob/af572be4/supabase/candidates/study_badge_periods_20261208/reapply.sql)는기록을지우지않고함수만재연결,OFF유지. [패키지해시](https://github.com/LC3808/legendstudy-app/blob/af572be4/supabase/candidates/study_badge_periods_20261208/package.json). 신규운영Migration·실제소급·알림발송·활성화는이번턴0.
 
 최종후보af572be4는소급후학생조회ON/자동실행OFF 분리를격리추가검증했다. 현재운영G/H/cron변경0. 추가관측이나실제지급까지PASS로확대하지않는다.
+
+### 2026-12-08 소급 목록 v2 보존
+
+UI QA와 독립적으로 준비한 기존 읽기 dry-run의 09:56:20.409726 KST snapshot은 1,107명 검증/30명/82개/기간48행으로, v1보다 대상 검사 사용자1명 증가했지만 지급 집계는 동일하다. 버전 `badge-final-preview-20261208-v2`, manifest SHA256 `244791fe4ff7a56cb03aeff6baab0f36c4da16c88eca07c6175bccf1df5a18c7`, source fingerprint `a1db2390775122463d41641326d461c1`. 학습65/논술17·묶음축하/알림각최대30 유지. 사용자별 목록은 비공개 로컬 보존, Git에 개인ID 미게시. 이 날짜/시각 이후 실시간 상태 보증 아님. v1승인을 v2에 임의 승계하지 않으며 실제 적용 직전 재조회·hash대조 및 추가Migration/소급/live 별도 승인이 필요하다. 이번 기기 QA에서 운영 재설치·실제 지급·활성화0. 기존94PASS 검증을 다시 개발하지 않았다.

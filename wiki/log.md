@@ -1,3 +1,7 @@
+## 2026-12-08 — PHASE1/2 양OS QA 및 개별 화면
+
+구현 b0e70b8b 보존, 캡처 테스트 aec7b97c. Android/iPhone1.0.8(90) 별도QA빌드·설치·일반앱복원PASS. 기기fixture 각7PASS, 테스트21PASS·AnalyzePASS. 실계정저장/업데이트 검증과 구분, 디자인승인/PHASE3/Store HOLD. [개별14장](student-activation-ui-20261130.md#2026-12-08-phase-1-2-양os-실기기-디자인-검수).
+
 ## 2026-12-08 — APP90 공통 디자인 및 우선 7화면
 
 구현 `c9f70f01`: Light Refined 공통 테마·LAB/성적/모의고사/OMR/결과. 실제 Flutter 전후7·크기/큰글자21PASS, 전체2799PASS/9SKIP·AnalyzePASS. 새 빌드/실기기NOT_TESTED, 운영변경0. Owner 방향 확인 후 PHASE3/4, 기존 기능·배지·설명 보존. [검수판](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2).
