@@ -6326,3 +6326,8 @@ current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNR
 ## 2026-12-08 배지 자동 지급 1시간 관측
 
 23:49:49KST읽기:고정1시간cron30/30성공·평균17.026ms/최대39.651ms. 30명82개/기간48·신규0·실패/중복/대기/미전달0·reviewACKNULL. 무처리안정성PASS/실제신규지급E2E NOT_TESTED. 1h예약완료삭제,배지/삭제ACK24h예약유지·운영변경0. [근거](study-badge-system-v1-design.md#2026-12-08-자동-지급-1시간-관측).
+
+
+## 2026-12-09 삭제 ACK 24시간 관측 완료
+
+고정24h tokenACK11/11성공·sink11·pending/소진/중복/23514오류0. 최초10건후실제1건10:53KST1회정상처리. cron1440성공,Worker39/11파일manifest·DB4함수hash일치. 24h PASS,1회예약종료·운영쓰기0。[상세](notification-loading-fix-20261111.md#2026-12-09-삭제-ack-24시간-관측-pass).
