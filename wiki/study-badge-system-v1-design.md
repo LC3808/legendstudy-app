@@ -546,3 +546,8 @@ Owner:배지2개정상표시/홈아이콘오른쪽정렬PASS. 운영확인:revie
 ### 2026-12-08 자동 활성화 승인 및 사전검사 불일치
 
 Owner가review 확인/재실행후2개유지·축하재표시없음을보고하고H실행기/2분cron/신규알림자동전달ON 및15분/1h/24h관측을명시승인했다. 승인유효/재승인불필요. 그러나20:15:58KST 운영사전조회와재조회에서review celebration acknowledged_at=NULL,개인알림read_at만저장되어Owner기기보고와불일치. 서버ACK완료PASS로판정하지않고실행보류. 실제운영H/cron/자동알림은OFF,지급82/기간48보존·pending0. 앱현재코드의확인→badge_celebration_ack 경로와QA소스동일확인,근본원인은아직미확정. Owner에게정확한묶음문구/확인버튼표시여부확인요청. 임의대리ACK·기록초기화0. 불일치해소후기존승인범위로적용하고실제활성시각부터관측예약;미활성상태의15분관측을활성후PASS로표기하지않음. Store0.
+
+
+### 2026-12-08 최신 UI 지시 및 운영 보존 확인
+
+Owner 첨부40b09065…는네온/MY시각보완과실행기·cronOFF유지를명시. 앞선활성화승인이력은보존하되이번UI범위에서ON변경0. 20:26:53 KST read-only:30명82개/기간48,조회ON·신규알림전달OFF·H OFF·cron3inactive. review acknowledged_at=NULL 유지(사용자확인/재실행보고와서버불일치미해결). 강제ACK/재지급/중복알림0. [시각후보·검증·다음순서](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보).

@@ -970,3 +970,38 @@ Owner review@ 검수에서배지알림2개지만컬렉션준비중·홈액션왼
 정식공통빌드에도BADGES_RELEASE_ENABLED=true 명시해QA와동일누락방지(서버자동지급과별개). release설정4PASS. review승인검수계정의실제운영RPC를authenticated role로호출:읽음은축하pending1유지,ACK후pending0·중복ACK성공. transaction ROLLBACK으로실제축하미소진보존. 실제기기묶음축하/ACK조작PASS와구분.
 
 최종수정QA1.0.8(90) 양OS빌드/설치PASS, 제품Dart1fdb05ed(이후wrapper dab11b21). Android SHA256 d513b4bdfb4644bee713148c4f219734504d45caa786a7bed33ea5a6dfb3222a, iOS Runner 2d18638c8ac27262f2558b6a76df0c47446a0bcae09583241e1217ca478ef069. 별도보존 /private/tmp/app90-header-fixed-20261208. Owner실제화면최종확인은대기,Store제출0.
+
+
+## 2026-12-08 Owner 실기기 시각 보완 검수 후보
+
+제품 소스 `16690f2d`. Owner 첨부 `40b09065…` 지시에 따른 STEP1–7 구현/Flutter 비교 검수판 준비. **디자인 최종 승인 대기**이며 새 전체 UI 개편이 아니다. 다시 첨부된 19:56 준비중/왼쪽 헤더 화면은 이전 QA의 기능 플래그 누락 상태다. 이후 Owner가 배지2개 표시·우측 정렬 정상임을 확인한 결과를 보존한다. 이번 작업은 ACK를 임의 소진하지 않았다.
+
+- 공통 `BadgeNeonIntensity`: A original / B refined / C vivid. B를 검수 기본값으로 사용한다. 획득 상태에만 선명한 외곽 코어·주변광·약한 내부광·동일 심볼의 blur layer를 추가했다. 미획득/진행/HOLD, Catalog25·활성24·등급·형태·조건 그대로다. 기존 Semantic Geometry 선택 계약도 변경하지 않았다. 상시 애니메이션 없음, 기존 RepaintBoundary 보존. GPU/배터리/24개 실기기 스크롤 성능은 **NOT_TESTED**.
+- MY 검은 미리보기 컨테이너를 white surface/14dp radius/1dp 그룹 경계로 변경. 원형 메달 자체는 유지, 실제 feed 수치·최근4개·정렬·신규 표시·전체보기 경로 보존. 학습/LAB/나의 자료를 공통 group surface와 기존 내부 구분선으로 구분했다. 기존 메뉴/순서/설명 삭제0.
+- 주요 공통 표면 경계 `#C2CDDB`, 그림자 alpha12/255·blur5로 완화. 입력/필터 경계 `#A6B4C7`와 내부 구분선 `#B8C4D3`는 보존했다. 홈 우측 알림→배지→편집 배치와 좁은 화면 줄바꿈 보존.
+- 알림은 `#CAD3DF` 1dp/14dp radius/무그림자, 미읽음 soft blue+점+Semantics 보존. 필터 명칭·체크·조회·읽음·캐시·배지ACK 변경0.
+
+### 실제 Flutter 개별 검수 이미지
+
+**모두 합성 fixture 데이터이며 실제 review 계정의 획득 수/성적이 아니다.** 390 logical px 화면은 2배 해상도로 캡처했다. 새 실기기 촬영물로 취급하지 않는다.
+
+| 검수 대상 | 이미지 |
+| --- | --- |
+| 5등급 A/B/C 획득·미획득 | [네온 비교](student-activation-ui-20261130/owner-visual-20261208/neon-comparison.png) |
+| MY 기존 검은 영역 | [이전 실제 Flutter](student-activation-ui-20261130/final-polish-20261202/my.png) |
+| MY 밝은 미리보기 | [개선 미리보기](student-activation-ui-20261130/owner-visual-20261208/my-badges.png) |
+| MY 프로필·학습 / 하단 그룹 | [MY](student-activation-ui-20261130/owner-visual-20261208/my.png), [그룹](student-activation-ui-20261130/owner-visual-20261208/my-groups.png) |
+| 홈·아이콘 | [홈](student-activation-ui-20261130/owner-visual-20261208/home.png) |
+| 알림센터 | [센터](student-activation-ui-20261130/owner-visual-20261208/notifications.png) |
+| 배지 컬렉션·전체24 | [컬렉션](student-activation-ui-20261130/owner-visual-20261208/collection.png), [24개 획득/미획득](student-activation-ui-20261130/owner-visual-20261208/active24.png) |
+| 상세·묶음 축하 | [상세](student-activation-ui-20261130/owner-visual-20261208/detail.png), [축하](student-activation-ui-20261130/owner-visual-20261208/celebration.png) |
+
+### 검증 및 다음 순서
+
+변경 관련 Flutter **98 PASS**(badge native/precision/entry, notification navigation/center, home layout, PHASE3/4). 작은320/글자200%, 조회상태·읽음/ACK독립·격리·dark복귀 계약 포함. MY 폰트/하단 캡처 보완 후 해당3개 재실행PASS, 헤더 캡처3개 재실행PASS는 위98의 중복 부분집합이며 더해 보고하지 않는다. Analyze PASS. store-release 설정4 PASS: Android/iOS wrapper가 BADGES_RELEASE_ENABLED 및 MOCK_DECIMAL_SCORING을 true로 강제하며 기존 인증/성적/알림 경로는 보존한다. **정식 서명 산출물의 설정 인증은 아직 아니다.**
+
+이번 소스 전체 Flutter 회귀, 양OS QA build/install, 실기기 시각/스크롤/재실행: **NOT_TESTED**. 이전 전체2841/9SKIP 또는 이전 QA 빌드 결과를 이번 소스 결과로 대체하지 않는다. 첨부 STEP8 Owner 발광 강도·MY 디자인 선택 → STEP9 최종 반영/전체회귀 → STEP10 새 양OS QA 및 실기기 → release artifact 설정 확인 순서다. 이전1.0.8(90) QA/APP89/운영88 보존. Store HOLD.
+
+데이터 보존 7질문 검토: 새 historical fact 없음; 기존 원본/출처 복원 경로 유지; DB UPDATE/이력 손실 없음; 동일 계정 identity 유지; 기존 Learning 성취 표시만 변경; 권한/동의/retention 변경0; UI 파생표현을 DB 원본으로 저장하지 않음.
+
+20:26:53 KST 운영 read-only:30명82개/기간48 보존, 조회ON, 신규알림전달OFF·실행기OFF·cronOFF. review 축하 acknowledged_at=NULL 유지. 사용자 재실행 보고와 서버ACK 불일치는 미해결이며 수동ACK/재지급/중복알림0. 최신 첨부23항의 OFF 조건을 이번 작업에 적용한다. 앞선 활성화 승인 이력은 보존하되 이번 UI 작업에서 자동 활성화를 수행하지 않았다. 실제 활성화 전 ACK 불일치 해결 및 실행 경계 확인 필요.
