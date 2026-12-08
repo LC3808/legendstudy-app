@@ -6291,3 +6291,7 @@ Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불�
 ## 2026-12-08 — C안 기반 다층 네온
 
 제품4c15d0c7,기존심볼Path/숫자/링네온·MY주변광분리. [104dp비교/24개/상세/축하](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수). 회귀54/렌더2PASS·AnalyzePASS·미획득7PNG동일. 최종시각확인/전체회귀/새양OS빌드/실기기성능미완료. 운영쓰기/ACK소진/Store0.
+
+## 2026-12-08 Precision Neon 최종 UI 및 성능 보완
+
+Owner 최종 디자인을 확정하고 MY/상세/묶음 주변 UI만 정돈. 정지한 획득 메달 native DPR 캐시로 반복 GPU 비용 완화, 전체2842PASS/9SKIP·AnalyzePASS. Android drive 종료정리로 기존 APP88이 삭제되는 사고 발생, Play1.0.6(88) 재설치·기존 로컬 데이터 보존 미확인. 기존 앱 보존 FAILED/업데이트 NOT_TESTED로 기록하고 사전 QA ID 검사 및 keep-app-running을 필수화했다. [최종 근거·잔여](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증). 운영 추가지급/ACK쓰기/자동활성/스토어제출0.

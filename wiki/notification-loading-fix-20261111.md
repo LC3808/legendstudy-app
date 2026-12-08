@@ -944,3 +944,7 @@ Owner 승인할 범위: **기존job2 일시정지 + 검증된 tokenV2 DB OFF 설
 Postgres로그268건중23514=0. function_edge_logs의해당Worker v39관측59건모두HTTP200, function_logs30건level=log/오류level0. 01:07:41 KST DB실조회pending0,claim10/ACK10/acknowledged10,maxattempt1,exhausted0,gateON·기존job2매분/hash동일. 최초10건후중복처리0. 재배포/강제ACK0. 로그수집지연가능성과HTTP200만으로내부동작을보증할수없는한계는DB감사와함께대조했다.
 
 **24시간관측12/9 00:06:52 KST는미도래·NOT_TESTED**. 운영전환구현DONE/15분·1시간PASS,장기관측까지CLOSED로확대하지않음. 자동감시/예약실행을설치한것은아니다.
+
+### 2026-12-08 최종 검수 시점의 24시간 관측 예약
+
+기존 15분·1시간 PASS는 보존한다. 24시간 경계는 **2026-12-09 00:06:52 KST**, 실행 예약은 같은 날 **00:10 KST** 1회다. 기존 자동화 `58851b71-cb00-47a4-8823-c5d88f20f164` ACTIVE/COUNT1 및 현재 채팅 대상을 확인했다. 이 예약 확인은 관측 완료가 아니며 24h 결과는 NOT_TESTED. 읽기 전용 관측·공식 Wiki 통합 후 종료하도록 지정되어 있고 추가 DB/Worker/ACK 쓰기 권한은 없다. 과거 “예약 미설치” 기록은 당시 상태다.
