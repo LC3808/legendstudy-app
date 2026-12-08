@@ -604,3 +604,12 @@ Owner가 최신 UI 검수 기간의 OFF 유지 지시를 해제하고 H 실행�
 현재30명82개/기간48 보존, complete30/attempt0/last_errorNULL, 대기·실패·중복·미전달·재시도소진0. 활성화 이후 신규award/period/celebration/전달 모두0, executor_runs0(idle 무감사 계약). 따라서15분 신규증가도0이며 실제 신규 유효조건→지급/알림 E2E는 NOT_TESTED. review ACK NULL 유지, 운영 쓰기/소급/강제ACK0. 현재 DB Lock대기0/active1(관측 쿼리 포함). 고정창 Supabase edge_logs198건·function_edge_logs53건, response.status_code 기준HTTP5xx0. 이는 Supabase 로그 범위이며 별도 Cloudflare Worker CPU/메모리 및 장기부하 검증은 NOT_TESTED; 무부하 tick 성공을 유효이벤트 부하PASS로 확대하지 않는다.
 
 **15분 무처리 운영 안정성 PASS**, 실제 신규지급 E2E NOT_TESTED. 중단 조건 미발견으로ON 유지. 15분1회예약은 관측완료 후 종료하며1h/24h·삭제ACK24h 예약은 유지한다.
+
+
+### 2026-12-08 자동 지급 1시간 관측
+
+23:49:49 KST 읽기 관측 완료. 고정창22:48:13.508754~23:48:13.508754 KST에서 cron3 총30회(22:50~23:48), succeeded30/failed0, 평균17.026ms/최대39.651ms. 조회시점의 경계 이후 실행0으로 고정창과 현재를 구분했다. H/G알림ON·단일cron3/2분 유지.
+
+현재30명82개/기간48 보존, complete30/attempt0/last_errorNULL, 대기·실패·중복·미전달·재시도소진0. 활성화 이후 신규award/period/celebration/전달0, executor_runs0(idle 무감사). 실제 신규조건 처리·지급·반복성취·알림 E2E는 NOT_TESTED이며 임의원천생성/소급/강제ACK0. reviewACKNULL 보존. DB현재Lock대기0/active1(관측포함). 고정창 Supabase edge_logs1010건·function_edge_logs216건, response.status_code 기준HTTP5xx0. 별도Cloudflare Worker CPU/메모리·유효이벤트 처리부하·장기부하는 NOT_TESTED.
+
+**1시간 무처리 운영 안정성 PASS**, 중단 조건 미발견으로ON 유지. 1시간1회예약은 완료 후 삭제, 배지24h12/9 22:49 및 삭제ACK24h12/9 00:10 예약 유지. 제품/서명산출물/운영설정 변경 없음.
