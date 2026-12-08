@@ -1200,3 +1200,8 @@ Owner는C안을기본으로선택하고기존원형/심볼/등급/조건을보�
 ## 2026-12-08 Precision Neon 최종 확정
 
 Owner는 기존 원형·다층 튜브 발광·중앙 Semantic Geometry·핵심 숫자·등급색·획득/미획득 대비를 최종 채택했다. 추가 발광 탐색/메달 재설계 종료. 활성24/Catalog25·독립차콜·MY밝은미리보기 유지, 주변 타이포그래피/여백만 최소 정돈. review ACK 임의처리/추가소급 금지, 실행기·cron OFF·자동활성화 별도승인·Store HOLD. [최종 검증](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증).
+
+
+## 2026-12-08 배지 자동 지급 운영 활성화 승인
+
+Owner가 UI 검수 기간 OFF 지시를 해제하고 기존03/04/08 패키지에 따른 H ON·기존2분cron ON·G 신규알림전달 ON을 승인했다. 기존 학생조회/원천queue ON 유지, P01~P18 불변, 추가소급 및 review 강제ACK 금지. admin 실제ACK PASS를 보존하고 review NULL을 오류로 보지 않는다. 즉시/15분/1h/24h 관측과 중대한 오류 시 기존 비파괴 중단을 승인 범위에 포함한다. 제품59aa/서명산출물 보존, Store HOLD. [실제 적용 및 관측](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화).
