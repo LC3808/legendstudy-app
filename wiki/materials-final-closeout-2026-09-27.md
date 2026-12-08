@@ -283,3 +283,9 @@ Owner 복구 승인에 따라 2026년6월1707·9월1712의 누락된 answer_expl
 위 복구 DONE 판정 철회. Owner는 레전드스터디 영어 단독 정답·해설을 요청했으며 교육청 전과목 합본 대체를 반려했다. 추가한2건만02_rollback_visibility.sql로is_active=false처리·실조회확인. 기존문제/듣기/성적변경0. **PARTIAL: 영어 단독 PDF 연결 미완료.**
 
 1707/1712 PC·모바일 원문 재조회: 단독PDF 명칭(0.31MB/0.37MB)은 존재하나href는각듣기Box와동일. Box공개메타데이터로각2026년6월/9월고1영어듣기mp3단일file임을확인(폴더아님). 레전드스터디 단독PDF의 실제정상주소미확인. Owner가확인한게시글주소를요청중. 임의합본재연결/외부자료대체하지않는다. 기존공식자료를확인하지않고운영복구완료라고보고한판단오류를정정한다.
+
+### 2026-12-08 최종 정정: 1707·1712 영어 단독 PDF 연결 완료
+
+Owner 지정게시글을캐시우회재조회하니정상Kakao단독PDF링크확인. 이전Box관측을현재자료부재로확대단정한보고를정정한다. 변경시점/원인자체는미확인. 1707 `TAFAD/dJMcajx5b3R` 322224bytes/4페이지/SHA256 `121b95031542a1b37bfd03b060bf5c743b99d1c3de78d5ac03bf6bb9ca7437de`,1712 `cx4rR0/dJMcabzQs4L` 389221bytes/4페이지/SHA256 `b532f91a930442089aa39abe1e02815ce76aff0b2d3fdc040c69c06a20903ee4`. 실제영어정답45개와해설첫페이지렌더확인PASS.
+
+추가했던2개resource ID를유지하며영어단독원문으로UPDATE·공개복원. 합본URL/페이지안내제거. `link_kind=unknown,file_url=null` 및unsignedKakao원문키로기존resource-resolver사용. 만료서명URL저장0. 기존24자료전후동일검증PASS·문제/듣기/채점키/성적변경0. [적용SQL](../supabase/candidates/english_resources_recovery_20261208/03_standalone_applied.sql) · [운영resolver→PDF다운로드·해시검증](../supabase/candidates/english_resources_recovery_20261208/standalone_verified.json). 양쪽HTTP200/resolved/pdf·원문hash동일PASS. 앱배포불필요,자료상세재진입/캐시유지시재실행. 실기기화면확인은NOT_TESTED. 이전합본복구기록은감사이력이며현재연결아님.
