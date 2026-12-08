@@ -6,7 +6,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): 30명82개/기간48보존. [22:48 활성화](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화):H·2분cron·G알림ON,1h30회성공·신규0·24h예약. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신10/ACK10/pending0;15분/1h 23514·ACK실패0,24h미도래. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA/정식서명BUILT·시각승인PASS·업데이트잔여·Claude2종료. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
+**PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): 30명82개/기간48보존. [22:48 활성화](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화):H·2분cron·G알림ON,1h30회성공·신규0·24h예약. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신11/ACK11/pending0;15분/1h/24h PASS·23514/ACK실패0. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA/정식서명BUILT·시각승인PASS·업데이트잔여·Claude2종료. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
 
 ## 2026-12-02 학생 활성화 제품 검수
 
@@ -14,7 +14,7 @@
 
 ## 2026-12-01 알림 복구·A 전환 준비
 
-[B 조회복구 DONE](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지) 유지(재적용금지). A는2026-12-08 Owner승인으로Supabase tokenV2/v39전환·정상수신10건ACK완료. 기존Cloudflare403은별도이며이번배포대상이아님. [실제운영전환·관측](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환) 참조. 24h·월간비용절감은미검증. APP89/Claude설계/PITRHOLD 보존.
+[B 조회복구 DONE](notification-loading-fix-20261111.md#2026-12-01-b-운영-복구-종료-및-a-최종-전환-패키지) 유지(재적용금지). A는2026-12-08 Owner승인으로Supabase tokenV2/v39전환·정상수신10건ACK완료. 기존Cloudflare403은별도이며이번배포대상이아님. [실제운영전환·관측](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환) 참조. 24h관측PASS·월간비용절감미검증. APP89/Claude설계/PITRHOLD 보존.
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 
@@ -110,7 +110,7 @@
   },
   "work": [
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
-    "배지24h·삭제ACK24h 관측예약 유지",
+    "배지24h예약 유지; 삭제ACK24h PASS",
     "품질 Q15/Owner 집계·E18 별도 보완"
   ],
   "blocked": [
