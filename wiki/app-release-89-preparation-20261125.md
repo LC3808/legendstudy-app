@@ -181,3 +181,7 @@ E18은932채점·914등급을유지하는부분기능잔여이며전체출시준
 ## 2026-12-08 APP90 UI 개편 출시 게이트
 
 Owner 최신 전체 UI 지시로 이전 LAB 디자인 종료 범위는 설명/기능 보존 전제 아래 재개. 구현 `c9f70f01`은 PHASE1/2 후보(2799PASS/9SKIP·AnalyzePASS)이며 release BUILT/UPLOADED/SUBMITTED/RELEASED가 아니다. [7개 화면](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2) 방향 확인 후 나머지 화면을 확대하고 새 release source/version/build를 확정한다. 기존 APP89 및 설치된 APP90 QA1.0.8(90)는 보존; 새 UI 실기기/업데이트 호환성 NOT_TESTED. 실제 차단: 디자인 방향·후속 화면·기기QA·배지 증분/지급/live 승인 및 검증·최종 스토어 승인. E18은 별도 보완하며 이를 전면 중단 조건으로 삼지 않는다. ACK24h는12/9 00:06:52KST 관측 예정, 아직 미도래. 운영변경/새 배포0.
+
+## 2026-12-08 PHASE1/2 QA 기기 설치
+
+소스 b0e70b8b, 1.0.8(90), 별도 com.legendstudy.app.app90qa. Android debug/iOS release BUILT·INSTALLED·실행PASS, 검수 harness는 Android debug/iOS profile. [실제 기기 fixture 각7개](student-activation-ui-20261130.md#2026-12-08-phase-1-2-양os-실기기-디자인-검수) 확보 후 일반 QA 앱복원. UPLOADED/SUBMITTED/APPROVED/RELEASED 아님. 기존APP89보존. 디자인미승인·PHASE3미착수·실계정잔여QA/운영업데이트호환성NOT_TESTED, StoreHOLD. 이 업데이트는 앞 절의 새 QA빌드NOT_TESTED만 해소한다.
