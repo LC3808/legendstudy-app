@@ -440,3 +440,5 @@ P0 Claude 최종 인수인계(사용량5% 중단): [현재 배포·37묶음·17�
 APP90 PHASE4·5: [최종 통합 후보·18개 Flutter 검수판](student-activation-ui-20261130.md#2026-12-08-app90-phase45-최종-통합-후보) · [출시88 이후 Claude2 전체 리뷰 범위](app-release-89-preparation-20261125.md#2026-12-08-phase45-통합-후보-및-claude-2차-리뷰-범위).
 
 APP90 최신 폴리싱: [18개별·8전후·전체 검증·출시 게이트](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱).
+
+APP90 최종 잔여: [기기 보호·Android 서버/로컬 복원·동일앱 업데이트·서명산출물](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분) · [실제 ACK 계정 구분·자동활성화 준비](study-badge-system-v1-design.md#2026-12-08-실제-ack-계정-구분-및-자동-활성화-준비).

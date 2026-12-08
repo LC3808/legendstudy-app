@@ -6297,3 +6297,7 @@ Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불�
 ## 2026-12-08 Precision Neon 최종 UI 및 성능 보완
 
 Owner 최종 디자인을 확정하고 MY/상세/묶음 주변 UI만 정돈. 정지한 획득 메달 native DPR 캐시로 반복 GPU 비용 완화, 전체2842PASS/9SKIP·AnalyzePASS. Android drive 종료정리로 기존 APP88이 삭제되는 사고 발생, Play1.0.6(88) 재설치·기존 로컬 데이터 보존 미확인. 기존 앱 보존 FAILED/업데이트 NOT_TESTED로 기록하고 사전 QA ID 검사 및 keep-app-running을 필수화했다. [최종 근거·잔여](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증). 운영 추가지급/ACK쓰기/자동활성/스토어제출0.
+
+## 2026-12-08 APP90 잔여 검증 및 기기 보호
+
+제품59aa·디자인/전체회귀/서명산출물 보존. qa-profile-safe 보호도구3PASS/양OS ID검사·삭제옵션거부. Android APP88재설치확인·MY미로그인, Owner지정admin 서버학습6/성적4/잔액92/배지3/최근2/홈revision2 존재(기기복원과구분). 실제ACK는review가아닌admin21:43:34 저장/HTTP200 확인, 알림읽음과독립. 30명82개/기간48·대기0/중복0·H/cronOFF 유지. 최종AAB/IPA해시재확인·공식내부테스트업데이트경로검토, 업로드0. [상세 및 미완료](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분). 삭제ACK24h미도래/기존예약유지.

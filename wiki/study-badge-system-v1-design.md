@@ -558,3 +558,15 @@ Owner 첨부40b09065…는네온/MY시각보완과실행기·cronOFF유지를명
 Owner 최신 지시에 따라 실행기/cron OFF 및 별도활성화승인 유지. 21:24:18KST 읽기: recipients30/awards82/periods48, G조회true/G알림false/Hfalse/job3false, review 배지2·알림읽음19:56:20·acknowledged_atNULL. 실제클라이언트 확인 뒤 서버 ACK/재실행 일치가 선행 조건이며 임의RPC ACK 금지.
 
 기존 v3 지급/03 enable/04 disable/08 monitor 패키지를 재사용한다. 최종 승인대상은 **H실행기ON + 기존2분cron3 ON + G 신규획득알림 자동전달ON** 세 항목이며 추가소급/정책변경/스토어제출은 제외. 적용직전 소스·함수해시·cron정의·권한·미처리/오류·원천/지급수와 실제 review ACK를 재확인한다. 승인참조를 기록한 기존03 트랜잭션에 G notifications_enabled=true를 명시해야 한다(03 단독은 알림을 켜지 않음). 적용후 동일정의로 15분·1시간·24시간 queue/outbox/retry/error/중복/부하 관측, 오류 시 04로H/cron중지·G알림OFF·원천/획득/감사보존. **이번 활성화 실행0**, 관측 시작시각 미생성; 삭제ACK24h와 별개다.
+
+### 2026-12-08 실제 ACK 계정 구분 및 자동 활성화 준비
+
+22:29–22:34 KST 읽기: 소급30명82개/기간48 유지, 중복0, job complete30/attempt0/pending0, outbox pending0/exhausted0. G조회ON/G알림OFF/H OFF/job3inactive, `*/2 * * * *`/45초statement timeout/role command 일치·executor execute권한 있음. 기존 전체dry-run 반복0.
+
+Owner “이미 확인했어” 이후 서버와 요청로그를 대조: **admin 계정의 3개 묶음 ACK가21:43:34.262563KST 저장**, 동일사용자 RPC POST21:43:34.243KST HTTP200. 19:45–22:32 조회창에 ACK요청1건. review 계정은2개·ACKNULL·알림읽음19:56:20, admin은ACK저장·알림read_atNULL. 따라서 기존 review ACK불일치는 계정분리로 설명되며 review를강제확인하지 않는다. **실제인증사용자 ACK 저장PASS(admin)**, 읽음과ACK독립성 서버근거PASS. Owner재실행보고는 보존하되 플랫폼/계정이특정되지않은 보고를 review최신iPhone전수PASS로 확대하지 않는다. 추가ACK/축하소진0.
+
+활성화 패키지는 기존03/04/08 재사용, 별도승인대상 H ON+cron3 ON+G신규알림전달ON. 승인전 실제계정/UI 검수 범위와 남은 부분을 Owner에게 명시한다. 2분/틱10사용자+알림10건/45초한도, advisory transaction lock으로 중첩tick은busy 반환, 작업은FOR UPDATE SKIP LOCKED. 지급 unique(user,badge,award_key), 반복기간 primary(user,badge,period_kind,period_start), outbox celebration ID로 중복방지. 기존재시도 최대5회·지수backoff(60초 시작/최대3600초), 소진시자동일괄초기화 금지. 지급과알림전달재시도분리. 기존기간48행보존.
+
+실행직전 소스/정책/함수해시/cron정의/권한/실제ACK/대기열/원천변화 재확인. 현재함수MD5: executor_tick `f805f422c2d12a32bdebac1474b946c0`, process_one `b6353d0c98eb6df54b78c99377cdf192`, process_ready `234b5ea94265a7c9151b87159a23fbaa`, deliver_notifications `b4ddd87d28429c5fdc488b21eecff862`. 현재값을 기록한 것이며 다음 실행 때 동일성을 다시 검증한다.
+
+03은G알림을켜지않으므로 승인참조 포함 트랜잭션에 명시해야함. 중단은04로H/cron정지·권한회수 및 G알림OFF, 기존원천/획득/기간/감사/미전달보존. 재가동은권한상태까지재확인. 적용후15분/1h/24h에처리수·대기시간·오류·재시도소진·중복·알림지연·DB/Worker부하를동일기준관측하고 이상시중단. 현재0대기/기존dry-run은ON운영부하검증을대체하지않는다. **승인대기/OFF 유지**, 관측시작시각미생성.
