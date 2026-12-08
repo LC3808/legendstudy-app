@@ -787,3 +787,59 @@ Owner IMG1407–1410의 테두리/항목 구분 불명확 제보에 따라 구�
 검증: 성적16PASS, 화면21+공통표면3=24PASS, AnalyzePASS. 전체 재실행2799PASS/9SKIP. 최초 전체에서 이전 UI의 일본어·common 문자열을 기대하던4건 실패를 확인, 내부문자열을 숨기는 기존 실제 계약에 맞춰 테스트만1094cd0b로 수정했다(해당34PASS 후 전체PASS). 기능 테스트 삭제/완화 없음.
 
 양OS 별도QA1.0.8(90) build/install PASS. Android 일반QA실행·표면 경계 확인. iPhone 설치는PASS이나 잠금으로 원격launch 거절되어 이 수정본의 실제 화면 확인은 NOT_TESTED. 이전7화면 기기fixturePASS를 이번 수정본에 확대하지 않는다. 운영앱/APP89/DB/지급/배포/스토어 변경0. Owner 디자인 검수와 PHASE3/Store HOLD 유지.
+
+
+## 2026-12-08 Claude 독립 리뷰 반영 및 PHASE 3
+
+**IMPLEMENTED / TESTED / 디자인 OWNER_REVIEW_PENDING.** 구현 `22e67a62`, 비교 기준 `0d7f4f90`. Owner가 전달한 Claude 1차 리뷰(e7ca8fdf→b0e70b8b, UI c9f70f01)는 P0/P1 0·P2 4·P3 4, PASS WITH FIXES다. 이번 Codex 작업은 전달받은 발견 사항의 반영이며 Claude 2차 리뷰를 수행했다는 뜻이 아니다. Owner가 리뷰 수정 후 PHASE3 진행을 승인했고, PHASE4는 아래 실제 화면 검수 후 진행한다. 앞 절의 PHASE3 대기는 이 범위에서 대체한다. 최신 경계선·그림자 강화는 유지한다.
+
+### 발견 사항 처리
+
+| 항목 | 처리 및 검증 |
+|---|---|
+| R1 시험 정보 | 성적 목록·상세에서 실제 시행일, 시험명에 없는 학년/학년도만 표시. NULL/빈 날짜는 생략하며 ‘시행일 미확인’ 미복원. 동일 학년/학년도·빈 metadata는 추가 영역0. 원본 제목·날짜·시험/응시 ID 변경0. 7개 metadata 조합 회귀. |
+| R2 접근성 | 기존390/320px·200%21시나리오 유지. 필터 선택→repository query, OMR 9번5선택→입력수9/45, 제출 확인 dialog, 원점수·등급·답안 화면 이동을 실제 tap/scroll로 검증. Overflow 미발생만으로 PASS하지 않음. |
+| R3 타이머 | 모의고사 원형 타이머·OMR 시간은 화면 초 표시와 Semantics 분리. 남은 분 단위 값, liveRegion=false, 내부 숫자/진행률 중복 낭독 제외. 1초 tick 후 시각 값 변화·낭독 분 값 유지 검증. 엔진·진행률 계산 변경0. |
+| R4 다크모드 | 일반 APP light 전용, 배지 Precision Neon 독립 dark 유지. 전역 dark 신규 구현·출시 조건 추가0. 기존 badge entry/theme restoration 회귀 포함. |
+| P3 날짜 문구 | R1 정책으로 대체, 미확인 문구 미복원. |
+| P3 과목명 | 보존된12/6 Catalog 932조합의 시험+과목명 중복0, runtime_key_scope443행의 시험/subject/표시variant 충돌0. 기존 선택과목·홀수/짝수 표시 유지, common 미복원. 저장된 운영 근거 대조이며12/8 live DB 전수 재조회는 아님. |
+| P3 하단 탐색 | 기존 경량 blue 강조 유지, 회색 타원 배경 미복원. |
+| P3 CompactFilter | 320px·200% 긴 한국어 문구에서 실제 overflow 재현. 유한 가로폭·글자 측정·행 높이를 적용하여 전체 문구 줄바꿈 및 메뉴 선택 PASS. |
+
+### PHASE 3 범위와 보존
+
+- 홈: 브랜드명/알림·배지·홈 편집 진입과 인사 위계, 실제 공부시간 강조. HomeConfiguration/card ID/사용자 순서·숨김·저장 계약 보존. 배지 아이콘은 기존 release/계정 조건 그대로이며 이번에 운영 활성화하지 않았다.
+- 자료: 검색 목적 안내·자료 유형 아이콘·결과 간격, 긴 시험명 줄바꿈. 검색/학년·연도·월·과목·유형 필터/북마크/페이지네이션 보존.
+- 공부 타이머: 기존 초·분 숫자와 상태를 원형 표면에 배치. 공부 타이머 링은 상태를 구분하는 테두리이며 목표 달성률을 임의 생성하지 않는다. 시작/정지/재개/종료·복원 계산·학교/목표/학습 기록 변경0.
+- 학습 통계: 실제 기존 집계·추이·목표·과목을 분리된 공통 카드에 표시하고 차트를 목표 설정보다 앞에 배치. 기간 필터·KST/union 계산·비교 문구 보존, 새 통계0.
+- MY: 프로필·이용권 표면 구분, 기존 compact padding·모든 메뉴·계정 관리·배지 진입 유지. 이용권 잔액/지급·결제 계약 변경0.
+- Longitudinal 7항 재확인: 신규 수집0; 발생/기록 시각 보존; 원본/정정 이력 UPDATE0; user/exam/attempt ID 보존; 기존 파생 집계만 표시; 권한/retention 변경0·합성 검수; 공식/예상/추정/미확보 구분 보존. 저장소·API·SQL 선택/변경 없음.
+
+### 동일 합성 데이터 실제 Flutter 전후 검수
+
+운영 사용자 기록이나 실기기 스크린샷이 아니다. 동일 production widget/fixture/폰트, 390px·1x, 원본 개별 이미지다. PHASE3에서 홈은 선택 카드3개·게스트 조건, MY는 합성 회원·이용권2개 상태다. 실제 운영 지급/활성화와 무관하다.
+
+| 화면 | 개편 전 | 개편 후 | 320px 200% |
+|---|---|---|---|
+| 홈 | [전](assets/student-activation-20261130/app90-review-phase3-20261208/before/home.png) | [후](assets/student-activation-20261130/app90-review-phase3-20261208/after/home.png) | [큰 글자](assets/student-activation-20261130/app90-review-phase3-20261208/small/home-320-2x.png) |
+| 자료 | [전](assets/student-activation-20261130/app90-review-phase3-20261208/before/materials.png) | [후](assets/student-activation-20261130/app90-review-phase3-20261208/after/materials.png) | [큰 글자](assets/student-activation-20261130/app90-review-phase3-20261208/small/materials-320-2x.png) |
+| 공부 타이머 | [전](assets/student-activation-20261130/app90-review-phase3-20261208/before/timer.png) | [후](assets/student-activation-20261130/app90-review-phase3-20261208/after/timer.png) | [큰 글자](assets/student-activation-20261130/app90-review-phase3-20261208/small/timer-320-2x.png) |
+| 학습 통계 | [전](assets/student-activation-20261130/app90-review-phase3-20261208/before/trends.png) | [후](assets/student-activation-20261130/app90-review-phase3-20261208/after/trends.png) | [큰 글자](assets/student-activation-20261130/app90-review-phase3-20261208/small/trends-320-2x.png) |
+| MY | [전](assets/student-activation-20261130/app90-review-phase3-20261208/before/my.png) | [후](assets/student-activation-20261130/app90-review-phase3-20261208/after/my.png) | [큰 글자](assets/student-activation-20261130/app90-review-phase3-20261208/small/my-320-2x.png) |
+
+PHASE1/2 리뷰 수정 후 개별 화면: [LAB](assets/student-activation-20261130/app90-review-phase3-20261208/review/01-lab.png) · [성적](assets/student-activation-20261130/app90-review-phase3-20261208/review/02-scores.png) · [빈 상태](assets/student-activation-20261130/app90-review-phase3-20261208/review/03-empty.png) · [시험 설정](assets/student-activation-20261130/app90-review-phase3-20261208/review/04-setup.png) · [응시](assets/student-activation-20261130/app90-review-phase3-20261208/review/05-running.png) · [OMR](assets/student-activation-20261130/app90-review-phase3-20261208/review/06-omr.png) · [채점 결과](assets/student-activation-20261130/app90-review-phase3-20261208/review/07-result.png)
+
+### 검증 및 QA 경계
+
+- 전체 Flutter **2816 PASS / 9 SKIP**, Analyze **PASS(issue0)**. 리뷰/필터23, 성적16, PHASE3 15는 전체 결과에 포함되어 합산하지 않는다. PHASE3 390/320px·200% 렌더15 PASS.
+- 첫 전체 회귀에서 MY compact padding8건, 큰 글자 타이머 시작 tap1건을 발견. MY는 기존padding으로 제품 수정, 타이머는 실제 ensureVisible+hitTest 후 시작하도록 테스트 보강. 기존23시간 누적/정지/재개/저장 검증 유지. 해당64PASS 후 전체2816PASS.
+- CompactFilter의 승인된 폭 변화로 기존 성적 golden0.91% 변경을 확인해 갱신했다. 계약 assertion 삭제나 실패 숨김0.
+- 양OS QA **1.0.8(90), com.legendstudy.app.app90qa**, product Dart source22e67a62. 양OS BUILT 및 iOS 서명 PASS. [빌드 영수증](assets/student-activation-20261130/app90-review-phase3-20261208/receipt.json)·[release 기록](app-release-89-preparation-20261125.md#2026-12-08-app90-독립-리뷰-반영-및-phase3-qa-후보) 참조. APP89·이전QA 산출물 보존, 운영앱 패키지/스토어 변경0.
+- 실기기: 최초Android/iPhone 연결을 확인했으나 설치 시 Android 미연결·iPhone개발연결 해제. Owner가 ‘지금 연결 어려움’ 응답. 이번 소스 설치·실기기/VoiceOver/TalkBack·업데이트 호환 **NOT_TESTED**. 이전 빌드의14화면 실기기 PASS를 이번에 확대하지 않는다. 실기기 fixture 진입점만 준비됨.
+- 로그: `/private/tmp/app90-phase3-full-final.log`, `app90-phase3-analyze-final.log`, `app90-review-confirm.log`, `app90-phase3-render-final.log`.
+
+### 운영 준비 및 다음 승인
+
+공식 main 복원 기준 배지G/H OFF 설치·dry-run30명82개·P04/P05 기간48행 예상과 소급 목록을 보존한다. 이번 UI 작업으로 추가Migration/실지급/live를 실행하지 않았으며 재승인 요청도 하지 않는다. 삭제ACK v39/tokenV2 전환 및15분/1h 기록 보존;24h 예정12/9 00:06:52 KST 관측을 이번에 완료했다고 주장하지 않는다. 무료2CLOSED,45시험932조합/등급914·E18별도, 대학심볼/Evolution/essay_growthHOLD 유지.
+
+다음 단계는 PHASE3 위 화면 Owner 방향 검수→PHASE4, 기기 재연결 후 신규소스 QA, 기존 별도 배지 지급/활성화 승인, 최종 릴리스후보의 Claude2차 전체변경 리뷰다. PHASE1리뷰와 자동테스트를 전체 출시 승인으로 확대하지 않는다. 스토어 제출HOLD.

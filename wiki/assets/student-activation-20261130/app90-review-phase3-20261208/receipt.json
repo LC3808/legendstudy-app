@@ -1,0 +1,17 @@
+{
+  "source": "22e67a62",
+  "version": "1.0.8",
+  "build": "90",
+  "qa_bundle": "com.legendstudy.app.app90qa",
+  "display_name": "LS APP90 QA",
+  "android_build": "PASS",
+  "ios_build": "PASS",
+  "ios_signature": "PASS",
+  "qa_dart_source_match": true,
+  "device_install": "NOT_TESTED",
+  "physical_qa": "NOT_TESTED",
+  "device_reason": "Owner cannot reconnect devices now",
+  "store_submission": "HOLD",
+  "apk_sha256": "18a8981e646c885f0db132ca8b96f3747bbfc49bb1ad05a55177417610e4364b",
+  "ios_runner_sha256": "35eacd7efccedad831709653a1fc45e0762f2660ae64beb01604acfd1248efb8"
+}
