@@ -4,7 +4,7 @@
 
 Owner 실기기 피드백 반영: 경계가 배경에 묻히지 않도록 테두리 `#A6B4C7`, 구분선 `#B8C4D3`/1dp. 기본 Card 테두리1.25dp·elevation1.5, 주요 표면/배너 약한 공통 그림자. 성적 응시 행 사이 구분선을 제공한다. 기존 배치·설명·행동 계약은 보존한다.
 
-Owner 최신 개편 지시에 따라 UI primary는 `#2563EB`, soft `#EFF6FF`, background `#F8FAFC`, text `#17233B`, border `#A6B4C7`로 구현했다. 아래 과거 orange/navy CTA 결정과 충돌하는 UI 색상은 이 후보가 대체한다. 브랜드 오렌지·로고 및 원형 Precision Neon 배지는 보존한다. 최소 48dp 답안 터치, 경량 테두리, 공통 AppBar/버튼/필터/내비게이션을 사용한다. 일반 앱 light 전용과 배지 로컬 dark를 구분한다. PHASE 1/2 구현·회귀 통과, 나머지 화면 확대 전 Owner 검수 대기. [실제 7개 화면과 검증](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2).
+Owner 최신 개편 지시에 따라 UI primary는 `#2563EB`, soft `#EFF6FF`, background `#F8FAFC`, text `#17233B`, border `#A6B4C7`로 구현했다. 아래 과거 orange/navy CTA 결정과 충돌하는 UI 색상은 이 후보가 대체한다. 브랜드 오렌지·로고 및 원형 Precision Neon 배지는 보존한다. 최소 48dp 답안 터치, 경량 테두리, 공통 AppBar/버튼/필터/내비게이션을 사용한다. 일반 앱 light 전용과 배지 로컬 dark를 구분한다. PHASE1/2 리뷰 보완·PHASE3 홈/자료/학습/통계/MY 구현·회귀 통과. PHASE4는 PHASE3 실제 화면 Owner 검수 후 진행. [실제 7개 화면과 검증](student-activation-ui-20261130.md#2026-12-08-app90-light-refined-phase-1-2).
 
 ## Owner UI refinement — 2026-10-10
 

@@ -189,3 +189,12 @@ Owner 최신 전체 UI 지시로 이전 LAB 디자인 종료 범위는 설명/�
 ### 2026-12-08 경계선 보강 QA
 
 소스fe1f22f4,테스트정합1094cd0b. 양OS별도QA1.0.8(90) build/installPASS, Android실행·표면확인, iPhone잠금으로launch검수NOT_TESTED. 전체2799PASS/9SKIP·AnalyzePASS. [가독성수정](student-activation-ui-20261130.md#2026-12-08-owner-실기기-피드백-경계선-보강). StoreHOLD·기존APP89보존.
+
+
+## 2026-12-08 APP90 독립 리뷰 반영 및 PHASE3 QA 후보
+
+Source `22e67a62`, version1.0.8/build90. Android debug APK/iOS development-signed release QA 앱 **BUILT**, 상품 bundle과 분리된 `com.legendstudy.app.app90qa`/LS APP90 QA. 최종QA Dart 소스 일치 및 iOS codesign deep/strict PASS. [해시 영수증](assets/student-activation-20261130/app90-review-phase3-20261208/receipt.json). 로컬 `/private/tmp/app90-review-phase3-artifacts/final/{app90.apk,LSAPP90QA.app}`. 기존APP89/앞선QA산출물보존; UPLOADED/SUBMITTED/APPROVED/RELEASED 아님.
+
+전체Flutter2816PASS/9SKIP·AnalyzePASS. 리뷰R1–R3/긴필터 보완 및 PHASE3 홈·자료·학습/통계·MY 실제Flutter전후/작은화면/200% 검증. [개별화면·발견사항·보존범위](student-activation-ui-20261130.md#2026-12-08-claude-독립-리뷰-반영-및-phase-3).
+
+신규소스 기기설치/실기기/OS스크린리더/운영앱업데이트 **NOT_TESTED**. 설치직전기기연결해제, Owner ‘지금 연결 어려움’ 확인. 이전기기PASS와구분. 최신빌드재연결검수→PHASE3방향확인→PHASE4→최종전체변경Claude2차독립리뷰가남았다. 배지추가설치·실지급·live승인경계, E18별도보완, 삭제ACK24h관측후속유지. UI작업으로DB/운영배포/지급/Store변경0. 스토어제출HOLD.
