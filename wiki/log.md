@@ -6279,3 +6279,7 @@ Claude리뷰종료/P2철회Owner수용. DBdecimalON·QAON/Store설정미확정 �
 
 ### 2026-12-08 review 최종 검수 진행
 Owner배지2개/홈정렬PASS,운영알림read저장·축하ACK미확인으로독립성확인. 기기확인/재실행결과대기,임의ACK0. H/cron/자동알림OFF·queue미처리0. [자동활성화최종범위·중단절차](study-badge-system-v1-design.md#2026-12-08-review-최종-실계정-검수-및-자동-활성화-승인-범위). Store0.
+
+
+### 2026-12-08 자동 지급 활성화 승인·사전검사 일시중단
+Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불일치발견,원인확인전변경보류·재승인불필요. 기존82지급/기간48/모든자동OFF보존. [근거](study-badge-system-v1-design.md#2026-12-08-자동-활성화-승인-및-사전검사-불일치).
