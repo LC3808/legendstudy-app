@@ -14,6 +14,7 @@ class LabEntryCard extends StatelessWidget {
     required this.note,
     required this.route,
     this.status,
+    this.accent = const Color(0xFF4338CA),
   });
   final IconData icon;
   final String title;
@@ -21,6 +22,7 @@ class LabEntryCard extends StatelessWidget {
   final String note;
   final String route;
   final Widget? status;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) => LsCard(
@@ -29,8 +31,15 @@ class LabEntryCard extends StatelessWidget {
       minVerticalPadding: 0,
       title: Row(
         children: [
-          Icon(icon, size: 22, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: .08),
+              borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+            ),
+            child: Icon(icon, size: 22, color: accent),
+          ),
+          const SizedBox(width: 12),
           Expanded(child: Text(title, style: AppTokens.cardTitle)),
           if (status != null) ...[status!, const SizedBox(width: 8)],
           const Icon(Icons.chevron_right, size: 20),

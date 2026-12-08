@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -144,6 +145,7 @@ void main() {
           'Home $state ${scale}x study bottom: ${tester.getBottomLeft(find.text("오늘 공부 기록이 아직 없어요.")).dy}',
         );
         // Multi D-Day UX: 설정 opens the manage sheet; add an event via the form.
+        await tester.ensureVisible(find.widgetWithText(TextButton, '설정'));
         await tester.tap(find.widgetWithText(TextButton, '설정'));
         await tester.pumpAndSettle();
         expect(find.text('D-Day 관리'), findsOneWidget);

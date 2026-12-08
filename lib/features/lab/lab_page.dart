@@ -66,6 +66,7 @@ class _LabServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LabEntryCard(
     icon: icon,
+    accent: available ? AppTokens.primary : const Color(0xFF0F766E),
     title: title,
     description: subtitle,
     note: note,

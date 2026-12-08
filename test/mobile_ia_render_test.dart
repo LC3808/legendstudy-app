@@ -180,11 +180,13 @@ void main() {
             expect(surface.color, AppTokens.surface);
             expect(
               surface.border,
-              Border.all(
-                color: major
-                    ? AppTokens.majorSurfaceBorder
-                    : AppTokens.cardBorder,
-              ),
+              card.level == LsSurfaceLevel.flat
+                  ? isNull
+                  : Border.all(
+                      color: major
+                          ? AppTokens.majorSurfaceBorder
+                          : AppTokens.cardBorder,
+                    ),
             );
             expect(
               surface.boxShadow,
@@ -203,7 +205,7 @@ void main() {
                   matching: find.byType(LsCard),
                 ),
               );
-              expect(card.level, LsSurfaceLevel.nested);
+              expect(card.level, LsSurfaceLevel.flat);
             }
             expect(find.text('검색·필터'), findsNothing);
             expect(find.text('최신 시험순 · 첨부 종류는 등록 정보 기준'), findsNothing);

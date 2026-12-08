@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/widgets/shell_widgets.dart';
+import '../../../core/theme/app_theme.dart';
 import '../study_providers.dart';
 import '../domain/study_models.dart';
 import 'study_trends.dart';
@@ -112,62 +113,66 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const SectionHeader('공부시간 합계', topPadding: 0),
-                      _TimeRow(
-                        label: '오늘',
-                        value: studyDuration(summary[0]),
-                        accent: const Color(0xFF1D4ED8),
-                        highlighted: period == TrendPeriod.daily,
-                      ),
-                      const Divider(height: 1),
-                      _TimeRow(
-                        label: '이번 주',
-                        value: studyDuration(summary[1]),
-                        accent: const Color(0xFF0F766E),
-                        highlighted: period == TrendPeriod.weekly,
-                      ),
-                      const Divider(height: 1),
-                      _TimeRow(
-                        label: '이번 달',
-                        value: studyDuration(summary[2]),
-                        accent: const Color(0xFF6D28D9),
-                        highlighted: period == TrendPeriod.monthly,
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final stacked =
+                              constraints.maxWidth < 290 ||
+                              MediaQuery.textScalerOf(context).scale(16) > 22;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              for (final entry in [
+                                ('오늘', summary[0], const Color(0xFF1D4ED8)),
+                                ('이번 주', summary[1], const Color(0xFF0F766E)),
+                                ('이번 달', summary[2], const Color(0xFF6D28D9)),
+                              ].indexed)
+                                SizedBox(
+                                  width: entry.$1 == 0 || stacked
+                                      ? constraints.maxWidth
+                                      : (constraints.maxWidth - 12) / 2,
+                                  child: Semantics(
+                                    container: true,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        color: entry.$2.$3.withValues(
+                                          alpha: .06,
+                                        ),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            entry.$2.$1,
+                                            style: AppTokens.secondary,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            studyDuration(entry.$2.$2),
+                                            style:
+                                                (entry.$1 == 0
+                                                        ? AppTokens.hero
+                                                        : AppTokens
+                                                              .sectionTitle)
+                                                    .copyWith(
+                                                      color: entry.$2.$3,
+                                                    ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 8),
                       Text(
                         '현재까지 누적된 공부시간이에요.',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                LsCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SectionHeader('이번 주 살펴보기', topPadding: 0),
-                      _TimeRow(
-                        label: '하루 평균',
-                        value: studyDuration(summary[1] ~/ day.weekday),
-                        detail: '월요일~오늘 기준',
-                      ),
-                      const Divider(height: 1),
-                      _TimeRow(
-                        label: '지난주 전체',
-                        value: studyDuration(summary[3]),
-                        detail: '지난 월요일~일요일',
-                      ),
-                      const Divider(height: 1),
-                      _TimeRow(
-                        label: '지난주 전체 대비',
-                        value:
-                            '${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
-                        detail: '이번 주 현재까지',
-                        accent: const Color(0xFF1D4ED8),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '진행 중인 이번 주와 완료된 지난주를 비교해요.',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -202,6 +207,40 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                 ),
                 const SizedBox(height: 16),
                 LsCard(
+                  level: LsSurfaceLevel.flat,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('이번 주 살펴보기', topPadding: 0),
+                      _TimeRow(
+                        label: '하루 평균',
+                        value: studyDuration(summary[1] ~/ day.weekday),
+                        detail: '월요일~오늘 기준',
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '지난주 전체',
+                        value: studyDuration(summary[3]),
+                        detail: '지난 월요일~일요일',
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '지난주 전체 대비',
+                        value:
+                            '${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
+                        detail: '이번 주 현재까지',
+                        accent: const Color(0xFF1D4ED8),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '진행 중인 이번 주와 완료된 지난주를 비교해요.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                LsCard(
                   child: StudyGoals(
                     study: study,
                     today: summary[0],
@@ -210,6 +249,7 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                 ),
                 const SizedBox(height: 16),
                 LsCard(
+                  level: LsSurfaceLevel.flat,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -240,13 +280,11 @@ class _TimeRow extends StatelessWidget {
     required this.value,
     this.detail,
     this.accent,
-    this.highlighted = false,
   });
   final String label;
   final String value;
   final String? detail;
   final Color? accent;
-  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -256,10 +294,7 @@ class _TimeRow extends StatelessWidget {
       container: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        decoration: BoxDecoration(
-          color: highlighted ? color.withValues(alpha: 0.07) : null,
-          borderRadius: BorderRadius.circular(10),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
         child: LayoutBuilder(
           builder: (context, constraints) {
             final stacked =

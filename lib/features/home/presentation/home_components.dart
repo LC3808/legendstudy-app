@@ -57,7 +57,10 @@ class HomeGreeting extends ConsumerWidget {
             children: [
               Text(
                 'LegendStudy+',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: AppTokens.pageTitle.copyWith(
+                  color: AppTokens.textPrimary,
+                  letterSpacing: -.6,
+                ),
               ),
               actions,
             ],
@@ -65,7 +68,10 @@ class HomeGreeting extends ConsumerWidget {
           const SizedBox(height: 16),
           greeting,
           const SizedBox(height: 6),
-          const Text('오늘의 학습을 차근차근 이어가세요.', style: AppTokens.secondary),
+          const Text(
+            '기출부터 성적 관리까지, 오늘의 학습을 이어가세요.',
+            style: AppTokens.secondary,
+          ),
         ],
       ),
     );

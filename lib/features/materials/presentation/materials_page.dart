@@ -204,6 +204,7 @@ class _MaterialsPageState extends ConsumerState<MaterialsPage> {
         ),
         LsCard(
           key: const Key('materials-search-surface'),
+          level: LsSurfaceLevel.flat,
           padding: const EdgeInsets.all(AppTokens.space12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -424,7 +425,7 @@ class SearchResultTile extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppTokens.space12),
     child: LsCard(
-      level: LsSurfaceLevel.nested,
+      level: LsSurfaceLevel.flat,
       padding: EdgeInsets.zero,
       child: InkWell(
         onTap: () {
@@ -436,6 +437,8 @@ class SearchResultTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const Divider(height: 1),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Container(
