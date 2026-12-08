@@ -28,7 +28,7 @@
 
 **iOS/Android 1.0.6, Build88 RELEASED.** iOS11/18,Android11/17 출시. 출시 소스 `08345b69b1d71c9038be50767bd849a7354d2b8e`. 최종 포함 기능·제외·QA 한계의 단일 참조는 [88 릴리스 기록](pdf-white-screen-hotfix-20261117.md)이다. PDF/학습/기존 학교TOP10/MY 개선을 재개발 대상으로 등록하지 않는다.
 
-**현재 후보 APP90 1.0.8(90)**: 제품 `59aaab2f`, 양OS 정식서명 BUILT/UNRELEASED·업로드/제출0. [산출물·설정·잔여](app-release-89-preparation-20261125.md). 과거 APP89 1.0.7(89)/`76cc4050`은 보존 후보이며 현재 출시 대상이 아니다. [이전 JSON](history/status-checkpoints.md#2026-12-08-app89-구조화-요약-보존).
+**현재 후보 APP90 1.0.8(90)**: 제품 `59aaab2f`, 양OS 정식서명 BUILT/UNRELEASED. Owner직접업로드/제출예정·결과 RELEASE_CONFIRMATION_PENDING. [산출물·설정·잔여](app-release-89-preparation-20261125.md). 과거 APP89 1.0.7(89)/`76cc4050`은 보존 후보이며 현재 출시 대상이 아니다. [이전 JSON](history/status-checkpoints.md#2026-12-08-app89-구조화-요약-보존).
 
 ## 운영 상태와 DB
 
@@ -80,6 +80,7 @@
     "branch": "codex/app90-data-release-20261206",
     "state": "BUILT",
     "release_state": "UNRELEASED",
+    "owner_upload": "RELEASE_CONFIRMATION_PENDING",
     "evidence": "app-release-89-preparation-20261125.md",
     "artifact_version": "1.0.8",
     "artifact_build": 90,
