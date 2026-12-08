@@ -528,3 +528,16 @@ APP88출시소스08345b69의 알림model은badge를unknown/null route로파싱,�
 ### 자동 활성화 준비 및 남은 조건
 
 실제대상계정의조회·읽음·ACK·재실행검증후별도승인. 기존H 03_enable_after_approval.sql 재사용:2분cron,NOLOGIN최소권한,advisory lock중복방지,1tick최대10처리/10알림·45초timeout,개별재시도상한5/지수backoff최대1시간. G notifications_enabled를켜는범위는자동알림승인에명시해야하며H활성화만으로켜지지않음. 기존08_monitor_readonly로queue/failed/outbox/실행오류15분·1시간·24시간점검. 04_disable_preserve로H/cron정지하고G알림OFF;원천/획득/감사보존. 추가인프라0,최대720tick/일이며실제CPU/비용은활성후관측전확정불가. 이번H활성화실행0.
+
+
+## 2026-12-08 review 최종 실계정 검수 및 자동 활성화 승인 범위
+
+Owner:배지2개정상표시/홈아이콘오른쪽정렬PASS. 운영확인:review 묶음1건(배지2개),개인알림read_at저장됨,celebration acknowledged_at NULL. 실제알림읽음이신규축하ACK를소진하지않았음. 묶음의확인버튼→앱완전종료/재실행→배지2개유지/축하재표시없음은Owner검수요청중이며완료로기록하지않음. 앞서운영RPC transaction rollback검증과실기기영구ACK검증을구분.
+
+활성화직전상태20:11KST:awards82/기간48,H실행기false/cron3 inactive/2분주기,알림자동전달false,queue complete30·미처리0/outbox미전달0/executor_runs0. NOLOGIN실행역할tick권한true,authenticated권한false. 기존소급재실행금지.
+
+최종Owner승인범위(아직미실행): (1) 승인정책v1의기존유효학습·검증된논술완료이벤트자동처리, (2) 기존H실행기ON 및cron3의동일2분주기복원, (3) G notifications_enabled=true로신규획득묶음알림자동전달ON. 기존G학생조회/원천queue ON유지. 기존03_enable_after_approval.sql의승인참조만명시하고알림ON을같은승인범위에포함;기존SQL은알림gate를켜지않으므로해당명시UPDATE를별도누락하지않음. 신규정책/소급추가지급/스토어제출승인아님. 실계정ACK/재실행확인후실행한다.
+
+실행전:기존기준/정책/권한/cron명령·주기/대기열재확인→명시승인참조로H및자동알림ON→정상유효이벤트1건관측(검수목적실사용자기록임의생성금지)→15분/1h/24h기존08_monitor_readonly로처리·오류·재시도·중복관측. cap10건/tick·45초timeout·advisory/row lock·평생1회유일키유지,최대5회재시도후원인점검. 기존소급82/기간48보존. 처리없을때audit누적없음;720tick/일상한,추가유료인프라0,실제운영비는관측전확정하지않음.
+
+중단:기존04_disable_preserve.sql로실행종료lock확인후H/cronOFF·tick권한회수,자동알림OFF. G조회/기존학습/배지/원장/알림/감사보존. 재개시05_reapply_off.sql의권한복원계약을점검,실패횟수일괄초기화/강제ACK금지. 알림읽음과배지ACK는계속독립이다.
