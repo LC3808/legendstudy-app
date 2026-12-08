@@ -1,3 +1,7 @@
+## 2026-12-08 — 카드 경계와 성적 행 구분 보강
+
+Owner 실기기 피드백에 따라 fe1f22f4로 테두리·구분선·약한 그림자 수정. 전체2799PASS/9SKIP·AnalyzePASS, 양OSQA1.0.8(90) 설치. iPhone잠금으로 수정화면검수NOT_TESTED. 제품계약/운영변경0. [화면·근거](student-activation-ui-20261130.md#2026-12-08-owner-실기기-피드백-경계선-보강).
+
 ## 2026-12-08 — PHASE1/2 양OS QA 및 개별 화면
 
 구현 b0e70b8b 보존, 캡처 테스트 aec7b97c. Android/iPhone1.0.8(90) 별도QA빌드·설치·일반앱복원PASS. 기기fixture 각7PASS, 테스트21PASS·AnalyzePASS. 실계정저장/업데이트 검증과 구분, 디자인승인/PHASE3/Store HOLD. [개별14장](student-activation-ui-20261130.md#2026-12-08-phase-1-2-양os-실기기-디자인-검수).

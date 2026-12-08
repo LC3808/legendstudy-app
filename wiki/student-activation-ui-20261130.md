@@ -777,3 +777,13 @@ Owner는 PHASE1/2 최종 디자인 승인을 보류하고 양OS QA 설치와 개
 - iOS 테스트 종료 후 driver의 stop 경고는 정상 QA 앱 재설치/launch 성공으로 정리했다. 테스트 완료와 최종 앱 실행을 각각 확인.
 - 기존 테스트 callback 변경 후21PASS, Analyze PASS. 기존 전체2799PASS/9SKIP는 앞 단계 결과로 보존하며 이번에 전체 suite를 재실행했다고 주장하지 않는다.
 - 이번 기기 렌더는 디자인 검수 자료다. Owner 최종 디자인 확인 후 PHASE3 확대. 현재 신규 배지 지급/활성화·DB변경·운영배포·스토어제출0.
+
+## 2026-12-08 Owner 실기기 피드백 경계선 보강
+
+Owner IMG1407–1410의 테두리/항목 구분 불명확 제보에 따라 구현 `fe1f22f4`로 표시만 수정했다. 기존 배치·설명·크기·채점·저장·배지·DB 계약 보존. border #A6B4C7, divider #B8C4D3/1dp, 기본Card 외곽1.25dp/elevation1.5, 주요 카드/결과배너 약한 그림자. 성적 같은시험 내부의 응시 행 사이 구분선을 추가했다. 필터·설정·미응답 버튼은 공통 테두리 토큰을 재사용한다. PHASE3 확대나 신규 디자인 탐색 아님.
+
+[성적 목록](assets/student-activation-20261130/app90-boundaries-20261208/scores.png) · [시험 설정](assets/student-activation-20261130/app90-boundaries-20261208/setup.png) · [결과 배너](assets/student-activation-20261130/app90-boundaries-20261208/result.png) · [LAB](assets/student-activation-20261130/app90-boundaries-20261208/lab.png). 실제 Flutter 합성 검수이며 운영 성적 데이터가 아니다.
+
+검증: 성적16PASS, 화면21+공통표면3=24PASS, AnalyzePASS. 전체 재실행2799PASS/9SKIP. 최초 전체에서 이전 UI의 일본어·common 문자열을 기대하던4건 실패를 확인, 내부문자열을 숨기는 기존 실제 계약에 맞춰 테스트만1094cd0b로 수정했다(해당34PASS 후 전체PASS). 기능 테스트 삭제/완화 없음.
+
+양OS 별도QA1.0.8(90) build/install PASS. Android 일반QA실행·표면 경계 확인. iPhone 설치는PASS이나 잠금으로 원격launch 거절되어 이 수정본의 실제 화면 확인은 NOT_TESTED. 이전7화면 기기fixturePASS를 이번 수정본에 확대하지 않는다. 운영앱/APP89/DB/지급/배포/스토어 변경0. Owner 디자인 검수와 PHASE3/Store HOLD 유지.
