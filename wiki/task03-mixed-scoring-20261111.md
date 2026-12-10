@@ -531,3 +531,66 @@ cd /Users/woojinchang/.codex/worktrees/wrong-note-content-20261210/legendstudy-a
 Python pipeline/review **25 PASS**; 폐기 가능한 로컬 PostgreSQL17 **24 assertion PASS**; Flutter 새 모듈 **4 PASS** (320px·200%, 소수 배점, 계정 전환 지연응답, 같은 event 재시도); 해당 모듈/test Analyze PASS. 전체 앱 회귀나 실기기 PASS로 확대하지 않는다. 첫 실행의 구형 Dart3.8 환경 오류는 Flutter3.47 도구로 수정해 검증했다.
 
 다음 순서: (1) 103개 unresolved mapping 근거 보완 및 외국어/음원 자체 확보 (2) 수학 OCR/좌표 및 대표 유형 시각 검수·오류수정 (3) 검수 소요시간/정확도 표본 기록 (4) 승인된 동일 물리 문항/공통 블록 계보와 저장량 산출 (5) 확대 게이트 재판정 (6) 무료 Phase2 host 연결·시험/과목 필터·계정 lifecycle 검증. 권리 검토와 운영 배포/소급/결제는 각각 별도 승인이다.
+
+
+## 2026-12-10 Pilot 품질 검증 및 무료 Phase2 진입 연결
+
+**전체 PARTIAL / 무료 Phase2 격리 구현 IMPLEMENTED·TESTED / 운영 DEPLOYMENT_PENDING.** 공식 main 6c4e95c1을 fetch 재확인했다. 격리 구현 [dd72736c](https://github.com/LC3808/legendstudy-app/commit/dd72736c), 추가 원본 근거 [959b79fa](https://github.com/LC3808/legendstudy-app/commit/959b79fa), branch `codex/wrong-note-phase2-quality`. APP90 59aaab2f, 원본 폴더, 배지/채점 운영, 출시 산출물 변경0. 이 절은 직전 후보의 미완료 진입 경로와 성적 삭제 정책을 갱신하며 과거 기록을 삭제하지 않는다.
+
+### 무료 Phase2 구현·보존 계약
+
+수능 LAB `나의 오답노트`, 실제 채점 결과 `이번 시험 오답 확인`, 성적 기록 상세 `해당 시험 오답 확인`, 학습 탭 `누적 오답 및 복습`을 같은 Native `/wrong-notes` host·repository·화면으로 연결했다. 결과/상세는 attempt 필터, 메인은 시험·과목·응답 오답/미응답 필터를 사용한다. 5개 하단 탭과 기존 디자인을 유지한다. `WRONG_NOTE_ENABLED` 기본 OFF이므로 미설치 RPC를 운영에 노출하지 않는다. 기존 무료 원본 자료 route를 재사용하며 계정 전환·만료 후 늦은 응답과 navigation을 폐기한다.
+
+Owner 최신 요구 **성적 삭제 후 오답 보존**에 맞춰, 마지막 attempt 삭제 시 orphan 복습 삭제라는 이전 후보 정책을 교체했다. 기존 답안을 평소 중복 저장하지 않고 삭제 직전에 오답 근거만 별도 불변 archive에 보존한다. accepted answers 미보존은 NULL 그대로 보존하고 UI에 `정답 근거 미보존`으로 표시한다. 원 점수·등급은 변경하지 않는다. 개별 오답 삭제는 append-only `deleted` event로 목록에서 숨기고, 이후 새 실제 응시에서 다시 틀리면 다시 나타난다. 이는 개인정보 완전 삭제가 아니며 auth 계정 삭제는 archive/review 이력을 cascade 삭제한다. 삭제 진행 계정의 source purge에서는 archive를 새로 생성하지 않는다.
+
+보존 전략 일곱 질문 적용: (1) attempt 제출 시점·복습/삭제 event 기록 시점·revision 분리, (2) immutable 답안 snapshot과 삭제 전 최소 archive로 근거 보존, 없는 답안은 생성하지 않음, (3) 복습·숨김 event append-only/CAS, 원점수 UPDATE 없음, (4) auth.uid owner 및 lifecycle/RLS 유지, (5) Learning 사실이며 입시 Decision/Outcome으로 전용하지 않음, (6) 본인 조회만 허용·계정 삭제 cascade·운영 적용 전 retention/고지 검토, (7) 반복 횟수·현재 복습 상태는 source/event 파생 조회. 과거 제목 snapshot이 없으면 현재 Catalog 제목 fallback이며 과거 명칭까지 복원했다는 뜻은 아니다.
+
+`supabase/candidates/wrong_note_phase2/candidate.sql`은 **폐기 가능한 로컬 DB 후보**다. 3개 조회/상태 RPC 및 source/archive/event 권한을 검증했다. 운영 적용·기존 기록 소급·실기기 서버 E2E는 미실행이다. 후보 SQL 파일 존재를 DB 배포로 해석하지 않는다.
+
+### 실제 Flutter 검수판·테스트
+
+- Flutter **90 PASS**: 오답 모듈·실제 host 진입/attempt 필터·기존 채점/성적 회귀. 10개 화면을 390px 및 320px/200%에서 검증했다. 실제 Flutter native widget renderer이며 실기기 검수는 아니다.
+- 로컬 PostgreSQL17 **48 assertion PASS**: 응답/미응답, all-credit 제외, 복수정답·소수점, 재응시·동일 attempt 파생 중복 방지, review CAS·동일 event 재시도, 복습 이후 다시 오답, 계정 격리/lifecycle, 성적 삭제 archive, 개별 숨김/재응시 재노출, 65개를 50+15 pagination, 원점수 보존.
+- Python **31 PASS**: 기존 테스트 보존, 전각 문항번호, 다단 공통지문, 수식 시작, elective 경계, 마지막 문항 다음 페이지 및 첫 페이지 다음 단 이어짐 회귀 추가.
+- 변경 Dart 7개 대상 **Analyze PASS**, git diff 공백 검사 PASS. 앱 전체 테스트/실기기/운영 원본 링크 E2E는 이번 PASS에 포함하지 않는다.
+- [테스트·이미지 해시 메타데이터](https://github.com/LC3808/legendstudy-app/tree/959b79fa/data/wrong_note_content/20261210-quality). 로컬 검수판 `~/development/legendstudy-content-work/20261210-v3/flutter/review-board.png`; 같은 폴더의 `01-lab-entry.png`~`10-history-entry.png` 개별 이미지. 모든 화면 **합성 데이터** 표시. 원본 PDF/대용량 이미지는 Git 미포함.
+
+### Pilot 시각 발견과 공통 추출 수정
+
+290개 전체의 문제·해설 crop를 v3.2/v3.3 이력에 걸쳐 실제 보았으나, **290개 전체 원본+공통지문+최신 revision 승인 완료가 아니다**. v3.2 280개 crop 검수 기록, v3.3 국어1~10 및 오류 수정9개 재확인19개 기록을 revision별 저장했다. 변경된 좌표에 과거 승인을 자동 이식하지 않았다. 최신 승인 **0**, 공개0. 순수 문항당 검수 시간은 미측정이며 SQLite seconds=0을 0초 검수 실적으로 해석하지 않는다.
+
+실제 발견: 국어 공통지문의 다음 열 시작 누락, 수학 전각8번 heading 미검출/분수·지수 상단 경계, 다른 선택과목 정답표 혼입, 통합사회5·11/통합과학8·17의 다음 단 해설 누락, 한국지리20·지구과학20·통합과학25·일본어30의 마지막 다음 페이지 해설 누락, 수학28 해설 우측 수식 경계. 공통 anchor/열/section/페이지 경계를 수정하고 **Pilot 전체를 재처리**했다. 수정9개를 다시 열어 복원된 내용 확인. 지구과학2·13 그래프 상단은 원본과 대조해 경계 의심을 확인했으나 해설 원본 전체 승인으로 확대하지 않는다.
+
+머리말·꼬리말/과도한 빈 공간 혼입, 모든 공통 블록·선택과목·정답/배점의 최종 원본 대조는 남는다. 과목별 정확도·공통지문 연결 정확도·수정률은 **NOT_VERIFIED**, 영역 연결률을 대신 쓰지 않는다. 기존 국어/수학 과거 일부 승인 기록도 새 revision의 승인 수에 넣지 않는다.
+
+| 최신 layout-v3.3 실측 | 값 |
+| --- | --- |
+| 문제·해설 영역 연결 | 290/290 (100%; 정확도 아님) |
+| 해설 텍스트 정답 MATCH / 명시 배점 MATCH | 186/290 / 149/290 |
+| 자동 좌표 처리 | 22.81초, 약0.079초/문항 |
+| 최초 PNG cache 생성 | 16.96초, 약0.058초/문항 |
+| segment 참조 / 고유 캐시 key | 1,108 / 908 |
+| 공통 segment 참조 / 고유 좌표 후보 | 274 / 74 |
+| 참조별 중복 저장 가정 / 실제 캐시 | 90,653,534 / 67,418,247 bytes |
+| 좌표 캐시 재사용 절감 | 23,235,287 bytes (약25.63%) |
+| 고유 물리 문항 / 검수 승인 공통 블록 병합 | NOT_VERIFIED / 0 |
+
+캐시 절감은 source SHA+정확 좌표+렌더 설정 일치로만 계산했다. 다른 PDF의 문항을 번호/파일명/hash만으로 병합하지 않았다. 19,535행을 실제 고유 문항이라고 보고하지 않는다. 현재 mix 선형 외삽 PNG 약4.54GB, 좌표+렌더 약45분이나 오류/여백 포함 기계 추정이며 PDF/음원/검수/재수정 제외다. 실제 전체 구축 완료 시간·문항당 검수 시간은 미확정. **전체 확대 HOLD**, 최신 원본·공통블록·답/배점 검수 완료 유형부터 단계 확대한다. 권리 확인은 기술 승인과 별도다.
+
+### 잔여 매핑·원본 확보
+
+READY **662/765 (86.54%) 유지**, PARTIAL62/UNMATCHED41. 기존 READY 재조사 없이103개만 원인 분류했다. 중복 사유 포함: 해설 내부 식별/variant63, 문제 내부 식별/variant19, 해설resource binding14, 문제resource binding3, Catalog subject_id NULL27. 후보를 확보했다고 검수 게이트를 완화하거나 운영 Catalog를 수정하지 않았다.
+
+추가로 2024 시행/2025학년도 수능 제2외국어·한문 합본45쪽31,327,456bytes를 [Daum 공개 원본](https://search1.daumcdn.net/search/suneung_2025/2025_8_A_0.pdf)에서 확보했다. 9과목 첫 페이지 내부 제목을 시각 확인했으며 문제+정답표이지 상세 해설이 아니다. 이어 [공개 첨부 페이지](https://dreamtory.tistory.com/245?category=1386530)에서 누락 문제8개와 상세 해설6개(러시아·베트남·스페인·아랍·중국·프랑스)를 확보: **14PDF/83쪽/27,041,572bytes**. 문제8개는 합본의 해당4쪽 전체 렌더 픽셀과 일치, 해설6개는 내부2025학년도/과목/상세해설을 직접 확인. 기존 key/exam_subject/resource ID에 로컬 후보로 연결했지만 subject_id NULL 및 revision 근거가 남아 READY 승격 안 함. 다른 경로의 HTTP403 실패를 성공으로 덮어쓰지 않았다.
+
+직전30개 추가PDF는 보존한다. 이번15개 추가 확보와 합쳐 **45개 다운로드 파일**이며 내용 중복을 제외한 고유 원본 수는 아니다. 새 후보 반영 후765개 key 모두 문제/해설 후보가 있으나 **정밀 확보율100%라는 뜻은 아니다**. 원본 파일 추가 요청은 현재 확정0; 기존 후보 식별/매핑 작업을 Owner 수동 분류로 전가하지 않는다. 잘못된 생활과윤리 Owner 원본 격리 유지.
+
+영어 음원은 여전히 실파일/문항 시간구간 미확보. 기존 Catalog listening_audio41개와 대본10개 metadata를 재사용할 수 있으나 landing URL을 음원 확보로 처리하지 않는다. Pilot 수능 audio/script resource 직접 연결 조회는0행, 2027학년도6·9월 audio는 Box landing만 확인. 읽기 문항은 독립 구축 유지. 제2외국어 수능만/직업탐구 제외 유지.
+
+### 미완료와 다음 승인 경계
+
+1. 최신290문항 전체 원본·공통블록·답/배점 시각 승인과 시간 측정, 잔여 머리말/꼬리말 정돈. 과목별 실제 정확도를 확보하기 전 전체 구축 금지.
+2. 103개 정밀 매핑, Catalog27개 NULL 보정 설계 및 revision 대조. 운영 Catalog 수정은 별도 승인.
+3. 고유 물리 문항/본문·정답 revision 계보와 검수된 블록 중복 제거. 숫자 임의 확정 금지.
+4. 무료 후보의 운영 SQL/RPC 적용, retention/개별 숨김 정책 고지, feature flag 활성화 및 실기기 E2E는 별도 승인. 기존 성적 소급도 별도 승인.
+5. 콘텐츠 권리 확인·프리미엄 공개·결제 활성화는 별도 승인. 이번 작업은 운영 쓰기/소급/결제/출시 파일 변경0.

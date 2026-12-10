@@ -6347,3 +6347,8 @@ current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNR
 ## 2026-12-10 — 콘텐츠 Pilot 고도화·무료 Phase2 격리 후보
 
 격리5a7fd83b: 정밀READY662/765(+160), 추가PDF30/267쪽, Pilot289/290영역연결·승인0·전체확대HOLD. 로컬검수도구/복습RPC후보/Native목록,25Python·24로컬SQL·4Flutter PASS/Analyze PASS. 실제고유문항·정확도·host연결미완료,운영쓰기0·원본/APP90보존. [상세](task03-mixed-scoring-20261111.md#2026-12-10-콘텐츠-pilot-고도화-및-무료-phase2-격리-후보).
+
+
+## 2026-12-10 오답노트 무료 Phase2 진입 및 Pilot 품질 검증
+
+격리 dd72736c/959b79fa: 무료4진입·시험/과목/attempt필터·성적삭제 오답보존·개별숨김·계정guard. 31Python/48SQL/90Flutter·Analyze PASS, 합성 Flutter10화면. Pilot다단/다중페이지 수정290연결,최신승인0·전체확대HOLD. 외국어14PDF+합본추가,READY662유지/103미확정. [범위·실측·미완료](task03-mixed-scoring-20261111.md#2026-12-10-pilot-품질-검증-및-무료-phase2-진입-연결). 운영/원본/APP90변경0.

@@ -6,7 +6,7 @@
 
 ## 2026-12-10 오답노트
 
-[Pilot·무료Phase2 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-10-콘텐츠-pilot-고도화-및-무료-phase2-격리-후보): 정밀READY662/765·추가PDF30·Pilot연결289/290·승인0. 25Python/24SQL/4Flutter PASS. 전체추출·host연결잔여, 운영미적용·APP90보존.
+[Pilot·Phase2 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-10-pilot-품질-검증-및-무료-phase2-진입-연결): READY662/765·연결290/290·승인0. 무료4진입/삭제보존 구현,31Python/48SQL/90Flutter·Analyze PASS. 원본/공통블록 최종검수잔여·운영미적용.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
@@ -113,7 +113,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "오답Pilot/무료Phase2 PARTIAL;READY662/765·운영미적용",
+    "오답Pilot PARTIAL/무료4진입TESTED;READY662/765·운영미적용",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"
