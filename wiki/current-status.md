@@ -4,9 +4,9 @@
 
 [12/8 최종네온](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증): 디자인승인·2842PASS/9SKIP. APP88재설치·세션미복원,admin서버기록존재/ACK저장. [잔여](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분).
 
-## 2026-12-10 오답노트 Phase1
+## 2026-12-10 오답노트
 
-[분석·설계 DONE](task03-mixed-scoring-20261111.md#2026-12-10-오답노트-및-프리미엄-phase-1): 38응시 복원후보·응답오답215/미응답오답246. 신규 구현/소급/구독은 미착수·Owner 결정 후. APP90 제품·운영 보존.
+[원본조사 DONE·Pilot PARTIAL](task03-mixed-scoring-20261111.md#2026-12-10-owner-원본-전수-조사-및-콘텐츠-pilot-1차): PDF1483·대상751단위/765key. 원본READY502·문항승인0. 무료Phase2 독립, 운영/소급/구독 미적용·APP90 보존.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
@@ -113,7 +113,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "오답노트 Phase1 설계DONE;구현/소급/구독 미착수",
+    "오답노트 원본조사DONE/Pilot PARTIAL;운영미적용",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"
