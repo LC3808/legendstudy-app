@@ -1,0 +1,16 @@
+test_aliases (test_pipeline.IdentityTests.test_aliases) ... ok
+test_answer_table_not_explanation (test_pipeline.IdentityTests.test_answer_table_not_explanation) ... ok
+test_csat_academic_year (test_pipeline.IdentityTests.test_csat_academic_year) ... ok
+test_evaluation_academic_year (test_pipeline.IdentityTests.test_evaluation_academic_year) ... ok
+test_filename_is_not_evidence (test_pipeline.IdentityTests.test_filename_is_not_evidence) ... ok
+test_future_year_parameter (test_pipeline.IdentityTests.test_future_year_parameter) ... ok
+test_invalid_pdf (test_pipeline.IdentityTests.test_invalid_pdf) ... ok
+test_national_not_shifted (test_pipeline.IdentityTests.test_national_not_shifted) ... ok
+test_scope (test_pipeline.IdentityTests.test_scope) ... ok
+test_source_unchanged_and_column_boundary (test_pipeline.IdentityTests.test_source_unchanged_and_column_boundary) ... ok
+test_wrong_subject_blocks (test_pipeline.IdentityTests.test_wrong_subject_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK

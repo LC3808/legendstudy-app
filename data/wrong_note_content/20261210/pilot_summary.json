@@ -1,0 +1,1150 @@
+{
+  "seconds": 2.2996589579997817,
+  "reports": [
+    {
+      "subject": "국어",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "5a0fc2dc-8ac1-5b44-a82b-0f00399fff68",
+      "variant": "언어와 매체 · 홀수형",
+      "question_count": 45,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 45,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_국어 문제.pdf",
+          "sha256": "ae52a8714336b3150ec09885915bdc7565e581b28e69281a0f862edb0b705869",
+          "key_id": "5a0fc2dc-8ac1-5b44-a82b-0f00399fff68",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 60,
+          "unique_numbers": 45,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "shared_blocks": [
+            {
+              "start": 1,
+              "end": 3,
+              "page": 0,
+              "col": 0,
+              "y": 229.3730010986328,
+              "text": "[1～3] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 4,
+              "end": 9,
+              "page": 1,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[4～9] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "page": 3,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[10～13] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 14,
+              "end": 17,
+              "page": 4,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[14～17] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 18,
+              "end": 21,
+              "page": 5,
+              "col": 0,
+              "y": 772.2733154296875,
+              "text": "[18～21] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "page": 7,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[22～26] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 27,
+              "end": 30,
+              "page": 9,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[27～30] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 31,
+              "end": 34,
+              "page": 10,
+              "col": 1,
+              "y": 158.5019073486328,
+              "text": "[31～34] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 35,
+              "end": 37,
+              "page": 12,
+              "col": 0,
+              "y": 229.3730010986328,
+              "text": "[35～37] 다음은 학생의 발표이다. 물음에 답하시오."
+            },
+            {
+              "start": 38,
+              "end": 42,
+              "page": 13,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[38～42] (가)는 생태 탐방을 준비하는 학생들의 대화이고, (나)는"
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "page": 14,
+              "col": 1,
+              "y": 633.21533203125,
+              "text": "[43～45] 다음은 작문 상황과 이를 바탕으로 학생이 작성한 초고이다."
+            },
+            {
+              "start": 35,
+              "end": 36,
+              "page": 16,
+              "col": 0,
+              "y": 229.3730010986328,
+              "text": "[35～36] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 40,
+              "end": 43,
+              "page": 17,
+              "col": 1,
+              "y": 158.4994659423828,
+              "text": "[40～43] (가)는 인터넷 방송의 일부이고, (나)는 방송을 시청한"
+            },
+            {
+              "start": 44,
+              "end": 45,
+              "page": 19,
+              "col": 0,
+              "y": 158.5128936767578,
+              "text": "[44～45] (가)는 발표를 준비하는 학생들의 누리 소통망 대화이고,"
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_국어 정답,해설.pdf",
+          "sha256": "97693f9fe4e2dbbbdf7bd7cbf90a243b74e915e40389edfa537b2172cd2eb53c",
+          "key_id": "5a0fc2dc-8ac1-5b44-a82b-0f00399fff68",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 112,
+          "unique_numbers": 45,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "shared_blocks": [
+            {
+              "start": 1,
+              "end": 3,
+              "page": 0,
+              "col": 0,
+              "y": 215.95680236816406,
+              "text": "[1~3] 독서"
+            },
+            {
+              "start": 1,
+              "end": 3,
+              "page": 0,
+              "col": 0,
+              "y": 251.23680114746094,
+              "text": "[1~3] 독서 이론, ‘디지털 문서 읽기와 비판적 읽기’"
+            },
+            {
+              "start": 4,
+              "end": 9,
+              "page": 1,
+              "col": 0,
+              "y": 507.436767578125,
+              "text": "[4~9] 독서"
+            },
+            {
+              "start": 4,
+              "end": 9,
+              "page": 1,
+              "col": 0,
+              "y": 542.5968017578125,
+              "text": "[4~9] 주제 통합, ‘(가) 불교에 대한 정도전과 기화의 주장 / (나) 조선시대 유학자들"
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "page": 5,
+              "col": 0,
+              "y": 172.99679565429688,
+              "text": "[10~13] 독서"
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "page": 5,
+              "col": 0,
+              "y": 208.2768096923828,
+              "text": "[10~13] 과학·기술, ‘가상 메모리’"
+            },
+            {
+              "start": 14,
+              "end": 17,
+              "page": 7,
+              "col": 0,
+              "y": 525.0767822265625,
+              "text": "[14~17] 독서"
+            },
+            {
+              "start": 14,
+              "end": 17,
+              "page": 7,
+              "col": 0,
+              "y": 560.2367553710938,
+              "text": "[14~17] 사회, ‘사실 표현과 의견 표현에 관한 법적 책임’"
+            },
+            {
+              "start": 18,
+              "end": 21,
+              "page": 10,
+              "col": 0,
+              "y": 137.83680725097656,
+              "text": "[18~21] 문학"
+            },
+            {
+              "start": 18,
+              "end": 21,
+              "page": 10,
+              "col": 0,
+              "y": 172.99679565429688,
+              "text": "[18~21] 고전 소설 – 작자 미상, ‘창선감의록’"
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "page": 12,
+              "col": 0,
+              "y": 278.5967712402344,
+              "text": "[22~26] 문학"
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "page": 12,
+              "col": 0,
+              "y": 313.87677001953125,
+              "text": "[22~26] 갈래 복합 - (가) 윤동주, ‘참회록’ / (나) 허만하, ‘횟집 어항 앞에서’ / (다) 김"
+            },
+            {
+              "start": 27,
+              "end": 30,
+              "page": 15,
+              "col": 0,
+              "y": 613.0368041992188,
+              "text": "[27~30] 문학"
+            },
+            {
+              "start": 27,
+              "end": 30,
+              "page": 15,
+              "col": 0,
+              "y": 648.19677734375,
+              "text": "[27~30] 현대 소설 – 김채원, ‘봄의 환’"
+            },
+            {
+              "start": 31,
+              "end": 34,
+              "page": 18,
+              "col": 0,
+              "y": 208.2768096923828,
+              "text": "[31~34] 문학"
+            },
+            {
+              "start": 31,
+              "end": 34,
+              "page": 18,
+              "col": 0,
+              "y": 243.43679809570312,
+              "text": "[31~34] 고전 시가"
+            },
+            {
+              "start": 35,
+              "end": 37,
+              "page": 21,
+              "col": 0,
+              "y": 182.476806640625,
+              "text": "[35~37] 화법"
+            },
+            {
+              "start": 38,
+              "end": 42,
+              "page": 22,
+              "col": 0,
+              "y": 313.87677001953125,
+              "text": "[38~42] 화법과 작문"
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "page": 24,
+              "col": 0,
+              "y": 560.2367553710938,
+              "text": "[43~45] 작문"
+            },
+            {
+              "start": 35,
+              "end": 39,
+              "page": 26,
+              "col": 0,
+              "y": 289.15679931640625,
+              "text": "[35~39] 언어"
+            },
+            {
+              "start": 35,
+              "end": 36,
+              "page": 26,
+              "col": 0,
+              "y": 324.3167724609375,
+              "text": "[35~36] 복수 표준어와 직접 구성 요소 분석"
+            },
+            {
+              "start": 40,
+              "end": 45,
+              "page": 29,
+              "col": 0,
+              "y": 296.2367858886719,
+              "text": "[40~45] 매체"
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "수학",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "1f46111f-cec4-5ec3-9463-16aedefc06c3",
+      "variant": "미적분 · 홀수형",
+      "question_count": 30,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 30,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_수학 문제.pdf",
+          "sha256": "06ac69a1bfd4abc028ff54c3fa549f78d9af5c14723130e597fa1f8bff7c3413",
+          "key_id": "1f46111f-cec4-5ec3-9463-16aedefc06c3",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 46,
+          "unique_numbers": 30,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_수학 정답,해설.pdf",
+          "sha256": "5b1e25a6fec168f396daaccf51899f77f08face1658f94afebd1e0839f1b7cdc",
+          "key_id": "1f46111f-cec4-5ec3-9463-16aedefc06c3",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 57,
+          "unique_numbers": 30,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            6,
+            11,
+            16,
+            20,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "영어",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "214b1645-6633-58cc-8cd9-d0909390d19b",
+      "variant": "공통",
+      "question_count": 45,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 45,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_영어 문제.pdf",
+          "sha256": "809247485e0c419feb26fb8ea064b7c9179192e46a49be7e6ab4651cf0f96a8d",
+          "key_id": "214b1645-6633-58cc-8cd9-d0909390d19b",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 45,
+          "unique_numbers": 45,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [
+            {
+              "start": 16,
+              "end": 17,
+              "page": 1,
+              "col": 0,
+              "y": 756.5465087890625,
+              "text": "[16～17] 다음을 듣고, 물음에 답하시오."
+            },
+            {
+              "start": 31,
+              "end": 34,
+              "page": 4,
+              "col": 1,
+              "y": 161.3464813232422,
+              "text": "[31～34] 다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오."
+            },
+            {
+              "start": 36,
+              "end": 37,
+              "page": 5,
+              "col": 1,
+              "y": 555.1265258789062,
+              "text": "[36～37] 주어진 글 다음에 이어질 글의 순서로 가장 적절한"
+            },
+            {
+              "start": 38,
+              "end": 39,
+              "page": 6,
+              "col": 0,
+              "y": 673.8065185546875,
+              "text": "[38～39] 글의 흐름으로 보아, 주어진 문장이 들어가기에 가장"
+            },
+            {
+              "start": 41,
+              "end": 42,
+              "page": 7,
+              "col": 0,
+              "y": 161.3464813232422,
+              "text": "[41～42] 다음 글을 읽고, 물음에 답하시오."
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "page": 7,
+              "col": 0,
+              "y": 866.4664916992188,
+              "text": "[43～45] 다음 글을 읽고, 물음에 답하시오."
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_영어 정답,해설.pdf",
+          "sha256": "4d93695c5ed26ec636fb78b2f92f102a0074f250305926d6fce7da64c310ed17",
+          "key_id": "214b1645-6633-58cc-8cd9-d0909390d19b",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 50,
+          "unique_numbers": 45,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            11,
+            21,
+            31,
+            41
+          ],
+          "shared_blocks": [
+            {
+              "start": 16,
+              "end": 17,
+              "page": 9,
+              "col": 0,
+              "y": 592.2767944335938,
+              "text": "[16~17]"
+            },
+            {
+              "start": 41,
+              "end": 42,
+              "page": 27,
+              "col": 0,
+              "y": 539.476806640625,
+              "text": "[41~42]"
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "page": 29,
+              "col": 0,
+              "y": 152.23680114746094,
+              "text": "[43~45]"
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "한국사",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "033cd045-f812-5337-a409-12f51c19912e",
+      "variant": "공통",
+      "question_count": 20,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 20,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_한국사 문제.pdf",
+          "sha256": "9da5ad2e65a6b769a32ab7c34538686c2e2f9b1ab4f01a7824db089baaa7e862",
+          "key_id": "033cd045-f812-5337-a409-12f51c19912e",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 20,
+          "unique_numbers": 20,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_한국사 정답,해설.pdf",
+          "sha256": "6d5cbeeea629c5bbbe3f0b97167013e5b7eb0bb9c26f46160e52515e69e2fd23",
+          "key_id": "033cd045-f812-5337-a409-12f51c19912e",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 22,
+          "unique_numbers": 20,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            11
+          ],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "한국지리",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "84105c1e-ab32-5f40-bd91-e2886e661731",
+      "variant": "공통",
+      "question_count": 20,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 20,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_사탐_한국지리_문제.pdf",
+          "sha256": "e25c10f2c27695d99d8319473cf7d71c75792448af4b17659185a856b0fd5bf7",
+          "key_id": "84105c1e-ab32-5f40-bd91-e2886e661731",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 20,
+          "unique_numbers": 20,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_사탐_한국지리 정답,해설.pdf",
+          "sha256": "49998cdfe66b82e9e25b06fc41d774c5337fb54c0b0a41da8779828a7d4ed925",
+          "key_id": "84105c1e-ab32-5f40-bd91-e2886e661731",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 35,
+          "unique_numbers": 20,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            16,
+            20
+          ],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "지구과학1",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "e688a904-ef95-5b8e-989f-6e4b5ea5ef24",
+      "variant": "공통",
+      "question_count": 20,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 20,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_과탐_지구과학1 문제.pdf",
+          "sha256": "6d96ca46e1f98cbe6210c512431a89a23143ad887facc23d07201ecd43b1a977",
+          "key_id": "e688a904-ef95-5b8e-989f-6e4b5ea5ef24",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 20,
+          "unique_numbers": 20,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_과탐_지구과학1 정답,해설.pdf",
+          "sha256": "99007bc973db3af3a960f325c0c7accfc784f5ec961e47467c215d9c286594e5",
+          "key_id": "e688a904-ef95-5b8e-989f-6e4b5ea5ef24",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 40,
+          "unique_numbers": 20,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "통합사회",
+      "exam_id": "80aec787-065b-583a-a8c0-62e9bf84afc5",
+      "key_id": "5ac949eb-995a-59ba-a410-c08a4a491841",
+      "variant": "공통",
+      "question_count": 25,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 25,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "2학년/2026년 10월 고2 모의고사_통합사회 문제.pdf",
+          "sha256": "3b71ac9f3e8cde57012d01c3c67f68a7c684249af989399dfbf1162ed80783ec",
+          "key_id": "5ac949eb-995a-59ba-a410-c08a4a491841",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 32,
+          "unique_numbers": 25,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "shared_blocks": [
+            {
+              "start": 24,
+              "end": 25,
+              "page": 5,
+              "col": 1,
+              "y": 170.29359436035156,
+              "text": "[24 ~ 25] 다음 자료를 보고 물음에 답하시오."
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "2학년/2026년 10월 고2 모의고사_통합사회 정답,해설.pdf",
+          "sha256": "a0e26a11affc879b76295df4bb8305afc542f77554807de05bfed230db8606f6",
+          "key_id": "5ac949eb-995a-59ba-a410-c08a4a491841",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 25,
+          "unique_numbers": 25,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "통합과학",
+      "exam_id": "db699954-c405-5c0e-a0d3-2804b1547c4e",
+      "key_id": "08fc3ff3-15cb-54c6-a3f1-2650be887764",
+      "variant": "공통",
+      "question_count": 25,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 25,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "2학년/2026년 9월 고2_통합과학 문제.pdf",
+          "sha256": "cc4a7f06b2d261ef270ba65f58a2a3b03e5a17859b28193b14eee009f1434cfc",
+          "key_id": "08fc3ff3-15cb-54c6-a3f1-2650be887764",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 25,
+          "unique_numbers": 25,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "2학년/2026년 9월 고2_통합과학 정답,해설.pdf",
+          "sha256": "c528a7ee040f394f967786f2a6f552526bf7d92de0c8ae43533a2c02c59919ff",
+          "key_id": "08fc3ff3-15cb-54c6-a3f1-2650be887764",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 25,
+          "unique_numbers": 25,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "한문",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "27bc2398-49f6-5f36-975a-f593b7b145c8",
+      "variant": "공통",
+      "question_count": 30,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 30,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_제2외국어_한문 문제.pdf",
+          "sha256": "6d871b36775c5fb8adb222f8e67d499a6bce1b288e72a74868a999df5c8b77a0",
+          "key_id": "27bc2398-49f6-5f36-975a-f593b7b145c8",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 30,
+          "unique_numbers": 30,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [
+            {
+              "start": 17,
+              "end": 18,
+              "page": 2,
+              "col": 0,
+              "y": 773.3464965820312,
+              "text": "[17～18] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "page": 2,
+              "col": 1,
+              "y": 424.9864807128906,
+              "text": "[20～21] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "page": 2,
+              "col": 1,
+              "y": 756.4865112304688,
+              "text": "[22～23] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 24,
+              "end": 25,
+              "page": 3,
+              "col": 0,
+              "y": 161.3464813232422,
+              "text": "[24～25] 다음 글을 읽고 물음에 답하시오."
+            },
+            {
+              "start": 26,
+              "end": 27,
+              "page": 3,
+              "col": 0,
+              "y": 570.7265014648438,
+              "text": "[26～27] 다음 시를 읽고 물음에 답하시오."
+            },
+            {
+              "start": 28,
+              "end": 30,
+              "page": 3,
+              "col": 1,
+              "y": 161.3464813232422,
+              "text": "[28～30] 다음 글을 읽고 물음에 답하시오."
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_제2외국어_한문 정답,해설.pdf",
+          "sha256": "4c01253b1a588e9a35b06b8f0c1a529461a7b2953dc70b32c6abf21efd4ac8e6",
+          "key_id": "27bc2398-49f6-5f36-975a-f593b7b145c8",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 60,
+          "unique_numbers": 30,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "shared_blocks": [
+            {
+              "start": 17,
+              "end": 18,
+              "page": 4,
+              "col": 0,
+              "y": 310.01361083984375,
+              "text": "[17~18]"
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "page": 5,
+              "col": 0,
+              "y": 205.13343811035156,
+              "text": "[20~21]"
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "page": 5,
+              "col": 0,
+              "y": 516.7740478515625,
+              "text": "[22~23]"
+            },
+            {
+              "start": 24,
+              "end": 25,
+              "page": 6,
+              "col": 0,
+              "y": 226.2534942626953,
+              "text": "[24~25]"
+            },
+            {
+              "start": 26,
+              "end": 27,
+              "page": 6,
+              "col": 0,
+              "y": 483.2939758300781,
+              "text": "[26~27]"
+            },
+            {
+              "start": 28,
+              "end": 30,
+              "page": 7,
+              "col": 0,
+              "y": 190.37342834472656,
+              "text": "[28~30]"
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "subject": "일본어",
+      "exam_id": "58dc0fa6-7e7c-580b-85dc-1d24c2575fd7",
+      "key_id": "9eb84e93-6d7d-5d86-b7d9-8af43e17c18a",
+      "variant": "공통",
+      "question_count": 30,
+      "status": "CANDIDATE_REVIEW_REQUIRED",
+      "db_rows": 30,
+      "db_numbers_present": true,
+      "files": [
+        {
+          "role": "question",
+          "path": "3학년/2027학년도 수능_제2외국어_일본어 문제.pdf",
+          "sha256": "4f7284cc139e337d9c1cb5c57b37f36e1b3fd463e22d6d0582af5127200ad55e",
+          "key_id": "9eb84e93-6d7d-5d86-b7d9-8af43e17c18a",
+          "answer_key_revision": 1,
+          "source_revision_match": "NOT_TESTED",
+          "anchors": 30,
+          "unique_numbers": 30,
+          "missing_numbers": [],
+          "duplicate_numbers": [],
+          "shared_blocks": [],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        },
+        {
+          "role": "explanation",
+          "path": "3학년/2027학년도 수능_제2외국어_일본어 정답,해설.pdf",
+          "sha256": "6106f573bdf241e36df1bfed0d2b9d56ad5f184f0aaa06f8c8363dae258f1c8f",
+          "key_id": "9eb84e93-6d7d-5d86-b7d9-8af43e17c18a",
+          "answer_key_revision": 1,
+          "source_revision_match": "SOURCE_HASH_MATCH",
+          "anchors": 60,
+          "unique_numbers": 30,
+          "missing_numbers": [],
+          "duplicate_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "shared_blocks": [
+            {
+              "start": 1,
+              "end": 5,
+              "page": 0,
+              "col": 0,
+              "y": 202.25343322753906,
+              "text": "[1~5]"
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "page": 1,
+              "col": 0,
+              "y": 409.73382568359375,
+              "text": "[6~10]"
+            },
+            {
+              "start": 11,
+              "end": 26,
+              "page": 3,
+              "col": 0,
+              "y": 286.25360107421875,
+              "text": "[11~26]"
+            },
+            {
+              "start": 27,
+              "end": 30,
+              "page": 9,
+              "col": 0,
+              "y": 237.41346740722656,
+              "text": "[27~30]"
+            }
+          ],
+          "visual_review": "NOT_REVIEWED",
+          "answer_points_comparison": "NOT_TESTED",
+          "publication_allowed": false
+        }
+      ]
+    }
+  ],
+  "publication_allowed": false,
+  "visual_review": "PARTIAL; no complete item approved"
+}

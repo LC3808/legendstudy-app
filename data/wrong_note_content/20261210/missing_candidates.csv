@@ -1,0 +1,36 @@
+year,exam_month,grade_level,exam_type,exam_id,exam_subject_id,raw_subject_label,paper_variant,missing_question,missing_explanation
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,4f94ce24-f8b8-50f2-9181-56b375a2e373,중국어Ⅰ,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,a00ffb77-cff5-5269-b6bb-db0adfbb0fb6,물리학1,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,6cd34bae-3669-510b-9d13-f65e763d8f6c,화학2,공통,False,True
+2026,7,3,national_mock,574b3a54-a393-5e9e-bbfc-be4024168dbb,8cf6f213-b176-5c95-a07b-1742cf557361,세계지리,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,728ea9ec-6c15-531c-b612-80643b3680de,국어,화법과 작문 · 공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,d6d05134-6354-5c35-9344-623aa1931420,물리학2,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,a53e3bee-1dc4-510a-9808-3ab1e6551a20,한국사,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,aa602bef-cc60-5267-a05b-11847812e8b8,화학1,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,9ed0834f-dd81-59fd-a991-58affff88211,베트남어Ⅰ,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,f3e9b6eb-d7a9-5f4c-ae13-8866ef058980,동아시아사,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,c1164ccc-82c3-5bda-a609-2dba81806248,수학,확률과 통계 · 공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,7a6417d5-03ed-5b0c-ba0c-6b512705e691,지구과학2,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,c1164ccc-82c3-5bda-a609-2dba81806248,수학,기하 · 공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,dcf60bc3-8559-5d8c-886b-4ccf6e84b804,경제,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,728ea9ec-6c15-531c-b612-80643b3680de,국어,언어와 매체 · 공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,6f107709-8522-502b-95fd-2a70f8eccfdb,한국지리,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,13d47d3f-ced9-5160-b98d-533670195e8b,일본어Ⅰ,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,3c7a2f04-80d9-5b5e-9347-0af153449001,정치와법,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,69e0d38c-dc99-50d5-af32-f307ff38c13b,세계사,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,2f24b2da-2bdb-55a1-9a03-d87a3273f38a,스페인어Ⅰ,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,c1164ccc-82c3-5bda-a609-2dba81806248,수학,미적분 · 공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,4f26275d-9239-5366-8eff-de757b76b9b7,세계지리,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,5659b399-9462-5fa0-a2ab-fa37ee3d425f,생명과학1,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,fa2708e2-e412-5298-bf54-1cf1294b642e,지구과학1,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,3c075d58-dc83-5f36-9f06-c7be32349208,한문Ⅰ,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,db3b868a-26fc-528d-8f80-58da9f425ef8,사회문화,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,b63c4950-80d2-5f6f-baca-2529e08d20a6,러시아어Ⅰ,공통,True,True
+2026,10,3,national_mock,cf41be95-46de-598b-8dc1-6f5d014b10b6,ac63682d-d53a-558e-9f5d-c6b02d9c4ab1,생활과윤리,공통,True,False
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,7bc9a3a0-3e12-5878-a92d-40ba7ddcafa9,아랍어Ⅰ,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,a9768b1f-dfc3-5e90-8068-a3d290ff3cfc,영어,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,a4526093-126d-5b8c-9932-3086e2fd5d6c,독일어Ⅰ,공통,True,True
+2025,3,2,national_mock,b7ee50e9-a561-5bca-9f3f-e560f6dd59b3,8c351255-2caf-5e66-ba4d-6aa4f922f1e1,한국사,공통,True,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,bb5b69a5-a9b2-54ce-a626-298f4dc91633,윤리와사상,공통,False,True
+2025,6,3,evaluation_mock,c605afac-0339-53bf-be77-0d39a9188d51,49d2f72b-6ab0-5b17-8753-978201575d53,생명과학2,공통,False,True
+2024,11,3,csat,02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e,218b8856-e68a-5090-904f-e4b7a2f77c9c,프랑스어Ⅰ,공통,True,True
