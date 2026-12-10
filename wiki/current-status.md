@@ -4,6 +4,10 @@
 
 [12/8 최종네온](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증): 디자인승인·2842PASS/9SKIP. APP88재설치·세션미복원,admin서버기록존재/ACK저장. [잔여](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분).
 
+## 2026-12-10 오답노트 Phase1
+
+[분석·설계 DONE](task03-mixed-scoring-20261111.md#2026-12-10-오답노트-및-프리미엄-phase-1): 38응시 복원후보·응답오답215/미응답오답246. 신규 구현/소급/구독은 미착수·Owner 결정 후. APP90 제품·운영 보존.
+
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
 **PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): 30명82개/기간48보존. [22:48 활성화](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화):H·2분cron·G알림ON,24h720회성공·신규0·지급E2E미검증. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신11/ACK11/pending0;15분/1h/24h PASS·23514/ACK실패0. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 앱배포/Store제출0. [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA/정식서명BUILT·시각승인PASS·업데이트잔여·Claude2종료. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
@@ -109,6 +113,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
+    "오답노트 Phase1 설계DONE;구현/소급/구독 미착수",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"

@@ -141,3 +141,197 @@ APP `supportsGradeCutoff`와 시험 조회 하한은2022로 넓혔다. 기존 RP
 5. 합성/검수 TEST 데이터만 연결한 iOS·Android 입력/마감/복구/결과 검수 후 릴리스 판단.
 
 공식 전체 자료 검수와 공개 가능한 데이터 세트가 아직 없어 **확장 완료/RELEASE_READY로 보고하지 않는다.**
+
+## 2026-12-10 오답노트 및 프리미엄 Phase 1
+
+**분석·설계 DONE / 구현·콘텐츠 구축·운영 적용 미착수.** Owner의 12/10 지시로 기존 오답 확장 계약을 구체화했다. 아래 신규 테이블·RPC 명칭은 설계안이며 운영에 존재한다는 뜻이 아니다. APP90 제품 `59aaab2f`와 1.0.8(90) 정식 산출물, 배지 운영은 변경하지 않았다. 원래 이 문서의 11월 미완료 목록은 당시 이력이다. 최신 채점 운영 범위는 [성적 문서](task03-result-ux-20261111.md), 이번 오답 범위는 본 절을 따른다.
+
+### 근거와 검증 범위
+
+- 공식 `origin/main`을 fetch하여 `219f975a`의 AGENTS → index → current-status → decisions → product-scope 및 라우팅 문서를 확인했다. 작업 브랜치 `codex/app90-data-release-20261206`의 HEAD는 `850032e4`였다. 제품 변경 없이 공식 main Wiki에 기록한다.
+- 기존 계약: 본 문서의 오답노트 확장 계약, [성적 저장·재응시](task03-result-ux-20261111.md), [자료 상세/resolver](day-9-c-resource-detail.md), [자료 서비스 최신 복구](materials-final-closeout-2026-09-27.md), [구독과 Credit 분리](roadmap-monetization-and-in-app-learning.md), [개인정보·삭제](account-deletion-privacy.md), [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md).
+- 운영 Supabase `stlhijzpjfgwwdgunlsd`에 2026-12-10 KST 읽기 전용 SELECT: information_schema/제약/RLS/함수 계약, 채점·성적 aggregate, 자료 연결 및 Storage bucket 목록. 사용자 이메일·답안 원문은 문서에 수록하지 않는다. DB 변경·채점 제출·소급 저장·강제 ACK·운영 배포 0건.
+- Flutter: `lib/features/study/scoring/{scoring_repository.dart,scoring_models.dart,scoring_result_view.dart,exact_score.dart,mock_result_history.dart}`, `lib/features/lab/mock_results_panel.dart`, billing의 `credit_product.dart`/`purchase_verification.dart`; 관련 scoring/result migrations를 교차 확인했다.
+- WEB 개발 checkout HEAD `513e641`: `src/lib/my/contract.ts`는 `periodEntitlement:null`, `src/lib/pricing.ts`는 일회성 Credit/구독 아님, `src/lib/payment-runtime.ts`와 `cloudflare/payments.ts`는 주문·검증·정산 계약. Wiki의 운영 WEB source `dd71b63`와 구분한다. 개발 checkout 내용만으로 운영 배포를 추정하지 않았다. 현재 공통 오답/기간 구독 API는 확인되지 않았다.
+- 이번 PASS는 데이터 구조·집계 대조 범위이다. 새 오답 UI, PDF crop 정확도, 부하·기기 성능, 구독 결제 E2E는 **NOT_TESTED**. 기존 전체 회귀/빌드/코드 리뷰를 반복하지 않았다.
+
+### A. 기존 채점·성적 구조와 실제 범위
+
+| 계층 | 기존 권위 데이터와 의미 |
+| --- | --- |
+| 시험 | `exams.content_item_id`가 시험 ID. 시행 연도와 학년도, 학년, 시험일, 교육과정을 구분한다. |
+| 시험·과목 | `exam_subjects.id`는 시험 안 과목, `subject_id`는 공통 과목 분류. 과목명 문자열은 식별키가 아니다. |
+| 정답 버전 | `answer_key_versions.id`, exam_subject, paper_variant, version, scoring_version, 원문/배점 출처·digest·검수 상태. READY published/current 조회와 과거 attempt 참조 버전을 구분한다. |
+| 문항 | `exam_questions` PK `(answer_key_version_id, question_number)`. question_id는 nullable UUID; accepted_answers, all_credit, NUMERIC points. 문항 번호만으로 시험/선택과목을 합치지 않는다. |
+| 응시 | `mock_exam_attempts.id`, user_id, 시험·과목/variant/key/cutoff/scoring version, submitted_at, request_payload, 원점수·만점·정답·미응답·등급. 새 시험 재응시는 새 attempt이다. |
+| 문항 답안 | `mock_exam_answers`의 제출값, 정답/복수정답/all_credit/배점 스냅샷, is_correct, awarded_points, question_id, 선택적인 분류. 결과를 최신 정답으로 덮어쓰지 않는다. |
+| 성적 설명 | `mock_exam_result_snapshots`는 시험명·과목명·연도·학년·grade_kind/basis/revision·attempt_number를 고정하고 UPDATE guard가 있다. metadata_origin으로 제출 당시 캡처와 현재 Registry 소급을 구분한다. |
+| 삭제 | 기존 attempt 소유자 DELETE 정책과 답안/결과 FK cascade가 존재한다. DB 허용과 현재 앱의 삭제 메뉴 제공 여부는 별개이다. 새로운 삭제 동작은 Owner 결정 후 명시적 RPC로 계약화한다. |
+
+회원 채점은 `submit_mock_attempt` → `fetch_own_mock_attempt`, 성적 목록은 `list_own_mock_results`/`own_mock_result_filters`를 재사용한다. 동일 attempt/동일 payload 재요청은 기존 결과를 반환하고 다른 payload는 충돌이다. Guest 채점은 로컬 계산이며 서버 저장 attempt로 간주하지 않는다. NUMERIC/ExactScore 규칙과 복수정답·전원정답을 그대로 따른다.
+
+운영 재대조 결과:
+
+- **45시험·932 canonical 선택 단위**: 기존 `data/mock_expansion/app90_release_20261206/scoring_live_summary/coverage.json`의 932행을 각각 운영 key 배열에 대조하여 READY current published 키가 없는 단위 **0**.
+- 해당 배열의 고유 key는 **946**개, 문항은 **24,050행**. 선택 단위 932와 variant/key 행 946은 분모가 다르다. 946을 추가 시험으로 세지 않는다.
+- 동일 canonical 단위별 current published A 정책/ C 정책 또는 current reference binding을 대조: **A181 + C733 = 914**, A/C 근거 없음 **18**. 기존 `decimal_qa/all932_readonly_classification.json`과 일치. 이번 검사는 정책 존재·연결 집계이며 모든 점수 경계 재채점이 아니다. E18을 임의 등급 생성하지 않는다.
+- 전 기간 current published READY key는 1,183개(2021~2023 등 포함)로 최신 3개년 범위와 구분한다. legacy availability view의 grade_status만 보고 실제 등급 정책이 없다고 판정하지 않는다.
+
+### B. 오답 재사용 범위와 보존 검토
+
+[상위 전략](longitudinal-learning-admissions-data-strategy.md)의 7개 질문에 대한 이번 설계 답변:
+
+1. 원 응시 submitted_at(학습 발생), 새 occurrence recorded_at(연동), review occurred_at/received_at, 정정 corrected_at을 각각 보존한다. 소급 시각을 과거 응시 시각으로 위조하지 않는다.
+2. attempt와 정답/배점/등급 근거 스냅샷으로 당시 결과를 재현한다. 새 정답 정정은 별도 revision/설명이며 원 시험 점수를 수정하지 않는다.
+3. 반복 오답·복습·재풀이를 append-only 사건으로 남기고 현재 복습 상태는 projection으로 둔다. 마지막 상태 UPDATE만으로 과거를 잃지 않는다.
+4. 사용자 키는 기존 `auth.users.id`; 이메일/표시명이나 Credit account ID로 새 학생 ID를 만들지 않는다.
+5. Learning: 응시/오답/복습, Decision: 학생의 복습 선택, Outcome: 실제 재풀이 결과를 분리한다. 추천 모델 판단은 파생 분석이며 합격·성취 사실로 바꾸지 않는다.
+6. 개인 학습 목적의 owner-only 접근. 학생 간 공유/학교·B2B export는 범위 밖. 최소 보존·계정 삭제를 기존 정책과 연동하고 결제 법정 보존과 학습 원문을 분리한다. 로그에 답안/토큰을 남기지 않는다.
+7. unit/domain/item_type, 취약 유형, 숙련도 등 추정치는 분류 버전·근거·신뢰도를 분리한다. 현재 24,050문항의 해당 분류가 모두 NULL인 상태에서 유형을 추측해 채우지 않는다.
+
+`is_correct=false`를 잘못 푼 결과의 권위로 삼되, **응답 오답과 미응답은 별도 표시/집계**한다. `submitted_answer IS NULL`만으로 오답을 판정하면 all_credit 문항을 오분류한다. 정정으로 정답이 달라진 경우 당시 채점 결과와 현재 정정 안내를 나란히 제공하는 설계이며 자동 재채점은 범위 밖이다.
+
+### C. 기존 성적 소급 가능성 — 실제 저장은 하지 않음
+
+2026-12-10 읽기 결과, 회원 **7명/38attempt/1,130답안행**. 응시 기간은 2026-11-11 13:38:33~12-07 23:32:33 KST이다.
+
+| 검증 | 결과 / 제한 |
+| --- | --- |
+| 답안 수 = question_count, 정답·배점·판정 스냅샷 존재 | 완전 38 / 불완전 0 |
+| 답안 합계·정답 수·미응답 수와 attempt 집계 비교 | 불일치 0; 참조 key 불일치 0 |
+| 응답한 오답 | 215발생, `(user_id,question_id)`로 211개. 실제 문항 개념 병합 전의 현 ID 기준이다. |
+| 미응답 | 248행 중 all_credit 정답 2행 제외 → 미응답 오답 246발생 |
+| is_correct=false 전체 | 461발생 = 215 + 246. 미응답 포함 여부는 Owner 결정 대상. |
+| question_id NULL / 소수 배점 | 저장 답안 NULL 0 / 소수 배점 48행 |
+| 성적 설명 스냅샷 | submission 8attempt; 나머지 30은 문항 근거가 있으나 과거 설명 메타데이터 스냅샷 없음 |
+
+따라서 **현재 보존된 38attempt는 문항 오답 재구성 후보**, 문항 근거 부족으로 복원 불가능한 저장 attempt는 이번 집계에서 0이다. 이는 삭제된 기록·Guest 로컬 답안·동기화되지 않은 기록까지 복원 가능하다는 뜻이 아니다. 그 범위/건수는 **UNKNOWN/NOT_TESTED**, 0으로 보고하지 않는다. 30건의 시험명·당시 등급 설명은 현재 Registry로 보완할 경우 반드시 `backfill_current_registry` 출처를 표시하고 당시 사실로 확정하지 않는다.
+
+후속 승인 시: 동일 aggregate dry-run → 원천 digest/범위 고정 → 소유자·정답스냅샷 검증 → unique occurrence 기준 멱등 연동 → 숫자/표본 대조. 삭제와 연동이 경합하면 source FK/트랜잭션으로 삭제가 우선하며 삭제된 attempt를 재생성하지 않는다. 소급 연동 자체로 배지/알림/시험점수/학습시간을 새로 발생시키지 않는다. 이번 Phase에서 실행하지 않았다.
+
+### D. 신규 데이터 및 API 설계안
+
+**식별:** 기존 question_id를 우선 재사용하되 현재 DB의 unique 범위는 `(key_version,question_id)`이다. 전역 좌표 충돌은 관측 0이지만 모든 정정 버전에서 같은 물리 문항 ID가 유지됨을 보증하지 않는다. 실제 `tool/build_app90_answer_sql.py`는 `uid(answer_key_version_id + ":q:" + number)`로 ID를 생성하므로 새 정답 버전에서 ID가 달라질 수 있다. 기존 ID를 소급 교체하지 말고 명시적 계보 매핑으로 연결한다. 초기 안전키는 `exam_subject_id + paper_variant + question_number`의 문항 계보와 `answer_key_version_id + question_number`의 불변 출제/채점 revision이다. 원본 PDF SHA256/revision은 별도 콘텐츠 revision으로 연결한다. 새 시험은 같은 번호여도 새 문항; 단순 정답 정정은 검수된 계보 유지, 문제 본문 변경은 새 item revision. 공통 문항을 다른 선택과목 간 합칠 때는 원문 검수 관계가 있어야 한다. 자동 문자열/번호 병합 금지.
+
+| 영역 | 재사용 / 최소 신규 책임 |
+| --- | --- |
+| A 원 시험 | attempts/answers/result snapshots 유지. 별도 시험·성적 복사본 금지. |
+| B 사용자 오답 | `wrong_note_items` 가칭: owner + 검증된 item lineage unique, 현재 복습 상태/revision. 제목/정답/점수/오답 횟수는 원천 JOIN/집계. 필요해진 캐시는 재계산 가능한 projection으로 표시. |
+| C 발생 이력 | `wrong_note_occurrences` 가칭: item + `(attempt_id,question_number)` UNIQUE, FK 원 답안, 연동시각/정책버전. 답안·점수 재복사 대신 기존 불변 스냅샷 참조. 동일 attempt replay는 0추가, 새 attempt의 오답은 1추가. |
+| D 복습/재풀이 | `wrong_note_review_events`와 `wrong_note_retry_attempts` 가칭. 명시적 review/reopen과 실제 재풀이 결과를 구분. retry ID/질문 revision/제출 답/채점 근거/결과/시각 보존, idempotency unique. 원 시험 submit RPC를 호출하지 않음. |
+| E 콘텐츠 | `question_content_revisions`, `question_content_regions`, `question_shared_blocks` 가칭. 원 resources ID + 파일hash/page/rect/role/order/검수/권리 근거. 공통 지문·도표는 여러 문항에서 참조하고 중복 파일로 만들지 않음. |
+
+무료 오답 조회는 기존 답안에서 파생할 수 있다. 초기에는 owner/attempt 인덱스 기반 JOIN이 우선이며 전체 답안의 두 번째 저장소를 만들지 않는다. C를 물리 저장할지 view로 둘지는 격리 DB explain/성능 결과로 확정한다. B는 상태가 있는 경우만 생성할 수 있다. 문항 계보가 미검수라면 version별로 분리하여 잘못 합치는 것보다 정확성을 우선한다.
+
+후속 RPC 계약(가칭):
+
+- `list_own_wrong_notes(filters,cursor,limit)` / `get_own_wrong_note(item_id)`: auth.uid 강제, 시험/과목/응답오답/미응답/복습상태, 안정 cursor 및 상한. 원답·정답·정확한 배점·원문 연결은 무료.
+- `set_wrong_note_review_state(item_id,event_id,expected_revision,state)`: 무료, optimistic conflict 반환. 다른 기기 갱신으로 조용히 이력을 덮어쓰지 않음.
+- `get_question_learning_package(item_revision)`: 서버 인증+구독+권리+검수 published 여부 확인 후 해당 문제/공통지문/해설 manifest와 짧은 유효기간의 접근권 반환. 미구축은 CONTENT_NOT_READY, 구독없음은 ENTITLEMENT_REQUIRED, 조회실패는 빈 오답으로 위장하지 않음.
+- `submit_wrong_note_retry(retry_id,item_revision,answer)`: premium 권한 서버 확인, 검증된 정답 버전으로 서버 채점. 반복 wrong 시험횟수와 retry 오답횟수 분리. 원 grade/score 및 study session을 수정하지 않음.
+- 서버 연동은 기존 성공 attempt만 읽는다. 향후 트리거/queue가 필요해도 원 채점 성공을 오답 처리 실패로 취소하지 않는 outbox+재시도 설계를 격리 검증 후 별도 승인한다. 현재 배지 queue를 재활용하여 지급 의미를 바꾸지 않는다.
+
+모든 개인 테이블 RLS owner-only, 클라이언트 INSERT로 is_correct/owner/entitlement 조작 불가. security definer 사용 시 고정 search_path·명시 auth·최소 EXECUTE, public/anon 차단. 범용 service-role 응답으로 다른 사용자 데이터가 섞이지 않도록 한다. 복습 상태 revision·occurrence unique·retry unique와 계정 전환 캐시 폐기까지 검증한다.
+
+성적 삭제 제안: 해당 attempt occurrence 삭제, 다른 attempt 발생은 보존, 마지막 발생이 사라지면 문항 및 종속 복습/재풀이 삭제를 기본값으로 Owner에게 제안한다. 독립 재풀이 보존을 원한다면 별도 동의·원천 모델이 필요하다. 구독 만료는 삭제 사유가 아니다. 계정 삭제는 기존 삭제 계약에 신규 관계를 포함한다.
+
+### E. 문제·해설 구축과 제공 방식
+
+현 resources는 시험/시험과목에 파일·landing link를 연결한다. 문제 페이지·문항 영역·공통지문·해설 좌표는 없다. 기존 `resource_id`와 resolver를 유지하며 만료 URL을 영구 키로 쓰지 않는다. Supabase에는 profile-avatars/math-private/essay-material-originals/notice-media bucket이 있고 **수능 문항 이미지 전용 저장소는 확인되지 않았다**. 기존 논술/수학 private 자산을 수능 premium 자산으로 오인하거나 권한을 변경하지 않는다.
+
+946개 key/variant의 과목 ID에 active resources가 연결되어 있는지 검사: 문제 있음944/없음2, explanation 또는 answer_explanation 있음932/없음14. 이것은 **Catalog 관계 검사**이지 PDF 내용·문항별 준비율이 아니다. 해당 시험 전체에는 해설 링크가 있더라도 정확한 과목/선택과목 연결은 별도 검수한다. 누락군에는 탐구·국어/수학 선택과목·영어가 있어 일괄 통합 해설 대체를 금지한다. `answer`만 있는 정답표를 상세 해설로 표시하지 않는다.
+
+[1712](https://legendstudy.com/1712)와 [1707](https://legendstudy.com/1707)의 영어 별도 문제·정답해설·듣기 링크를 재확인했다. 1707의 웹 추출 결과는 듣기/해설 링크가 동일하게 표시되어 원문 HTML·실제 반환파일 검증이 필요하다. 링크 라벨만 신뢰하거나 이전 복구 자료를 다시 덮어쓰지 않는다. 기존 영어 독립 자료 복구 계약을 보존한다.
+
+| 방식 | 정확성·가독성 | 저장/전송·속도 | 구축/유지 비용 |
+| --- | --- | --- | --- |
+| A PDF + 영역좌표 | 벡터 확대 유리; 회전/CropBox/다단·다중페이지·공통지문을 정확히 다뤄야 함 | 원본 1회 캐시 후 유리; 첫 PDF 전체 전송/모바일 렌더 비용 큼 | 좌표 검수 필요, 원본 교체 시 hash 불일치로 즉시 차단/재검수 |
+| B 문항별 이미지 | 검수된 고해상도에서 안정, 저해상도 수식·그래프 확대 한계 | 작은 최초 요청, 반복/공통지문/해상도별 중복 저장 증가 | 모든 crop 생성·검수·재생성 비용, 원본 추적 없으면 정정에 취약 |
+| C 원본 + 좌표 + 이미지 캐시 | 좌표/원본이 권위, 모바일은 검수 이미지, 확대는 고해상도/원본 연결 | 최초 체감 속도와 캐시 재사용 균형, 저장·캐시 운영 필요 | 파이프라인 초기 비용 높지만 hash/revision 기반 무효화·재생성이 가능 |
+
+**C 권고(아직 구현 승인 아님).** 원본으로 재현 가능한 정규화 좌표를 저장하고 원본파일 hash + page geometry + 영역/출력규격/renderer version으로 cache key를 만든다. 좌표는 페이지 회전 적용 후 명시된 CropBox 기준 [0,1], 다중영역 배열과 reading_order를 사용한다. page_index는 0-based와 학생용 인쇄 쪽수를 별도 보관한다. 캐시 변경은 원 채점 revision 변경이 아니다.
+
+구축 순서: exact 시험/과목/variant 원본 확보 → 파일 hash/페이지 수/권리 기록 → 문제 번호와 공통 블록 후보 추출 → 해설 번호·정답 대조 → 각 문항과 필요한 모든 블록 원본 시각 검수 → draft/reviewed/published 승격 → 오류 신고 시 해당 mapping만 비공개. OCR/자동 분할은 후보 작성 보조이며 자동 공개 근거가 아니다. 실패/미구축 시 무료 원본 시험지 링크와 오답 목록을 유지한다. 실시간 AI 해설 생성 없음.
+
+### F. 과목별 예외와 품질 게이트
+
+| 과목/구조 | 필수 처리 |
+| --- | --- |
+| 국어 | 지문 하나에 여러 번호, 보기·각주·문학 작품·다중 페이지를 shared block으로 순서 보존. 화작/언매 공통부와 선택부 구분. |
+| 수학 | 수식/그래프/축/범례/조건·선택지 잘림 방지, 단답 0 포함, 소수 배점은 정확 수치. 공통/확통/미적/기하 혼합 파일은 문항 범위 검수. |
+| 영어 | 장문/순서/삽입 등 공통 지문 연계. 듣기는 음원 resource ID·원본hash·검수된 start/end를 별도 관리; mp3 landing URL은 재생 URL 아님. 음원 분할/재제공 권리와 segment 정확성 미확보 시 전체 기존 음원만 연결. |
+| 탐구/통합사회·과학 | 자료 (가)(나), 표·지도·컬러 범례·단위와 문제 조건 함께 제공. 과목·교육과정·연도별 번호 충돌 금지. |
+| 공통 | 홀짝형/선택과목/정정본 확인, 정답표≠해설, 이미지 스캔PDF/페이지 회전/비표준 폰트/두단 편집/해설 여러쪽 허용. |
+
+premium 공개 단위마다 문제번호·원정답·배점·공통지문·해설번호·페이지/좌표·원본hash·권리 검수 100%를 요구한다. 전체 24,050행의 crop 시각 검수나 음원 segment 검수는 이번에 수행하지 않았으며 **NOT_TESTED**이다. 초기 구축은 과목별 대표 사례 pilot 후 범위를 승인받는다.
+
+자료 출처 공개는 복제·가공·유료 재제공 권한의 증거가 아니다. 시행기관/저작권자, 원문 URL, 이용조건 원문·확인일, 상업 이용/추출/재배포/음원 허용 범위, 승인 문서, 철회/만료를 resource revision별 기록한다. 현재 본 분석으로 premium 전용 재호스팅/유료 제공 허가를 확인하지 못했다: **RIGHTS_NOT_VERIFIED**. [한국저작권보호원 안내](https://www.kcopa.or.kr/lay1/bbs/S1T233C496/A/88/view.do?article_seq=7495)는 시험 후 온라인 이용이 시험 목적 예외와 동일하지 않음을 다룬다. 출시 전 권리 확인 필요; 기존 무료 원본 접근은 제한하지 않는다.
+
+### G. Storage·운영 비용 — 견적 아닌 용량 모델
+
+현재 resources의 file_size가 대부분 NULL이고 전량 PDF를 수집하지 않았으므로 실제 전체 원본 용량/월 청구액은 **NOT_TESTED**다. 아래는 24,050개 문항행을 중복 제거하지 않은 보수적 산정 기준이며 완성 콘텐츠 수가 아니다.
+
+- 이미지 문제+해설 평균 합 0.6MB 가정 → 14.43GB. 두 출력 해상도를 같은 용량으로 가정하면 28.86GB. 공통 지문 별도 용량·새 revision·원본·복제본은 추가, shared block 중복 제거는 절감 요인이다.
+- 원본 946세트 × 문제+해설 합 평균5MB 가정 → 4.73GB. 혼합 방식 1출력본 합 약19.16GB(실측 아님).
+- 월1,000명 × 200문항열람 × 평균0.6MB = 120GB egress. 10,000명이면 1,200GB. 캐시 hit가 원본 재생성을 줄여도 사용자 전송량 자체는 사라지지 않는다. 전체 PDF5MB를 매회 받으면 같은 20만회에 1,000GB이므로 세션별 PDF 캐시가 중요하다.
+- 12/10 조회 [Storage 가격](https://supabase.com/docs/guides/storage/pricing): Pro 포함100GB 초과분 $0.0213/GB·월. [Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress): 초과 uncached $0.09/GB, cached $0.03/GB, 각 포함량 별도. 포함량을 이미 다른 기능이 소진했다고 가정한 120GB 전송의 한계비용은 전부 cached $3.60~전부 uncached $10.80. 실제 청구는 각 잔여 quota 차감 후 계산한다.
+- Storage 한계비용 식: `max(0, 전체프로젝트사용량-포함량) × 단가`; 전송은 cached/uncached 각각 계산. 기존 요금제·잔여 quota·DB/Edge/원본 호스팅·백업·결제수수료·세금·환율·인건비를 위 숫자에 포함하지 않았다.
+- 구축 검수는 1문항당 t분이면 `24,050×t/60`시간. 3분 가정만으로도 1,202.5시간이며 실제 복잡도/재검수/공통지문 중복 절감에 따라 달라진다. 따라서 전체 즉시 구축 대신 과목별 pilot에서 실제 평균 bytes·검수시간·캐시비율·p95로 예산을 확정한다.
+- 운영 지표: mapping 실패율/원본hash 변경, cache hit, p95·bytes/열람, 권한 거절·만료 URL, 원천 대비 occurrence 지연·중복, 삭제 누락. 사용자 답안 내용은 지표 로그에서 제외한다.
+
+### H. 구독 권한과 UI 계약
+
+기존 논술 Credit의 consumable 상품(1/3/5/10), 서버 purchase verification 및 환불 흐름은 횟수형이다. 기존 ledger/잔액을 기간 구독으로 바꾸거나 새 논술 wallet을 만들지 않는다. WEB 기간권 반환은 현재 null이며 Apple/Google/Toss의 구독 lifecycle 통합은 신규 범위이다.
+
+설계: `subscription_provider_events`(provider/environment/event ID unique, 수신/발생시각·검증·처리 이력) → `subscriptions`(provider 원거래·계정 귀속·기간·취소/환불) → 재계산 가능한 `user_entitlements`(capability, starts_at, expires_at, revoked_at, source/revision). product/가격/주기 미정; capability 예시는 `wrong_note_integrated_content`, `wrong_note_retry`이다. 클라이언트가 만료일이나 구매 성공 flag를 기록해 권한을 얻을 수 없다.
+
+Apple/Google 서버 검증·알림, WEB 검증된 결제 계약을 같은 auth user에 귀속한다. store 거래의 중복·다른 계정 재귀속·순서가 뒤집힌 webhook·중복 수신·재시도·환불/취소·만료/복구·sandbox/production 혼입을 막는다. 취소 예약은 유효기간까지, revoke/환불은 provider 사실과 승인 정책에 따라 반영한다. billing retry/grace의 추가 사용기간은 Owner 결정 전 임의 제공하지 않는다. 조회 장애를 권한 있음으로 처리하지 않고 기존 무료 기록은 계속 읽을 수 있게 한다.
+
+premium manifest 및 이미지/API 모두 서버에서 권한 검증한다. private asset의 임의 전체 bucket 접근은 금지, 짧은 URL 수명과 계정별 로컬 캐시 분리/로그아웃 삭제. 다운로드된 화면의 완전 회수나 screenshot 방지를 보장하지 않는다. 초기 오프라인 premium은 제안 범위에서 제외하며 별도 만료 lease 정책 없이는 영구 캐시 접근을 허용하지 않는다. 무료 원본 공개 링크에 구독 장벽을 추가하지 않는다.
+
+[Apple 지침](https://developer.apple.com/app-store/review/guidelines/)과 [Google Play 결제 정책](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en)의 디지털 콘텐츠/구독 및 플랫폼 간 접근 조건을 출시 시 다시 확인한다. WEB 구매 권한 동기화 가능성과 모바일 내 외부 결제 유도 허용은 별개다. 이번에는 상품 등록·결제 활성화·스토어 제출 없음.
+
+UI는 Light & Refined/Flutter Native/기존5탭 유지. 수능 LAB의 오답노트, 결과의 오답 확인, 성적 상세의 당시 오답, 학습 탭의 복습 진입을 같은 목록/필터로 연결한다. 무료 목록은 시험·과목·문항번호·내답/정답·배점·응답오답/미응답·오답횟수·복습 상태·원문 링크를 충분히 제공한다. premium 화면은 지문→문제→답 제출→해설 순서, 답 보기 전 자동 노출 방지. 구독 유도는 premium 동작 진입 시 한 번 명확히 표시하고 매 목록/행에 반복 팝업을 띄우지 않는다. 구독 만료 후 오답/복습 이력과 무료 원문은 유지한다. 빈 목록·오류·미구축·권한 만료를 구분하고 200% 글자·작은 화면·확대/스크린리더 대안을 후속 검증한다.
+
+### I. 단계별 실행 계획과 완료 조건
+
+1. **Phase1 본 분석 DONE**: 기존 재사용/실제 집계/한계/모델/권리·비용/Owner 결정 기록. 운영 변경 없음.
+2. **Phase2 무료 오답 기반**(별도 구현 승인): 결정 확정 후 격리 DB 모델/RPC/RLS·Flutter 목록/상태·삭제. 원점수/등급 불변, 동일 attempt 재처리0추가, 실제 재응시1추가, 빈칸/all_credit/복수정답/소수/버전정정/계정전환/삭제경합 검증. 소급은 dry-run 숫자 제시 후 별도 실행 승인.
+3. **Phase3 콘텐츠 pilot**: 권리 승인된 과목별 대표 범위, 공유지문/수식/도표/듣기 포함. 좌표/정답·해설 매칭 전량 검수와 실측비용·실기기 확대/성능 확인. 미완성 범위는 준비 상태로 유지.
+4. **Phase4 premium 권한/재풀이**: 구독 상품·만료/환불·계정 귀속 승인 후 sandbox Apple/Google/WEB 검증. 서버 권한, 복원, webhook 순서/중복, 만료 후 기록보존, retry가 원 성적/배지에 영향0 확인. 상품 운영 활성화 별도 승인.
+5. **Phase5 확대/출시**: 검수 완료한 콘텐츠만 확대, 무료 회귀·접근성·호환성·삭제·운영비 관측 및 Owner 승인. APP90 산출물은 보존하고 차기 버전으로 분리. 취약 유형/추천은 분류 체계·근거가 준비된 후 별도 단계.
+
+### J. 실제 구현 전 Owner 결정 필요
+
+| 결정 | 권고안 / 미결 시 제한 |
+| --- | --- |
+| 미응답 포함 | 기본 오답 탭은 응답 오답215, 미응답246은 별도 필터. 모두461을 동일 오답횟수로 섞지 않음. |
+| 반복횟수·복습완료 의미 | 시험 오답 횟수와 premium 재풀이 오답 횟수 분리, 무료 수동 복습완료와 실제 재풀이 정답 이력 구분. 자동 숙련 판정 미도입. |
+| 성적 삭제 시 오답 이력 | 해당 occurrence 삭제·다른 시험 발생 보존, 마지막 source 삭제 시 종속 개인학습 데이터 삭제 권고. 독립 보존을 원하면 별도 계약. |
+| 콘텐츠 pilot/권리 | 과목별 소규모 대표세트 먼저; 이용허락 주체/상업 추출·호스팅·음원 범위 승인 필요. 미확인 자산 premium 공개 금지. |
+| 구독 정책 | 상품/가격/기간은 미정 유지. 계정 귀속/복원, grace·환불·중복구독·오프라인 제공 여부를 sandbox 구현 전 확정. |
+| 과거 연동 범위 | 현재38attempt 후보, 30건 메타데이터 한계 표시 승인. 실제 저장은 별도 승인 후; 삭제/Guest 기록 임의 복원 금지. |
+
+새 구현의 차단 조건은 위 정책 결정과 콘텐츠 권리·정확성이다. APP90 출시 차단 항목으로 새 기능을 역산하지 않는다. 신규 테이블/RPC/상품은 모두 **DESIGN_ONLY**, 콘텐츠 및 구독의 실제 E2E는 **NOT_TESTED**로 유지한다.
+
+#### 읽기 검증 재현 근거
+
+932 단위는 `coverage.json.units[].operational_key_ids`를 펼친 고유946키와 운영 READY/current/published를 JOIN했다. A/C 집계는 단위별 A 정책 우선, 이후 C 정책 또는 current `mock_grade_reference_bindings.reference_ids`가 비어 있지 않은 경우이며, 저장된 914분류와 일치했다. live RPC 정의 MD5: submit `0398ce64ce9b320cf870af751c6873be`, fetch `4b1db3b67740bfc2eb5273b3ad1a4bed`, list `85419362124c6f025ffcccce7e5bf990`, filters `366bc035f76eae3e5b63288ccf215c3d`. authenticated attempt DELETE grant와 owner DELETE 정책 존재도 읽기로 확인했다. hash는 12/10 비교 근거이며 후속 변경을 금지하는 영구 상수가 아니다.
+
+38건 집계 일치 검사는 아래 SELECT이며 재실행 시 신규 응시로 수치가 달라질 수 있다. 과거 결과를 현재 상태로 재사용하지 않는다.
+
+```sql
+select count(*) attempts,
+ count(*) filter (where a.raw_score<>s.total or a.correct_count<>s.correct
+   or a.unanswered_count<>s.blank or a.question_count<>s.n) inconsistent_totals,
+ count(*) filter (where s.mismatched_keys>0) key_mismatch
+from public.mock_exam_attempts a cross join lateral (
+ select count(*) n, sum(awarded_points) total,
+  count(*) filter(where is_correct) correct,
+  count(*) filter(where submitted_answer is null) blank,
+  count(*) filter(where answer_key_version_id<>a.answer_key_version_id) mismatched_keys
+ from public.mock_exam_answers where attempt_id=a.id
+) s;
+```
+
+운영에 완전한 구조가 있다는 사실과 실제 타 계정으로 호출했을 때 접근 차단되는 런타임 E2E는 구분한다. 이번 새 오답 RPC는 미구현이므로 신규 권한 E2E는 수행하지 않았다.
