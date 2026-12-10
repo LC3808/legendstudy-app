@@ -6342,3 +6342,8 @@ current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNR
 ## 2026-12-10 — 오답 콘텐츠 원본 조사 1차
 
 격리9890d47e: PDF1483/1.412GB/8389쪽 구조검사, 손상0·중복사본2·내용불일치1·원본변경0. 제외후45시험751단위765key19535행, 원본READY502/문항승인0. 10과목군20PDF Pilot·11테스트PASS, 공통부/해설/실고유문항검수잔여. source자료와운영읽기만, APP90/DB/공개/결제변경0. [공식 상세](task03-mixed-scoring-20261111.md#2026-12-10-owner-원본-전수-조사-및-콘텐츠-pilot-1차).
+
+
+## 2026-12-10 — 콘텐츠 Pilot 고도화·무료 Phase2 격리 후보
+
+격리5a7fd83b: 정밀READY662/765(+160), 추가PDF30/267쪽, Pilot289/290영역연결·승인0·전체확대HOLD. 로컬검수도구/복습RPC후보/Native목록,25Python·24로컬SQL·4Flutter PASS/Analyze PASS. 실제고유문항·정확도·host연결미완료,운영쓰기0·원본/APP90보존. [상세](task03-mixed-scoring-20261111.md#2026-12-10-콘텐츠-pilot-고도화-및-무료-phase2-격리-후보).

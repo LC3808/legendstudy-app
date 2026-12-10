@@ -471,3 +471,63 @@ Pilot의 해설6개 원천hash 일치는 기존 검수 원천 파일과 동일�
 [11개 테스트](https://github.com/LC3808/legendstudy-app/blob/9890d47e/data/wrong_note_content/20261210/test-results.txt): 학년도/시행연도, 미래2027, 제2외국어/직업 제외, 로마숫자 별칭, 다른 과목/연도 차단, 정답표≠해설, 손상PDF, 원본 hash/mtime 보존 및 crop 열 경계. source 전체 재대조 변화0, 946→765/19,535 집계와 공개 flag 불변 검증 PASS. 기존 Flutter 전체 회귀/APP90 rebuild는 수행하지 않았다.
 
 후속은 원본 공백 확보, 27개 subject_id NULL 및 metadata/resource 다중 후보의 읽기 검수, shared/elective/해설 template 정밀화, 스캔OCR, 전체 답·배점 벡터 비교, 물리 문항 dedup, 문항별 시각 승인이다. 실제 고유 문항 수와 전체 구축 소요일은 아직 **NOT_VERIFIED**이며 억지로 확정하지 않는다. 기술 검수와 자료별 상업적 이용 권리는 별도 게이트다. 운영 DB 변경/소급/콘텐츠 공개/구독 활성화는 여전히 별도 승인이다.
+
+
+## 2026-12-10 콘텐츠 Pilot 고도화 및 무료 Phase2 격리 후보
+
+**PARTIAL.** 공식 main 5a90757a를 재확인하고 격리 9890d47e를 확장했다. 구현·테스트·메타데이터는 [5a7fd83b](https://github.com/LC3808/legendstudy-app/commit/5a7fd83b) (`codex/wrong-note-content-20261210`), 공식 main에는 이 기록만 게시한다. APP90 제품 59aaab2f·출시 파일·배지 운영은 변경하지 않았다. 원본 전수 조사 반복/운영 DB 쓰기/실제 소급 저장/결제/콘텐츠 공개 0.
+
+### 매핑과 추가 원본
+
+- 기존 READY 502 보존. 공개 resource 240개에 대한 제한 조회에서 199개 PDF bytes 확보, 41개는 landing 링크만 확인. 처음 실패한 156 URL은 원 게시글의 동일 첨부 basename 링크를 새로 읽어 해결했다. scoped resource ID + 실제 PDF SHA256 일치로 **141 key** 추가 확인; 새 원본 내부 표기·정확한 resource title scope로 **19 key** 추가 연결.
+- **READY 662/765 (86.54%), PARTIAL 62, UNMATCHED 41**, 제외 181 보존. 미확정 103개 중 27개는 기존 foreign `subject_id=NULL`. 이 작업에서 Catalog 보정이나 DB 변경을 하지 않았다. READY는 원본 매핑 상태이며 answer key revision 일치나 문항별 검수 승인을 뜻하지 않는다.
+- 추가 PDF **30개/267쪽/15,636,608 bytes**를 `~/development/legendstudy-content-work/20261210-v2/acquired/`에 확보했다. 2025 시행 6월 모의평가 상세 해설 21개, 2025년 3월 고2 한국사 문제·해설, 2026년 7월 고3 세계지리 문제·해설, 2024 시행 수능 한문 문제 및 한문·독일어·일본어 해설, 2026년 10월 고3 생활과윤리 문제이다. 같은 원본과 중복일 수 있으며 모두 새 고유 자료라는 뜻은 아니다.
+- 생활과윤리 정상 문제는 EBS 원본 social ZIP의 해당 member를 별도 hash 파일로 읽었다. Owner 제공 잘못된 PDF는 INVALID 격리 그대로 유지했다. 신규 자료 일부는 원본 확보만 되었고 정밀 매핑 게이트를 아직 통과하지 못했다.
+- 출처: [LegendStudy 고2 3월](https://legendstudy.com/1662), [6월 모의평가](https://legendstudy.com/1665), EBS 공개 첨부, [7월 세계지리 원문 연결](https://naltam.com/archive/2026/g3/07/세계지리), [10월 원문 연결](https://naltam.com/archive/2026/g3/10), 동아일보 수능 공개 원본. 출처별 이용권리는 **NOT_VERIFIED**, 유료 재제공 허가로 해석하지 않는다.
+- 남은 자체 확보: 2024 시행 수능 외국어 문제 8과목·해설 6과목, 영어 음원 실파일 및 문항 시간구간. Box landing 링크 발견을 음원 확보로 처리하지 않았다. Owner 수동 분류/파일명 변경은 요구하지 않는다. 아직 자체 확보 불가능으로 확정하지 않았으므로 Owner 추가 요청 목록을 확정하지 않는다.
+
+### Pilot와 정확도 게이트
+
+기존 10과목군·20PDF·290문항 범위만 재처리했다. 텍스트/좌표 우선, 선택과목 구역 구분, 동일 baseline 정답표 제외, 소수 숫자 제외, 다중 페이지/열 segment와 공통 지문 참조, 정답/배점 대조, SHA256·content revision 기반 캐시를 구현했다. 브라우저에서 원본/추출 표시와 NEEDS_FIX 저장을 확인했으며, 국어 1번의 다음 열 머리말 포함 오류를 발견해 공통 header 경계를 수정했다. 마지막 좌표의 전체 시각 재검수는 미완료다.
+
+| 실측 | 결과 / 의미 |
+| --- | --- |
+| 문제·해설 영역 후보 연결 | 289/290 = 99.66%; **정확도가 아님** |
+| 해설 텍스트 정답 대조 MATCH | 180/290; 나머지는 오류/문자 인코딩/근거 미확정 분리 필요 |
+| 명시 배점 대조 MATCH | 149/290; 표시 없는 배점을 임의 2점으로 확정하지 않음 |
+| 자동 좌표 처리 | 9.93초, 이 Pilot/현 로컬 환경 |
+| PNG 생성 | 15.04초, 863파일, 63,614,386 bytes |
+| 공통 segment 참조 | 237참조→동일 source+좌표 후보 65개; 캐시 재사용이며 물리 문항 동일성 승인이 아님 |
+| 시각 정확도·공통 지문/해설 정확도·수정률 | NOT_TESTED; 전체 모집단 비율을 주장하지 않음 |
+| 승인 문항 / 운영 공개 | 0 / 0 |
+
+수학 8번 해설 heading은 텍스트 추출만으로 잡히지 않았다. OCR/시각 좌표 보정, 다중 페이지·선택과목·그래프/범례·공통 블록의 표본 전체 대조가 남는다. **전체 19,535행 추출 확대 HOLD**. 이 수를 실제 고유 문항 수로 보고하지 않는다. 물리 문항/본문 revision/정답 revision 계보와 검수된 공통 블록 병합은 미완료이며 **실제 고유 문항 NOT_VERIFIED**이다.
+
+단순 동일 mix 선형 추정은 전체 PNG 약 **4.29GB** (PDF/음원/중간 파일 제외), 자동 처리 약 **28분**이다. 실제 구축 소요시간 예측이 아니라 현재 290개 표본의 기계 처리 외삽이다. 사람 검수·좌표 수정 시간이 측정되지 않아 전체 완료 일정은 NOT_TESTED. 검수 1~3분/문항을 가정하면 약326~977인시이나 **실측 추정이 아니다**. 검수 전 물리 중복 제거 절감량은 0으로 가정한다. 동일 source·좌표 캐시만 멱등 재사용한다.
+
+### 로컬 검수 도구
+
+격리 checkout의 `tool/wrong_note_content/review.py`와 `review.html`: 시험·과목/문항 선택, 원본 PDF, 문제/공통 지문/해설, DB 정답/배점, normalized 좌표 JSON 편집, 해당 segment 재생성, APPROVED/NEEDS_FIX/HOLD, SQLite append-only 검수 이력·진행률. 원본 SHA 변경 및 좌표 변경 후 승인 재사용 차단, CAS 충돌·event replay 검증. 127.0.0.1 전용·임시 token·Origin 검사. 기술 승인에도 publication_allowed=false를 유지한다. Owner 원본과 검수 state 경로를 분리한다.
+
+로컬 실행 (출력된 token URL을 연다):
+
+```sh
+cd /Users/woojinchang/.codex/worktrees/wrong-note-content-20261210/legendstudy-app
+/private/tmp/ls-content-venv/bin/python tool/wrong_note_content/review.py --manifest /Users/woojinchang/development/legendstudy-content-work/20261210-v2/pilot/review-input.json --state /Users/woojinchang/development/legendstudy-content-work/20261210-v2/review-state --port 8766
+```
+
+현재 venv는 로컬 임시 경로이므로 장기 사용 시 PyMuPDF 설치 환경을 유지해야 한다. 자동 pipeline은 `refine.py`, `refresh_resources.py`, `refine_mapping.py`, `map_acquired.py`, `measure_pilot.py`로 분리했다. 2027 입력에서도 catalog/manifest가 바뀌면 재사용 가능하나 모든 신규 판형 자동 지원을 보증하지 않는다. 이번 공개 원본 탐색 목록은 시험별 adapter이며 추출 공통 로직과 분리한다.
+
+### 무료 오답노트 Phase2 — 콘텐츠와 독립, 운영 미적용
+
+`lib/features/wrong_notes/wrong_notes.dart`에 Native 목록·응답 오답/미응답/전체·소수 배점·반복 횟수·복습 상태·원본 연결 callback·pagination·오류 재시도를 구현했다. 프리미엄 PDF/이미지 없이 동작하는 후보이다. `supabase/candidates/wrong_note_phase2/candidate.sql`은 기존 불변 답안/응시에서 파생 조회하고 복습 event만 새로 저장하는 **로컬 검증 후보**이며 자동 적용 migration이 아니다.
+
+`is_correct=false` 기준·all-credit 정답 제외, 실제 재응시별 발생 집계, 동일 event 멱등성, revision CAS, auth.uid owner RLS, 권한 최소화, 계정 전환 후 늦은 응답 폐기, 원 점수 불변을 검증했다. 성적 삭제 시 다른 응시가 남으면 복습 이력 보존, 마지막 근거 소멸 시 orphan 복습 이력 삭제를 후보 정책으로 구현했다. 기존 7개 보존 질문 답변을 계승하며 새로운 운영 수집/배포 승인으로 해석하지 않는다.
+
+**Phase2 전체 완료 아님:** 앱 수능LAB/채점결과/성적상세/학습 진입 경로, 시험·과목별 필터, host 인증 lifecycle 연결, 실제 서버 RPC 적용 및 실기기 E2E는 미완료. 현재 RPC가 운영에 없으므로 이 화면을 운영 route에 노출하지 않았다. 별도 배포 승인 전 production 실행 금지. APP90 코드를 재빌드/병합하지 않았다.
+
+### 검증 및 다음 단계
+
+Python pipeline/review **25 PASS**; 폐기 가능한 로컬 PostgreSQL17 **24 assertion PASS**; Flutter 새 모듈 **4 PASS** (320px·200%, 소수 배점, 계정 전환 지연응답, 같은 event 재시도); 해당 모듈/test Analyze PASS. 전체 앱 회귀나 실기기 PASS로 확대하지 않는다. 첫 실행의 구형 Dart3.8 환경 오류는 Flutter3.47 도구로 수정해 검증했다.
+
+다음 순서: (1) 103개 unresolved mapping 근거 보완 및 외국어/음원 자체 확보 (2) 수학 OCR/좌표 및 대표 유형 시각 검수·오류수정 (3) 검수 소요시간/정확도 표본 기록 (4) 승인된 동일 물리 문항/공통 블록 계보와 저장량 산출 (5) 확대 게이트 재판정 (6) 무료 Phase2 host 연결·시험/과목 필터·계정 lifecycle 검증. 권리 검토와 운영 배포/소급/결제는 각각 별도 승인이다.
