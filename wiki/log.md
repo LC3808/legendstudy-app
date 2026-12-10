@@ -6352,3 +6352,8 @@ current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNR
 ## 2026-12-10 오답노트 무료 Phase2 진입 및 Pilot 품질 검증
 
 격리 dd72736c/959b79fa: 무료4진입·시험/과목/attempt필터·성적삭제 오답보존·개별숨김·계정guard. 31Python/48SQL/90Flutter·Analyze PASS, 합성 Flutter10화면. Pilot다단/다중페이지 수정290연결,최신승인0·전체확대HOLD. 외국어14PDF+합본추가,READY662유지/103미확정. [범위·실측·미완료](task03-mixed-scoring-20261111.md#2026-12-10-pilot-품질-검증-및-무료-phase2-진입-연결). 운영/원본/APP90변경0.
+
+
+## 2026-12-10 오답 삭제 계약 승인 및 원본 대조 후속
+
+격리2e3c11c9: Owner승인 숨김/복원/명시삭제 분리·old attempt 부활차단·원성적보존. 전체Flutter2869PASS/9SKIP·Analyze·76SQL/33Python PASS. 실제Flutter10화면 갱신, 운영읽기38응시/오답461발생339항목·적용0. 일본어30 원본대조/국어공통4블록 부분검수,승인0. 공통추출v3.4 전체290재처리,READY665/잔여100·고유물리문항미확정. [근거·한계·다음 작업](task03-mixed-scoring-20261111.md#2026-12-10-삭제-계약-승인-및-pilot-원본-대조-후속). APP90/원본/운영보존.

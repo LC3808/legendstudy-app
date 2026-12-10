@@ -594,3 +594,51 @@ READY **662/765 (86.54%) 유지**, PARTIAL62/UNMATCHED41. 기존 READY 재조사
 3. 고유 물리 문항/본문·정답 revision 계보와 검수된 블록 중복 제거. 숫자 임의 확정 금지.
 4. 무료 후보의 운영 SQL/RPC 적용, retention/개별 숨김 정책 고지, feature flag 활성화 및 실기기 E2E는 별도 승인. 기존 성적 소급도 별도 승인.
 5. 콘텐츠 권리 확인·프리미엄 공개·결제 활성화는 별도 승인. 이번 작업은 운영 쓰기/소급/결제/출시 파일 변경0.
+
+
+## 2026-12-10 삭제 계약 승인 및 Pilot 원본 대조 후속
+
+**PARTIAL.** Owner가 복습 완료/숨김·복원/명시적 삭제 구분을 승인했다. 격리 후보 [2e3c11c9](https://github.com/LC3808/legendstudy-app/commit/2e3c11c9)에 구현·검증했으며 운영 미적용이다. 위 959b79fa의 `deleted`=숨김 설명은 당시 후보 이력이고, 현재 계약은 이 절로 대체한다. 4개 진입 경로와 APP90·원본·운영 성적/배지는 보존한다.
+
+### 승인된 삭제 계약과 무료 Phase2 회귀
+
+- 복습 완료는 상태 변경, 숨김은 가역적인 기본 목록 제외다. 숨긴 목록/복원 기능을 분리했고 새 실제 응시에서 다시 틀리면 자동 재표시한다.
+- 명시적 삭제는 해당 사용자·key revision·문항의 오답 archive와 복습 이력을 제거한다. 원래 성적/답안은 변경하지 않는다. 이전 attempt 재처리·원천 성적 삭제로 부활하지 않도록 최소 suppression marker(삭제시각·차단 attempt ID·revision·멱등 event ID)를 유지한다. 새 실제 응시만 새 발생 이력으로 시작한다. 이는 원래 시험 기록 전체 삭제가 아니다.
+- 계정 소유권/lifecycle, RLS, CAS·event 재시도·삭제 후 replay 차단, 성적 불변, 계정 삭제 cascade를 보존한다. 문항 동일성은 검증 전까지 기존 key revision+문항 번호 단위이며 다른 revision을 임의 병합하지 않는다.
+- 최신 제품 변경 기준 Flutter 전체 **2,869 PASS / 9 SKIP**, 전체 Analyze PASS. 이후 테스트만 추가해 숨김→복원→삭제 UI 집중 **8 PASS**(중복 포함), 실제 Flutter render **20 PASS/10화면**. 전체 2,870 실행으로 합산 보고하지 않는다. 최초 전체 회귀의 ProviderScope 누락 fixture 2건은 실제 host와 같은 scope로 수정했고 기존 assertion을 약화하지 않았다.
+- 폐기 가능한 PostgreSQL17 **76 assertion PASS**: 명시적 삭제 실제 이력 제거, 오래된 attempt replay 차단, 새 응시만 발생1부터 재생성, 권한 격리 및 정확한 packaged stop/resume 실행 포함. Python **33 PASS**, diff 검사 PASS.
+- [검증·이미지 SHA 증거](https://github.com/LC3808/legendstudy-app/tree/2e3c11c9/data/wrong_note_content/20261210-quality). 기존 Flutter 통합판은 보존. 최신 개별 합성 Native 화면은 `~/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/01-lab-entry.png`~`10-history-entry.png`이며 상세에 숨김/삭제가 각각 표시된다. 실제 기기 검증과 구분한다.
+
+### 운영 적용 준비와 최신 읽기 전용 소급 후보
+
+[SQL 승인 패키지](https://github.com/LC3808/legendstudy-app/tree/2e3c11c9/supabase/candidates/wrong_note_phase2): preflight/dry_run → 별도 승인 → candidate 트랜잭션 → verify 및 원천 fingerprint 재대조. package.json에 각 SQL SHA256, 중단/재개, 미검증 gate를 기록했다. stop은 RPC EXECUTE를 끄고 archive trigger/기존 기록을 보존한다. 재개는 원인·함수 해시·승인 범위를 확인한 뒤 수행한다. 삭제 계약 승인은 운영 Migration/소급 노출 승인이 아니다.
+
+2026-12-10 **23:20:15 KST** 운영 SELECT 집계: 38응시/7사용자/답안1,130행, 완전 답안38응시. 응답 오답215+미응답246=**발생461건**, 사용자/key revision/문항별 **339개**. 오답 question ID/accepted snapshot 누락0, 시험 메타 snapshot 없는 응시30개는 현재 Catalog fallback 한계다. 운영 candidate table 미설치. `production-dry-run.json`과 `dry_run.sql`에 counts 및 SHA256을 보존한다. 개인정보·실제 답안은 반출하지 않았다.
+
+원천 fingerprints: attempts `8b92cdb4eda7ebad52990a7e21a59b314a23d6eb855d1118da3425557c30d99e`, answers `4c03282f3656ead30f41768716378f8e46bdd8620b33b8f1c7f3617073afa324`, snapshots `6da1b845181be0690ed6362bbdad147936079b5d5422393f7d01e1177fb251c1`. 적용 직전 신규 정상 응시로 달라질 수 있으므로 다시 산출한다. 339는 개인 오답 항목 수이며 콘텐츠 전체의 고유 물리 문항 수가 아니다. 파생 조회 방식이므로 과거 오답을 INSERT하는 소급 작업은 필요 없지만 기존 38응시가 노출되는 운영 적용 자체는 별도 승인이다. **운영 전체 schema clone/실기기 서버 E2E NOT_TESTED**, 패키지를 배포 준비 완료로 확대하지 않는다.
+
+### Pilot 실제 원본 대조와 공통 로직 개선
+
+일본어 v3.3 원본 문제4쪽/해설12쪽과30개 crop 대조: 본문·선택지·그림/해설 완전성30/30, 정답30/30 일치. 명시1점10개 일치, 미표기 기본배점20개와 문제 원본 revision 증거가 남아 **최종 승인0**. 비교 batch67.352초는 원본 문제 사전 열람·기록·revision 검증을 제외하므로 문항당 전체 검수 시간으로 쓰지 않는다. 7문항(5/8/11/14/18/22/26)의 다음 열 머리말 혼입을 발견했다.
+
+공통 로직을 `layout-v3.4`로 개선: 열에 걸친 머리말 bbox, 상단 가로 rule 및 양 열 첫 anchor 정렬을 이용해 잘못 추가된 빈 continuation segment를 제외했다. 해설 continuation에는 이 생략 규칙을 적용하지 않는다. 290개 전체 재처리 및 합성 회귀2건 추가. 바뀐 revision에 과거 승인을 자동 이식하지 않았다. 개별 수정 재확인은 제한된 범위이며 전체290 최신 원본 검수 완료가 아니다.
+
+v3.4 국어 공통 지문 **4블록(1–3,4–9,10–13,18–21)**을 실제 원본과 비교했다. 17문항에 연결되는 단일/두 단/두 페이지 지문 본문과 마지막 문장·주석은 보존되어 있다. 일부 머리말·쪽번호·꼬리말 혼입은 잔여 오류로 기록했다. 이는 공통 문제 블록 부분 검수이며 연결된17문항의 문제·해설·정답 전체 승인으로 계산하지 않는다. 근거 `shared-visual-v34.json`; 순수 검수 시간은 미측정이다.
+
+| layout-v3.4 실측 | 결과 |
+| --- | --- |
+| 영역 연결 / 최종 승인 | 290/290 / 0 |
+| 텍스트 정답 / 명시 배점 MATCH | 186/290 / 149/290 (시각 정확도 아님) |
+| 자동 좌표 / PNG cache 생성 | 22.93초 / 15.67초 |
+| 참조 segment / 고유 cache | 1,012 / 815 |
+| 중복 참조별 저장 가정 / 실제 cache | 90,168,424 / 66,935,039 bytes |
+| 공통 segment 참조 / 좌표 cache 후보 | 270 / 73 |
+| 실제 고유 물리 문항 / 과목별 전체 정확도 | NOT_VERIFIED / NOT_VERIFIED |
+
+동일 source SHA+좌표+렌더설정 캐시 절감23,233,385bytes는 검수된 문항 병합이 아니다. 19,535행 전체 선형 외삽 약4.51GB/기계 처리43.3분은 PDF·음원·시각 검수·수정 시간을 제외한 잠정치이며 전체 완료 ETA가 아니다. 실제 고유 문항/본문 revision/공통 해설 병합 증거는 아직 미확정이다. 정확도 검증 부족으로 전체 확대 HOLD 및 공개0을 유지한다.
+
+### 정밀 매핑 증분과 실제 미완료
+
+기존662개는 보존. 2025 시행/2026학년도 6월 모의평가 **경제·정치와법·사회문화** 해설 첫 페이지 내부 연도·월·과목·상세해설을 실제 확인하고 기존 resource binding에 연결해 **665/765 READY(86.93%)**, PARTIAL59/UNMATCHED41, 잔여100개로 갱신했다. 파일명 추정에 의한 승격이 아니다. 화법과작문 후보에 연결된 언어와매체 전용26쪽 해설은 선택과목 불일치 gate를 유지했다. 외국어 추가8문제/6해설의 기존 로컬 연결과 Catalog subject_id NULL27개·revision 미확정은 그대로이며 운영 Catalog 보정0.
+
+Owner 추가 제공 확정 요청0은 자료가 모두 검증됐다는 뜻이 아니다. 남은100개 내부 식별/variant/resource/Catalog 근거 대조를 계속해야 한다. 전체290 최신 시각 검수·과목별 정확도·문항당 실제 검수 시간·실제 물리 고유 문항 수·영어 음원 문항 연결은 미완료다. 무료 Phase2 운영 Migration/역사 기록 노출/feature flag 및 실기기 E2E, 유료 콘텐츠 권리·공개·결제는 각각 별도 승인 경계를 유지한다. 운영 DB 쓰기·원본 수정·APP90 산출물 변경0.
