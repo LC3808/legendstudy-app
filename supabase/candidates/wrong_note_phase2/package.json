@@ -1,0 +1,23 @@
+{
+  "status": "APPROVAL_PENDING_NOT_DEPLOYED",
+  "production_writes": 0,
+  "owner_deletion_contract": "APPROVED",
+  "full_production_schema_clone": "NOT_TESTED",
+  "steps": [
+    "preflight.sql + dry_run.sql; every gate must be reviewed",
+    "Owner approval for production migration and historical visibility",
+    "candidate.sql transaction",
+    "verify.sql + dry_run.sql; compare fingerprints",
+    "isolated authorized actor QA before feature flag rollout"
+  ],
+  "stop": "stop.sql; preserve archive trigger and records; feature flag OFF",
+  "resume": "resume.sql only after cause/hash/approval recheck",
+  "hashes": {
+    "candidate.sql": "42eaf4fa0185695575133a11e0d899b1517b29a98090d07a814869b3ac7c062a",
+    "dry_run.sql": "387ae5f3c229cf361b3b48918df22d52990a37d5c0b4b3cf0f4f9501847648c9",
+    "preflight.sql": "89cf5cf3ea7f5fd89bfca4cc84fd49b7a01baa049de19bc1d92cb6eb92f803d7",
+    "resume.sql": "60361d146342af83cb1b26b15fbc2ba703e29e53f46e009b088b18f9a8ac2baf",
+    "stop.sql": "d442041ba6d43f1aeaa0632c597f91fbf749adb673ee37015ce87d0a24bb9cc2",
+    "verify.sql": "2e2ea5f8154f51be4167e665f26af856401f863eb4425082db0ed08a8fd2f696"
+  }
+}

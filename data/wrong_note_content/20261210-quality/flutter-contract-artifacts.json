@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "renderer": "actual Flutter widget renderer, not device",
+  "files": [
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/01-lab-entry.png",
+      "bytes": 82129,
+      "sha256": "3edadef1f0e4ddf20ad89c0cecbae412fea00e78beca0a77f6643245504b9237"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/02-result-entry.png",
+      "bytes": 91718,
+      "sha256": "b87517b75dd0e19f6248bbf9818e76d31160bd5d702f86086291d7b5758136f0"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/03-main.png",
+      "bytes": 135255,
+      "sha256": "5d5af1d1fd4f46c85da36ba0d24687a3612b4cee5b7d975be6cd4b267d5fc284"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/04-exam.png",
+      "bytes": 139121,
+      "sha256": "8a53def62ac11ec9e05bc08d81a2e99f8ae5d22b2cb9b4e8681f7db8ea874a9e"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/05-subject.png",
+      "bytes": 99465,
+      "sha256": "dc1f34acb5c07da15ec195dc88c431f035d90c9dc26a811f1bb0c95fcd96bf20"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/06-unanswered.png",
+      "bytes": 102816,
+      "sha256": "f3707af5468a473121c90e29b5d06c7e8253a0bf3c996d425be019f94f7019fe"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/07-detail.png",
+      "bytes": 62260,
+      "sha256": "c62d55876c8e4cfd3445db5d8ea5e16f098f5445c89ea1a560b90b80ae37b25d"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/08-reviewed.png",
+      "bytes": 135798,
+      "sha256": "453e09dd25b1a567878c915764a9c37d696e50045bc5cafab030499ec03d3b17"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/09-study-entry.png",
+      "bytes": 115919,
+      "sha256": "4796471e012732c890e967bd7a4283345a91f495c9887542cc6e350f84a274f4"
+    },
+    {
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/flutter-contract-approved/10-history-entry.png",
+      "bytes": 99565,
+      "sha256": "cea7712a6719021def238c00d36c6559ea4c5049db8d06d7fe3f8617af437bb9"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "latest isolated production code; additional test-only edits after whole suite",
+  "flutter_all": {
+    "passed": 2869,
+    "skipped": 9,
+    "log_sha256": "77db4287476ce6fa563f0f483ab7e8b2a7e4489ed4fa0dcfc020c817b8e5d972"
+  },
+  "flutter_new_contract_focused": {
+    "passed": 8,
+    "log_sha256": "e4b4107c6f25b2c7a1ae2e5780a23572f7244bf9b2554a2d6cf74b12e8512338"
+  },
+  "flutter_actual_render": {
+    "passed": 20,
+    "images": 10,
+    "synthetic": true
+  },
+  "sql_assertions": 76,
+  "python_tests": 33,
+  "analyze": "PASS",
+  "production_writes": 0,
+  "production_schema_clone": "NOT_TESTED",
+  "physical_unique_questions": "NOT_VERIFIED",
+  "pilot_final_approved": 0
+}

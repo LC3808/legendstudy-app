@@ -74,6 +74,29 @@ def main():
    assert json.loads(sql(ctx+"select list_own_wrong_notes('all');"))[0]['review_state']=='reviewed'
    sql(f"insert into mock_exam_attempts values('99999999-9999-9999-9999-999999999999','{uid}',now()+interval '3 second','{key}','공통',3.5,8);insert into mock_exam_answers values('99999999-9999-9999-9999-999999999999',1,'{key}',2,array[3,4],1.5,false);")
    assert json.loads(sql(ctx+"select list_own_wrong_notes('all');"))[0]['review_state']=='to_review'
+   # Owner-approved hide/restore versus irreversible notebook deletion.
+   sql("select pg_sleep(3.1);")
+   assert sql(ctx+f"select set_wrong_note_review_state('{key}',1,'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',3,'hidden');")=='4'
+   assert len(json.loads(sql(ctx+"select list_own_wrong_notes('all');")))==1
+   hidden=json.loads(sql(ctx+"select list_own_wrong_notes('all',null,0,50,null,null,null,'hidden');"));assert len(hidden)==1 and hidden[0]['hidden'] is True
+   assert sql(ctx+f"select set_wrong_note_review_state('{key}',1,'cccccccc-cccc-cccc-cccc-cccccccccccc',4,'to_review');")=='5'
+   assert sql(ctx+"select list_own_wrong_notes('all',null,0,50,null,null,null,'hidden');")=='[]'
+   before=sql("select md5(string_agg(row(t.*)::text,'' order by id)) from mock_exam_attempts t;")
+   removal=f"select set_wrong_note_review_state('{key}',1,'dddddddd-dddd-dddd-dddd-dddddddddddd',5,'deleted');"
+   assert sql(ctx+removal)=='6';assert sql(ctx+removal)=='6'
+   assert sql("select md5(string_agg(row(t.*)::text,'' order by id)) from mock_exam_attempts t;")==before
+   assert sql(f"select count(*) from wrong_note_review_events where answer_key_version_id='{key}' and question_number=1;")=='0'
+   assert sql(f"select count(*) from wrong_note_preserved_answers where answer_key_version_id='{key}' and question_number=1;")=='0'
+   assert sql(ctx2+"select count(*) from wrong_note_deletions;")=='0'
+   # Replay of a formerly archived attempt cannot resurrect the note.
+   sql(f"insert into mock_exam_attempts values('{a1}','{uid}',now()-interval '1 day','{key}','공통',3.5,8);insert into mock_exam_answers values('{a1}',1,'{key}',2,array[3],1.5,false);")
+   assert len(json.loads(sql(ctx+"select list_own_wrong_notes('all');")))==1
+   sql(ctx+f"delete from mock_exam_attempts where id='{a1}';")
+   assert sql(f"select count(*) from wrong_note_preserved_answers where question_number=1;")=='0'
+   sql(ctx+call,'WRONG_NOTE_NOT_FOUND')
+   # A genuinely new wrong attempt creates a fresh occurrence, not old history.
+   sql(f"insert into mock_exam_attempts values('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee','{uid}',now()+interval '1 second','{key}','공통',3.5,8);insert into mock_exam_answers values('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',1,'{key}',2,array[3],1.5,false);")
+   new=json.loads(sql(ctx+"select list_own_wrong_notes('all');"))[0];assert new['answered_wrong_count']==1 and new['unanswered_count']==0 and new['review_revision']==6
    sql(f"insert into exam_questions select '{key}',n from generate_series(4,68)n;insert into mock_exam_attempts values('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','{other}',now(),'{key}','공통',0,9);insert into mock_exam_answers select 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',n,'{key}',2,array[3],2,false from generate_series(4,68)n;")
    page1=json.loads(sql(ctx2+"select list_own_wrong_notes('all');"));page2=json.loads(sql(ctx2+f"select list_own_wrong_notes('all','{key}',{page1[-1]['number']},50);"))
    assert len(page1)==50 and len(page2)==15 and len({x['number'] for x in page1+page2})==65
@@ -83,6 +106,16 @@ def main():
    assert sql(ctx+'select count(*) from wrong_note_preserved_answers;')=='0'
    sql(f"delete from auth.users where id='{uid}';")
    assert sql('select count(*) from wrong_note_preserved_answers;')=='0'
+   # Exercise the exact packaged non-destructive stop/resume, not a paraphrase.
+   package=R/'supabase/candidates/wrong_note_phase2'
+   before_stop=sql("select count(*)||','||(select count(*) from wrong_note_deletions) from wrong_note_review_events;")
+   sql((package/'verify.sql').read_text())
+   sql((package/'stop.sql').read_text())
+   sql(ctx2+"select list_own_wrong_notes('all');",'permission denied')
+   assert sql("select count(*)||','||(select count(*) from wrong_note_deletions) from wrong_note_review_events;")==before_stop
+   assert sql("select tgenabled from pg_trigger where tgname='wrong_note_preserve';")=='O'
+   sql((package/'resume.sql').read_text())
+   assert len(json.loads(sql(ctx2+"select list_own_wrong_notes('all');")))==50
    print(f'PASS {checks} SQL assertions: derivation, decimal, all-credit, replay, retry occurrence, CAS, RLS, permissions, source deletion, score preservation')
   finally:run([PG/'pg_ctl','-D',db,'-m','immediate','-w','stop'])
 if __name__=='__main__':main()

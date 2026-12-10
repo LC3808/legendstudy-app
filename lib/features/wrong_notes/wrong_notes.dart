@@ -3,8 +3,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 class WrongNoteFilter {
-  const WrongNoteFilter({this.examId, this.subject, this.attemptId});
+  const WrongNoteFilter({
+    this.examId,
+    this.subject,
+    this.attemptId,
+    this.hidden = false,
+  });
   final String? examId, subject, attemptId;
+  final bool hidden;
 }
 
 class WrongNote {
@@ -25,13 +31,14 @@ class WrongNote {
       unansweredCount = (j['unanswered_count'] as num).toInt(),
       reviewed = j['review_state'] == 'reviewed',
       revision = (j['review_revision'] as num).toInt(),
-      scoreDeleted = j['score_deleted'] == true;
+      scoreDeleted = j['score_deleted'] == true,
+      hidden = j['hidden'] == true;
   final String keyId, examSubjectId, title, subject, points;
   final String? examId;
   final int number, answeredCount, unansweredCount, revision;
   final int? submitted;
   final List<int> accepted;
-  final bool reviewed, scoreDeleted;
+  final bool reviewed, scoreDeleted, hidden;
 }
 
 abstract class WrongNoteRepository {
@@ -43,6 +50,7 @@ abstract class WrongNoteRepository {
   });
   Future<void> review(WrongNote note, bool reviewed, String eventId);
   Future<void> remove(WrongNote note, String eventId);
+  Future<void> hide(WrongNote note, bool hidden, String eventId);
   Future<Map<String, dynamic>> filters({String? attemptId});
 }
 
@@ -75,6 +83,7 @@ class SupabaseWrongNoteRepository implements WrongNoteRepository {
         'p_exam': filter.examId,
         'p_subject': filter.subject,
         'p_attempt': filter.attemptId,
+        'p_visibility': filter.hidden ? 'hidden' : 'active',
       },
     );
     checkOwner();
@@ -103,6 +112,9 @@ class SupabaseWrongNoteRepository implements WrongNoteRepository {
       state(n, reviewed ? 'reviewed' : 'to_review', id);
   @override
   Future<void> remove(WrongNote n, String id) => state(n, 'deleted', id);
+  @override
+  Future<void> hide(WrongNote n, bool hidden, String id) =>
+      state(n, hidden ? 'hidden' : 'to_review', id);
   @override
   Future<Map<String, dynamic>> filters({String? attemptId}) async {
     checkOwner();
@@ -140,6 +152,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
   List<Map<String, dynamic>> exams = [];
   List<String> subjects = [];
   String kind = 'all';
+  bool showHidden = false;
   String? exam, subject;
   bool busy = false, failed = false, more = false, filterFailed = false;
   int filterGeneration = 0;
@@ -152,6 +165,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
     examId: exam,
     subject: subject,
     attemptId: widget.initialFilter.attemptId,
+    hidden: showHidden,
   );
   @override
   void initState() {
@@ -255,7 +269,11 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
     }
   }
 
-  Future<bool> change(WrongNote n, {bool remove = false}) async {
+  Future<bool> change(
+    WrongNote n, {
+    bool remove = false,
+    bool toggleHidden = false,
+  }) async {
     if (!valid || busy) {
       return false;
     }
@@ -264,7 +282,9 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
         context: context,
         builder: (c) => AlertDialog(
           title: const Text('오답노트에서 삭제할까요?'),
-          content: const Text('원래 성적은 유지돼요. 다음 응시에서 다시 틀리면 오답노트에 다시 나타나요.'),
+          content: const Text(
+            '이 문항의 오답노트·복습 이력은 삭제되고 복원할 수 없어요. 원래 성적은 유지돼요. 과거 응시로는 다시 등록되지 않으며, 새로운 시험에서 다시 틀린 경우만 새 오답으로 등록돼요.',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
@@ -282,12 +302,14 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
       }
     }
     final epoch = generation;
-    final key = '${n.keyId}:${n.number}:${n.revision}:$remove';
+    final key = '${n.keyId}:${n.number}:${n.revision}:$remove:$toggleHidden';
     final event = pending.putIfAbsent(key, () => const Uuid().v4());
     setState(() => busy = true);
     try {
       if (remove) {
         await widget.repository.remove(n, event);
+      } else if (toggleHidden) {
+        await widget.repository.hide(n, !n.hidden, event);
       } else {
         await widget.repository.review(n, !n.reviewed, event);
       }
@@ -326,6 +348,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
           openOriginal: widget.openOriginal,
           onReview: () => change(n),
           onRemove: () => change(n, remove: true),
+          onHide: () => change(n, toggleHidden: true),
         ),
       ),
     );
@@ -372,6 +395,16 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
           const SizedBox(height: 8),
           const Text('성적을 삭제해도 오답과 복습 기록은 유지돼요.'),
           const SizedBox(height: 20),
+          SwitchListTile.adaptive(
+            title: const Text('숨긴 오답 보기'),
+            value: showHidden,
+            onChanged: busy
+                ? null
+                : (v) {
+                    setState(() => showHidden = v);
+                    load();
+                  },
+          ),
           if (filterFailed)
             TextButton(
               onPressed: loadFilters,
@@ -520,6 +553,7 @@ class WrongNoteDetail extends StatelessWidget {
     required this.openOriginal,
     required this.onReview,
     required this.onRemove,
+    required this.onHide,
     this.sessionChanges,
   });
   final Listenable? sessionChanges;
@@ -527,7 +561,7 @@ class WrongNoteDetail extends StatelessWidget {
   final String? Function() currentOwner;
   final String? owner;
   final Future<void> Function(WrongNote) openOriginal;
-  final Future<bool> Function() onReview, onRemove;
+  final Future<bool> Function() onReview, onRemove, onHide;
   @override
   Widget build(BuildContext c) => sessionChanges == null
       ? content(c)
@@ -582,6 +616,15 @@ class WrongNoteDetail extends StatelessWidget {
               }
             },
             child: Text(n.reviewed ? '다시 복습할 문제로 표시' : '복습 완료'),
+          ),
+          TextButton(
+            onPressed: () async {
+              if (currentOwner() == owner) {
+                final saved = await onHide();
+                if (saved && c.mounted) Navigator.pop(c);
+              }
+            },
+            child: Text(n.hidden ? '숨긴 오답 복원' : '오답 숨김'),
           ),
           TextButton(
             onPressed: () async {

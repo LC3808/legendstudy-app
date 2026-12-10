@@ -1,0 +1,40 @@
+{
+  "baseline_ready": 662,
+  "newly_ready": 3,
+  "changes": [
+    {
+      "key_id": "86342e97-38a0-5bf3-9400-168a7d173e9e",
+      "subject": "경제",
+      "before": "PARTIAL",
+      "after": "READY",
+      "sha256": "b8bb07aad817e64e3c26564722c1dbdd0564c8781ae925a93eedf6a7ec9abfbc",
+      "resource_id": "cc63da73-55a1-5f75-b97d-bdde74d32113",
+      "evidence": "Actual first-page visual: 2026학년도 6월 모의평가, exact economics/politics/society subject, EBS detailed explanation, not answer-only. 2025 시행."
+    },
+    {
+      "key_id": "9cf93161-ff58-5416-b1e5-f7ecdd4b9360",
+      "subject": "정치와법",
+      "before": "PARTIAL",
+      "after": "READY",
+      "sha256": "57f1a44fd076e75bad5230ea4932068e41358663680d22c08df5e8931e2a4790",
+      "resource_id": "01a658ab-99a1-581f-8eb1-c3f03427c44e",
+      "evidence": "Actual first-page visual: 2026학년도 6월 모의평가, exact economics/politics/society subject, EBS detailed explanation, not answer-only. 2025 시행."
+    },
+    {
+      "key_id": "c9d03495-5839-54bc-a199-75c8b509b658",
+      "subject": "사회문화",
+      "before": "PARTIAL",
+      "after": "READY",
+      "sha256": "472b59653603fa176454a354c471ae64ef11477b7e120e931c9b1b1e08344d1f",
+      "resource_id": "aae5e2aa-eec0-571c-bee6-fa1fff5806d5",
+      "evidence": "Actual first-page visual: 2026학년도 6월 모의평가, exact economics/politics/society subject, EBS detailed explanation, not answer-only. 2025 시행."
+    }
+  ],
+  "status_counts": {
+    "READY": 665,
+    "EXCLUDED": 181,
+    "PARTIAL": 59,
+    "UNMATCHED": 41
+  },
+  "note": "READY means source/catalog mapping; question correctness/revision/rights approval separate"
+}

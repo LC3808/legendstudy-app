@@ -1,0 +1,474 @@
+{
+  "scope": "Japanese original Q4/E12 pages and 30 crop comparison",
+  "pipeline": "layout-v3.3",
+  "questions": 30,
+  "content_complete": 30,
+  "answer_match": 30,
+  "explicit_points_match": 10,
+  "default_points_pending": 20,
+  "final_approved": 0,
+  "header_contamination_questions": [
+    5,
+    8,
+    11,
+    14,
+    18,
+    22,
+    26
+  ],
+  "comparison_batch_wall_seconds": 67.352,
+  "timing_scope": "comparison batch only; excludes original question preload, recording and revision proof; not full per-question review",
+  "per_question_seconds": null,
+  "events": [
+    {
+      "index": 260,
+      "id": "6088bb54-1705-5e31-a81f-c4454ebd6ed9",
+      "content_revision": "6c7f4f1fd98464b1596d5ac282e30ebd6f295d3856ce6744633b35a8e624fa2f",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 261,
+      "id": "e6c633eb-ecee-52e0-93b1-146af6bcded4",
+      "content_revision": "77fb0f42b97e488c4466c383a851cd6ed6640275ec0458b65b155e4ecf708fd6",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 262,
+      "id": "b91f9821-a736-52bc-afae-dbc6482ecad2",
+      "content_revision": "f8e8174df6b801e0058d096ce2a84b11ba7fe043ea52a0ddf083e41fc9bee475",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 263,
+      "id": "d1e977b7-74bf-55d0-be70-7544af2bbf82",
+      "content_revision": "b3b30acd9dc62590c4fbde2550a1d11a6be428ada9430754663282e8fe9f6940",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 264,
+      "id": "dc91c17a-1ad5-5f09-b9e9-2b47e661aeba",
+      "content_revision": "d5090b747bbd9609b2eee52c0c61a200e42a93928ec33b274326b1b953c7649f",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 265,
+      "id": "98ad263f-1512-5652-8c7b-b13b41356715",
+      "content_revision": "b1de95e25731225a715743651911b1909392480addfaf1a04b18e8e8a5b43758",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 266,
+      "id": "a458c98d-7a4f-5afa-9b30-ddd8984ae43e",
+      "content_revision": "6fb247c0397ec23c6fc42945ef890a98478a24381660cabbf4df605b136c9e08",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 267,
+      "id": "675f9e5f-a478-5ef5-b31c-65b9c4a560a8",
+      "content_revision": "395135dc825bfce81f373039e05d92754b5055b6eed0885dc57d332c275af15d",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 268,
+      "id": "d076dfc1-74d5-58e5-a595-d0b1562d746f",
+      "content_revision": "38416b5307dacfd9ea8f8e4c2e06b0efdec773a9d0f724dc2b184c0bbc145065",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 269,
+      "id": "47611ab1-22ed-5709-9457-0347c28556ce",
+      "content_revision": "119d548af0bc7a4c3f29073c023a59651b2c1e3da4e5f4bf2ee470520f24839c",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 270,
+      "id": "afe1d94a-913b-570b-99ea-48df6702cb9c",
+      "content_revision": "8e54db94e2da861de1953d26fecd291adbad06730be3b334bcca8adcf52e902e",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 271,
+      "id": "e93a7f20-e3df-5cf2-b64a-e858a23319c5",
+      "content_revision": "535cf7252ad5efa702e40bdcaf1c375676d80926da571c2bfa8e3b9d1bfe526c",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 272,
+      "id": "312a985f-7bdf-5d3f-a90e-918fe0287fb4",
+      "content_revision": "50cda358b24333ef171323c9e0cb2663aef77ab1f5b62c1797237ae63c9cdfbd",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 273,
+      "id": "0bc793e9-9fca-55ec-be3a-bb74f35e7e33",
+      "content_revision": "f87d0291565d47c4790b5a5de3fd2172771c0e65bac09444732d08b9127d72c6",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 274,
+      "id": "84d00489-395c-594f-b0b4-3ea1931de1f3",
+      "content_revision": "ef52cdb5acdcc76731b81745312a2b9e26e274150e2891f86922b55e08f85ad9",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 275,
+      "id": "8610d0d9-2075-5454-853b-e10c397142d4",
+      "content_revision": "d6421291fe10f9220297693f5189baf9ca324e8b1153c15482340b7e489a4fd6",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 276,
+      "id": "d739b7da-3517-5736-925f-3ef31f329382",
+      "content_revision": "4508fdb4d8ad882b760e47c42c348ab4e71c7bf2e2c80e19eb82ee760c1b3577",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 277,
+      "id": "c8d8d8ed-dbb0-5bf2-b1fd-e6fd7a98a5de",
+      "content_revision": "871bcc82246e76c88a1f543bc332b43a513b58474224930f7b29c1c9133e55d1",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 278,
+      "id": "3af63621-1094-5e1d-978a-5a0be0afc7de",
+      "content_revision": "86c2c9077b6afd46cf70ad574e30f169c8b257a3f8b2e316908080afac23212e",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 279,
+      "id": "c7f08e1d-bd70-57a7-babd-71534b3a0aa3",
+      "content_revision": "9a950dd865497d5c07cffb5be12ddeff0ca17b38529d7a18c9ff9e23f2b5e89e",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 280,
+      "id": "b67485bd-064a-5b43-a606-664624e6c805",
+      "content_revision": "4d5476d263bbf4696dd5bcbdb89db4330c94c717b72d9e1dc9e87c56d402f520",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 281,
+      "id": "e879e216-9329-5729-b4e7-f99c7ba30cff",
+      "content_revision": "6f9ef8a9dd603e48f415734e5e3e717dcd982fca52a66a0ab6cfc4007703bd40",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 282,
+      "id": "d0214265-5036-5931-bf6b-0a009b8058fc",
+      "content_revision": "80a1d305ea9496e36f6b3f1e25d2479d0f6e0468566c279c78a791e66f7f855f",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 283,
+      "id": "8ca45e6f-79dd-5adf-9bf4-949d52fa846b",
+      "content_revision": "f9ac5f33431073ba982e3462e32c4f5d5e5aad989cf61517d80e4a5d8596f600",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 284,
+      "id": "0d98ba25-61de-5611-875f-7e88ef6fb459",
+      "content_revision": "06948deabdfd2bf30b35a94abc3ff6be40864b2165b789132b333ade0ec7841b",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 285,
+      "id": "17b8d2ba-dbd6-5ddc-928c-d3e77c632ca4",
+      "content_revision": "5aa0219b10202b8fc075265354fd8a5f4348ac8e45d294ccc965f2d083e1392c",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류. 다음 단/페이지 머리말 혼입."
+    },
+    {
+      "index": 286,
+      "id": "daa140fe-6561-5806-b13e-8552637f76f4",
+      "content_revision": "2ac1091c44d3f0f47b0a922c5ebe603610db3bfe229197b262c86111eb615ac7",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 287,
+      "id": "ce79a79f-2f01-5a2e-bfba-f3bc25efb918",
+      "content_revision": "266d62603ef2fc67b0929abf04cc7f2a69b6f380a297c0868be8f6d1f8c2525e",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 288,
+      "id": "90896782-766f-5d67-abe9-f49a173aceed",
+      "content_revision": "3edab15eae031d6c423c25bbb1aee299c6e15da49a06bcd636f60be84baa6d16",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    },
+    {
+      "index": 289,
+      "id": "53498ff6-3d73-5438-b64a-eda5184463aa",
+      "content_revision": "e803618ebd1733e34aff12bc78522f073b6e161cb4ccfdff378c0e995ace3ca3",
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": false,
+        "variant": false,
+        "audio_or_not_applicable": true
+      },
+      "note": "원본 문제4쪽·해설12쪽 및30문항 crop 실제 대조. 본문/조건/선택지/그림/그래프/해설 이어짐 보존. 독립30문항(공통 문제 지문 없음). 정답30개 일치. 명시1점10개 일치, 기본2점20개 근거 미확정. 문제 source revision 미확정으로 승인 보류."
+    }
+  ]
+}

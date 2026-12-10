@@ -76,6 +76,8 @@ class PreviewNotes implements WrongNoteRepository {
 
   @override
   Future<void> remove(WrongNote n, String event) async {}
+  @override
+  Future<void> hide(WrongNote n, bool hidden, String event) async {}
 }
 
 void main() {
@@ -166,6 +168,7 @@ void main() {
             openOriginal: (_) async {},
             onReview: () async => true,
             onRemove: () async => false,
+            onHide: () async => true,
           );
         } else {
           page = WrongNotesPage(

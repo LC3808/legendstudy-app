@@ -5,12 +5,12 @@ import argparse, collections, hashlib, json, re, time
 from pathlib import Path
 import pymupdf as fitz
 from map_catalog import clean
-VERSION='layout-v3.3'
+VERSION='layout-v3.4'
 ELECTIVES=['화법과 작문','언어와 매체','확률과 통계','미적분','기하']
 def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 HEADING_TRANSLATION=str.maketrans('０１２３４５６７８９．','0123456789.')
 def lines(page):
- return [dict(text=''.join(s['text'] for s in l['spans']).strip().translate(HEADING_TRANSLATION),x=l['bbox'][0],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
+ return [dict(text=''.join(s['text'] for s in l['spans']).strip().translate(HEADING_TRANSLATION),x=l['bbox'][0],right=l['bbox'][2],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
 def extract(doc,role,variant,subject,count):
  nodes=[]; rejected=[]; current=None
  for p in doc:
@@ -83,12 +83,20 @@ def extract(doc,role,variant,subject,count):
     # A first-column answer grid/subject banner must not truncate continuation
     # text at the top of another column. Only the document title spans columns.
     header_lines=[l for l in lines(p) if l['y']<p.rect.height*.22 and (
-     (column_left<=l['x']<column_right and re.search(r'영역|문제지|홀수형|짝수형|제[1-5]교시',l['text']))
+     (l['x']<column_right and l['right']>column_left and re.search(r'영역|문제지|홀수형|짝수형|제[1-5]교시',l['text']))
      or re.fullmatch(r'정답\s*및\s*해설',l['text'])
      or ('학력평가' in l['text'] and l['y']<p.rect.height*.14))]
     body_top=max([l['end']+3 for l in header_lines],default=45)
     y0=n['y']-3 if pi==n['page'] and c==n['col'] else body_top
     y1=nxt['y']-3 if nxt and pi==nxt['page'] and c==nxt['col'] else p.rect.height-40
+    # Parallel question starts beneath an exam header delimit empty leading
+    # columns. Never apply to explanations: their top may continue the prior item.
+    header_rules=[a['rect'].y1 for a in p.get_drawings() if a['rect'].width>p.rect.width*.65 and a['rect'].height<2 and a['rect'].y0<p.rect.height*.22]
+    if role=='question' and (header_lines or header_rules) and nxt and pi==nxt['page'] and c==nxt['col'] and not (pi==n['page'] and c==n['col']):
+     firsts=[min(a['y'] for a in page_nodes if a['col']==cc) for cc in sorted({a['col'] for a in page_nodes})]
+     ruled_top=any(0<min(firsts)-v<20 for v in header_rules)
+     if len(firsts)>1 and max(firsts)-min(firsts)<3 and abs(nxt['y']-min(firsts))<3 and (header_lines or ruled_top):
+      y0=y1
     x0=max(0,xs[c]-5);x1=xs[c+1]-.5 if c+1<len(xs) else p.rect.width-20
     # A new elective's answer grid belongs to neither the previous question nor its explanation.
     boundaries=[l['y']-3 for l in lines(p) if x0<=l['x']<x1 and y0<l['y']-3<y1 and ((role=='explanation' and '선택' in l['text'] and any(clean(e) in clean(l['text']) for e in ELECTIVES)) or (role=='question' and re.fullmatch(r'단답형',l['text'])))]

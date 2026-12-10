@@ -31,7 +31,18 @@ class FakeRepo implements WrongNoteRepository {
     'subjects': <String>[],
   };
   @override
-  Future<void> remove(WrongNote n, String event) async {}
+  Future<void> remove(WrongNote n, String event) async {
+    mutations.add('delete');
+  }
+
+  @override
+  Future<void> hide(WrongNote n, bool hidden, String event) async {
+    mutations.add(hidden ? 'hide' : 'restore');
+  }
+
+  final mutations = <String>[];
+  final visibility = <bool>[];
+  bool hiddenResult = false;
   bool fail = false;
   final events = <String>[];
   @override
@@ -39,7 +50,29 @@ class FakeRepo implements WrongNoteRepository {
     String kind, {
     WrongNote? after,
     WrongNoteFilter filter = const WrongNoteFilter(),
-  }) async => completion == null ? [note()] : completion!.future;
+  }) async {
+    visibility.add(filter.hidden);
+    if (completion != null) return completion!.future;
+    if (!hiddenResult) return [note()];
+    return [
+      WrongNote.fromJson({
+        'key_id': 'key',
+        'number': 1,
+        'exam_id': 'exam',
+        'exam_subject_id': 'subject',
+        'exam_title': '검수 시험',
+        'subject': '수학',
+        'accepted': [3],
+        'points': 1.5,
+        'answered_wrong_count': 1,
+        'unanswered_count': 0,
+        'review_revision': 1,
+        'review_state': 'to_review',
+        'hidden': true,
+      }),
+    ];
+  }
+
   @override
   Future<void> review(WrongNote n, bool value, String id) async {
     events.add(id);
@@ -165,6 +198,7 @@ void main() {
           openOriginal: (_) async {},
           onReview: () async => true,
           onRemove: () async => true,
+          onHide: () async => true,
         ),
       ),
     );
@@ -176,6 +210,53 @@ void main() {
     expect(find.text('계정이 변경되었어요.'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     changed.dispose();
+  });
+  testWidgets('hide restore and explicit delete use distinct actions', (
+    t,
+  ) async {
+    final r = FakeRepo('a');
+    await t.pumpWidget(
+      MaterialApp(
+        home: WrongNotesPage(
+          repository: r,
+          currentOwner: () => 'a',
+          openOriginal: (_) async {},
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    Future<void> openDetail() async {
+      await t.ensureVisible(find.text('오답 상세'));
+      await t.tap(find.text('오답 상세'));
+      await t.pumpAndSettle();
+    }
+
+    await openDetail();
+    await t.ensureVisible(find.text('오답 숨김'));
+    await t.tap(find.text('오답 숨김'));
+    await t.pumpAndSettle();
+    expect(r.mutations, ['hide']);
+    expect(find.byType(AlertDialog), findsNothing);
+    r.hiddenResult = true;
+    await t.ensureVisible(find.text('숨긴 오답 보기'));
+    await t.tap(find.text('숨긴 오답 보기'));
+    await t.pumpAndSettle();
+    expect(r.visibility.last, isTrue);
+    await openDetail();
+    await t.ensureVisible(find.text('숨긴 오답 복원'));
+    await t.tap(find.text('숨긴 오답 복원'));
+    await t.pumpAndSettle();
+    expect(r.mutations, ['hide', 'restore']);
+    await openDetail();
+    await t.ensureVisible(find.text('오답 삭제'));
+    await t.tap(find.text('오답 삭제'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('원래 성적은 유지돼요'), findsOneWidget);
+    expect(r.mutations, ['hide', 'restore']);
+    await t.tap(find.text('삭제'));
+    await t.pumpAndSettle();
+    expect(r.mutations, ['hide', 'restore', 'delete']);
+    expect(find.byType(WrongNoteDetail), findsNothing);
   });
   testWidgets('failed review retries with same idempotency key', (t) async {
     final r = FakeRepo('a')..fail = true;
@@ -191,6 +272,9 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('복습 완료로 표시'));
     await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('복습 완료로 표시'));
     await t.tap(find.text('복습 완료로 표시'));
     await t.pumpAndSettle();
     expect(r.events.length, 2);

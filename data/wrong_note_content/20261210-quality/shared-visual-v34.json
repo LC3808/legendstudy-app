@@ -1,0 +1,135 @@
+{
+  "pipeline": "layout-v3.4",
+  "scope": "4 Korean question shared blocks only; not whole 290 approval",
+  "covered_question_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    18,
+    19,
+    20,
+    21
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "subject": "국어",
+      "role": "question",
+      "start": 1,
+      "stop": 3,
+      "id": "00d556baa03bd13f228b2d13ede123cd4b24e276e637755b2cbb157a087b8566",
+      "segments": 1,
+      "pages": [
+        0
+      ],
+      "item": "ef078353-6d5c-503c-9004-d208ab29bf4b",
+      "scope": "SHARED_QUESTION_BLOCK_ONLY",
+      "source_compared": true,
+      "body_complete": true,
+      "number_range_matches": true,
+      "final_question_approved": false,
+      "issue": null,
+      "evidence_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/00-0.png"
+      ],
+      "source_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/source-국어-question-0.png"
+      ]
+    },
+    {
+      "index": 3,
+      "subject": "국어",
+      "role": "question",
+      "start": 4,
+      "stop": 9,
+      "id": "9e9ac13ef79d47c78cbf0c9a584df77bb8970da68f2c27a54cfd1acc338c62f5",
+      "segments": 2,
+      "pages": [
+        1,
+        1
+      ],
+      "item": "c43e9a21-5859-5a59-ac06-fb6e36a2d45d",
+      "scope": "SHARED_QUESTION_BLOCK_ONLY",
+      "source_compared": true,
+      "body_complete": true,
+      "number_range_matches": true,
+      "final_question_approved": false,
+      "issue": "HEADER_FOOTER_CONTAMINATION",
+      "evidence_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/03-0.png",
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/03-1.png"
+      ],
+      "source_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/source-국어-question-1.png"
+      ]
+    },
+    {
+      "index": 6,
+      "subject": "국어",
+      "role": "question",
+      "start": 10,
+      "stop": 13,
+      "id": "086c7f34cc1573838dcdf732fd99b3ad785055d3b37788a4dcee92efbd6ca034",
+      "segments": 1,
+      "pages": [
+        3
+      ],
+      "item": "c328f8d4-5e50-5421-81a5-2ade3fe84f59",
+      "scope": "SHARED_QUESTION_BLOCK_ONLY",
+      "source_compared": true,
+      "body_complete": true,
+      "number_range_matches": true,
+      "final_question_approved": false,
+      "issue": "HEADER_FOOTER_CONTAMINATION",
+      "evidence_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/06-0.png"
+      ],
+      "source_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/source-국어-question-3.png"
+      ]
+    },
+    {
+      "index": 12,
+      "subject": "국어",
+      "role": "question",
+      "start": 18,
+      "stop": 21,
+      "id": "54d3084abb574ad6356f98657f323ce67013e2be6becb94fdd95f6a7c04f09cc",
+      "segments": 3,
+      "pages": [
+        5,
+        5,
+        6
+      ],
+      "item": "27f9a866-6383-591a-809e-f27a2a43e260",
+      "scope": "SHARED_QUESTION_BLOCK_ONLY",
+      "source_compared": true,
+      "body_complete": true,
+      "number_range_matches": true,
+      "final_question_approved": false,
+      "issue": "HEADER_FOOTER_CONTAMINATION",
+      "evidence_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/12-0.png",
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/12-1.png",
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/12-2.png"
+      ],
+      "source_files": [
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/source-국어-question-5.png",
+        "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/shared-audit-v34/source-국어-question-6.png"
+      ]
+    }
+  ],
+  "review_wall_seconds": null,
+  "timing_status": "NOT_MEASURED",
+  "final_approved": 0
+}

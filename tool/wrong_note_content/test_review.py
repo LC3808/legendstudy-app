@@ -57,6 +57,19 @@ class ReviewTests(unittest.TestCase):
   ns,_=extract(d,'explanation','common','science',2);q=next(n for n in ns if n.get('number')==1)
   right=next(r for r in q['segments'] if r['rect'][0]>.5)
   self.assertLess(right['rect'][1]*p.rect.height,50);d.close()
+ def test_spanning_header_not_repeated_in_previous_column(self):
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.insert_text((40,65),'제2외국어 영역',fontname='korea',fontsize=35)
+  p.insert_text((40,180),'1. First');p.insert_text((320,180),'2. Next')
+  ns,_=extract(d,'question','common','foreign',2)
+  q=next(n for n in ns if n.get('number')==1)
+  self.assertEqual(len(q['segments']),1);d.close()
+ def test_vector_header_parallel_starts_have_no_fake_continuation(self):
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.draw_line((40,145),(560,145));p.insert_text((40,140),'2')
+  p.insert_text((40,170),'1. First');p.insert_text((320,170),'2. Next')
+  ns,_=extract(d,'question','common','foreign',2)
+  self.assertEqual(len(ns[0]['segments']),1);d.close()
  def test_decimal_not_question_or_table(self):
   d=fitz.open();p=d.new_page();p.insert_text((40,50),'01. 1 02. 2 03. 3');p.insert_text((40,100),'1. A [2.5 points]');p.insert_text((40,200),'1.5%');p.insert_text((40,300),'2. B');ns,_=extract(d,'question','common','science',2);self.assertEqual([n['number'] for n in ns if n['kind']=='question'],[1,2]);d.close()
 if __name__=='__main__':unittest.main()
