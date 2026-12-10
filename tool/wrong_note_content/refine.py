@@ -5,11 +5,12 @@ import argparse, collections, hashlib, json, re, time
 from pathlib import Path
 import pymupdf as fitz
 from map_catalog import clean
-VERSION='layout-v2.3'
+VERSION='layout-v3.3'
 ELECTIVES=['화법과 작문','언어와 매체','확률과 통계','미적분','기하']
 def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+HEADING_TRANSLATION=str.maketrans('０１２３４５６７８９．','0123456789.')
 def lines(page):
- return [dict(text=''.join(s['text'] for s in l['spans']).strip(),x=l['bbox'][0],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
+ return [dict(text=''.join(s['text'] for s in l['spans']).strip().translate(HEADING_TRANSLATION),x=l['bbox'][0],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
 def extract(doc,role,variant,subject,count):
  nodes=[]; rejected=[]; current=None
  for p in doc:
@@ -32,7 +33,7 @@ def extract(doc,role,variant,subject,count):
   if role=='explanation':
    raw=[l for l in raw if l['kind']=='shared' or sum(bool(re.match(r'^[①②③④⑤]?\d{1,2}\.',v['text'])) and abs(v['y']-l['y'])<3 for v in ll)<3]
   # Cluster actual heading starts; one-, two-, three-column layouts stay distinct.
-  xs=sorted(l['x'] for l in raw if l['kind']=='question');centres=[]
+  xs=sorted(l['x'] for l in raw);centres=[]
   for x in xs:
    if not centres or x-centres[-1]>p.rect.width*.18:centres.append(x)
   if not centres:centres=[min([l['x'] for l in raw],default=25)]
@@ -51,6 +52,18 @@ def extract(doc,role,variant,subject,count):
    nodes.append(dict(l,page=p.number,col=c,cols=centres,section=sec if l.get('number',l.get('start',0))>boundary else '공통',width=p.rect.width,height=p.rect.height))
   if sectionlines:
    current=next((e for e in ELECTIVES if clean(e) in clean(sectionlines[-1]['text'])),current)
+ # Carry document column geometry across pages lacking an anchor in one column.
+ # Shared-passage headings are first-class anchors, not body text.
+ centres=[]
+ for x in sorted(n['x']/n['width'] for n in nodes):
+  if not centres or x-centres[-1]>.18:centres.append(x)
+ for n in nodes:
+  n['cols']=[x*n['width'] for x in centres]
+  n['col']=min(range(len(centres)),key=lambda c:abs(centres[c]-n['x']/n['width']))
+  # Superscripts/fraction numerators may rise above the number's baseline.
+  left=n['cols'][n['col']]-5;right=n['cols'][n['col']+1]-5 if n['col']+1<len(centres) else n['width']-20
+  inline=[l['y'] for l in lines(doc[n['page']]) if left<=l['x']<right and n['y']-20<=l['y']<n['y'] and l['end']>=n['y']-5]
+  n['y']=min([n['y']]+inline)
  nodes.sort(key=lambda a:(a['page'],a['col'],a['y']))
  # Repeated shared headings on same line are one block.
  unique=[]
@@ -59,20 +72,32 @@ def extract(doc,role,variant,subject,count):
   unique.append(n)
  nodes=unique;out=[]
  for i,n in enumerate(nodes):
-  nxt=nodes[i+1] if i+1<len(nodes) else None;segments=[]
-  lastpage=nxt['page'] if nxt else n['page']
+  nxt=nodes[i+1] if i+1<len(nodes) else None;segments=[];stopped=False
+  lastpage=nxt['page'] if nxt else len(doc)-1
   for pi in range(n['page'],lastpage+1):
+   if stopped:break
    p=doc[pi];page_nodes=[a for a in nodes if a['page']==pi];xs=page_nodes[0]['cols'] if page_nodes else n['cols']
    start=n['col'] if pi==n['page'] else 0;end=nxt['col'] if nxt and pi==lastpage else len(xs)-1
    for c in range(start,end+1):
-    header_lines=[l for l in lines(p) if l['y']<p.rect.height*.22 and re.search(r'영역|문제지|홀수형|짝수형|제[1-5]교시',l['text'])]
-    body_top=max([l['end']+5 for l in header_lines],default=45)
-    if pi==0 and page_nodes:body_top=max(body_top,min(a['y']-3 for a in page_nodes))
+    column_left=xs[c]-5;column_right=xs[c+1]-.5 if c+1<len(xs) else p.rect.width-20
+    # A first-column answer grid/subject banner must not truncate continuation
+    # text at the top of another column. Only the document title spans columns.
+    header_lines=[l for l in lines(p) if l['y']<p.rect.height*.22 and (
+     (column_left<=l['x']<column_right and re.search(r'영역|문제지|홀수형|짝수형|제[1-5]교시',l['text']))
+     or re.fullmatch(r'정답\s*및\s*해설',l['text'])
+     or ('학력평가' in l['text'] and l['y']<p.rect.height*.14))]
+    body_top=max([l['end']+3 for l in header_lines],default=45)
     y0=n['y']-3 if pi==n['page'] and c==n['col'] else body_top
     y1=nxt['y']-3 if nxt and pi==nxt['page'] and c==nxt['col'] else p.rect.height-40
-    if y1<=y0:continue
-    x0=max(0,xs[c]-5);x1=xs[c+1]-5 if c+1<len(xs) else p.rect.width-20
+    x0=max(0,xs[c]-5);x1=xs[c+1]-.5 if c+1<len(xs) else p.rect.width-20
+    # A new elective's answer grid belongs to neither the previous question nor its explanation.
+    boundaries=[l['y']-3 for l in lines(p) if x0<=l['x']<x1 and y0<l['y']-3<y1 and ((role=='explanation' and '선택' in l['text'] and any(clean(e) in clean(l['text']) for e in ELECTIVES)) or (role=='question' and re.fullmatch(r'단답형',l['text'])))]
+    if boundaries:y1=min(boundaries);stopped=True
+    if y1-y0<2:
+     if stopped:break
+     continue
     segments.append(dict(page=pi,rect=[round(x0/p.rect.width,6),round(max(0,y0)/p.rect.height,6),round(x1/p.rect.width,6),round(min(p.rect.height,y1)/p.rect.height,6)]))
+    if stopped:break
   item={k:v for k,v in n.items() if k in ['kind','number','start','stop','section','text']};item['segments']=segments
   elective=next((e for e in ELECTIVES if e in variant),None)
   item['selected']=n['section'] in (None,'공통',elective) if elective else True

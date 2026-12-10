@@ -1,0 +1,23 @@
+{
+  "pipeline": "layout-v3.3",
+  "items": 290,
+  "paired": 290,
+  "answer_match": 186,
+  "points_match": 149,
+  "historical_crop_visual_coverage": 290,
+  "current_revision_review_records": 19,
+  "current_approved": 0,
+  "accuracy": "NOT_VERIFIED",
+  "full_source_shared_audit": "INCOMPLETE",
+  "review_seconds": "NOT_MEASURED",
+  "unique_physical_questions": "NOT_VERIFIED",
+  "cached_png_files": 908,
+  "cached_png_bytes": 67418247,
+  "segment_references": 1108,
+  "unique_segment_cache_keys": 908,
+  "bytes_if_each_segment_reference_stored": 90653534,
+  "bytes_unique_referenced_segments": 67418247,
+  "missing_cache_keys": 0,
+  "publication_allowed": false,
+  "whole_corpus_expansion": "HOLD"
+}

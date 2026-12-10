@@ -1,0 +1,1 @@
+PASS 48 SQL assertions: derivation, decimal, all-credit, replay, retry occurrence, CAS, RLS, permissions, source deletion, score preservation

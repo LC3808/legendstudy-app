@@ -33,6 +33,30 @@ class ReviewTests(unittest.TestCase):
   (self.root/'a.pdf').write_bytes(b'changed')
   with self.assertRaisesRegex(ValueError,'SOURCE_CHANGED'):self.s.save('q',self.body())
  def test_render_idempotent(self):self.assertEqual(self.s.render('q','question',0),self.s.render('q','question',0));self.assertEqual(len(list((self.root/'state').glob('*.png'))),1)
+ def test_continuation_keeps_column_without_heading(self):
+  d=fitz.open();p=d.new_page();p.insert_text((40,100),'1. first');p.insert_text((320,100),'2. long question');p=d.new_page();p.insert_text((40,60),'continued condition');p.insert_text((320,200),'3. next')
+  ns,_=extract(d,'question','common','science',3);q=next(n for n in ns if n.get('number')==2)
+  self.assertTrue(any(r['page']==1 and r['rect'][0]<.1 and r['rect'][2]<.6 for r in q['segments']));d.close()
+ def test_shared_heading_can_establish_left_column(self):
+  d=fitz.open();p=d.new_page();p.insert_text((40,100),'[1~2] shared passage');p.insert_text((320,200),'1. first');p.insert_text((320,300),'2. next')
+  ns,_=extract(d,'question','common','science',2);b=next(n for n in ns if n['kind']=='shared');self.assertLess(b['segments'][0]['rect'][0],.1);d.close()
+ def test_fullwidth_heading_preserves_circled_answers(self):
+  from refine import HEADING_TRANSLATION
+  self.assertEqual('８. 정답 ③'.translate(HEADING_TRANSLATION),'8. 정답 ③')
+  self.assertEqual('１．５'.translate(HEADING_TRANSLATION),'1.5')
+ def test_superscript_belongs_to_its_question_not_previous(self):
+  d=fitz.open();p=d.new_page();p.insert_text((40,100),'1. first');p.insert_text((40,300),'2. equation');p.insert_text((150,293),'x-3',fontsize=8)
+  ns,_=extract(d,'question','common','math',2);q1=next(n for n in ns if n.get('number')==1);q2=next(n for n in ns if n.get('number')==2)
+  self.assertLess(q2['segments'][0]['rect'][1]*p.rect.height,285);self.assertEqual(q1['segments'][-1]['rect'][3],q2['segments'][0]['rect'][1]);d.close()
+ def test_last_question_retains_following_pages(self):
+  d=fitz.open();p=d.new_page();p.insert_text((40,100),'1. Final explanation');p=d.new_page();p.insert_text((40,100),'continued proof and final answer')
+  ns,_=extract(d,'explanation','common','science',1)
+  self.assertEqual([s['page'] for s in ns[0]['segments']],[0,1]);d.close()
+ def test_first_page_continuation_precedes_first_heading(self):
+  d=fitz.open();p=d.new_page();p.insert_text((40,300),'1. first column');p.insert_text((320,60),'continued conclusion');p.insert_text((320,120),'2. next question')
+  ns,_=extract(d,'explanation','common','science',2);q=next(n for n in ns if n.get('number')==1)
+  right=next(r for r in q['segments'] if r['rect'][0]>.5)
+  self.assertLess(right['rect'][1]*p.rect.height,50);d.close()
  def test_decimal_not_question_or_table(self):
   d=fitz.open();p=d.new_page();p.insert_text((40,50),'01. 1 02. 2 03. 3');p.insert_text((40,100),'1. A [2.5 points]');p.insert_text((40,200),'1.5%');p.insert_text((40,300),'2. B');ns,_=extract(d,'question','common','science',2);self.assertEqual([n['number'] for n in ns if n['kind']=='question'],[1,2]);d.close()
 if __name__=='__main__':unittest.main()

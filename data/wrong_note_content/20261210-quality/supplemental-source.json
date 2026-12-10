@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "title": "2025학년도 수능 제2외국어 한문 통합 문제 및 정답표.pdf",
+      "source_page": "https://search1.daumcdn.net/search/suneung_2025/2025_8_A_0.pdf",
+      "url": "https://search1.daumcdn.net/search/suneung_2025/2025_8_A_0.pdf",
+      "rights": "NOT_VERIFIED",
+      "publication_allowed": false,
+      "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/7a8cb0719c7d.pdf",
+      "sha256": "6a9f652e3be6b02f48474e667b4b7701c5422dcccb4275af5170c5c137209d62",
+      "bytes": 31327456,
+      "pages": 45,
+      "text_chars": 44,
+      "header": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "role": "question_and_answer_grid",
+      "status": "ACQUIRED_REVIEW_REQUIRED",
+      "header_visual_verified": true,
+      "subject_page_ranges_1_based": [
+        {
+          "subject": "독일어1",
+          "question_pages": [
+            1,
+            4
+          ],
+          "answer_grid_page": 5,
+          "header_checked_page": 1,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "프랑스어1",
+          "question_pages": [
+            6,
+            9
+          ],
+          "answer_grid_page": 10,
+          "header_checked_page": 6,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "스페인어1",
+          "question_pages": [
+            11,
+            14
+          ],
+          "answer_grid_page": 15,
+          "header_checked_page": 11,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "중국어1",
+          "question_pages": [
+            16,
+            19
+          ],
+          "answer_grid_page": 20,
+          "header_checked_page": 16,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "일본어1",
+          "question_pages": [
+            21,
+            24
+          ],
+          "answer_grid_page": 25,
+          "header_checked_page": 21,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "러시아어1",
+          "question_pages": [
+            26,
+            29
+          ],
+          "answer_grid_page": 30,
+          "header_checked_page": 26,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "아랍어1",
+          "question_pages": [
+            31,
+            34
+          ],
+          "answer_grid_page": 35,
+          "header_checked_page": 31,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "베트남어1",
+          "question_pages": [
+            36,
+            39
+          ],
+          "answer_grid_page": 40,
+          "header_checked_page": 36,
+          "full_content_review": "NOT_TESTED"
+        },
+        {
+          "subject": "한문1",
+          "question_pages": [
+            41,
+            44
+          ],
+          "answer_grid_page": 45,
+          "header_checked_page": 41,
+          "full_content_review": "NOT_TESTED"
+        }
+      ],
+      "exam_identity": {
+        "implementation_year": 2024,
+        "academic_year": 2025,
+        "type": "csat",
+        "grade": 3
+      },
+      "detailed_explanation": false
+    }
+  ]
+}

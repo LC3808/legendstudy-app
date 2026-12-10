@@ -25,11 +25,21 @@ class FakeRepo implements WrongNoteRepository {
   @override
   final String? owner;
   Completer<List<WrongNote>>? completion;
+  @override
+  Future<Map<String, dynamic>> filters({String? attemptId}) async => {
+    'exams': <Map<String, dynamic>>[],
+    'subjects': <String>[],
+  };
+  @override
+  Future<void> remove(WrongNote n, String event) async {}
   bool fail = false;
   final events = <String>[];
   @override
-  Future<List<WrongNote>> list(String kind, {WrongNote? after}) async =>
-      completion == null ? [note()] : completion!.future;
+  Future<List<WrongNote>> list(
+    String kind, {
+    WrongNote? after,
+    WrongNoteFilter filter = const WrongNoteFilter(),
+  }) async => completion == null ? [note()] : completion!.future;
   @override
   Future<void> review(WrongNote n, bool value, String id) async {
     events.add(id);
@@ -38,6 +48,22 @@ class FakeRepo implements WrongNoteRepository {
 }
 
 void main() {
+  test(
+    'legacy missing answer evidence stays unknown instead of fabricated',
+    () {
+      final n = WrongNote.fromJson({
+        'key_id': 'legacy',
+        'number': 1,
+        'exam_subject_id': 's',
+        'accepted': null,
+        'points': 2,
+        'answered_wrong_count': 1,
+        'unanswered_count': 0,
+        'review_revision': 0,
+      });
+      expect(n.accepted, isEmpty);
+    },
+  );
   test('numeric snapshots retain decimal points and separate counts', () {
     final n = note();
     expect(n.points, '1.5');
@@ -70,6 +96,9 @@ void main() {
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
     await t.scrollUntilVisible(find.text('원본 시험지'), 300);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('원본 시험지'));
+    await t.pumpAndSettle();
     await t.tap(find.text('원본 시험지'));
     expect(opened, 1);
     expect(t.takeException(), isNull);
@@ -91,6 +120,62 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('검수 시험'), findsNothing);
     expect(find.text('로그인한 계정의 오답을 확인해 주세요.'), findsOneWidget);
+  });
+  testWidgets('detail keeps route on cancelled delete or failed review', (
+    t,
+  ) async {
+    final r = FakeRepo('a')..fail = true;
+    await t.pumpWidget(
+      MaterialApp(
+        home: WrongNotesPage(
+          repository: r,
+          currentOwner: () => 'a',
+          openOriginal: (_) async {},
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('오답 상세'));
+    await t.tap(find.text('오답 상세'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('오답 삭제'));
+    await t.tap(find.text('오답 삭제'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('취소'));
+    await t.pumpAndSettle();
+    expect(find.byType(WrongNoteDetail), findsOneWidget);
+    await t.ensureVisible(find.text('복습 완료'));
+    await t.tap(find.text('복습 완료'));
+    await t.pumpAndSettle();
+    expect(find.byType(WrongNoteDetail), findsOneWidget);
+    expect(r.events.length, 1);
+  });
+  testWidgets('detail immediately hides former account after identity event', (
+    t,
+  ) async {
+    final changed = ValueNotifier<int>(0);
+    String owner = 'a';
+    await t.pumpWidget(
+      MaterialApp(
+        home: WrongNoteDetail(
+          note: note(),
+          owner: 'a',
+          currentOwner: () => owner,
+          sessionChanges: changed,
+          openOriginal: (_) async {},
+          onReview: () async => true,
+          onRemove: () async => true,
+        ),
+      ),
+    );
+    expect(find.text('검수 시험'), findsOneWidget);
+    owner = 'b';
+    changed.value++;
+    await t.pump();
+    expect(find.text('검수 시험'), findsNothing);
+    expect(find.text('계정이 변경되었어요.'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    changed.dispose();
   });
   testWidgets('failed review retries with same idempotency key', (t) async {
     final r = FakeRepo('a')..fail = true;

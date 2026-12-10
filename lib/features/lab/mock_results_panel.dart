@@ -1,3 +1,5 @@
+import '../wrong_notes/wrong_note_host.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -128,6 +130,7 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const WrongNoteEntry(),
         const Text('자동채점한 성적을 시험별로 모아 보여드려요.', style: AppTokens.secondary),
         const SizedBox(height: 12),
         Wrap(

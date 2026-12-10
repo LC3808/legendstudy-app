@@ -1,3 +1,5 @@
+import '../../wrong_notes/wrong_note_host.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -93,6 +95,11 @@ class ScoringResultView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ExamTitleBanner(title: attempt.title, subject: attempt.subject),
+        if (!guest)
+          WrongNoteEntry(
+            attemptId: attempt.id,
+            label: storedResult == null ? '이번 시험 오답 확인' : '해당 시험 오답 확인',
+          ),
         if (storedResult?.examContext.isNotEmpty == true)
           Text(storedResult!.examContext, style: AppTokens.caption),
         const SizedBox(height: 20),
