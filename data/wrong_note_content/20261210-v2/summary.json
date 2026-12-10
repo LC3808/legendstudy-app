@@ -1,0 +1,67 @@
+{
+  "status": "PARTIAL",
+  "mapping": {
+    "previous_ready": 502,
+    "hash_verified_upgrades": 141,
+    "status_counts": {
+      "READY": 662,
+      "EXCLUDED": 181,
+      "PARTIAL": 62,
+      "UNMATCHED": 41
+    },
+    "physical_unique_questions": "NOT_VERIFIED",
+    "publication_allowed": false
+  },
+  "mapping_ready_percent": 86.54,
+  "acquired_pdfs": 30,
+  "acquired_bytes": 15636608,
+  "acquired_pages": 267,
+  "resource_fetch": {
+    "FETCHED": 199,
+    "LANDING_LINK_ONLY": 41
+  },
+  "pilot": {
+    "items": 290,
+    "paired": 289,
+    "answer_matches": 180,
+    "point_matches": 149,
+    "region_segments": 798,
+    "shared_segment_references": 237,
+    "shared_unique_segment_candidates": 65,
+    "shared_identity_status": "COORDINATE_CACHE_REUSE_ONLY_NOT_PHYSICAL_APPROVAL",
+    "render_seconds": 15.041772124999625,
+    "image_files": 863,
+    "image_bytes": 63614386,
+    "visual_accuracy": "NOT_TESTED",
+    "shared_accuracy": "NOT_TESTED",
+    "explanation_accuracy": "NOT_TESTED",
+    "review_seconds_per_item": "NOT_TESTED",
+    "physical_unique_questions": "NOT_VERIFIED",
+    "approved": 0,
+    "expansion": "HOLD_FOR_PILOT_REVIEW",
+    "storage_linear_estimate_bytes": 4285196657,
+    "storage_estimate_basis": "Pilot mix extrapolation; includes unverified regions; excludes PDF/audio, no physical dedup saving claimed",
+    "pipeline": "layout-v2.3",
+    "parse_seconds": 9.934449208998558
+  },
+  "tests": {
+    "python": 25,
+    "local_sql_assertions": 24,
+    "flutter": 4,
+    "analyze": "PASS"
+  },
+  "free_phase2": "ISOLATED_CANDIDATE_TESTED; host routes and deployed RPC NOT_IMPLEMENTED",
+  "owner_originals": "READ_ONLY",
+  "production_changes": 0,
+  "publication": 0,
+  "rights": "NOT_VERIFIED",
+  "remaining": [
+    "103 precise key mappings, including 27 subject_id NULL",
+    "Math explanation 8 anchor unreadable; shared/multipage visual validation",
+    "2024 execution CSAT foreign questions/explanations incomplete",
+    "English audio files and question segments",
+    "Physical question/revision lineage count and approved dedup",
+    "Review time/accuracy and corrected-item ratio not measured",
+    "Free Phase2 host integration, exam/subject filters, auth lifecycle integration; production installation separately approved"
+  ]
+}
