@@ -6,8 +6,6 @@
     "QUESTION_IDENTITY_OR_VARIANT_UNCONFIRMED": 19,
     "EXPLANATION_IDENTITY_OR_VARIANT_UNCONFIRMED": 63,
     "CATALOG_SUBJECT_ID_NULL": 27,
-    "QUESTION_SOURCE_ABSENT": 8,
-    "EXPLANATION_SOURCE_ABSENT": 6,
     "QUESTION_RESOURCE_BINDING_UNCONFIRMED": 3
   },
   "rows": [
@@ -176,12 +174,38 @@
       "paper_variant": "공통",
       "status": "UNMATCHED",
       "reasons": [
-        "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
-        "EXPLANATION_SOURCE_ABSENT"
+        "CATALOG_SUBJECT_ID_NULL"
       ],
-      "question_candidates": [],
-      "explanation_candidates": []
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/bd7407df922951dc941cd5b8723774d3c285fcbcc1cec2e17ea683b018976e85.pdf",
+          "sha256": "bd7407df922951dc941cd5b8723774d3c285fcbcc1cec2e17ea683b018976e85",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "db4eea13-fb7d-5ad6-82b5-0b0258a4ec2f"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
+      "explanation_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/28b4d6a9524e3eceaf12d8196dd85a75586055c91e2ef8d333478105b22b3c6e.pdf",
+          "sha256": "28b4d6a9524e3eceaf12d8196dd85a75586055c91e2ef8d333478105b22b3c6e",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "fe72fe67-6fc5-5171-b0a0-62bf7e7181be"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "Actual first page visual verification: 2025 academic CSAT, matching subject, detailed EBS explanation"
+        }
+      ]
     },
     {
       "key_id": "0a08bc89-4662-56bc-aee3-1c59c4423976",
@@ -1902,12 +1926,38 @@
       "paper_variant": "공통",
       "status": "UNMATCHED",
       "reasons": [
-        "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
-        "EXPLANATION_SOURCE_ABSENT"
+        "CATALOG_SUBJECT_ID_NULL"
       ],
-      "question_candidates": [],
-      "explanation_candidates": []
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/8e306536981e81c3f9cff6dd10cc74fa73d561342affd58aef7bf916296965f4.pdf",
+          "sha256": "8e306536981e81c3f9cff6dd10cc74fa73d561342affd58aef7bf916296965f4",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "142f401c-5151-5a4a-a1d3-906689afead3"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
+      "explanation_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/9fee2852c7a817fb3ce317f3546d34adb9947714c36acaad1d4fc0ddcd0f71c2.pdf",
+          "sha256": "9fee2852c7a817fb3ce317f3546d34adb9947714c36acaad1d4fc0ddcd0f71c2",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "882b30a2-ca7c-5076-81ab-d0d353b78ead"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "Actual first page visual verification: 2025 academic CSAT, matching subject, detailed EBS explanation"
+        }
+      ]
     },
     {
       "key_id": "622ddf25-a27c-5827-8df5-16a5eb17bcd8",
@@ -3082,10 +3132,23 @@
       "status": "UNMATCHED",
       "reasons": [
         "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
         "EXPLANATION_RESOURCE_BINDING_UNCONFIRMED"
       ],
-      "question_candidates": [],
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/c0131fe429de655d5e3811bc3ee54015965e9983b813c178f7209a23b2132c7d.pdf",
+          "sha256": "c0131fe429de655d5e3811bc3ee54015965e9983b813c178f7209a23b2132c7d",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "f3859bcf-fb4c-5765-9a8e-bd774b6e4c2d"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
       "explanation_candidates": [
         {
           "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v2/acquired/8bc162259d45.pdf",
@@ -3716,12 +3779,38 @@
       "paper_variant": "공통",
       "status": "UNMATCHED",
       "reasons": [
-        "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
-        "EXPLANATION_SOURCE_ABSENT"
+        "CATALOG_SUBJECT_ID_NULL"
       ],
-      "question_candidates": [],
-      "explanation_candidates": []
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/d1cc5591c3109b71d01a1ad857a13a6d7d2eba1c265971ed8c568d52f920583c.pdf",
+          "sha256": "d1cc5591c3109b71d01a1ad857a13a6d7d2eba1c265971ed8c568d52f920583c",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "29e7ba12-ceef-51fd-a50d-5f60bdd10ef4"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
+      "explanation_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/1e16edba731801438fee406e356ee059a8b7fb56cc68c4600a122cc4f1881b3e.pdf",
+          "sha256": "1e16edba731801438fee406e356ee059a8b7fb56cc68c4600a122cc4f1881b3e",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "90c8e5cc-88c0-5484-9950-0f96c871f7c4"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "Actual first page visual verification: 2025 academic CSAT, matching subject, detailed EBS explanation"
+        }
+      ]
     },
     {
       "key_id": "b9689a6f-2719-504c-ae5f-ea5679ab8195",
@@ -4114,12 +4203,38 @@
       "paper_variant": "공통",
       "status": "UNMATCHED",
       "reasons": [
-        "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
-        "EXPLANATION_SOURCE_ABSENT"
+        "CATALOG_SUBJECT_ID_NULL"
       ],
-      "question_candidates": [],
-      "explanation_candidates": []
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/5266db711193745ba11ea361d64bf2be1e69894bbc62a9a97d1d13a1c43f871c.pdf",
+          "sha256": "5266db711193745ba11ea361d64bf2be1e69894bbc62a9a97d1d13a1c43f871c",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "28a54369-727b-5ea5-aed7-cee877061790"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
+      "explanation_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/2afbd6375967718ff50c2ddf787950e68079174177338f74d3e5bb9edc6445d1.pdf",
+          "sha256": "2afbd6375967718ff50c2ddf787950e68079174177338f74d3e5bb9edc6445d1",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "55cf4ae6-0d4d-5e5d-bfa9-27fbbb80572b"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "Actual first page visual verification: 2025 academic CSAT, matching subject, detailed EBS explanation"
+        }
+      ]
     },
     {
       "key_id": "cfaf595b-18ac-5482-be73-8be26b080d1f",
@@ -4408,12 +4523,38 @@
       "paper_variant": "공통",
       "status": "UNMATCHED",
       "reasons": [
-        "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
-        "EXPLANATION_SOURCE_ABSENT"
+        "CATALOG_SUBJECT_ID_NULL"
       ],
-      "question_candidates": [],
-      "explanation_candidates": []
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/1793780ca430c5f0276f82067999e9226f73a37ec1800a2031d74b9725ce4591.pdf",
+          "sha256": "1793780ca430c5f0276f82067999e9226f73a37ec1800a2031d74b9725ce4591",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "6bbca8e8-d5ff-51b7-a6c4-b9b7b6285374"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
+      "explanation_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/ea4a04f1332f65d496b198cfb42c8374375727b019ecb266c846bf3992595ffb.pdf",
+          "sha256": "ea4a04f1332f65d496b198cfb42c8374375727b019ecb266c846bf3992595ffb",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "b7610641-5d0a-5759-9c4a-de8b827547c0"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "Actual first page visual verification: 2025 academic CSAT, matching subject, detailed EBS explanation"
+        }
+      ]
     },
     {
       "key_id": "d4c881fc-f40a-59ff-85ee-e313db0959b5",
@@ -4648,10 +4789,23 @@
       "status": "UNMATCHED",
       "reasons": [
         "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
         "EXPLANATION_RESOURCE_BINDING_UNCONFIRMED"
       ],
-      "question_candidates": [],
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/aa8e017a77916a2934ed34c4a80744ab7fe2270ef0e6d6dcf9e8b70bf5782848.pdf",
+          "sha256": "aa8e017a77916a2934ed34c4a80744ab7fe2270ef0e6d6dcf9e8b70bf5782848",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "05c4a777-65d9-524e-8878-7a38b7f0aaec"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
       "explanation_candidates": [
         {
           "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v2/acquired/3d10a00700f2.pdf",
@@ -5295,12 +5449,38 @@
       "paper_variant": "공통",
       "status": "UNMATCHED",
       "reasons": [
-        "CATALOG_SUBJECT_ID_NULL",
-        "QUESTION_SOURCE_ABSENT",
-        "EXPLANATION_SOURCE_ABSENT"
+        "CATALOG_SUBJECT_ID_NULL"
       ],
-      "question_candidates": [],
-      "explanation_candidates": []
+      "question_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/171140c5bc4162bfb86fed0f928d33e3985547c194f9a592e52bf1cbac9b3ade.pdf",
+          "sha256": "171140c5bc4162bfb86fed0f928d33e3985547c194f9a592e52bf1cbac9b3ade",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "6d83aad2-73cb-577b-bede-10624745bb5a"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "4 page rendered pixels vs visually identified combined-source subject header"
+        }
+      ],
+      "explanation_candidates": [
+        {
+          "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v3/acquired/foreign/b86f82a9b00c353d7161c7df0e8e80aa1f517d5fb2440eacddc465b5b69c6451.pdf",
+          "sha256": "b86f82a9b00c353d7161c7df0e8e80aa1f517d5fb2440eacddc465b5b69c6451",
+          "internal_identity": true,
+          "variant_confirmed": true,
+          "resource_ids": [
+            "66bdcb6a-ed8c-5269-98c0-c7cd9aebed1a"
+          ],
+          "resource_binding": "EXACT_CATALOG_SCOPE_IDENTITY_CANDIDATE",
+          "answer_key_revision_match": "NOT_TESTED",
+          "supplemental": true,
+          "identity_evidence": "Actual first page visual verification: 2025 academic CSAT, matching subject, detailed EBS explanation"
+        }
+      ]
     },
     {
       "key_id": "feab90b1-5491-588c-921d-48dac953e4a0",
@@ -5348,5 +5528,5 @@
     }
   ],
   "owner_request_status": "NOT_FINAL: available local candidates must be resolved before requesting replacement files",
-  "source": "20261210-v2/manifest.json; no existing READY reprocessed"
+  "source": "20261210-v3/manifest.json; supplemental foreign candidates integrated; no existing READY reprocessed"
 }
