@@ -613,3 +613,14 @@ Owner가 최신 UI 검수 기간의 OFF 유지 지시를 해제하고 H 실행�
 현재30명82개/기간48 보존, complete30/attempt0/last_errorNULL, 대기·실패·중복·미전달·재시도소진0. 활성화 이후 신규award/period/celebration/전달0, executor_runs0(idle 무감사). 실제 신규조건 처리·지급·반복성취·알림 E2E는 NOT_TESTED이며 임의원천생성/소급/강제ACK0. reviewACKNULL 보존. DB현재Lock대기0/active1(관측포함). 고정창 Supabase edge_logs1010건·function_edge_logs216건, response.status_code 기준HTTP5xx0. 별도Cloudflare Worker CPU/메모리·유효이벤트 처리부하·장기부하는 NOT_TESTED.
 
 **1시간 무처리 운영 안정성 PASS**, 중단 조건 미발견으로ON 유지. 1시간1회예약은 완료 후 삭제, 배지24h12/9 22:49 및 삭제ACK24h12/9 00:10 예약 유지. 제품/서명산출물/운영설정 변경 없음.
+
+
+### 2026-12-10 배지 24시간 고정창 및 지연 관측 완료
+
+예약시각12/9 22:49 KST이나 실제 heartbeat는12/10 17:24:42 KST에 도착했다. 정시실행으로 기록하지 않는다. DB조회17:25:23 KST. **고정24시간창12/8 22:48:13.508754~12/9 22:48:13.508754 KST**를 이력으로집계: cron3 720/720성공·실패0, 평균16.984ms/최대59.439ms. 고정창이후현재까지558회·실패0·최대80.043ms는 별도집계다.
+
+고정창의실제live queue 처리1건:12/9 12:20KST executor processed1/delivered0/errorNULL. 원천학습2세션(1초/14초), job revision2/complete/attempt0·배지0. 경계이후12/10 10:12KST live처리1건추가:학습1세션5초,revision1/complete/attempt0,processed1/delivered0/errorNULL. 두원천모두 첫학습300초정책에못미치는짧은기록이며신규지급조건충족근거없음. 원천→queue→자동처리실행은관측됐으나 **실제신규배지지급/반복성취/신규알림 E2E는 NOT_TESTED**로유지한다. 임의원천생성/강제지급/소급재실행0.
+
+현재30명82개·기간48보존, jobs complete32/attempt0/last_errorNULL, 대기·실패·중복·미전달·소진0. 활성화부터현재신규award/period/celebration/전달0. reviewACKNULL 유지. 현재H/G조회/G알림ON·단일cron3/2분, DB Lock대기0/active1(관측쿼리포함). 현시점queue0을과거모든순간queue0으로확대하지않는다. 고정창Supabase edge19286건/function_edge4746건·HTTP5xx0. 별도Cloudflare Worker CPU/메모리·장기/고부하검증은 NOT_TESTED.
+
+**24시간 cron/실행오류·기록보존 관측PASS**,실제조건충족지급E2E는미검증. 중대한중단조건미발견으로운영ON유지,추가운영쓰기0. 기존15분/1h/삭제ACK24h결과보존. 24h1회예약808b9e92-d6e9-43f1-8ef9-a978402d5d4d는완료후삭제하며자동재예약하지않는다. 제품/빌드/배포/Store변경0.
