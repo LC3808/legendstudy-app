@@ -1,0 +1,121 @@
+"""Pilot v2: layout candidates, shared blocks and revision-addressed review input.
+No automatic visual approval, content publication or production writes.
+"""
+import argparse, collections, hashlib, json, re, time
+from pathlib import Path
+import pymupdf as fitz
+from map_catalog import clean
+VERSION='layout-v2.3'
+ELECTIVES=['화법과 작문','언어와 매체','확률과 통계','미적분','기하']
+def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def lines(page):
+ return [dict(text=''.join(s['text'] for s in l['spans']).strip(),x=l['bbox'][0],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
+def extract(doc,role,variant,subject,count):
+ nodes=[]; rejected=[]; current=None
+ for p in doc:
+  ll=lines(p);text=p.get_text();header=' '.join(l['text'] for l in ll if l['y']<p.rect.height*.15)
+  labels=[e for e in ELECTIVES if clean(e) in clean(header)]
+  if len(labels)==1:current=labels[0]
+  # EBS explanation section labels also occur below the first-page answer table.
+  sectionlines=[l for l in ll if ('선택' in l['text'] or '영역' in l['text']) and any(clean(e) in clean(l['text']) for e in ELECTIVES)]
+  raw=[]
+  for l in ll:
+   m=re.match(r'^([1-9]\d?)\.(?!\d)\s*(.*)$',l['text'])
+   g=re.search(r'\[(\d{1,2})\s*[~～∼－-]\s*(\d{1,2})\]',l['text'])
+   if m and int(m[1])<=count:
+    # Leading-zero answer tables are excluded. Inline rows with multiple answers too.
+    if re.search(r'\d{1,2}\.(?!\d)\s*[①②③④⑤\ue000-\uf8ff]',m[2]) or re.fullmatch(r'[①②③④⑤\s]+',m[2]):continue
+    raw.append(dict(l,kind='question',number=int(m[1])))
+   elif g and int(g[1])<=int(g[2])<=count:
+    raw.append(dict(l,kind='shared',start=int(g[1]),stop=int(g[2])))
+  # Answer grids have >=3 numbered headings on one baseline.
+  if role=='explanation':
+   raw=[l for l in raw if l['kind']=='shared' or sum(bool(re.match(r'^[①②③④⑤]?\d{1,2}\.',v['text'])) and abs(v['y']-l['y'])<3 for v in ll)<3]
+  # Cluster actual heading starts; one-, two-, three-column layouts stay distinct.
+  xs=sorted(l['x'] for l in raw if l['kind']=='question');centres=[]
+  for x in xs:
+   if not centres or x-centres[-1]>p.rect.width*.18:centres.append(x)
+  if not centres:centres=[min([l['x'] for l in raw],default=25)]
+  for l in raw:
+   c=min(range(len(centres)),key=lambda i:abs(centres[i]-l['x']))
+   if l['kind']=='question' and abs(l['x']-centres[c])>14:
+    rejected.append(dict(page=p.number,reason='INDENTED_BODY_NUMBER',text=l['text']));continue
+   sec=current
+   preceding=[s for s in sectionlines if s['y']<=l['y']]
+   if preceding:
+    sec=next((e for e in ELECTIVES if clean(e) in clean(preceding[-1]['text'])),sec)
+   boundary=34 if subject=='국어' else 22 if subject=='수학' else count
+   if role=='question' and sec is not None and l.get('number',count)>0 and l.get('number',count)<=boundary:
+    rejected.append(dict(page=p.number,reason='ELECTIVE_BODY_NUMBER',text=l['text']));continue
+   # All sections still delimit regions; only selection is filtered later.
+   nodes.append(dict(l,page=p.number,col=c,cols=centres,section=sec if l.get('number',l.get('start',0))>boundary else '공통',width=p.rect.width,height=p.rect.height))
+  if sectionlines:
+   current=next((e for e in ELECTIVES if clean(e) in clean(sectionlines[-1]['text'])),current)
+ nodes.sort(key=lambda a:(a['page'],a['col'],a['y']))
+ # Repeated shared headings on same line are one block.
+ unique=[]
+ for n in nodes:
+  if unique and n['kind']=='shared' and unique[-1]['kind']=='shared' and (n['page'],n['col'],n.get('start'),n.get('stop'))==(unique[-1]['page'],unique[-1]['col'],unique[-1].get('start'),unique[-1].get('stop')) and n['y']-unique[-1]['y']<28:continue
+  unique.append(n)
+ nodes=unique;out=[]
+ for i,n in enumerate(nodes):
+  nxt=nodes[i+1] if i+1<len(nodes) else None;segments=[]
+  lastpage=nxt['page'] if nxt else n['page']
+  for pi in range(n['page'],lastpage+1):
+   p=doc[pi];page_nodes=[a for a in nodes if a['page']==pi];xs=page_nodes[0]['cols'] if page_nodes else n['cols']
+   start=n['col'] if pi==n['page'] else 0;end=nxt['col'] if nxt and pi==lastpage else len(xs)-1
+   for c in range(start,end+1):
+    header_lines=[l for l in lines(p) if l['y']<p.rect.height*.22 and re.search(r'영역|문제지|홀수형|짝수형|제[1-5]교시',l['text'])]
+    body_top=max([l['end']+5 for l in header_lines],default=45)
+    if pi==0 and page_nodes:body_top=max(body_top,min(a['y']-3 for a in page_nodes))
+    y0=n['y']-3 if pi==n['page'] and c==n['col'] else body_top
+    y1=nxt['y']-3 if nxt and pi==nxt['page'] and c==nxt['col'] else p.rect.height-40
+    if y1<=y0:continue
+    x0=max(0,xs[c]-5);x1=xs[c+1]-5 if c+1<len(xs) else p.rect.width-20
+    segments.append(dict(page=pi,rect=[round(x0/p.rect.width,6),round(max(0,y0)/p.rect.height,6),round(x1/p.rect.width,6),round(min(p.rect.height,y1)/p.rect.height,6)]))
+  item={k:v for k,v in n.items() if k in ['kind','number','start','stop','section','text']};item['segments']=segments
+  elective=next((e for e in ELECTIVES if e in variant),None)
+  item['selected']=n['section'] in (None,'공통',elective) if elective else True
+  item['section_verified']=not elective or n['section'] is not None
+  out.append(item)
+ return out,rejected
+
+def region_text(doc,regions):
+ return '\n'.join(doc[s['page']].get_text(clip=fitz.Rect(*[v*(doc[s['page']].rect.width if i%2==0 else doc[s['page']].rect.height) for i,v in enumerate(s['rect'])])) for s in regions)
+
+def build(work,output):
+ start=time.monotonic();old=json.loads((work/'pilot/manifest.json').read_text());root=Path(json.loads((work/'inventory.json').read_text())['source']);db=json.loads((work/'pilot/db_questions.json').read_text());by={(d['answer_key_version_id'],d['question_number']):d for d in db};items=[];sources={};stats=[]
+ catalog={k['key_id']:k for k in json.loads((work/'manifest.json').read_text())['keys']}
+ for r in old['reports']:
+  k=catalog[r['key_id']];exam_title=f"{k['year']}년 {k['exam_month']}월 고{k['grade_level']} "+{'csat':'수능','evaluation_mock':'모의평가','national_mock':'학력평가'}[k['exam_type']]
+  parsed={};docs={};roles={}
+  for f in r['files']:
+   sid=f['sha256'];path=root/f['path'];actual=hashlib.sha256(path.read_bytes()).hexdigest()
+   if actual!=sid:raise ValueError('SOURCE_CHANGED')
+   doc=fitz.open(path);docs[f['role']]=doc;roles[f['role']]=sid
+   sources[sid]=dict(path=str(path),sha256=sid,pages=len(doc),role=f['role'],revision_evidence=f['source_revision_match'])
+   parsed[f['role']],rejected=extract(doc,f['role'],r['variant'],r['subject'],r['question_count'])
+   stats.append(dict(subject=r['subject'],role=f['role'],rejected=len(rejected),headings=sum(x['kind']=='question' and x['selected'] for x in parsed[f['role']])))
+  for number in range(1,r['question_count']+1):
+   d=by[(r['key_id'],number)];regions={};shared={};issues=[]
+   for role in ['question','explanation']:
+    ns=[n for n in parsed[role] if n['kind']=='question' and n['selected'] and n['number']==number]
+    regions[role]=ns[0]['segments'] if len(ns)==1 else []
+    if len(ns)!=1:issues.append(role.upper()+'_AMBIGUOUS_OR_MISSING')
+    if any(not n['section_verified'] for n in ns):issues.append(role.upper()+'_ELECTIVE_UNCONFIRMED')
+    shared[role]=[dict(id=digest([roles[role],n['segments']]),segments=n['segments'],start=n['start'],stop=n['stop']) for n in parsed[role] if n['kind']=='shared' and n['selected'] and n['start']<=number<=n['stop']]
+   et=region_text(docs['explanation'],regions['explanation']);qt=region_text(docs['question'],regions['question'])
+   found=re.findall(r'(?:정답|㛫⇋)\s*([①②③④⑤])',et)
+   answers=[ord(c)-ord('①')+1 for c in found]
+   answer_check='MATCH' if answers and set(answers)==set(d['accepted_answers']) else 'MISMATCH' if answers else 'NOT_VERIFIED'
+   points=re.findall(r'\[\s*(\d+(?:\.\d+)?)\s*점\s*\]',qt);point_check='MATCH' if points and all(float(x)==float(d['points']) for x in points) else 'MISMATCH' if points else 'NOT_VERIFIED'
+   if answer_check!='MATCH':issues.append('ANSWER_'+answer_check)
+   if point_check=='MISMATCH':issues.append('POINTS_MISMATCH')
+   if r['subject']=='영어' and number<=17:issues.append('AUDIO_SEGMENT_NOT_VERIFIED')
+   item=dict(id=d['question_id'],exam_id=r['exam_id'],exam_title=exam_title,key_id=r['key_id'],subject=r['subject'],variant=r['variant'],number=number,db=d,sources=roles,regions=regions,shared=shared,answer_check=answer_check,points_check=point_check,issues=issues,rights='NOT_VERIFIED',status='PENDING',publication_allowed=False,pipeline=VERSION)
+   item['content_revision']=digest(item);items.append(item)
+  for doc in docs.values():doc.close()
+ output.mkdir(parents=True,exist_ok=True);payload=dict(pipeline=VERSION,items=items,sources=sources,stats=stats,seconds=time.monotonic()-start,publication_allowed=False)
+ target=output/'review-input.json';target.write_text(json.dumps(payload,ensure_ascii=False,indent=2));print(json.dumps(dict(items=len(items),paired=sum(bool(i['regions']['question'] and i['regions']['explanation']) for i in items),answer_match=sum(i['answer_check']=='MATCH' for i in items),stats=stats,seconds=payload['seconds']),ensure_ascii=False))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();build(a.work,a.output)

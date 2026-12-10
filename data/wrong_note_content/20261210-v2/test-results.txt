@@ -1,0 +1,6 @@
+Python pipeline/review: 25 PASS
+Disposable local PostgreSQL 17: 24 assertions PASS
+Flutter wrong_notes_phase2_test: 4 PASS
+Flutter analyze new module/test: PASS
+Browser: source/crop display and NEEDS_FIX persistence verified; discovered header overflow, parser updated; final visual accuracy NOT_TESTED
+No production database writes, backfill, payment activation or content publishing.
