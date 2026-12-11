@@ -1,0 +1,20 @@
+{
+  "status": "PARTIAL",
+  "production_writes": 0,
+  "live_columns": 101,
+  "live_policies": 11,
+  "live_triggers": 9,
+  "candidate_installed": false,
+  "production_namespace_preflight": true,
+  "local_actual_delete_guard": "PASS; exact production scoring_answer_guard body, MD5 bd1763a58680d8b7ee0cb3adbf320809",
+  "local_column_grants": "PASS; candidate-consumed test columns checked against production SELECT ACL and granted column-wise",
+  "local_sql_calls": 77,
+  "base_assertions_preserved": 76,
+  "full_production_schema_clone": "NOT_TESTED",
+  "app90_server_e2e": "NOT_TESTED",
+  "limitations": [
+    "Synthetic fixture retains its original schema subset; actual insert-time scoring/capture/account lifecycle trigger dependency graph not restored",
+    "Account deletion covered by existing synthetic cascade/lifecycle test, not production worker E2E"
+  ],
+  "approval": "Owner approval required for production migration or historical notebook exposure"
+}

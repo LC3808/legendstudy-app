@@ -1,0 +1,12 @@
+{
+  "answer_key_rows": 19535,
+  "existing_approved_math_physical_items": 30,
+  "new_history_physical_items": 20,
+  "verified_physical_items_within_audited_exams": 50,
+  "remaining_unverified_key_rows": 19485,
+  "whole_corpus_unique_physical_questions": "NOT_VERIFIED",
+  "cross_key_merges": 0,
+  "common_passage_merges": 0,
+  "answer_revision_and_body_revision": "Kept separate; source SHA and content_revision retained per item",
+  "full_build_eta": "NOT_VERIFIED; pure visual labor and other subject measurements remain incomplete"
+}

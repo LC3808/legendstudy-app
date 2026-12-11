@@ -1,0 +1,87 @@
+{
+  "key": {
+    "year": 2025,
+    "key_id": "e6a2fa8e-ec3a-557b-9508-7dff35787637",
+    "exam_id": "b7ee50e9-a561-5bca-9f3f-e560f6dd59b3",
+    "exam_date": null,
+    "exam_type": "national_mock",
+    "exam_month": 3,
+    "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+    "grade_level": 2,
+    "academic_year": null,
+    "paper_variant": "공통",
+    "source_digest": "2669ed53c365563cfdd8ed13662bd27d5db02a98513e4966a3615a8e69661d2f",
+    "question_count": 20,
+    "exam_subject_id": "8c351255-2caf-5e66-ba4d-6aa4f922f1e1",
+    "raw_subject_label": "한국사",
+    "answer_key_revision": 1,
+    "points_source_digest": "9729aeef43e629f56de76aeb24127a2e55fa7596bae49d7912b6b643654866f6",
+    "subject_normalized": "한국사",
+    "excluded_reason": null,
+    "question_candidates": [
+      {
+        "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v2/acquired/349841b8af87.pdf",
+        "sha256": "72e3baa98ff469e891612c19cb2a4a50aa05c0053e47925379756ad9141bef2a",
+        "internal_identity": true,
+        "variant_confirmed": true,
+        "resource_ids": [
+          "b38bc1fe-a54c-56bf-ab7b-eec441f85c51"
+        ],
+        "resource_binding": "SUPPLEMENTAL_TITLE_SCOPE_CANDIDATE",
+        "answer_key_revision_match": "NOT_TESTED",
+        "supplemental": true
+      }
+    ],
+    "explanation_candidates": [
+      {
+        "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v2/acquired/d1c62db5bf9b.pdf",
+        "sha256": "0fa73bce7776b533b144f23230ea273cccc224a8ab9aa7bbe564417420816645",
+        "internal_identity": false,
+        "variant_confirmed": false,
+        "resource_ids": [
+          "4aef7115-b1d2-51ec-b1c7-77a8f6750ab0"
+        ],
+        "resource_binding": "SUPPLEMENTAL_TITLE_SCOPE_CANDIDATE",
+        "answer_key_revision_match": "NOT_TESTED",
+        "supplemental": true,
+        "quarantined": true,
+        "quarantine_reason": "VISUAL_SUBJECT_MISMATCH: one-page ethics explanations, printed page 17, no Korean history"
+      },
+      {
+        "path": "/Users/woojinchang/development/legendstudy-content-work/20261211-expansion/acquired/2669ed53c365563cfdd8ed13662bd27d5db02a98513e4966a3615a8e69661d2f.pdf",
+        "sha256": "2669ed53c365563cfdd8ed13662bd27d5db02a98513e4966a3615a8e69661d2f",
+        "internal_identity": true,
+        "identity_evidence": "Visual Korean-history1-20 explanations + exact existing answer_key source_digest",
+        "variant_confirmed": true,
+        "resource_ids": [],
+        "resource_binding": "PENDING_RESOURCE_REGISTRATION_NO_PRODUCTION_WRITE",
+        "answer_key_revision_match": "SOURCE_HASH_MATCH",
+        "supplemental": true,
+        "source_page": "https://tong.ddonitong.com/40",
+        "rights_status": "EXPLICIT_REDISTRIBUTION_RESTRICTION_REQUIRES_PERMISSION",
+        "publication_allowed": false
+      }
+    ],
+    "answer_candidates": [],
+    "script_candidates": [],
+    "catalog_gaps": [],
+    "status": "PARTIAL",
+    "question_content_status": "NOT_BUILT",
+    "rights_status": "NOT_VERIFIED",
+    "publication_allowed": false
+  },
+  "new_ready": 0,
+  "new_exact_key_source_binding": 1,
+  "status_counts": {
+    "READY": 665,
+    "EXCLUDED": 181,
+    "PARTIAL": 60,
+    "UNMATCHED": 40
+  },
+  "wrong_source_quarantine_preserved": true,
+  "new_source_bytes": 126714,
+  "new_source_pages": 1,
+  "rights_note": "PDF explicitly states EBSi-only provision and prohibits unauthorized redistribution; technical acquisition is not a license",
+  "owner_requested_files": [],
+  "owner_request_status": "No confirmed additional Owner request yet; remaining100 not resolved"
+}

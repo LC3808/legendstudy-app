@@ -5,15 +5,15 @@ import argparse, collections, hashlib, json, re, time
 from pathlib import Path
 import pymupdf as fitz
 from map_catalog import clean
-VERSION='layout-v3.5'
+VERSION='layout-v3.6'
 ELECTIVES=['화법과 작문','언어와 매체','확률과 통계','미적분','기하']
 def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 HEADING_TRANSLATION=str.maketrans('０１２３４５６７８９．','0123456789.')
 def lines(page):
  return [dict(text=''.join(s['text'] for s in l['spans']).strip().translate(HEADING_TRANSLATION),x=l['bbox'][0],right=l['bbox'][2],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
-def trim_math_segment(page,rect,role):
+def trim_math_segment(page,rect,role,history_footer=False):
  """Trim proven two-column math furniture, retaining text, vector and image ink.
- Only called for the math profile; other subject layouts keep their boundaries.
+ Also used for the audited history two-column question / one-column explanation profile.
  """
  x0,y0,x1,y1=rect;w=page.rect.width;h=page.rect.height
  drawings=page.get_drawings()
@@ -23,10 +23,10 @@ def trim_math_segment(page,rect,role):
  if top:y0=max(y0,max(top))
  if bottom:y1=min(y1,min(bottom))
  ll=lines(page)
- if role=='question':
+ if role=='question' or history_footer:
   # Printed folio is centred below the writing area. End-of-section instructions
   # are not question conditions (their heading is explicitly labelled).
-  footer=[l['y']-10 for l in ll if l['y']>h*.88 and w*.46<l['x']<w*.54 and l['text'].isdigit()]
+  footer=[l['y']-10 for l in ll if l['y']>h*.88 and w*(.42 if history_footer else .46)<l['x']<w*.54 and l['text'].isdigit()]
   notice=[l['y']-8 for l in ll if l['y']>h*.7 and x0<=l['x']<x1 and '확인 사항' in l['text']]
   if footer:y1=min(y1,min(footer))
   if notice:y1=min(y1,min(notice))
@@ -52,6 +52,17 @@ def trim_math_segment(page,rect,role):
   if r.x0>=x0 and r.x1<=x1 and r.y0>=y0 and r.y1<=y1:ink.append(r)
  return [x0,max(y0,min(r.y0 for r in ink)-4),x1,min(y1,max(r.y1 for r in ink)+4)]
 
+def elective_banner(text):
+ """Explicit section titles only, never an incidental mention in a solution."""
+ return any(clean(e) in clean(text) for e in ELECTIVES) and (
+  '선택' in text or '영역' in text or
+  any(clean(text)==clean('['+e+']') for e in ELECTIVES))
+
+def column_at(x,centres):
+ # Centred section banners belong to the column containing them, not the
+ # nearest heading start (which could be the following column).
+ return max((i for i,start in enumerate(centres) if start-5<=x),default=0)
+
 def extract(doc,role,variant,subject,count):
  nodes=[]; rejected=[]; current=None
  for p in doc:
@@ -59,7 +70,7 @@ def extract(doc,role,variant,subject,count):
   labels=[e for e in ELECTIVES if clean(e) in clean(header)]
   if len(labels)==1:current=labels[0]
   # EBS explanation section labels also occur below the first-page answer table.
-  sectionlines=[l for l in ll if ('선택' in l['text'] or '영역' in l['text']) and any(clean(e) in clean(l['text']) for e in ELECTIVES)]
+  sectionlines=[l for l in ll if elective_banner(l['text'])]
   raw=[]
   for l in ll:
    m=re.match(r'^([1-9]\d?)\.(?!\d)\s*(.*)$',l['text'])
@@ -72,7 +83,7 @@ def extract(doc,role,variant,subject,count):
     raw.append(dict(l,kind='shared',start=int(g[1]),stop=int(g[2])))
   # Answer grids have >=3 numbered headings on one baseline.
   if role=='explanation':
-   raw=[l for l in raw if l['kind']=='shared' or sum(bool(re.match(r'^[①②③④⑤]?\d{1,2}\.',v['text'])) and abs(v['y']-l['y'])<3 for v in ll)<3]
+   raw=[l for l in raw if l['kind']=='shared' or sum(bool(re.fullmatch(r'[①②③④⑤]?\d{1,2}\.\s*[①②③④⑤0-9\s]*',v['text'])) and abs(v['y']-l['y'])<3 for v in ll)<3]
   # Cluster actual heading starts; one-, two-, three-column layouts stay distinct.
   xs=sorted(l['x'] for l in raw);centres=[]
   for x in xs:
@@ -83,7 +94,7 @@ def extract(doc,role,variant,subject,count):
    if l['kind']=='question' and abs(l['x']-centres[c])>14:
     rejected.append(dict(page=p.number,reason='INDENTED_BODY_NUMBER',text=l['text']));continue
    sec=current
-   preceding=[s for s in sectionlines if s['y']<=l['y']]
+   preceding=sorted((s for s in sectionlines if (column_at(s['x'],centres),s['y'])<=(c,l['y'])),key=lambda s:(column_at(s['x'],centres),s['y']))
    if preceding:
     sec=next((e for e in ELECTIVES if clean(e) in clean(preceding[-1]['text'])),sec)
    boundary=34 if subject=='국어' else 22 if subject=='수학' else count
@@ -92,7 +103,8 @@ def extract(doc,role,variant,subject,count):
    # All sections still delimit regions; only selection is filtered later.
    nodes.append(dict(l,page=p.number,col=c,cols=centres,section=sec if l.get('number',l.get('start',0))>boundary else '공통',width=p.rect.width,height=p.rect.height))
   if sectionlines:
-   current=next((e for e in ELECTIVES if clean(e) in clean(sectionlines[-1]['text'])),current)
+   last_section=max(sectionlines,key=lambda s:(column_at(s['x'],centres),s['y']))
+   current=next((e for e in ELECTIVES if clean(e) in clean(last_section['text'])),current)
  # Carry document column geometry across pages lacking an anchor in one column.
  # Shared-passage headings are first-class anchors, not body text.
  centres=[]
@@ -142,14 +154,14 @@ def extract(doc,role,variant,subject,count):
       y0=y1
     x0=max(0,xs[c]-5);x1=xs[c+1]-.5 if c+1<len(xs) else p.rect.width-20
     # A new elective's answer grid belongs to neither the previous question nor its explanation.
-    boundaries=[l['y']-3 for l in lines(p) if x0<=l['x']<x1 and y0<l['y']-3<y1 and ((role=='explanation' and '선택' in l['text'] and any(clean(e) in clean(l['text']) for e in ELECTIVES)) or (role=='question' and re.fullmatch(r'단답형',l['text'])))]
+    boundaries=[l['y']-3 for l in lines(p) if x0<=l['x']<x1 and y0<l['y']-3<y1 and ((role=='explanation' and elective_banner(l['text'])) or (role=='question' and re.fullmatch(r'단답형',l['text'])))]
     if boundaries:y1=min(boundaries);stopped=True
     if y1-y0<2:
      if stopped:break
      continue
-    if subject=='수학' and len(xs)==2:
-     if c==0:x1=min(x1,p.rect.width/2-2) if role=='question' else xs[1]-4
-     trimmed=trim_math_segment(p,[x0,y0,x1,y1],role)
+    if (subject=='수학' and len(xs)==2) or (subject=='한국사' and ((role=='question' and len(xs)==2) or (role=='explanation' and len(xs)==1))):
+     if c==0 and len(xs)==2:x1=min(x1,p.rect.width/2-2) if role=='question' else xs[1]-4
+     trimmed=trim_math_segment(p,[x0,y0,x1,y1],role,history_footer=subject=='한국사')
      if trimmed is None:continue
      x0,y0,x1,y1=trimmed
     segments.append(dict(page=pi,rect=[round(x0/p.rect.width,6),round(max(0,y0)/p.rect.height,6),round(x1/p.rect.width,6),round(min(p.rect.height,y1)/p.rect.height,6)]))

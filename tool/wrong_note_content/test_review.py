@@ -105,4 +105,44 @@ class ReviewTests(unittest.TestCase):
   self.assertEqual(len(ns[0]['segments']),2)
   right=ns[0]['segments'][1];self.assertLess(right['rect'][1]*800,120)
   self.assertGreater(right['rect'][3]*800,120);d.close()
+class ElectiveColumnTests(unittest.TestCase):
+ def test_split_answer_grid_not_a_question(self):
+  d=fitz.open();p=d.new_page()
+  p.insert_text((40,90),'11.')
+  p.insert_text((100,90),'③12.',fontname='korea')
+  p.insert_text((170,90),'⑤13.',fontname='korea')
+  p.insert_text((40,250),'11. Actual explanation')
+  ns,_=extract(d,'explanation','공통','한국사',20)
+  self.assertEqual(len(ns),1);self.assertIn('Actual',ns[0]['text']);d.close()
+ def test_history_footer_removed_without_losing_image(self):
+  from refine import trim_math_segment
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.insert_text((40,100),'1. Historical image')
+  p.draw_rect(fitz.Rect(50,150,250,300));p.insert_text((40,340),'A B C D E')
+  p.insert_text((265,760),'1');p.insert_text((500,770),'LOGO')
+  r=trim_math_segment(p,[35,80,580,790],'explanation',history_footer=True)
+  self.assertGreater(r[3],340);self.assertLess(r[3],400);d.close()
+ def test_bracket_banner_is_not_body_mention(self):
+  from refine import elective_banner
+  self.assertTrue(elective_banner('[확률과통계]'))
+  self.assertFalse(elective_banner('확률과 통계의 성질을 이용하면'))
+ def test_three_column_section_reading_order(self):
+  d=fitz.open();p=d.new_page(width=900,height=1200)
+  p.insert_text((40,100),'22. Common solution')
+  p.insert_text((390,200),'[확률과통계]',fontname='korea')
+  p.insert_text((320,260),'23. Probability')
+  p.insert_text((600,100),'24. Probability continuation')
+  p=d.new_page(width=900,height=1200)
+  p.insert_text((40,100),'30. Probability final')
+  p.insert_text((120,600),'[미적분]',fontname='korea')
+  p.insert_text((40,660),'23. Calculus')
+  p.insert_text((320,100),'24. Calculus continuation')
+  p.insert_text((600,100),'25. Calculus')
+  ns,_=extract(d,'explanation','확률과 통계','수학',30)
+  selected=[n for n in ns if n['selected']]
+  self.assertEqual([n['number'] for n in selected],[22,23,24,30])
+  self.assertTrue(all(n['section_verified'] for n in selected))
+  final=next(n for n in ns if n['number']==30)
+  self.assertLess(final['segments'][-1]['rect'][3]*1200,600)
+  d.close()
 if __name__=='__main__':unittest.main()

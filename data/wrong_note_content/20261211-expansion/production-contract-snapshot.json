@@ -1,0 +1,2255 @@
+{
+  "schema": {
+    "grants": [
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "legendstudy_material_sync",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "legendstudy_material_sync",
+        "grantor": "postgres",
+        "table_name": "content_items",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "anon",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_questions",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "legendstudy_material_sync",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "legendstudy_material_sync",
+        "grantor": "postgres",
+        "table_name": "exam_subjects",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "mock_exam_answers",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "authenticated",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "service_role",
+        "grantor": "postgres",
+        "table_name": "mock_exam_attempts",
+        "is_grantable": "NO",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "INSERT",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "SELECT",
+        "with_hierarchy": "YES"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "UPDATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "DELETE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRUNCATE",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "REFERENCES",
+        "with_hierarchy": "NO"
+      },
+      {
+        "grantee": "postgres",
+        "grantor": "postgres",
+        "table_name": "mock_exam_result_snapshots",
+        "is_grantable": "YES",
+        "table_schema": "public",
+        "table_catalog": "postgres",
+        "privilege_type": "TRIGGER",
+        "with_hierarchy": "NO"
+      }
+    ],
+    "columns": [
+      {
+        "type": "uuid",
+        "table": "content_items",
+        "column": "id",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "content_items",
+        "column": "source_post_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "source_content_key",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "slug",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "content_type",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "title",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "summary",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "source_url",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "content_items",
+        "column": "published_at",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "content_items",
+        "column": "source_updated_at",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "content_items",
+        "column": "feed_updated_at",
+        "default": "GREATEST(published_at, source_updated_at)",
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "content_items",
+        "column": "thumbnail_url",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "boolean",
+        "table": "content_items",
+        "column": "is_active",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "content_items",
+        "column": "merged_into_content_item_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "content_items",
+        "column": "created_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "content_items",
+        "column": "updated_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "exam_questions",
+        "column": "answer_key_version_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "exam_questions",
+        "column": "question_number",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "exam_questions",
+        "column": "answer_type",
+        "default": "'multiple_choice'::text",
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "exam_questions",
+        "column": "correct_answer",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "numeric",
+        "table": "exam_questions",
+        "column": "points",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint[]",
+        "table": "exam_questions",
+        "column": "accepted_answers",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "boolean",
+        "table": "exam_questions",
+        "column": "all_credit",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "exam_questions",
+        "column": "question_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_questions",
+        "column": "unit",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_questions",
+        "column": "domain",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_questions",
+        "column": "item_type",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "uuid",
+        "table": "exam_subjects",
+        "column": "id",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "exam_subjects",
+        "column": "content_item_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "exam_subjects",
+        "column": "source_subject_key",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "exam_subjects",
+        "column": "subject_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_subjects",
+        "column": "raw_subject_label",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_subjects",
+        "column": "taxonomy_version",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_subjects",
+        "column": "mapping_status",
+        "default": "'unmapped'::text",
+        "notnull": true
+      },
+      {
+        "type": "numeric(4,3)",
+        "table": "exam_subjects",
+        "column": "mapping_confidence",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_subjects",
+        "column": "mapping_note",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "exam_subjects",
+        "column": "mapping_rule_version",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "exam_subjects",
+        "column": "verified_at",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "integer",
+        "table": "exam_subjects",
+        "column": "display_order",
+        "default": "0",
+        "notnull": true
+      },
+      {
+        "type": "boolean",
+        "table": "exam_subjects",
+        "column": "is_active",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "exam_subjects",
+        "column": "created_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "exam_subjects",
+        "column": "updated_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_answers",
+        "column": "attempt_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_answers",
+        "column": "question_number",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_answers",
+        "column": "answer_key_version_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_answers",
+        "column": "submitted_answer",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_answers",
+        "column": "correct_answer_snapshot",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "numeric",
+        "table": "mock_exam_answers",
+        "column": "points_snapshot",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "boolean",
+        "table": "mock_exam_answers",
+        "column": "is_correct",
+        "default": "(all_credit_snapshot OR COALESCE((submitted_answer = ANY (accepted_answers_snapshot)), (submitted_answer = correct_answer_snapshot), false))",
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_answers",
+        "column": "answer_type",
+        "default": "'multiple_choice'::text",
+        "notnull": true
+      },
+      {
+        "type": "smallint[]",
+        "table": "mock_exam_answers",
+        "column": "accepted_answers_snapshot",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "boolean",
+        "table": "mock_exam_answers",
+        "column": "all_credit_snapshot",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_answers",
+        "column": "question_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_answers",
+        "column": "unit",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_answers",
+        "column": "domain",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_answers",
+        "column": "item_type",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "numeric",
+        "table": "mock_exam_answers",
+        "column": "awarded_points",
+        "default": "\nCASE\n    WHEN (all_credit_snapshot OR COALESCE((submitted_answer = ANY (accepted_answers_snapshot)), (submitted_answer = correct_answer_snapshot), false)) THEN points_snapshot\n    ELSE (0)::numeric\nEND",
+        "notnull": false
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_attempts",
+        "column": "id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_attempts",
+        "column": "user_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_attempts",
+        "column": "study_session_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_attempts",
+        "column": "exam_subject_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_attempts",
+        "column": "paper_variant",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_attempts",
+        "column": "answer_key_version_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_attempts",
+        "column": "grade_cutoff_version_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_attempts",
+        "column": "scoring_version",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "mock_exam_attempts",
+        "column": "submitted_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "mock_exam_attempts",
+        "column": "created_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "numeric",
+        "table": "mock_exam_attempts",
+        "column": "raw_score",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "integer",
+        "table": "mock_exam_attempts",
+        "column": "max_score",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_attempts",
+        "column": "question_count",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_attempts",
+        "column": "correct_count",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_attempts",
+        "column": "unanswered_count",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_attempts",
+        "column": "grade",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_attempts",
+        "column": "grade_status",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "jsonb",
+        "table": "mock_exam_attempts",
+        "column": "request_payload",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_result_snapshots",
+        "column": "attempt_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_result_snapshots",
+        "column": "user_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_result_snapshots",
+        "column": "exam_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_result_snapshots",
+        "column": "exam_subject_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_result_snapshots",
+        "column": "answer_key_version_id",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "exam_title",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "subject_label",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_result_snapshots",
+        "column": "year",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_result_snapshots",
+        "column": "academic_year",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "date",
+        "table": "mock_exam_result_snapshots",
+        "column": "exam_date",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_result_snapshots",
+        "column": "grade_level",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "uuid",
+        "table": "mock_exam_result_snapshots",
+        "column": "subject_id",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "paper_variant",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "numeric",
+        "table": "mock_exam_result_snapshots",
+        "column": "raw_score",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "integer",
+        "table": "mock_exam_result_snapshots",
+        "column": "max_score",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_result_snapshots",
+        "column": "grade_best",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_result_snapshots",
+        "column": "grade_worst",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "smallint",
+        "table": "mock_exam_result_snapshots",
+        "column": "actual_grade",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "grade_kind",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "jsonb",
+        "table": "mock_exam_result_snapshots",
+        "column": "grade_basis",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "cutoff_revision",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "mock_exam_result_snapshots",
+        "column": "submitted_at",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "input_method",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "integer",
+        "table": "mock_exam_result_snapshots",
+        "column": "attempt_number",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "mock_exam_result_snapshots",
+        "column": "captured_at",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "type": "text",
+        "table": "mock_exam_result_snapshots",
+        "column": "metadata_origin",
+        "default": null,
+        "notnull": true
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "is_active",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "content_items",
+        "permissive": "PERMISSIVE",
+        "policyname": "content_items_public_active_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "legendstudy_material_sync"
+        ],
+        "tablename": "content_items",
+        "permissive": "PERMISSIVE",
+        "policyname": "material_sync_worker",
+        "schemaname": "public",
+        "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM answer_key_versions k\n  WHERE (k.id = exam_questions.answer_key_version_id)))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "exam_questions",
+        "permissive": "PERMISSIVE",
+        "policyname": "exam_questions_public_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(is_active AND (EXISTS ( SELECT 1\n   FROM content_items c\n  WHERE ((c.id = exam_subjects.content_item_id) AND c.is_active))))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "exam_subjects",
+        "permissive": "PERMISSIVE",
+        "policyname": "exam_subjects_public_active_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "legendstudy_material_sync"
+        ],
+        "tablename": "exam_subjects",
+        "permissive": "PERMISSIVE",
+        "policyname": "material_sync_worker",
+        "schemaname": "public",
+        "with_check": "true"
+      },
+      {
+        "cmd": "ALL",
+        "qual": "account_service_allowed()",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_answers",
+        "permissive": "RESTRICTIVE",
+        "policyname": "account_lifecycle_restriction",
+        "schemaname": "public",
+        "with_check": "account_service_allowed()"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM mock_exam_attempts a\n  WHERE ((a.id = mock_exam_answers.attempt_id) AND (a.user_id = ( SELECT auth.uid() AS uid)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_answers",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_exam_answers_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "account_service_allowed()",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_attempts",
+        "permissive": "RESTRICTIVE",
+        "policyname": "account_lifecycle_restriction",
+        "schemaname": "public",
+        "with_check": "account_service_allowed()"
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_attempts",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_exam_attempts_owner_delete",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_attempts",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_exam_attempts_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT account_service_allowed() AS account_service_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_result_snapshots",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_result_owner_read",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "table": "mock_exam_attempts",
+        "definition": "CREATE TRIGGER account_lifecycle_statement BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH STATEMENT EXECUTE FUNCTION account_private.caller_write_gate()"
+      },
+      {
+        "table": "mock_exam_attempts",
+        "definition": "CREATE TRIGGER account_lifecycle_write BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION account_private.personal_write_gate()"
+      },
+      {
+        "table": "mock_exam_attempts",
+        "definition": "CREATE TRIGGER mock_result_capture AFTER INSERT ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION capture_mock_result_trigger()"
+      },
+      {
+        "table": "mock_exam_attempts",
+        "definition": "CREATE CONSTRAINT TRIGGER scoring_attempt_consistency AFTER INSERT ON public.mock_exam_attempts DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION scoring_attempt_consistency()"
+      },
+      {
+        "table": "mock_exam_attempts",
+        "definition": "CREATE TRIGGER scoring_attempt_guard BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION scoring_attempt_guard()"
+      },
+      {
+        "table": "mock_exam_answers",
+        "definition": "CREATE TRIGGER scoring_answer_guard BEFORE DELETE OR UPDATE ON public.mock_exam_answers FOR EACH ROW EXECUTE FUNCTION scoring_answer_guard()"
+      },
+      {
+        "table": "mock_exam_answers",
+        "definition": "CREATE CONSTRAINT TRIGGER scoring_answers_consistency AFTER INSERT ON public.mock_exam_answers DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION scoring_attempt_consistency()"
+      },
+      {
+        "table": "mock_exam_result_snapshots",
+        "definition": "CREATE TRIGGER mock_grade_capture AFTER INSERT ON public.mock_exam_result_snapshots FOR EACH ROW EXECUTE FUNCTION capture_mock_grade_derivation()"
+      },
+      {
+        "table": "mock_exam_result_snapshots",
+        "definition": "CREATE TRIGGER mock_result_snapshot_immutable BEFORE UPDATE ON public.mock_exam_result_snapshots FOR EACH ROW EXECUTE FUNCTION mock_result_snapshot_guard()"
+      }
+    ],
+    "functions": [
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "authenticated=X/postgres"
+        ],
+        "args": "p_attempt_id uuid",
+        "name": "fetch_own_mock_attempt",
+        "schema": "public",
+        "definition": "CREATE OR REPLACE FUNCTION public.fetch_own_mock_attempt(p_attempt_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a public.mock_exam_attempts; result jsonb;\nbegin\n  if not account_private.allowed(auth.uid()) then raise exception 'LOGIN_REQUIRED' using errcode='42501'; end if;\n  select * into a from public.mock_exam_attempts where id=p_attempt_id and user_id=auth.uid();\n  if not found then return null; end if;\n  select (to_jsonb(a)-'request_payload') || jsonb_build_object(\n    'answers',(select jsonb_agg(to_jsonb(v) order by question_number) from public.mock_exam_answers v where attempt_id=a.id),\n    'key_source',jsonb_build_object('version',k.version,'status',k.status,\n      'source_name',k.source_name,'source_url',k.source_url,'verified_at',k.verified_at),\n    'cutoff_source',case when g.id is null then null else jsonb_build_object('version',g.version,\n      'status',g.status,'basis',g.basis,'certainty',g.certainty,'source_name',g.source_name,\n      'source_url',g.source_url,'verified_at',g.verified_at) end)\n    into result from public.answer_key_versions k left join public.grade_cutoff_versions g on g.id=a.grade_cutoff_version_id\n    where k.id=a.answer_key_version_id;\n  return result;\nend;\n$function$\n"
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "authenticated=X/postgres"
+        ],
+        "args": "",
+        "name": "account_service_allowed",
+        "schema": "public",
+        "definition": "CREATE OR REPLACE FUNCTION public.account_service_allowed()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$select account_private.allowed(auth.uid())$function$\n"
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "authenticated=X/postgres"
+        ],
+        "args": "p_attempt_id uuid, p_study_session_id uuid, p_answer_key_version_id uuid, p_grade_cutoff_version_id uuid, p_scoring_version text, p_answers jsonb",
+        "name": "submit_mock_attempt",
+        "schema": "public",
+        "definition": "CREATE OR REPLACE FUNCTION public.submit_mock_attempt(p_attempt_id uuid, p_study_session_id uuid, p_answer_key_version_id uuid, p_grade_cutoff_version_id uuid, p_scoring_version text, p_answers jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare owner_id uuid := auth.uid(); k public.answer_key_versions; g public.grade_cutoff_versions;\n  prior public.mock_exam_attempts; normalized jsonb; request jsonb; questions jsonb; result jsonb;\nbegin\n  perform account_private.lock_subject(owner_id); if not account_private.allowed(owner_id) then raise exception 'LOGIN_REQUIRED' using errcode='42501'; end if;\n  if p_attempt_id is null or p_answer_key_version_id is null or (p_scoring_version is null or p_scoring_version not in ('mcq5-v1','mixed-v2','mixed-v3-decimal')) then\n    raise exception 'INVALID_REQUEST' using errcode='22023'; end if;\n  -- UUID-scoped lock makes identical concurrent retry atomic; collision only serializes.\n  perform pg_advisory_xact_lock(hashtextextended(p_attempt_id::text,0));\n  select * into prior from public.mock_exam_attempts where id=p_attempt_id;\n  if found then\n    if prior.user_id <> owner_id then raise exception 'ATTEMPT_CONFLICT' using errcode='23505'; end if;\n    normalized := case when prior.scoring_version in('mixed-v2','mixed-v3-decimal') then public.scoring_normalize_answers_v2(p_answers,prior.question_count) else public.scoring_normalize_answers(p_answers,prior.question_count) end;\n  else\n    if p_scoring_version='mixed-v3-decimal' and not (select decimal_enabled from public.mock_grade_feature_control where singleton) then raise exception 'DECIMAL_SCORING_DISABLED' using errcode='55000';end if;\n    -- New submissions require the current published key; the lock serializes demotion.\n    select * into k from public.answer_key_versions\n      where id=p_answer_key_version_id and status='published' and is_current for share;\n    if not found then raise exception 'KEY_UNAVAILABLE' using errcode='23514'; end if;\n    if k.scoring_version<>p_scoring_version or(k.scoring_version in('mixed-v2','mixed-v3-decimal') and k.verification_status<>'READY') then raise exception 'KEY_NOT_READY' using errcode='23514';end if;\n    normalized := case when k.scoring_version in('mixed-v2','mixed-v3-decimal') then public.scoring_normalize_answers_v2(p_answers,k.question_count) else public.scoring_normalize_answers(p_answers,k.question_count) end;\n  end if;\n  request := jsonb_build_object('study_session_id',p_study_session_id,'key',p_answer_key_version_id,\n    'cutoff',p_grade_cutoff_version_id,'engine',p_scoring_version,'answers',normalized);\n  -- Existing identical retries keep their original key/cutoff, even after a current switch.\n  if prior.id is not null then\n    if prior.request_payload <> request then raise exception 'ATTEMPT_CONFLICT' using errcode='23505'; end if;\n    return public.fetch_own_mock_attempt(prior.id);\n  end if;\n  if p_grade_cutoff_version_id is not null then\n    select * into g from public.grade_cutoff_versions where id=p_grade_cutoff_version_id and status='published' and is_current\n      and exam_subject_id=k.exam_subject_id and paper_variant=k.paper_variant and max_score=k.max_score for share;\n    if not found then raise exception 'CUTOFF_UNAVAILABLE' using errcode='23514'; end if;\n  end if;\n  select jsonb_agg(jsonb_build_array(question_number,correct_answer,points) order by question_number)\n    into questions from public.exam_questions where answer_key_version_id=k.id;\n  questions:=public.scoring_key_questions(k.id);\n  result := public.scoring_dispatch(k.scoring_version,questions,normalized,g.minimum_scores,coalesce(g.certainty,'unavailable'));\n  insert into public.mock_exam_attempts(id,user_id,study_session_id,exam_subject_id,paper_variant,\n    answer_key_version_id,grade_cutoff_version_id,scoring_version,raw_score,max_score,\n    question_count,correct_count,unanswered_count,grade,grade_status,request_payload)\n  values(p_attempt_id,owner_id,p_study_session_id,k.exam_subject_id,k.paper_variant,k.id,g.id,p_scoring_version,\n    (result->>'raw_score')::numeric,(result->>'max_score')::integer,k.question_count,\n    (result->>'correct_count')::smallint,(result->>'unanswered_count')::smallint,\n    (result->>'grade')::smallint,result->>'grade_status',request);\n  insert into public.mock_exam_answers(attempt_id,question_number,answer_key_version_id,\n    submitted_answer,correct_answer_snapshot,points_snapshot,answer_type,accepted_answers_snapshot,all_credit_snapshot,question_id,unit,domain,item_type)\n  select p_attempt_id,question_number,k.id,(normalized->>(question_number-1))::smallint,case when k.scoring_version='mcq5-v1' then correct_answer when cardinality(accepted_answers)=1 then accepted_answers[1] else null end,points,answer_type,accepted_answers,all_credit,question_id,unit,domain,item_type\n    from public.exam_questions where answer_key_version_id=k.id;\n  return public.fetch_own_mock_attempt(p_attempt_id);\nend;\n$function$\n"
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "essay_executor=X/postgres"
+        ],
+        "args": "u uuid",
+        "name": "allowed",
+        "schema": "account_private",
+        "definition": "CREATE OR REPLACE FUNCTION account_private.allowed(u uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select u is not null and exists(select 1 from auth.users where id=u) and not exists(select 1 from public.account_deletion_requests where subject_id=u and state in ('DELETION_PENDING','ERASING'))\n$function$\n"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "content_items_content_type_check",
+        "table": "content_items",
+        "definition": "CHECK ((content_type = ANY (ARRAY['exam'::text, 'study_material'::text, 'education_column'::text, 'university_essay'::text, 'admissions_info'::text, 'other'::text])))"
+      },
+      {
+        "name": "content_items_id_type",
+        "table": "content_items",
+        "definition": "UNIQUE (id, content_type)"
+      },
+      {
+        "name": "content_items_merge_state",
+        "table": "content_items",
+        "definition": "CHECK (((merged_into_content_item_id IS NULL) OR ((merged_into_content_item_id <> id) AND (NOT is_active))))"
+      },
+      {
+        "name": "content_items_merged_into_content_item_id_fkey",
+        "table": "content_items",
+        "definition": "FOREIGN KEY (merged_into_content_item_id) REFERENCES content_items(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "content_items_pkey",
+        "table": "content_items",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "content_items_slug_check",
+        "table": "content_items",
+        "definition": "CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))"
+      },
+      {
+        "name": "content_items_slug_key",
+        "table": "content_items",
+        "definition": "UNIQUE (slug)"
+      },
+      {
+        "name": "content_items_source_content_key_check",
+        "table": "content_items",
+        "definition": "CHECK ((source_content_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))"
+      },
+      {
+        "name": "content_items_source_identity",
+        "table": "content_items",
+        "definition": "UNIQUE (source_post_id, source_content_key)"
+      },
+      {
+        "name": "content_items_source_post_id_fkey",
+        "table": "content_items",
+        "definition": "FOREIGN KEY (source_post_id) REFERENCES source_posts(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "content_items_source_url_check",
+        "table": "content_items",
+        "definition": "CHECK ((source_url ~* '^https?://[^/[:space:]]+'::text))"
+      },
+      {
+        "name": "content_items_thumbnail_url_check",
+        "table": "content_items",
+        "definition": "CHECK (((thumbnail_url IS NULL) OR (thumbnail_url ~* '^https?://[^/[:space:]]+'::text)))"
+      },
+      {
+        "name": "content_items_title_check",
+        "table": "content_items",
+        "definition": "CHECK ((btrim(title) <> ''::text))"
+      },
+      {
+        "name": "exam_subjects_content_item_id_fkey",
+        "table": "exam_subjects",
+        "definition": "FOREIGN KEY (content_item_id) REFERENCES exams(content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "exam_subjects_display_order_check",
+        "table": "exam_subjects",
+        "definition": "CHECK ((display_order >= 0))"
+      },
+      {
+        "name": "exam_subjects_id_content",
+        "table": "exam_subjects",
+        "definition": "UNIQUE (id, content_item_id)"
+      },
+      {
+        "name": "exam_subjects_mapping_confidence_check",
+        "table": "exam_subjects",
+        "definition": "CHECK (((mapping_confidence >= (0)::numeric) AND (mapping_confidence <= (1)::numeric)))"
+      },
+      {
+        "name": "exam_subjects_mapping_state",
+        "table": "exam_subjects",
+        "definition": "CHECK ((((mapping_status = ANY (ARRAY['unmapped'::text, 'unmappable'::text])) AND (subject_id IS NULL) AND (taxonomy_version IS NULL) AND (mapping_confidence IS NULL) AND (verified_at IS NULL)) OR ((mapping_status = 'provisional'::text) AND (subject_id IS NOT NULL) AND (taxonomy_version IS NOT NULL) AND (mapping_confidence IS NOT NULL) AND (verified_at IS NULL)) OR ((mapping_status = 'verified'::text) AND (subject_id IS NOT NULL) AND (taxonomy_version IS NOT NULL) AND (verified_at IS NOT NULL))))"
+      },
+      {
+        "name": "exam_subjects_mapping_status_check",
+        "table": "exam_subjects",
+        "definition": "CHECK ((mapping_status = ANY (ARRAY['unmapped'::text, 'unmappable'::text, 'provisional'::text, 'verified'::text])))"
+      },
+      {
+        "name": "exam_subjects_pkey",
+        "table": "exam_subjects",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "exam_subjects_source_identity",
+        "table": "exam_subjects",
+        "definition": "UNIQUE (content_item_id, source_subject_key)"
+      },
+      {
+        "name": "exam_subjects_source_subject_key_check",
+        "table": "exam_subjects",
+        "definition": "CHECK ((btrim(source_subject_key) <> ''::text))"
+      },
+      {
+        "name": "exam_subjects_versioned_mapping",
+        "table": "exam_subjects",
+        "definition": "FOREIGN KEY (subject_id, taxonomy_version) REFERENCES subjects(id, taxonomy_version) MATCH FULL ON DELETE RESTRICT"
+      },
+      {
+        "name": "exam_questions_answer_key_version_id_fkey",
+        "table": "exam_questions",
+        "definition": "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "exam_questions_pkey",
+        "table": "exam_questions",
+        "definition": "PRIMARY KEY (answer_key_version_id, question_number)"
+      },
+      {
+        "name": "exam_questions_points_check",
+        "table": "exam_questions",
+        "definition": "CHECK (((points > (0)::numeric) AND (points <= (100)::numeric) AND (scale(points) <= 3)))"
+      },
+      {
+        "name": "exam_questions_question_number_check",
+        "table": "exam_questions",
+        "definition": "CHECK (((question_number >= 1) AND (question_number <= 100)))"
+      },
+      {
+        "name": "typed_question_valid",
+        "table": "exam_questions",
+        "definition": "CHECK ((((accepted_answers IS NULL) AND (answer_type = 'multiple_choice'::text) AND ((correct_answer >= 1) AND (correct_answer <= 5)) AND (correct_answer IS NOT NULL) AND (NOT all_credit) AND (question_id IS NULL)) OR ((accepted_answers IS NOT NULL) AND (correct_answer IS NULL) AND (question_id IS NOT NULL) AND scoring_typed_question_valid(answer_type, accepted_answers, all_credit))))"
+      },
+      {
+        "name": "mock_exam_attempts_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (((raw_score >= (0)::numeric) AND (raw_score <= (max_score)::numeric)))"
+      },
+      {
+        "name": "mock_exam_attempts_correct_count_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((correct_count >= 0))"
+      },
+      {
+        "name": "mock_exam_attempts_counts",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (((correct_count <= question_count) AND (unanswered_count <= question_count) AND ((scoring_version = ANY (ARRAY['mixed-v2'::text, 'mixed-v3-decimal'::text])) OR ((correct_count + unanswered_count) <= question_count))))"
+      },
+      {
+        "name": "mock_exam_attempts_created_at_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (isfinite(created_at))"
+      },
+      {
+        "name": "mock_exam_attempts_cutoff",
+        "table": "mock_exam_attempts",
+        "definition": "FOREIGN KEY (grade_cutoff_version_id, exam_subject_id, paper_variant, max_score) REFERENCES grade_cutoff_versions(id, exam_subject_id, paper_variant, max_score) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_attempts_grade",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((((grade IS NULL) AND (grade_status = 'unavailable'::text) AND (grade_cutoff_version_id IS NULL)) OR ((grade IS NOT NULL) AND (grade_status = ANY (ARRAY['estimated'::text, 'confirmed'::text])) AND (grade_cutoff_version_id IS NOT NULL))))"
+      },
+      {
+        "name": "mock_exam_attempts_grade_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (((grade >= 1) AND (grade <= 9)))"
+      },
+      {
+        "name": "mock_exam_attempts_grade_status_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((grade_status = ANY (ARRAY['unavailable'::text, 'estimated'::text, 'confirmed'::text])))"
+      },
+      {
+        "name": "mock_exam_attempts_id_key",
+        "table": "mock_exam_attempts",
+        "definition": "UNIQUE (id, answer_key_version_id)"
+      },
+      {
+        "name": "mock_exam_attempts_key",
+        "table": "mock_exam_attempts",
+        "definition": "FOREIGN KEY (answer_key_version_id, exam_subject_id, paper_variant, max_score) REFERENCES answer_key_versions(id, exam_subject_id, paper_variant, max_score) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_attempts_max_score_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (((max_score >= 1) AND (max_score <= 1000)))"
+      },
+      {
+        "name": "mock_exam_attempts_pkey",
+        "table": "mock_exam_attempts",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "mock_exam_attempts_question_count_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (((question_count >= 1) AND (question_count <= 100)))"
+      },
+      {
+        "name": "mock_exam_attempts_request_payload_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))"
+      },
+      {
+        "name": "mock_exam_attempts_score_precision",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((scale(raw_score) <= 3))"
+      },
+      {
+        "name": "mock_exam_attempts_scoring_version_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((scoring_version = ANY (ARRAY['mcq5-v1'::text, 'mixed-v2'::text, 'mixed-v3-decimal'::text])))"
+      },
+      {
+        "name": "mock_exam_attempts_study",
+        "table": "mock_exam_attempts",
+        "definition": "FOREIGN KEY (study_session_id, user_id) REFERENCES study_sessions(id, user_id) ON DELETE SET NULL (study_session_id)"
+      },
+      {
+        "name": "mock_exam_attempts_study_session_id_key",
+        "table": "mock_exam_attempts",
+        "definition": "UNIQUE (study_session_id)"
+      },
+      {
+        "name": "mock_exam_attempts_submitted_at_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK (isfinite(submitted_at))"
+      },
+      {
+        "name": "mock_exam_attempts_unanswered_count_check",
+        "table": "mock_exam_attempts",
+        "definition": "CHECK ((unanswered_count >= 0))"
+      },
+      {
+        "name": "mock_exam_attempts_user_id_fkey",
+        "table": "mock_exam_attempts",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "scoring_attempt_consistency",
+        "table": "mock_exam_attempts",
+        "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+      },
+      {
+        "name": "mock_exam_answers_attempt",
+        "table": "mock_exam_answers",
+        "definition": "FOREIGN KEY (attempt_id, answer_key_version_id) REFERENCES mock_exam_attempts(id, answer_key_version_id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_exam_answers_pkey",
+        "table": "mock_exam_answers",
+        "definition": "PRIMARY KEY (attempt_id, question_number)"
+      },
+      {
+        "name": "mock_exam_answers_points_snapshot_check",
+        "table": "mock_exam_answers",
+        "definition": "CHECK (((points_snapshot > (0)::numeric) AND (points_snapshot <= (100)::numeric) AND (scale(points_snapshot) <= 3)))"
+      },
+      {
+        "name": "mock_exam_answers_question",
+        "table": "mock_exam_answers",
+        "definition": "FOREIGN KEY (answer_key_version_id, question_number) REFERENCES exam_questions(answer_key_version_id, question_number) ON DELETE RESTRICT"
+      },
+      {
+        "name": "scoring_answers_consistency",
+        "table": "mock_exam_answers",
+        "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+      },
+      {
+        "name": "typed_snapshot_valid",
+        "table": "mock_exam_answers",
+        "definition": "CHECK ((((accepted_answers_snapshot IS NULL) AND (answer_type = 'multiple_choice'::text) AND ((correct_answer_snapshot >= 1) AND (correct_answer_snapshot <= 5)) AND (correct_answer_snapshot IS NOT NULL) AND (NOT all_credit_snapshot) AND (question_id IS NULL) AND ((submitted_answer IS NULL) OR ((submitted_answer >= 1) AND (submitted_answer <= 5)))) OR ((accepted_answers_snapshot IS NOT NULL) AND (question_id IS NOT NULL) AND scoring_typed_question_valid(answer_type, accepted_answers_snapshot, all_credit_snapshot) AND (NOT (correct_answer_snapshot IS DISTINCT FROM\nCASE\n    WHEN (cardinality(accepted_answers_snapshot) = 1) THEN accepted_answers_snapshot[1]\n    ELSE NULL::smallint\nEND)) AND ((submitted_answer IS NULL) OR ((answer_type = 'multiple_choice'::text) AND ((submitted_answer >= 1) AND (submitted_answer <= 5))) OR ((answer_type = 'numeric'::text) AND ((submitted_answer >= 0) AND (submitted_answer <= 999)))))))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_actual_grade_check",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK (((actual_grade >= 1) AND (actual_grade <= 9)))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_answer_key_version_id_fkey",
+        "table": "mock_exam_result_snapshots",
+        "definition": "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_result_snapshots_attempt_id_fkey",
+        "table": "mock_exam_result_snapshots",
+        "definition": "FOREIGN KEY (attempt_id) REFERENCES mock_exam_attempts(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_exam_result_snapshots_attempt_number_check",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK ((attempt_number > 0))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_check",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK (((raw_score >= (0)::numeric) AND (raw_score <= (max_score)::numeric)))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_check1",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK ((((grade_kind = 'unavailable'::text) AND (grade_best IS NULL) AND (grade_worst IS NULL)) OR ((grade_kind <> 'unavailable'::text) AND ((grade_best >= 1) AND (grade_best <= 9)) AND ((grade_worst >= grade_best) AND (grade_worst <= 9)))))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_exam_id_fkey",
+        "table": "mock_exam_result_snapshots",
+        "definition": "FOREIGN KEY (exam_id) REFERENCES exams(content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_result_snapshots_exam_subject_id_fkey",
+        "table": "mock_exam_result_snapshots",
+        "definition": "FOREIGN KEY (exam_subject_id) REFERENCES exam_subjects(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_result_snapshots_grade_kind_check",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK ((grade_kind = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unavailable'::text])))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_input_method_check",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK ((input_method = 'automatic'::text))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_metadata_origin_check",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK ((metadata_origin = ANY (ARRAY['submission'::text, 'backfill_current_registry'::text])))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_pkey",
+        "table": "mock_exam_result_snapshots",
+        "definition": "PRIMARY KEY (attempt_id)"
+      },
+      {
+        "name": "mock_exam_result_snapshots_user_id_fkey",
+        "table": "mock_exam_result_snapshots",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_result_score_precision",
+        "table": "mock_exam_result_snapshots",
+        "definition": "CHECK ((scale(raw_score) <= 3))"
+      }
+    ],
+    "observed_at": "2026-12-11T04:14:17.024264+00:00"
+  },
+  "extra": {
+    "preflight": {
+      "column_grants": [
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "accepted_answers_snapshot",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "all_credit_snapshot",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "answer_key_version_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "answer_type",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "attempt_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "awarded_points",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "correct_answer_snapshot",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "domain",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "is_correct",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "item_type",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "points_snapshot",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "question_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "question_number",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "submitted_answer",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_answers",
+          "column_name": "unit",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "answer_key_version_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "correct_count",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "created_at",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "exam_subject_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "grade",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "grade_cutoff_version_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "grade_status",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "max_score",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "paper_variant",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "question_count",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "raw_score",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "scoring_version",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "study_session_id",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "submitted_at",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "unanswered_count",
+          "privilege_type": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "table_name": "mock_exam_attempts",
+          "column_name": "user_id",
+          "privilege_type": "SELECT"
+        }
+      ],
+      "lifecycle_public": true,
+      "lifecycle_private": true,
+      "fresh_candidate_namespace": true,
+      "supports_security_invoker": true
+    },
+    "trigger_functions": [
+      {
+        "schema": "public",
+        "name": "scoring_answer_guard",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION public.scoring_answer_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if TG_OP='UPDATE' then raise exception 'ANSWER_IMMUTABLE' using errcode='23514'; end if;\n  if exists (select 1 from public.mock_exam_attempts where id=old.attempt_id) then\n    raise exception 'DELETE_ATTEMPT_INSTEAD' using errcode='23514'; end if;\n  return old;\nend;\n$function$\n",
+        "function_md5": "bd1763a58680d8b7ee0cb3adbf320809"
+      },
+      {
+        "schema": "public",
+        "name": "scoring_attempt_consistency",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION public.scoring_attempt_consistency()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a public.mock_exam_attempts; k public.answer_key_versions; g public.grade_cutoff_versions;\n  target_id uuid; questions jsonb; answers jsonb; result jsonb; n integer;\nbegin\n  if TG_TABLE_NAME='mock_exam_attempts' then target_id := new.id;\n  else target_id := new.attempt_id; end if;\n  select * into a from public.mock_exam_attempts where id=target_id;\n  if not found then return null; end if;\n  select * into k from public.answer_key_versions where id=a.answer_key_version_id;\n  select count(*),jsonb_agg(jsonb_build_array(q.question_number,q.correct_answer,q.points) order by q.question_number),\n    jsonb_agg(to_jsonb(v.submitted_answer) order by q.question_number)\n    into n,questions,answers from public.exam_questions q\n    join public.mock_exam_answers v on v.answer_key_version_id=q.answer_key_version_id\n      and v.question_number=q.question_number and v.attempt_id=a.id\n    where q.answer_key_version_id=k.id\n      and v.correct_answer_snapshot is not distinct from case when k.scoring_version='mcq5-v1' then q.correct_answer when cardinality(q.accepted_answers)=1 then q.accepted_answers[1] else null end and v.points_snapshot=q.points\n      and v.answer_type=q.answer_type and v.accepted_answers_snapshot is not distinct from q.accepted_answers and v.all_credit_snapshot=q.all_credit and v.question_id is not distinct from q.question_id\n      and v.unit is not distinct from q.unit and v.domain is not distinct from q.domain and v.item_type is not distinct from q.item_type;\n  questions:=public.scoring_key_questions(k.id);\n  if a.scoring_version<>k.scoring_version then raise exception 'ENGINE_MISMATCH' using errcode='23514';end if;\n  if n <> k.question_count then raise exception 'INCONSISTENT_ATTEMPT' using errcode='23514'; end if;\n  if a.grade_cutoff_version_id is not null then select * into g from public.grade_cutoff_versions where id=a.grade_cutoff_version_id; end if;\n  result := public.scoring_dispatch(k.scoring_version,questions,answers,g.minimum_scores,coalesce(g.certainty,'unavailable'));\n  if a.request_payload->'answers' is distinct from answers\n    or a.request_payload->>'key' is distinct from a.answer_key_version_id::text\n    or a.request_payload->>'cutoff' is distinct from a.grade_cutoff_version_id::text\n    or a.request_payload->>'engine' is distinct from a.scoring_version then\n    raise exception 'INCONSISTENT_REQUEST' using errcode='23514'; end if;\n  if a.raw_score <> (result->>'raw_score')::numeric or a.max_score <> (result->>'max_score')::integer\n    or a.correct_count <> (result->>'correct_count')::integer or a.question_count <> n\n    or a.unanswered_count <> (result->>'unanswered_count')::integer\n    or a.grade is distinct from (result->>'grade')::smallint\n    or a.grade_status <> result->>'grade_status' then\n    raise exception 'INCONSISTENT_ATTEMPT' using errcode='23514'; end if;\n  return null;\nend;\n$function$\n",
+        "function_md5": "4f24164033f597dc939029459ffbc246"
+      },
+      {
+        "schema": "public",
+        "name": "capture_mock_result_trigger",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION public.capture_mock_result_trigger()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin perform public.capture_mock_result(new.id,'submission');return null;end $function$\n",
+        "function_md5": "5e3864a9c5978e76574e215ed7a28d55"
+      },
+      {
+        "schema": "public",
+        "name": "mock_result_snapshot_guard",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION public.mock_result_snapshot_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nbegin raise exception 'RESULT_SNAPSHOT_IMMUTABLE' using errcode='23514'; end $function$\n",
+        "function_md5": "0eadb774671b532322239ee98a7636d9"
+      },
+      {
+        "schema": "account_private",
+        "name": "caller_write_gate",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION account_private.caller_write_gate()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$declare u uuid=auth.uid();begin\n if u is not null then perform account_private.lock_subject(u);if not account_private.allowed(u) then raise insufficient_privilege;end if;end if;return null;\nend$function$\n",
+        "function_md5": "ecde625ba483333bce0fc0e537547e77"
+      },
+      {
+        "schema": "public",
+        "name": "scoring_attempt_guard",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION public.scoring_attempt_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if TG_OP='UPDATE' then\n    -- Only FK-trigger unlink after the linked Study row has actually been deleted.\n    if old.study_session_id is not null and new.study_session_id is null\n       and (to_jsonb(new)-'study_session_id') = (to_jsonb(old)-'study_session_id')\n       and not exists (select 1 from public.study_sessions where id=old.study_session_id) then return new; end if;\n    raise exception 'ATTEMPT_IMMUTABLE' using errcode='23514';\n  end if;\n  perform 1 from public.answer_key_versions k join public.exam_subjects es on es.id=k.exam_subject_id\n    join public.content_items c on c.id=k.content_item_id\n    where k.id=new.answer_key_version_id and k.status='published' and k.is_current and es.is_active and c.is_active\n    for share of k,es,c;\n  if not found then raise exception 'KEY_UNAVAILABLE' using errcode='23514'; end if;\n  if new.grade_cutoff_version_id is not null then\n    perform 1 from public.grade_cutoff_versions where id=new.grade_cutoff_version_id and status='published' and is_current for share;\n    if not found then raise exception 'CUTOFF_UNAVAILABLE' using errcode='23514'; end if;\n  end if;\n  if new.study_session_id is not null then\n    perform 1 from public.study_sessions where id=new.study_session_id and user_id=new.user_id and mode='mock_exam' for share;\n    if not found then raise exception 'INVALID_STUDY_LINK' using errcode='23514'; end if;\n  end if;\n  return new;\nend;\n$function$\n",
+        "function_md5": "1553a4ca46d68421e3c716e0667b56ea"
+      },
+      {
+        "schema": "account_private",
+        "name": "personal_write_gate",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION account_private.personal_write_gate()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid;rowdata jsonb=to_jsonb(new);begin\n u=case when tg_table_name='profiles' then (rowdata->>'id')::uuid else coalesce(rowdata->>'user_id',rowdata->>'owner_id')::uuid end;\n if u is not null then perform account_private.lock_subject(u);if not account_private.allowed(u) then raise insufficient_privilege using message='ACCOUNT_RESTRICTED';end if;end if;\n return new;\nend$function$\n",
+        "function_md5": "657945f59ed98429a189ac47d46c1a0d"
+      },
+      {
+        "schema": "public",
+        "name": "capture_mock_grade_derivation",
+        "args": "",
+        "definition": "CREATE OR REPLACE FUNCTION public.capture_mock_grade_derivation()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$begin perform public.recalculate_mock_grade(new.attempt_id,'initial');return null;end$function$\n",
+        "function_md5": "2f0f542745e6279e89efe38ad243d012"
+      }
+    ]
+  }
+}

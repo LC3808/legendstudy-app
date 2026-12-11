@@ -1,0 +1,8 @@
+{
+  "previous_pipeline": "layout-v3.5",
+  "current_pipeline": "layout-v3.6",
+  "previous_approved_items": 30,
+  "changed_regions": [],
+  "approval_policy": "Existing content revisions and approvals retained; no automatic approval copied to newly built revisions",
+  "scope": "Math30 source regions compared mechanically; visual audit not repeated"
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "observed_at": "2026-12-11 04:13:44.082494+00",
+    "attempts": 38,
+    "owners": 7,
+    "answer_rows": 1130,
+    "complete_attempts": 38,
+    "answered_wrong_occurrences": 215,
+    "unanswered_wrong_occurrences": 246,
+    "unique_wrong_revision_items": 339,
+    "unique_wrong_question_ids": 339,
+    "missing_wrong_evidence": 0,
+    "missing_metadata_snapshots": 30,
+    "attempts_sha256": "8b92cdb4eda7ebad52990a7e21a59b314a23d6eb855d1118da3425557c30d99e",
+    "answers_sha256": "4c03282f3656ead30f41768716378f8e46bdd8620b33b8f1c7f3617073afa324",
+    "snapshots_sha256": "6da1b845181be0690ed6362bbdad147936079b5d5422393f7d01e1177fb251c1",
+    "candidate_installed": null
+  }
+]

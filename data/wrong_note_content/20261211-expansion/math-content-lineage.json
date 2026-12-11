@@ -1,0 +1,3567 @@
+{
+  "sources": {
+    "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/2학년/2025년 9월 고2_수학 문제.pdf",
+      "sha256": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+      "pages": 12,
+      "role": "question",
+      "revision_evidence": "SOURCE_HASH_MATCH"
+    },
+    "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/2학년/2025년 9월 고2_수학 정답,해설.pdf",
+      "sha256": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be",
+      "pages": 4,
+      "role": "explanation",
+      "revision_evidence": "NOT_TESTED"
+    },
+    "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/3학년/2025년 3월_고3_수학 문제.pdf",
+      "sha256": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+      "pages": 20,
+      "role": "question",
+      "revision_evidence": "NOT_TESTED"
+    },
+    "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/3학년/2025년 3월_고3_수학 정답,해설.pdf",
+      "sha256": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48",
+      "pages": 5,
+      "role": "explanation",
+      "revision_evidence": "NOT_TESTED"
+    },
+    "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/1학년/2025년 10월 고1_수학 문제.pdf",
+      "sha256": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+      "pages": 12,
+      "role": "question",
+      "revision_evidence": "SOURCE_HASH_MATCH"
+    },
+    "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/1학년/2025년 10월 고1_수학 정답,해설.pdf",
+      "sha256": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09",
+      "pages": 4,
+      "role": "explanation",
+      "revision_evidence": "NOT_TESTED"
+    }
+  },
+  "items": [
+    {
+      "id": "6dc70e87-6152-55d0-bd55-fb2a91b05a17",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 1,
+      "content_revision": "bdabf4dcd2996d2ab00362c95981f992907de2dcdd8bc66057a4ee378bbcf224",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.231662,
+              0.496639,
+              0.291578
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.369395,
+              0.372873,
+              0.429323
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "c2385c5b-e0c1-5439-9913-14de3911d3d9",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 2,
+      "content_revision": "cd993a55e03be4393a0402f26abc7a22170bd1be2f0bb654e36afee0fc1cf874",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.556881,
+              0.496639,
+              0.635454
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.429323,
+              0.372873,
+              0.521785
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "4992ab32-e000-5911-98d4-e37ec5047f1d",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 3,
+      "content_revision": "55d406a1f76ffb4893f07e8bfbef7c7f1f9c5cebd9502553bef52894595c3709",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.501849,
+              0.190792,
+              0.966387,
+              0.259045
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.521785,
+              0.372873,
+              0.624947
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "0b31b73e-0c61-5e39-a4a9-e3d0df93a7f2",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 4,
+      "content_revision": "619937fc15da4f5062c02119041c648d95f50b3131bf7a1a16f6ced2371deea1",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.501849,
+              0.531073,
+              0.966387,
+              0.625466
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.624947,
+              0.372873,
+              0.827563
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "f7d36f49-6238-58e9-8743-663ff4f4897a",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 5,
+      "content_revision": "0f8524af939f99a125443c5ce66b364c2c2efd42bddc357cc6ccb3a66ee6231a",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.431126
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.827563,
+              0.372873,
+              0.890631
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "5d42945d-5719-55df-b860-7d0369b100b0",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 6,
+      "content_revision": "4dc4ea647d42452f453fe376b18108e03a17356fc30f3253410107c391f5e8b6",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.096067,
+              0.630554,
+              0.496639,
+              0.708938
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.096067,
+              0.890631,
+              0.372873,
+              0.952438
+            ]
+          },
+          {
+            "page": 0,
+            "rect": [
+              0.36531,
+              0.126111,
+              0.642319,
+              0.180577
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "9a246a12-308f-5c0e-9394-6f1339a2b13e",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 7,
+      "content_revision": "00768593da6da7111f985ae4efa03fdc2980d6dc97fc156a6ce1d60818c8f7b9",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.249057
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.36531,
+              0.180577,
+              0.642319,
+              0.319067
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "1ac3fee0-74cb-58e3-b95a-9161599937e9",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 8,
+      "content_revision": "8505b15e14a887b6b087df37c3bfa6e781c90f5bb33ded9d9648c823c281f641",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.096067,
+              0.138665,
+              0.496639,
+              0.247345
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.36531,
+              0.319067,
+              0.642319,
+              0.461999
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "e4addca7-7caa-575b-81b9-662aa509d905",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 9,
+      "content_revision": "5486ce909f702bb4cd262a7002fc8eb0689409f5d34783ff1bd30d76d134733b",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.096067,
+              0.535239,
+              0.496639,
+              0.602208
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.36531,
+              0.461999,
+              0.642319,
+              0.627374
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "2638d779-6beb-50e2-8d39-48d21f024d9a",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 10,
+      "content_revision": "60d1e35cf2cd863f45ad4fd47186c2038e149757365ff7a82ffe050e9e676907",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.501849,
+              0.136985,
+              0.966387,
+              0.245918
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.36531,
+              0.627374,
+              0.642319,
+              0.806303
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "7d3d1b38-d685-59ad-8f2c-566c8d2156d3",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 11,
+      "content_revision": "6c3f39322b6d700bb5e1e90d0e8419ffd77505a3510d344576f67bac5e3e466d",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 3,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.402446
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.36531,
+              0.806303,
+              0.642319,
+              0.952438
+            ]
+          },
+          {
+            "page": 0,
+            "rect": [
+              0.634756,
+              0.126111,
+              0.966387,
+              0.191178
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "5b6910e5-2509-5bbe-afc1-8699a19c068b",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 12,
+      "content_revision": "83248c9412be327882bdb0f9edb266ba6f40d7ff27996f9bb334a0ad2db06637",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 3,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.207963
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.634756,
+              0.191178,
+              0.966387,
+              0.320881
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "28782d37-8475-5c34-b775-7108b80ab78f",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 13,
+      "content_revision": "94e7d04b3daf88a0daaca7531c9f1b06dffb3cf6ce668f5b1447206b48fa02d7",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 4,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.266608
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.634756,
+              0.320881,
+              0.966387,
+              0.488824
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "b798ff42-563a-5879-bad0-78101c00a80f",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 14,
+      "content_revision": "543359e1c1f1b9cd1099836b8c89f1e92fe51d8c1f127f1d9774d5143702397d",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 4,
+            "rect": [
+              0.501849,
+              0.139771,
+              0.966387,
+              0.237642
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.634756,
+              0.488824,
+              0.966387,
+              0.682736
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "3f29d75e-a77c-5f5e-b27f-088cd638ac1c",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 15,
+      "content_revision": "cc49be64ee31c274cb6f509887f5f1d34a92d89106f1fd46ead103fa416d4470",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.315121
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.634756,
+              0.682736,
+              0.966387,
+              0.952438
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.096067,
+              0.126241,
+              0.372873,
+              0.189567
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "9ef706c4-ef1c-5b0c-b6bb-e887eded04d4",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 16,
+      "content_revision": "14842ef07a67adbf6a3a826ebace433ee1c54244b4737a464ce69ffb40dabaea",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.302565
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.096067,
+              0.189567,
+              0.372873,
+              0.640501
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "b7333e4d-548e-5d09-a200-db586187bad7",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 17,
+      "content_revision": "6c8a825c87b81a19205075c61e2b60e667b14c9f4707733d929f18dd05d7d4f2",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.096067,
+              0.139771,
+              0.496639,
+              0.463279
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.096067,
+              0.640501,
+              0.372873,
+              0.878788
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "3baf2f34-6c4a-5b28-b6e5-925afc375bfd",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 18,
+      "content_revision": "91b2f65c0456e83543d676c50d19ec181d83ff2b84f3bab75d7d4b6fdd67b6bc",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.292006
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.096067,
+              0.878788,
+              0.372873,
+              0.952438
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.36531,
+              0.126241,
+              0.642319,
+              0.627373
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "c1bc96ce-54a3-57dc-bf1d-bdc51d3c813c",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 19,
+      "content_revision": "32e0e74117142c30eca3846eec085e6c4334f2ef0ad3e72d319a726404c02e74",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 7,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.291638
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.36531,
+              0.627373,
+              0.642319,
+              0.952438
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.634756,
+              0.126241,
+              0.966387,
+              0.249823
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "4d588c4c-2e41-5bd8-9734-e73b9abe5975",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 20,
+      "content_revision": "816b980174f0c4d64a947d4ba2f174a12342ca17ef3934ffe14ab5e8011e8bb6",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 7,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.366061
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.634756,
+              0.249823,
+              0.966387,
+              0.952438
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.096067,
+              0.126241,
+              0.372873,
+              0.235697
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "ff6f423d-88a3-50e1-8033-13d86cd58cc9",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 21,
+      "content_revision": "516ec6b9decf0b936035843ea2408b48ab8d3182a48f77729e7d5a5a50760e3f",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.096067,
+              0.136953,
+              0.496639,
+              0.49662
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.096067,
+              0.235697,
+              0.372873,
+              0.952438
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.126241,
+              0.642319,
+              0.19974
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "b3be0680-2e53-55a6-be0f-6cffc746bc26",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 22,
+      "content_revision": "677f55af0cb492f6aa767f6aa4266c845f4e16548d1903095b5baefdce4d9bac",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.501849,
+              0.180151,
+              0.966387,
+              0.228861
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.19974,
+              0.642319,
+              0.257424
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "f926515f-6b60-5dc8-9c47-827f119e89ab",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 23,
+      "content_revision": "b00737070b3271eb5cda422069a91cc54be6c20a396aa5f67d6e4be99f2db26c",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.501849,
+              0.501422,
+              0.966387,
+              0.616679
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.257424,
+              0.642319,
+              0.346565
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "668935fa-b8b0-5ecd-aded-a076121ea6d5",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 24,
+      "content_revision": "0cf8c942e0386fe123f3898de7504f04ca920e882d76b06564ba0652a5623009",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.161507
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.346565,
+              0.642319,
+              0.416054
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "79a3fb9a-066f-556b-9c17-fef2e7621042",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 25,
+      "content_revision": "0e8eb6d78f48e05ecb5817bba36a25cf802a611ec77cbe06fc72a691d12c62cb",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.096067,
+              0.497809,
+              0.496639,
+              0.562035
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.416054,
+              0.642319,
+              0.608539
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "072898c9-31a9-5adb-af72-660a29bc23b1",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 26,
+      "content_revision": "4c28ed14e381b6bcb25ca11057a8d7da6b85369c6bb7133db314ac66f910a1e2",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.241269
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.608539,
+              0.642319,
+              0.823711
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "e6f45292-ccca-5da4-967d-04bef1eec83d",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 27,
+      "content_revision": "df82d723371704232b89a39ac73b111609d99106a2d2ae64093d57cf188cc4de",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 10,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.264753
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.36531,
+              0.823711,
+              0.642319,
+              0.952438
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.634756,
+              0.126241,
+              0.966387,
+              0.584853
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "61500c59-b69d-5439-b1d7-002051d10a54",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 28,
+      "content_revision": "52d5f01185269fe19efc23e66744fa257c042e0ace6499e8428f956b2b214ca1",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 10,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.339295
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.634756,
+              0.584853,
+              0.966387,
+              0.952438
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.096067,
+              0.126241,
+              0.372873,
+              0.207587
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "3e941b88-405f-5483-a434-28b51efbf662",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 29,
+      "content_revision": "f64f8c3ec125147fdf45813faeb31f5fb55e4b1d7784f2de8675993713aefc2b",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 11,
+            "rect": [
+              0.096067,
+              0.13971,
+              0.496639,
+              0.355383
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 3,
+            "rect": [
+              0.096067,
+              0.207587,
+              0.372873,
+              0.952438
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.36531,
+              0.126241,
+              0.642319,
+              0.518503
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "9f67c653-da02-511a-8c17-943a725261a8",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 30,
+      "content_revision": "7d8d42d5023a869bd9a703286dd8cb14999a87ca48afcc6708dc58d5bd75f521",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 11,
+            "rect": [
+              0.501849,
+              0.13971,
+              0.966387,
+              0.440608
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 3,
+            "rect": [
+              0.36531,
+              0.518503,
+              0.642319,
+              0.952438
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.634756,
+              0.126241,
+              0.966387,
+              0.952438
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "24097636-02af-53b7-98c9-781a1f982fa8",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 1,
+      "content_revision": "4f852c454052cffa1fb14384220f341d93b71dac49824fc2f204f4272aeef7bc",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.214321,
+              0.497622,
+              0.259025
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.310095,
+              0.37239,
+              0.345692
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "1dc7f36a-75fd-55f9-971b-a49f4882a25d",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 2,
+      "content_revision": "091ea2ddc0527b5bfaaee4a9f43b777898056e56ef8534e1dcdcece3811c0685",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.520537,
+              0.497622,
+              0.584033
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.345692,
+              0.37239,
+              0.396011
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "c23c95a3-b4f9-5aa5-8b71-a212f76a24e6",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 3,
+      "content_revision": "84abf272dd9c6533091bec4d30eed924d62c9c90970399ed68bf350d8b299e79",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.50459,
+              0.179475,
+              0.976219,
+              0.257714
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.396011,
+              0.37239,
+              0.484448
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "61297a40-9184-50ae-ab5b-7627587b4081",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 4,
+      "content_revision": "49ff1e0ebbea3c1718eb346e92b09058790c9a9635abdcb9d7f8770876da800e",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.50459,
+              0.52566,
+              0.976219,
+              0.745176
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.484448,
+              0.37239,
+              0.546969
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "96376538-632f-5fa1-9764-37219a64464b",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 5,
+      "content_revision": "b35e9a899e8cfc624b4919a20803b8ed604bc528c913076efdbf581982339dfb",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.177949
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.546969,
+              0.37239,
+              0.599507
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "6682f206-ca4e-5595-bb11-7c667cb26e1f",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 6,
+      "content_revision": "92db6f06fca49f609fcf6131cd8924215888f21b06cd4950d5058b7a29adbb2b",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.495865,
+              0.497622,
+              0.554991
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.599507,
+              0.37239,
+              0.68623
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "babeed4c-81ff-5477-b379-c249921c2c19",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 7,
+      "content_revision": "046a557018fe84c50ff5c791500a53b871d9f3275facc307b08ee03027a7fbee",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.191966
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.68623,
+              0.37239,
+              0.791003
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "214b54f2-8de4-52b8-b668-22aadd870a51",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 8,
+      "content_revision": "b6d7c2b9f67337bd34c3c4ff9f12eb1501181112caeca3d083aa9359cedcf393",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.204067
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.791003,
+              0.37239,
+              0.966387
+            ]
+          },
+          {
+            "page": 0,
+            "rect": [
+              0.367039,
+              0.037815,
+              0.640927,
+              0.146432
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "bad2d906-233d-5e07-b49a-420789904ff7",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 9,
+      "content_revision": "9468c6256dca76d55298db468674798c3fcbcd73006ccd97aa8e7b56c32f87ca",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.492987,
+              0.497622,
+              0.597142
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.367039,
+              0.146432,
+              0.640927,
+              0.370902
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "966a643a-c216-5cca-af58-43e5f89b831d",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 10,
+      "content_revision": "ddc342a7ea26e542fb92feed35a24b45fa79cb55db846bcd4d36dd2385236896",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.262251
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.367039,
+              0.370902,
+              0.640927,
+              0.604448
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "3c7a190f-5eb7-5238-a0a7-c69c6dda8efd",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 11,
+      "content_revision": "309f937c5fb0050aa308a4210d4f92f68f8c33ef900f2cbc423b503f4f3b170e",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 3,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.216873
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.367039,
+              0.604448,
+              0.640927,
+              0.966387
+            ]
+          },
+          {
+            "page": 0,
+            "rect": [
+              0.635577,
+              0.037815,
+              0.976219,
+              0.146432
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "50794354-4467-5335-bbbf-d2d756738474",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 12,
+      "content_revision": "99228700b0441b8b0f6af6920675d4c4fe5698d7580cc28aed6a9f5547e68916",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 3,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.474685
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.635577,
+              0.146432,
+              0.976219,
+              0.373221
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "51536e59-9191-5e4d-be75-c0d64b50d361",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 13,
+      "content_revision": "0e0f7d39071ef0a41b9a84093193c52d8206bf9e16928810e4891dddd208f3f7",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 4,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.274957
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.635577,
+              0.373221,
+              0.976219,
+              0.870364
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "78e6d525-4ba6-5a06-b393-9e37b2fdf550",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 14,
+      "content_revision": "fe0524d58acf0fc661799f8943ac059629dbf11b8bbcb4f634a87ee8a0d12de0",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 4,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.304705
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.635577,
+              0.870364,
+              0.976219,
+              0.966387
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.037815,
+              0.37239,
+              0.849591
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "1b66157e-4c0d-5eb2-822e-3d1f71934ebe",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 15,
+      "content_revision": "5e11b01af07fa509de2e3af6204182c2e85ba8c020022b01d73adeb037247451",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.285041
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.849591,
+              0.37239,
+              0.966387
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.367039,
+              0.037815,
+              0.640927,
+              0.448852
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "7205910b-58e7-5861-9cca-63d8cd22b35a",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 16,
+      "content_revision": "443c98522af6c4f32a255425ca1eb9c3d5f86b71a657a7b012533c68abea84ec",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.50459,
+              0.175441,
+              0.976219,
+              0.233209
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.367039,
+              0.448852,
+              0.640927,
+              0.623608
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "4da8206c-694d-5ddf-b73a-d76e9dd2809c",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 17,
+      "content_revision": "6df0d9a85713b18c42e6174ff2776415b658f55e6a39cf84bdbc8be9f6defe44",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.50459,
+              0.555206,
+              0.976219,
+              0.587764
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.367039,
+              0.623608,
+              0.640927,
+              0.832226
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "9fc6501e-e55f-589a-900b-4d0035fbb425",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 18,
+      "content_revision": "f700b247c784b74bb42323c4011c59b711a10c30ca56e4e8b58875cb3051438c",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.227262
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.367039,
+              0.832226,
+              0.640927,
+              0.966387
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.635577,
+              0.037815,
+              0.976219,
+              0.179406
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "9b48b66b-a7a1-5f65-bca9-8da57e93938d",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 19,
+      "content_revision": "ffd4c6f52ee939284b37780771ef37d9d007c5eaec17cd0c8bd0ca50df603904",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.098502,
+              0.534735,
+              0.497622,
+              0.618624
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.635577,
+              0.179406,
+              0.976219,
+              0.307877
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "3a97a14f-c4b0-521f-a78f-80d607706da2",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 20,
+      "content_revision": "d3c8f48647c400a1a538072dab4b60fa82dcba246b907bb76495e370608bf5fd",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.328934
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.635577,
+              0.307877,
+              0.976219,
+              0.669289
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "7db6131a-b831-51be-85b8-be414b294041",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 21,
+      "content_revision": "e2213fb3c11a256b6f8dde79b0007f62cd9b7cc78c7826d480bc9cfa446be8be",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 7,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.247249
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.635577,
+              0.669289,
+              0.976219,
+              0.966387
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.037815,
+              0.37239,
+              0.260482
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "205f29a4-a130-5eb2-b09e-e23821e801fc",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 22,
+      "content_revision": "b58b0a4c674f5dee3526fe65265ceca721440b21a7a7ced18d96fd232b174eb4",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 7,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.815074
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.260482,
+              0.37239,
+              0.966387
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.037815,
+              0.640927,
+              0.140583
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "3616cdf0-24c6-5b18-b437-08228d0bf607",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 23,
+      "content_revision": "0fe433b40ff933e7432b76201e82193019faee3ea0963506bc7e7d196f79a434",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.098502,
+              0.214265,
+              0.497622,
+              0.251562
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.185457,
+              0.640927,
+              0.215608
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "12260bf3-dcee-5dac-8263-dd592f9ac828",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 24,
+      "content_revision": "bbb65c985e21a8ad7b103c7e3845f0b839b552b56ef8ab0a759c075728a3ce71",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.50459,
+              0.179475,
+              0.976219,
+              0.386285
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.215608,
+              0.640927,
+              0.321591
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "efe8c4e7-4537-5c7e-849b-bc231b231939",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 25,
+      "content_revision": "31f5a91a9a6a18aedc8364efbbb87474c1db3552e5a412a1b4d59bed84625741",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.205982
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.321591,
+              0.640927,
+              0.43191
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "e4a7bb37-ae65-51be-ba6f-13918dd5a32b",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 26,
+      "content_revision": "4f36147f6164e7af576f766a5cf594080926e8a0f93734b5c07b5dc5df4301b7",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.296376
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.43191,
+              0.640927,
+              0.625625
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "db988cd6-e805-5596-bc3f-546383c83331",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 27,
+      "content_revision": "cd24df228729e4615ac0a77dd96c1b589c9b692ceb5e2697673ea061bb799dfb",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 10,
+            "rect": [
+              0.098502,
+              0.140651,
+              0.497622,
+              0.241882
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.625625,
+              0.640927,
+              0.849692
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "06788b3d-0a11-5359-8832-cd4f8a5fc764",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 28,
+      "content_revision": "2572da69d9aaafb0a3f17765dfab74009545d6408b18f52cd86168a49f390c52",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 10,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.300167
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.367039,
+              0.849692,
+              0.640927,
+              0.966387
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.635577,
+              0.037815,
+              0.976219,
+              0.336516
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "68dd0c87-7016-5270-98ff-185a18c3cc72",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 29,
+      "content_revision": "db65e3818f8024a64c812464e4a6ad8fbd3ac945948d2cba3e5c93f9febb0b19",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 11,
+            "rect": [
+              0.098502,
+              0.175441,
+              0.497622,
+              0.221915
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.635577,
+              0.336516,
+              0.976219,
+              0.64307
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "5c442e22-77bd-58ea-99e8-e46d01eafb7b",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 30,
+      "content_revision": "f13ba7e8ff216756fbb561761cded52555baebbe7ec2cc93fd642d594d61aca0",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 11,
+            "rect": [
+              0.50459,
+              0.140651,
+              0.976219,
+              0.814872
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.635577,
+              0.64307,
+              0.976219,
+              0.966387
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.098502,
+              0.037815,
+              0.37239,
+              0.359406
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "34419852-75f5-5969-ae46-dc121f60b7c7",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 1,
+      "content_revision": "80ddbdd34344f313883e931051c56a3f5894131c84e0311858eff06098a249a5",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.09511,
+              0.22506,
+              0.497622,
+              0.333462
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.314633,
+              0.373531,
+              0.347003
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "011a1d8f-ebed-5661-bc11-0082347060f5",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 2,
+      "content_revision": "3786db66c8b9fbd1783454569e3dd624cb66ccfa617309e985d6589f0b50ad1f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.09511,
+              0.592867,
+              0.497622,
+              0.642606
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.347003,
+              0.373531,
+              0.393591
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "4c3a4cdd-3c62-5f15-8a8a-1cda41515ae3",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 3,
+      "content_revision": "a677a6bf21183ca89e399033d774940e13ee23b35fcc7326b0d12a809dd7ef3a",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.505885,
+              0.184552,
+              0.976219,
+              0.257058
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.393591,
+              0.373531,
+              0.486566
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "8804f8d0-b273-5a2c-8dc6-ce3a5dc234b1",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 4,
+      "content_revision": "fa8e7edb7aa9c6c9f0fc4392b9f072bef01fdb5f71095af66943d571c96f4f63",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 0,
+            "rect": [
+              0.505885,
+              0.530978,
+              0.976219,
+              0.635046
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.486566,
+              0.373531,
+              0.57107
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "be5596e3-4650-587e-889e-2172ded34dd6",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 5,
+      "content_revision": "47a39395f434e05d4d7baec9e8dcffc07d1704596f17af9001531367dad6e212",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.203925
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.57107,
+              0.373531,
+              0.680482
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "78ba1987-daed-5e31-b822-dc39c32fdb25",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 6,
+      "content_revision": "d88da06584936cd3e68ba63cba9d77ff8c72333de0251421b36cfa92267f3625",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.09511,
+              0.5214,
+              0.497622,
+              0.584799
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.680482,
+              0.373531,
+              0.740179
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "9e91264a-5a1b-5af1-91b7-79cdaaef2801",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 7,
+      "content_revision": "0a5a6970773a9d9459b3b4b54824231cc772aead6532a3fb06c64fceae331819",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 1,
+            "rect": [
+              0.505885,
+              0.140651,
+              0.976219,
+              0.247992
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.740179,
+              0.373531,
+              0.801894
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "e5719063-d1aa-54c5-98ae-ff3503432cd5",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 8,
+      "content_revision": "964658cbd8bd157df58bd2a6b291a52eed79695ec37ea1f276811fad49ec6a68",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.247286
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.098502,
+              0.801894,
+              0.373531,
+              0.966387
+            ]
+          },
+          {
+            "page": 0,
+            "rect": [
+              0.368181,
+              0.128575,
+              0.643067,
+              0.15944
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "00a9992b-c7f4-59fb-9808-865551b71188",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 9,
+      "content_revision": "cea2960d762b97d1eea24ff867c76c3f5539fd3525082fe5980da4f8225ae22c",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.09511,
+              0.550341,
+              0.497622,
+              0.613639
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.368181,
+              0.15944,
+              0.643067,
+              0.243641
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "781c4da8-0473-542a-8f15-410937ef0960",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 10,
+      "content_revision": "c83d1064352c9144e7b94f3f18b797bb2f21d801a362a1048bfb944fa1274939",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 2,
+            "rect": [
+              0.505885,
+              0.140651,
+              0.976219,
+              0.218849
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.368181,
+              0.243641,
+              0.643067,
+              0.476583
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "adecd27c-6713-50c7-bcf2-07a083ee7349",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 11,
+      "content_revision": "4bdd5ed5f7c59bf94460264049231f395544ed17e81f08b03462622705de338d",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 3,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.223488
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.368181,
+              0.476583,
+              0.643067,
+              0.662028
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "0683feae-15f0-566d-a240-822a1833d5f9",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 12,
+      "content_revision": "03884c0791c995c672217caa084859eaa73d89963324fcf2b57c210d56e10180",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 3,
+            "rect": [
+              0.505885,
+              0.140727,
+              0.976219,
+              0.222479
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.368181,
+              0.662028,
+              0.643067,
+              0.793927
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "2ee8ac18-e724-5c5f-99b7-3680e295cd36",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 13,
+      "content_revision": "05b0bdf927d091f042b1c98e9950c725ec0b07ed8992f12369925f182559140a",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 4,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.263219
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.368181,
+              0.793927,
+              0.643067,
+              0.966387
+            ]
+          },
+          {
+            "page": 0,
+            "rect": [
+              0.637717,
+              0.128575,
+              0.976219,
+              0.248986
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "87f02ea7-f509-512f-8cbe-bf5cde0164c7",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 14,
+      "content_revision": "14c615c6b5ff1c6d612386777f3e967483f6f203f3b706019d067ffd4c5a1e53",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 4,
+            "rect": [
+              0.505885,
+              0.138513,
+              0.976219,
+              0.222681
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.637717,
+              0.248986,
+              0.976219,
+              0.568347
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "d6130034-1324-5e84-87c8-70903f526aa0",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 15,
+      "content_revision": "32b57ea189a6a82ca620a88d92a24a131afbb1340bd5f2952b47856a829da347",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.09511,
+              0.140866,
+              0.497622,
+              0.307084
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.637717,
+              0.568347,
+              0.976219,
+              0.849389
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "087def93-8104-5c33-a434-7c6501b9cd35",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 16,
+      "content_revision": "f3f4df702fafd835362b855887ad62d82543f2e9cdba53af4163cfbf1dbd6ad4",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 5,
+            "rect": [
+              0.505885,
+              0.145492,
+              0.976219,
+              0.252631
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 0,
+            "rect": [
+              0.637717,
+              0.849389,
+              0.976219,
+              0.966387
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.037815,
+              0.373531,
+              0.485457
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "16a01667-59e3-56d1-917c-d07d4374d8f2",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 17,
+      "content_revision": "c2d17d92fce0acb810c51055e9f36e2a3faddbe7edcd4cfa1946ab5497be9cf0",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.233773
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.485457,
+              0.373531,
+              0.872381
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "d78bcd7d-277b-57b5-a52f-d0aa89b99ad8",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 18,
+      "content_revision": "3b0ffa453260d4e2d5f6ba6b72a7b5c73e8e60b1b938bf39832ce8fa38aaf3f6",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 6,
+            "rect": [
+              0.505885,
+              0.140727,
+              0.976219,
+              0.235387
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.098502,
+              0.872381,
+              0.373531,
+              0.966387
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.368181,
+              0.037815,
+              0.643067,
+              0.537793
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "672cb50f-85c2-5e9d-a96b-128217ec2aae",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 19,
+      "content_revision": "8531f9c469a5ddc27850140aba8eb1836cc1cc5a7680edf3b61cdd22a15b7ebb",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 7,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.301437
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.368181,
+              0.537793,
+              0.643067,
+              0.966387
+            ]
+          },
+          {
+            "page": 1,
+            "rect": [
+              0.637717,
+              0.037815,
+              0.976219,
+              0.15944
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "82847dbd-f4f3-544a-beac-0384c24fcc4f",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 20,
+      "content_revision": "22ee145e6954d95016bca2d080b09135a6c627605203893dc415863b5fb41573",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 7,
+            "rect": [
+              0.505885,
+              0.140651,
+              0.976219,
+              0.584496
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.637717,
+              0.15944,
+              0.976219,
+              0.659104
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "213e9259-d703-5e7b-bfdd-df2881851203",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 21,
+      "content_revision": "63118937f4f7334ff62c7afccd3c32518e965e7d48ad7b218bbe7b0b49ee37aa",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.579009
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 1,
+            "rect": [
+              0.637717,
+              0.659104,
+              0.976219,
+              0.966387
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.037815,
+              0.373531,
+              0.659608
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "15d67b94-9b35-58be-a34f-6c87362a58be",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 22,
+      "content_revision": "6e0db443aa5656fdbec53d7c0a10addc80d6555dc86f5b9622b2c178d044b26f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.505885,
+              0.181391,
+              0.976219,
+              0.215219
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.659608,
+              0.373531,
+              0.716784
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "f21585a2-9f09-5ece-9c85-fadc3dd8f911",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 23,
+      "content_revision": "a504fa9c0ff28284e6fececa78b5adbe85af3b5bec3a5137cee1a47ba784b722",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 8,
+            "rect": [
+              0.505885,
+              0.547239,
+              0.976219,
+              0.580425
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.716784,
+              0.373531,
+              0.785356
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "6abf07af-c26e-5f56-9394-967b0092988d",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 24,
+      "content_revision": "20ff526f0a59a938dbc29ff632f5438b66a22feebad4276b98448f668983e99f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.09511,
+              0.140866,
+              0.497622,
+              0.210883
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.098502,
+              0.785356,
+              0.373531,
+              0.966387
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.368181,
+              0.037815,
+              0.643067,
+              0.146432
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "923512cc-aafd-57a0-8a27-e00ec1c8c866",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 25,
+      "content_revision": "2591621c6aa8d6b8b0b9d58463f3baad77cd20fdf21a28157b1dc2631a5a09ad",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.09511,
+              0.499441,
+              0.497622,
+              0.602494
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.368181,
+              0.146432,
+              0.643067,
+              0.271877
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "ad631c92-ba00-5c5f-9bb5-62b371f9692b",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 26,
+      "content_revision": "225b00f9b377532e873560109bee8a2942f798d10cde319ac78974dfcce0c8d4",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 9,
+            "rect": [
+              0.505885,
+              0.142643,
+              0.976219,
+              0.192291
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.368181,
+              0.271877,
+              0.643067,
+              0.632079
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "e4d18819-469e-5fce-9a91-4e61b3410df5",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 27,
+      "content_revision": "e990112c447ad304fef1491da4e1fac8bec4fe3494da03264cbbd964d6a80281",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 10,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.204429
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.368181,
+              0.632079,
+              0.643067,
+              0.966387
+            ]
+          },
+          {
+            "page": 2,
+            "rect": [
+              0.637717,
+              0.037815,
+              0.976219,
+              0.264818
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "4a33be9c-0d03-54e7-8bde-362223c352f8",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 28,
+      "content_revision": "74a1fc5e92efd0d85dc6a4be46734ed7e059c2eb0e1736809ae44c8b7b6d8963",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 10,
+            "rect": [
+              0.505885,
+              0.140651,
+              0.976219,
+              0.250313
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.637717,
+              0.264818,
+              0.976219,
+              0.638431
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "edbb0676-0ad7-5801-a19b-f453ad2e8f31",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 29,
+      "content_revision": "5cb6ccb88c383b88784e1e0a6f33001442d82c80daff95655a83ac6efa6b48c5",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 11,
+            "rect": [
+              0.09511,
+              0.140651,
+              0.497622,
+              0.468933
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 2,
+            "rect": [
+              0.637717,
+              0.638431,
+              0.976219,
+              0.966387
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.098502,
+              0.037815,
+              0.373531,
+              0.234768
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    },
+    {
+      "id": "6af311fa-3faf-5e5c-b3f0-271303066677",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 30,
+      "content_revision": "dcc7d1c7810fc2ccc816a597d00e7c1c60f6098335bba5c68c97963a1f71960f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "regions": {
+        "question": [
+          {
+            "page": 11,
+            "rect": [
+              0.505885,
+              0.140651,
+              0.976219,
+              0.842275
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "page": 3,
+            "rect": [
+              0.098502,
+              0.234768,
+              0.373531,
+              0.966387
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.368181,
+              0.037815,
+              0.643067,
+              0.966387
+            ]
+          },
+          {
+            "page": 3,
+            "rect": [
+              0.637717,
+              0.037815,
+              0.976219,
+              0.966387
+            ]
+          }
+        ]
+      },
+      "status": "PENDING",
+      "publication_allowed": false
+    }
+  ]
+}
