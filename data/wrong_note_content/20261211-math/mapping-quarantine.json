@@ -1,0 +1,25 @@
+{
+  "changes": [
+    {
+      "key_id": "e6a2fa8e-ec3a-557b-9508-7dff35787637",
+      "candidate": {
+        "path": "/Users/woojinchang/development/legendstudy-content-work/20261210-v2/acquired/d1c62db5bf9b.pdf",
+        "sha256": "0fa73bce7776b533b144f23230ea273cccc224a8ab9aa7bbe564417420816645",
+        "internal_identity": false,
+        "variant_confirmed": false,
+        "resource_ids": [
+          "4aef7115-b1d2-51ec-b1c7-77a8f6750ab0"
+        ],
+        "resource_binding": "SUPPLEMENTAL_TITLE_SCOPE_CANDIDATE",
+        "answer_key_revision_match": "NOT_TESTED",
+        "supplemental": true,
+        "quarantined": true,
+        "quarantine_reason": "VISUAL_SUBJECT_MISMATCH: one-page ethics explanations, printed page 17, no Korean history"
+      }
+    }
+  ],
+  "original_modified": false,
+  "new_ready": 0,
+  "ready": 665,
+  "remaining": 100
+}
