@@ -6372,3 +6372,12 @@ current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNR
 ## 2026-12-11 — 한국사20 기술 검수 및 수학90 증분 추출
 
 격리94c8b787: 기존수학30보존+한국사20기술승인(원본·수정본·EBS정답배점대조),공개0. 3단선택과목 경계/정답표/한국사 장식 공통수정41PythonPASS. 새수학90연결/시각미검수. 한국사누락해설1확보·원천hash일치/READY665유지. 최신38응시461발생339개fingerprint동일;실제삭제guard/열ACL을넣은로컬77SQL callsPASS,운영전체복제/E2E미검증. 원본·APP90·운영변경0. [상세](task03-mixed-scoring-20261111.md#2026-12-11-한국사-기술-검수-및-수학-증분-생산).
+
+
+### 2026-12-11 — 과거 Taxonomy HOLD 및 오답노트 복귀
+
+Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재공개/main
+제품병합/오답branch 통합 금지. 기존 taxonomy 문서에 후보HOLD 및projection 실패2건 기록.
+최신 오답94c8b787·공식0b00d174 복원 후 e7a686aa에서 안내상자 crop 경계 수정;
+43Python PASS, 새수학90 중3개 좌표 변경/원본 대조, 기존 승인수학30 불변.
+추가승인/운영/공개0. 상세는 기존 task03-mixed-scoring 문서; 새 인수인계 문서 없음.

@@ -724,3 +724,34 @@ READY665/765 보존, 신규 READY0, 잔여100. 중복 가능한 원인 집계: �
 운영6개 관련 테이블101열·제약·11정책·9트리거·기존 RPC/ACL 및 실제 트리거 함수 정의를 SELECT로 수집했다. 실제 `scoring_answer_guard()`(MD5 `bd1763a58680d8b7ee0cb3adbf320809`)와 사용 열의 운영 SELECT ACL을 기존 폐기형 PostgreSQL 테스트에 적용했다. 기존76검증을 보존하고 추가 설치 SQL을 포함한 **77 SQL calls PASS**: 실제 답안 불변/성적 삭제 cascade와 오답 보존, 중복·삭제 suppression·계정 격리·비파괴 stop/resume. 합성 원천이며 운영 사용자 데이터 반출/변경0.
 
 이는 운영 전체 스키마 복제가 아니다. 입력 시 scoring/capture/account lifecycle 의존 그래프 전체, 실제 회원탈퇴 Worker 및 APP90 사용자 서버 E2E는 **NOT_TESTED**. 운영 전체 호환성/승인 패키지 완성은 아직 PARTIAL이며 Migration/과거 기록 노출/feature flag는 별도 Owner 승인 전 미적용을 유지한다. 추가 무료 기능 개발·불필요한 Flutter 전체 회귀/빌드 없음.
+
+
+## 2026-12-11 — 작업 복귀 및 안내 상자 crop 후속
+
+Owner 지시로 최신 공식 main을 복원했다. 이전 확인14441736 이후 실제 격리
+branch `codex/wrong-note-phase2-quality`는94c8b787까지 진행됐고, 공식 Wiki는
+7b4a65f2 이후6422b2d0/0b00d174에서 한국사 검수와 수학 증분을 기록했다.
+그 결과를 되돌리거나 재구현하지 않았다. 과거 Taxonomy15fe19c2는
+[HOLD](day-9-subjects-taxonomy.md#2026-12-11--과거-taxonomy-확장-후보-hold)이며
+오답노트 코드/운영에 통합하지 않는다.
+
+재개 commit **e7a686aa**: 고3 2025년3월 확률과통계23/29/30 원본·추출물의
+문제/해설 경계를 spot-check했다. Q30은 내용이 보존됐지만 하단 ‘확인 사항’
+상자의 윗선이 남아 큰 빈 여백을 유지했다. 공통 trim 함수가 명시적 하단
+안내 제목을 감싼 사각형 또는 네 개 분리 선분을 식별하여 그 위에서 자르도록
+수정했다. 내부 실제 조건상자/수식/도형은 보존하며 문항ID별 예외는 없다.
+
+새 수학90 좌표 대조에서 고3 Q22/Q30, 고1 2025년10월 Q30 문제crop만 변경,
+나머지 문제/해설 좌표 불변. 변경3개는 원본과 수정crop을 시각 대조했고
+실제 조건/수식을 보존했다. 기존 승인 수학30 좌표 변경0. 기존 원본·manifest·
+ReviewStore 승인 이력은 덮어쓰지 않았다. 새 후보좌표/원본revision/이미지SHA
+근거는 해당 branch의 `data/wrong_note_content/20261211-expansion/notice-boundary-followup.json`.
+이 부분 검수는90개 전체 기술승인이 아니다. **추가 승인0/공개0**, 기존 기술승인50,
+READY665/765와 잔여100 유지. 변경 좌표를 이후 생성물에 사용할 때 새 revision으로
+검수하며 과거 승인을 복사하지 않는다.
+
+Python43 PASS(안내상자 단일/분리선분 회귀 포함), diff PASS. Flutter/SQL 제품
+변경이 없어 전체 회귀·빌드 반복 없음. 운영 SQL/seed/소급/배포0, APP90 변경0.
+다음은 같은 격리branch에서 새 수학90의 남은 실제 시각 검수, 잔여100 원천/매핑
+대조와 기존 운영 호환성 잔여 검증이다. 운영 적용·콘텐츠 권리·유료 공개는
+기존 별도 승인 gate를 유지한다.

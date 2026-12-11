@@ -6,6 +6,8 @@
 
 ## 2026-12-10 오답노트
 
+e7a686aa crop수정·43PASS, 추가승인/공개0.
+
 [오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-11-한국사-기술-검수-및-수학-증분-생산): 무료Phase2 기존PASS보존. 기술승인50·공개0,41Python/로컬77SQL calls PASS. 새수학90시각대기. READY665/765·잔여100·누락원천1확보. 전체고유문항/운영전체호환성 미검증·미적용.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
@@ -61,7 +63,7 @@
 
 ## Daily Sync status
 
-기존 자료 운영/자동 동기화 범위는 [Materials closeout](materials-final-closeout-2026-09-27.md)과 [Daily Sync 이력](history/status-checkpoints.md)을 참조한다. 이번 작업에서 재수집·운영 실행 없음.
+자료 운영은 [closeout](materials-final-closeout-2026-09-27.md) 보존. [Taxonomy15fe19c2 HOLD](day-9-subjects-taxonomy.md#2026-12-11--과거-taxonomy-확장-후보-hold): seed/병합 금지.
 
 ## 과거 상태
 
