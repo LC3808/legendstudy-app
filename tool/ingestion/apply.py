@@ -34,11 +34,11 @@ from dataclasses import dataclass, field
 from typing import Protocol, Sequence
 
 from .models import PlannedPost, SUPPORTED_NON_EXAM_TYPES, IDENTITY_REVIEW_IDS
-from .subjects import TAXONOMY_VERSION
+from .subjects import TAXONOMY_VERSION, SUBJECTS_V1
 
 NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'https://legendstudy.com/ingest')
 SOURCE = 'legendstudy'
-EXPECTED_SUBJECT_COUNT = 23
+EXPECTED_SUBJECT_COUNT = len(SUBJECTS_V1)
 
 
 def row_id(*parts: str) -> str:

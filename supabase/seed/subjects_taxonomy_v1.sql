@@ -32,10 +32,19 @@ values
     ('31171ead-5998-5149-9a79-a62242cf2764', 'physics_2', '물리학Ⅱ', '과학탐구', 'v1', null, null, true, 250),
     ('19055543-21ed-5bc9-ba48-c5b05ad4695e', 'chemistry_2', '화학Ⅱ', '과학탐구', 'v1', null, null, true, 260),
     ('0f3aa8d1-226d-560c-9f9b-0e2dd99aa342', 'life_science_2', '생명과학Ⅱ', '과학탐구', 'v1', null, null, true, 270),
-    ('1897530a-b75f-5785-b7de-dd3c41442a14', 'earth_science_2', '지구과학Ⅱ', '과학탐구', 'v1', null, null, true, 280)
+    ('1897530a-b75f-5785-b7de-dd3c41442a14', 'earth_science_2', '지구과학Ⅱ', '과학탐구', 'v1', null, null, true, 280),
+    ('ca112bb3-b9c4-58ef-a75e-3b0d4b14c7cf', 'german', '독일어', '제2외국어·한문', 'v1', null, null, true, 310),
+    ('c14b50c1-19c4-5bf3-af45-60866ed210ee', 'french', '프랑스어', '제2외국어·한문', 'v1', null, null, true, 320),
+    ('73045989-058d-53da-80f0-4c4c5bf05a31', 'spanish', '스페인어', '제2외국어·한문', 'v1', null, null, true, 330),
+    ('6b2f0103-37e7-5180-8974-d452dfa12d4b', 'chinese', '중국어', '제2외국어·한문', 'v1', null, null, true, 340),
+    ('9142f2a5-340e-5073-a535-ecc3c0910ed2', 'japanese', '일본어', '제2외국어·한문', 'v1', null, null, true, 350),
+    ('a236b63d-ce8e-5867-bbfb-3fcc8b90376d', 'russian', '러시아어', '제2외국어·한문', 'v1', null, null, true, 360),
+    ('107d1541-17ec-566b-92da-a754583535da', 'arabic', '아랍어', '제2외국어·한문', 'v1', null, null, true, 370),
+    ('1ad5fb42-9594-5ac1-9c29-c672ecf85d6d', 'vietnamese', '베트남어', '제2외국어·한문', 'v1', null, null, true, 380),
+    ('75c94f0b-e570-5607-9a8c-0517f96a6b95', 'classical_chinese', '한문', '제2외국어·한문', 'v1', null, null, true, 390)
 on conflict (taxonomy_version, code) do nothing;
 
--- Expected: 23 rows inserted on a clean run, 0 on a rerun.
+-- Expected: 32 rows on a clean run, 9 additions to the original 23, 0 on a rerun.
 select count(*) as subjects_v1 from public.subjects where taxonomy_version = 'v1';
 
 commit;

@@ -1,4 +1,4 @@
-"""Observed foreign-language labels, without inventing canonical subjects."""
+"""Observed foreign-language labels, using the additive canonical v1 subjects."""
 import sys
 import unittest
 from pathlib import Path
@@ -32,17 +32,17 @@ class ForeignLabelTests(unittest.TestCase):
         self.assertEqual(len(plan.occurrences), 9)
         self.assertEqual(len(plan.resources), 18)
         self.assertNotIn('resource_subject_unknown', [q.kind for q in plan.quarantine])
-        # Never invent a v1 subject for an unmapped foreign label: the occurrence
-        # publishes with its raw label and subject_id NULL, and the taxonomy gap is
-        # recorded as a deferred advisory (completed in a later taxonomy wave).
-        self.assertEqual(sum(q.kind == 'subject_taxonomy_gap' for q in plan.quarantine), 9)
-        # Product decision (2026-09-26): a non-core taxonomy gap (제2외국어/한문) is a
-        # deferred advisory, not a whole-post publication blocker. The core exam is
-        # publishable now; the unmapped labels are filled in Wave 1.
+        self.assertNotIn('subject_taxonomy_gap', [q.kind for q in plan.quarantine])
         self.assertEqual(plan.confidence, 'high')
         self.assertTrue(plan.publishable)
-        assert_in_scope([plan], approved_scope([9999]))  # must not raise
-        self.assertTrue(all(o.get('subject_id') is None for o in plan.occurrences))
+        assert_in_scope([plan], approved_scope([9999]))
+        from ingestion.subjects import BY_CODE
+        codes = ('german', 'french', 'spanish', 'chinese', 'japanese',
+                 'russian', 'arabic', 'vietnamese', 'classical_chinese')
+        expected = {label: BY_CODE[code].id for label, code in zip(LABELS, codes)}
+        self.assertEqual({o['source_subject_key']: o['subject_id']
+                          for o in plan.occurrences}, expected)
+        self.assertEqual({o['mapping_status'] for o in plan.occurrences}, {'provisional'})
 
     def test_blocking_metadata_still_holds_whole_post(self):
         # Safety preserved: a real structural/blocking gap (no parseable exam
@@ -64,6 +64,41 @@ class ForeignLabelTests(unittest.TestCase):
                 previous = normalize(post, CRAWLED_AT, map_subjects=True)
             self.assertEqual(safe_observation_fingerprint(post, current) !=
                              safe_observation_fingerprint(post, previous), should_change)
+
+    def test_mapping_only_fingerprint_impact(self):
+        from ingestion.subjects import ALIASES
+        prior_aliases = {k: v for k, v in ALIASES.items() if k not in LABELS}
+        for labels, changed in ((('국어', '영어'), False), (LABELS, True)):
+            post = self.post(labels)
+            current = normalize(post, CRAWLED_AT, map_subjects=True)
+            with patch.dict(ALIASES, prior_aliases, clear=True):
+                prior = normalize(post, CRAWLED_AT, map_subjects=True)
+            self.assertEqual(safe_observation_fingerprint(post, current) !=
+                             safe_observation_fingerprint(post, prior), changed)
+
+    def test_preflight_requires_seed_before_apply(self):
+        from ingestion.apply import preflight, resolve, ApplyAborted
+        from ingestion.subjects import SUBJECTS_V1
+        from test_ingestion import FakeDb
+        posts = [resolve(normalize(self.post(LABELS), CRAWLED_AT, map_subjects=True))]
+        old = FakeDb(subjects=SUBJECTS_V1[:-9])
+        with self.assertRaises(ApplyAborted):
+            preflight(old, posts, 0)
+        self.assertEqual(preflight(FakeDb(), posts, 0).subjects_v1, 32)
+
+    def test_seed_files_match_canonical_identifiers(self):
+        from ingestion.subjects import SUBJECTS_V1
+        root = Path(__file__).resolve().parents[1]
+        full = (root / 'supabase/seed/subjects_taxonomy_v1.sql').read_text()
+        delta = (root / 'supabase/seed/subjects_taxonomy_v1_foreign_additions.sql').read_text()
+        for subject in SUBJECTS_V1:
+            self.assertIn(subject.id, full)
+        for subject in SUBJECTS_V1[-9:]:
+            self.assertIn(subject.id, delta)
+            self.assertIn(subject.code, delta)
+        for subject in SUBJECTS_V1[:-9]:
+            self.assertNotIn(subject.id, delta)
+        self.assertIn('on conflict (taxonomy_version, code) do nothing', delta)
 
     def test_unknown_and_word_boundary_remain_unknown(self):
         self.assertEqual(split_subject('시험 가짜독일어'), (None, False))

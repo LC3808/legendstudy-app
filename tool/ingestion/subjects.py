@@ -82,6 +82,16 @@ SUBJECTS_V1: tuple[Subject, ...] = (
     Subject('chemistry_2', '화학Ⅱ', '과학탐구', 260),
     Subject('life_science_2', '생명과학Ⅱ', '과학탐구', 270),
     Subject('earth_science_2', '지구과학Ⅱ', '과학탐구', 280),
+    # Additive v1 subjects; existing identities and meanings remain unchanged.
+    Subject('german', '독일어', '제2외국어·한문', 310),
+    Subject('french', '프랑스어', '제2외국어·한문', 320),
+    Subject('spanish', '스페인어', '제2외국어·한문', 330),
+    Subject('chinese', '중국어', '제2외국어·한문', 340),
+    Subject('japanese', '일본어', '제2외국어·한문', 350),
+    Subject('russian', '러시아어', '제2외국어·한문', 360),
+    Subject('arabic', '아랍어', '제2외국어·한문', 370),
+    Subject('vietnamese', '베트남어', '제2외국어·한문', 380),
+    Subject('classical_chinese', '한문', '제2외국어·한문', 390),
 )
 BY_CODE = {s.code: s for s in SUBJECTS_V1}
 
@@ -98,6 +108,15 @@ ALIASES: dict[str, tuple[str, float, str | None]] = {
     '수학': ('math', EXACT, None),
     '영어': ('english', EXACT, None),
     '한국사': ('korean_history', EXACT, None),
+    '독일어': ('german', EXACT, None),
+    '프랑스어': ('french', EXACT, None),
+    '스페인어': ('spanish', EXACT, None),
+    '중국어': ('chinese', EXACT, None),
+    '일본어': ('japanese', EXACT, None),
+    '러시아어': ('russian', EXACT, None),
+    '아랍어': ('arabic', EXACT, None),
+    '베트남어': ('vietnamese', EXACT, None),
+    '한문': ('classical_chinese', EXACT, None),
     '통합사회': ('integrated_social', EXACT, None),
     '통합과학': ('integrated_science', EXACT, None),
     '경제': ('economics', EXACT, None),

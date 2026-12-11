@@ -212,3 +212,76 @@ seed.
   touching v1.
 - **Promotion to `verified`.** A reviewed pass can raise the 203 alias rows;
   the ingestion pipeline is already forbidden from touching them afterwards.
+
+
+## Additive nine-subject seed — 2026-12-11
+
+Owner resumed the foreign-language/Hanmun mapping task. Existing code/seed and
+schema inspection confirms the original23 v1 subjects contain none of these9;
+`subjects.category` is free text and versioned identity already supports them.
+No schema, RLS, version meaning, existing ID or published record changes.
+This additive v1 extension supersedes the earlier deferred-taxonomy implementation
+for future normalization, not its historical Production evidence.
+
+| Raw label / canonical name | code | sort_order |
+|---|---|---|
+| 독일어 | german |310|
+| 프랑스어 | french |320|
+| 스페인어 | spanish |330|
+| 중국어 | chinese |340|
+| 일본어 | japanese |350|
+| 러시아어 | russian |360|
+| 아랍어 | arabic |370|
+| 베트남어 | vietnamese |380|
+| 한문 | classical_chinese |390|
+
+All use category `제2외국어·한문`, taxonomy_version `v1`, existing UUID5 identity,
+parent/curriculum NULL, active=true. Exact observed labels map at1.0 confidence
+with provisional status, never human-verified. No I/II/curriculum inferred from
+filenames, no1710-specific parser rule. Full generated seed now contains32.
+Apply preflight derives expected count from the same subject catalogue and rejects
+an original23-only database. Existing Pilot C retains its23-subject coverage.
+
+### Owner execution — no Production execution by Codex
+
+1. Run [read-only verification](../supabase/seed/subjects_taxonomy_v1_foreign_verify.sql).
+   Original baseline:9 MISSING, total23. Record `other_subject_rows_digest`.
+   If rows already exist, all must MATCH; any CONFLICT requires STOP, no overwrite.
+   Unexpected totals also require inspection before proceeding.
+2. Run only [nine-row additive SQL](../supabase/seed/subjects_taxonomy_v1_foreign_additions.sql)
+   in the LegendStudy SQL editor. One transaction; INSERT ON CONFLICT DO NOTHING;
+   exact nine-row assertion before commit. No schema or other-table writes.
+3. Repeat the same verification:9 MATCH, total32, identical original-row digest.
+   Exact rerun inserts0. A conflicting pre-existing row raises and rolls back.
+   The original [full seed](../supabase/seed/subjects_taxonomy_v1.sql) remains the
+   reproducible clean-install path; do not reset a Production database.
+4. STOP before any ingestion apply/publication.1710 is already published according
+   to later canonical rollout evidence. Subject INSERT alone does **not** backfill
+   existing NULL `exam_subjects.subject_id`; the verification exposes that state.
+   Any existing occurrence reconciliation needs its own scoped read-back/approval;
+   do not republish1710 or rewrite accepted state as part of this seed.
+
+Rollback: before COMMIT use ROLLBACK. After commit, prefer leaving harmless unused
+canonical rows while reviewing; remove only the9 newly inserted exact IDs if
+unreferenced and separately authorized. Never CASCADE or remove original23 rows.
+
+### Evidence
+
+Fresh read-only1710 source dry-run: exam/evaluation_mock,2026 calendar/2027 academic,
+month9/grade3; occurrences33 all provisional, resources67; unknown0, taxonomy gaps0,
+high/publishable=true. Only existing expiring-resource advisory1 remains.
+This is a normalization plan, not Production insertion/activation permission.
+
+Isolated local PostgreSQL17: original23 seed →9 additions →32 total; original23
+row digest unchanged; second run no-op; verification9 MATCH; conflict fixture
+rolled back all attempted additions. Production connection/mutation0.
+Focused tests cover exact9 mappings, general IDs, unchanged ordinary-subject
+fingerprints, changed foreign-label fingerprints, and preflight23 refusal/32 PASS.
+Recent Updates remains all active types, full published_at DESC,id DESC; no Flutter
+or search-order changes.1618 and accepted-state files untouched.
+
+Validation: ingestion190 + focused42 PASS; recent-feed/search Flutter35 PASS.
+Broader repository selection:49 PASS/2 pre-existing failures in
+`day6_repositories_test.dart` (parent-filter projection lacks the current
+`discovery_exam` join in its expectation). Flutter code/tests are unchanged here;
+no full-suite or analyze rerun. Wiki routing/links and changed-scope secret scan PASS.

@@ -77,9 +77,8 @@ in this task. Historical23-row baseline and earlier pending checkpoints are
 preserved in [history](history/status-checkpoints.md#pre-recent-ordering-status--2026-09-26).
 Scheduler/broad automation is not authorized by controlled per-post publication.
 
-Pre-pilot public baseline27 includes1710 (Owner apply/device PASS); it must not
-be republished. Foreign-language/Hanmun raw NULL taxonomy gaps remain advisory.
-Accepted state26 still excludes1710; A1 reconciliation is a separate pending task.
+1710 already published: do not republish. [Nine-subject mapping/Owner seed](day-9-subjects-taxonomy.md#additive-nine-subject-seed--2026-12-11)
+ready;1710 high/33 mapped. Seed NOT APPLIED; NULL mappings/state unchanged.
 
 [Materials FINAL CLOSEOUT](materials-final-closeout-2026-09-27.md),2026-09-27:
 full category discovery915 (exam354/essay561). Existing writer added243 exams +127

@@ -350,7 +350,7 @@ def cmd_emit_seed(path: Path) -> int:
     lines += [
         'on conflict (taxonomy_version, code) do nothing;',
         '',
-        '-- Expected: 23 rows inserted on a clean run, 0 on a rerun.',
+        f'-- Expected: {len(SUBJECTS_V1)} rows on a clean run, 9 additions to the original 23, 0 on a rerun.',
         f"select count(*) as subjects_v1 from public.subjects where taxonomy_version = {lit(TAXONOMY_VERSION)};",
         '',
         'commit;',

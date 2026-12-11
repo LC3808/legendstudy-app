@@ -3169,3 +3169,17 @@ SQL-validated Pilot policy hashes, human rubric, four-call Round1 + future two-c
 Offline47/static105 and isolated native802 fencing/regression checks PASS. No real AI/Production,
 DB/RPC/migration/default change, credentials or new source collection. Execution awaits
 separate approval; historical artifacts and parallel Owner files preserved.
+
+
+### 2026-12-11 — Nine canonical foreign-language/Hanmun subjects
+
+Resumed Owner task on isolated codex/day-7-school-neis worktree after fast-forward
+from82fa70a7 to origin cca543dc; original test/essay-app-uiux-device checkout left
+untouched. Additive v1 UUID5/seed/mapping32; existing23 identities preserved.
+Fresh1710: unknown0/gaps0/high/publishable,33 occurrences/67 resources. Owner SQL
+and pre/post checks prepared and isolated PostgreSQL idempotency/conflict rollback
+verified; Production mutation0. Already-published1710 not republished or backfilled.
+[Execution handoff](day-9-subjects-taxonomy.md#additive-nine-subject-seed--2026-12-11).
+Validation: Python190+42 PASS, recent/search Flutter35 PASS; broader repository
+selection49 PASS/2 existing stale projection expectations. No Flutter changes.
+Wiki links/diff/changed-scope secret scan PASS. Production execution remains Owner-only.

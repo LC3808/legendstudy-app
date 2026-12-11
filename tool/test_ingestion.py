@@ -825,7 +825,7 @@ class PilotScopeTests(unittest.TestCase):
         occurrences = [o for p in pilot for o in p.occurrences]
         self.assertEqual(len(occurrences), 363)
         self.assertEqual({o['mapping_status'] for o in occurrences}, {'provisional'})
-        self.assertEqual(len({o['subject_code'] for o in occurrences}), len(SUBJECTS_V1))
+        self.assertEqual(len({o['subject_code'] for o in occurrences}), 23)  # historical Pilot C coverage
 
     def test_pilot_c_expected_row_counts(self):
         _result, pilot = self.pilot()
