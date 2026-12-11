@@ -606,6 +606,7 @@ class WrongNoteDetail extends StatelessWidget {
             },
             child: const Text('원본 시험지에서 보기'),
           ),
+          const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () async {
               if (currentOwner() == owner) {
@@ -617,6 +618,7 @@ class WrongNoteDetail extends StatelessWidget {
             },
             child: Text(n.reviewed ? '다시 복습할 문제로 표시' : '복습 완료'),
           ),
+          const SizedBox(height: 20),
           TextButton(
             onPressed: () async {
               if (currentOwner() == owner) {
@@ -626,6 +628,7 @@ class WrongNoteDetail extends StatelessWidget {
             },
             child: Text(n.hidden ? '숨긴 오답 복원' : '오답 숨김'),
           ),
+          const SizedBox(height: 8),
           TextButton(
             onPressed: () async {
               if (currentOwner() == owner) {
