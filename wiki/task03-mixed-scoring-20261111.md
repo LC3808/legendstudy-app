@@ -647,3 +647,43 @@ Owner 추가 제공 확정 요청0은 자료가 모두 검증됐다는 뜻이 �
 ## 2026-12-11 오답 상세 버튼 간격
 
 Owner 피드백에 따라 격리 [59fb53e9](https://github.com/LC3808/legendstudy-app/commit/59fb53e9)에서 원본 보기→복습 완료12dp, 복습 완료→숨김20dp, 숨김→삭제8dp 여백을 추가했다. 동작·삭제 계약·터치 영역은 유지한다. 기존 집중28테스트 PASS(320px/200% 포함), 변경 파일 Analyze PASS, 실제 Flutter 합성 상세 화면 시각 확인. 새 렌더 `~/development/legendstudy-content-work/20261211-button-spacing/07-detail.png`; 기존 검수판 보존. 이번 간격 수정에 전체 회귀 재실행/운영 DB/APP90 변경 없음. Pilot 잔여와 운영 미적용 상태 유지.
+
+
+## 2026-12-11 수학 대표 시험 기술 검수 완료
+
+**전체 작업 PARTIAL / 대표 수학 시험 기술 검수 DONE.** 격리 [14441736](https://github.com/LC3808/legendstudy-app/commit/14441736), 공통 추출 수정 [e5c9ff7b](https://github.com/LC3808/legendstudy-app/commit/e5c9ff7b). 무료 Phase2 제품 코드·기존 PASS·버튼 간격을 보존했다. 이번 변경은 로컬 콘텐츠 처리/검수 근거이며 운영 DB·소급·APP90 산출물 변경0이다.
+
+### 실제 원본 대조 범위와 결과
+
+2026 시행/2027학년도 수능 수학 미적분 홀수형 key `1f46111f-cec4-5ec3-9463-16aedefc06c3`의 공통1–22·미적분23–30 전체30문항을 원본과 v3.4/v3.5 추출물로 대조했다. 원본 문제14쪽(다음 선택과목 경계2쪽 포함), 상세 해설21쪽을 실제 열람했다. 문제 조건·선택지·수식·그래프·내부 조건상자·다중 열/페이지 해설·정답/명시배점30/30을 확인했다. 독립 공통 지문은 해당 수학 표본에 없다. 30개 기술 APPROVED를 기존 ReviewStore의 revision별 이벤트로 저장했으며 **publication_allowed=false, 권리 NOT_VERIFIED, Owner 공개 승인 없음**이다. 나머지260문항은 승인하지 않았다.
+
+최초 결과에서 의미 내용의 누락은 발견하지 않았지만 여백·쪽 장식·다음 선택과목 안내가 남았다. 최초 의미 완전성30/30은 정돈된 최종 콘텐츠 정확도와 다르다. 최초 엄격한 장식/레이아웃 무결점률은 별도 정량화하지 않았으므로 NOT_QUANTIFIED로 남긴다. 수정 후 이 대표 시험의 기술 검수30/30이며 다른 시험/과목 정확도로 확대하지 않는다.
+
+`layout-v3.5`: 수학 두 단 문서에서 실제 glyph/vector/image 범위와 페이지 가로선을 사용해 빈 continuation·머리말·꼬리말을 제거하고 다음 선택과목 경계를 차단했다. 해설의 왼쪽 수식은 페이지 중앙보다 오른쪽까지 이어질 수 있어 다음 열 시작점을 기준으로 보존했다. 검수 중 Q9의 dt가 잘리는 중간안을 발견·수정 후 재확인했으며 해당 회귀 테스트를 추가했다. 개별 좌표 수동 수정0, 공통 로직에 따른30문항 좌표 변경. 전체290 재처리에서 다른260문항 좌표/공통블록 불변을 확인했다. Python **37 PASS**, diff 검사 PASS. Flutter/SQL 제품 변경이 없어 전체 회귀/빌드는 반복하지 않았다.
+
+### 실측과 제한
+
+| 항목 | 실측 |
+| --- | --- |
+| 원본+최초 추출 비교 batch | 279.455초 |
+| 수정본 비교 batch(재생성 포함) | 241.140초 |
+| 합계/문항당 batch 환산 | 520.595초 / 17.35초 |
+| 전체290 좌표 재추출 | 26.055초 |
+| 수학30 cold cache 생성 | 0.997초 |
+| 최종 참조 PNG / 실제 bytes | 92 / 4,229,898 |
+| 자동 텍스트 정답 MATCH / 실제 시각 정답 일치 | 21/30 / 30/30 |
+| 최종 기술 승인 / 운영 공개 | 30 / 0 |
+
+시간은 에이전트 도구 호출 사이의 batch 경과 시간이며 인간 개별 문항 노동시간·공통 로직 수정 전체 시간으로 해석하지 않는다. 최종92 PNG만 집계했고 이전 중간안33개 stale cache는 합산하지 않았다. 수학 표본을19,535행에 단순 적용하면 cache약2.75GB, 비교batch약94.2시간이나 **과목 구성·실제 고유 문항·수정/권리 작업이 달라 전체 구축 ETA가 아니다**. 기존 혼합 Pilot4.51GB 추정도 실측 전체치가 아니다. 전체 구축 소요시간은 미확정이다.
+
+검증된 이 표본 내 물리 문항은30개다. 전체19,535행의 고유 물리 문항 및 revision 간 병합은 아직 NOT_VERIFIED이며 숫자/파일명만으로 병합0. 같은 수학 레이아웃의 다음 표본부터 단계적 검증 가능하며, 다른 유형의 일괄 확대는 보류한다. 한국사·영어·국어·탐구 전체 기술 승인과 공통 지문 검수는 후속이다.
+
+[문항별 좌표·revision·검수 체크·이미지 SHA 및 테스트 근거](https://github.com/LC3808/legendstudy-app/tree/14441736/data/wrong_note_content/20261211-math). 실제 로컬 검수물 `~/development/legendstudy-content-work/20261211-math/compact/01.png`~`30.png`, `cache-final/review.sqlite`, `technical-review.json`에 보존. 대용량 이미지/PDF는 Git 미등록.
+
+### 잔여 매핑과 무료 운영 적용 준비
+
+READY665/765 보존, 신규 READY0, 잔여100. 중복 가능한 원인 집계: 해설 내부 식별/variant60, 문제 식별/variant19, 해설 resource 연결14, 문제 resource 연결3, Catalog subject_id NULL27. 모두 원본 후보는 있으나 후보 존재를 확보 완료로 처리하지 않는다. 2026년10월 다수 해설은 내부 시행 식별이 부족하며 파일명만으로 승격하지 않았다.
+
+2025년3월 고2 한국사 해설 후보 SHA `0fa73bce7776b533b144f23230ea273cccc224a8ab9aa7bbe564417420816645`를 실제 열람하니 생활과윤리/윤리와사상 해설 한 쪽(인쇄17쪽)이며 한국사 내용이 없었다. 파생 `mapping-manifest.json`에서 해당 연결만 quarantine·variant=false로 기록했다. 원본/다운로드 파일 삭제·이동·수정0, 기존 잘못된 생활과윤리 원본 격리도 유지. Owner 추가 자료 확정 요청0이나 이는 누락 해결이 아니다. 정확한 대체 한국사 해설 확보 및 나머지 근거 대조는 미완료다.
+
+무료 Phase2 preflight/candidate/verify/dry_run/stop/resume 6개 SQL SHA256이 승인 패키지와 일치한다. 이전76 SQL assertion·계정 삭제 cascade·기존 성적 보존/old attempt suppression 근거 유지. **운영 전체 schema clone·APP90 사용자 서버 E2E NOT_TESTED**, Migration/과거 오답 노출/flag 적용 APPROVAL_PENDING. 마지막 live dry-run은12/10 23:20:15 KST의38응시/461발생/339개이며 이번에는 새 운영 조회로 갱신하지 않았다. 실제 적용 직전 fingerprint 재산출 필수. 운영 적용 준비 전체 완료로 보고하지 않는다.
