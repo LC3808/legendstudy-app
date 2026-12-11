@@ -6,7 +6,7 @@
 
 ## 2026-12-10 오답노트
 
-[오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-11-수학-대표-시험-기술-검수-완료): 무료격리2869PASS/9SKIP·Analyze/76SQL 유지. 수학30기술승인·공개0·37Python PASS. READY665/765·잔여100,한국사 오연결1격리. 전체고유문항/운영검증잔여·미적용.
+[오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-11-한국사-기술-검수-및-수학-증분-생산): 무료Phase2 기존PASS보존. 기술승인50·공개0,41Python/로컬77SQL calls PASS. 새수학90시각대기. READY665/765·잔여100·누락원천1확보. 최신38응시461발생339개 동일. 전체고유문항/운영전체호환성 미검증·미적용.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
@@ -113,7 +113,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "오답Pilot PARTIAL/무료4진입TESTED;READY662/765·운영미적용",
+    "오답Pilot PARTIAL/기술승인50;READY665/765·새수학90시각대기·운영미적용",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"

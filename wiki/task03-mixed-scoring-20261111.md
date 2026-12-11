@@ -687,3 +687,40 @@ READY665/765 보존, 신규 READY0, 잔여100. 중복 가능한 원인 집계: �
 2025년3월 고2 한국사 해설 후보 SHA `0fa73bce7776b533b144f23230ea273cccc224a8ab9aa7bbe564417420816645`를 실제 열람하니 생활과윤리/윤리와사상 해설 한 쪽(인쇄17쪽)이며 한국사 내용이 없었다. 파생 `mapping-manifest.json`에서 해당 연결만 quarantine·variant=false로 기록했다. 원본/다운로드 파일 삭제·이동·수정0, 기존 잘못된 생활과윤리 원본 격리도 유지. Owner 추가 자료 확정 요청0이나 이는 누락 해결이 아니다. 정확한 대체 한국사 해설 확보 및 나머지 근거 대조는 미완료다.
 
 무료 Phase2 preflight/candidate/verify/dry_run/stop/resume 6개 SQL SHA256이 승인 패키지와 일치한다. 이전76 SQL assertion·계정 삭제 cascade·기존 성적 보존/old attempt suppression 근거 유지. **운영 전체 schema clone·APP90 사용자 서버 E2E NOT_TESTED**, Migration/과거 오답 노출/flag 적용 APPROVAL_PENDING. 마지막 live dry-run은12/10 23:20:15 KST의38응시/461발생/339개이며 이번에는 새 운영 조회로 갱신하지 않았다. 실제 적용 직전 fingerprint 재산출 필수. 운영 적용 준비 전체 완료로 보고하지 않는다.
+
+
+## 2026-12-11 한국사 기술 검수 및 수학 증분 생산
+
+**전체 PARTIAL.** 격리 [94c8b787](https://github.com/LC3808/legendstudy-app/commit/94c8b787). 무료 Phase2 제품 구현·기존 Flutter2,869PASS/9SKIP·Analyze·76SQL, APP90 산출물 및 운영 상태 보존. 이번 수정은 콘텐츠 추출기와 검수 증거이며 운영 DB 쓰기/소급/공개/결제0이다. [문항별 검수·원천·테스트 증거](https://github.com/LC3808/legendstudy-app/tree/94c8b787/data/wrong_note_content/20261211-expansion).
+
+### 한국사 대표 시험 전체 검수
+
+2026 시행/2027학년도 수능 한국사 key `033cd045-f812-5337-a409-12f51c19912e`의 문제4쪽·해설8쪽, 기존20개 crop 및 수정20개 crop을 실제 열람·대조했다. 사료·사진·지도·연표·5개 선택지 및 Q3/6/9/14/17의 다중 페이지 해설을 확인했다. 정답20/20 일치. 명시3점10문항은 PDF와 대조했으며, 미표기2점10문항도 기존 [EBS 배점 원천](https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerNoteList.ajax?irecord=202611193&paperId=27903605&isCorrect=)을 재취득해 검증했다. SHA256 `a9dee627d602d69f55583e9d6d95c6e8609f1e01ae33762504f5e6d986ca3977`이 기존 points_source_digest와 동일하고 정답·배점20개 모두 DB와 일치한다.
+
+원본 SHA·content revision별 **20문항 기술 APPROVED**를 기존 ReviewStore에 기록했다. 실제 검수는 제공된 홀수형 원본에 한정하며 다른 인쇄 variant의 동등성을 승인한 것이 아니다. 권리 NOT_VERIFIED/공개 승인 없음/publication_allowed=false. 기존 수학30과 합쳐 기술 승인50이며 나머지 기존 Pilot240 및 새 수학90의 기술 승인은 미완료다.
+
+최초 의미 완전성20/20이지만 쪽번호·구분선·빈 continuation·마지막 확인사항을 공통 정리 로직으로 제거했다. 최초 엄격한 레이아웃 무결점률은 NOT_QUANTIFIED. 수정 후 내용/해설/정답·배점20/20, 개별 좌표 수동 수정0, 공통 로직 영향20개. 기존 승인 수학30은 기계적 좌표 대조에서 변경0이므로 기존 revision/승인을 보존하고 불필요한 시각 재검수는 하지 않았다.
+
+실제 로컬 검수물: `~/development/legendstudy-content-work/20261211-expansion/history/compact/01.png`~`20.png`, `cache-approved/review.sqlite`. 최종45PNG **4,370,231bytes**, cold render **0.981초**, 좌표 추출 **1.628초**. 수정본 검수 batch **60.351초**는 렌더와 꼬리말 수정이 포함되며 최초 원본 대조/배점 원천 취득을 제외한다. 순수 문항별 시각 노동시간 및 전체 수정시간은 미측정이므로 이를 전체 구축 ETA로 외삽하지 않는다. 기존 수학520.595초도 원본+최초/수정본 batch 합계이며 순수 검수/수정 시간으로 분해할 수 없다.
+
+### 수학 확대와 공통 오류 수정
+
+고1 2025년10월 공통30, 고2 2025년9월 공통30, 고3 2025년3월 공통+확률과통계30을 별도 격리 추출했다. 최초 연결82/90에서 고3 선택8문항의 해설이 중복/미확정이었다. `layout-v3.6`은 `[확률과통계]` 등 대괄호 제목과 3단 문서의 열→세로 읽기 순서를 반영하며, 동일 높이의 실제 세 열 제목을 정답표로 오인하지 않도록 구분한다. 분리된 `③12.` 정답표의 회귀도 테스트했다. 한국사는 기존 glyph/vector/image 정리 함수를 검증한 2단 문제/1단 해설에 재사용했다.
+
+수정 후 연결90/90·명시 배점90/90. **연결 오류율8/90→0/90은 시각 정확도가 아니다. 새90문항 전체 시각 검수/기술 승인0**이며 자동 텍스트 정답 확인도0/90이다. 좌표 추출9.685초, cold render2.202초,211PNG **7,000,722bytes**. 최종 코드 재대조에서 추가 좌표 변경0. Python **41 PASS**, diff PASS. 새 유형 대표 시각 대조 전 대량 확대/승인 금지. 영어·국어·탐구·통합·수능 외국어의 추가 전체 시험 검수는 이번에 완료하지 않았다.
+
+### 누락 원본과 정밀 매핑
+
+[레전드스터디1662](https://legendstudy.com/1662)의 현재 한국사 해설 첨부도 기존 오연결 SHA `0fa73bce…1645`와 동일하여 격리를 유지했다. 별도 [공개 자료 페이지](https://tong.ddonitong.com/40)에서 실제 한국사 상세 해설1쪽126,714bytes를 확보·시각 확인했다. 새 SHA `2669ed53c365563cfdd8ed13662bd27d5db02a98513e4966a3615a8e69661d2f`가 기존2025년3월고2 한국사 key `e6a2fa8e-ec3a-557b-9508-7dff35787637`의 source_digest와 정확히 일치한다. 새 파일은 별도 acquired 경로에 저장하고 원본은 수정하지 않았다.
+
+해당 key의 원천 revision 연결1건을 해결했지만 기존 잘못된 resource ID에 새 파일을 임의 덮어 연결하지 않았다. resource 등록/연결은 미완료로 UNMATCHED→PARTIAL. **READY665/765 유지, 신규READY0, PARTIAL60/UNMATCHED40, 잔여100**. PDF에 무단 전재/재배포 금지가 명시되어 이용권한 확인 및 운영 공개는 별도 승인 상태다. Owner 추가 제공 확정 요청0은 나머지 누락 해결을 의미하지 않는다.
+
+전체19,535문항행 중 현재 검수된 두 시험 내부 물리 문항50, 나머지19,485행은 물리 동일성 검증 미완료다. key 간 병합/공통 지문 병합0, **전체 고유 문항 수 NOT_VERIFIED**. source SHA/본문 content revision/정답 revision을 분리 보존한다. 전 과목의 실제 검수·수정 시간과 고유 문항 수가 없어 전체 ETA/전체 저장량은 확정하지 않는다.
+
+### 무료 Phase2 운영 호환성 증분 검증
+
+12/11 **13:13:44 KST** 읽기 전용 최신 dry-run:38응시/7사용자/답안1,130행, 응답오답215+미응답246=461발생/339개 개인 항목, 누락 오답 근거0, 메타 snapshot 없는30응시의 Catalog fallback 한계 유지. attempts/answers/snapshots fingerprint는 앞 절12/10 값과 모두 동일하다. 운영 후보 namespace 미설치,PG17.6/lifecycle 함수 존재 확인. 승인 패키지6개 SQL SHA256 일치.
+
+운영6개 관련 테이블101열·제약·11정책·9트리거·기존 RPC/ACL 및 실제 트리거 함수 정의를 SELECT로 수집했다. 실제 `scoring_answer_guard()`(MD5 `bd1763a58680d8b7ee0cb3adbf320809`)와 사용 열의 운영 SELECT ACL을 기존 폐기형 PostgreSQL 테스트에 적용했다. 기존76검증을 보존하고 추가 설치 SQL을 포함한 **77 SQL calls PASS**: 실제 답안 불변/성적 삭제 cascade와 오답 보존, 중복·삭제 suppression·계정 격리·비파괴 stop/resume. 합성 원천이며 운영 사용자 데이터 반출/변경0.
+
+이는 운영 전체 스키마 복제가 아니다. 입력 시 scoring/capture/account lifecycle 의존 그래프 전체, 실제 회원탈퇴 Worker 및 APP90 사용자 서버 E2E는 **NOT_TESTED**. 운영 전체 호환성/승인 패키지 완성은 아직 PARTIAL이며 Migration/과거 기록 노출/feature flag는 별도 Owner 승인 전 미적용을 유지한다. 추가 무료 기능 개발·불필요한 Flutter 전체 회귀/빌드 없음.
