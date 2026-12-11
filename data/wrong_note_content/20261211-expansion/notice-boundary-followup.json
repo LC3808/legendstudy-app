@@ -1,0 +1,131 @@
+{
+  "base_code": "94c8b787",
+  "scope": "Unapproved math90 coordinate comparison; visual spotcheck G3 probability23/29/30 only",
+  "input_manifest_sha256": "c2db5e5dfeb0fbc47f7bc3629504397e9381e67d7d2d6a93da530d8100e513f4",
+  "coordinate_changes": [
+    {
+      "id": "205f29a4-a130-5eb2-b09e-e23821e801fc",
+      "number": 22,
+      "exam": "2025년 3월 고3 학력평가",
+      "role": "question",
+      "before": [
+        {
+          "page": 7,
+          "rect": [
+            0.50459,
+            0.140651,
+            0.976219,
+            0.815074
+          ]
+        }
+      ],
+      "after": [
+        {
+          "page": 7,
+          "rect": [
+            0.50459,
+            0.140651,
+            0.976219,
+            0.242184
+          ]
+        }
+      ],
+      "prior_content_revision": "b58b0a4c674f5dee3526fe65265ceca721440b21a7a7ced18d96fd232b174eb4"
+    },
+    {
+      "id": "5c442e22-77bd-58ea-99e8-e46d01eafb7b",
+      "number": 30,
+      "exam": "2025년 3월 고3 학력평가",
+      "role": "question",
+      "before": [
+        {
+          "page": 11,
+          "rect": [
+            0.50459,
+            0.140651,
+            0.976219,
+            0.814872
+          ]
+        }
+      ],
+      "after": [
+        {
+          "page": 11,
+          "rect": [
+            0.50459,
+            0.140651,
+            0.976219,
+            0.266641
+          ]
+        }
+      ],
+      "prior_content_revision": "f13ba7e8ff216756fbb561761cded52555baebbe7ec2cc93fd642d594d61aca0"
+    },
+    {
+      "id": "6af311fa-3faf-5e5c-b3f0-271303066677",
+      "number": 30,
+      "exam": "2025년 10월 고1 학력평가",
+      "role": "question",
+      "before": [
+        {
+          "page": 11,
+          "rect": [
+            0.505885,
+            0.140651,
+            0.976219,
+            0.842275
+          ]
+        }
+      ],
+      "after": [
+        {
+          "page": 11,
+          "rect": [
+            0.505885,
+            0.140651,
+            0.976219,
+            0.39653
+          ]
+        }
+      ],
+      "prior_content_revision": "dcc7d1c7810fc2ccc816a597d00e7c1c60f6098335bba5c68c97963a1f71960f"
+    }
+  ],
+  "prior_approved_math30_changes": [],
+  "technical_approvals_added": 0,
+  "publication_allowed": false,
+  "source_writes": 0,
+  "production_writes": 0,
+  "tests": 43,
+  "visual_checks": {
+    "G3_2025March_Q23_Q29_Q30": "source and extracted question/explanation spotchecked; answer/points agree with stored snapshot",
+    "changed_question_crops": "G3 Q22/Q30 and G1 2025October Q30 visually retain conditions/formulas; notice top border excluded",
+    "scope_limit": "No complete 90-question audit; no new technical approvals"
+  },
+  "images": {
+    "29-explanation-0-source.png": "1bc83d6becff201399c9e532a2a4206ff3fc4d1deadfbe7b69e1d00c315cf3ab",
+    "29-question-0-source.png": "fe6cc78148b69a57751c968aebb2372b487323f39511619e7e0033490c3aa33b",
+    "23-question-0-source.png": "3a5905f7d94374a430d83e6a962a0f479eafeebfc419bafd084bb2bc3344cecd",
+    "30-explanation-1-source.png": "9567b79ea58b29b17d296c7c2512c117997a72c98d81084438d5a7f25b3ac88e",
+    "changed0-before.png": "e8ca1e6070ea95edee72669656b5d47d8ff082101cdc3cebedb78c60a2da20f3",
+    "changed2-after.png": "dba774931922babd5c0b023b981e5c7d98649be0d06b9b29a37b4b99315c3d66",
+    "29-explanation-0-crop.png": "5fe5bc5e17a35677770e0faafe9129768f6c42f166ce0ad393a728adaf4298db",
+    "23-explanation-0-crop.png": "d849ea4bc07c333f16918c50535ad44d2f59a4e373f40627ed40de96e9af3d37",
+    "changed1-source.png": "424395732869fa286aaa7194fb9b7d3089ab2c7aab49596d5cbe53b8391dd555",
+    "changed2-before.png": "e6d2d0d6b52bc7e79c1e4ff177093be3b839c4258b5485133afafee81a2a8dcd",
+    "30-question-fixed.png": "36b579d2c99381b8d2f54059596285b2e6c32a46f4d1339463617ee54047bd13",
+    "30-question-0-crop.png": "42c36cb1c961c4bf299fc62f4e85565079f402b9fe20e6b1122af0f78d8ddd48",
+    "30-explanation-0-source.png": "1bc83d6becff201399c9e532a2a4206ff3fc4d1deadfbe7b69e1d00c315cf3ab",
+    "changed1-before.png": "150a5031679ad3c43f31c914e16cd6aef3871a1ece37a0969e4c3f2e15aaac16",
+    "29-question-0-crop.png": "57969b8404d05ada6a36fa2bdfc65d5125db31e8baa07f8a042d2e3854354303",
+    "changed2-source.png": "710fc6ab2df9ed71bd35d8e4bb119b22fcaf36def9262933894ef4cb4e35a8db",
+    "changed0-after.png": "5f73130aceedf4741276507f64fca415cabfeb3f2cec339e55eeb4bbc51c91bb",
+    "30-explanation-1-crop.png": "33316ff683f980157d37166f6f5791dcfe3f3ea86c0aa9c70e4d19a44fdea5d0",
+    "30-explanation-0-crop.png": "790af08f90aadd9697b9f8de3e0a7d3125278b1d835f3e7b27446e140470f952",
+    "23-question-0-crop.png": "c744a20326b3560bc4a2c88cd33aedd72039b8553fb6f043d96de80f79fc2830",
+    "23-explanation-0-source.png": "1bc83d6becff201399c9e532a2a4206ff3fc4d1deadfbe7b69e1d00c315cf3ab",
+    "changed1-after.png": "92ac3089cec05c93804f1ba4d2c0b290991f36d28e0a7993e39ad67229eabbe8",
+    "30-question-0-source.png": "fe6cc78148b69a57751c968aebb2372b487323f39511619e7e0033490c3aa33b",
+    "changed0-source.png": "4f113a22e83d5e06a7ac262fc54799f26f4524e54911a6f7ce7797f0e5f703e7"
+  }
+}

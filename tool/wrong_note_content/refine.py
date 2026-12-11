@@ -29,7 +29,23 @@ def trim_math_segment(page,rect,role,history_footer=False):
   footer=[l['y']-10 for l in ll if l['y']>h*.88 and w*(.42 if history_footer else .46)<l['x']<w*.54 and l['text'].isdigit()]
   notice=[l['y']-8 for l in ll if l['y']>h*.7 and x0<=l['x']<x1 and '확인 사항' in l['text']]
   if footer:y1=min(y1,min(footer))
-  if notice:y1=min(y1,min(notice))
+  if notice:
+   y1=min(y1,min(notice))
+   # The notice heading may sit below its enclosing box's top rule. Exclude
+   # that rule too; otherwise it retains a page of whitespace in the crop.
+   headings=[l for l in ll if l['y']>h*.7 and x0<=l['x']<x1 and '확인 사항' in l['text']]
+   boxes=[d['rect'] for d in drawings if d['rect'].y0>h*.7 and d['rect'].height>2
+          and d['rect'].x0>=x0 and d['rect'].x1<=x1
+          and any(d['rect'].contains(fitz.Point((l['x']+l['right'])/2,(l['y']+l['end'])/2)) for l in headings)]
+   # Some PDF writers emit four independent strokes instead of one rectangle.
+   for d in drawings:
+    r=d['rect']
+    if r.height>1 or r.width<20 or r.x0<x0 or r.x1>x1:continue
+    for l in headings:
+     if not (0<l['y']-r.y0<40 and r.x0<=l['x'] and r.x1>=l['right']):continue
+     sides=[a['rect'] for a in drawings if a['rect'].width<1 and abs(a['rect'].y0-r.y0)<1 and a['rect'].y1>l['end']]
+     if all(any(abs(side.x0-edge)<1 for side in sides) for edge in (r.x0,r.x1)):boxes.append(r)
+   if boxes:y1=min(y1,min(r.y0-2 for r in boxes))
  if y1<=y0:return None
  clip=fitz.Rect(x0,y0,x1,y1)
  # Span line boxes can extend far above a radical/fraction. Actual glyph boxes

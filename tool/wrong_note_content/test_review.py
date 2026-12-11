@@ -82,6 +82,26 @@ class ReviewTests(unittest.TestCase):
   r=trim_math_segment(p,[35,40,298,790],'question')
   self.assertGreater(r[1],80);self.assertLess(r[3],400);self.assertGreater(r[3],340)
   self.assertLess(r[1],130);d.close()
+ def test_bottom_notice_box_top_rule_does_not_extend_question(self):
+  from refine import trim_math_segment
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.insert_text((320,100),'30. Question [4 points]')
+  p.draw_rect(fitz.Rect(320,140,560,230));p.insert_text((330,180),'Actual conditions')
+  p.draw_rect(fitz.Rect(320,650,560,740))
+  p.insert_text((330,680),'확인 사항',fontname='korea')
+  p.insert_text((330,710),'Do not include this instruction')
+  r=trim_math_segment(p,[310,80,580,780],'question')
+  self.assertGreater(r[3],230);self.assertLess(r[3],250)
+  d.close()
+ def test_notice_box_as_separate_strokes(self):
+  from refine import trim_math_segment
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.insert_text((320,100),'30. Question');p.draw_rect(fitz.Rect(320,140,560,230))
+  p.insert_text((330,180),'Conditions remain')
+  for a,b in [((320,650),(560,650)),((320,650),(320,740)),((560,650),(560,740)),((320,740),(560,740))]:p.draw_line(a,b)
+  p.insert_text((330,680),'확인 사항',fontname='korea')
+  r=trim_math_segment(p,[310,80,580,780],'question')
+  self.assertGreater(r[3],230);self.assertLess(r[3],250);d.close()
  def test_math_explanation_keeps_formula_past_page_midpoint(self):
   d=fitz.open();p=d.new_page(width=600,height=800)
   p.insert_text((40,100),'1. Proof');p.insert_text((299,180),'dt',fontsize=8)
