@@ -1,0 +1,1237 @@
+{
+  "ready_preserved": 665,
+  "new_ready": 0,
+  "remaining": 100,
+  "overlapping_gap_counts": {
+    "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED": 14,
+    "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED": 19,
+    "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED": 60,
+    "SUBJECT_ID_NULL": 27,
+    "question_candidates:RESOURCE_BINDING_UNCONFIRMED": 3
+  },
+  "rows": [
+    {
+      "key_id": "02360cae-c362-53a2-9b35-22010cc0569b",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 3,
+      "raw_subject_label": "수학(미적)",
+      "paper_variant": "미적분 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "04868f46-9b28-5b08-8a43-a5c59d09a23f",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(기하)",
+      "paper_variant": "기하 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "05162948-2d7d-5467-9672-752cae355fe3",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "중국어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "0a08bc89-4662-56bc-aee3-1c59c4423976",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(확통)",
+      "paper_variant": "확률과 통계 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "0a5943dc-fa75-5b1b-b55c-e49da49861ce",
+      "year": 2026,
+      "exam_month": 3,
+      "grade_level": 3,
+      "raw_subject_label": "국어(화작)",
+      "paper_variant": "화법과 작문 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "0d3f0351-5f71-544e-8ca9-2926c4b23aec",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "독일어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "0e74f0c3-323e-5a83-b468-405fad21c1fd",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(확통)",
+      "paper_variant": "확률과 통계 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "12239e78-205b-56f8-a068-9f94e0b339b9",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "물리학Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "12f5d3b5-abae-53c9-9540-f6fa3e8848d7",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(확통)",
+      "paper_variant": "확률과 통계 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "15a294d7-6a53-5f41-932b-d34cc477e69d",
+      "year": 2026,
+      "exam_month": 7,
+      "grade_level": 3,
+      "raw_subject_label": "세계지리",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:RESOURCE_BINDING_UNCONFIRMED",
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "165e228b-b810-525f-beb3-2bf3b418b41e",
+      "year": 2025,
+      "exam_month": 6,
+      "grade_level": 3,
+      "raw_subject_label": "국어",
+      "paper_variant": "화법과 작문 · 공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "1f46111f-cec4-5ec3-9463-16aedefc06c3",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "미적분",
+      "paper_variant": "미적분 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "20fd3bc0-7e4f-561d-8867-69f2123aeb5f",
+      "year": 2026,
+      "exam_month": 3,
+      "grade_level": 3,
+      "raw_subject_label": "수학(미적)",
+      "paper_variant": "미적분 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "23c33490-b7af-5a7f-add5-f90ccb6fae46",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "중국어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "269de9df-00b5-5b26-8222-9e5f9c5af489",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(미적)",
+      "paper_variant": "미적분 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "27bc2398-49f6-5f36-975a-f593b7b145c8",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한문Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "2805b2f5-fd95-5db2-9737-83d60520ee99",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "베트남어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "2a942dcb-9623-508a-9f8a-24867bfab755",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "정치와 법",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "2bd218c3-99f8-5462-bca0-51b87e6c7d76",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "지구과학Ⅱ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "2e3af37e-6701-5bba-be52-36b0430f8636",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "화학Ⅱ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "2ef16655-bebb-5c80-ab56-73043da94a90",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "일본어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "3583c8a9-caae-512f-bde3-b1d5f1e6b588",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "한국사",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "35fba480-f0dd-5f7a-aa9d-6d2dfddb08fb",
+      "year": 2024,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "사회문화",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "3a7ec0d6-b490-54a4-b70d-1538c396f5ab",
+      "year": 2026,
+      "exam_month": 3,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "3c99988e-38a6-5795-bd1d-2ec11529f09d",
+      "year": 2026,
+      "exam_month": 3,
+      "grade_level": 3,
+      "raw_subject_label": "수학(확통)",
+      "paper_variant": "확률과 통계 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "4ca1ce52-54aa-5190-9083-dda48a6f9414",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "기하",
+      "paper_variant": "기하 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "4d8b87e5-fcb4-5e33-bbee-259cf665a57d",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 3,
+      "raw_subject_label": "수학(기하)",
+      "paper_variant": "기하 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "4fb7bcbd-4abf-5f84-9e01-271f99c8f390",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "영어",
+      "paper_variant": "홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "51c7ac5d-9d03-5b1e-84d6-ee8eb43e14b8",
+      "year": 2026,
+      "exam_month": 3,
+      "grade_level": 3,
+      "raw_subject_label": "수학(기하)",
+      "paper_variant": "기하 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "56a0d13b-11f7-511b-8f5b-53ee25f9a6bd",
+      "year": 2026,
+      "exam_month": 5,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "question_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "56a60087-b7ea-5a2f-9691-36dae902286e",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한국사",
+      "paper_variant": "홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "56d53982-9762-5b8a-8119-783e52f149f0",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(화작)",
+      "paper_variant": "화법과 작문 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "59bfc0fa-93f2-584f-897f-0a0f68fc7b1d",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한국사",
+      "paper_variant": "짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "5a0fc2dc-8ac1-5b44-a82b-0f00399fff68",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "언어와 매체",
+      "paper_variant": "언어와 매체 · 홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "5af291aa-f5ea-50ef-97da-70f14b96f6d2",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "영어",
+      "paper_variant": "짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "5bc549a3-39ae-5895-b168-0eadb0de308c",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "베트남어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "622ddf25-a27c-5827-8df5-16a5eb17bcd8",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(미적)",
+      "paper_variant": "미적분 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "623d751d-69b0-5823-bb98-1e457974a1bb",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "윤리와사상",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "638c2a15-032c-5ecf-84a4-14bb430fd107",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(기하)",
+      "paper_variant": "기하 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "652c11a3-c921-5e10-837b-f97979430263",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한국사",
+      "paper_variant": "짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "69962177-060b-5eff-bc33-c5c4a9851ccd",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(화작)",
+      "paper_variant": "화법과 작문 · 홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "6f9ed7d6-09fa-5fcd-81b6-808097f27aa1",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(미적)",
+      "paper_variant": "미적분 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "706fe217-b71d-5d10-9dfe-24210b2a694b",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "세계사",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "71fafb20-1e08-5b48-b77c-5d87c8d0319f",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "기하",
+      "paper_variant": "기하 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "782df6ed-ab35-530a-b8d4-30a572b57f4e",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "경제",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "7dd4c869-b887-53e8-b883-1e1ff5f5c429",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 2,
+      "raw_subject_label": "지구과학1",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "7e3c7be2-6a67-500d-8d81-14f5992cfb9e",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "화법과 작문",
+      "paper_variant": "화법과 작문 · 홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "7e5d09b2-2fae-5a32-9e4d-426837f24b4c",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한문Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "826ce9ae-36c3-57df-a256-a88bfaf12ce2",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "러시아어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "8a41634f-9f7b-5232-81e5-0da48b2d7ab9",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "화학Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "8c5ab9a4-458d-55fe-9f88-621fa11a9fda",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(미적)",
+      "paper_variant": "미적분 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "8cf816aa-a084-5494-93ca-84cd43595f05",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(확통)",
+      "paper_variant": "확률과 통계 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "8d23967e-04cf-5989-bd3a-c61ead59e01c",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "9a545f77-fa0e-5bdd-a886-3cfa23707912",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(화작)",
+      "paper_variant": "화법과 작문 · 홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "9ca01708-0800-5024-a300-fddeb59731c2",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "일본어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL",
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "9eb84e93-6d7d-5d86-b7d9-8af43e17c18a",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "일본어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "a0cc0c85-2b40-573d-8408-996ecef2eb35",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "프랑스어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "a1898707-a158-58a3-aadd-e1040170ddb2",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 2,
+      "raw_subject_label": "생명과학1",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "a1b77ef4-96f5-5fcd-9249-cbe8f7de6f13",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한국사",
+      "paper_variant": "홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "a22c8d4b-f755-5dd2-83d7-539772d42cc8",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "한국지리",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "a3f3e8b6-ce9d-5934-a5dc-f5840704ca15",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "생명과학Ⅱ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "a9d2cf0e-d806-530c-a29b-2a78a024ed61",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "확률과 통계",
+      "paper_variant": "확률과 통계 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "ac1ef33a-cd3c-5f30-88f8-a121fbd27b1f",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "생명과학Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "ac9794c2-abeb-540c-9901-ec65c236647c",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "세계지리",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "ac9b848a-8c84-592f-a9bd-a8a8525e2568",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "영어",
+      "paper_variant": "홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "ad87783d-94ca-5fbd-a4a2-55b687840bad",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "영어",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "aed34e78-3e99-5564-98a2-c6e2327b9657",
+      "year": 2024,
+      "exam_month": 10,
+      "grade_level": 2,
+      "raw_subject_label": "물리학1",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "b7a95a24-2088-5832-ac74-ee4215406d8c",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "스페인어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "b9689a6f-2719-504c-ae5f-ea5679ab8195",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 3,
+      "raw_subject_label": "수학(확통)",
+      "paper_variant": "확률과 통계 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "b9cae822-c677-59e9-b62c-28da12fd79db",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "중국어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "bb10675e-c6f6-5085-8a5b-6526c54312e5",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "지구과학Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "c71f4d87-36a9-5928-828d-8e658109daa6",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "c809cd2b-8539-53d2-b450-64e084f03e9e",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "독일어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "c952891d-cadf-543d-85f7-073426f8fece",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "한문Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL",
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "cce3e9d3-2353-53fe-a251-4a9eea39a801",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "확률과 통계",
+      "paper_variant": "확률과 통계 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "cf32613d-349c-5df2-b05b-2e24ee20a26d",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "러시아어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "cfaf595b-18ac-5482-be73-8be26b080d1f",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "d00541e5-8beb-5c05-a6af-fe8141ce07f9",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "생활과윤리",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:RESOURCE_BINDING_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "d0ae8fef-fe5e-596e-8a26-9eaa39d2804d",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "베트남어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "d0b1bfc4-f211-50e5-86da-e20ecc9b9873",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 3,
+      "raw_subject_label": "국어(화작)",
+      "paper_variant": "화법과 작문 · 공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "d2982263-0fa2-5a57-99b8-a8d3307ea024",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "d36c16e8-fe56-58ef-b53b-b2950901447b",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "아랍어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "d4c881fc-f40a-59ff-85ee-e313db0959b5",
+      "year": 2026,
+      "exam_month": 6,
+      "grade_level": 3,
+      "raw_subject_label": "영어",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "d75d5d55-9923-55bf-bc87-3d8e6fb8d689",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "프랑스어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "d9d6d664-0558-5b81-a113-14d6e6755797",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "스페인어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "db1eedb9-e88a-5913-9d9a-f5fd1d730b9e",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "러시아어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "dcb4b499-eecb-59c5-8ba7-54f6a807a7fe",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "사회·문화",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "de3513a4-1e4b-558e-9597-234e4163ee25",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "독일어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL",
+        "explanation_candidates:RESOURCE_BINDING_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "e3976101-1357-56e3-8648-efb1522448f9",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(기하)",
+      "paper_variant": "기하 · 홀수형",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "e48878dd-7d8d-5301-b3ec-a4ff7b9808d0",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(언매)",
+      "paper_variant": "언어와 매체 · 홀수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "e686f984-a7da-5ff9-84a9-25243014dd1a",
+      "year": 2026,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "아랍어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "e6a2fa8e-ec3a-557b-9508-7dff35787637",
+      "year": 2025,
+      "exam_month": 3,
+      "grade_level": 2,
+      "raw_subject_label": "한국사",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "e71f0140-c642-5a94-8ed6-c6e7b2ed123b",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "국어(화작)",
+      "paper_variant": "화법과 작문 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "eaa0b160-5068-5887-a88c-e365b3b0451c",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "동아시아사",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "eaf9e193-edb3-5bb9-ad18-c24f228090d6",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "스페인어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "f0538898-1daf-5564-bc06-09cce1c0bcf1",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "raw_subject_label": "미적분",
+      "paper_variant": "미적분 · 공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "f257a169-765d-52e9-bc9f-b446bef28aef",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "영어",
+      "paper_variant": "짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "f72297dd-b055-5997-87fb-58aa3c537bbb",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "수학(기하)",
+      "paper_variant": "기하 · 짝수형",
+      "status": "UNMATCHED",
+      "gaps": [
+        "question_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED",
+        "explanation_candidates:IDENTITY_OR_VARIANT_UNCONFIRMED"
+      ]
+    },
+    {
+      "key_id": "fcffe357-32b2-5342-8894-794e5636123c",
+      "year": 2024,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "프랑스어Ⅰ",
+      "paper_variant": "공통",
+      "status": "UNMATCHED",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    },
+    {
+      "key_id": "feab90b1-5491-588c-921d-48dac953e4a0",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "raw_subject_label": "아랍어Ⅰ",
+      "paper_variant": "공통",
+      "status": "PARTIAL",
+      "gaps": [
+        "SUBJECT_ID_NULL"
+      ]
+    }
+  ]
+}

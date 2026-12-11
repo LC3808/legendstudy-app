@@ -1,0 +1,14 @@
+{
+  "hashes": {
+    "candidate.sql": true,
+    "dry_run.sql": true,
+    "preflight.sql": true,
+    "resume.sql": true,
+    "stop.sql": true,
+    "verify.sql": true
+  },
+  "status": "APPROVAL_PENDING_NOT_DEPLOYED",
+  "production_writes": 0,
+  "full_production_schema_clone": "NOT_TESTED",
+  "latest_live_dry_run": "2026-12-10 23:20:15 KST; not refreshed in this check"
+}

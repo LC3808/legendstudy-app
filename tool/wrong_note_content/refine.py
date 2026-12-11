@@ -5,12 +5,53 @@ import argparse, collections, hashlib, json, re, time
 from pathlib import Path
 import pymupdf as fitz
 from map_catalog import clean
-VERSION='layout-v3.4'
+VERSION='layout-v3.5'
 ELECTIVES=['화법과 작문','언어와 매체','확률과 통계','미적분','기하']
 def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 HEADING_TRANSLATION=str.maketrans('０１２３４５６７８９．','0123456789.')
 def lines(page):
  return [dict(text=''.join(s['text'] for s in l['spans']).strip().translate(HEADING_TRANSLATION),x=l['bbox'][0],right=l['bbox'][2],y=l['bbox'][1],end=l['bbox'][3]) for b in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for l in b.get('lines',[])]
+def trim_math_segment(page,rect,role):
+ """Trim proven two-column math furniture, retaining text, vector and image ink.
+ Only called for the math profile; other subject layouts keep their boundaries.
+ """
+ x0,y0,x1,y1=rect;w=page.rect.width;h=page.rect.height
+ drawings=page.get_drawings()
+ rules=[d['rect'] for d in drawings if d['rect'].width>w*.65 and d['rect'].height<2]
+ top=[r.y1+2 for r in rules if r.y1<h*.22]
+ bottom=[r.y0-2 for r in rules if r.y0>h*.85]
+ if top:y0=max(y0,max(top))
+ if bottom:y1=min(y1,min(bottom))
+ ll=lines(page)
+ if role=='question':
+  # Printed folio is centred below the writing area. End-of-section instructions
+  # are not question conditions (their heading is explicitly labelled).
+  footer=[l['y']-10 for l in ll if l['y']>h*.88 and w*.46<l['x']<w*.54 and l['text'].isdigit()]
+  notice=[l['y']-8 for l in ll if l['y']>h*.7 and x0<=l['x']<x1 and '확인 사항' in l['text']]
+  if footer:y1=min(y1,min(footer))
+  if notice:y1=min(y1,min(notice))
+ if y1<=y0:return None
+ clip=fitz.Rect(x0,y0,x1,y1)
+ # Span line boxes can extend far above a radical/fraction. Actual glyph boxes
+ # avoid mistaking header text for part of an equation's first line.
+ ink=[]
+ for span in page.get_texttrace():
+  for char in span['chars']:
+   if chr(char[0]).isspace():continue
+   r=fitz.Rect(char[3]);cx=(r.x0+r.x1)/2;cy=(r.y0+r.y1)/2
+   if x0<=cx<x1 and y0<=cy<y1:ink.append(r & clip)
+ if not ink:return None
+ for d in drawings:
+  r=d['rect']
+  # Exclude page/column rules and boxes extending outside this question.
+  if r.width>w*.65 or (r.width<2 and r.height>h*.5):continue
+  if r.x0>=x0 and r.x1<=x1 and r.y0>=y0 and r.y1<=y1:
+   ink.append(r)
+ for info in page.get_image_info():
+  r=fitz.Rect(info['bbox'])
+  if r.x0>=x0 and r.x1<=x1 and r.y0>=y0 and r.y1<=y1:ink.append(r)
+ return [x0,max(y0,min(r.y0 for r in ink)-4),x1,min(y1,max(r.y1 for r in ink)+4)]
+
 def extract(doc,role,variant,subject,count):
  nodes=[]; rejected=[]; current=None
  for p in doc:
@@ -76,6 +117,8 @@ def extract(doc,role,variant,subject,count):
   lastpage=nxt['page'] if nxt else len(doc)-1
   for pi in range(n['page'],lastpage+1):
    if stopped:break
+   # A different elective begins a fresh question page, never a continuation.
+   if role=='question' and subject=='수학' and nxt and nxt['section']!=n['section'] and pi==nxt['page'] and pi>n['page']:break
    p=doc[pi];page_nodes=[a for a in nodes if a['page']==pi];xs=page_nodes[0]['cols'] if page_nodes else n['cols']
    start=n['col'] if pi==n['page'] else 0;end=nxt['col'] if nxt and pi==lastpage else len(xs)-1
    for c in range(start,end+1):
@@ -104,6 +147,11 @@ def extract(doc,role,variant,subject,count):
     if y1-y0<2:
      if stopped:break
      continue
+    if subject=='수학' and len(xs)==2:
+     if c==0:x1=min(x1,p.rect.width/2-2) if role=='question' else xs[1]-4
+     trimmed=trim_math_segment(p,[x0,y0,x1,y1],role)
+     if trimmed is None:continue
+     x0,y0,x1,y1=trimmed
     segments.append(dict(page=pi,rect=[round(x0/p.rect.width,6),round(max(0,y0)/p.rect.height,6),round(x1/p.rect.width,6),round(min(p.rect.height,y1)/p.rect.height,6)]))
     if stopped:break
   item={k:v for k,v in n.items() if k in ['kind','number','start','stop','section','text']};item['segments']=segments

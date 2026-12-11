@@ -72,4 +72,37 @@ class ReviewTests(unittest.TestCase):
   self.assertEqual(len(ns[0]['segments']),1);d.close()
  def test_decimal_not_question_or_table(self):
   d=fitz.open();p=d.new_page();p.insert_text((40,50),'01. 1 02. 2 03. 3');p.insert_text((40,100),'1. A [2.5 points]');p.insert_text((40,200),'1.5%');p.insert_text((40,300),'2. B');ns,_=extract(d,'question','common','science',2);self.assertEqual([n['number'] for n in ns if n['kind']=='question'],[1,2]);d.close()
+ def test_math_trim_keeps_graph_and_drops_page_furniture(self):
+  from refine import trim_math_segment
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.draw_line((30,80),(570,80));p.draw_line((30,740),(570,740))
+  p.insert_text((40,65),'PAGE HEADER');p.insert_text((40,130),'1. Graph question')
+  p.draw_rect(fitz.Rect(60,200,180,300));p.insert_text((40,340),'A B C D E')
+  p.insert_text((40,770),'PAGE FOOTER')
+  r=trim_math_segment(p,[35,40,298,790],'question')
+  self.assertGreater(r[1],80);self.assertLess(r[3],400);self.assertGreater(r[3],340)
+  self.assertLess(r[1],130);d.close()
+ def test_math_explanation_keeps_formula_past_page_midpoint(self):
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.insert_text((40,100),'1. Proof');p.insert_text((299,180),'dt',fontsize=8)
+  p.insert_text((320,300),'2. Next proof')
+  ns,_=extract(d,'explanation','common','수학',2)
+  q=next(n for n in ns if n.get('number')==1)
+  self.assertGreater(q['segments'][0]['rect'][2]*600,310)
+  self.assertIn('dt',p.get_text(clip=fitz.Rect(*[v*(600 if j%2==0 else 800) for j,v in enumerate(q['segments'][0]['rect'])])))
+  d.close()
+ def test_math_empty_continuation_is_removed(self):
+  from refine import trim_math_segment
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.draw_line((30,80),(570,80));p.insert_text((40,65),'HEADER')
+  self.assertIsNone(trim_math_segment(p,[35,40,298,100],'explanation'));d.close()
+ def test_math_multicolumn_continuation_is_retained(self):
+  d=fitz.open();p=d.new_page(width=600,height=800)
+  p.draw_line((30,80),(570,80));p.draw_line((30,740),(570,740))
+  p.insert_text((40,300),'1. Proof');p.insert_text((320,120),'continued formula')
+  p.insert_text((320,250),'2. Next proof')
+  ns,_=extract(d,'explanation','common','수학',2)
+  self.assertEqual(len(ns[0]['segments']),2)
+  right=ns[0]['segments'][1];self.assertLess(right['rect'][1]*800,120)
+  self.assertGreater(right['rect'][3]*800,120);d.close()
 if __name__=='__main__':unittest.main()
