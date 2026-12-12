@@ -509,7 +509,7 @@ DB 후보는 `supabase/candidates/meal_community_20261212/`의 `precheck.sql`, `
 
 ### Verification and review build
 
-- PostgreSQL17 loopback 합성 fixture **60 PASS**: 권한/학교 위조/타인 사진/미완료 업로드/중복·동시16좋아요/수정·삭제/필터·정렬·페이지/신고·차단·관리자·검토 stale/탈퇴·cleanup/RLS. 운영 JWT·Storage 서비스 E2E와 구분한다.
+- PostgreSQL17 loopback 합성 fixture **65 PASS**: 권한/학교 위조/타인 사진/미완료 업로드/중복·동시16좋아요/수정·삭제/필터·정렬·페이지/신고·차단·관리자·검토 stale/탈퇴·cleanup/RLS. 운영 JWT·Storage 서비스 E2E와 구분한다.
 - Flutter 화면/동작 **6 PASS**, 기존 급식·탈퇴 **51 PASS**. 코드 변경 파일 Dart analyze 및 media Deno check PASS. 서버 이미지/탈퇴 worker **26 PASS**: 위조/큰파일·dimension 폭탄·비율·metadata 제거 포함.
 - 개별 PNG: `build/meal-review/screenshots/01-meal-entry.png`부터 `12-small-large-text.png`까지. 실제 Flutter 렌더를 읽고 글꼴·이미지 로딩을 보완했다. 기능 테스트를 Owner 시각 승인으로 대체하지 않는다.
 - `tool/meal_review/`는 실제 로컬 PostgreSQL에 연결하는 격리 Flutter 검수판이다. 실행 중 URL `http://127.0.0.1:8786`, API8765/DB55447, 합성 학생1/학생2/관리자 선택. 브라우저에서 댓글 입력·등록 후 DB row1 확인. 운영 계정/서비스 연결 없음. 재현은 seed.py/server.py/build.sh, 합성 이미지 fixture. 이 로컬 API는 production Auth/Storage 대체물이 아니다.

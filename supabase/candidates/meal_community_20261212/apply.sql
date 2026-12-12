@@ -128,4 +128,6 @@ create function public.meal_media_ready(p_user uuid,p_id uuid) returns void lang
 end$$;
 revoke all on function public.meal_media_ready(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.meal_media_ready(uuid,uuid) to service_role;
+-- Defense in depth: broad existing/future permissive policies cannot expose this bucket.
+create policy meal_media_gateway_only on storage.objects as restrictive for all to anon,authenticated using(bucket_id<>'meal-photos') with check(bucket_id<>'meal-photos');
 notify pgrst,'reload schema';commit;

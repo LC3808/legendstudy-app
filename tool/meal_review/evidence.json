@@ -4,7 +4,7 @@
   "branch": "codex/meal-community-20261212",
   "scope": "synthetic isolated; no production mutations",
   "tests": {
-    "postgresql17": 60,
+    "postgresql17": 65,
     "flutter_community": 6,
     "flutter_meal_deletion_regression": 51,
     "deno_image_deletion_worker": 26,

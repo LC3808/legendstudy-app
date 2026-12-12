@@ -15,3 +15,10 @@ insert into auth.users values('00000000-0000-4000-8000-000000000001'),('00000000
 insert into public.profiles select id,'학생'||right(id::text,1),'T10','100001' from auth.users;
 insert into public.admin_users values('00000000-0000-4000-8000-000000000003');
 insert into student_private.school_display_cache values('T10','100001','검수고등학교','NEIS',now()),('T10','100002','다른고등학교','NEIS',now());
+
+create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text);
+alter table storage.objects enable row level security;
+grant usage on schema storage to anon,authenticated;
+grant select,insert,update,delete on storage.objects to anon,authenticated;
+create policy fixture_broad on storage.objects for all to anon,authenticated using(true) with check(true);
+insert into storage.objects(bucket_id,name) values('meal-photos','private.png'),('profile-avatars','existing.png');

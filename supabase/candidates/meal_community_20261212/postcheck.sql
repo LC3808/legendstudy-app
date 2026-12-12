@@ -4,3 +4,5 @@ select n.nspname,p.proname,p.prosecdef,p.proconfig,pg_get_userbyid(p.proowner) o
 select id,public,file_size_limit,allowed_mime_types from storage.buckets where id='meal-photos';
 select * from meal_private.policy;
 select count(*) pending_cleanup,min(created_at) oldest from meal_private.cleanup;
+
+select policyname,permissive,roles,cmd,qual,with_check from pg_policies where schemaname='storage' and tablename='objects' and policyname='meal_media_gateway_only';
