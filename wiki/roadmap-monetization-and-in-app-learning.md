@@ -474,3 +474,7 @@ own these new strategic details. Raw student-data sale is not the default busine
 model; existing meaningful free access and undecided pricing/entitlements remain.
 Academic raw data is not automatically available for advertising/model training.
 No payment, ads, campaign, reward, telemetry or data sharing starts from this entry.
+
+## 2026-12-12 내신 LAB 이용 정책
+
+[내신 LAB Phase 0](internal-lab-phase0-20261212.md)에서 학교 기출 무료 열람/다운로드, AI 응용 프리미엄·과목별1회 체험, 기여 포인트 사용과 수능/내신 통합 구독을 설계한다. 논술 Credit과 별도이며 가격/지급·차감/전환비율/문항수 미확정, 실제 결제 활성화0.

@@ -4,6 +4,8 @@
 
 [12/8 최종네온](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증): 디자인승인·2842PASS/9SKIP. APP88재설치·세션미복원,admin서버기록존재/ACK저장. [잔여](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분).
 
+[내신 Phase0](internal-lab-phase0-20261212.md): 설계 DONE·셀티만 HOLD·구현0.
+
 ## 2026-12-12 오답노트
 
 [오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증): Claude최종통합·WN보완·Flutter2876/9SKIP·Python46·SQL98·실제스키마28PASS. 기술140/READY685보존. 외부E2E·고유문항 미검증, 운영미적용.

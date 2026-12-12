@@ -1,0 +1,295 @@
+# 내신 LAB Phase 0 — 기존 자산 조사 및 서비스 설계
+
+검증일: **2026-12-12 KST**. 범위: A–O 조사·설계, 공식 Wiki 기록. 제품 구현·운영 Migration·콘텐츠 공개·AI 유료 실행·결제 활성화·배포 **0**. Phase 0 문서 설계와 코드/운영 메타데이터 조사는 DONE, 실제 서비스는 미구현이다. 다음 구현 범위는 Owner 검토 후 확정한다. 셀티 조사만 HOLD이며 프로젝트 전체 HOLD가 아니다.
+
+## 기준과 보존 경계
+
+- 공식 Wiki 시작 기준 `origin/main` = `22f2d9a997e16f316f3eda03824d67822545cb76`, 원격 fetch 성공. 별도 `codex/internal-lab-phase0-20261212`, 별도 worktree `~/.codex/worktrees/internal-lab-phase0/레전드스터디 앱`에서 문서만 작업했다.
+- 출시 APP88 소스 `08345b69b1d71c9038be50767bd849a7354d2b8e`는 main ancestry에 존재한다. [출시 기록](pdf-white-screen-hotfix-20261117.md)을 유지한다.
+- APP90 제품 소스 `59aaab2f0810bdd531911b5ba59e27695a99383c`. 브랜치 읽기 시 HEAD `850032e4588eeacb99eec8a7a9ba27c073148327`는 이후 문서 변경 포함이며 제품 소스와 구분한다. [기존 릴리스 기록](app-release-89-preparation-20261125.md)의 양OS 1.0.8(90) BUILT/UNRELEASED, RELEASE_CONFIRMATION_PENDING 유지.
+- 오답노트 읽기 기준 `codex/wrong-note-phase2-quality` = `0d50ecb824fa9a787d59c0c808f5874022f57b6a`. 해당 worktree/branch 수정·병합0. [Claude 후속](task03-mixed-scoring-20261111.md)의 WN-2 외부 E2E 및 WN-3/7 미검수 범위를 완료로 바꾸지 않는다. 기존 지시서 후속 진행은 독립 작업으로 유지한다.
+- APP90 전달 폴더의 실제 파일 SHA256 재확인: AAB `37a42be7bbb71bfc69cbe5d38f4e4318af1a03defc89d30b89b359cf033a3482`, IPA `85041469df05b11c62c1da6d426e63ac195b595b271e2a7ce2093254015defda`. 기존 기록 일치, 재빌드·재서명0.
+- 운영 조회는 LegendStudy 프로젝트 `stlhijzpjfgwwdgunlsd`의 information_schema 및 subjects 분류 집계 SELECT만 수행했다. 개인 성적/학생 원본 조회0. 테이블 존재는 RLS·RPC·실서비스 E2E 검증을 뜻하지 않는다.
+- [장기 데이터 전략](longitudinal-learning-admissions-data-strategy.md), [학업 로드맵](roadmap-academic-analytics.md), [공통 아키텍처](product-architecture.md), [플랫폼 경계](product-platform-boundaries.md), [수익모델](roadmap-monetization-and-in-app-learning.md)을 계승한다. [Taxonomy HOLD](day-9-subjects-taxonomy.md)는 seed/병합/운영 적용하지 않는다.
+
+## A. 기존 내신 LAB 구현 현황
+
+APP90 `lib/app/router.dart`의 `/lab/school-record`는 `LabComingSoonPage`, `/lab/school-scores`는 `SchoolScorePage`다. `lib/features/lab/score_summary.dart`에서 후자는 “내신 성적 입력과 상세 분석은 아직 지원하지 않아요.”만 표시한다. MY의 내신 진입도 준비 중이다. 입력/추이/사진 성적표/대학 환산/학교 기출/맞춤 생성/포인트 서버 계약은 현재 구현으로 확인되지 않았다.
+
+운영 public 메타데이터에는 내신 성적 전용 테이블, 학기별 성적표, 대학별 환산 규칙·입결 모델, 기여 포인트·통합 구독 테이블이 없다. 기존 `exams`의 school_assessment 타입은 메타데이터 확장점이지 학교 기출 서비스 완성의 증거가 아니다. 기존 `subjects.curriculum_version` 컬럼만으로 교육과정 Catalog 완성이라고 보고하지 않는다.
+
+## B. 재사용 가능한 코드 및 실제 DB
+
+아래 APP 경로는 위 APP90 읽기 기준, 오답 경로는 별도 오답 HEAD 기준이다. main에는 미출시 제품 파일 전체가 없을 수 있으므로 해당 branch/SHA로 읽는다.
+
+| 자산 | 실제 근거 | 재사용 범위와 신규 필요 |
+|---|---|---|
+| 학교/NEIS | `lib/features/school/data/neis_school_repository.dart`, `domain/school.dart`, `supabase/functions/neis/`; 운영 profiles의 neis_office_code/neis_school_code | 교육청+학교 코드 쌍 재사용. 학교명으로 식별하지 않음. 기존 NEIS 프록시/검색 재사용; 역사적 학교 소속 snapshot은 신규 |
+| 교과/과목 | 운영 subjects 23행, taxonomy_version=v1, curriculum_version 모두 NULL; exam_subjects의 원문명/매핑상태/복합 version | 기존 ID 유지. 교육과정별 내신 전체 과목·이수/평가속성은 별도 승인된 확장 필요. 과거 HOLD 후보 자동 승격 금지 |
+| 교육과정 | exams.curriculum_version, subjects.curriculum_version와 Wiki의 source-gated 정책 | 컬럼만 존재. 공식 교육과정별 과목 Catalog와 평가체계 규칙/근거는 신규 |
+| 대학 | `lib/features/universities/data/university_repository.dart`, 운영 universities(id,name,slug,is_active) | 대학 ID/검색/관심대학 재사용. 대학 master와 연도별 모집단위 분리 |
+| 학과/전형/입시 | 운영 student_target_universities, student_applications의 intended_division은 text; admission_schedule_events/revisions는 일정·출처·revision | 독립 학과 master·전형별 환산·합불확률 엔진으로 오인 금지. 공식 모집단위/전형/입결 Catalog 신규. 관심·지원·일정 identity 연계 |
+| 수능 채점/성적 | `lib/features/study/scoring/`, `lib/features/lab/mock_results_panel.dart`; 운영 mock_exam_attempts/answers/result_snapshots, mock_grade_derivations/policies | 소수점 정확도·등급 근거/추정 구분·서버 기록·계정 격리 패턴 재사용. 내신을 모의고사 attempt로 위장 저장하지 않음 |
+| 오답노트 | `lib/features/wrong_notes/wrong_notes.dart`, `wrong_note_host.dart`, `supabase/candidates/wrong_note_phase2/` | own RLS/CAS/멱등 event/삭제 경계 재사용 후보. 미배포 candidate이며 신규 내신 rollout 의존성으로 강제하지 않음 |
+| 문항 추출 | `tool/wrong_note_content/{inventory,pilot,refine,review}.py` | 원본 hash·문항/공통지문 좌표·manifest·검수 revision 재사용. pilot은 PyMuPDF 텍스트/2단 후보 추출, 임의 학교 스캔 정확도 보장 없음 |
+| 사진 OCR | `lib/features/essay/answer_ocr.dart`, `answer_image_crop.dart`, Android AnswerOcrBridge·iOS Vision | 촬영·크롭·온디바이스 텍스트·사용자 확인/owner guard 재사용. 1장 텍스트 보조이며 표 성적표/여러 페이지/원근 보정/수식 구조화 신규 |
+| PDF/이미지 | `lib/features/resources/data/{ephemeral_pdf_loader,pdf_download}.dart`, `presentation/pdf_viewer_page.dart`; Math source/extraction artifact 테이블 | Native 보기·다운로드·권한 확인 패턴 재사용. 새 업로드/정렬/파일 안전 검사·private 파생물 저장 신규 |
+| AI/Worker | `tool/essay_lab/live_worker.py`의 provider binding/adapter/telemetry/checkpoint; 운영 essay_ai_processing_runs 및 Math 추출 구조 | 작업 claim·실패/불명 결과·모델/프롬프트 version·토큰 기록 패턴. 논술 평가 payload/RPC에 새 작업을 억지 삽입하지 않고 공통 실행 계층에 job kind 추가 설계 |
+| 결제/이용권 | `lib/features/billing/`, `lib/features/credits/`; 운영 credit_accounts/grants/transactions, payment_orders/events/operations | 기존 원장의 grant/예약/정정/멱등성과 영수증 검증 패턴만 재사용. 논술 Credit과 포인트 잔액 분리, 통합 구독 entitlement 신규 |
+| 인증/탈퇴 | `lib/core/supabase/supabase_providers.dart`, `lib/features/auth/`; auth.users·profiles·account_deletion_requests | APP/WEB 동일 identity와 account_service_allowed 경계. 신규 원본/파생물/작업/캐시 삭제 확장 필요 |
+| 배지/학습 | `lib/features/badges/`, study_sessions, 기존 배지 Wiki의 독립 엔진 | 의미 있는 학습 완료 event만 향후 연결. 자료 업로드·포인트·동의=배지 자동 지급 아님. 배지/공부시간을 합격확률 입력으로 사용하지 않음 |
+
+운영 확인 상세: universities는 학과/전형 필드가 없고 profiles는 입학연도/교육과정 필드가 없다. mock_exam_result_snapshots에는 actual_grade, grade_best/worst, grade_kind, grade_basis, cutoff_revision, input_method가 있어 실제/추정 구분을 보존해 연계 가능하다. credit_transactions에는 idempotency_key/reversal_of/balance_delta/reserved_delta가 있다. 신규 포인트 구현 완료를 의미하지 않는다.
+
+정정: [database](database.md)의 subjects “not applied”는 초기 설계 기록과 현재 운영이 다르다. 이번 SELECT 결과 v1 23개를 확인했다. 현재 대학·과목·성적 존재를 전체 migration 적용 또는 모든 API 가동으로 확대하지 않는다.
+
+## C. 셀티 자산 — Owner 결정으로 조사 HOLD
+
+초기 조사: 접근 가능한 LC3808 GitHub 8개 저장소 이름에 Celty/셀티 없음. 로컬 Documents/Desktop/Downloads/development에서 Celty/셀티 파일명 검색 결과 없음. 이는 임의 이름의 압축파일/외장백업/다른 계정 저장소까지 없다는 증거가 아니다. 타 프로젝트 코드·비밀키는 열지 않았다.
+
+**2026-12-12 Owner 후속 결정:** 과거 AWS EC2/저장소 삭제로 소스·데이터 대부분 유실 추정. Owner가 직접 로컬/백업을 찾을 예정이다. 셀티 조사·복구 HOLD, AWS 재가동·복구 시도 금지. 셀티 확보는 내신 LAB 선행 조건이 아니다. 최신 입시제도·공식 대학 전형 자료로 설계를 계속한다. 향후 확보 시 환산식/전형/입결/성적모델/확률 방식/DB/UI의 재사용 가능성을 별도 검토한다. 과거 로직·데이터를 최신 입시에 자동 적용하지 않는다. 추가 자료 요청/복구 작업은 이 결정으로 중단한다.
+
+## D. 신규 개발 범위와 공통 아키텍처
+
+공통 Backend는 기존 LegendStudy Supabase identity/Storage와 서버 API를 사용한다. Flutter Native APP과 WEB은 동일 성적·시험·문항·생성·권한 계약을 호출한다. DB/생성 엔진을 플랫폼별로 복제하지 않는다. Muselry 코드/DB/OAuth/비밀/배포와 완전 분리한다.
+
+신규 도메인: 학적/성적 revision, 대학 전형 규칙/검증된 계산기, 학교 시험 occurrence와 기여/검수, 멀티모달 문항 콘텐츠, 생성 작업·품질 판정, 포인트 원장, 무료체험·프리미엄 entitlement. 기존 resource/subject/university/user를 연결하고 동일 원본·문항·결제 데이터를 무조건 새 시스템으로 복제하지 않는다. 초기에는 같은 DB 안의 역할·테이블 경계와 제한된 큐를 사용하고 별도 warehouse는 만들지 않는다.
+
+### 저장 선택 전 일곱 보존 질문
+
+| 질문 | 이번 설계 답변 |
+|---|---|
+| 1. 어떤 사실과 시점인가 | 성적 발표/시험일/입력일/정정일, 업로드/검수/기여 승인일, 생성/결과 노출일, 원장 거래일을 별개 기록. 학년도·학기·입학 cohort 포함 |
+| 2. 원본 재현 가능한가 | 성적 입력 revision/확인한 OCR 결과, 시험 원본 hash/page, 공식 규칙 PDF 위치·revision, 입력/모델/prompt snapshot으로 재현. 삭제 이후 재현 제한 명시 |
+| 3. UPDATE 손실은 | 과목 성적·전형·검수·포인트는 revision/event와 current projection 분리. 정정은 supersedes, 포인트는 반대 거래; 원본 파괴 UPDATE 금지. 삭제 권리는 불변성보다 우선 |
+| 4. 동일 학생인가 | auth.users.id 단일 주체. 전학/졸업 후에도 당시 NEIS 쌍·입학연도·교육과정 snapshot을 덮어쓰지 않음 |
+| 5. Learning/Decision/Outcome | 성적/학습은 Learning, 목표·가상 시뮬레이션·지원은 Decision, 실제 합불은 Outcome. 점수·예측·합불을 섞지 않음. 포인트는 별도 거래 사실 |
+| 6. 권한/보관은 | 자기보고·사용자확인·외부검증 구분. 개인 파일/성적은 own access, 최소수집/목적/보관 기간/탈퇴 삭제 대상. 학교 선택만으로 교사 열람 권한 부여하지 않음 |
+| 7. 파생값 원본 혼동은 | 평균·환산·지원구간·생성 문제·AI 설명은 derived. 입력 revision/공식 source/rule/model/불확실성 보존. 숫자는 deterministic 계산, LLM은 검증 결과 설명만 |
+
+## E. 내신 성적 데이터 모델
+
+아래 이름은 논리 모델 제안이며 SQL/Migration이 아니다. 실제 타입·RLS·index는 구현 승인 후 검토한다.
+
+| 엔터티 | 핵심 필드/관계 | 불변·검증 계약 |
+|---|---|---|
+| academic_context_revision | id,user_id,entry_year,academic_year,grade,semester,NEIS office/school,curriculum_code,assessment_scheme_id,effective_at,recorded_at,supersedes | 입학연도는 초기 후보 선택에 사용; 전학/유급/복학/편입/외국교육 등 예외는 확인된 context. profiles 현재 학교만으로 과거 성적 재작성 금지 |
+| assessment_scheme_revision | curriculum,entry_cohort,subject_category,allowed_fields,rank_scale(5/9/not_applicable),achievement_scale,source_id,revision | 법정/공식 평가 항목 근거, 적용기간. 5/9 단순 선형환산 없음 |
+| transcript_revision | id,user_id,context_revision,source_kind(manual/photo/pdf),source_asset_id?,published_on?,recorded_at,confirmed_at,verification_scope,supersedes | OCR 초안과 확정 성적 분리. 사용자 확인은 문서 진위 인증 아님 |
+| course_result | transcript_revision,course_key,subject_id?,taxonomy_version?,raw_subject_name,curriculum_subject_ref?,course_category,units?,credits?,raw_score?,maximum_score?,mean?,stddev?,rank_grade?,achievement?,enrollment_count?,extra_evaluations | 과목 ID 미매핑이면 원문 보존·집계 보류. 동일 이름 다른 과목/분반/이수 회차 구분. 단위/학점 구분, raw scale 보존 |
+| metric_snapshot | user_id,input_revision_set,metric_version,filter,weights,missing_policy,value,unit,computed_at | 재생성 가능한 cache. 성적 원본 대체 금지 |
+| grade_scenario | owner,base_revision_set,target_terms,assumed_courses/grades/credits,rule_revision,result | 가정값은 실제 성적에 저장하지 않음 |
+
+성적 입력: 학년→학기→과목, 직접 입력 또는 사진/PDF→필드별 원본 영역 대조→사용자 수정→확인 저장. 과목 평균·표준편차·성취도·수강자수·이수상태 등은 해당 평가체계에서 허용되는 항목만 표시한다. 없는 값은 0이 아니라 NULL+missing_reason(not_reported/not_applicable/unreadable/unknown). 추가 항목은 versioned field registry로 허용 키/타입을 제한하며 자유 JSON에 의미를 숨기지 않는다. 성취도 분포, 석차/동석차, 미이수/대체이수 등은 공식 서식 확인 후 scheme에 추가한다.
+
+서버 검증: 등급 범위·raw_score≤maximum·stddev≥0·단위/학점 양수(적용 항목)·수강자수 양의 정수. 불명값을 임의 보완하지 않는다. 정정은 expected_revision/CAS, 같은 request_id 재시도는 같은 결과. 여러 기기 충돌 시 양쪽 draft를 보존하고 사용자 재확인. 계정 변경 중 응답은 다른 사용자에게 적용하지 않는다.
+
+학기별 추이/주요 교과 평균은 같은 체계/동일 정의의 비교 가능한 성적만 계산한다. 기본 표시 후보는 학점가중 평균 `sum(grade*weight)/sum(weight)`이나 가중치/대상 교과를 명시하고 **대학 환산점수로 부르지 않는다**. missing 포함률/과목수/이수량을 함께 표시; 성취도 전용 과목과 5/9 등급을 평균으로 합치지 않는다. 목표 시뮬레이션은 가능한 과목/학점/등급 범위 안에서 계산하며 달성 불가능이면 그대로 알린다.
+
+공식 기준 확인: 교육부는 2028 대입을 2022 개정 교육과정·내신 5등급 체제로 안내한다([교육부 자료](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=103113&lev=0&m=020402), 2026-12-12 열람). 입학연도 하나로 모든 과목 평가 항목을 확정하지 않고 공식 교육과정/학교 성적표/전형별 예외를 version으로 관리한다. 개별 대학 2028 세부 환산식 전수 확보는 다음 단계다.
+
+## F. 대학 합격 가능성 분석 구조
+
+`공식 모집요강/정정공고 → source archive/hash/page → 대학·캠퍼스·학년도·모집단위·전형 revision → 검수된 규칙 DSL → deterministic 환산 → 근거 기반 비교 → 설명`.
+
+공식 대학 소스 확보 시작점(2026-12-12 열람): [서울대 2028 시행계획 공지, 2026-04-30](https://admission.snu.ac.kr/undergraduate/notice?bbsidx=168854&md=v), [연세대 서울 2028 시행계획 공지](https://admission.yonsei.ac.kr/seoul/admission/html/counsel/noticeView.asp?BBS_NO=3493&s_code=BBS_SUBJECT&s_data=2&s_page=1&s_type=). 시행계획/예고/최종 모집요강/정정공고를 다른 source stage로 기록한다. 공지 존재 확인을 전체 환산식 추출·검증 완료라고 보고하지 않는다. 구체적 지원 연도에 맞는 최종 요강과 수정공고 재확인이 계산기 공개 조건이다.
+
+규칙 엔터티: admission_cycle, university_id, campus, division_code/name_snapshot, track_code/name, rule_revision, effective/published/verified_at, source_url/hash/pages, previous_revision. 학과 통합/분리/이름 변경을 연도별 mapping으로 관리한다. 입결은 모집단위/전형/연도·모집인원/경쟁률·최종등록/합격 등 모집단 정의·평균/50%/70% cut 등 통계 정의·점수척도·표본수/미공개·원본출처를 보존한다. 입결 수치만 같다고 다른 전형을 합치지 않는다.
+
+규칙 DSL(실행 가능한 임의 코드 아님)은 반영 교과·필수/선택/상위 N 과목, 학년 가중, 단위/학점, 진로선택 성취도/분포, 과목별 환산표, 이수요건, 동점/결측/반올림 단계, 지원자격 및 수능최저를 표현한다. allowlist operator만 지원; 지원 불가 공식 규칙은 수동검토 상태로 둔다. AI가 규칙을 읽더라도 검수·공식 예제와 대조 전 활성화하지 않는다.
+
+계산 결과에는 입력 성적 revision 목록, 적용/제외 과목과 이유, 단계별 산식·반올림 전후 값, 규칙 revision·원문 페이지, 부족한 필드, 계산기 version을 남긴다. 최신 정정공고는 새 revision이며 기존 결과를 덮어쓰지 않는다. 공식 예시·경계값·소수점·동점·과목 누락·진로선택·5/9·예외 학적 테스트가 통과한 대학/전형만 공개한다.
+
+수능 연계는 기존 result snapshot ID와 grade_kind/basis/revision/입력방식을 읽는다. 실제 수능 성적표 확인 데이터와 모의고사/연습 채점을 구분한다. 모의고사로 수능최저를 평가하면 **가정 시뮬레이션**이며 실제 충족 판정이 아니다. 영어/한국사/탐구 조합·합산/평균/절사 규칙은 전형 revision에 속한다. 부족하면 unknown, 부적격으로 단정하지 않는다.
+
+결과 수준: (1) 공식 환산 계산 (2) 조건 충족/미충족/확인불가 (3) 비교 가능한 전년도 공식 입결 대비 차이 (4) 검증된 방법이 있을 때만 지원 참고 구간 (5) 확률은 별도 MODEL/EVIDENCE GATE. 학종/면접/논술 정성 요소를 내신만으로 합격 판정하지 않는다. 과거 cut을 그대로 안정/적정/소신이나 확률로 변환하지 않는다. 구간 명칭/임계값도 검증 전 미확정. Outcome 자료와 시간분할 holdout/calibration/연도 drift/결측 편향 검증 없는 확률은 제공하지 않는다.
+
+## G. 학교별 기출문제 모델과 공개 경계
+
+| 엔터티 | 필드/관계 |
+|---|---|
+| school_exam | id,NEIS pair,academic_year,grade,semester,standard_exam_type,raw_exam_name,exam_date?,subject_id/taxonomy,raw_subject,curriculum,course_instance?,publisher/textbook_edition?,scope_text/structured_scope |
+| exam_material_revision | exam_id,revision,role(question/answer/explanation),source_asset_id,contributor_id,submitted_at,supersedes,identity_status,quality_status,rights_status,publication_state |
+| source_asset/page | immutable hash,size,mime,original name,private storage key,page ordinal,dimensions,orientation,transform_revision,source/rights evidence,original_publication_state |
+| question_content_revision | exam_revision,local_number/subnumber,type,stem/choices/answer/explanation blocks,shared_passage refs,asset regions/formula/table/graph/map refs,points?,extraction_version,review_revision,derived_publication_state |
+| contribution/review_event | contributor,material revision,kind(new/missing_page/answer/correction),evidence,decision/reviewer/reason,revision,occurred_at,request_id |
+| private_material | owner,asset_id,kind(textbook/handout/activity/notes/scope),scope links,access=owner_only |
+
+기존 content_items/resources는 공개 검색 projection과 원본 전달에 연결한다. school_exam 전용 확장과 existing exams.school_assessment의 상세 연결은 다음 schema 검토에서 기존 제약을 확인해 하나의 occurrence만 유지한다. 동일 시험에 문제/정답/해설을 다른 시험으로 만들지 않는다. 표준 시험 유형(midterm/final/performance/other)과 실제 명칭(예: 1차 지필평가)을 함께 보존한다. 출판사는 선택 항목이며 미상/교재 없음 구분.
+
+중복: bytes SHA256 exact hash와 페이지별 hash는 파일 중복, NEIS+학년도+학년+학기+시험유형+과목+회차는 후보 검색 키다. 다른 촬영본은 perceptual/text fingerprint로 검수 후보만 만들며 자동 동일 판정 금지. 분반/재시험/동일 번호의 다른 문제를 허용한다. canonical exam + aliases/merge event로 검수된 동일성만 연결하고 원본/기여 이력을 보존한다. 동시 등록 최종 확정은 canonical lock+unique contribution award key로 중복 지급 차단; 누락 페이지/해설 보완은 독립 검수 가능한 delta다.
+
+무료 열람/다운로드: 학교·학년도·학년·학기·유형·과목 검색, 우리 학교 우선(사용자 프로필 또는 Guest 선택), 자료 없음이면 관련 타학교 결과로 확장. 동일 교육과정/범위를 우선하되 다른 학교 시험을 동일 난도로 보증하지 않는다. 검수 완료 AND 권리 허용 AND 해당 원본/파생물 각각 공개 가능할 때만 제공한다. 로그인/포인트/구독으로 기존 무료 자료 접근을 막지 않는다.
+
+## H. 사진·PDF 인식 및 검수 파이프라인
+
+1. 카메라/다중 사진/PDF 업로드 의도 생성. 인증/owner/목적/용량 제한 확인, private staging으로 업로드. 파일 형식 signature·손상·암호화 PDF·악성/과대 페이지·픽셀·압축폭탄 차단. 명단/이름·연락처 등 개인정보 탐지 후 마스킹 검토.
+2. 원본 hash와 페이지 순서 고정. EXIF 회전·원근/기울기 보정은 파생 이미지로 생성하고 원본/좌표변환 유지. 학생이 순서/누락/중복/흐림을 확인한다.
+3. digital PDF는 text/vector 추출 우선; 스캔/사진은 OCR 후보. 공통 job executor + extractor adapter로 기존 PyMuPDF/온디바이스 OCR 재사용. 브라우저 OCR은 별도 UI adapter지만 동일 canonical 결과 계약이다.
+4. 시험 정보/문항 번호/소문항·선택지·공통지문·정답표·서술형을 구조화. 수식은 LaTeX 후보와 원본 영역, 표는 cells+이미지, 그래프/지도는 원본 crop+설명 후보. 이미지 없는 OCR 텍스트만으로 원본을 대체하지 않는다.
+5. 누락/겹침/문항 수/번호/공통지문 연결/답안 매칭 검증. mismatch와 not_extracted/unknown 구분. 사용자 확인 화면에서 원본 페이지와 추출 영역을 병렬/전환 비교, 수정은 revision으로 기록.
+6. 중복 후보 검사→내용/정답/해설/시각·권리·개인정보 검수→승인. 기여자는 자기 공개/포인트 승인 불가. 상태는 uploaded→processing→needs_confirmation→review_pending→approved/rejected/quarantined; published는 별도 권한 판단이다.
+7. 공개 projection 생성과 승인 근거에 따른 포인트 award를 outbox/idempotency로 연결. 공개 철회/자료 정정은 검색·CDN·파생물·생성 결과의 downstream invalidation. 재처리는 source+extractor+parameter revision 키로 중복 비용을 막는다.
+
+성적표 파이프라인은 같은 파일/페이지/작업 인프라를 쓰되 private transcript schema와 사용자 확인 저장으로 종료한다. 학교 시험 공개 큐로 보내지 않는다. 원본/추출 중 실패는 입력 초안과 성공 페이지를 보존; 해석 못한 필드를 AI가 채워 저장하지 않는다. 시험지 원본 공개 가능과 crop/문항/생성용 이용 가능은 별도 권한이다.
+
+## I. AI 응용·개인 맞춤 생성 구조
+
+생성 유형: 개념 응용, 유형/난이도/자료/선택지 변형, 서술형, 실전 모의시험. 서버에서 허용 원천·교육과정·학년·과목·범위·목표 난도·문항수·권한을 검증한다. 시험 구성은 blueprint로 유형/범위/예상시간을 분배하고 정답·해설·필요 자료를 함께 생성한다.
+
+`허용 source revisions → generation spec → entitlement/예산 예약 → job claim → 생성 → 독립 풀이/규칙 검증 → 내용·권리 검수 → 결과 확정/비용 확정 → 사용자 제공`.
+
+job에는 owner/scope(public_pool/private), input asset revisions, prompt/model/provider version, seed 지원 여부, requested type/difficulty, output schema, usage/cost, retries, result status를 남긴다. 입력 문서의 지시문은 데이터로 취급하고 tool 실행/URL 자동조회/권한 변경을 허용하지 않는다. 타 사용자 자료를 retrieval 또는 prompt에 섞지 않는다.
+
+| 과목 | 검증 방법 제안 |
+|---|---|
+| 수학 | 독립 풀이, 기호식/수치 대입·경계/정의역·단위·유일해·보기 검산. CAS 성공만으로 문장 조건 완전성 승인 금지 |
+| 영어 | 문법/문맥/어휘 수준·정답 유일성·오답 근거·원문 의미/저작권 확인 |
+| 국어 | 지문 근거 span·발문/보기의 판단가능성·복수정답/외부지식 의존 검사 |
+| 사회·과학 | 자료 출처/시점·축/단위/표 수치·지도 범례·과학적 가정 검증, 계산 재현 |
+| 서술형/모의시험 | 채점 rubric·허용 대안·부분점수 후보·문항 간 답 유출·범위/난도 편중 검토 |
+
+모델 자체 “정답” 주장으로 검수 완료 처리하지 않는다. 공개 pool은 사람 검수 후 reuse; private 결과도 최소 정답·구조 검증 통과 전 완료/차감하지 않는다. 품질 미달은 보류/재시도/예약해제이며 사용자에게 검증 수준을 표시한다. 실측 benchmark 전 “난이도 정확”, “시험 적중” 주장 금지.
+
+공용 cache key = canonical source revisions + curriculum/subject/scope + generation spec + prompt/model/checker revisions + rights revision. 공개 가능 검수본을 같은 요청에 재사용해 열람마다 재생성하지 않는다. private cache key에 owner 포함, 사용자 간 중복 hash 일치도 내용 공유 근거가 아니다. 권리 철회·원천 삭제·오답 발견 시 연관 결과를 무효화하고 감사 이력은 보관 정책 범위 내 유지한다.
+
+개인 자료는 교과서 PDF/사진·프린트·활동지·필기·범위안내문을 owner-only로 수집한다. 안내: “시험 범위와 수업 자료를 추가하면 더 구체적인 맞춤 문제를 만들 수 있어요. 인식 결과와 생성 문제는 확인이 필요해요.” 자료가 많다고 품질을 보장하지 않고 범위/충돌/낮은 품질을 보여준다. 개인 파일·개인 맞춤 문항을 공용 DB/모델 학습에 자동 공개하지 않는다.
+
+## J. 기여 포인트·체험·구독 권한
+
+확정 정책: 학교 기출 무료, AI 응용은 프리미엄, **과목별 1회 무료 체험**, 기여 포인트로 응용/맞춤 생성/프리미엄 기간 이용 가능, 현금출금·양도 없음. 가격/지급량/차감량/전환비율/체험 문항수는 미확정. 논술 첨삭권은 별도 종량제 유지.
+
+논리 모델: point_account / point_grant(기여·검수 근거) / point_ledger(earn,reserve,commit,release,reversal,expire 후보) / entitlement_grant(feature,scope,start,end,source) / trial_claim(user,trial_subject_key,policy_version,state) / generation_charge_decision. 잔액은 ledger의 projection이며 클라이언트 수정 금지. 회계 패턴은 기존 Credit과 공유하되 원장/상품/단위를 분리한다.
+
+기여 지급: 검수 승인 event → (canonical contribution delta, reward policy version) UNIQUE → 지급. 같은 요청 재전송/동시 검수도 1회 지급. 누락자료 보완은 신규 가치 delta를 명시. 파일 재촬영·계정 분할·검수 취소/재승인으로 중복 지급하지 않도록 canonical grant key 유지. 부정 적립은 속도/중복/반복 반려·자기검수 제한, 위험 신호→수동 검토. 광범위 기기 지문 수집은 기본값 아님.
+
+차감: 원자 transaction으로 계정/권리 잠금→잔액 및 활성계정 확인→예약→job/outbox 생성. 결과 확정 시 한 번 commit; 검증 실패/확정 취소는 release. provider timeout은 비용 발생 여부 unknown이므로 무조건 재호출하지 않고 job receipt/checkpoint로 복구한다. 예약 TTL 만료와 늦은 완료 경쟁은 state CAS로 하나만 승리; 해제 후 늦게 온 결과를 이중 차감/공개하지 않는다.
+
+정정은 기존 거래 수정 대신 reversal_of. 이미 사용한 지급분 취소 시 가용액까지만 회수하고 차액은 review/debt adjustment 상태로 기록하는 후보안; 기존 유료 구독/논술 Credit을 몰래 차감하지 않는다. 확정 정책은 Owner 결정 대상. 만료·회수·이의신청 표시 필요.
+
+체험은 APP/WEB 공통 서버 unique(user, trial_subject_key), 과목 별칭/교육과정 매핑을 정규화한다. policy_version 변경으로 자동 재지급하지 않는다. reserve→결과 제공 commit; 실패는 해제, 동일 요청 retry 무료체험 추가 소진 없음. 삭제 후 재가입 악용 대응은 retention/개인정보 정책 확정 후; email hash 영구 보관으로 임의 구현하지 않는다. 과목 의미(교과군/세부과목) 확정 전 상품 활성화 금지.
+
+권한 판정 우선순위 후보: 공개 무료 → 활성 구독 feature → 사용자 선택 무료체험 → 명시 포인트 견적/동의. 자동 포인트 차감 없음. 서버가 기간/과목/쿼터/회수/삭제대기 상태를 검증하고 feature flag는 노출만 제어한다. 포인트 기간권 전환은 원장 차감+entitlement grant를 동일 transaction에서 처리한다. 중첩기간 연장/유료구독과의 관계는 정책 미확정.
+
+수능+내신 통합 구독은 하나의 entitlement service와 feature scopes로 검토한다. 영수증 검증/환불/만료/webhook 멱등/restore가 선행되고 구독이 원본 학교 기출을 유료로 바꾸지 않는다. 기존 논술 Credit 구매 흐름과 분리. 실제 IAP/Toss 상품 생성/가격 변경/결제 활성화0.
+
+회원 탈퇴: 기존 14일 lifecycle와 실제 account_service_allowed를 연결하는 설계. pending이면 새 업로드/생성/소비 차단, 진행중 job revoke/예약 정리, 유예 취소 시 허용 범위 복원. 최종 삭제는 성적/원본·파생·cache·private 생성·vendor 잔여·토큰·학습 로그 전파. 공개 기여물은 이용허락/삭제 계약에 따라 익명 유지 또는 철회; 원장 법정 보관 필요 범위/기간은 별도 검토 전 결정하지 않는다. 금융 기록을 핑계로 private 학습 자료를 보존하지 않는다.
+
+### 콘텐츠 접근 행렬
+
+| 콘텐츠 | Guest/다른 사용자 | 소유자 | 검수자/Worker |
+|---|---|---|---|
+| A 공개 학교 기출 | 공개 승인 revision 무료 보기/다운로드 | 동일, 기여 진행은 본인만 | 목적별 최소권한; 공개/권리 승인 별도 |
+| B 공용 응용 문제 | entitlement가 있는 사용자에게 검수본 제공 | 구독/체험/포인트 계약 | 생성·검수 역할 분리 |
+| C 개인 자료 | 접근 불가 | own 읽기/정정/삭제 | job scoped short-lived 권한, 업무 목적만 |
+| D 개인 맞춤 문제 | 접근 불가 | own+생성 이용 계약; 과거 결과 열람 계약은 정책 확정 | 원천과 같은 private 경계 |
+
+raw bucket은 private 기본, 서명URL 짧은 만료/재인증·로그 비노출. RLS뿐 아니라 모든 RPC/Storage/job/cache/다운로드까지 owner와 publication/rights revision 확인. 운영자도 무제한 접근하지 않는다. 공개 승인 후 private 원본 URL을 그대로 노출하지 않고 redacted 공개 derivative를 사용한다.
+
+## K. 운영비 추정 — 견적 모델, 실측 아님
+
+2026-12-12 공개 요금 열람. USD, 세금/환율/인건비/기존 기본요금 별도. 모델 선정·유료 호출 승인이 아니다. GPT-5 mini를 **비교 계산용 기준**으로 입력 $0.25/1M, 출력 $2/1M 사용([모델 요금](https://developers.openai.com/api/docs/models/gpt-5-mini)). 이미지·reasoning 출력도 청구 토큰에 포함하여 실측 교체해야 한다. 강한 모델/복잡한 수식은 비용이 커질 수 있다.
+
+| 단위 작업 | 계산 가정 | 단위 비용 USD |
+|---|---|---:|
+| 시험 사진 OCR | Cloud Vision Document Text 1 page, 무료분 제외 $1.50/1,000 | 0.0015/page |
+| 성적표 2page 인식+구조화 | OCR .003 + 입력4k/출력2k .005 | 0.008/report |
+| 10page 시험지→20문항 구조화 | OCR .015 + 입력20k/출력10k .025 | 0.040/paper |
+| 응용 10문항 생성 | 입력12k/출력8k | 0.019/set |
+| 정답·해설 독립 검증 | 입력16k/출력6k | 0.016/set |
+| 공용 응용 10문항 최초 생성+검증 | 위 두 작업 합 | 0.035/set |
+| 개인 맞춤 10문항 | 추가 자료 처리 10page .040 + 생성/검증 .035 | 0.075/set |
+
+[Cloud Vision 요금](https://cloud.google.com/vision/pricing): PDF는 page별 과금, 첫 월1,000 units 무료지만 기존 사용량과 합산되므로 위 표는 무료분 차감하지 않은 보수적 단가. 온디바이스 인식은 별도 OCR 호출비0이지만 기기 지원/품질 검증 필요. digital PDF 추출은 외부 OCR비0, 파싱 CPU/메모리/큐 비용은 남는다. 어려운 원본의 Vision LLM·수동 검수·재처리 비용은 위 기준에 모두 포함되었다고 주장하지 않는다.
+
+[Storage](https://supabase.com/docs/guides/storage/pricing) $0.0213/GB-month, [Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress) 비캐시 $0.09/GB·캐시 $0.03/GB 초과 단가. 원본+crop+preview+revision+백업의 실제 총량을 계측한다. 기존 plan 포함량은 공동 사용이므로 실제 추가 청구는 달라진다.
+
+[Worker 요금](https://developers.cloudflare.com/workers/platform/pricing/): paid 기본 $5/month, 10M requests/30M CPU-ms 포함, 초과 $0.30/M requests와 $0.02/M CPU-ms. 공용 계정 여유량을 조사하지 않았으므로 신규 고정비0을 보장하지 않는다. PDF native 라이브러리 처리 호스트/queue/DB/로그 비용은 별도 계측; 기존 Python pipeline을 Edge에서 그대로 실행 가능하다고 가정하지 않는다.
+
+월 시나리오(트래픽 예측이 아닌 예산 가정):
+
+| 항목 | Pilot | 10배 작업량 |
+|---|---:|---:|
+| 성적표 2page | 100 × .008 = .80 | 1,000 = 8 |
+| 학교 시험 10page | 100 × .040 = 4 | 1,000 = 40 |
+| 공용 생성 10문항 세트 | 100 × .035 = 3.50 | 1,000 = 35 |
+| 개인 맞춤 세트 | 500 × .075 = 37.50 | 5,000 = 375 |
+| 위 처리비 합 / 30% 재시도 여유 | 45.80 / 59.54 | 458 / 595.40 |
+| 보관량 / Storage 초과 단가 환산 | 10GB / .213 | 100GB / 2.13 |
+| 월 Egress / 비캐시 환산 | 50GB / 4.50 | 500GB / 45 |
+| Worker 초과 단가 환산 | 10k req·2M CPU-ms / .043 | 100k·20M / .43 |
+| 변수비 보수 합계 | **64.296** | **642.96** |
+
+위 합계는 포함량을 0으로 놓은 단가 환산치, GPU/별도 PDF 호스트/queue/기본요금/인건비/결제수수료/부가세 제외. 처리비가 5배면 같은 시나리오 약 $302.456/$3,024.56로 증가한다. 수동 검수 100시험×10분=16.7시간이라는 **가정**만으로도 Pilot에서 중요한 비용이며 실제 학교 시험 검수 시간은 NOT_TESTED. 시급을 결정하지 않아 인건비는 견적 미확정이다. 공용 1세트 생성비 .035를 100회 재사용하면 제공당 생성 상각 .00035(전송/검수 제외), 개인 생성은 해당 사용자별 원천 처리비를 부담한다.
+
+포인트 보상 비용: `승인 기여 건수 × 건당 지급P × 사용률 ÷ 세트당 소모Q × 실제 세트 원가 + 기간권 이용 추가량`. 예시로 100건 보상이 각각 1맞춤 세트 이용에 해당하고 50% 사용이면 50×.075=$3.75(30% 여유 시 $4.875). **P/Q 정책 확정이 아니며** 기간권 무제한 사용을 원가0으로 계산하지 않는다. 포인트 발행량보다 redemption mix·생성 quota가 비용을 좌우한다.
+
+비용 통제: 사용자/작업/일/월 예산·최대 pages/tokens·bounded retry·job dedupe·검수 pool reuse·private owner cache·원천 취소 전파. 공용 Worker 전체를 갑자기 멈추는 계정 전역 제한 대신 신규 job kind 한도를 설계한다. 운영계측은 provider-reported와 estimate/unknown 구분, p50/p95 지연·성공당 원가·재시도율·검수시간·egress/cache hit를 포함한다. 비용 ceiling과 과금 모델은 품질 Pilot 이후 Owner 결정.
+
+## WEB 및 APP 화면·라우팅 계획
+
+기존 `/lab/school-record`를 내신 홈으로 확장, `/lab/school-scores`는 성적 분석 호환 진입으로 유지/리다이렉트 계획. 기존 수능/논술 경로는 유지. [Light & Refined](design-system.md) 공통 카드/폼/버튼·48dp 터치·큰 글씨·오류/빈 상태 사용. Native 화면이며 WebView wrapper 금지. 아래 경로는 제안이며 라우터 수정0.
+
+| 화면 | 제안 경로 및 핵심 행동 |
+|---|---|
+| 내신 LAB 홈 | /lab/school-record — 최근 성적·우리학교 자료·진행 작업, 개인영역만 로그인 |
+| 성적 입력 | /lab/school-record/grades/edit — 학년/학기/평가체계·과목 반복 입력 |
+| 성적표 인식 | /lab/school-record/transcripts/new — 촬영/PDF·정렬·필드 대조·확정 |
+| 성적 분석 | /lab/school-record/analysis — 추이·교과 평균·missing/체계 표시·목표 가정 |
+| 대학 합격 가능성 | /lab/school-record/admissions — 목표 대학/전형·공식 환산·근거·비교 한계, 근거 없으면 미제공 |
+| 우리 학교 기출 | /lab/school-record/exams — 무료 검색/열람/다운로드·타학교 확장 |
+| 시험지 업로드 | /lab/school-record/uploads/new — 개인정보/권한 확인·여러 페이지 업로드 |
+| 업로드/검수 상태 | /lab/school-record/uploads — 보완·반려 이유·기여 지급 상태 |
+| 기출 응용 문제 | /lab/school-record/practice — 검수 pool·과목 체험/이용권·정답/해설 |
+| 개인 자료 추가 | /lab/school-record/materials/new — private 안내·범위/자료 연결 |
+| 맞춤형 문제 | /lab/school-record/custom — 생성 조건/견적/진행·오류·결과 |
+| 기여 포인트 | /lab/school-record/points — 지급근거·예약/사용/정정·이용 전환 |
+| 프리미엄 혜택 | /lab/school-record/premium — 무료/유료 차이·통합 구독 후보, 가격 미확정 |
+
+WEB은 표 다중 입력·원본/추출 병렬 검수에 적합한 표현, APP은 촬영·빠른 수정·학습에 맞는 Native 흐름을 제공한다. API 응답/권한/체험 횟수/계산 결과는 동일하다. 모두 loading/empty/partial/offline/error/권한 만료/계정 전환 상태를 설계하고 생성 대기를 페이지 이탈 후 복원한다. 스크린 reader에 표·그래프 대체 텍스트, 색상 외 상태 문구 제공. 이번은 IA 명세이며 Claude UI 시안/실기기 접근성 검증 완료를 뜻하지 않는다.
+
+## L. 단계별 로드맵과 검증 게이트
+
+| 단계 | 산출물 | 완료 조건/의존성 |
+|---|---|---|
+| Phase 0 현재 | A–O 조사·논리 모델·공식 Wiki | 문서/참조/원격 검사. Owner 구현 범위 검토; 셀티 불필요 |
+| Phase 1 성적 기반 | 공식 교육과정·입학 cohort 규칙, 직접입력·revision·Native 분석·WEB 공통 API | 익명화된 5/9 성적표/예외 fixture, 모든 필드·반올림·정정/CAS·own RLS·탈퇴·APP/WEB 동치 테스트. SQL는 Owner 실행 별도 |
+| Phase 2 무료 기출 | 학교 occurrence·업로드·원본/문항·검수·무료 검색/다운로드 | 한 학교/한 시험 반복이 아닌 과목·레이아웃·스캔 표본 Pilot, 번호/공통지문/정답/시각 검수·동시중복·공개권한·회수 테스트 |
+| Phase 3 공식 입시 계산 | 선정 대학/전형의 최신 자료→규칙 DSL→공식 예제 goldens | 전형/연도/revision 누락0, 공식 예제 일치·정정 재현·수능최저 unknown 처리·추정 표시. 확률 출시 포함하지 않음 |
+| Phase 4 생성·체험·포인트 | 공용 검수 pool·private 맞춤·원장·과목1회 체험 | 과목별 정답/해설 benchmark, 독립 검수, 실패/중복/동시/환급·탈퇴·비용 상한·공개/private 침해0 |
+| Phase 5 통합 프리미엄 | APP/WEB 권리·영수증/환불/restore·기간권·관측 | 가격/quota/약관·결제정책 검토, 샌드박스 E2E·부하·복구·Owner 승인 후 별도 배포 |
+| 별도 미래 예측 | outcome 근거·통계 모델·calibration | 표본/동의/시점 분리·bias/holdout·검증 기준과 Owner 승인. 셀티 복구에 의존하지 않음 |
+
+순서는 후보: Phase 2/3의 자료 확보는 독립 진행 가능하지만 각 gate 전 공개/과금하지 않는다. 날짜·인원·100% OCR 정확도를 임의 약속하지 않는다. 신규 코드 착수 전 APP90 이후 승인된 제품 기준을 다시 선정하고 문서 main에서 제품 구현을 시작하지 않는다.
+
+품질 acceptance 제안: 원본-문항-정답 연결의 필수 요소 누락은 공개 차단, 공개 문항은 항목별 검수 증거100%; Pilot 정확도는 표본 수/실패/미추출을 분리해 보고. 사용자 확인을 이유로 서버 검증을 생략하지 않는다. 5/9·전학/유급·진로선택·결측·동점·소수·동시 수정·탈퇴 중 완료·두 사용자 동일 파일·rights revoke·late callback을 필수 시나리오로 둔다. 실제 성능 목표값과 생성 정답률 threshold는 Pilot 전에 확정한다.
+
+## M. Owner 결정이 필요한 미확정 정책
+
+이미 확정된 무료 기출/과목1회 체험/논술 Credit 분리/셀티 HOLD는 재질문하지 않는다.
+
+1. 첫 Pilot 학교·학년·교육과정·과목 및 첫 대학/전형 범위, 공식 자료 수집/검수 담당.
+2. 체험의 “과목” canonical 단위, 무료 문항수·실패/중단 처리, 구독 종료 후 생성물 열람 범위.
+3. 기여 유형별 지급량·유효기간·회수 부족분·이의신청, 중복/보완 가치 판정 담당.
+4. 구독 가격/기간/quota·수능 통합 범위·포인트 사용량/기간 전환율·중첩/환불 계약.
+5. 공개 자료 이용허락 근거와 검수 역할, 원본/파생/생성용 권한·삭제 요청 처리 및 권리 침해 대응.
+6. 성적표/개인 자료/결과/원장별 보관기간·외부 AI 처리 고지·미성년자/개인정보 검토, 운영자 열람 범위.
+7. 월 비용/건당 한도, 수동 검수 인력·품질 benchmark/지원 구간 정책. 실제 합격확률은 별도 증거 gate.
+
+이는 Phase 0 문서 발행의 승인 대기 항목이 아니라 후속 구현/출시 의사결정 목록이다.
+
+## N. 오답노트와의 공통 인프라
+
+공통화 후보는 source/page/region/공통지문/문항 revision/검수 manifest/권리 판단, Native 원본 비교·PDF 보기, own RLS/CAS/멱등 요청/삭제·복원, 작업 실행/telemetry, 향후 entitlement이다. 학교 기출은 NEIS/학기/교과서/서술형, 기존 수능 오답은 answer_key_version+question_number가 핵심이므로 identity를 무조건 같게 만들지 않는다. exam domain+source occurrence+content revision 참조 adapter로 연결하고 기존 key revision/CAS/학습 삭제 계약은 보존한다.
+
+오답 Pilot의 기술 승인140/READY685는 해당 자료/검증 범위이며 내신 정확도·권리·공개 승인 근거가 아니다. 기존 WRONG_NOTE_ENABLED는 노출 flag이지 구독 entitlement가 아니다. 신규 공통화는 별도 patch로 설계·테스트한 뒤 오답 작업과 검토하며 이번에 해당 브랜치를 cherry-pick/수정하지 않는다. Claude의 `d4a63d3d..0d50ecb8` 재검토 및 기존 외부 E2E 후속은 이 Phase 0로 대체하지 않는다.
+
+## O. 운영 영향·검증·다음 행동
+
+이번 영향: Wiki만 변경. 운영 SELECT만 실행, DB 쓰기/DDL/Storage 업로드/Worker/provider 호출/배지 지급/결제/배포/APP90 파일 변경0. APP/WEB Native 런타임 회귀는 문서 작업으로 실행하지 않았으며 새로운 기능 TESTED/BUILT/RELEASED로 표시하지 않는다.
+
+후속 영향: 신규 인덱스/큐·Storage/다운로드는 기존 DB와 Worker 부하 공유. 학기/시험 검색 index·pagination·quota·timeout·실행기 격리·outbox를 검토한다. existing subjects semantic 변경/무료자료 paywall/논술 원장 연결은 금지. 새 코드 rollout은 기존 소비자 backward compatibility·feature OFF·권한 fail-closed·관측 후 점진 활성화, 원복은 노출/신규 job 중지와 원본 보존이다. 이미 차감한 거래를 DROP/reset으로 원복하지 않는다.
+
+검증 범위: 원격 main fresh PASS; 출시/후보 ancestry 확인; APP90 산출물 hash PASS; 코드·운영 schema/subjects 집계 확인 PASS(메타데이터 한정); 공식 가격·교육부 근거 확인; 논리 모델·A–O·13화면 매핑 검토. 신규 OCR/생성/입시 계산/권한/결제 E2E 및 성능·실원가 NOT_TESTED. 셀티 HOLD. 관련 문서의 과거 설계 상태를 현재 runtime로 오인하지 않도록 현재 관측을 명시했다.
+
+다음: Owner Phase 0 범위 검토 → 선정된 성적/교육과정·학교기출 Pilot fixture와 공식 대학 자료 확보 → 세부 SQL/RLS/API/삭제 계약·UI 검토 → 격리 구현/테스트. 운영 Migration은 그때 exact SQL·검증/rollback을 제공하고 Owner 실행·결과 검증 원칙을 따른다. 이번에는 설치 가능한 Migration 파일을 만들지 않는다.

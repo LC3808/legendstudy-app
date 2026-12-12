@@ -703,3 +703,7 @@ Owner now reports **APPLIED / RUNTIME PASS**. See
 identity/content/learning schema change. RLS/grants, bounded lazy cleanup, static
 validation limits and post-review Owner verification/rollback are canonical in
 [Resource B2 handoff](day-9-c-resource-detail.md#phase-b2-implementation-candidate--2026-09-25).
+
+## 2026-12-12 내신 Phase 0 읽기 관측
+
+[내신 LAB Phase 0](internal-lab-phase0-20261212.md)에서 실제 운영 metadata SELECT 확인: subjects v1 23개, curriculum_version 모두 NULL. 본 문서의 초기 not-applied 문구는 당시 이력이다. universities/목표·지원·mock_exam_result_snapshots/Credit 원장 존재 확인, 내신 전용 성적·교육과정 전체 Catalog·입결/환산·포인트/구독 모델은 미확인/신규 설계다. 전체 migration·RLS/API E2E 인증 아님. DB 변경0.

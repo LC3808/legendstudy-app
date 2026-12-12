@@ -6393,3 +6393,10 @@ Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재�
 ## 2026-12-12 — Claude 최종 리뷰 문서 선택 통합
 
 리뷰 `7d462268`의 Wiki 차이만 공식 문서에 반영. 검토대상d4a63d3d/보완소스0d50ecb8·기존 최신 결과 보존. 로컬290 상태별 원시 집계 재확인·140 시각 대조와 Claude NOT_TESTED 구분. [최종 기록·정확한 재검토 범위·잔여](task03-mixed-scoring-20261111.md#2026-12-12--claude-최종-기록-통합과-재검토-범위-확정). 제품/운영 변경0, 전체 회귀 반복 없음.
+
+## 2026-12-12 — 내신 LAB Phase 0 조사·설계
+
+- [내신 LAB Phase 0](internal-lab-phase0-20261212.md) A–O·13화면·7보존질문·운영비 시나리오 작성. 공식 main22f2d9a9, APP90제품59aaab2f/읽기HEAD850032e4, 오답0d50ecb8 구분. 별도 codex/internal-lab-phase0-20261212 worktree.
+- 코드 및 운영 information_schema/subjects SELECT 확인: 내신 준비화면, 과목v1 23개/curriculum NULL, 대학학과는 text 참조, 실제 수능 snapshot·Credit 재사용점 확인. APP90 전달 AAB/IPA hash 기존기록 일치.
+- 셀티 초기 검색 후 Owner 결정으로 조사/복구만 HOLD; 개발 선행조건 해제, AWS 실행0. 기존 오답 Claude 후속은 독립 유지.
+- Wiki만 변경, 제품/DB쓰기/배포/결제/AI실행0. 신규 서비스 E2E/실원가 NOT_TESTED. 다음 Owner 범위 검토→공식자료·격리 Pilot.
