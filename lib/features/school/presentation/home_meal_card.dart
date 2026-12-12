@@ -237,6 +237,8 @@ class _MealSummaryState extends State<MealSummary> {
         ? '오늘 급식'
         : date.compareTo(today) < 0
         ? '지난 급식'
+        : date == koreanDateOffset(widget.now, 1)
+        ? '내일 급식'
         : '다음 급식';
     final meals = all.where((m) => m.date == date).toList();
     void toggle() {
@@ -256,7 +258,7 @@ class _MealSummaryState extends State<MealSummary> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Icon(
               Icons.restaurant_outlined,
@@ -265,35 +267,44 @@ class _MealSummaryState extends State<MealSummary> {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.titleMedium,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(label, style: Theme.of(context).textTheme.titleMedium),
+                  if (mealCommunityEnabled)
+                    TextButton.icon(
+                      onPressed: () => context.push('/meals/community'),
+                      icon: const Icon(Icons.photo_camera_outlined, size: 20),
+                      label: const Text('급식 자랑'),
+                    ),
+                ],
               ),
             ),
-            if (widget.schoolName != null) ...[
+            if (widget.schoolName != null && !mealCommunityEnabled) ...[
               const SizedBox(width: 12),
               Flexible(
                 child: Align(
                   alignment: Alignment.centerRight,
-                  child: mealCommunityEnabled
-                      ? TextButton(
-                          onPressed: () => context.push('/my/school'),
-                          child: Text(
-                            widget.schoolName!,
-                            textAlign: TextAlign.right,
-                            style: AppTokens.secondary,
-                          ),
-                        )
-                      : Text(
-                          widget.schoolName!,
-                          textAlign: TextAlign.right,
-                          style: AppTokens.secondary,
-                        ),
+                  child: Text(
+                    widget.schoolName!,
+                    textAlign: TextAlign.right,
+                    style: AppTokens.secondary,
+                  ),
                 ),
               ),
             ],
           ],
         ),
+        if (widget.schoolName != null && mealCommunityEnabled)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => context.push('/my/school'),
+              child: Text(widget.schoolName!, style: AppTokens.secondary),
+            ),
+          ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -310,15 +321,6 @@ class _MealSummaryState extends State<MealSummary> {
             ),
           ],
         ),
-        if (!expanded && mealCommunityEnabled)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () => context.push('/meals/community'),
-              icon: const Icon(Icons.photo_camera_outlined),
-              label: const Text('급식 자랑'),
-            ),
-          ),
         if (!expanded)
           Text(
             plan.isEmpty
@@ -332,12 +334,6 @@ class _MealSummaryState extends State<MealSummary> {
             spacing: 12,
             runSpacing: 12,
             children: [
-              if (mealCommunityEnabled)
-                TextButton.icon(
-                  onPressed: () => context.push('/meals/community'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('급식 자랑'),
-                ),
               for (final option in dates.take(3))
                 ChoiceChip(
                   showCheckmark: false,

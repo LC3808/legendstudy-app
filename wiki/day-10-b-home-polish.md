@@ -228,3 +228,7 @@ third context, date+weekday, selected background without checkmark, trailing sch
 and explicit expand/collapse accepted. Earlier pending visual acceptance above is
 historical. Existing breakfast exclusion/time/D..D+6 preview and lazy expanded
 bounds stay unchanged; no new implementation/network/Production verification here.
+
+### 급식 제목 옆 진입 버튼 — 20261212
+
+Owner 요청으로 급식 자랑 버튼을 날짜/날짜칩 영역에서 제목 바로 오른쪽으로 이동했다. 오늘 급식·지난 급식·내일 급식에 동일 적용하고 펼침/접힘 위치를 통일했다. 정확히 다음 날은 내일 급식, 그 이후 제공일은 기존 다음 급식 표시를 유지한다. 학교명은 그 아래 오른쪽, 작성 CTA와 날짜 선택 동작은 유지. 관련 Flutter50 PASS·변경 Analyze PASS, 실제 합성 렌더01 갱신. 운영/APP91/내신 변경0; native 재빌드/배포 없음.
