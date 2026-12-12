@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**내신 LAB PARTIAL:** [소비자 UI·전후 화면·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12). 핵심숫자·여백·차트·입력/대학/PDF/인사이트 개선. Flutter3047·AnalyzePASS, WEB/AndroidQA BUILT. [A/B/C](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12) SQL318·Rule98 근거 보존. Hosted·완전대학총점·실촬영·프리미엄 미완. Owner자동검증한정·APP91/연구/셀티/결제/운영배포HOLD.
+**내신 LAB PARTIAL:** [소비자 UI·전후 화면·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12). 핵심 UI 개선·홈/대학 배너 테두리·그림자 보강. Flutter3047·AnalyzePASS, WEB/AndroidQA BUILT. [A/B/C](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12) SQL318·Rule98 근거 보존. Hosted·완전대학총점·실촬영·프리미엄 미완. Owner자동검증한정·APP91/연구/셀티/결제/운영배포HOLD.
 
 **급식 PARTIAL:** [격리구현·검수](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). 운영미적용·내신병행.
 

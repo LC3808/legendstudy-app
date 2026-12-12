@@ -6479,3 +6479,8 @@ NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·R
 ## 2026-12-12 — Meal community isolated implementation
 
 [급식 무료 커뮤니티](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)를 APP91 기반 별도 worktree에 구현. Native 피드/작성/상세/댓글/MY/신고·차단/관리자, server-authoritative RPC·private media·탈퇴 cleanup. SQL65/Flutter6/기존급식·탈퇴51/Deno26 PASS, Android debug·iOS simulator·Web 검수판 BUILT. 합성 로컬 DB 브라우저 댓글 저장1 확인·개별12렌더. [소스](https://github.com/LC3808/legendstudy-app/tree/e0fd604b). 운영 DB/Edge/Store 변경0, 실제기기·운영JWT/Storage·cleanup관측 NOT_TESTED, default OFF. 내신 병행·APP91보존.
+
+
+## 2026-12-12 — 내신 홈·대학 배너 경계 보강
+
+Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적용. 렌더12/AnalyzePASS·WEB갱신, Backend/APP91/운영변경0. [개별 화면](internal-lab-phase0-20261212.md#banner-emphasis--2026-12-12).
