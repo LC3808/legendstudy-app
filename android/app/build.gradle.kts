@@ -54,6 +54,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (providers.gradleProperty("internalLabPreview").orNull == "true") {
+                applicationIdSuffix = ".internallabqa"
+                versionNameSuffix = "-internal-lab-qa"
+            }
+        }
         release {
             if (uploadPropertiesFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")

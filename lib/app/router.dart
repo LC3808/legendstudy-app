@@ -1,3 +1,5 @@
+import '../features/lab/lab_coming_soon_page.dart';
+import '../features/internal_grades/grade_pages.dart';
 import '../features/badges/badge_pages.dart';
 import '../features/learning/learning_widgets.dart';
 import '../features/analytics/usage_tracking.dart';
@@ -8,7 +10,6 @@ import '../features/auth/account_deletion.dart';
 import '../features/study/trends/study_trend_page.dart';
 import '../features/lab/score_summary.dart';
 import '../features/lab/lab_page.dart';
-import '../features/lab/lab_coming_soon_page.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
 import '../features/essay/essay_pages.dart';
 import '../features/profile/presentation/profile_edit_page.dart';
@@ -224,11 +225,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'school-record',
                     builder: (_, _) => const NestedPage(
                       title: '내신 LAB',
-                      child: LabComingSoonPage(
-                        title: '내신 LAB',
-                        lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
-                        note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
-                      ),
+                      child: internalLabEnabled
+                          ? InternalLabEntry()
+                          : LabComingSoonPage(
+                              title: '내신 LAB',
+                              lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
+                              note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
+                            ),
                     ),
                   ),
                   GoRoute(
@@ -242,7 +245,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'school-scores',
                     builder: (_, _) => const NestedPage(
                       title: '내신 분석',
-                      child: SchoolScorePage(),
+                      child: internalLabEnabled
+                          ? InternalLabEntry()
+                          : SchoolScorePage(),
                     ),
                   ),
                   GoRoute(

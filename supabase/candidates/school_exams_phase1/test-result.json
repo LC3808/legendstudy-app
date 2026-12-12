@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "two ordered immutable private paths",
+    "idempotent retry",
+    "changed request denied",
+    "finish without objects denied",
+    "uploaded stays quarantined",
+    "public search empty",
+    "other user files denied",
+    "other user storage invisible",
+    "client self approval denied",
+    "pending lifecycle blocked",
+    "approved synthetic searchable",
+    "private filter inference denied",
+    "private metadata not exposed",
+    "null CAS denied",
+    "school filter exact pair",
+    "subject filter",
+    "public only derivative",
+    "CAS mismatch",
+    "withdraw removes search",
+    "withdraw removes access",
+    "erasure outbox preserves file cleanup",
+    "account cascade metadata",
+    "account cascade assets",
+    "account cascade contributions",
+    "orphan storage no client access"
+  ],
+  "count": 25,
+  "status": "PASS",
+  "scope": "local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED"
+}

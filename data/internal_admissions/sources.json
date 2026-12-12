@@ -1,0 +1,1591 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "snu-2027",
+      "university_key": "snu",
+      "admission_year": 2027,
+      "campus": "서울",
+      "source_stage": "final_notice",
+      "url": "https://admission.snu.ac.kr/undergraduate/notice?bbsidx=167069&md=v",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "4498b5cc6d4b1bc8e30f6d6b4ffdbc335caa3bfdeac2eb72165e29e8cfb98bd4",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 117143,
+      "archive_relative": "snu-2027/4498b5cc6d4b1bc8e30f6d6b4ffdbc335caa3bfdeac2eb72165e29e8cfb98bd4.html",
+      "content_kind": "html",
+      "resolved_url": "https://admission.snu.ac.kr/undergraduate/notice?bbsidx=167069&md=v",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "snu-2028",
+      "university_key": "snu",
+      "admission_year": 2028,
+      "campus": "서울",
+      "source_stage": "plan_notice",
+      "url": "https://admission.snu.ac.kr/undergraduate/notice?bbsidx=168854&md=v",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "271874d8962049b00489400c35b31a05eb593d0dcf3dce96292aa3afa6c1f178",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 112289,
+      "archive_relative": "snu-2028/271874d8962049b00489400c35b31a05eb593d0dcf3dce96292aa3afa6c1f178.html",
+      "content_kind": "html",
+      "resolved_url": "https://admission.snu.ac.kr/undergraduate/notice?bbsidx=168854&md=v",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "yonsei-2027",
+      "university_key": "yonsei",
+      "admission_year": 2027,
+      "campus": "서울",
+      "source_stage": "final_notice",
+      "url": "https://admission.yonsei.kr/seoul/admission/html/counsel/dataView.asp?BBS_NO=3505&s_code=BBS_SUBJECT&s_page=1",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": null,
+      "status": "ACQUISITION_FAILED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'admission.yonsei.kr'. (_ssl.c:1032)>",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "yonsei-2028",
+      "university_key": "yonsei",
+      "admission_year": 2028,
+      "campus": "서울",
+      "source_stage": "plan_notice",
+      "url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/noticeView.asp?BBS_NO=3493",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "4ff0a4e649470af2416ba130d4d7b5528cd3e750193ff4abd1526be1ed2b2832",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "PARTIAL_SOURCE_CHECKED_NOT_RELEASE_VERIFIED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": {
+          "value": {
+            "selection": "all_subjects"
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "courses": {
+          "value": {
+            "group_A": [
+              "common",
+              "general_elective",
+              "career_elective"
+            ],
+            "group_B": [
+              "convergence_elective",
+              "physical_education",
+              "arts",
+              "science_experiment"
+            ]
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "year_weights": null,
+        "credits": {
+          "value": {
+            "group_A": "completed_units_weighted_mean",
+            "group_B": "deduction_based_on_completed_units"
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "grade_conversion": {
+          "value": {
+            "rank_scale": 5,
+            "group_A_rank_points": {
+              "1": "70",
+              "2": "63",
+              "3": "45",
+              "4": "25",
+              "5": "0"
+            },
+            "group_A_max_points": "100",
+            "group_B_deduction_max": "10",
+            "group_B_deduction_per_unit": null
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "career_selection": {
+          "value": {
+            "belongs_to": "group_A"
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "achievement": {
+          "value": {
+            "group_A_points": {
+              "A": "30",
+              "B": "27",
+              "C": "20",
+              "D": "10",
+              "E": "0"
+            },
+            "group_B_deduction_triggers": [
+              {
+                "scale": 5,
+                "achievement": "E"
+              },
+              {
+                "scale": 3,
+                "achievement": "C"
+              }
+            ]
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": {
+          "value": {
+            "domestic_high_school_senior": true,
+            "expected_graduation": "2028-02",
+            "all_high_school_curriculum_domestic": true,
+            "principal_recommendation": true,
+            "maximum_recommendations_per_school": 10,
+            "school_violence_disposition_disqualifies": true,
+            "exclusions": [
+              "특성화고/마이스터고 과정(일반·종합고 직업과정 포함)",
+              "영재학교",
+              "검정고시"
+            ]
+          },
+          "evidence": {
+            "source_id": "yonsei-2028-attachment-77",
+            "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+            "pdf_page": 15,
+            "printed_page": 11,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        }
+      },
+      "bytes": 24724,
+      "archive_relative": "yonsei-2028/4ff0a4e649470af2416ba130d4d7b5528cd3e750193ff4abd1526be1ed2b2832.html",
+      "content_kind": "html",
+      "resolved_url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/noticeView.asp?BBS_NO=3493",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ],
+      "rule_scope": {
+        "campus": "서울",
+        "track": "학생부교과 추천형",
+        "admission_year": 2028,
+        "document_stage": "plan_not_final",
+        "stages": [
+          {
+            "stage": 1,
+            "curricular_percent": 100,
+            "selection_multiple": 5
+          },
+          {
+            "stage": 2,
+            "curricular_percent": 80,
+            "document_review_percent": 20
+          }
+        ],
+        "unpublished_detail_policy": "wait_for_final_guideline"
+      },
+      "independent_rule_review": "NOT_TESTED",
+      "extraction_revision": "structured-20261212-1"
+    },
+    {
+      "id": "korea-2027",
+      "university_key": "korea",
+      "admission_year": 2027,
+      "campus": "서울",
+      "source_stage": "final_pdf",
+      "url": "https://oku.korea.ac.kr/attach/202605/1780023076409_0.pdf",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+      "status": "PDF_ACQUIRED",
+      "rules_status": "PARTIAL_SOURCE_CHECKED_NOT_RELEASE_VERIFIED",
+      "official_examples": "SMALL_CLASS_EXAMPLE_ONLY",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": {
+          "value": {
+            "selection": "all_with_required_grade_fields",
+            "subject_group_restriction": null
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 12,
+            "printed_page": 12,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "courses": {
+          "value": {
+            "required_fields_any_of": [
+              [
+                "raw_score",
+                "subject_mean",
+                "standard_deviation",
+                "rank_grade"
+              ],
+              [
+                "raw_score",
+                "subject_mean",
+                "achievement",
+                "achievement_distribution"
+              ]
+            ]
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 12,
+            "printed_page": 12,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "year_weights": {
+          "value": {
+            "differential_year_weights": false
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 12,
+            "printed_page": 12,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "credits": {
+          "value": {
+            "method": "weighted_mean",
+            "weight": "completed_units_or_credits",
+            "numerator": "sum(converted_rank_grade * completed_units_or_credits)",
+            "denominator": "sum(completed_units_or_credits)"
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 13,
+            "printed_page": 13,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "grade_conversion": {
+          "value": {
+            "rank_scale": 9,
+            "grade_points": {
+              "1": "100",
+              "2": "96",
+              "3": "92",
+              "4": "86",
+              "5": "70",
+              "6": "55",
+              "7": "40",
+              "8": "20",
+              "9": "0"
+            },
+            "grade_9_and_above_points": "0",
+            "interpolation": "(a[n]-a[n+1])*(n+1-x)+a[n+1]",
+            "n": "floor(x)",
+            "x": "weighted_mean_rank_grade",
+            "curricular_weight": "0.9",
+            "small_class_nonempty_adjustment_cells": [
+              {
+                "enrollment_min": 1,
+                "enrollment_max": 1,
+                "ranks": [
+                  5
+                ],
+                "subtract": 4
+              },
+              {
+                "enrollment_min": 2,
+                "enrollment_max": 2,
+                "ranks": [
+                  4,
+                  6
+                ],
+                "subtract": 3
+              },
+              {
+                "enrollment_min": 3,
+                "enrollment_max": 4,
+                "ranks": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "subtract": 2
+              },
+              {
+                "enrollment_min": 5,
+                "enrollment_max": 12,
+                "ranks": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "subtract": 1
+              }
+            ],
+            "small_class_requires": [
+              "raw_score",
+              "subject_mean",
+              "standard_deviation",
+              "rank_grade"
+            ],
+            "blank_cell_interpretation": null
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 13,
+            "printed_page": 13,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "career_selection": {
+          "value": {
+            "selection": "all_courses_with_achievement_and_distribution",
+            "conversion_field": "achievement"
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 13,
+            "printed_page": 13,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "achievement": {
+          "value": {
+            "converted_rank": {
+              "A": "1",
+              "B": "rank_band(A_percent)+(A_percent+B_percent)/100",
+              "C": "rank_band(A_percent+B_percent)+(A_percent+B_percent+C_percent)/100"
+            },
+            "printed_percent_bands": [
+              [
+                "0",
+                "4.0",
+                1
+              ],
+              [
+                "4.1",
+                "11.0",
+                2
+              ],
+              [
+                "11.1",
+                "23.0",
+                3
+              ],
+              [
+                "23.1",
+                "40.0",
+                4
+              ],
+              [
+                "40.1",
+                "60.0",
+                5
+              ],
+              [
+                "60.1",
+                "77.0",
+                6
+              ],
+              [
+                "77.1",
+                "89.0",
+                7
+              ],
+              [
+                "89.1",
+                "96.0",
+                8
+              ],
+              [
+                "96.1",
+                "100",
+                9
+              ]
+            ],
+            "between_printed_band_policy": null
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 13,
+            "printed_page": 13,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "rounding": null,
+        "csat_minimum": {
+          "value": {
+            "inquiry": {
+              "pool": [
+                "social",
+                "science"
+              ],
+              "count": 1
+            },
+            "conditions": [
+              {
+                "admission_units": "all_except_medicine",
+                "best_of": [
+                  "korean",
+                  "math",
+                  "english",
+                  "inquiry"
+                ],
+                "count": 3,
+                "sum_max": 7,
+                "korean_history_max": 4
+              },
+              {
+                "admission_units": "medicine",
+                "required": [
+                  "korean",
+                  "math",
+                  "english",
+                  "inquiry"
+                ],
+                "sum_max": 5,
+                "korean_history_max": 4
+              }
+            ]
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 6,
+            "printed_page": 6,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "eligibility": {
+          "value": {
+            "domestic_high_school": true,
+            "graduating_this_year": true,
+            "recorded_semesters": 5,
+            "principal_recommendation": true,
+            "maximum_recommendations_per_school": 12,
+            "track_quota_limit": false,
+            "exclusions": [
+              "영재학교",
+              "예술고",
+              "체육고",
+              "마이스터고",
+              "방송통신고",
+              "학력인정 평생교육시설(각종학교 포함)",
+              "특성화고(일반고 특성화 과정·대안교육 특성화고·일반고 대안교육 위탁학생 포함)"
+            ]
+          },
+          "evidence": {
+            "source_id": "korea-2027",
+            "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+            "pdf_page": 12,
+            "printed_page": 12,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        }
+      },
+      "bytes": 857408,
+      "archive_relative": "korea-2027/75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45.pdf",
+      "content_kind": "pdf",
+      "resolved_url": "https://oku.korea.ac.kr/attach/202605/1780023076409_0.pdf",
+      "pages": [
+        6,
+        12,
+        13
+      ],
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ],
+      "rule_scope": {
+        "campus": "서울",
+        "track": "학생부교과 학교추천",
+        "admission_year": 2027,
+        "selection_components_percent": {
+          "curricular": 90,
+          "document_review": 10
+        },
+        "scope_evidence_page": 12
+      },
+      "independent_rule_review": "NOT_TESTED",
+      "extraction_revision": "structured-20261212-1"
+    },
+    {
+      "id": "korea-2028",
+      "university_key": "korea",
+      "admission_year": 2028,
+      "campus": "서울",
+      "source_stage": "index_only",
+      "url": "https://oku.korea.ac.kr/oku/index.do",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "e85c070217c4e4f114b8b890e6928fbf721127e3c456eba6e2e07d0c3096c75b",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 96240,
+      "archive_relative": "korea-2028/e85c070217c4e4f114b8b890e6928fbf721127e3c456eba6e2e07d0c3096c75b.html",
+      "content_kind": "html",
+      "resolved_url": "https://oku.korea.ac.kr/oku/index.do",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "cau-2027",
+      "university_key": "cau",
+      "admission_year": 2027,
+      "campus": "서울/다빈치",
+      "source_stage": "final_pdf",
+      "url": "https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=cau.pdf&sfn=20260609111455769_c6144e06ef38475d8ce9563f87b7f3b4.pdf",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+      "status": "PDF_ACQUIRED",
+      "rules_status": "PARTIAL_SOURCE_CHECKED_NOT_RELEASE_VERIFIED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": {
+          "value": {
+            "groups": [
+              "국어",
+              "수학",
+              "영어",
+              "사회",
+              "과학"
+            ],
+            "selection": "all",
+            "classification": "school_classification_with_university_adjudication"
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "courses": {
+          "value": {
+            "included": [
+              "common",
+              "general_elective",
+              "career_elective"
+            ],
+            "period": "last_completed_semester_at_application",
+            "unranked_common_general": "excluded"
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "year_weights": {
+          "value": {
+            "differential_year_weights": false,
+            "differential_subject_weights": false
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 24,
+            "printed_page": 24,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "credits": {
+          "value": {
+            "common_general": "units_weighted_mean",
+            "career_elective": "unweighted_course_mean"
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "grade_conversion": {
+          "value": {
+            "rank_scale": 9,
+            "rank_points": {
+              "1": "10.0",
+              "2": "9.71",
+              "3": "9.43",
+              "4": "9.14",
+              "5": "8.86",
+              "6": "8.57",
+              "7": "8.00",
+              "8": "6.57",
+              "9": "3.40"
+            },
+            "common_general_fraction": "0.9",
+            "career_fraction": "0.1",
+            "final_curricular_multiplier": "90",
+            "algorithm": [
+              "rank_mean=round4(sum(rank_points*units)/sum(units))",
+              "career_mean=round4(sum(achievement_points)/course_count)",
+              "rank_component=round4(rank_mean*0.9)",
+              "career_component=round4(career_mean*0.1)",
+              "curricular_points=(rank_component+career_component)*90"
+            ]
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "career_selection": {
+          "value": {
+            "selection": "all_included_subject_group_courses",
+            "weight": "course_count",
+            "fraction": "0.1"
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "achievement": {
+          "value": {
+            "career_points": {
+              "A": "10.0",
+              "B": "9.43",
+              "C": "8.86"
+            }
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "rounding": {
+          "value": {
+            "method": "half_up",
+            "decimal_places": 4,
+            "apply_to": [
+              "rank_points_weighted_mean",
+              "career_points_mean",
+              "rank_mean_times_0.9",
+              "career_mean_times_0.1"
+            ],
+            "final_additional_rounding": null
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 87,
+            "printed_page": 87,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "csat_minimum": {
+          "value": {
+            "english_grade_mapping": {
+              "1": 1,
+              "2": 1
+            },
+            "excluded": [
+              "second_foreign_language",
+              "hanmun"
+            ],
+            "conditions": [
+              {
+                "campus": "서울",
+                "units": "all_except_pharmacy",
+                "best_of": [
+                  "korean",
+                  "math",
+                  "english",
+                  "inquiry"
+                ],
+                "count": 3,
+                "sum_max": 7,
+                "inquiry": "best_1_social_or_science",
+                "korean_history_max": 4
+              },
+              {
+                "campus": "서울",
+                "units": "pharmacy",
+                "required": [
+                  "korean",
+                  "math",
+                  "english",
+                  "inquiry"
+                ],
+                "sum_max": 5,
+                "inquiry": "best_1_social_or_science",
+                "korean_history_max": 4
+              },
+              {
+                "campus": "다빈치",
+                "units": "all",
+                "minimum_required": false
+              }
+            ]
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 23,
+            "printed_page": 23,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "eligibility": {
+          "value": {
+            "graduation_year_min": 2026,
+            "domestic_high_school": true,
+            "minimum_graded_semesters": 3,
+            "school_recommendation": true,
+            "maximum_recommendations_per_school": 20,
+            "minimum_career_courses_in_included_subject_groups": 1,
+            "exclusions_review_required": true
+          },
+          "evidence": {
+            "source_id": "cau-2027",
+            "source_sha256": "366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5",
+            "pdf_page": 23,
+            "printed_page": 23,
+            "verification": "PDF_TEXT_CHECKED",
+            "verified_on": "2026-12-12"
+          }
+        }
+      },
+      "bytes": 7924642,
+      "archive_relative": "cau-2027/366c3313805617d4d8dd45d748f640f06d3b3734aa3d563be289a01bc25c81d5.pdf",
+      "content_kind": "pdf",
+      "resolved_url": "https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=cau.pdf&sfn=20260609111455769_c6144e06ef38475d8ce9563f87b7f3b4.pdf",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ],
+      "rule_scope": {
+        "campus": [
+          "서울",
+          "다빈치"
+        ],
+        "track": "학생부교과 지역균형",
+        "admission_year": 2027,
+        "selection_components_percent": {
+          "curricular": 90,
+          "attendance": 10
+        },
+        "scope_evidence_page": 24
+      },
+      "independent_rule_review": "NOT_TESTED",
+      "extraction_revision": "structured-20261212-1"
+    },
+    {
+      "id": "cau-2028",
+      "university_key": "cau",
+      "admission_year": 2028,
+      "campus": "서울/다빈치",
+      "source_stage": "explanation_pdf",
+      "url": "https://admission.cau.ac.kr/files/2028/cau_formula_2028.pdf",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "86f68b24071a3fe32c2964729983f94ab1cd293069c15a609b7f2b4c048f5cfb",
+      "status": "PDF_ACQUIRED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 18889767,
+      "archive_relative": "cau-2028/86f68b24071a3fe32c2964729983f94ab1cd293069c15a609b7f2b4c048f5cfb.pdf",
+      "content_kind": "pdf",
+      "resolved_url": "https://admission.cau.ac.kr/files/2028/cau_formula_2028.pdf",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "khu-2027",
+      "university_key": "khu",
+      "admission_year": 2027,
+      "campus": "서울/국제",
+      "source_stage": "corrected_final_notice",
+      "url": "https://iphak.khu.ac.kr/detail.do?board_seq=17324&menuurl=wvOt10B5et6zMa%2FM59G%2BxQ%3D%3D&pageNo=1",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "781833b5f6744006801a069cd6662860a02db038b70e3ad93a575b5dea1b761c",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 70996,
+      "archive_relative": "khu-2027/781833b5f6744006801a069cd6662860a02db038b70e3ad93a575b5dea1b761c.html",
+      "content_kind": "html",
+      "resolved_url": "https://iphak.khu.ac.kr/detail.do?board_seq=17324&menuurl=wvOt10B5et6zMa%2FM59G%2BxQ%3D%3D&pageNo=1",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "khu-2028",
+      "university_key": "khu",
+      "admission_year": 2028,
+      "campus": "서울/국제",
+      "source_stage": "corrected_plan_notice",
+      "url": "https://iphak.khu.ac.kr/detail.do?board_seq=17147&menuurl=eK5YJKH2QBG2u8s%2BVLHkaw%3D%3D",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "80ddd2594850417544fece2405c44bd7933087e7f178e1592bd70a5b376c10c5",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 80998,
+      "archive_relative": "khu-2028/80ddd2594850417544fece2405c44bd7933087e7f178e1592bd70a5b376c10c5.html",
+      "content_kind": "html",
+      "resolved_url": "https://iphak.khu.ac.kr/detail.do?board_seq=17147&menuurl=eK5YJKH2QBG2u8s%2BVLHkaw%3D%3D",
+      "corrections_observed": [
+        "2026-05-07: 예술체육 수능최저 탐구 반영 정정",
+        "2026-06-01: 정시 학생부 가점 적용 학기/과목 추가"
+      ],
+      "document_revision": "20260601_fv",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "konkuk-2027",
+      "university_key": "konkuk",
+      "admission_year": 2027,
+      "campus": "서울",
+      "source_stage": "plan_pdf",
+      "url": "https://enter.konkuk.ac.kr/file/pdfDown.pdf?ofn=2027.pdf&sfn=20250714115345568_6455.pdf",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": null,
+      "status": "ACQUISITION_FAILED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "error": "ValueError:EXPECTED_PDF",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "konkuk-2028",
+      "university_key": "konkuk",
+      "admission_year": 2028,
+      "campus": "서울",
+      "source_stage": "plan_pdf",
+      "url": "https://enter.konkuk.ac.kr/file/pdfDown.pdf?ofn=2028.pdf&sfn=20260430101618182_1292.pdf",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": null,
+      "status": "ACQUISITION_FAILED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "error": "ValueError:EXPECTED_PDF",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "gachon-2027",
+      "university_key": "gachon",
+      "admission_year": 2027,
+      "campus": "글로벌/메디컬",
+      "source_stage": "final_notice",
+      "url": "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX=30228",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": null,
+      "status": "ACQUISITION_FAILED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "gachon-2028",
+      "university_key": "gachon",
+      "admission_year": 2028,
+      "campus": "글로벌/메디컬",
+      "source_stage": "plan_notice",
+      "url": "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX=29980",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": null,
+      "status": "ACQUISITION_FAILED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    },
+    {
+      "id": "dankook-2027",
+      "university_key": "dankook",
+      "admission_year": 2027,
+      "campus": "죽전/천안",
+      "source_stage": "final_pdf",
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": null,
+      "status": "URL_LOCATED",
+      "rules_status": "PARTIAL_SOURCE_CHECKED_NOT_RELEASE_VERIFIED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": {
+          "value": {
+            "default_groups": [
+              "국어",
+              "영어",
+              "수학",
+              "사회",
+              "과학"
+            ],
+            "arts_sports_except_pe_education_groups": [
+              "국어",
+              "영어",
+              "사회"
+            ],
+            "korean_history_group": "사회",
+            "classification": "school_classification"
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "courses": {
+          "value": {
+            "selection": "all_completed_in_selected_subjects",
+            "current_student_through": {
+              "grade": 3,
+              "semester": 1
+            },
+            "graduate_through": {
+              "grade": 3,
+              "semester": 2
+            },
+            "missing_required_subject_group": "ineligible",
+            "rank_precedes_achievement": true
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "year_weights": {
+          "value": {
+            "differential_year_weights": false,
+            "differential_subject_weights": false
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "credits": {
+          "value": {
+            "method": "units_weighted_mean_of_converted_points"
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "grade_conversion": {
+          "value": {
+            "rank_scale": 9,
+            "rank_points_excluding_sport_talent": {
+              "1": "100",
+              "2": "99",
+              "3": "98",
+              "4": "97",
+              "5": "96",
+              "6": "95",
+              "7": "70",
+              "8": "40",
+              "9": "0"
+            },
+            "formula": "sum(rank_points*units)/sum(units)*track_weight_percent/100",
+            "rank_percent_formula": "(rank+(tied_students-1)/2)/enrollment*100",
+            "track_weight_percent": null
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "career_selection": {
+          "value": {
+            "achievement_scope": "ordinary_curriculum_only",
+            "rank_precedes_achievement": true
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "achievement": {
+          "value": {
+            "converted_rank": {
+              "A": 1,
+              "B": 3,
+              "C": 5
+            },
+            "then": "rank_to_points"
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "rounding": {
+          "value": {
+            "grade_score": {
+              "method": "half_up",
+              "decimal_places": 3
+            },
+            "rank_percent": {
+              "method": "half_up",
+              "decimal_places": 2
+            }
+          },
+          "evidence": {
+            "source_id": "dankook-2027-pdf",
+            "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+            "pdf_page": 82,
+            "printed_page": 80,
+            "verification": "TEXT_AND_VISUAL_TABLE",
+            "verified_on": "2026-12-12"
+          }
+        },
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ],
+      "rule_scope": {
+        "campus": [
+          "죽전",
+          "천안"
+        ],
+        "track": "shared_school_record_method_except_sport_talent_points",
+        "admission_year": 2027,
+        "track_weight_not_selected": true,
+        "scope_evidence_printed_page": 80
+      },
+      "independent_rule_review": "NOT_TESTED",
+      "extraction_revision": "structured-20261212-1"
+    },
+    {
+      "id": "dankook-2028",
+      "university_key": "dankook",
+      "admission_year": 2028,
+      "campus": "죽전/천안",
+      "source_stage": "plan_notice",
+      "url": "https://ipsi.dankook.ac.kr/jukjeon/doumi/college_plan_list.html?bbsid=juk_ipca&bltn_seq=50870&mode=view&page=1",
+      "revision": "observed-20261212",
+      "verified_on": "2026-12-12",
+      "source_sha256": "6616986e145a6743b6b926e577aecbeeda8aef28ed7c8ce47d8154a4259801ab",
+      "status": "NOTICE_ARCHIVED",
+      "rules_status": "NOT_REVIEWED",
+      "official_examples": "NOT_TESTED",
+      "publication_allowed": false,
+      "correction_search_complete": false,
+      "fields": {
+        "subjects": null,
+        "courses": null,
+        "year_weights": null,
+        "credits": null,
+        "grade_conversion": null,
+        "career_selection": null,
+        "achievement": null,
+        "rounding": null,
+        "csat_minimum": null,
+        "eligibility": null
+      },
+      "bytes": 31383,
+      "archive_relative": "dankook-2028/6616986e145a6743b6b926e577aecbeeda8aef28ed7c8ce47d8154a4259801ab.html",
+      "content_kind": "html",
+      "resolved_url": "https://ipsi.dankook.ac.kr/jukjeon/doumi/college_plan_list.html?bbsid=juk_ipca&bltn_seq=50870&mode=view&page=1",
+      "remaining": [
+        "정정공고 전체 확인",
+        "캠퍼스/모집단위/전형별 구조화",
+        "공식 산출 예제 대조",
+        "rounding/절사 정책 확인"
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "id": "yonsei-2028-attachment-77",
+      "parent_source_id": "yonsei-2028",
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+      "bytes": 311284,
+      "archive_relative": "yonsei-2028-attachment-77/2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf"
+    },
+    {
+      "id": "khu-2027-attachment-58",
+      "parent_source_id": "khu-2027",
+      "url": "https://iphak.khu.ac.kr/file/download.do?sfn=20260826010029371_2027%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%ec%88%98%ec%8b%9c+%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95-%ec%b5%9c%ec%a2%85_20260811(%ea%b3%b5%ec%a7%80).pdf&ofn=2027%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%ec%88%98%ec%8b%9c+%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95-%ec%b5%9c%ec%a2%85_20260811(%ea%b3%b5%ec%a7%80).pdf",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "d98775ff2ffddcec329e480849f556dc81338bae197562b67f3ccc9b7c57e90a",
+      "bytes": 20955880,
+      "archive_relative": "khu-2027-attachment-58/d98775ff2ffddcec329e480849f556dc81338bae197562b67f3ccc9b7c57e90a.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://iphak.khu.ac.kr/file/download.do?sfn=20260826010029371_2027%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%ec%88%98%ec%8b%9c+%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95-%ec%b5%9c%ec%a2%85_20260811(%ea%b3%b5%ec%a7%80).pdf&ofn=2027%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%ec%88%98%ec%8b%9c+%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95-%ec%b5%9c%ec%a2%85_20260811(%ea%b3%b5%ec%a7%80).pdf"
+    },
+    {
+      "id": "khu-2028-attachment-57",
+      "parent_source_id": "khu-2028",
+      "url": "https://iphak.khu.ac.kr/file/download.do?sfn=20260601021626456_2028%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95%ea%b3%84%ed%9a%8d(%ec%95%88)_20260601_fv_%ea%b3%b5%ec%a7%80.pdf&ofn=2028%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95%ea%b3%84%ed%9a%8d(%ec%95%88)_20260601_fv_%ea%b3%b5%ec%a7%80.pdf",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "1f93adbf56e05b591063a382ec6c618f9c51800786a9955fce72e23fad1c187f",
+      "bytes": 15573212,
+      "archive_relative": "khu-2028-attachment-57/1f93adbf56e05b591063a382ec6c618f9c51800786a9955fce72e23fad1c187f.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://iphak.khu.ac.kr/file/download.do?sfn=20260601021626456_2028%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95%ea%b3%84%ed%9a%8d(%ec%95%88)_20260601_fv_%ea%b3%b5%ec%a7%80.pdf&ofn=2028%ed%95%99%eb%85%84%eb%8f%84+%ea%b2%bd%ed%9d%ac%eb%8c%80%ed%95%99%ea%b5%90+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95%ea%b3%84%ed%9a%8d(%ec%95%88)_20260601_fv_%ea%b3%b5%ec%a7%80.pdf"
+    },
+    {
+      "id": "dankook-2028-attachment-69",
+      "parent_source_id": "dankook-2028",
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6714",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "dffe96659ae9f4b88d554ae9d2d49a48eb8fcb812d0374689350e1c31c3d1043",
+      "bytes": 244736,
+      "archive_relative": "dankook-2028-attachment-69/dffe96659ae9f4b88d554ae9d2d49a48eb8fcb812d0374689350e1c31c3d1043.html",
+      "status": "BINARY_UNCLASSIFIED",
+      "content_kind": "bin",
+      "resolved_url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6714"
+    },
+    {
+      "id": "dankook-2028-attachment-70",
+      "parent_source_id": "dankook-2028",
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140",
+      "bytes": 547235,
+      "archive_relative": "dankook-2028-attachment-70/3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715"
+    },
+    {
+      "id": "dankook-2028-attachment-71",
+      "parent_source_id": "dankook-2028",
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6716",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "d62598973c53d7cb460330d0dc53b82210972db346367a2a8205d27310fa1998",
+      "bytes": 90624,
+      "archive_relative": "dankook-2028-attachment-71/d62598973c53d7cb460330d0dc53b82210972db346367a2a8205d27310fa1998.html",
+      "status": "BINARY_UNCLASSIFIED",
+      "content_kind": "bin",
+      "resolved_url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6716"
+    },
+    {
+      "id": "dankook-2028-attachment-72",
+      "parent_source_id": "dankook-2028",
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6717",
+      "source_stage": "attachment",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "76f8aeab75cf8ef37c11356dc2da6f0dd5931c26f07718e7e93f630e06e3202b",
+      "bytes": 186739,
+      "archive_relative": "dankook-2028-attachment-72/76f8aeab75cf8ef37c11356dc2da6f0dd5931c26f07718e7e93f630e06e3202b.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6717"
+    },
+    {
+      "id": "dankook-2027-pdf",
+      "parent_source_id": "dankook-2027",
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+      "source_stage": "final_pdf",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "source_sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+      "bytes": 8002892,
+      "archive_relative": "dankook-2027-pdf/98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+      "campus": "죽전/천안"
+    },
+    {
+      "id": "snu-2027-pdf",
+      "parent_source_id": "snu-2027",
+      "source_stage": "final_pdf",
+      "url": "https://admission.snu.ac.kr/undergraduate/notice?md=down&bbsidx=167069&fileidx=51056",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "status": "ACQUISITION_FAILED",
+      "error": "HTTPError:HTTP Error 404: Not Found"
+    },
+    {
+      "id": "snu-2028-pdf",
+      "parent_source_id": "snu-2028",
+      "source_stage": "plan_pdf",
+      "url": "https://admission.snu.ac.kr/undergraduate/notice?md=down&bbsidx=168854&fileidx=51182",
+      "revision": "observed-20261212",
+      "publication_allowed": false,
+      "status": "ACQUISITION_FAILED",
+      "error": "HTTPError:HTTP Error 404: Not Found"
+    }
+  ],
+  "structured_fields_schema": {
+    "field_format": "{value, evidence:{source_id, source_sha256, pdf_page, printed_page, verification, verified_on}}",
+    "null": "not source-verified; do not infer or execute",
+    "release_condition": "independent complete rule review + official full golden example + correction search + explicit publication allowance"
+  }
+}

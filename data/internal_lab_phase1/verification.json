@@ -1,0 +1,28 @@
+{
+  "verified_on": "2026-12-12",
+  "base_source": "59aaab2f0810bdd531911b5ba59e27695a99383c",
+  "flutter": {
+    "passed": 2861,
+    "skipped": 9,
+    "failed": 0,
+    "command": "flutter test --reporter expanded"
+  },
+  "analyze": "PASS: dart analyze; no issues",
+  "grade_sql": 37,
+  "school_sql": 25,
+  "admissions_tests": 22,
+  "official_rule_fields_verified": 34,
+  "official_rule_fields_total": 160,
+  "apk": {
+    "path": "build/internal-lab-review/internal-lab-phase1-qa.apk",
+    "sha256": "8628707af8440ab9665bc3be158b1aca544bbea9e4af0b0a0d7b58fe70c6d717",
+    "package": "com.legendstudy.app.internallabqa",
+    "version": "1.0.6-internal-lab-qa",
+    "build": 88,
+    "type": "DEBUG_SYNTHETIC_PREVIEW",
+    "installed": false
+  },
+  "production_mutations": 0,
+  "paid_ai_calls": 0,
+  "scope": "local PG17 fixtures, Flutter widgets; Hosted JWT/Storage/lifecycle and actual-device Native pickers NOT_TESTED"
+}

@@ -22,6 +22,7 @@ dependencies:
   sign_in_with_apple: ^8.2.0
   crypto: ^3.0.7
   image_picker: ^1.2.3
+  file_selector: 1.1.0
   pdfrx: ^2.6.5
   # In-app purchase (Apple IAP + Google Play Billing) for 논술 Credit. The app
   # never grants Credit — purchases are verified and granted server-side.

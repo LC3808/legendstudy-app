@@ -1,0 +1,25 @@
+{
+  "source_id": "korea-2027",
+  "source_sha256": "75952e9293923cced9d8c47b353f3894166cd0115b770d8088c478f18f9e8e45",
+  "source_page": 13,
+  "scope": "printed small-class literature example only; not university conversion golden",
+  "input": {
+    "rank_grade": "5",
+    "adjustment": "2"
+  },
+  "expression": {
+    "op": "subtract",
+    "args": [
+      {
+        "op": "field",
+        "name": "rank_grade"
+      },
+      {
+        "op": "field",
+        "name": "adjustment"
+      }
+    ]
+  },
+  "expected": "3",
+  "publication_allowed": false
+}

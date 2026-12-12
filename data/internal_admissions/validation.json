@@ -1,0 +1,23 @@
+{
+  "verified_on": "2026-12-12",
+  "command": "python3 -m unittest discover -s tool/internal_admissions -v",
+  "tests": 22,
+  "result": "PASS",
+  "official_complete_calculators": 0,
+  "official_example_scope": "Korea2027 p13 grade minus adjustment only",
+  "source_status_counts": {
+    "NOTICE_ARCHIVED": 7,
+    "ACQUISITION_FAILED": 7,
+    "PDF_ACQUIRED": 9,
+    "URL_LOCATED": 1,
+    "BINARY_UNCLASSIFIED": 2
+  },
+  "production_mutations": 0,
+  "paid_ai_calls": 0,
+  "source_checked_field_slots": 34,
+  "unverified_field_slots": 126,
+  "field_provenance_assertions": "PASS",
+  "complete_rule_independent_review": "NOT_TESTED",
+  "correction_scan": "INCOMPLETE",
+  "publication_allowed": false
+}
