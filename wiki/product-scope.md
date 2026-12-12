@@ -3,11 +3,9 @@
 
 ## 최신 Owner 범위 — 2026-12-12
 
-[사용자 확보 우선·무료 단계 출시·통합 프리미엄](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄)이 과거 일정/tier 제안보다 우선한다. [APP91 무료 오답노트 출시 완료](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). 신규 개발 최우선은 내신 LAB이며 수능·논술 안정 운영과 수능 문항 구축은 독립 유지한다. 내신 성적 관리·기본 분석·학교 기출은 개별 완성 순서대로 출시할 수 있도록 설계한다. 기존 무료 기능 임의 유료화 금지. 프리미엄 단독 출시·실제 상품 등록·신규 구독 활성화 HOLD, 기존 논술 유료 첨삭과 광고는 유지한다. 내신은 2028학년도/5등급제 상세 구조 우선·대량 데이터 구축 후속이며 승인된 현재 작업은 계속한다. 상세 명세 검토와 후속 구현의 기존 승인 순서는 유지한다. 관련 구현/운영 상태는 current-status 및 기능 Wiki를 따른다.
+[사용자 확보 우선·무료 단계 출시·통합 프리미엄](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄)이 과거 일정/tier 제안보다 우선한다. [APP91 무료 오답노트 출시 완료](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). 신규 개발 최우선은 내신 LAB이며 수능·논술 안정 운영과 수능 문항 구축은 독립 유지한다. 내신 성적 관리·기본 분석·학교 기출은 개별 완성 순서대로 출시할 수 있도록 설계한다. 기존 무료 기능 임의 유료화 금지. 프리미엄 단독 출시·실제 상품 등록·신규 구독 활성화 HOLD, 기존 논술 유료 첨삭과 광고는 유지한다. 내신은 2028학년도/5등급제 상세 구조 우선·대량 데이터 구축 후속이며 승인된 현재 작업은 계속한다. Owner가 설계 종료·격리 구현을 승인했으며 문서 교차검증 대기를 전체 구현 gate로 사용하지 않는다. 관련 구현/운영 상태는 current-status 및 기능 Wiki를 따른다.
 
-현재 내신 LAB은 [2028 대입·첫5등급 cohort 중심](internal-lab-2028-design.md),9등급지속지원이다. Claude/Codex 독립설계→교차검증→통합안·Owner검토 전 대규모구현/실제구축/운영Migration 금지.
-
-현재 내신 LAB 우선순위(2026-12-12 Owner): [Phase1A–C 상세 명세](internal-lab-system-spec.md) 검토를 먼저 완료한다. 완료된 Phase0·격리 구현 후보는 보존하며 추가 Backend/제품 구현과 실제 데이터 구축·진접고OCR 재작업·운영 적용은 보류한다. 기존 무료 기출·과목1회 체험·논술 Credit 분리 정책은 유지한다.
+현재 내신 LAB은 2028·5등급 중심/9등급 지속지원의 [첫 실행 마일스톤](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12)을 구현·격리 검증했다. SQL/RPC/Native UI 실제 코드 중심 협업으로 진행한다. 별도 중간 승인 없이 격리 개발·합성 테스트를 계속하며 중대한 제품정책/운영영향/운영 Migration·배포만 Owner 요청 대상이다. 진접고OCR/실학생연구반입/셀티/실상품등록·결제 HOLD는 유지한다.
 
 Current Owner clarification2026-09-30: [post-audit Product boundaries](product-architecture.md#post-audit-owner-alignment--2026-09-30) and [Essay first → post-CSAT admissions → January expansion](roadmap-academic-analytics.md#phased-and-source-gated--owner-clarification-2026-09-30) take precedence over earlier broad defer/order wording. Future Academic/Admission remains phased and source-gated, not cancelled. No new foundation implementation is authorized.
 

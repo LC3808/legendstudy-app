@@ -1,5 +1,7 @@
 # 내신 LAB Phase 1C 전체 UI·사용자 흐름
 
+**현재: 첫 Native 사용자 흐름 구현·검수판 BUILT.** [실제 Flutter 화면·13위젯검증·검수판](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). 아래13화면 전체의 구현 완료는 아니며 Claude 문서 교차검증은 전체 개발 gate가 아니다.
+
 **설계 명세 / 전체 제품 UI 구현 완료 아님.** [기존 Phase0의13화면](internal-lab-phase0-20261212.md#web-및-app-화면라우팅-계획)을 계승한다. [시스템](internal-lab-system-spec.md) · [API](internal-lab-api-spec.md) · [디자인 시스템](design-system.md). 이번에는 Flutter/WEB 라우터·화면 코드를 변경하지 않는다.
 
 ## 공통 정보 구조와 상태

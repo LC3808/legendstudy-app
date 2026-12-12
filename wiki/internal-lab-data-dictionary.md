@@ -1,4 +1,6 @@
 # 내신 LAB 데이터 Dictionary와 물리 Schema 초안
+
+**현재 실행 범위:** [첫 마일스톤](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12)은 기존 course-level revision 및 학교 시험 구조를 재사용한 격리 SQL이다. 아래50테이블 물리초안은 전체 목표이며 운영 적용/전체 구현 기록이 아니다. 실제 실행계약은 연결된 후보SQL/4RPC 명세를 따른다.
 상태: **DESIGNED / OWNER_REVIEW_REQUIRED / NOT_APPLIED**. [상세 아키텍처](internal-lab-system-spec.md) · [API](internal-lab-api-spec.md) · [DDL 초안](design/internal-lab-schema.draft.sql) · [기계 판독 Dictionary](design/internal-lab-schema.json).
 전체50테이블/494컬럼은 최종 목표 시스템의 물리 초안이며 일괄 신규 Migration 제안이 아니다. Domain별 구현 순서에 따라 분리하고, 기존 격리 후보와 대체 관계를 확인한 후 승인된 범위만 후속 구현한다. 운영 기존 테이블을 ALTER/복제하지 않는다. SQL은 DDL 실행 전에 강제 중단하고 끝에 ROLLBACK을 둔 비적용 검토본이다. 함수·trigger·GRANT 구현이 아니며 적용 가능 Migration으로 인증하지 않는다.
 ## 공통 타입·생성·정정·권한 규약

@@ -108,6 +108,6 @@ check('csat_grade_over9', not valid('Csat2028Snapshot',csat_bad))
 check('missing_outcome_gate_shape',valid('ComparisonGate',{'status':'outcome_not_available','reason_codes':['NO_2028_OUTCOMES'],'reference_revision_id':None}))
 check('different_regime_gate_shape',valid('ComparisonGate',{'status':'incomparable_regime','reason_codes':['RANK9_VS_RANK5'],'reference_revision_id':None}))
 
-result={'checked_on':'2026-12-12','scope':'JSON schema, reference DAG/scope checks and independent arithmetic only','cases':RESULTS,'passed':len(RESULTS),'rule_v2_runtime':'NOT_IMPLEMENTED','database_execution':False,'production_changes':0,'student_data_used':False,'claude_result':'PENDING','cross_review':'NOT_STARTED'}
+result={'checked_on':'2026-12-12','scope':'JSON schema, reference DAG/scope checks and independent arithmetic only','cases':RESULTS,'passed':len(RESULTS),'rule_v2_runtime':'NOT_EVALUATED_BY_THIS_SCRIPT','database_execution':False,'production_changes':0,'student_data_used':False,'claude_result':'PENDING','cross_review':'NOT_STARTED'}
 (ROOT/'internal-lab-2028-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({key:value for key,value in result.items() if key!='cases'},ensure_ascii=False,indent=2))
