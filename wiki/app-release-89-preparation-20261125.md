@@ -275,3 +275,9 @@ APP88→후보의 동일bundle·서명 업데이트는 NOT_TESTED. QA의별도bu
 ### 2026-12-12 급식 UI·알림·운영 패키지 마무리
 
 [구현/화면/실행/잔여](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). bbb5d3d4 기준 보존 후 공통UI·문의/UGC검수·기존inbox 연동·수신설정·서버중지·v39보존 worker 패키지를 추가했다. SQL154+rollout7/Flutter120+flagOFF4/변경Analyze PASS. 기존Deno26 보존, v39결합 Storage3/typecheck PASS. 실제15PNG·브라우저 댓글→알림→상세→읽음 확인. Android debug APK/iOS simulator Runner.app 및격리Web BUILT. pubspec1.0.6(88)은 기존 컴파일값이며 기기설치/새 Store 후보 아님. 양OS IMPLEMENTED/격리TESTED/BUILT, UPLOADED/SUBMITTED/APPROVED/RELEASED 진행0. 새version/build/source 통합·출시일 미지정. APP91 1.0.9(91) RELEASED 보존. 마지막검증2026-12-12. 운영 승인/적용·Storage/Auth/admin/탈퇴·실기기/UGC운영 확인 잔여, 기능기본OFF. 전체 PARTIAL.
+
+### 2026-12-12 급식 최종 UI 출시 준비 종료
+
+[UI/정책/운영패키지/차단](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). Flutter123+OFF4/변경Analyze PASS. SQL154/복구7 및 기존서버검증 근거보존, SQL/권한 변경0. 17개 실제 Flutter 합성렌더·키보드inset/사진스와이프 확인. 운영metadata preflight만 PASS_SCOPED. 실제Auth/Storage/HEIC·탈퇴·UGC운영·Owner 적용/Store 잔여. 기존1.0.6(88) 컴파일 검증값 유지·새 Store 후보/기기설치 아님, APP91 1.0.9(91) RELEASED 보존. 최종검증2026-12-12. OS푸시는 후속이며 출시 차단으로 보지 않는다.
+
+최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.

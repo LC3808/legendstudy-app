@@ -274,7 +274,11 @@ class _MealSummaryState extends State<MealSummary> {
                 children: [
                   Text(label, style: Theme.of(context).textTheme.titleMedium),
                   if (mealCommunityEnabled)
-                    TextButton.icon(
+                    FilledButton.tonalIcon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppTokens.primarySoft,
+                        foregroundColor: AppTokens.primaryInk,
+                      ),
                       onPressed: () => context.push('/meals/community'),
                       icon: const Icon(Icons.photo_camera_outlined, size: 20),
                       label: const Text('급식 자랑'),

@@ -226,21 +226,33 @@ Future<void> mount(
 
 Future<void> capture(WidgetTester t, String name) async {
   if (!const bool.fromEnvironment('MEAL_RENDER')) return;
-  await t.runAsync(() async {
-    await precacheImage(MemoryImage(picture), boundary.currentContext!);
-  });
-  await t.pumpAndSettle();
-  await t.runAsync(() async {
-    final im =
-        await (boundary.currentContext!.findRenderObject()!
-                as RenderRepaintBoundary)
-            .toImage(pixelRatio: 2);
-    final b = await im.toByteData(format: ui.ImageByteFormat.png);
-    Directory('build/meal-review/screenshots').createSync(recursive: true);
-    File('build/meal-review/screenshots/$name.png')
-        .writeAsBytesSync(b!.buffer.asUint8List());
-    im.dispose();
-  });
+  final previousShadows = debugDisableShadows;
+  debugDisableShadows = false;
+  try {
+    void repaint(RenderObject object) {
+      object.markNeedsPaint();
+      object.visitChildren(repaint);
+    }
+
+    repaint(boundary.currentContext!.findRenderObject()!);
+    await t.runAsync(() async {
+      await precacheImage(MemoryImage(picture), boundary.currentContext!);
+    });
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      final im =
+          await (boundary.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary)
+              .toImage(pixelRatio: 2);
+      final b = await im.toByteData(format: ui.ImageByteFormat.png);
+      Directory('build/meal-review/screenshots').createSync(recursive: true);
+      File('build/meal-review/screenshots/$name.png')
+          .writeAsBytesSync(b!.buffer.asUint8List());
+      im.dispose();
+    });
+  } finally {
+    debugDisableShadows = previousShadows;
+  }
 }
 
 void main() {
@@ -322,7 +334,11 @@ void main() {
     await capture(t, '09-my-posts');
     await mount(t, MealComposePage(post: post(mine: true)), api);
     await capture(t, '10-edit');
+    await t.tap(find.byTooltip('사진 관리').first);
+    await t.pumpAndSettle();
     expect(find.text('사진 삭제'), findsOneWidget);
+    await t.tapAt(const Offset(10, 150));
+    await t.pumpAndSettle();
     await mount(t, const MealBlocksPage(), api);
     await capture(t, '11-blocks');
     await t.tap(find.text('차단 해제'));
@@ -417,4 +433,83 @@ void main() {
     expect(api.settings['school'], true);
     expect(find.textContaining('완료하지 못했어요'), findsOneWidget);
   });
+  test('relative time uses stable boundaries and dated fallback', () {
+    final now = DateTime.utc(2026, 12, 12, 3);
+    expect(
+      mealTime(
+        now.subtract(const Duration(seconds: 30)).toIso8601String(),
+        now: now,
+      ),
+      '방금 전',
+    );
+    expect(
+      mealTime(
+        now.subtract(const Duration(minutes: 59)).toIso8601String(),
+        now: now,
+      ),
+      '59분 전',
+    );
+    expect(
+      mealTime(
+        now.subtract(const Duration(hours: 1)).toIso8601String(),
+        now: now,
+      ),
+      '1시간 전',
+    );
+    expect(
+      mealTime(
+        now.subtract(const Duration(days: 1)).toIso8601String(),
+        now: now,
+      ),
+      '1일 전',
+    );
+    expect(mealTime('2026-12-01T00:00:00Z', now: now), '2026.12.1');
+    expect(mealTime('invalid', now: now), '');
+  });
+  testWidgets('multiple photos swipe and liked state stays red', (t) async {
+    final p = post()
+      ..['images'] = [
+        {'id': 'i1'},
+        {'id': 'i2'},
+        {'id': 'i3'},
+      ]
+      ..['liked'] = true;
+    await mount(
+      t,
+      Scaffold(body: SingleChildScrollView(child: MealPostCard(p))),
+      FakeMeals(),
+    );
+    expect(find.text('1 / 3'), findsOneWidget);
+    await t.drag(find.byType(PageView), const Offset(-350, 0));
+    await t.pumpAndSettle();
+    expect(find.text('2 / 3'), findsOneWidget);
+    expect(t.widget<Icon>(find.byIcon(Icons.favorite)).color, Colors.redAccent);
+    await capture(t, '16-photo-swipe-liked');
+  });
+  testWidgets(
+    'comment composer stays above keyboard and reveals count near limit',
+    (t) async {
+      final api = FakeMeals();
+      await mount(t, const MealDetailPage(id: 'p1'), api);
+      final input = find.byType(TextField);
+      expect(find.text('0/300'), findsNothing);
+      expect(
+        (t.getCenter(input).dy - t.getCenter(find.text('등록')).dy).abs(),
+        lessThan(24),
+      );
+      t.view.viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(t.view.resetViewInsets);
+      await t.enterText(input, '가' * 270);
+      await t.pumpAndSettle();
+      expect(find.text('270/300'), findsOneWidget);
+      expect(t.getBottomRight(input).dy, lessThanOrEqualTo(544));
+      await capture(t, '17-comment-keyboard');
+      await t.enterText(input, '맛있겠어요');
+      await t.tap(find.text('등록'));
+      await t.pumpAndSettle();
+      expect(api.calls, contains('comment'));
+      expect(t.widget<TextField>(input).controller!.text, isEmpty);
+      expect(t.takeException(), isNull);
+    },
+  );
 }

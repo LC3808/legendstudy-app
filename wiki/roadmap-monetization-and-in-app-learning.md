@@ -635,3 +635,43 @@ CLI deploy/download 옵션은 설치된 `--help`로 확인했고 [공식 배포 
 ### 급식 제목 옆 진입 버튼 — 20261212
 
 Owner 요청으로 급식 자랑 버튼을 날짜/날짜칩 영역에서 제목 바로 오른쪽으로 이동했다. 오늘 급식·지난 급식·내일 급식에 동일 적용하고 펼침/접힘 위치를 통일했다. 정확히 다음 날은 내일 급식, 그 이후 제공일은 기존 다음 급식 표시를 유지한다. 학교명은 그 아래 오른쪽, 작성 CTA와 날짜 선택 동작은 유지. 관련 Flutter50 PASS·변경 Analyze PASS, 실제 합성 렌더01 갱신. 운영/APP91/내신 변경0; native 재빌드/배포 없음.
+
+### Final UI closeout — 20261212
+
+Owner의 최종 지시에 따라 a348b7b5와 제목 옆 배치7c7180ad를 보존하고 UI만 보완했다. SQL/RLS/RPC/권한·알림·승인 정책 변경0. APP91·내신 LAB·Muselry 운영 변경0. 추가 전체 설계/반복 리뷰 없이 변경분 시험과 기존 출시 패키지를 재사용한다.
+
+**최종 UI:** 제목 옆 급식 자랑 버튼에 브랜드 연한 배경/진한 글자, 선택된 학교 필터 배경. NEW는 검토했으나 출시일/종료일 미정인 현재 하드코딩하지 않고 배경색으로 가시성을 강화했다. 필터3개+정렬 아이콘을 한 줄 중심으로 구성하고 아래 여백을16dp로 줄여 사진 노출을 앞당겼다. 기존 최신/인기 정렬 계약은 유지하며 별도 인기 순위 서비스는 추가하지 않는다. 여러 사진은 4:3 영역에서 원비율 contain·좌우 PageView·현재장수 표시, 카드 테두리/그림자 유지. 선택 좋아요는 기존 빨간 하트를 보존. 시간은 방금/분/시간/일 전 우선,7일 이상 날짜로 표시한다.
+
+작성 사진의 교체/삭제는 사진 위 관리 메뉴 하나로 모았다(기존 저장사진 삭제/새사진 추가, 새 초안사진 교체·삭제 계약 유지). 학교/닉네임 자동표시·촬영/갤러리·서버사진한도 유지. 댓글은 닉네임-학교2dp, 댓글간24dp; 입력과 등록을 하단 한 줄에 두고 Scaffold keyboard inset에 맞춰 이동. 입력은1–4줄,300자 제한 그대로이며270자부터 counter 표시. 신고/차단/사진/정렬 메뉴는 흰색·1px groupBorder·radius16·그림자3 적용, 전역 테마 변경 없음.
+
+**변경분 검증:** 기존 SQL154/복구7/Deno26 및 v39 Storage3 근거 보존(서버 파일 변경0으로 이번에 반복 실행하지 않음). Flutter 관련10파일 **123 PASS** = 기존120 + 상대시간 경계/사진 스와이프·빨간하트/키보드 inset·counter·댓글등록3. 기능OFF경로4 PASS, 변경3파일 Analyze·diff whitespace PASS. 일반390dp/320dp·글자2배 렌더 예외0. 캡처 중만 Flutter의 실제 그림자 렌더를 켜고 원상복구하여 테스트용 검은 그림자 대체표현을 제외했다. 키보드 검증은 **합성 viewInsets300px**, 실제 iOS/Android 키보드·IME/HEIC 검증 아님. 실제 렌더17개 갱신, 운영 이미지/사용자데이터 사용0.
+
+화면: [급식 진입](assets/meal-community-20261212/01-meal-entry.png) · [전국](assets/meal-community-20261212/02-feed.png) · [학교](assets/meal-community-20261212/03-school-feed.png) · [작성](assets/meal-community-20261212/04-compose.png) · [상세](assets/meal-community-20261212/05-detail.png) · [댓글](assets/meal-community-20261212/06-comments.png) · [신고](assets/meal-community-20261212/07-report.png) · [신고·차단 메뉴](assets/meal-community-20261212/14-report-block-menu.png) · [관리자](assets/meal-community-20261212/15-admin-reports.png) · [스와이프/빨간하트](assets/meal-community-20261212/16-photo-swipe-liked.png) · [키보드 영역 모사](assets/meal-community-20261212/17-comment-keyboard.png). 기존09–13 MY/수정/차단/확대/알림설정도 갱신했다. 모두 합성 표시를 포함한다.
+
+#### 현재 공개 정책과 운영 부담
+
+LegendStudy `apply.sql`에서 새 글 state 기본pending, 수정도pending으로 돌아가며 `moderate/approve`만 published로 바꾼다. **모든 새 게시글과 수정 게시글은 수동 승인 대상**이다. 텍스트/사진 교체 후 재검토가 필요하고 공개 전 글은 일반피드에 나오지 않는다. 댓글은 서버 금칙/개인정보·링크 필터와 권한/차단 검사를 거치며 게시글과 같은 사전 수동승인 대상은 아니다. 기존 신고·숨김·삭제·7일제한·감사·양방향 차단 유지.
+
+Muselry 공식제품 `claude/release-20261012`와 로컬 SHA `54e20f093756df06fc86d354b6c5c5399b95e510` 일치를 read-only ls-remote로 재확인했다. [review_repository.dart](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/data/repositories/review_repository.dart)의 KoreanContentFilter는 **클라이언트 텍스트 키워드/정규식** 검사로 normal→published, suspicious→pending_review를 결정한다. 코드 주석의90%는 원본PoC20사례 근거이지 LegendStudy 사진 검증 PASS가 아니다. 서버 기반 사진 자동 안전검사·정상/의심 분류는 확인된 재사용 자산으로 확정하지 않는다. 따라서 뮤즐리의 기존 신고/차단/필터 경험은 재사용하되 **자동 검사 없는 자동 공개 전환은 하지 않았다**.
+
+운영자는 새 글/수정 건마다1–3장과 본문을 검토하고 별도 신고 큐를 처리해야 한다. 승인 전까지 게시가 지연되므로 담당자·확인 주기·신고 대응시간을 정하고 초기 유입에 맞춰 queue를 확인해야 한다. 실제 처리량/평균 검토시간은 미측정이며 임의 수치로 staffing을 보장하지 않는다. 장기 정상 자동공개/의심만 검토는 검증된 서버 이미지 검사와 우회방지 계약이 갖춰진 후 별도 도입한다.
+
+#### 운영 적용 패키지와 실제 출시 차단
+
+기존 [Owner 운영 실행 순서](#owner-운영-적용중지복구)와 [v39 보존 패키지](#운영-탈퇴-worker-소스-보존)를 그대로 사용한다. 운영 SQL/Edge 변경은 이번에도0. 2026-12-12 read-only preflight: meal_posts/user_blocks/meal notification_settings/meal-photos bucket 모두미설치, account_allowed/subject_lock/admin_operator/school_cache 및 profiles4필드 존재. 기존 notification consumer2/constraint2 hash는 패키지 기대값과 일치. 이는 **설치 전 metadata PASS_SCOPED**이며 실제 Auth/JWT·RLS/Storage 동작 PASS가 아니다.
+
+Owner 실행 순서: `precheck.sql` → `apply.sql` → `notifications.sql` → meal-media 및 검증된 v39 storage-only worker 패키지 배포·secret설정 → `cleanup_schedule.sql` → `postcheck.sql` → 승인된 통제 QA 창에서 `activate.sql` → 실제기기/계정 검증 → 출시 flagON·서명/Store 절차. 전용 project확인·드리프트중지·비밀값비기록 원칙 유지. 오류 시 `disable.sql`, 사용데이터가 있으면 삭제rollback 금지. 빈설치만 `notifications_rollback.sql` → `rollback.sql`. 각 파일/정확한 명령·예상hash·복구 조건은 위 기존 절차에 모두 있다.
+
+| 출시 전에 닫아야 할 항목 | 현재 근거/상태 |
+| --- | --- |
+| Owner 승인·운영 DB/Storage/Edge/cleanup 설치 | APPROVAL_PENDING / DEPLOYMENT_PENDING; metadata만 확인 |
+| 실제 Auth·사진 업로드/접근·댓글/좋아요·알림·관리자/양방향차단·탈퇴/미디어정리·OFF/재개 | NOT_TESTED; 전용 A/B/admin 계정으로 위 순서 검증 |
+| 실제 iOS/Android 촬영·HEIC·권한거절·키보드·오프라인/복귀 | NOT_TESTED. 기존 native picker→decode/resize→PNG→server sanitize 경로 유지, HEIC 실제 성공을 추정하지 않음 |
+| UGC 운영·연락·스토어 표기 | 신고/차단/동의/사진승인/문의 동선 IMPLEMENTED; 실제 운영담당·응답주기·공개 연락정보·개인정보/UGC·등급/심사 제출 전 확인 |
+| 공개 앱 배포 | 새 source/version 통합·서명빌드·스토어 절차 미진행, APP91 보존 |
+
+운영자 연락/대응 수단은 급식 기준 화면·작성 화면→기존 `/my/feedback`, `feedback_submissions` 접수 및 `/my/admin/feedback` 상태처리, 급식 `/my/admin/meals` 공개승인/신고 종결/숨김/삭제/사용자 제한이다. 실제 DB에서 feedback_submissions와 is_feedback_admin 존재를 확인했다. 접수 성공·관리자 접근·응답 담당자의 실제 운영 검증은 별도이며, 관리자 기능 존재만으로 신고 대응이 운영 중이라고 주장하지 않는다. [Apple UGC](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)/[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937)의 필터·신고·차단·동의·연락 항목에 대한 기존 검토를 계승하고 심사 승인으로 전이하지 않는다.
+
+**출시 차단이 아닌 후속 범위:** OS푸시(앱안알림센터는 유지), 대댓글, 팔로우, 개인메시지, 별도 급식 인기 순위, 급식 배지. 자동 이미지검사/의심분류도 현재 수동승인 정책의 대체 기능으로 별도 개발한다. 후속기능 때문에 핵심 출시를 지연하지 않는다. 전체 서비스 RELEASED가 아니라 **개발·출시 준비 완료 / 운영 출시 PARTIAL**이다.
+
+최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.

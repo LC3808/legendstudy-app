@@ -73,11 +73,133 @@ Future<bool> mealReady(BuildContext context, WidgetRef ref) async {
   return context.mounted;
 }
 
-String mealTime(dynamic value) {
-  final d = DateTime.tryParse('$value')?.toUtc().add(const Duration(hours: 9));
-  return d == null
-      ? ''
-      : '${d.month}.${d.day} ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+String mealTime(dynamic value, {DateTime? now}) {
+  final date = DateTime.tryParse('$value');
+  if (date == null) return '';
+  final elapsed = (now ?? DateTime.now()).toUtc().difference(date.toUtc());
+  if (elapsed.inSeconds < 60) return '방금 전';
+  if (elapsed.inMinutes < 60) return '${elapsed.inMinutes}분 전';
+  if (elapsed.inHours < 24) return '${elapsed.inHours}시간 전';
+  if (elapsed.inDays < 7) return '${elapsed.inDays}일 전';
+  final local = date.toUtc().add(const Duration(hours: 9));
+  return '${local.year}.${local.month}.${local.day}';
+}
+
+final mealMenuShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.circular(16),
+  side: const BorderSide(color: AppTokens.groupBorder),
+);
+
+class MealGallery extends StatefulWidget {
+  const MealGallery({
+    required this.images,
+    required this.feed,
+    required this.moderation,
+    this.onTap,
+    super.key,
+  });
+  final List<dynamic> images;
+  final bool feed, moderation;
+  final VoidCallback? onTap;
+  @override
+  State<MealGallery> createState() => _MealGalleryState();
+}
+
+class _MealGalleryState extends State<MealGallery> {
+  int page = 0;
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(16),
+    child: AspectRatio(
+      aspectRatio: 4 / 3,
+      child: Stack(
+        children: [
+          PageView.builder(
+            itemCount: widget.images.length,
+            onPageChanged: (value) => setState(() => page = value),
+            itemBuilder: (_, index) => GestureDetector(
+              onTap: widget.onTap,
+              child: MealPhoto(
+                '${widget.images[index]['id']}',
+                feed: widget.feed,
+                moderation: widget.moderation,
+              ),
+            ),
+          ),
+          if (widget.images.length > 1)
+            Positioned(
+              right: 12,
+              bottom: 12,
+              child: Semantics(
+                label: '사진 ${page + 1}/${widget.images.length}',
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppTokens.surface,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppTokens.groupBorder),
+                  ),
+                  child: Text(
+                    '${page + 1} / ${widget.images.length}',
+                    style: AppTokens.caption,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+class MealPhotoEditor extends StatelessWidget {
+  const MealPhotoEditor({
+    required this.child,
+    required this.onDelete,
+    this.onReplace,
+    required this.enabled,
+    super.key,
+  });
+  final Widget child;
+  final VoidCallback onDelete;
+  final VoidCallback? onReplace;
+  final bool enabled;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Stack(
+      children: [
+        ClipRRect(borderRadius: BorderRadius.circular(16), child: child),
+        Positioned(
+          right: 8,
+          top: 8,
+          child: Material(
+            color: AppTokens.surface,
+            shape: mealMenuShape,
+            child: PopupMenuButton<String>(
+              tooltip: '사진 관리',
+              enabled: enabled,
+              color: AppTokens.surface,
+              surfaceTintColor: Colors.transparent,
+              elevation: 3,
+              shadowColor: const Color(0x2417233B),
+              shape: mealMenuShape,
+              onSelected: (action) =>
+                  action == 'replace' ? onReplace?.call() : onDelete(),
+              itemBuilder: (_) => [
+                if (onReplace != null)
+                  const PopupMenuItem(value: 'replace', child: Text('사진 교체')),
+                const PopupMenuItem(value: 'delete', child: Text('사진 삭제')),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class MealPhoto extends ConsumerWidget {
@@ -237,27 +359,15 @@ class MealPostCard extends ConsumerWidget {
             onTap: onTap,
           ),
           if ((post['images'] as List).isNotEmpty)
-            GestureDetector(
+            MealGallery(
+              key: ValueKey(
+                '${post['id']}-${(post['images'] as List).map((e) => e['id']).join(',')}',
+              ),
+              images: post['images'] as List,
+              feed: !detail,
+              moderation: moderation,
               onTap: onTap,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: MealPhoto(
-                  '${post['images'][0]['id']}',
-                  feed: !detail,
-                  moderation: moderation,
-                ),
-              ),
             ),
-          if (detail)
-            for (final image in (post['images'] as List).skip(1))
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: MealPhoto(
-                  '${image['id']}',
-                  feed: false,
-                  moderation: moderation,
-                ),
-              ),
           if ('${post['body']}'.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 16),
@@ -449,12 +559,12 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
       body: RefreshIndicator(
         onRefresh: () => load(reset: true),
         child: ListView.builder(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
           itemCount: posts.length + 2,
           itemBuilder: (context, index) {
             if (index == 0) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 28),
+                padding: const EdgeInsets.only(bottom: 16),
                 child: Wrap(
                   spacing: 12,
                   runSpacing: 12,
@@ -465,6 +575,10 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
                       'mine': '내 게시글',
                     }.entries)
                       ChoiceChip(
+                        showCheckmark: false,
+                        selectedColor: AppTokens.primarySoft,
+                        padding: EdgeInsets.zero,
+                        labelStyle: const TextStyle(fontSize: 13),
                         label: Text(entry.value),
                         selected: scope == entry.key,
                         onSelected: loading
@@ -474,18 +588,25 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
                                 load(reset: true);
                               },
                       ),
-                    DropdownButton<String>(
-                      value: sort,
-                      items: const [
-                        DropdownMenuItem(value: 'newest', child: Text('최신순')),
-                        DropdownMenuItem(value: 'popular', child: Text('인기순')),
-                      ],
-                      onChanged: loading
+                    PopupMenuButton<String>(
+                      tooltip: sort == 'newest' ? '정렬: 최신순' : '정렬: 인기순',
+                      icon: const Icon(Icons.sort),
+                      color: AppTokens.surface,
+                      surfaceTintColor: Colors.transparent,
+                      elevation: 3,
+                      shadowColor: const Color(0x2417233B),
+                      shape: mealMenuShape,
+                      initialValue: sort,
+                      onSelected: loading
                           ? null
-                          : (v) {
-                              setState(() => sort = v!);
+                          : (value) {
+                              setState(() => sort = value);
                               load(reset: true);
                             },
+                      itemBuilder: (_) => const [
+                        PopupMenuItem(value: 'newest', child: Text('최신순')),
+                        PopupMenuItem(value: 'popular', child: Text('인기순')),
+                      ],
                     ),
                   ],
                 ),
@@ -684,48 +805,23 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
               ),
               const SizedBox(height: 32),
               for (final image in existing)
-                Column(
-                  children: [
-                    MealPhoto(image['id'] as String, feed: false),
-                    TextButton(
-                      onPressed: busy
-                          ? null
-                          : () => setState(() => existing.remove(image)),
-                      child: const Text('사진 삭제'),
-                    ),
-                  ],
+                MealPhotoEditor(
+                  enabled: !busy,
+                  onDelete: () => setState(() => existing.remove(image)),
+                  child: MealPhoto('${image['id']}', feed: false),
                 ),
               for (var i = 0; i < photos.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Image.memory(
-                          photos[i].bytes,
-                          height: 220,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      Wrap(
-                        spacing: 12,
-                        children: [
-                          TextButton(
-                            onPressed: busy
-                                ? null
-                                : () => pick(ImageSource.gallery, replace: i),
-                            child: const Text('사진 교체'),
-                          ),
-                          TextButton(
-                            onPressed: busy
-                                ? null
-                                : () => setState(() => photos.removeAt(i)),
-                            child: const Text('삭제'),
-                          ),
-                        ],
-                      ),
-                    ],
+                MealPhotoEditor(
+                  enabled: !busy,
+                  onReplace: () => pick(ImageSource.gallery, replace: i),
+                  onDelete: () => setState(() => photos.removeAt(i)),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Image.memory(
+                      photos[i].bytes,
+                      height: 220,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
               if (photos.length + existing.length < maxImages)
@@ -1000,6 +1096,11 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
         actions: [
           if (post != null)
             PopupMenuButton<String>(
+              color: AppTokens.surface,
+              surfaceTintColor: Colors.transparent,
+              elevation: 3,
+              shadowColor: const Color(0x2417233B),
+              shape: mealMenuShape,
               key: const Key('meal-post-menu'),
               enabled: !busy,
               onSelected: menu,
@@ -1047,21 +1148,39 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                       if (comments.isEmpty) const Text('첫 댓글을 남겨 보세요.'),
                       for (final c in comments)
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
+                          padding: const EdgeInsets.only(bottom: 24),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text(
-                                      '${c['nickname']}${c['is_author'] == true ? ' · 작성자' : ''}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '${c['nickname']}${c['is_author'] == true ? ' · 작성자' : ''}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleSmall,
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          '${c['school_name']} · ${mealTime(c['created_at'])}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   PopupMenuButton<String>(
+                                    color: AppTokens.surface,
+                                    surfaceTintColor: Colors.transparent,
+                                    elevation: 3,
+                                    shadowColor: const Color(0x2417233B),
+                                    shape: mealMenuShape,
                                     enabled: !busy,
                                     onSelected: (a) => commentAction(c, a),
                                     itemBuilder: (_) => [
@@ -1087,10 +1206,6 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                                     ],
                                   ),
                                 ],
-                              ),
-                              Text(
-                                '${c['school_name']} · ${mealTime(c['created_at'])}',
-                                style: Theme.of(context).textTheme.bodySmall,
                               ),
                               const SizedBox(height: 8),
                               Text(c['body'] as String),
@@ -1123,44 +1238,63 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                 ),
                 SafeArea(
                   top: false,
-                  child: Padding(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: AppTokens.surface,
+                      border: Border(
+                        top: BorderSide(color: AppTokens.groupBorder),
+                      ),
+                    ),
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        TextField(
-                          controller: input,
-                          maxLength: 300,
-                          maxLines: 3,
-                          minLines: 1,
-                          enabled: !busy,
-                          decoration: const InputDecoration(
-                            hintText: '따뜻한 댓글을 남겨 주세요',
+                        Expanded(
+                          child: TextField(
+                            controller: input,
+                            maxLength: 300,
+                            maxLines: 4,
+                            minLines: 1,
+                            enabled: !busy,
+                            buildCounter:
+                                (
+                                  _, {
+                                  required currentLength,
+                                  required isFocused,
+                                  maxLength,
+                                }) => currentLength >= 270
+                                ? Text(
+                                    '$currentLength/300',
+                                    style: AppTokens.caption,
+                                  )
+                                : null,
+                            decoration: const InputDecoration(
+                              hintText: '댓글을 남겨 주세요',
+                            ),
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: FilledButton(
-                            onPressed: busy
-                                ? null
-                                : () => operation(() async {
-                                    if (input.text.trim().isEmpty) return;
-                                    if (!await mealReady(context, ref)) return;
-                                    await ref
-                                        .read(mealCommunityApiProvider)
-                                        .call('comment', {
-                                          'id': widget.id,
-                                          'request_id': requestId,
-                                          'body': input.text.trim(),
-                                        });
-                                    generation++;
-                                    loading = true;
-                                    input.clear();
-                                    requestId = const Uuid().v4();
-                                    await load();
-                                  }),
-                            child: const Text('댓글 등록'),
-                          ),
+                        const SizedBox(width: 12),
+                        FilledButton(
+                          onPressed: busy
+                              ? null
+                              : () => operation(() async {
+                                  if (input.text.trim().isEmpty) return;
+                                  if (!await mealReady(context, ref)) return;
+                                  await ref.read(mealCommunityApiProvider).call(
+                                    'comment',
+                                    {
+                                      'id': widget.id,
+                                      'request_id': requestId,
+                                      'body': input.text.trim(),
+                                    },
+                                  );
+                                  generation++;
+                                  loading = true;
+                                  input.clear();
+                                  requestId = const Uuid().v4();
+                                  await load();
+                                }),
+                          child: const Text('등록'),
                         ),
                       ],
                     ),
