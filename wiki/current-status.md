@@ -2,9 +2,7 @@
 
 [오답 12/12 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--세션-통합과-수학-90문항-기술-검수): 기술140·READY685/765·45PASS. 운영미적용. 공식 최신 상태는 origin/main 참조.
 
-공식 기준은 **LC3808/legendstudy-app origin/main의 wiki/**다. 작업 사본은 공식 상태가 아니다. 검증 시점·범위를 구분한다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
-
-[12/8 다층네온 후보](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수): 54PASS·시각확인대기.
+공식 최신 기준은 **origin/main:wiki/**. 이 작업 사본의 과거 상태는 현재 운영 증거가 아니다. [index](index.md).
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
