@@ -6475,3 +6475,7 @@ NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·R
 ## 2026-12-12 — 내신 통합 M1–2·실제 Android OCR 검수
 
 [통합 구현·실측](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex 단독 책임 전환, Claude c211e9a0 UI패턴/출시APP91 제품코드 선택통합. atomic8RPC·typed서버draft·촬영/PDF표 preview·다중행입력·기존study연결 구현. SQL215/HTTP10/FlutterSQL3/전체Flutter2999PASS·11SKIP 및 최종UI23PASS, Analyze/OpenAPI PASS. Android실제OCR 합성27칸중25칸 인식·누락2칸 저장차단 및 수정후1.90 확인; 일반정확도인증아님. NativeQA/WEB검수판 BUILT·운영/유료AI/학생자료/결제변경0. M3–7와Hosted/물리촬영/iOS/WEB사진Worker 남음, 별도인수문서0.
+
+## 2026-12-12 — Meal community isolated implementation
+
+[급식 무료 커뮤니티](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)를 APP91 기반 별도 worktree에 구현. Native 피드/작성/상세/댓글/MY/신고·차단/관리자, server-authoritative RPC·private media·탈퇴 cleanup. SQL65/Flutter6/기존급식·탈퇴51/Deno26 PASS, Android debug·iOS simulator·Web 검수판 BUILT. 합성 로컬 DB 브라우저 댓글 저장1 확인·개별12렌더. [소스](https://github.com/LC3808/legendstudy-app/tree/e0fd604b). 운영 DB/Edge/Store 변경0, 실제기기·운영JWT/Storage·cleanup관측 NOT_TESTED, default OFF. 내신 병행·APP91보존.

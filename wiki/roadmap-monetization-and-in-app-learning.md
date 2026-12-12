@@ -519,3 +519,51 @@ No payment, ads, campaign, reward, telemetry or data sharing starts from this en
 ## 2026-12-12 내신 실제 개발 전환
 
 Owner는 내신 상세 설계를 완료 기준으로 수용하고 격리 SQL/Backend/Native UI 구현을 승인했다. 문서 교차검증 대기는 전체 구현을 차단하지 않는다. [첫 실행 결과](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). 사용자확보·무료순차·통합프리미엄·실구독결제HOLD와 운영배포 별도 결정은 그대로다.
+
+## Meal community 20261212
+
+**2026-12-12 · PARTIAL — 격리 구현/검수판 제공, 운영 미적용.** §18의 PLANNED는 역사 상태이며 이번 [Owner 구현 승인](decisions.md#2026-12-12--급식-자랑-무료-커뮤니티-격리-구현-승인)이 급식 자랑 범위를 승격했다. 잡담·대댓글·주간 인기·배지는 후속이다. APP91 출시 및 내신 LAB UI 작업은 보존한다.
+
+### Source and reuse
+
+- [작업 소스](https://github.com/LC3808/legendstudy-app/tree/e0fd604b) · branch `codex/meal-community-20261212`, APP91 source `9d668c2d` 기반 독립 worktree. 공식 main 제품코드 병합/운영 DB 변경/Edge 배포/스토어 제출 없음.
+- 운영 읽기 확인: dedicated `stlhijzpjfgwwdgunlsd`의 profiles NEIS pair/display_name, admin_users, user_notifications, student_private.school_display_cache 컬럼 확인. meal_posts/user_blocks 기존 테이블 없음. 사용자 행/이메일을 조회하지 않았다.
+- 기존 Auth·profile·학교 picker·NEIS proxy·image_picker·Storage SDK·admin_operator/account_private.allowed·14일 탈퇴 worker 재사용. private avatar를 공개하지 않으며 새 공개 profiles SELECT 없음. 알림/배지 인프라를 중복 구축하지 않았다.
+
+### Native screens and API
+
+실제 진입은 Home 급식 카드의 제목·학교 행 아래 `급식 자랑`, 펼친 날짜 버튼의 Wrap(12dp 간격), 메뉴 아래 `급식 사진 자랑하기`다. 학교 이름 버튼은 기존 `/my/school`로 이동한다. `/meals/community` 전국/우리 학교/내 게시글, 최신/인기, 페이지 조회; `/my/meal-posts` MY; 기존 관리자 문의 화면에서 `/my/admin/meals`로 진입한다. 별도 하단 탭 없음. 작성·수정·상세·하단 댓글·댓글 수정/삭제/좋아요·신고 사유·차단 해제 화면 구현. 작은320dp/2배 글자 자동 레이아웃 검증과 개별12개 PNG 렌더를 수행했다. 사진은 합성 검수 식판이며 실제 학생 사진이 아니다.
+
+`lib/features/meal_community/`의 repository는 기존 auth 상태를 감시하며 계정 전환 시 이전 응답을 거부한다. 작성 중 내용/사진과 요청 UUID를 실패 후 보존하고 중복 전송 잠금/재시도를 제공한다. 사진 교체/삭제·최소1장, 서버정책 최대3장, 코멘트200자·댓글300자. 좋아요는 낙관 갱신/실패 복구, 서버 Unique 쌍/원본 행 count. 피드는 지연 생성하며 이미지는 autoDispose와 Flutter 이미지 캐시를 사용한다.
+
+DB 후보는 `supabase/candidates/meal_community_20261212/`의 `precheck.sql`, `apply.sql`, `postcheck.sql`, `cleanup_schedule.sql`, `rollback.sql`이다. 공개7테이블(RLS ON/직접 SELECT·DML 미허용), private policy/terms/restrictions/cleanup/audit와 좁은 `meal_community` RPC. 서버가 auth.uid의 프로필과 검증된 NEIS cache에서 작성자/학교를 결정한다. 게시 시각/수정 시각/학교 스냅샷을 보존하고 현재 프로필 변경을 과거 글에 전파하지 않는다. 학교 cache 미해결 시 media `prepare`가 기존 NEIS proxy로 서버 확인한다. 학교는 자기 설정이며 재학 인증이 아니다.
+
+`meal-media`는 실제 이미지 디코딩·픽셀 재인코딩으로 EXIF/GPS 제거, 비율 유지1600px 상세/640px 피드 PNG, 5MiB/1200만픽셀 상한을 검증한다. 업로드 완료 attestation 전에는 글에 붙일 수 없다. 별도 private meal-photos bucket에는 클라이언트 직접 권한이 없으며 restrictive Storage 정책으로 넓은 permissive 정책이 있어도 직접 접근을 차단하고 image RPC로 공개/소유/차단/탈퇴 상태를 확인한 뒤 bytes를 반환한다. 임의 MIME·경로·타인 사진·동일 UUID 충돌을 거부한다. 삭제/교체/탈퇴는 원본 및 파생 경로를 cleanup queue로 넘기고 Storage API로 제거한다. 탈퇴 worker의 기존 소유자 prefix 정리에 meal-photos를 등록했다.
+
+초기 안전 구현 선택은 **사진/수정글 관리자 확인 후 공개**, 텍스트 개인정보/링크/욕설 필터, 사용자별 작성 속도 제한, 신고자에게 즉시 숨김, 차단자의 글/댓글/사진 조회 배제다. 관리자 대기 사진/신고 목록·공개 승인·숨김·삭제·신고 종결·7일 이용 제한·최소 감사 기록을 제공한다. 검토 화면 이후 수정된 글의 승인은 expected_updated_at으로 차단한다. 이용 기준 동의는 서버에 version/시각을 남긴다. 문의는 기존 feedback을 사용한다.
+
+### Seven preservation questions
+
+1. 게시/수정/검토 시각과 작성 당시 NEIS 코드쌍·학교명·닉네임을 구분한다.
+2. 학교 당시 맥락을 스냅샷으로 보존한다. 사진 원본의 개인정보 metadata는 의도적으로 폐기하며 재학 인증을 추정하지 않는다.
+3. 프로필 UPDATE는 과거 게시물을 변경하지 않는다. 본문 정정은 updated_at, 삭제는 권리 행사로 처리하며 삭제 본문을 별도 아카이브하지 않는다.
+4. 동일 auth.users.id를 재사용하고 전학이 과거 작성 주체를 바꾸지 않는다.
+5. 커뮤니티 참여를 Learning/Decision/Outcome의 성적·입시 사실로 편입하지 않는다.
+6. 공개 닉네임/학교/사진/본문만, private Storage·권한·차단·신고·탈퇴 연동. B2B 활용/학생원본 신규 수집 없음. 검토/삭제와 무관한 영구 보존 없음.
+7. 좋아요·댓글 수는 원본 행에서 서버 계산, 인기도를 학업 능력으로 해석하지 않는다.
+
+### Verification and review build
+
+- PostgreSQL17 loopback 합성 fixture **65 PASS**: 권한/학교 위조/타인 사진/미완료 업로드/중복·동시16좋아요/수정·삭제/필터·정렬·페이지/신고·차단·관리자·검토 stale/탈퇴·cleanup/RLS. 운영 JWT·Storage 서비스 E2E와 구분한다.
+- Flutter 화면/동작 **6 PASS**, 기존 급식·탈퇴 **51 PASS**. 코드 변경 파일 Dart analyze 및 media Deno check PASS. 서버 이미지/탈퇴 worker **26 PASS**: 위조/큰파일·dimension 폭탄·비율·metadata 제거 포함.
+- 개별 PNG: `build/meal-review/screenshots/01-meal-entry.png`부터 `12-small-large-text.png`까지. 실제 Flutter 렌더를 읽고 글꼴·이미지 로딩을 보완했다. 기능 테스트를 Owner 시각 승인으로 대체하지 않는다.
+- `tool/meal_review/`는 실제 로컬 PostgreSQL에 연결하는 격리 Flutter 검수판이다. 실행 중 URL `http://127.0.0.1:8786`, API8765/DB55447, 합성 학생1/학생2/관리자 선택. 브라우저에서 댓글 입력·등록 후 DB row1 확인. 운영 계정/서비스 연결 없음. 재현은 seed.py/server.py/build.sh, 합성 이미지 fixture. 이 로컬 API는 production Auth/Storage 대체물이 아니다.
+- Android 디버그 APK BUILT, Flutter Web 검수 renderer BUILT. iOS simulator BUILT. 기존 package version/build를 유지하며 신규 Store 후보를 지정하지 않았다. 양OS UPLOADED/SUBMITTED/APPROVED/RELEASED 아님.
+
+### Deployment and remaining scope
+
+`MEAL_COMMUNITY_ENABLED` 기본 false. **DEPLOYMENT_PENDING / APPROVAL_PENDING**: 운영 apply, private bucket/media Edge/탈퇴 worker 동시 rollout, cleanup token+Vault 및15분 cron 설치/관측, 활성화 빌드와 스토어 제출. 앱 공개 전에 운영 JWT A/B·Storage/미디어 업로드·탈퇴14일 workflow와 관리자 실계정 E2E 확인이 필요하다. iOS/Android 실제 기기 카메라·권한 거절·HEIC·네트워크 단절 및 앱 복귀는 **NOT_TESTED**. 원격 hosted 검수판 없음; 로컬 검수판과 혼동하지 않는다. 새 좋아요/댓글 push 발송은 이번 초기 피드 범위에 추가하지 않았으며 기존 알림 설정/producer를 보존한다. 향후 도입 시 기존 notification pipeline에 묶음/수신설정 계약으로 연결한다.
+
+Owner 실행 순서: precheck(기존 관계가 예상과 다르면 중지) → apply → media/탈퇴 worker 배포 → 동일 MEAL_CLEANUP_TOKEN과 Vault `meal_media_cleanup_token` 설정 → cleanup_schedule → postcheck/실제 계정·Storage·삭제/운영자 검수 → 앱 flag 활성화/스토어 절차. Secret을 SQL 파일/채팅에 기록하지 않는다. 원복은 먼저 앱 진입 비활성화; 사용 데이터가 있으면 rollback.sql이 거부하므로 보존·복구 계획을 별도 검토한다. 빈 후보만 관계를 제거하고 Storage bucket은 API로 확인/삭제한다.
+
+[Apple UGC1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content), [Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937), [Supabase Storage access](https://supabase.com/docs/guides/storage/security/access-control)를2026-12-12 확인했다. 신고/차단/필터·관리자 처리/약관/연락 동선을 구현했으나 운영 대응 체계·개인정보 처리방침/스토어 표기 갱신·실제 심사 통과까지 인증한 것은 아니다. 출시 전 최신 정책 재확인 및 실제 운영 담당자 준비가 필요하다.

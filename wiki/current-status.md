@@ -6,6 +6,8 @@
 
 **내신 LAB PARTIAL:** [소비자 UI·전후 화면·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12). 핵심숫자·여백·차트·입력/대학/PDF/인사이트 개선. Flutter3047·AnalyzePASS, WEB/AndroidQA BUILT. [A/B/C](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12) SQL318·Rule98 근거 보존. Hosted·완전대학총점·실촬영·프리미엄 미완. Owner자동검증한정·APP91/연구/셀티/결제/운영배포HOLD.
 
+**급식 PARTIAL:** [격리구현·검수](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). 운영미적용·내신병행.
+
 ## 2026-12-12 오답노트
 
 [APP91 출시 DONE](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료): 양OS1.0.9(91) RELEASED·12/12 Owner확인. 운영APPLIED·핵심34PASS 보존. 배포후검증은별도운영 PARTIAL/NOT_TESTED. 콘텐츠160/READY685·premium설계보존.

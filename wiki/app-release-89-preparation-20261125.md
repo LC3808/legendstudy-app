@@ -437,3 +437,9 @@ App Store 업데이트 설명:
 | Android/iOS 동일 앱 업데이트 | 기존 계정·저장 성적·복원 보존, 잔여 기기 QA | NOT_TESTED |
 
 기존 scoped34PASS·운영 postflight·ACK 관측 결과는 유지한다. 출시 확인만으로 이 표를 PASS로 바꾸지 않는다. 내부테스트 업로드·운영앱 설치 변경 등 별도 권한 경계도 유지한다. 신규 개발은 [내신 LAB 우선](decisions.md#2026-12-12-app91-출시와-내신-lab-최우선)이며 운영 검증은 별도 작업으로 관리한다.
+
+## 2026-12-12 급식 커뮤니티 격리 빌드
+
+[급식 구현·검수·출시 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). APP91 source9d668c2d 기반 독립 branch `codex/meal-community-20261212`. Android debug APK/iOS simulator Runner.app BUILT, 공유 Flutter/SQL/서버 검증 TESTED. 이 검증 빌드는 저장소 pubspec 기본값1.0.6(88)을 유지한 컴파일 산출물이며 기기 설치·출시 후보가 아니다. 운영 APP91 1.0.9(91) 정식 산출물·출시 상태는 보존한다. 양OS 업로드/제출/승인/출시0, 새 출시 버전/날짜 미지정. 기능 기본OFF, 운영 Migration/Edge/Storage/cleanup·실계정/실기기 QA APPROVAL_PENDING/DEPLOYMENT_PENDING/NOT_TESTED. 마지막검증2026-12-12.
+
+Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-app/commit/e0fd604b)).
