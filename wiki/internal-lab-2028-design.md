@@ -163,3 +163,5 @@ R5의 2028 수능은 통합사회와 통합과학 점수를 각각 가진다. �
 [기존 계약 검사](design/internal-lab-design-validation.json): 50테이블494컬럼, SQL315문장 파싱·106FK 참조대상, 전표default-deny RLS, OpenAPI42/125, 합성11+기존Rule5 PASS. [2028 추가 검사](design/internal-lab-2028-validation.json): schema·참조graph/scope·분포경계·미수강/미이수·수능9등급·부분점수 등31건 PASS. [재현 스크립트](design/validate_internal_lab_2028.py)와 [합성입력](design/internal-lab-2028-synthetic.json)을 보존했다. v2 schema는28연산이며 엔진 구현/전체 type compiler/실제 대학 계산/RLS 실행·부하·UI 실기기 검증은 NOT_TESTED다. 이 결과는 Claude 교차 검증을 대체하지 않는다.
 
 Codex 독립안 고정 source: `273e67ebc12547f81345a7172515026edd277c1b`. 게시 직전 추가된 main `d7016593`의 [사용자 확보·무료 단계 출시·수능/내신 통합 프리미엄 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄)을 보존했다. 이 정책 연결은 Claude 설계와의 교차 검증이 아니다. 무료 기능별 단계 출시와 통합 프리미엄 공동 출시를 분리하며 기존 상세 명세 검토·교차 검증·Owner 승인 순서를 유지한다.
+
+공식 게시 `34df79ee` push 후 공식 main checkout의 `python3 tool/check_wiki_handoff.py --official` PASS를 확인했다. current-status11,931bytes·내부링크4,495, Wiki/출시기록/Git 정합성 PASS. Codex 정적 설계 검증47건(기존16+2028추가31)과 문서 게시 완료이며, Claude/실제 엔진/운영 검증의 완료를 뜻하지 않는다.
