@@ -14,6 +14,7 @@ import 'package:legendstudy_app/features/meal_community/meal_pages.dart';
 import 'package:legendstudy_app/features/meal_community/meal_notification_settings.dart';
 import 'package:legendstudy_app/features/personal/personal_providers.dart';
 import 'package:legendstudy_app/features/personal/domain/personal_models.dart';
+import 'package:legendstudy_app/features/personal/domain/personal_repositories.dart';
 import 'package:legendstudy_app/features/school/school_providers.dart';
 import 'package:legendstudy_app/features/school/domain/school.dart';
 import 'package:legendstudy_app/features/school/presentation/home_meal_card.dart';
@@ -249,24 +250,32 @@ Future<void> mount(
   FakeMeals api, {
   double scale = 1,
   double width = 390,
+  ProfileRepository? profiles,
+  SchoolRepository? schools,
 }) async {
   t.view.physicalSize = Size(width, 844);
   t.view.devicePixelRatio = 1;
   await t.pumpWidget(
     ProviderScope(
       overrides: [
+        if (profiles != null)
+          profileRepositoryProvider.overrideWithValue(profiles),
+        if (schools != null)
+          schoolRepositoryProvider.overrideWithValue(schools),
         mealCommunityApiProvider.overrideWithValue(api),
         mealPhotoPickerProvider.overrideWithValue(PickPhoto()),
         authStateProvider.overrideWith(
           (ref) => Stream.value(const AuthStatus(user)),
         ),
         currentProfileProvider.overrideWith(
-          (ref) async => const UserProfile(
-            id: user,
-            displayName: '급식탐험가',
-            neisOfficeCode: 'T10',
-            neisSchoolCode: '100001',
-          ),
+          (ref) async => profiles != null
+              ? profiles.fetchCurrentProfile()
+              : const UserProfile(
+                  id: user,
+                  displayName: '급식탐험가',
+                  neisOfficeCode: 'T10',
+                  neisSchoolCode: '100001',
+                ),
         ),
         schoolSelectionProvider.overrideWith(SelectedSchool.new),
       ],

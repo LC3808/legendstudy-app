@@ -9,8 +9,8 @@
       "bytes": 247
     },
     "supabase/candidates/meal_community_20261212/apply.sql": {
-      "sha256": "5bed78859231b2f2203139c8205acaf1a3d21bd944237d111e829bcf10aa3843",
-      "bytes": 26168
+      "sha256": "ff7ebd72e18e32a168ae1f543af922e5100ba0541ed711f3e1fc0b170c030830",
+      "bytes": 26447
     },
     "supabase/candidates/meal_community_20261212/cleanup_schedule.sql": {
       "sha256": "c293f481d5ec1d3262c08d24e76aa25264e394f990b77ec52ac6a31126a1ecc9",
@@ -77,8 +77,8 @@
       "bytes": 7231
     },
     "supabase/candidates/meal_community_20261212/test_isolated.py": {
-      "sha256": "376e3f40a67efab62b981bc25cbc92e9d253b890f761b465689de58a306d4013",
-      "bytes": 11509
+      "sha256": "628b87761ca17550e1d51bbe5b2e2c461f86a838e3f9f33c0fd50d03b1a7534e",
+      "bytes": 12619
     },
     "supabase/candidates/meal_community_20261212/test_notifications.py": {
       "sha256": "dc26270d64d4f847a3ad9a3ff5cd0305d32c2a613f391c1094c7f027269f1294",
