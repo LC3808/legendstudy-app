@@ -260,6 +260,7 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             ),
             const SizedBox(height: 24),
             LabSurface(
+              emphasized: true,
               color: AppTokens.primarySoft,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

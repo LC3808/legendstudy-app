@@ -801,8 +801,9 @@ class _AdmissionAnalysisState extends ConsumerState<AdmissionAnalysisPage> {
             if (error != null)
               Text(error!, style: const TextStyle(color: AppTokens.dangerInk)),
             if (!loading && result != null) ...[
-              admissionCard(
-                Column(
+              LabSurface(
+                emphasized: true,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(

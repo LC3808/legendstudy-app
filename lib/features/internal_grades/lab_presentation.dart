@@ -99,16 +99,29 @@ class LabSurface extends StatelessWidget {
     super.key,
     required this.child,
     this.color,
+    this.emphasized = false,
     this.padding = const EdgeInsets.all(LabSpace.card),
   });
   final Widget child;
   final Color? color;
+  final bool emphasized;
   final EdgeInsetsGeometry padding;
   @override
-  Widget build(BuildContext context) => Material(
-    color: color ?? AppTokens.surface,
-    borderRadius: BorderRadius.circular(AppTokens.radiusLg),
-    child: Padding(padding: padding, child: child),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+      boxShadow: emphasized ? AppTokens.shadowMd : null,
+    ),
+    child: Material(
+      color: color ?? AppTokens.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+        side: emphasized
+            ? const BorderSide(color: AppTokens.cardBorder, width: 1.4)
+            : BorderSide.none,
+      ),
+      child: Padding(padding: padding, child: child),
+    ),
   );
 }
 
