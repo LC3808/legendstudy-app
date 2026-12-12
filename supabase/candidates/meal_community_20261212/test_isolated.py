@@ -40,6 +40,13 @@ pid=str(uuid.uuid4());args={'id':pid,'images':[i],'body':'맛있는 점심','sch
 p=call('create',args)
 check(p['school_name']=='검수고등학교' and p['nickname']=='학생1','server profile owns school/nickname')
 check(call('create',args)['id']==pid,'create idempotent retry')
+sql("update public.profiles set display_name='새닉네임' where id='"+A+"'",role='postgres')
+renamed=call('detail',{'id':pid})
+check(renamed['nickname']=='새닉네임' and renamed['school_name']==p['school_name'],'live nickname with historical school')
+check(call('detail',{'id':pid},actor=None)['author_id'] is None,'guest does not receive author UUID')
+check(not any(k in renamed for k in ['email','real_name','full_name']),'public DTO excludes private identity fields')
+sql("update public.profiles set display_name='학생1' where id='"+A+"'",role='postgres')
+
 check('IDEMPOTENCY_CONFLICT' in call('create',{**args,'body':'변경'},ok=False),'retry payload conflict')
 check(p['state']=='published' and len(call('feed',actor=B))==1,'successful registration immediately public')
 check(call('image',{'id':i},actor=B)['path'].endswith('-detail.png'),'ready image immediately public')
@@ -71,6 +78,13 @@ check(call('detail',{'id':pid})['likes']==0,'unlike')
 cid=str(uuid.uuid4());ca={'id':pid,'request_id':cid,'body':'맛있겠어요!'}
 call('comment',ca,B);call('comment',ca,B)
 check(len(call('comments',{'id':pid}))==1,'comment retry idempotent')
+old_comment=call('comments',{'id':pid})[0]
+sql("update public.profiles set display_name='댓글새닉네임' where id='"+B+"'",role='postgres')
+new_comment=call('comments',{'id':pid})[0]
+check(new_comment['nickname']=='댓글새닉네임' and new_comment['school_name']==old_comment['school_name'],'comment live nickname and historical school')
+check(call('comments',{'id':pid},actor=None)[0]['author_id'] is None,'guest comment author UUID withheld')
+sql("update public.profiles set display_name='학생2' where id='"+B+"'",role='postgres')
+
 check('OWNER_REQUIRED' in call('edit_comment',{'id':cid,'body':'위조'},A,False),'foreign comment edit denied')
 call('edit_comment',{'id':cid,'body':'정말 맛있겠어요'},B)
 call('comment_like',{'id':cid,'value':True});call('comment_like',{'id':cid,'value':True})

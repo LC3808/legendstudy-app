@@ -134,5 +134,29 @@
       "ui-390-swipe.png": "dccc18cac1da602cd885f0a6911aed30a5e55178fc72bcb21616d6cde8d07a89",
       "ui-390-zoom.png": "d7da8d3fbc9dd7927a69a57672c80d4f51fe490342d37dae2edf8d32a9423317"
     }
+  },
+  "profile_setup_20261212": {
+    "flutter": {
+      "passed": 29,
+      "files": [
+        "test/meal_profile_sheet_test.dart",
+        "test/meal_community_test.dart",
+        "test/nickname_grapheme_test.dart"
+      ]
+    },
+    "sql": {
+      "isolated": 83,
+      "blocks": 48,
+      "notifications": 44
+    },
+    "production": "NOT_APPLIED",
+    "native_keyboard": "NOT_TESTED; Flutter insets 300dp tested",
+    "nickname_policy": "Shared 1-20 graphemes; duplicate allowed. Existing client and production trigger have no profanity filter. No new policy added.",
+    "screenshots": {
+      "profile-360-keyboard.png": "fa950e4679da20babf886505327d782052283f7d099dff5ac4a6a671fa231ea3",
+      "profile-360-combined.png": "2d9a8dcc1e8030552e7da69b23a64fd766896e8d2563850c313ebed4932c4f35",
+      "profile-390-keyboard.png": "cfeaaefd62891571f2d6b513333cd32877df9f79e76d750d1a95186edc58d736",
+      "profile-390-combined.png": "a0cce308b90af79d73f2c37d9083a358d85152d187cf00c0db6695c0d9cd1c07"
+    }
   }
 }

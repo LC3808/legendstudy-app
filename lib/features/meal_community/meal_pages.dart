@@ -10,6 +10,7 @@ import '../../core/supabase/supabase_providers.dart';
 import '../personal/personal_providers.dart';
 import '../school/school_providers.dart';
 import 'meal_repository.dart';
+import 'meal_profile_sheet.dart';
 import '../notifications/application/notification_center_controller.dart';
 import 'meal_notification_settings.dart';
 import '../../core/theme/app_theme.dart';
@@ -35,14 +36,19 @@ Future<bool> mealReady(BuildContext context, WidgetRef ref) async {
     await context.push('/auth');
     return false;
   }
+  final owner = ref.read(authStateProvider).value?.userId;
   final profile = await ref.read(currentProfileProvider.future);
-  if (!context.mounted) return false;
-  if (profile?.neisSchoolCode == null) {
-    await context.push('/my/school');
+  if (!context.mounted || ref.read(authStateProvider).value?.userId != owner) {
     return false;
   }
-  if (profile?.displayName?.trim().isNotEmpty != true) {
-    await context.push('/my/edit');
+  if (profile?.displayName?.trim().isNotEmpty != true ||
+      profile?.neisOfficeCode?.isNotEmpty != true ||
+      profile?.neisSchoolCode?.isNotEmpty != true) {
+    if (!await showMealProfileSetup(context, profile) || !context.mounted) {
+      return false;
+    }
+  }
+  if (!context.mounted || ref.read(authStateProvider).value?.userId != owner) {
     return false;
   }
   final api = ref.read(mealCommunityApiProvider);
@@ -696,6 +702,16 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(currentProfileProvider, (previous, next) {
+      if (previous?.value != null &&
+          next.value != null &&
+          previous!.value!.id == next.value!.id &&
+          previous.value!.displayName != next.value!.displayName) {
+        Future.microtask(() {
+          if (mounted) load(reset: true, preserve: true);
+        });
+      }
+    });
     ref.listen(mealVisibilityRevisionProvider, (_, _) {
       Future.microtask(() {
         if (mounted) load(reset: true);
@@ -1368,6 +1384,16 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
   );
   @override
   Widget build(BuildContext context) {
+    ref.listen(currentProfileProvider, (previous, next) {
+      if (previous?.value != null &&
+          next.value != null &&
+          previous!.value!.id == next.value!.id &&
+          previous.value!.displayName != next.value!.displayName) {
+        Future.microtask(() {
+          if (mounted) load();
+        });
+      }
+    });
     ref.listen(mealVisibilityRevisionProvider, (_, _) {
       generation++;
       setState(() {
