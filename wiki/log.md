@@ -6501,3 +6501,7 @@ Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분
 ## 2026-12-12 급식 출시 준비 — UI·알림·복구 패키지
 
 bbb5d3d4 보존, [실제15화면·알림·운영절차](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212) 추가. SQL154+rollout7/Flutter120+flagOFF4/Analyze·양OS컴파일/Web PASS. 공통 알림센터·수신설정·서버중지·빈설치복구, 실제 v39와 다른 task worker를 발견해 storage.ts-only 오프라인 패키지/11해시 검증으로 운영ACK 보존; 조합후보Storage3 PASS. 운영쓰기/배포/Store0, APP91·LAB·Muselry 변경0. 공식 main 선택게시·checker로 마무리, 운영/실기기/Store는 잔여.
+
+## 2026-12-12 급식 진입 위치 조정
+
+Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반영. source7c7180ad·Flutter50/Analyze PASS. [실제 화면](assets/meal-community-20261212/01-meal-entry.png) 갱신, 운영·내신 보존.

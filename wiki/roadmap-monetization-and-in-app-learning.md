@@ -678,3 +678,9 @@ python3 "$MEAL_REPO/supabase/candidates/meal_community_20261212/prepare_worker.p
 CLI deploy/download 옵션은 설치된 `--help`로 확인했고 [공식 배포 지침](https://supabase.com/docs/guides/functions/deploy)을 교차 확인했다. 드리프트 시 기존 정책/운영 기능을 덮어쓰지 말고 패키지를 재생성해야 한다. 코드와 hash는 승인 가능한 후보이며 이 문서 기록/명령 제공이 운영 실행 결과가 아니다.
 
 검증 제품 source: [`a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b`](https://github.com/LC3808/legendstudy-app/commit/a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b). 공식 main에는 Wiki·이미지만 선택 게시하며 미출시 제품 merge/배포 없음.
+
+### 급식 제목 옆 진입 버튼 — 20261212
+
+Owner 요청으로 급식 자랑 버튼을 날짜/날짜칩 영역에서 제목 바로 오른쪽으로 이동했다. 오늘 급식·지난 급식·내일 급식에 동일 적용하고 펼침/접힘 위치를 통일했다. 정확히 다음 날은 내일 급식, 그 이후 제공일은 기존 다음 급식 표시를 유지한다. 학교명은 그 아래 오른쪽, 작성 CTA와 날짜 선택 동작은 유지. 관련 Flutter50 PASS·변경 Analyze PASS, 실제 합성 렌더01 갱신. 운영/APP91/내신 변경0; native 재빌드/배포 없음.
+
+제품 source: [`7c7180ad`](https://github.com/LC3808/legendstudy-app/commit/7c7180ad). 공식 main은 Wiki·이미지만 게시.
