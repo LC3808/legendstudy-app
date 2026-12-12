@@ -463,3 +463,17 @@ Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-ap
 최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.
 
 최종 제품 source: [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25). 공식 main은 Wiki/검수이미지 선택 게시이며 제품 merge/운영 배포 없음.
+
+## 2026-12-12 급식 즉시 공개·APP92 통합 후보
+
+[정책/수정/통합/패키지/승인 게이트](roadmap-monetization-and-in-app-learning.md#latest-main-integration-candidate--20261212). 급식 제품23de56ca(behavior05bb428f), main fdf6046d + APP91 9d668c2d 기반 별도 통합 후보. 전체Flutter2898 PASS/9 SKIP, 급식ON·알림·탈퇴123 PASS, SQL170/복구7/실제로컬HTTP19/배포guard8 PASS. main에 제품 반영 안 됨. 운영 신규SQL/Storage/Edge 배포0.
+
+다음 버전 **1.0.10(92) 제안, 미확정**. APP91 Android/iOS1.0.9(91) RELEASED는 기존 Owner 확인 근거로 보존한다. 이번 Apple 공개 lookup(id6820826957, KR)은 1.0.8(90)/2026-12-09T04:13:04Z를 반환하여 Owner 출시 기록과 공개조회 시차가 남음; 공개 응답으로 운영 상태를 되돌리지 않는다. Play/ASC 관리 콘솔의 최신 업로드 build는 NOT_TESTED. 고유 build 확인 전92 확정/업로드 금지.
+
+범위: 무료 급식 자랑(즉시공개·댓글/좋아요·신고/차단·관리자 사후관리·in-app알림), 기존APP91 성적/오답/배지/논술/인증/삭제 보존. 미완성 내신 LAB 활성화 없음; 별도 작업 보존, 준비가 늦어도 급식 출시를 지연하지 않음. OS push/AI 이미지검사 등 후속 제외. `MEAL_COMMUNITY_ENABLED=true`는 hosted QA 완료 후 최종 서명 빌드에만 확정하고 기존 production 설정/필수ON 항목 유지. 합성 검수 엔트리/자료는 실제 app main에서 사용하지 않는다.
+
+Android/iOS 각각 IMPLEMENTED·격리TESTED. **새 정식 signed build는 미생성**(최종 main 통합/출시범위/버전 승인 전), AAB/IPA/Archive 경로·크기·SHA 없음. 이전 debug/simulator 빌드를 APP92 정식 산출물로 재명명하지 않음. UPLOADED/SUBMITTED/APPROVED/RELEASED 모두 미진행. APP91 산출물·운영 보존. 실제 Auth/Storage/카메라/HEIC/운영자 문의·신고 대응·탈퇴/cleanup/기능OFF 복구는 승인 후 hosted/기기 검증 대상.
+
+예정 업데이트 설명(양OS): “급식 자랑이 추가됐어요. 우리 학교와 전국의 급식 사진을 나누고, 댓글과 좋아요로 소통해 보세요. 신고와 차단 기능으로 편하게 이용할 수 있어요.”
+
+통합 후보 source [`5957b94a`](https://github.com/LC3808/legendstudy-app/commit/5957b94aa5f9cd10376c46077b6eae0e9d940847) push 완료, main 반영 APPROVAL_PENDING. 운영 패키지/ZIP 해시는 위 연결된 feature 문서에 고정 기록. 정식 signed build·스토어 제출은 아직 진행하지 않았다.

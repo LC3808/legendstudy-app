@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** [공식 데이터·운영준비](internal-lab-phase0-20261212.md#official-public-data--2026-12-12). 2028모집1070·공개지표9435, 입결화면·5과목한글PDF·기본OFF설치패키지 구현. Flutter3091/11SKIP·SQL62·AnalyzePASS. 실제Auth/Storage·원문대조/전체환산·유료AI·운영배포미완. APP91·UI·기존HOLD보존.
 
-**급식 PARTIAL:** [최종UI·출시준비](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). Flutter123+OFF4·양OS/Web BUILT·17렌더, SQL154/복구7보존. 수동승인 유지·OS푸시후속. 운영적용/실계정·기기/UGC운영 잔여. 내신병행.
+**급식 PARTIAL:** [즉시공개·P0/P2·출시패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 사전승인폐기·관리자사후처리. SQL170/복구7/HTTP19/guard8 PASS. 통합Flutter2898/9SKIP·ON123 PASS; main/운영·기기 승인대기. APP91·내신보존.
 
 ## 2026-12-12 오답노트
 

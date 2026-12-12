@@ -642,9 +642,9 @@ Owner는 bbb5d3d4/SQL113/Flutter65를 보존하고 실제 화면·급식 알림�
 
 1. Owner 승인 후 LegendStudy 전용 project `stlhijzpjfgwwdgunlsd` 확인, 현재 DB/Storage·worker 소스와 기존 grant/constraint 백업 → `precheck.sql`. 기존 meal_posts/user_blocks는 NULL, 필요한 account/admin/school 함수·profiles 필드가 존재해야 한다. 운영 알림 consumer 두 함수·allowlist 두 제약 hash는 notifications.sql 기대값과 일치해야 한다. secret/사용자행을 Wiki로 반입하지 않는다.
 2. `apply.sql` → `notifications.sql`. private bucket·RLS/RPC·알림 확장 설치이며 `enabled=false`, `notifications_enabled=false`. `notifications_consumers*.sql`은 비교용 원본/후보이고 별도 실행하지 않는다. 테스트 fixture/test 파일은 운영 실행 금지.
-3. meal-media Edge와 **아래 v39 기반 별도 worker 패키지** 배포. cleanup token은 서버 환경과 Vault `meal_media_cleanup_token`에 동일한 강한 값으로 Owner가 설정하고 소스/채팅에 남기지 않는다. `cleanup_schedule.sql`로15분 job 설치. 기존 삭제worker/알림 ACK cron·설정·secret은 그대로 유지한다. **급식 worktree의 account-deletion-worker 전체 디렉터리를 직접 배포하면 안 된다.**
+3. `deployment_guard.sql`을 통과한 뒤 `deploy_functions.py --owner-approved-deploy`로 meal-media Edge와 **아래 v39 기반 별도 worker 패키지** 배포. cleanup token은 서버 환경과 Vault `meal_media_cleanup_token`에 동일한 강한 값으로 Owner가 설정하고 소스/채팅에 남기지 않는다. `cleanup_schedule.sql`로15분 job 설치. 기존 삭제worker/알림 ACK cron·설정·secret은 그대로 유지한다. **급식 worktree의 account-deletion-worker 전체 디렉터리를 직접 배포하면 안 된다.**
 4. `postcheck.sql`: RLS true/client direct grant false, bucket public=false, 두 gate false, narrow RPC grant/auth 검증, notification private SELECT=false·settings EXECUTE=true 확인. consumer 후보 hash는 list `e250a210c9f9802e28d9c2c1817d10da`, count `b3fb289df8b1802b3d0d6055ab5b3870`. 관리자 역할은 기존 admin_operator 계약 사용, 신규 임의 권한 부여 없음.
-5. Owner의 통제된 실계정 QA 창에서만 `activate.sql`로 두 gate ON. 공개 앱 flag는 아직OFF로 두고 전용 검수빌드에서 A/B/admin의 사진작성→공개승인→댓글/좋아요→알림/차단→신고처리→삭제/탈퇴 정리 및 cleanup 성공을 확인한다. 실패 즉시 `disable.sql`. 과거 글/활동 알림 소급생성 없음. 학교 알림은 opt-in 계정만 확인한다.
+5. Owner의 통제된 실계정 QA 창에서만 `activate.sql`로 두 gate ON. 공개 앱 flag는 아직OFF로 두고 전용 검수빌드에서 A/B/admin의 사진작성→즉시공개→댓글/좋아요→알림/차단→신고처리→삭제/탈퇴 정리 및 cleanup 성공을 확인한다. 실패 즉시 `disable.sql`. 과거 글/활동 알림 소급생성 없음. 학교 알림은 opt-in 계정만 확인한다.
 6. 실기기/UGC운영·개인정보/Store 표기 검수 후 출시 통합 source/version 지정, `MEAL_COMMUNITY_ENABLED=true`로 서명빌드. APP91과 별도 승인/업로드/제출/승인/출시 결과를 기존 release 문서에 확인 기록한다. 컴파일 성공을 출시로 전이하지 않는다.
 
 **즉시 중지:** `disable.sql`로 서버 조회·작성/사진 접근과 급식 알림을 중지(관리자 처리·삭제 cleanup은 유지). 다음 앱 빌드에서 flagOFF. UGC/동의/차단/설정/읽음/queue는 보존. 알림만 중지하려면 `update meal_private.policy set notifications_enabled=false;`이며 재활성은 승인 후 true. 휴대폰 push나 기존 다른 서비스 알림을 끄지 않는다.
@@ -666,8 +666,7 @@ verify_jwt = false
 supabase functions download account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_RUN/before"
 python3 "$MEAL_REPO/supabase/candidates/meal_community_20261212/prepare_worker.py" prepare "$MEAL_RUN/before/supabase/functions/account-deletion-worker" --output "$MEAL_RUN/candidate"
 # Owner 운영 승인·SQL/bucket 설치 후에만 실행:
-supabase functions deploy meal-media --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_REPO"
-supabase functions deploy account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_RUN/candidate"
+python3 "$MEAL_REPO/supabase/candidates/meal_community_20261212/deploy_functions.py" --worker-project "$MEAL_RUN/candidate" --owner-approved-deploy
 # 배포 후 별도 after 디렉터리로 다시 download, after 해시 검증 및 실제 QA:
 mkdir -p "$MEAL_RUN/after/supabase"
 cp "$MEAL_RUN/candidate/supabase/config.toml" "$MEAL_RUN/after/supabase/config.toml"
@@ -726,3 +725,68 @@ Owner 실행 순서: `precheck.sql` → `apply.sql` → `notifications.sql` → 
 최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.
 
 최종 제품 source: [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25). 공식 main은 Wiki/검수이미지 선택 게시이며 제품 merge/운영 배포 없음.
+
+### Immediate publication and post-publication management — 20261212
+
+Owner 통합 실행 지시서(2026-12-12)는 기존 사전 승인 결정을 대체한다. 업로드 완료·서버 검증·원자적 등록 후 정상 글과 수정은 즉시 공개한다. 내부 pending은 미완료 상태이며 관리자 승인 대기 UX가 아니다. hidden은 작성자 수정으로 해제되지 않고 관리자 복구만 허용한다. 학교 알림은 최초 등록 시 한 번만 발생하며 수정/복구는 재발송하지 않는다. 기존 신고·차단·필터·동의·탈퇴·권한·감사 기록을 보존한다. 관리자 역할은 게시글 조회/검색/학교 필터/숨김/복구/삭제 및 신고 사후 처리이다.
+
+공통 원칙: 상식적이고 단순·직관·정확·가독성 높은 사용자 경험. Backend는 정교하게, Frontend는 단순하게, 운영은 효율적으로. 검증된 구현 재사용, 수동 업무 최소화, 과잉 설계와 중복 전체 리뷰 금지. 내신/수능/논술 LAB와 향후 개발에도 동일 적용한다.
+
+변경 전 preservation 검토: (1) 작성/수정 시각과 운영자 조치 audit를 구분한다. (2) 기존 학교/닉네임 snapshot과 계정 주체를 보존한다. (3) 본문 수정은 기존 UGC 정정 계약이고 학습 이력에 해당하지 않으며 hidden을 유지한다; 기존에 수집하지 않은 본문 이력은 새로 수집하지 않는다. (4) canonical auth user ID 유지, 전학으로 과거 글의 주체/학교 snapshot을 덮어쓰지 않는다. (5) 커뮤니티 UGC이며 학습/진로 판단/입시 결과로 해석하지 않는다. (6) 기존 동의·최소수집·관리자 권한·탈퇴 삭제 계약 유지; 새 개인정보 수집 없음. (7) 좋아요/댓글 집계는 원본 활동에서 파생하며 학업 사실로 저장하지 않는다.
+
+구현/검증 진행 중. production/main integration/store는 Owner 승인 전 적용하지 않는다. 기존 58008f25 및 b5a1ebff 검증은 역사적 결과이며 변경 후 검증과 구분한다.
+
+#### Independent review disposition
+
+Completed Claude review source `b5a1ebff` ([review record](https://github.com/LC3808/legendstudy-app/blob/b5a1ebff/wiki/roadmap-monetization-and-in-app-learning.md#independent-pre-release-review--20261212)): historical SQL161, Flutter2898 PASS/9 SKIP, meal63, analyze clean; P0 1/P1 0/P2 1/P3 5, PASS WITH FIXES. No new independent full review. The prior manual-approval recommendation is superseded by the Owner policy above.
+
+- P0 fixed: visible always boolean; defensive guards and completed-photo predicate; guest hidden/pending/unready detail/comments/image denied; actual local HTTP handler never fetches Storage bytes on denial. Admin explicit moderation preserves existing access.
+- P2 fixed: `deployment_guard.sql` raises on absent core/notifications/private bucket/restrictive policy/RLS or active gates. `deploy_functions.py` verifies package and v39-preserving worker files, executes that DB guard, and only then runs deployments. No runtime worker replacement from stale repository sources.
+- P3 #1 PNG size/no-store repeat costs: deferred, retain privacy and proportional limits. #2 popular-sort correlated count cost: deferred, retain latest/popular behavior. #3 missing/nonboolean like values now rejected (also comment-like/block). #4 historic blocked-user likes remain in aggregate counts: existing semantics retained; blocked actors still cannot access/write. #5 date-scoped school reapproval notification: eliminated by first-registration-only trigger and post-scoped dedupe key; restore/edit do not dispatch.
+
+2026-12-12 UGC requirement recheck: [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content) requires objectionable-content filtering, reporting/timely response, blocking and published contact; [Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) requires acceptance before upload, prohibited-content terms and effective ongoing reporting/blocking/moderation. Neither requires universal manual preapproval or a specific AI image service. Existing server text filter/terms-before-upload, report/block, admin hide/delete/restrict/audit and in-app operator inquiry remain. Images are not AI safety-scanned; prohibited photos require effective operational handling. Store acceptance and hosted operator/report end-to-end remain unverified until release QA.
+
+#### Immediate-publication validation and executable rollout
+
+Changed SQL: core78 + block48 + notification44 = **170 PASS**. Rollout7 PASS. Guest/real-local-HTTP19 PASS (synthetic Auth/Storage gateway backed by real local PostgreSQL; not hosted evidence). Deployment guard8 PASS, including no deploy subprocess after guard failure. Flutter focused53 PASS; final affected UI12 PASS with rendered synthetic banner; direct Dart analyze2files and Deno Edge typecheck PASS. Flutter analyze wrapper hit existing Unicode-path FormatException; direct Dart analyzer passed. Existing baseline tests remain historical evidence, not automatically recertified.
+
+Actual Flutter screenshots: [post management](assets/meal-community-20261212/08-admin.png), [report handling](assets/meal-community-20261212/15-admin-reports.png). Synthetic fixture artwork/data is explicitly labelled. Prior unchanged feed/compose/detail screenshots remain in the same directory. No synthetic fixtures are referenced by the production entrypoint.
+
+Executable package (run from selected product/integration checkout; SQL editor may execute the identical complete files):
+
+```sh
+MEAL_PACKAGE=supabase/candidates/meal_community_20261212
+python3 "$MEAL_PACKAGE/verify_package.py"
+# Read-only preflight; STOP on unexpected schema/consumer hashes.
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/precheck.sql"
+# ONLY after Owner approval of the exact manifest:
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/apply.sql"
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/notifications.sql"
+# Prepare fresh v39 source with the existing download/prepare commands above.
+python3 "$MEAL_PACKAGE/deploy_functions.py" --worker-project "$MEAL_RUN/candidate" --owner-approved-deploy
+# Owner configures matching Edge MEAL_CLEANUP_TOKEN and Vault meal_media_cleanup_token securely.
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/cleanup_schedule.sql"
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/postcheck.sql"
+# Only approved dedicated-account QA window; public app remains OFF until QA succeeds.
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/activate.sql"
+# On failure: preserve all UGC and restore service safety.
+supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/disable.sql"
+```
+
+The activation and failure-disable lines are separate decision steps, not an unattended batch. Verify current worker download again after deploy using `prepare_worker.py after`. Unused-only removal remains notifications_rollback → rollback; live-data removal is refused. `package-manifest.json` identifies all31 deployment/test/source/config files by SHA256 and length; `verify_package.py` stops drift before deployment. Source hashes do not certify a production installation.
+
+Hosted QA pending after approval: dedicated A/B/admin real Auth/JWT; guest/private Storage HTTP; normal upload/immediate create/edit, interrupted upload/retry/HEIC and camera on both OS; comments/likes; post search/hide/author-edit/restore/delete/report/restriction; bilateral block and inbox preferences/self suppression; account deletion/v39 ACK/objects cleanup; OFF/recovery and APP91 smoke. Device/hosted results remain NOT_TESTED. Operating report response and contact delivery must be confirmed in the same window. OS push, replies/follow/DM, separate ranking/badges, AI image scanning and large-scale storage optimization are deferred, not this release's blockers.
+
+#### Latest-main integration candidate — 20261212
+
+Product source [`23de56ca1a744b27773d67f7ea73c18fe935283d`](https://github.com/LC3808/legendstudy-app/commit/23de56ca1a744b27773d67f7ea73c18fe935283d); behavior fix `05bb428f`, latest commit adds config to manifest only. Official main baseline `fdf6046d9205e2b122a4add6ebe17ed39a3a2d7a` still has APP88 product ancestry while APP91 released source is `9d668c2d`. Integration worktree/branch `codex/meal-release-integration-20261212` applies APP91 runtime/test/operation source changes and the meal diff with three-way patches; no blind review-branch merge or old Wiki overwrite. Runtime paths lib/test/assets/iOS/Android/pubspec match product source byte-for-byte. Latest main English standalone recovery/signup deployment receipts/release checkers preserved byte-for-byte. Main Wiki and independent 내신 LAB checkout preserved. One existing grade-policy JSON fixture was restored from APP91 for regression; unrelated data dumps and old task Wikis excluded. Historical SQL fixtures/scripts included for APP91 regression are not new deployment instructions.
+
+Integration **Flutter2898 PASS/9 SKIP**, meal ON + inbox/deletion **123 PASS**. Existing skips remain skipped, not claimed tested. Pinned Dart analyzer changed2files PASS and Edge Deno typecheck PASS; earlier Flutter wrapper Unicode parsing failure is tooling-only, not masked as a pass. Candidate product main integration is **APPROVAL_PENDING**, not merged or deployed.
+
+Deployment manifest31files SHA256: `591a080c45ede824b51674c2f2d5c49d8c8460f5b531a1fa7cdf683f64afa291`. `verify_package.py` PASS. Prepared actual-v39 worker at `/private/tmp/meal-worker-immediate-candidate`: before/after11 SHA matches, only storage.ts changed, no deployment. The production metadata recheck still shows meal tables/settings/bucket absent; notification consumer and constraint hashes match expected preimage. This is metadata-only PASS_SCOPED.
+
+Next Owner gates: approve exact integration candidate for main and this manifest for DB/Edge installation plus controlled QA; Owner/default SQL executor remains in control. After hosted QA, confirm Store latest uploaded build and final scope, then generate signed AAB/IPA/Archive. New production apply, main product merge and Store submit/release have not occurred.
+
+Final integration source: [`5957b94aa5f9cd10376c46077b6eae0e9d940847`](https://github.com/LC3808/legendstudy-app/commit/5957b94aa5f9cd10376c46077b6eae0e9d940847), pushed on `codex/meal-release-integration-20261212`. **Not merged to main.** Deployment ZIP: `/Users/woojinchang/.codex/worktrees/meal-release-integration/레전드스터디 앱/build/meal-release/LegendStudy_meal_23de56ca.zip`, 70,856 bytes, SHA256 `9e204d0931955d5b1c7cb9aa621f333a1e1f49edd4655457935e8e91eb00f575`. ZIP CRC and31 source hashes/11 prepared-worker hashes PASS. Contains `prepared-worker/` for the guarded deployment wrapper. No credentials included. SQL default executor is Owner; package availability is not execution approval.
+
+Reviewable [draft PR #12](https://github.com/LC3808/legendstudy-app/pull/12) opened; no reviewer requested, no merge/deployment executed. Owner approval applies to this concrete integration candidate and the separately hashed deployment package.

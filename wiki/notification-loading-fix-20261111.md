@@ -963,3 +963,7 @@ sink /notification v29 HTTP20011건, Worker dispatch v39 관측1433건모두200�
 ### 2026-12-12 급식 알림센터 확장 후보
 
 [급식 출시 준비](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). 운영 user_notifications/consumer hash를 read-only 확인하고 기존 inbox/list/unread를 확장하는 미적용 후보를 작성했다. meal_comment/meal_like/meal_school + meal_post typed UUID 경로, private master/comments/likes/school 설정(학교 defaultOFF), 양방향 차단/본인활동/원본삭제/계정/설정 판정을 생성 및 list/unread 전 적용. 좋아요 하루대상1묶음, 재좋아요로 읽음 초기화 없음. 기존 타 알림·badge·tokenACK·알림sink/cron 변경0. 휴대폰 push 구현 아님. SQL41·Flutter 관련120/flagOFF4 PASS, 로컬 DB→공통 알림센터→상세→읽음 실제 확인. 운영 NOT_TESTED/DEPLOYMENT_PENDING. v39 삭제worker는 runtime11해시 재확인, 후보는 storage.ts만 교체·나머지10파일 byte 동일. 준비 및 복구 절차는 연결 문서 참조.
+
+### 2026-12-12 급식 최초 등록 알림·배포 선행조건
+
+[즉시 공개 변경](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212): 학교 알림은 완료 업로드 후 최초 등록에 연결, 게시글 ID로 중복 방지(날짜 독립), 수정/숨김 해제는 재발송 없음. 댓글/일별 좋아요 묶음·읽음·설정·학교 opt-in·본인/양방향 차단·삭제 계약 유지, SQL44 PASS. 실행형 DB/Storage guard가 core+notifications 설치와 private bucket을 확인하기 전 worker 배포를 차단한다. v39 runtime11 hash 검증·storage 외10파일 보존, 운영 변경0.

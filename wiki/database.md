@@ -719,3 +719,7 @@ validation limits and post-review Owner verification/rollback are canonical in
 ### 2026-12-12 급식 알림·운영 제어 후보
 
 [검증/적용/복구](roadmap-monetization-and-in-app-learning.md#owner-운영-적용중지복구). 기존 미적용 meal candidate에 server enabled=false와 notifications_enabled=false 추가. canonical user_notifications allowlist3종·meal_post 확장, private notification_settings/events(RLS/직접grant없음·auth/UGC FK cascade), authenticated owner-only settingsRPC, 좁은 inbox 소비자2개에 노출 필터 추가. 기존 함수/제약 hash 불일치 시 설치중지. 생존 UGC/알림설정/동의·차단·감사 기록이 있으면 제거금지, disable은 보존형. SQL154 + rollout7 PASS(localhost synthetic), 운영 적용0. account/admin/profile/school 구조·학생학업이력·APP91 DB 변경0.
+
+### 2026-12-12 급식 즉시 공개·비로그인 권한 수정
+
+[Owner 최신 정책/보존 검토/실행 패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 완료 사진 결합 후 동일 트랜잭션 내 published; 정상 수정 공개 유지, hidden 작성자 수정 유지·admin restore만 복원. visible NULL은 false, 공개 상태라도 사진 미완료면 공개 조회/이미지 거부. 내부 pending은 업로드/작성 상태로 유지하며 사전승인 폐기. SQL170/로컬HTTP19/guard8/복구7 PASS. read-only 운영 재확인: meal_posts/user_blocks/settings/bucket 미설치, account/admin 및 notification consumer/constraint 기대hash 일치. 운영 적용0, hosted Auth/Storage NOT_TESTED.
