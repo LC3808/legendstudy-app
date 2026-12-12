@@ -1,2 +1,5 @@
 # Synthetic PDF xref whitespace is part of the binary fixture.
 test/fixtures/transcript_ocr/digital-synthetic-table.pdf binary
+
+# Generated review PDFs preserve their xref byte offsets and trailing spaces.
+wiki/assets/internal-lab-followup/*.pdf binary
