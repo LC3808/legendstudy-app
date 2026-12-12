@@ -365,3 +365,5 @@ Android debug QA: `ORG_GRADLE_PROJECT_internalLabPreview=true flutter build apk 
 APP90 전달 AAB·IPA SHA256는 Phase0 기록과 동일함을 종료 전 재확인했다. 기존 worktree890a clean 유지. 새 제품은 전용 branch, 공식 main 게시 범위는 Wiki만이다. DB쓰기/배포/기출공개/포인트/구독/유료AI0. 원본 제공 요청은 미응답이며 셀티 자료는 요청하지 않았다.
 
 구현 소스: [`8e19da86`](https://github.com/LC3808/legendstudy-app/commit/8e19da86). 이후 문서 커밋은 APK 제품 코드 변경이 아니다.
+
+공식 게시 검증: main `00a0c74a` Wiki12파일만 push 후 공식 main checkout의 `python3 tool/check_wiki_handoff.py --official` 전체 PASS(11,997 bytes/4,391 links). 제품 소스8e19da86 미병합, 구현 브랜치37e40962 push 확인. 이 검사 근거 추가도 문서만 변경한다.
