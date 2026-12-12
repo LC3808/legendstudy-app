@@ -33,8 +33,8 @@
       "bytes": 2573
     },
     "supabase/candidates/meal_community_20261212/notifications.sql": {
-      "sha256": "0c87d71c35cc14d6803ad2b5bfb7afcc763f264a982531b20e2726a044bee0f4",
-      "bytes": 13509
+      "sha256": "14d6c29b1a213f5aab10937391ed8ed7cc610491223204ebf8bb3d0ef739bd2a",
+      "bytes": 13938
     },
     "supabase/candidates/meal_community_20261212/notifications_consumers.sql": {
       "sha256": "997ab7e9cdc984a46c652d019302ef822dff58513edba80648821fbdf020b562",
@@ -81,8 +81,8 @@
       "bytes": 12619
     },
     "supabase/candidates/meal_community_20261212/test_notifications.py": {
-      "sha256": "dc26270d64d4f847a3ad9a3ff5cd0305d32c2a613f391c1094c7f027269f1294",
-      "bytes": 9219
+      "sha256": "6f091c17a258fdf5becec644ddee9c4fc9d9d941372f03457cbcc0e260d3431d",
+      "bytes": 10097
     },
     "supabase/candidates/meal_community_20261212/test_rollout.py": {
       "sha256": "8c853d61116d8cf86f1109cd8f5f1149484cd8fab04845ffcb8d2284a7a7c815",

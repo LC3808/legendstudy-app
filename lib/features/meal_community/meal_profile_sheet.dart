@@ -12,19 +12,26 @@ import '../school/school_providers.dart';
 
 Future<bool> showMealProfileSetup(
   BuildContext context,
-  UserProfile? profile,
-) async =>
+  UserProfile? profile, {
+  bool requireNickname = true,
+}) async =>
     await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (_) => MealProfileSheet(profile: profile),
+      builder: (_) =>
+          MealProfileSheet(profile: profile, requireNickname: requireNickname),
     ) ==
     true;
 
 class MealProfileSheet extends ConsumerStatefulWidget {
-  const MealProfileSheet({required this.profile, super.key});
+  const MealProfileSheet({
+    required this.profile,
+    this.requireNickname = true,
+    super.key,
+  });
+  final bool requireNickname;
   final UserProfile? profile;
   @override
   ConsumerState<MealProfileSheet> createState() => _MealProfileSheetState();
@@ -32,7 +39,9 @@ class MealProfileSheet extends ConsumerStatefulWidget {
 
 class _MealProfileSheetState extends ConsumerState<MealProfileSheet> {
   final name = TextEditingController();
-  late final needsName = widget.profile?.displayName?.trim().isNotEmpty != true;
+  late final needsName =
+      widget.requireNickname &&
+      widget.profile?.displayName?.trim().isNotEmpty != true;
   late final needsSchool =
       widget.profile?.neisOfficeCode?.isNotEmpty != true ||
       widget.profile?.neisSchoolCode?.isNotEmpty != true;

@@ -99,7 +99,7 @@ class _HomeMealCardState extends ConsumerState<HomeMealCard>
       _boundaryTimer = null;
     }
     Widget body;
-    String title = '우리 학교 · 오늘 급식';
+    String title = '우리 학교 오늘 급식';
     if (school.isLoading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (school.hasError) {
@@ -146,6 +146,18 @@ class _HomeMealCardState extends ConsumerState<HomeMealCard>
     }
     if (school.value != null && !school.isLoading && !school.hasError) {
       return LsCard(child: body);
+    }
+    if (mealCommunityEnabled && !school.isLoading && !school.hasError) {
+      return LsCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _MealCommunityHeader(title: title),
+            const SizedBox(height: 12),
+            body,
+          ],
+        ),
+      );
     }
     return DailyUtilityCard(
       icon: Icons.restaurant_outlined,
@@ -257,62 +269,41 @@ class _MealSummaryState extends State<MealSummary> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.restaurant_outlined,
-              size: 20,
-              color: AppTokens.success,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(label, style: Theme.of(context).textTheme.titleMedium),
-                  if (mealCommunityEnabled)
-                    FilledButton.tonalIcon(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppTokens.primary,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size(0, 44),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
-                        ),
-                      ),
-                      onPressed: () => context.push('/meals/community'),
-                      icon: const Icon(Icons.photo_camera_outlined, size: 20),
-                      label: const Text('급식 자랑'),
-                    ),
-                ],
+        if (mealCommunityEnabled)
+          _MealCommunityHeader(
+            title: '우리 학교 $label',
+            schoolName: widget.schoolName,
+          )
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.restaurant_outlined,
+                size: 20,
+                color: AppTokens.success,
               ),
-            ),
-            if (widget.schoolName != null && !mealCommunityEnabled) ...[
-              const SizedBox(width: 12),
-              Flexible(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    widget.schoolName!,
-                    textAlign: TextAlign.right,
-                    style: AppTokens.secondary,
-                  ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
+              if (widget.schoolName != null) ...[
+                const SizedBox(width: 12),
+                Flexible(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      widget.schoolName!,
+                      textAlign: TextAlign.right,
+                      style: AppTokens.secondary,
+                    ),
+                  ),
+                ),
+              ],
             ],
-          ],
-        ),
-        if (widget.schoolName != null && mealCommunityEnabled)
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () => context.push('/my/school'),
-              child: Text(widget.schoolName!, style: AppTokens.secondary),
-            ),
           ),
         const SizedBox(height: 8),
         Row(
@@ -404,4 +395,34 @@ String mealDateLabel(String date) =>
 String mealChipLabel(String date) {
   final day = DateTime.parse(date);
   return '${mealDateLabel(date)}(${const ['월', '화', '수', '목', '금', '토', '일'][day.weekday - 1]})';
+}
+
+class _MealCommunityHeader extends StatelessWidget {
+  const _MealCommunityHeader({required this.title, this.schoolName});
+  final String title;
+  final String? schoolName;
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 12,
+    runSpacing: 8,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      Text(title, style: Theme.of(context).textTheme.titleMedium),
+      FilledButton.tonalIcon(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppTokens.primary,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        ),
+        onPressed: () => context.push('/meals/community'),
+        icon: const Icon(Icons.photo_camera_outlined, size: 20),
+        label: const Text('급식 자랑'),
+      ),
+      TextButton(
+        onPressed: () => context.push('/my/school'),
+        child: Text(schoolName ?? '학교 설정', style: AppTokens.secondary),
+      ),
+    ],
+  );
 }

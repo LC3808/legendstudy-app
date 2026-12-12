@@ -158,5 +158,32 @@
       "profile-390-keyboard.png": "cfeaaefd62891571f2d6b513333cd32877df9f79e76d750d1a95186edc58d736",
       "profile-390-combined.png": "a0cce308b90af79d73f2c37d9083a358d85152d187cf00c0db6695c0d9cd1c07"
     }
+  },
+  "school_welcome_20261212": {
+    "flutter_pass": 80,
+    "sql_pass": 181,
+    "sql_counts": [
+      83,
+      48,
+      50
+    ],
+    "analyze": "7 changed Dart files PASS",
+    "hosted_auth_and_native_keyboard": "NOT_TESTED",
+    "production": "NOT_APPLIED",
+    "account_once": "Existing private meal notification settings row; atomic one-way marker, no reset, FK deletion cascade. Existing notification values preserved.",
+    "screenshots": {
+      "school-390-search.png": "7f583bae730c8e09581c83d64b41ab7e9dbafd92c4162ad952bec092d880c2d3",
+      "school-nickname-only.png": "fef3d1d6c2510608c076bdca1ee6dc04017edf512bddb17f4e0b527b882c33ff",
+      "school-390-home-set.png": "74ade1f45480970a54a8af44b96edd622b36995a715fc6e9a54a0c180bcd3ec8",
+      "school-360-home-missing.png": "d8e8d4f5c9aaae04532c04a4cc8419539544e1a43ef59a7cfc992fdaf8e30cfc",
+      "school-360-welcome.png": "c9342be3692f18408956eddccac798ae5a0b4429ef9a80a1795242b6f68a377d",
+      "school-360-search.png": "57ce51fc1144b38550e91280eee9859d434f350b9d73df4783595639f0d489dd",
+      "school-360-missing.png": "b06a33f270458ac6ff71a18cc6496d35625ee5d0abea7090ccef87dff3c98921",
+      "school-390-home-missing.png": "54a89ffbad91b5eee0a50f9f78b85a3e3f97081f8ef19181e6032f9320d26b08",
+      "school-360-home-set.png": "2eac76c325128d86a7e60903b9f298e6f40a84efad87f8059acb7c658c3d4b07",
+      "school-390-missing.png": "dff2317cbd54b3bd4f7e5b7efbe52270b452bf29915a7d57ae146c863524fa7c",
+      "school-390-welcome.png": "0083b4af8cc0c47ce4d431fb7474362d96cca300b750c618d189d423f42f39fb"
+    },
+    "flutter_feature_off_pass": 41
   }
 }

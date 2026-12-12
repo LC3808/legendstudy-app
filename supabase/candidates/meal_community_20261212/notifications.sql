@@ -7,7 +7,7 @@ do $$begin
  if (select md5(pg_get_functiondef('public.user_notifications_list(integer,integer,boolean)'::regprocedure)))<>'2c29a2a9487cbd0cd0af82010498c0ff' or (select md5(pg_get_functiondef('public.user_notifications_unread_count()'::regprocedure)))<>'8178424a41dc59cc6e34d269e2997cd3' then raise exception 'NOTIFICATION_CONSUMER_DRIFT';end if;
 end$$;
 alter table meal_private.policy add column notifications_enabled boolean not null default false;
-create table meal_private.notification_settings(user_id uuid primary key references auth.users on delete cascade,enabled boolean not null default true,comments boolean not null default true,likes boolean not null default true,school boolean not null default false,updated_at timestamptz not null default now());
+create table meal_private.notification_settings(user_id uuid primary key references auth.users on delete cascade,enabled boolean not null default true,comments boolean not null default true,likes boolean not null default true,school boolean not null default false,school_prompt_seen boolean not null default false,updated_at timestamptz not null default now());
 create table meal_private.notification_events(notification_id uuid not null references public.user_notifications on delete cascade,actor_id uuid not null references auth.users on delete cascade,post_id uuid not null references public.meal_posts on delete cascade,comment_id uuid references public.meal_comments on delete cascade,kind text not null check(kind in ('meal_comment','meal_like','meal_school')),event_key text not null,primary key(notification_id,event_key));
 create index meal_notification_actor on meal_private.notification_events(actor_id);
 create index meal_notification_post on meal_private.notification_events(post_id);
@@ -21,17 +21,21 @@ alter table public.user_notifications drop constraint user_notifications_target_
 alter table public.user_notifications add constraint user_notifications_target_type check(target_type is null or target_type in('inquiry','essay_evaluation','math_evaluation','payment_order','credit_history','essay_lab','badge','meal_post')) not valid;
 alter table public.user_notifications validate constraint user_notifications_target_type;
 create function public.meal_notification_settings(p_values jsonb default null) returns jsonb language plpgsql security definer set search_path='' as $$
-declare u uuid=auth.uid();s meal_private.notification_settings;
+declare u uuid=auth.uid();s meal_private.notification_settings;show_prompt boolean=false;
 begin
  if not account_private.allowed(u) then raise exception 'SIGN_IN_REQUIRED';end if;
  perform account_private.lock_subject(u);
  if p_values is not null then
-  if jsonb_typeof(p_values)<>'object' or exists(select 1 from jsonb_each(p_values) e where e.key not in ('enabled','comments','likes','school') or jsonb_typeof(e.value)<>'boolean') then raise exception 'INVALID_SETTINGS';end if;
+  if jsonb_typeof(p_values)<>'object' or exists(select 1 from jsonb_each(p_values) e where e.key not in ('enabled','comments','likes','school','claim_school_prompt') or jsonb_typeof(e.value)<>'boolean') then raise exception 'INVALID_SETTINGS';end if;
   insert into meal_private.notification_settings(user_id) values(u) on conflict do nothing;
+  if p_values->>'claim_school_prompt'='true' then
+   update meal_private.notification_settings set school_prompt_seen=true where user_id=u and not school_prompt_seen;
+   show_prompt=found;
+  end if;
   update meal_private.notification_settings set enabled=coalesce((p_values->>'enabled')::boolean,enabled),comments=coalesce((p_values->>'comments')::boolean,comments),likes=coalesce((p_values->>'likes')::boolean,likes),school=coalesce((p_values->>'school')::boolean,school),updated_at=now() where user_id=u;
  end if;
  select * into s from meal_private.notification_settings where user_id=u;
- return jsonb_build_object('enabled',coalesce(s.enabled,true),'comments',coalesce(s.comments,true),'likes',coalesce(s.likes,true),'school',coalesce(s.school,false));
+ return jsonb_build_object('enabled',coalesce(s.enabled,true),'comments',coalesce(s.comments,true),'likes',coalesce(s.likes,true),'school',coalesce(s.school,false)) || case when p_values->>'claim_school_prompt'='true' then jsonb_build_object('show_school_prompt',show_prompt) else '{}'::jsonb end;
 end$$;
 revoke all on function public.meal_notification_settings(jsonb) from public,anon,authenticated,service_role;
 grant execute on function public.meal_notification_settings(jsonb) to authenticated;

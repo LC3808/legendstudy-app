@@ -111,7 +111,14 @@ void main() {
           ),
         ),
       );
-      expect(find.text('다음 급식'), findsOneWidget);
+      expect(
+        find.text(
+          const bool.fromEnvironment('MEAL_COMMUNITY_ENABLED')
+              ? '우리 학교 다음 급식'
+              : '다음 급식',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('9월 28일'), findsOneWidget);
       await t.tap(find.byKey(const Key('meal-expand')));
       await t.pump();
