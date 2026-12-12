@@ -862,3 +862,8 @@ Owner가5과목10문항/최대15호출/예상$2.72/로컬상한$5를승인했다
 변경분Flutter **88PASS**, 최종전체AnalyzePASS, 입시Python149PASS, 기존입시SQL37PASS, 무료releaseSQL62PASS, 달력20PASS, AI준비Python57PASS, 합성HTTP14PASS. 중복suite를합산하지않으며 이전전체Flutter3091/11SKIP은이번재실행값아님. 제품e782a722 WEB/Android격리QA **BUILT**,실기기/Store미실행. 새검수URL http://127.0.0.1:9082/ (로컬8770필요);APK/원문해시는통합evidence참조. WASM예비검사의flutter_tts경고및Android도구향후지원경고는잔여,JS/Android빌드는성공.
 
 남은것: 전대학·전학과확대/원문대조미완모집표/입결미해석96/정성평가·전형전체총점/정시·더넓은일정/실제AI품질/정상Auth·Storage·탈퇴·APPWEB·물리기기/운영출시. 급식/학교닉네임모달/수능콘텐츠는공식main의별도작업을보존하고이커밋에제품병합하지않았다. 보존검토7항: 발표·사실·확인시각분리;SHA/locator재현;원문정정revision보존;기존학생ID유지;관심/지원/Outcome분리;공개사실/개인권한삭제분리;그래프·매칭·D-n은재계산되는파생값. 연구학생수집0.
+
+
+## Result-first UI — 2026-12-12
+
+제품 `2d2b646d`: 공개 입결의 숫자 카드·짧은 라벨·정보 아이콘, 환산/예상 성적/입력 안내 정리. 계산·데이터·비교 검증 변경0. 변경분28/29·최종입결6(중복집계금지) 및 Analyze PASS. [실제 화면·범위](internal-lab-ui-spec.md#2026-12-12-결과-중심-문구-정리).
