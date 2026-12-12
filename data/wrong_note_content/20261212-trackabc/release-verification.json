@@ -1,0 +1,24 @@
+{
+  "product_source": "0d50ecb824fa9a787d59c0c808f5874022f57b6a",
+  "product_changes": 0,
+  "prior_full_flutter": {
+    "pass": 2876,
+    "skip": 9,
+    "rerun": false,
+    "reason": "No product changes since tested source"
+  },
+  "prior_analyze": "PASS same product source",
+  "prior_sql": 98,
+  "prior_actual_graph": 28,
+  "new_worker_isolated_tests": 53,
+  "hosted_auth_e2e": "NOT_TESTED",
+  "live_worker_erasure_e2e": "NOT_TESTED",
+  "live_study_badge_queue_with_candidate": "NOT_TESTED",
+  "feature_flag": "OFF default, not entitlement",
+  "production_writes": 0,
+  "mapping_ready": 685,
+  "mapping_residual": 80,
+  "unique_physical_questions": "NOT_VERIFIED",
+  "reviewed_key_scoped_items": 160,
+  "cross_key_merges": 0
+}

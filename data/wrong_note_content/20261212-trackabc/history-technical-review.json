@@ -1,0 +1,230 @@
+{
+  "exam": "2026년 9월 고1 한국사",
+  "key_id": "0642fe9f-003c-57b5-a322-885082812d5a",
+  "new_technical_approved": 20,
+  "total_math": 120,
+  "total_history": 40,
+  "total_approved": 160,
+  "first_pass_content_complete": 20,
+  "first_pass_sample_accuracy": 1.0,
+  "manual_coordinate_corrections": 0,
+  "cosmetic_residue": "Explanation folio/rules/whitespace remains; Q7/Q14 column continuation complete",
+  "auto_extraction_seconds": 3.171301083002618,
+  "render_seconds": 0.9381292500002019,
+  "image_count": 42,
+  "image_bytes": 3228778,
+  "visual_seconds": "NOT_MEASURED",
+  "whole_corpus_eta": "NOT_MEASURED",
+  "rights": "NOT_VERIFIED",
+  "publication_allowed": false,
+  "sources": {
+    "cc94fbcc6df2de00a474b5af3da7dffb13987c855453414ac0c55737c2b461f3": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/1학년/2026년 9월 고1_한국사 문제.pdf",
+      "sha256": "cc94fbcc6df2de00a474b5af3da7dffb13987c855453414ac0c55737c2b461f3",
+      "pages": 4,
+      "role": "question",
+      "revision_evidence": "SOURCE_HASH_MATCH"
+    },
+    "5044ef044b7edae7e93078d9d8b8c689cf03efa5eef2478a22bdec5ce4ef41d8": {
+      "path": "/Users/woojinchang/development/legendstudy-source-materials/1학년/2026년 9월 고1_한국사 정답,해설.pdf",
+      "sha256": "5044ef044b7edae7e93078d9d8b8c689cf03efa5eef2478a22bdec5ce4ef41d8",
+      "pages": 1,
+      "role": "explanation",
+      "revision_evidence": "NOT_TESTED"
+    }
+  },
+  "items": [
+    {
+      "id": "5f6f86d3-367d-56d2-9081-b15674755d20",
+      "number": 1,
+      "content_revision": "03cb21fa0dd84cf07b10ea66ddc0e6c2cd786b46697a97ddadb399bee6f371a9",
+      "answer": [
+        5
+      ],
+      "points": "2"
+    },
+    {
+      "id": "c528ca02-567c-5a0b-a606-99504baa6bd5",
+      "number": 2,
+      "content_revision": "c02d25afbc1f48ef336de638dc752c48135a0f748c7cdff9bc0a7f575480208b",
+      "answer": [
+        3
+      ],
+      "points": "3"
+    },
+    {
+      "id": "2304cb15-4f51-5729-8468-ee67efbcd59b",
+      "number": 3,
+      "content_revision": "4863caa1a6c3ae985e0ef4117c344bdc9448385cd6a4b8d91111f935c4649eac",
+      "answer": [
+        2
+      ],
+      "points": "2"
+    },
+    {
+      "id": "da25b497-72c5-55ad-a483-2960ca187bc0",
+      "number": 4,
+      "content_revision": "fe7baf7e87334b7ceb68c0e498e3479837f9b1e53f056302ae654080ea3be4f7",
+      "answer": [
+        4
+      ],
+      "points": "3"
+    },
+    {
+      "id": "689f494f-642e-55a7-a70f-99f677a81f94",
+      "number": 5,
+      "content_revision": "0cc66814353a58591d49a08bb682f51acf597afc7fc0fa41b75bb88dfdbb0f9a",
+      "answer": [
+        3
+      ],
+      "points": "2"
+    },
+    {
+      "id": "5ce3e6d4-474f-5f8a-8bfa-32f28e9cd4ed",
+      "number": 6,
+      "content_revision": "ee7cd20d22ef3b2ae69dc282c08b1f0477793f6b7a7d13b350c8718a0a9f3ccb",
+      "answer": [
+        2
+      ],
+      "points": "2"
+    },
+    {
+      "id": "7e997f36-4375-591f-a334-77b58b20d831",
+      "number": 7,
+      "content_revision": "9cf17eab159e17819a9cf5cda3b1f9d2d15541c20598a34573c79ca6773718b4",
+      "answer": [
+        3
+      ],
+      "points": "3"
+    },
+    {
+      "id": "813c9c02-cdad-5162-8ebf-22c0afd3cb51",
+      "number": 8,
+      "content_revision": "16664fecc71f38a30baa9c7907f4310b172d32fabde48e4f32e17f5bec599c87",
+      "answer": [
+        1
+      ],
+      "points": "3"
+    },
+    {
+      "id": "aabe02aa-20cd-591d-839e-bd8378355e3b",
+      "number": 9,
+      "content_revision": "6f23c300d80daf197141442e0ec83ebcb9e851917bcd5b3672356934f0488962",
+      "answer": [
+        5
+      ],
+      "points": "2"
+    },
+    {
+      "id": "a7e0dc12-18e9-530c-aa41-1539f8dce636",
+      "number": 10,
+      "content_revision": "558b0c0f9141faf21b302bea055a49ea15920830962b4eedb79f9f1724d6ed37",
+      "answer": [
+        4
+      ],
+      "points": "3"
+    },
+    {
+      "id": "eab3c777-a2eb-5d17-a4c4-8936ab968af0",
+      "number": 11,
+      "content_revision": "670cf3f6685be37f4f8ebca668bb4f69b28309902906bd315350efa95b7e7593",
+      "answer": [
+        4
+      ],
+      "points": "2"
+    },
+    {
+      "id": "80f095cf-b9e2-59e2-ab8b-8d58b3540d49",
+      "number": 12,
+      "content_revision": "ed75e9a1d9e627db1ddb549d240020f3f1d2538ff2df1706d6323d99d880a52a",
+      "answer": [
+        1
+      ],
+      "points": "3"
+    },
+    {
+      "id": "333db7b0-9779-58b7-a202-96a57d09c2e4",
+      "number": 13,
+      "content_revision": "d0e6f1a429f5296a74e690f9b562893b6bc362e01d9c65cd50016db9a37219a7",
+      "answer": [
+        1
+      ],
+      "points": "2"
+    },
+    {
+      "id": "0e571b5e-d26d-5cae-ba8a-d55598122d9c",
+      "number": 14,
+      "content_revision": "afe2a39c21756888128117aa1e67e4b88ad2027df0a2eecea7977a8fed33cc1d",
+      "answer": [
+        5
+      ],
+      "points": "3"
+    },
+    {
+      "id": "820f1865-9d4b-590e-b2de-2276bf6c8104",
+      "number": 15,
+      "content_revision": "9aebe7005e37c12522e6837ca1e1b54a1eb7b152f551d29586de28483671e064",
+      "answer": [
+        4
+      ],
+      "points": "2"
+    },
+    {
+      "id": "8dabdf79-8c2b-5ffe-a6a5-187d46208daa",
+      "number": 16,
+      "content_revision": "c20b68d1d14f71a87c25220ef8773f278b9f061375465a92b0886d0e06756703",
+      "answer": [
+        2
+      ],
+      "points": "2"
+    },
+    {
+      "id": "781d4b6c-2081-5161-85fb-3a985d3408e9",
+      "number": 17,
+      "content_revision": "83ad0eb32181e38be62cd545f5d8104b54dda613078d0d16de991000984a1fe2",
+      "answer": [
+        1
+      ],
+      "points": "3"
+    },
+    {
+      "id": "2d184fc2-981b-51af-9eeb-e575a9110cab",
+      "number": 18,
+      "content_revision": "fbb09e14278e8a4238d8c367e1a2086c05366d02cae9d79e1e5ea8d44c636807",
+      "answer": [
+        3
+      ],
+      "points": "3"
+    },
+    {
+      "id": "c42edf87-9dc6-506a-9df3-9ce9bb9d8d6e",
+      "number": 19,
+      "content_revision": "a8586c2ab1b722a347a413f650a45ff3176c6435cd722455c81da2f890acc27e",
+      "answer": [
+        4
+      ],
+      "points": "2"
+    },
+    {
+      "id": "8fdf3545-594f-52bc-99d8-0e29049d1b35",
+      "number": 20,
+      "content_revision": "c0e5de191591162aef72ef2e772731e5b8ca7e88e452e68647ee9798ddc26e1b",
+      "answer": [
+        5
+      ],
+      "points": "3"
+    }
+  ],
+  "evidence_images": {
+    "explanation-source-0.png": "8a9540f38ec0df0dc892f2fd7712d17fa7830a36514ad04a88121b0ad4f7a7ca",
+    "items-13-16.png": "83136f069b7b16f2f505114a90708d46d7d2fdb1f383c4be589c166387c5a966",
+    "items-5-8.png": "6827bae4e6518429394c0c935cf76012d6dc29eb442af4524b9a7442c1134f5a",
+    "question-source-2.png": "48fb095a2253df091fa551528c5042fe992d81ae2cbb83845d095a879fca6410",
+    "question-source-3.png": "1f2168405cca1812b02bb1e757cefcae56e161e1fedcd17915c7e28695e046e6",
+    "question-source-1.png": "720186fd45e274904a96015a1c8f121d699210a64bcae41271f5b94274271319",
+    "question-source-0.png": "74bc6b91e7cdad59bc6e5eb8f6bd7cbd22f9c31a5a8e908c22da523bb5a1cf26",
+    "items-17-20.png": "763a3fb5d47a0e293b16c859f7ac75a8aaa9e068b77a11b1e70476e683fe2406",
+    "items-9-12.png": "330aa46d2e4062de60a45cf1429d25eee3ab83bce2ed0b1426652e948c6ee658",
+    "items-1-4.png": "5897e11b4f9b812b7dc7ae49d472e79bf8d5222029aa5c6ba7edcfcd156967df"
+  }
+}

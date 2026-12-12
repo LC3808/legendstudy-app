@@ -1,0 +1,22 @@
+{
+  "items": 20,
+  "paired": 20,
+  "answer_matches": 0,
+  "point_matches": 10,
+  "region_segments": 42,
+  "shared_segment_references": 0,
+  "shared_unique_segment_candidates": 0,
+  "shared_identity_status": "COORDINATE_CACHE_REUSE_ONLY_NOT_PHYSICAL_APPROVAL",
+  "render_seconds": 0.9381292500002019,
+  "image_files": 42,
+  "image_bytes": 3228778,
+  "visual_accuracy": "NOT_TESTED",
+  "shared_accuracy": "NOT_TESTED",
+  "explanation_accuracy": "NOT_TESTED",
+  "review_seconds_per_item": "NOT_TESTED",
+  "physical_unique_questions": "NOT_VERIFIED",
+  "approved": 0,
+  "expansion": "HOLD_FOR_PILOT_REVIEW",
+  "storage_linear_estimate_bytes": null,
+  "storage_estimate_basis": "No all-subject extrapolation from one history sample"
+}
