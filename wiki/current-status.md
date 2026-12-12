@@ -4,7 +4,7 @@
 
 [APP90 디자인·실기기 이력](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증) 보존. 최신 출시는 아래 APP91 항목 참조.
 
-[내신 Phase1 PARTIAL](internal-lab-phase0-20261212.md#phase-1-transcript-tables--2026-12-12): 표OCR·교차검산·연구Import. 운영0·기기검증잔여·셀티HOLD.
+[내신 상세설계 검토대기](internal-lab-system-spec.md): 1A/B/C 명세. 추가구현·자료반입·진접고OCR HOLD, 운영0.
 
 ## 2026-12-12 오답노트
 

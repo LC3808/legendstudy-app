@@ -1,5 +1,7 @@
 # Product Scope
 
+현재 내신 LAB 우선순위(2026-12-12 Owner): [Phase1A–C 상세 명세](internal-lab-system-spec.md) 검토를 먼저 완료한다. 완료된 Phase0·격리 구현 후보는 보존하며 추가 Backend/제품 구현과 실제 데이터 구축·진접고OCR 재작업·운영 적용은 보류한다. 기존 무료 기출·과목1회 체험·논술 Credit 분리 정책은 유지한다.
+
 Current Owner clarification2026-09-30: [post-audit Product boundaries](product-architecture.md#post-audit-owner-alignment--2026-09-30) and [Essay first → post-CSAT admissions → January expansion](roadmap-academic-analytics.md#phased-and-source-gated--owner-clarification-2026-09-30) take precedence over earlier broad defer/order wording. Future Academic/Admission remains phased and source-gated, not cancelled. No new foundation implementation is authorized.
 
 **Current Owner target2026-09-29:** [2026–2027 canonical roadmap](roadmap-monetization-and-in-app-learning.md#20262027-roadmap-and-monetization--owner-decision-2026-09-29) 우선.

@@ -1,0 +1,89 @@
+{
+  "synthetic": true,
+  "rule": {
+    "dsl_version": "1",
+    "source_asset_id": "00000000-0000-4000-8000-000000000001",
+    "scheme_revision_id": "00000000-0000-4000-8000-000000000002",
+    "nodes": [
+      {
+        "id": "courses",
+        "op": "ref",
+        "args": [],
+        "params": {
+          "path": "courses"
+        },
+        "source_locator": "SYNTHETIC fixture only"
+      },
+      {
+        "id": "mean",
+        "op": "weighted_mean",
+        "args": [
+          "courses"
+        ],
+        "params": {
+          "value_field": "rank_grade",
+          "weight_field": "weight",
+          "missing": "unknown"
+        },
+        "source_locator": "synthetic weighted-rank definition"
+      },
+      {
+        "id": "score",
+        "op": "round",
+        "args": [
+          "mean"
+        ],
+        "params": {
+          "scale": 2,
+          "mode": "half_up",
+          "stage": "final"
+        },
+        "source_locator": "synthetic final rounding"
+      },
+      {
+        "id": "eligibility",
+        "op": "unknown",
+        "args": [],
+        "params": {
+          "reason": "no_official_rule",
+          "missing_fields": [
+            "eligibility_rule"
+          ]
+        },
+        "source_locator": "synthetic fixture"
+      },
+      {
+        "id": "csat",
+        "op": "unknown",
+        "args": [],
+        "params": {
+          "reason": "no_official_rule",
+          "missing_fields": [
+            "csat_rule"
+          ]
+        },
+        "source_locator": "synthetic fixture"
+      }
+    ],
+    "outputs": {
+      "score": "score",
+      "eligibility": "eligibility",
+      "csat_minimum": "csat"
+    }
+  },
+  "input": [
+    {
+      "rank_grade": 2,
+      "weight": "3"
+    },
+    {
+      "rank_grade": 1,
+      "weight": "4"
+    },
+    {
+      "rank_grade": 3,
+      "weight": "3"
+    }
+  ],
+  "expected_score": "1.90"
+}

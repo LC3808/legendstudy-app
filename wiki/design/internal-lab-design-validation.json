@@ -1,0 +1,23 @@
+{
+  "verified_on": "2026-12-12",
+  "scope": "static design validation only; no SQL executed, no runtime API invocation",
+  "tables": 50,
+  "columns": 476,
+  "sql_statements_parsed": 314,
+  "foreign_key_targets_checked": 105,
+  "rls_enabled_and_forced": 50,
+  "openapi_operations": 42,
+  "schemas": 116,
+  "synthetic_schema_cases_passed": 11,
+  "tools": {
+    "pglast": "8.9",
+    "jsonschema": "4.26.0",
+    "openapi-spec-validator": "0.9.0"
+  },
+  "production_mutations": 0,
+  "student_records_read": 0,
+  "runtime_acceptance": "NOT_TESTED",
+  "owner_review": "PENDING",
+  "rule_static_cases_passed": 5,
+  "rule_runtime_engine": "NOT_EXECUTED; schema/graph and independent arithmetic only"
+}
