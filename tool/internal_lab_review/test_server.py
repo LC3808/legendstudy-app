@@ -41,6 +41,37 @@ class ReviewServerTest(unittest.TestCase):
         status,rows=self.call('internal_grade_list');self.assertEqual(rows[0]['values']['rank_grade'],3)
         self.assertEqual(self.call('internal_grade_remove',dict(p_id=params['p_id'],p_expected=2,p_request=str(uuid.uuid4()))),(200,None))
         self.assertEqual(self.call('internal_grade_list'),(200,[]))
+    def test_batch_atomic_flow(self):
+        c=dict(entry_year=2025,academic_year=2026,grade=2,semester=1,school_office='SYNTHETIC',school_code='SYNTHETIC-01',curriculum='2022')
+        v=dict(subject_name='합성 일괄',subject_group='수학',scheme='rank5',credits=3,rank_grade=2)
+        items=[dict(id=str(uuid.uuid4()),expected_revision=0,context=c,values=v) for _ in range(2)]
+        request=dict(p_request=str(uuid.uuid4()),p_items=items)
+        status,rows=self.call('internal_grade_save_batch',request)
+        self.assertEqual(status,200);self.assertEqual(len(rows),2)
+        self.assertEqual(self.call('internal_grade_save_batch',request),(200,rows))
+        bad=dict(p_request=str(uuid.uuid4()),p_items=[dict(items[0],expected_revision=1),items[1]])
+        self.assertEqual(self.call('internal_grade_save_batch',bad)[0],409)
+        current=self.call('internal_grade_list')[1]
+        self.assertTrue(all(next(r for r in current if r['id']==x['id'])['revision']==1 for x in items))
+        for row in rows:
+            self.assertEqual(self.call('internal_grade_remove',dict(p_id=row['id'],p_expected=1,p_request=str(uuid.uuid4()))),(200,None))
+        self.assertEqual(self.call('internal_grade_save_batch',request)[1]['error'],'RECORD_DELETED')
+    def test_draft_roundtrip_privacy_and_CAS(self):
+        before=self.call('internal_grade_draft_get')[1]
+        payload=dict(version=1,context={},rows=[dict(id=str(uuid.uuid4()),expected_revision=0,values={'subject_name':'합성 초안'})])
+        params=dict(p_request=str(uuid.uuid4()),p_expected=before['revision'],p_payload=payload)
+        status,saved=self.call('internal_grade_draft_save',params)
+        self.assertEqual(status,200);self.assertEqual(saved['payload'],payload)
+        self.assertEqual(self.call('internal_grade_draft_save',params),(200,saved))
+        self.assertEqual(self.call('internal_grade_draft_get'),(200,saved))
+        self.assertEqual(self.call('internal_grade_draft_save',dict(params,p_request=str(uuid.uuid4())))[0],409)
+        private=dict(payload,photo='synthetic-base64')
+        self.assertEqual(self.call('internal_grade_draft_save',dict(p_request=str(uuid.uuid4()),p_expected=saved['revision'],p_payload=private))[1]['error'],'DRAFT_PAYLOAD')
+        status,deleted=self.call('internal_grade_draft_remove',dict(p_request=str(uuid.uuid4()),p_expected=saved['revision']))
+        self.assertEqual(status,200);self.assertIsNone(deleted['payload'])
+        self.assertEqual(self.call('internal_grade_draft_save',params)[1]['error'],'RECORD_DELETED')
+    def test_batch_wrong_transport_type(self):
+        self.assertEqual(self.call('internal_grade_save_batch',dict(p_request=str(uuid.uuid4()),p_items={}))[0],400)
     def test_review_token_required(self): self.assertEqual(self.call('internal_grade_list',token='')[0],403)
     def test_external_origin_denied(self): self.assertEqual(self.call('internal_grade_list',origin='https://example.com')[0],403)
     def test_loopback_browser_allowed(self): self.assertEqual(self.call('internal_grade_list',origin='http://localhost:9080')[0],200)

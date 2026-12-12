@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "openapi_version": "3.1.0",
+  "specification_validator": "openapi_spec_validator via existing /private/tmp/ls-lab-spec-venv",
+  "executable_rpc_routes": 8,
+  "resolved_internal_refs": 39,
+  "scope": "isolated executable contract; hosted deployment not performed"
+}

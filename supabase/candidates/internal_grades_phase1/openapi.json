@@ -1,19 +1,15 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "LegendStudy Internal Grades RPC — executable milestone contract",
-    "version": "1.1.0-isolated"
+    "title": "Internal grade executable candidate RPC contract",
+    "version": "2026-12-12.batch-v1",
+    "description": "Local executable candidate contract; no hosted installation asserted. Existing canonical Wiki full-system OpenAPI remains the design authority. The local HTTP adapter uses a fixed synthetic owner; deployed Supabase must authenticate JWT/account lifecycle."
   },
   "servers": [],
   "paths": {
-    "/rest/v1/rpc/internal_grade_save": {
+    "/rpc/internal_grade_save": {
       "post": {
         "operationId": "internal_grade_save",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -23,21 +19,24 @@
                 "properties": {
                   "p_id": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
                   },
                   "p_expected": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "maximum": 2147483646
                   },
                   "p_request": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
                   },
                   "p_context": {
-                    "$ref": "#/components/schemas/Context"
+                    "$ref": "#/components/schemas/GradeContext"
                   },
                   "p_values": {
-                    "$ref": "#/components/schemas/Values"
+                    "$ref": "#/components/schemas/GradeValues"
                   }
                 },
                 "required": [
@@ -54,35 +53,41 @@
         },
         "responses": {
           "200": {
-            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Course"
+                  "$ref": "#/components/schemas/GradeCourse"
                 }
               }
             }
           },
-          "400": {
-            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Missing/invalid JWT"
-          },
-          "403": {
-            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/rest/v1/rpc/internal_grade_remove": {
+    "/rpc/internal_grade_remove": {
       "post": {
         "operationId": "internal_grade_remove",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -92,15 +97,18 @@
                 "properties": {
                   "p_id": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
                   },
                   "p_expected": {
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "maximum": 2147483646
                   },
                   "p_request": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
                   }
                 },
                 "required": [
@@ -115,7 +123,7 @@
         },
         "responses": {
           "200": {
-            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -124,26 +132,32 @@
               }
             }
           },
-          "400": {
-            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Missing/invalid JWT"
-          },
-          "403": {
-            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/rest/v1/rpc/internal_grade_list": {
+    "/rpc/internal_grade_list": {
       "post": {
         "operationId": "internal_grade_list",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -159,38 +173,44 @@
         },
         "responses": {
           "200": {
-            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Course"
+                    "$ref": "#/components/schemas/GradeCourse"
                   }
                 }
               }
             }
           },
-          "400": {
-            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Missing/invalid JWT"
-          },
-          "403": {
-            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/rest/v1/rpc/internal_grade_metrics": {
+    "/rpc/internal_grade_metrics": {
       "post": {
         "operationId": "internal_grade_metrics",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -206,7 +226,7 @@
         },
         "responses": {
           "200": {
-            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -218,29 +238,919 @@
               }
             }
           },
-          "400": {
-            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
-          "401": {
-            "description": "Missing/invalid JWT"
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rpc/internal_grade_save_batch": {
+      "post": {
+        "operationId": "internal_grade_save_batch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "p_request": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  },
+                  "p_items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "$ref": "#/components/schemas/BatchItem"
+                    },
+                    "x-max-jsonb-bytes": 1048576
+                  }
+                },
+                "required": [
+                  "p_request",
+                  "p_items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GradeCourse"
+                  }
+                }
+              }
+            }
           },
-          "403": {
-            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rpc/internal_grade_draft_get": {
+      "post": {
+        "operationId": "internal_grade_draft_get",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeDraft"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rpc/internal_grade_draft_save": {
+      "post": {
+        "operationId": "internal_grade_draft_save",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "p_request": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  },
+                  "p_expected": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483646
+                  },
+                  "p_payload": {
+                    "$ref": "#/components/schemas/DraftPayload"
+                  }
+                },
+                "required": [
+                  "p_request",
+                  "p_expected",
+                  "p_payload"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeDraft"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rpc/internal_grade_draft_remove": {
+      "post": {
+        "operationId": "internal_grade_draft_remove",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "p_request": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  },
+                  "p_expected": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483646
+                  }
+                },
+                "required": [
+                  "p_request",
+                  "p_expected"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Command result. Batch returns input order; drafts are unconfirmed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeDraft"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CAS/request conflict, duplicate OCR source or superseded/deleted replay.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid typed payload or field applicability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
     }
   },
   "components": {
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer"
-      }
-    },
     "schemas": {
-      "Context": {
+      "OcrProvenance": {
         "type": "object",
+        "properties": {
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "source_row": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "engine_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "user_confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "source_sha256",
+          "source_row",
+          "engine_version",
+          "user_confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "DraftContext": {
+        "type": "object",
+        "properties": {
+          "entry_year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "academic_year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "semester": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "school_office": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "school_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "curriculum": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "DraftValues": {
+        "type": "object",
+        "properties": {
+          "subject_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject_group": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scheme": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "course_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completion_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completion_mark": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "achievement": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "replaces_course_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distribution_validation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "earned_credits": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maximum_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mean": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stddev": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rank_grade": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enrollment_count": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assessment_scheme_revision": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "achievement_distribution": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "A": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "multipleOf": 0.01
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "B": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "multipleOf": 0.01
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "C": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "multipleOf": 0.01
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "D": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "multipleOf": 0.01
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "E": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "multipleOf": 0.01
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_context": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "document_kind": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "delivery": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "exception_evidence": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "notes": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "record_academic_year": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ocr_provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OcrProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "Typed incomplete working values only. Unknown/raw OCR/image/identity fields are rejected; not a confirmed GradeValues contract."
+      },
+      "DraftRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          },
+          "values": {
+            "$ref": "#/components/schemas/DraftValues"
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "DraftPayload": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "context": {
+            "$ref": "#/components/schemas/DraftContext"
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/DraftRow"
+            }
+          }
+        },
+        "required": [
+          "version",
+          "context",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "x-max-jsonb-bytes": 131072
+      },
+      "GradeDraft": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DraftPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "payload",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "GradeContext": {
+        "type": "object",
+        "properties": {
+          "entry_year": {
+            "type": "integer"
+          },
+          "academic_year": {
+            "type": "integer"
+          },
+          "grade": {
+            "type": "integer"
+          },
+          "semester": {
+            "type": "integer"
+          },
+          "school_office": {
+            "type": "string"
+          },
+          "school_code": {
+            "type": "string"
+          },
+          "curriculum": {
+            "type": "string"
+          }
+        },
         "required": [
           "entry_year",
           "academic_year",
@@ -250,52 +1160,10 @@
           "school_code",
           "curriculum"
         ],
-        "properties": {
-          "entry_year": {
-            "type": "integer",
-            "minimum": 1900,
-            "maximum": 2200
-          },
-          "academic_year": {
-            "type": "integer",
-            "minimum": 1900,
-            "maximum": 2200
-          },
-          "grade": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 3
-          },
-          "semester": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 2
-          },
-          "school_office": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
-          },
-          "school_code": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
-          },
-          "curriculum": {
-            "enum": [
-              "2015",
-              "2022"
-            ]
-          }
-        },
         "additionalProperties": true
       },
-      "Values": {
+      "GradeValues": {
         "type": "object",
-        "required": [
-          "subject_name",
-          "scheme"
-        ],
         "properties": {
           "subject_name": {
             "type": "string",
@@ -311,201 +1179,120 @@
               "ungraded"
             ]
           },
-          "course_profile": {
-            "enum": [
-              "standard",
-              "achievement_ae",
-              "achievement_ac",
-              "liberal_arts",
-              "outside_school",
-              null
+          "ocr_provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OcrProvenance"
+              },
+              {
+                "type": "null"
+              }
             ]
-          },
-          "completion_status": {
-            "enum": [
-              "unknown",
-              "completed",
-              "not_taken",
-              "not_completed",
-              "retaken",
-              "substituted",
-              null
-            ]
-          },
-          "completion_mark": {
-            "enum": [
-              "P",
-              null
-            ]
-          },
-          "recording_context": {
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "replaces_course_key": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "distribution_validation": {
-            "readOnly": true,
-            "enum": [
-              "absent",
-              "incomplete",
-              "rounded_complete",
-              "exact_total"
-            ]
-          },
-          "assessment_scheme_revision": {
-            "readOnly": true,
-            "type": "integer"
-          },
-          "achievement_distribution": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "additionalProperties": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            }
-          },
-          "credits": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "units": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "earned_credits": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "raw_score": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "maximum_score": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "mean": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "stddev": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 100000,
-            "multipleOf": 0.01
-          },
-          "rank_grade": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1,
-            "maximum": 9
-          },
-          "achievement": {
-            "enum": [
-              "A",
-              "B",
-              "C",
-              "D",
-              "E",
-              null
-            ]
-          },
-          "enrollment_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1,
-            "maximum": 100000
           }
         },
-        "additionalProperties": true,
-        "description": "Exact profile/field applicability, null versus zero, decimal precision and cross-field constraints are enforced by internal_grade_validate; source-catalog verification remains PILOT_REVIEW_REQUIRED."
-      },
-      "Course": {
-        "type": "object",
         "required": [
-          "id",
-          "revision",
-          "context",
-          "values"
+          "subject_name",
+          "scheme"
         ],
+        "additionalProperties": true,
+        "description": "Existing confirmed values contract. candidate.sql internal_grade_validate owns scheme/profile-specific semantic checks and remaining numeric fields."
+      },
+      "GradeCourse": {
+        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
           "revision": {
             "type": "integer",
             "minimum": 1
           },
           "context": {
-            "$ref": "#/components/schemas/Context"
+            "$ref": "#/components/schemas/GradeContext"
           },
           "values": {
-            "$ref": "#/components/schemas/Values"
+            "$ref": "#/components/schemas/GradeValues"
           }
-        }
+        },
+        "required": [
+          "id",
+          "revision",
+          "context",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "BatchItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          },
+          "context": {
+            "$ref": "#/components/schemas/GradeContext"
+          },
+          "values": {
+            "$ref": "#/components/schemas/GradeValues"
+          }
+        },
+        "required": [
+          "id",
+          "expected_revision",
+          "context",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "TermSummary": {
+        "type": "object",
+        "properties": {
+          "academic_year": {
+            "type": "integer"
+          },
+          "grade": {
+            "type": "integer"
+          },
+          "semester": {
+            "type": "integer"
+          },
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eligible_count": {
+            "type": "integer"
+          },
+          "missing_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "academic_year",
+          "grade",
+          "semester",
+          "average",
+          "eligible_count",
+          "missing_count"
+        ],
+        "additionalProperties": false
       },
       "Metric": {
         "type": "object",
-        "required": [
-          "scheme",
-          "group",
-          "count",
-          "eligible_count",
-          "missing_count",
-          "credits",
-          "units",
-          "average",
-          "method"
-        ],
         "properties": {
           "scheme": {
             "type": "string"
@@ -514,40 +1301,71 @@
             "type": "string"
           },
           "average": {
-            "type": [
-              "number",
-              "null"
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
             ]
           },
-          "method": {
-            "const": "weighted_rank_v1"
+          "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
-          "count": {
-            "type": "integer",
-            "minimum": 0
+          "latest_term": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TermSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
-          "eligible_count": {
-            "type": "integer",
-            "minimum": 0
+          "prior_term": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TermSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
-          "missing_count": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "credits": {
-            "type": "number"
-          },
-          "units": {
-            "type": "number"
+          "change_label": {
+            "const": "입력한 최근 두 학기 평균 차이"
           }
-        }
+        },
+        "required": [
+          "scheme",
+          "group",
+          "average"
+        ],
+        "additionalProperties": true
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
       }
     }
   },
-  "x-contract-notes": [
-    "Local review /rpc adapter uses same params/DTO but fixture auth and 409/422 errors; it is not production PostgREST authentication.",
-    "Save/remove idempotency is per-owner p_request plus exact payload. Same id requires p_expected current revision.",
-    "list/metrics currently return all current rows for the authenticated owner. Cursor pagination and batch transcript APIs remain unimplemented; full-system 42-endpoint design is not this implementation.",
-    "APP and WEB use the same public RPC, auth.uid and lifecycle policy. No hosted installation authorized."
-  ]
+  "x-deployment-status": "ISOLATED_ONLY",
+  "x-idempotency": "Owner-scoped UUID namespace shared across single, batch and draft commands. Receipts store hashes and references. Older draft save replay after correction -> DRAFT_CHANGED; after delete -> RECORD_DELETED.",
+  "x-ocr-duplicate-policy": "New batch IDs cannot reuse an active owner source-file hash; first-time same-file multi-row batch allowed. Existing IDs may be corrected. Source image bytes are never stored."
 }

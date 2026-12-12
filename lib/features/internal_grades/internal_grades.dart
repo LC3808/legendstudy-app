@@ -22,6 +22,30 @@ dynamic _canonical(dynamic value) {
   return value;
 }
 
+// PostgreSQL jsonb text includes separators with spaces. This measures the same
+// bounded typed payload representation rather than a smaller compact JSON body.
+String _jsonbText(dynamic value) {
+  if (value is Map) {
+    return '{${value.entries.map((e) => '${jsonEncode(e.key)}: ${_jsonbText(e.value)}').join(', ')}}';
+  }
+  if (value is List) return '[${value.map(_jsonbText).join(', ')}]';
+  return jsonEncode(value);
+}
+
+bool _decimalPlaces(num value, int maximum) {
+  if (!value.isFinite) return false;
+  final parts = value.toString().toLowerCase().split('e');
+  final exponent = parts.length == 2 ? int.parse(parts[1]) : 0;
+  final mantissa = parts[0].split('.');
+  var scale = (mantissa.length == 2 ? mantissa[1].length : 0) - exponent;
+  var digits = mantissa.join().replaceFirst('-', '');
+  while (scale > 0 && digits.endsWith('0')) {
+    scale--;
+    digits = digits.substring(0, digits.length - 1);
+  }
+  return scale <= maximum;
+}
+
 class GradeCourse {
   GradeCourse({
     required this.id,
@@ -41,7 +65,59 @@ class GradeCourse {
   final Map<String, dynamic> context, values;
 }
 
+/// A single item in an atomic, idempotent semester save.
+class GradeSaveInput {
+  GradeSaveInput({
+    required this.id,
+    required this.expectedRevision,
+    required Map<String, dynamic> context,
+    required Map<String, dynamic> values,
+  }) : context = _freezeMap(context),
+       values = _freezeMap(values);
+  final String id;
+  final int expectedRevision;
+  final Map<String, dynamic> context, values;
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'expected_revision': expectedRevision,
+    'context': context,
+    'values': values,
+  };
+}
+
+class GradeDraft {
+  GradeDraft({
+    required this.revision,
+    Map<String, dynamic>? payload,
+    this.updatedAt,
+  }) : payload = payload == null ? null : _freezeMap(payload);
+  factory GradeDraft.fromJson(Map<String, dynamic> j) => GradeDraft(
+    revision: (j['revision'] as num).toInt(),
+    payload: j['payload'] == null
+        ? null
+        : Map<String, dynamic>.from(j['payload'] as Map),
+    updatedAt: j['updated_at'] as String?,
+  );
+  final int revision;
+  final Map<String, dynamic>? payload;
+  final String? updatedAt;
+}
+
 abstract class GradeRepository {
+  Future<List<GradeCourse>> saveBatch({
+    required String requestId,
+    required List<GradeSaveInput> items,
+  });
+  Future<GradeDraft> getDraft();
+  Future<GradeDraft> saveDraft({
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, dynamic> payload,
+  });
+  Future<GradeDraft> removeDraft({
+    required int expectedRevision,
+    required String requestId,
+  });
   String? get owner;
   Future<List<GradeCourse>> list();
   Future<GradeCourse> save({
@@ -85,10 +161,53 @@ class SupabaseGradeRepository implements GradeRepository {
 
   Future<dynamic> _call(String name, [Map<String, dynamic>? params]) async {
     _check();
-    final result = await client.rpc<dynamic>(name, params: params);
+    final snapshot = params == null ? null : _freezeMap(params);
+    final result = await client.rpc<dynamic>(name, params: snapshot);
     _check();
     return result;
   }
+
+  @override
+  Future<List<GradeCourse>> saveBatch({
+    required String requestId,
+    required List<GradeSaveInput> items,
+  }) async =>
+      ((await _call('internal_grade_save_batch', {
+            'p_request': requestId,
+            'p_items': items.map((i) => i.toJson()).toList(),
+          })) as List)
+          .map((r) => GradeCourse.fromJson(Map<String, dynamic>.from(r as Map)))
+          .toList();
+  @override
+  Future<GradeDraft> getDraft() async => GradeDraft.fromJson(
+    Map<String, dynamic>.from(await _call('internal_grade_draft_get') as Map),
+  );
+  @override
+  Future<GradeDraft> saveDraft({
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, dynamic> payload,
+  }) async => GradeDraft.fromJson(
+    Map<String, dynamic>.from(
+      await _call('internal_grade_draft_save', {
+        'p_request': requestId,
+        'p_expected': expectedRevision,
+        'p_payload': payload,
+      }) as Map,
+    ),
+  );
+  @override
+  Future<GradeDraft> removeDraft({
+    required int expectedRevision,
+    required String requestId,
+  }) async => GradeDraft.fromJson(
+    Map<String, dynamic>.from(
+      await _call('internal_grade_draft_remove', {
+        'p_request': requestId,
+        'p_expected': expectedRevision,
+      }) as Map,
+    ),
+  );
 
   @override
   Future<List<GradeCourse>> list() async =>
@@ -139,11 +258,161 @@ class MemoryGradeRepository implements GradeRepository {
   @override
   final String? owner;
   @override
-  void dispose() {}
+  void dispose() {
+    _disposed = true;
+    _rows.clear();
+    _receipts.clear();
+    _batchReceipts.clear();
+    _draft = GradeDraft(revision: 0);
+  }
+
+  bool _disposed = false;
+  void _check() {
+    if (_disposed) throw StateError('ACCOUNT_CHANGED');
+    if (owner == null) throw StateError('AUTH_REQUIRED');
+  }
+
   final Map<String, GradeCourse> _rows = {};
   final Map<String, String> _requests = {};
+  final Map<String, List<GradeCourse>> _batchReceipts = {};
+  GradeDraft _draft = GradeDraft(revision: 0);
+  final Map<String, int> _draftReceipts = {};
+  final Map<String, GradeDraft> _draftDeleteReceipts = {};
   @override
-  Future<List<GradeCourse>> list() async => _rows.values.toList();
+  Future<List<GradeCourse>> saveBatch({
+    required String requestId,
+    required List<GradeSaveInput> items,
+  }) async {
+    _check();
+    requestId = requestId.toLowerCase();
+    final uuid = RegExp(
+      r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+    );
+    if (items.any(
+      (i) =>
+          !uuid.hasMatch(i.id) ||
+          i.expectedRevision < 0 ||
+          i.expectedRevision > 2147483646,
+    )) {
+      throw const FormatException('BATCH_ITEM');
+    }
+    if (items.isEmpty ||
+        items.length > 100 ||
+        items.map((i) => i.id.toLowerCase()).toSet().length != items.length) {
+      throw const FormatException('BATCH_ITEMS');
+    }
+    final signature = jsonEncode(
+      _canonical(['batch', items.map((i) => i.toJson()).toList()]),
+    );
+    if (utf8.encode(_jsonbText(items.map((i) => i.toJson()).toList())).length >
+        1048576) {
+      throw const FormatException('INPUT_TOO_LARGE');
+    }
+    if (_requests.containsKey(requestId)) {
+      if (_requests[requestId] != signature) throw StateError('REQUEST_REUSED');
+      final receipt = _batchReceipts[requestId]!;
+      if (receipt.any((r) => _deleted.contains(r.id))) {
+        throw StateError('RECORD_DELETED');
+      }
+      return List.unmodifiable(receipt);
+    }
+    for (final item in items) {
+      final o = item.values['ocr_provenance'];
+      if (o is Map &&
+          !_rows.containsKey(item.id.toLowerCase()) &&
+          _rows.values.any(
+            (r) =>
+                r.values['ocr_provenance'] is Map &&
+                (r.values['ocr_provenance'] as Map)['source_sha256'] ==
+                    o['source_sha256'].toString().toLowerCase(),
+          )) {
+        throw StateError('OCR_SOURCE_DUPLICATE');
+      }
+    }
+    final transaction = MemoryGradeRepository(owner);
+    transaction._rows.addAll(_rows);
+    transaction._deleted.addAll(_deleted);
+    final result = <GradeCourse>[];
+    for (var n = 0; n < items.length; n++) {
+      final item = items[n];
+      result.add(
+        transaction._save(
+          id: item.id.toLowerCase(),
+          expectedRevision: item.expectedRevision,
+          requestId: 'batch-item-$n',
+          context: item.context,
+          values: item.values,
+        ),
+      );
+    }
+    _rows
+      ..clear()
+      ..addAll(transaction._rows);
+    _requests[requestId] = signature;
+    _batchReceipts[requestId] = List.unmodifiable(result);
+    return List.unmodifiable(result);
+  }
+
+  @override
+  Future<GradeDraft> getDraft() async {
+    _check();
+    return _draft;
+  }
+
+  GradeDraft _writeDraft(
+    int expected,
+    String request,
+    Map<String, dynamic>? payload,
+  ) {
+    _check();
+    request = request.toLowerCase();
+    if (expected < 0 || expected > 2147483646) {
+      throw const FormatException('INVALID_REQUEST');
+    }
+    final signature = jsonEncode(_canonical(['draft', expected, payload]));
+    if (_requests.containsKey(request)) {
+      if (_requests[request] != signature) throw StateError('REQUEST_REUSED');
+      if (_draftDeleteReceipts.containsKey(request)) {
+        return _draftDeleteReceipts[request]!;
+      }
+      if (_draftReceipts[request] != _draft.revision) {
+        throw StateError(
+          _draft.payload == null ? 'RECORD_DELETED' : 'DRAFT_CHANGED',
+        );
+      }
+      return _draft;
+    }
+    if (expected != _draft.revision) throw StateError('REVISION_CONFLICT');
+    if (payload != null) validateGradeDraft(payload);
+    _draft = GradeDraft(
+      revision: expected + 1,
+      payload: payload,
+      updatedAt: DateTime.now().toUtc().toIso8601String(),
+    );
+    _requests[request] = signature;
+    _draftReceipts[request] = _draft.revision;
+    if (payload == null) _draftDeleteReceipts[request] = _draft;
+    return _draft;
+  }
+
+  @override
+  Future<GradeDraft> saveDraft({
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, dynamic> payload,
+  }) async => _writeDraft(expectedRevision, requestId, payload);
+  @override
+  Future<GradeDraft> removeDraft({
+    required int expectedRevision,
+    required String requestId,
+  }) async => _writeDraft(expectedRevision, requestId, null);
+
+  @override
+  Future<List<GradeCourse>> list() async {
+    _check();
+    return _rows.values.toList();
+  }
+
   @override
   Future<GradeCourse> save({
     required String id,
@@ -151,8 +420,24 @@ class MemoryGradeRepository implements GradeRepository {
     required String requestId,
     required Map<String, dynamic> context,
     required Map<String, dynamic> values,
-  }) async {
-    if (owner == null) throw StateError('AUTH_REQUIRED');
+  }) async => _save(
+    id: id,
+    expectedRevision: expectedRevision,
+    requestId: requestId,
+    context: context,
+    values: values,
+  );
+  GradeCourse _save({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+    required Map<String, dynamic> context,
+    required Map<String, dynamic> values,
+  }) {
+    _check();
+    id = id.toLowerCase();
+    requestId = requestId.toLowerCase();
+    if (expectedRevision < 0) throw const FormatException('INVALID_REQUEST');
     final signature = jsonEncode(
       _canonical([id, expectedRevision, context, values]),
     );
@@ -164,6 +449,19 @@ class MemoryGradeRepository implements GradeRepository {
     }
     validateGrade(context, values);
     if (_deleted.contains(id)) throw StateError('RECORD_DELETED');
+    final provenance = values['ocr_provenance'];
+    if (provenance is Map &&
+        _rows.values.any(
+          (r) =>
+              r.id != id &&
+              r.values['ocr_provenance'] is Map &&
+              (r.values['ocr_provenance'] as Map)['source_sha256'] ==
+                  provenance['source_sha256'].toString().toLowerCase() &&
+              (r.values['ocr_provenance'] as Map)['source_row'] ==
+                  provenance['source_row'].toString().trim(),
+        )) {
+      throw StateError('OCR_SOURCE_DUPLICATE');
+    }
     if ((_rows[id]?.revision ?? 0) != expectedRevision) {
       throw StateError('REVISION_CONFLICT');
     }
@@ -207,7 +505,11 @@ class MemoryGradeRepository implements GradeRepository {
     final row = GradeCourse(
       id: id,
       revision: expectedRevision + 1,
-      context: Map.unmodifiable(context),
+      context: {
+        ...context,
+        for (final key in ['entry_year', 'academic_year', 'grade', 'semester'])
+          key: (context[key] as num).toInt(),
+      },
       values: normalizeGradeValues(context, values),
     );
     _rows[id] = row;
@@ -224,7 +526,10 @@ class MemoryGradeRepository implements GradeRepository {
     required int expectedRevision,
     required String requestId,
   }) async {
-    if (owner == null) throw StateError('AUTH_REQUIRED');
+    _check();
+    id = id.toLowerCase();
+    requestId = requestId.toLowerCase();
+    if (expectedRevision < 0) throw const FormatException('INVALID_REQUEST');
     final sig = 'delete/$id/$expectedRevision';
     if (_requests.containsKey(requestId)) {
       if (_requests[requestId] != sig) throw StateError('REQUEST_REUSED');
@@ -240,8 +545,10 @@ class MemoryGradeRepository implements GradeRepository {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> metrics() async =>
-      gradeMetrics(_rows.values);
+  Future<List<Map<String, dynamic>>> metrics() async {
+    _check();
+    return gradeMetrics(_rows.values);
+  }
 }
 
 String gradeProfile(Map<String, dynamic> values) =>
@@ -263,6 +570,12 @@ Map<String, dynamic> normalizeGradeValues(
   final distribution = values['achievement_distribution'] as Map?;
   return {
     ...values,
+    if (values['ocr_provenance'] case final Map<dynamic, dynamic> o)
+      'ocr_provenance': {
+        ...o,
+        'source_sha256': o['source_sha256'].toString().toLowerCase(),
+        'source_row': o['source_row'].toString().trim(),
+      },
     'assessment_scheme_revision': 2,
     'course_profile': gradeProfile(values),
     'completion_status': values['completion_status'] ?? 'unknown',
@@ -270,8 +583,7 @@ Map<String, dynamic> normalizeGradeValues(
       ...rc,
       'document_kind': rc['document_kind'] ?? 'internal_report',
       'delivery': rc['delivery'] ?? 'regular',
-      'record_academic_year':
-          rc['record_academic_year'] ?? context['academic_year'],
+      'record_academic_year': (context['academic_year'] as num).toInt(),
     },
     if (values['replaces_course_key'] != null)
       'replaces_course_key': (values['replaces_course_key'] as String)
@@ -431,7 +743,7 @@ void validateGrade(Map<String, dynamic> c, Map<String, dynamic> v) {
             !n.isFinite ||
             n < 0 ||
             n > 100000 ||
-            (n * 100 - (n * 100).round()).abs() > 0.0000001 ||
+            !_decimalPlaces(n, 2) ||
             (['credits', 'units', 'maximum_score'].contains(k) && n == 0))) {
       fail('NUMERIC_RANGE');
     }
@@ -511,7 +823,7 @@ void validateGrade(Map<String, dynamic> c, Map<String, dynamic> v) {
           !n.isFinite ||
           n < 0 ||
           n > 100 ||
-          (n * precision - (n * precision).round()).abs() > 0.0000001) {
+          !_decimalPlaces(n, precision == 10 ? 1 : 2)) {
         fail('DISTRIBUTION');
       }
       total += n;
@@ -523,6 +835,23 @@ void validateGrade(Map<String, dynamic> c, Map<String, dynamic> v) {
       }
     } else if ((total - 100).abs() > 0.000001) {
       fail('DISTRIBUTION_TOTAL');
+    }
+  }
+  if (v['ocr_provenance'] != null) {
+    try {
+      validateGradeDraft({
+        'version': 1,
+        'context': <String, dynamic>{},
+        'rows': [
+          {
+            'id': '00000000-0000-0000-0000-000000000000',
+            'expected_revision': 0,
+            'values': {'ocr_provenance': v['ocr_provenance']},
+          },
+        ],
+      });
+    } on FormatException {
+      fail('OCR_PROVENANCE');
     }
   }
   if (jsonEncode(c).length > 4096 || jsonEncode(v).length > 8192) {
@@ -559,13 +888,13 @@ List<Map<String, dynamic>> gradeMetrics(Iterable<GradeCourse> courses) {
       groups.putIfAbsent('$scheme|$key', () => []).add(r);
     }
   }
-  return groups.entries.map((e) {
+  final result = groups.entries.map((e) {
     int numerator = 0, denominator = 0, eligible = 0;
-    num credits = 0, units = 0;
+    int credits = 0, units = 0;
     for (final r in e.value) {
       final v = r.values;
-      credits += (v['credits'] as num?) ?? 0;
-      units += (v['units'] as num?) ?? 0;
+      credits += (((v['credits'] as num?) ?? 0) * 100).round();
+      units += (((v['units'] as num?) ?? 0) * 100).round();
       final weight = v['credits'] ?? v['units'];
       if (v['rank_grade'] != null && weight != null) {
         final w = ((weight as num) * 100).round();
@@ -580,12 +909,225 @@ List<Map<String, dynamic>> gradeMetrics(Iterable<GradeCourse> courses) {
       'count': e.value.length,
       'eligible_count': eligible,
       'missing_count': e.value.length - eligible,
-      'credits': credits,
-      'units': units,
+      'credits': credits / 100,
+      'units': units / 100,
       'average': denominator == 0
           ? null
           : ((numerator * 100 * 2 + denominator) ~/ (2 * denominator)) / 100,
       'method': 'weighted_rank_v1',
     };
   }).toList();
+  for (final overall in result.where((r) => r['group'] == 'overall')) {
+    final terms =
+        result
+            .where(
+              (r) =>
+                  ['rank5', 'rank9'].contains(overall['scheme']) &&
+                  r['scheme'] == overall['scheme'] &&
+                  r['group'].toString().startsWith('term:'),
+            )
+            .toList()
+          ..sort((a, b) {
+            final left = a['group'].toString().split(':');
+            final right = b['group'].toString().split(':');
+            for (final position in [1, 3, 2]) {
+              final comparison = int.parse(right[position])
+                  .compareTo(int.parse(left[position]));
+              if (comparison != 0) return comparison;
+            }
+            return 0;
+          });
+    Map<String, dynamic>? term(int i) {
+      if (terms.length <= i) return null;
+      final row = terms[i], keys = row['group'].toString().split(':');
+      return {
+        'academic_year': int.parse(keys[1]),
+        'grade': int.parse(keys[2]),
+        'semester': int.parse(keys[3]),
+        'average': row['average'],
+        'eligible_count': row['eligible_count'],
+        'missing_count': row['missing_count'],
+      };
+    }
+
+    final latest = term(0), prior = term(1);
+    overall['latest_term'] = latest;
+    overall['prior_term'] = prior;
+    overall['change_label'] = '입력한 최근 두 학기 평균 차이';
+    overall['change'] =
+        latest != null &&
+            prior != null &&
+            latest['average'] != null &&
+            prior['average'] != null &&
+            latest['missing_count'] == 0 &&
+            prior['missing_count'] == 0
+        ? (((latest['average'] as num) - (prior['average'] as num)) * 100)
+                  .round() /
+              100
+        : null;
+  }
+  return result;
+}
+
+void validateGradeDraft(Map<String, dynamic> payload) {
+  Never reject() => throw const FormatException('DRAFT_PAYLOAD');
+  bool number(dynamic v, num max, {bool integer = false}) =>
+      v is num &&
+      v.isFinite &&
+      v >= 0 &&
+      v <= max &&
+      (integer ? v == v.roundToDouble() : _decimalPlaces(v, 2));
+  bool text(dynamic v, int limit) => v is String && v.runes.length <= limit;
+  bool keys(Map<dynamic, dynamic> v, Set<String> allowed) =>
+      v.keys.every(allowed.contains);
+  final uuid = RegExp(
+    r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+  );
+  if (utf8.encode(_jsonbText(payload)).length > 131072 ||
+      payload['version'] != 1 ||
+      !keys(payload, {'version', 'context', 'rows'}) ||
+      payload['context'] is! Map ||
+      payload['rows'] is! List) {
+    reject();
+  }
+  final context = payload['context'] as Map;
+  if (!keys(context, {
+    'entry_year',
+    'academic_year',
+    'grade',
+    'semester',
+    'school_office',
+    'school_code',
+    'curriculum',
+  })) {
+    reject();
+  }
+  for (final e in context.entries) {
+    if (e.value == null) continue;
+    if (['entry_year', 'academic_year', 'grade', 'semester'].contains(e.key)
+        ? !number(e.value, 2200, integer: true)
+        : !text(e.value, 64)) {
+      reject();
+    }
+  }
+  final rows = payload['rows'] as List;
+  if (rows.length > 100) {
+    reject();
+  }
+  final ids = <String>{};
+  const numeric = {
+    'credits',
+    'units',
+    'earned_credits',
+    'raw_score',
+    'maximum_score',
+    'mean',
+    'stddev',
+    'rank_grade',
+    'enrollment_count',
+    'assessment_scheme_revision',
+  };
+  const allowed = {
+    'subject_name',
+    'subject_group',
+    'category',
+    'scheme',
+    'credits',
+    'units',
+    'earned_credits',
+    'rank_grade',
+    'achievement',
+    'raw_score',
+    'maximum_score',
+    'mean',
+    'stddev',
+    'enrollment_count',
+    'achievement_distribution',
+    'course_profile',
+    'completion_status',
+    'completion_mark',
+    'recording_context',
+    'replaces_course_key',
+    'assessment_scheme_revision',
+    'distribution_validation',
+    'ocr_provenance',
+  };
+  for (final row in rows) {
+    if (row is! Map ||
+        !keys(row, {'id', 'expected_revision', 'values'}) ||
+        row['id'] is! String ||
+        !uuid.hasMatch(row['id'] as String) ||
+        !ids.add((row['id'] as String).toLowerCase()) ||
+        !number(row['expected_revision'], 2147483646, integer: true) ||
+        row['values'] is! Map) {
+      reject();
+    }
+    final values = row['values'] as Map;
+    if (!keys(values, allowed)) {
+      reject();
+    }
+    for (final e in values.entries) {
+      if (e.value == null) continue;
+      if (numeric.contains(e.key)) {
+        if (!number(e.value, 100000)) {
+          reject();
+        }
+      } else if (![
+            'achievement_distribution',
+            'recording_context',
+            'ocr_provenance',
+          ].contains(e.key) &&
+          !text(e.value, 100)) {
+        reject();
+      }
+    }
+    final distribution = values['achievement_distribution'];
+    if (distribution != null &&
+        (distribution is! Map ||
+            !keys(distribution, {'A', 'B', 'C', 'D', 'E'}) ||
+            distribution.values.any((v) => v != null && !number(v, 100)))) {
+      reject();
+    }
+    final rc = values['recording_context'];
+    if (rc != null) {
+      if (rc is! Map ||
+          !keys(rc, {
+            'document_kind',
+            'delivery',
+            'record_academic_year',
+            'exception_evidence',
+            'notes',
+          })) {
+        reject();
+      }
+      for (final e in rc.entries) {
+        if (e.value == null) continue;
+        if (e.key == 'record_academic_year'
+            ? !number(e.value, 2200, integer: true)
+            : !text(e.value, 1000)) {
+          reject();
+        }
+      }
+    }
+    final o = values['ocr_provenance'];
+    if (o != null &&
+        (o is! Map ||
+            !keys(o, {
+              'source_sha256',
+              'source_row',
+              'engine_version',
+              'user_confirmed',
+            }) ||
+            o.length != 4 ||
+            o['source_sha256'] is! String ||
+            !RegExp(r'^[0-9a-fA-F]{64}$')
+                .hasMatch(o['source_sha256'] as String) ||
+            !text(o['source_row'], 100) ||
+            (o['source_row'] as String).isEmpty ||
+            !text(o['engine_version'], 100) ||
+            (o['engine_version'] as String).isEmpty ||
+            o['user_confirmed'] != true)) {
+      reject();
+    }
+  }
 }

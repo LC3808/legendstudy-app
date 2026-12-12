@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/features/study/scoring/scoring_models.dart';
 import 'package:legendstudy_app/features/study/scoring/scoring_result_view.dart';
@@ -151,22 +152,24 @@ void main() {
         final result = gradeResult('unavailable', choices);
         final before = jsonEncode(result.toJson());
         await t.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.light,
-            home: Scaffold(
-              body: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: ScoringResultView(
-                  attempt: ScoringAttempt(
-                    id: 'done',
-                    title: '[2024년 11월 시행] 2025학년도 수능 기출 - 문제, 답, 해설, 등급컷, 영어듣기 : 국어/수학',
-                    draft: gradeDraft('unavailable', choices),
-                    result: result,
-                    outcome: ScoringOutcome.complete,
+          ProviderScope(
+            child: MaterialApp(
+              theme: AppTheme.light,
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: ScoringResultView(
+                    attempt: ScoringAttempt(
+                      id: 'done',
+                      title: '[2024년 11월 시행] 2025학년도 수능 기출 - 문제, 답, 해설, 등급컷, 영어듣기 : 국어/수학',
+                      draft: gradeDraft('unavailable', choices),
+                      result: result,
+                      outcome: ScoringOutcome.complete,
+                    ),
+                    guest: false,
+                    sessionChanges: session,
+                    canReadResult: () => session.value,
                   ),
-                  guest: false,
-                  sessionChanges: session,
-                  canReadResult: () => session.value,
                 ),
               ),
             ),

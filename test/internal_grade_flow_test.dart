@@ -119,7 +119,7 @@ void main() {
     final repo = MemoryGradeRepository('synthetic');
     await seed(repo, '1학기 과목');
     await seed(repo, '2학기 과목', term: 2);
-    await mount(t, GradeHome(repository: repo));
+    await mount(t, GradeRecordsPage(repository: repo));
     final filter = find.byType(DropdownButtonFormField<String>);
     await reveal(t, filter);
     await t.tap(filter);
@@ -180,7 +180,7 @@ void main() {
   testWidgets('delete cancel preserves and confirm refreshes home', (t) async {
     final repo = MemoryGradeRepository('synthetic');
     await seed(repo, '삭제대상');
-    await mount(t, GradeHome(repository: repo));
+    await mount(t, GradeRecordsPage(repository: repo));
     await reveal(t, find.text('삭제대상'));
     await t.tap(find.text('삭제대상'));
     await t.pumpAndSettle();
@@ -211,7 +211,7 @@ void main() {
           home: Scaffold(
             body: ValueListenableBuilder<GradeRepository>(
               valueListenable: selected,
-              builder: (_, repo, child) => GradeHome(repository: repo),
+              builder: (_, repo, child) => GradeRecordsPage(repository: repo),
             ),
           ),
         ),

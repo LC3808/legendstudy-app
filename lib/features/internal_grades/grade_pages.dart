@@ -6,7 +6,12 @@ import '../../core/supabase/supabase_providers.dart';
 import '../school/presentation/school_search_picker.dart';
 import '../school_exams/school_exams_page.dart';
 import 'internal_grades.dart';
-import 'transcript_capture_page.dart';
+import 'grade_home_page.dart';
+import 'learning_insights_page.dart';
+import 'grade_batch_page.dart';
+import '../universities/application/university_providers.dart';
+import '../profile/presentation/aspirations_page.dart';
+export 'grade_home_page.dart' show GradeHome;
 
 const internalLabEnabled = bool.fromEnvironment('INTERNAL_LAB_ENABLED');
 
@@ -32,6 +37,7 @@ String gradeSchemeLabel(Object? scheme) => switch (scheme) {
 String gradeSaveError(Object failure) {
   final text = failure.toString();
   const messages = {
+    'OCR_SOURCE_DUPLICATE': '이미 등록한 성적표의 과목이 있어요. 저장된 성적을 확인해 주세요.',
     'TERM_IDENTITY_IMMUTABLE':
         '저장한 성적의 학년도·학년·학기는 바꿀 수 없어요. 다른 학기 성적은 새로 입력해 주세요.',
     'ACADEMIC_CONTEXT': '입학 연도·학년도·학년·학기·학교를 확인해 주세요.',
@@ -95,22 +101,41 @@ class InternalLabEntry extends ConsumerWidget {
         ),
       );
     }
+    final targets = ref.watch(interestedUniversitiesProvider);
     return GradeHome(
+      targetSummary: targets.hasError
+          ? '목표 정보를 불러오지 못했어요.'
+          : targets.isLoading
+          ? '목표 정보를 확인하고 있어요.'
+          : targets.value?.isNotEmpty == true
+          ? targets.value!.map((item) => item.displayLabel).join(' · ')
+          : null,
+      targetPage: Scaffold(
+        appBar: AppBar(title: const Text('목표 대학 · 학과')),
+        body: const AspirationsPage(),
+      ),
       key: ValueKey(auth.value!.userId),
       repository: ref.watch(internalGradeRepositoryProvider),
+      studyInsights: LearningInsightsPage(
+        repository: ref.watch(internalGradeRepositoryProvider),
+      ),
     );
   }
 }
 
-class GradeHome extends ConsumerStatefulWidget {
-  const GradeHome({super.key, required this.repository, this.schoolExams});
+class GradeRecordsPage extends ConsumerStatefulWidget {
+  const GradeRecordsPage({
+    super.key,
+    required this.repository,
+    this.schoolExams,
+  });
   final GradeRepository repository;
   final Widget? schoolExams;
   @override
-  ConsumerState<GradeHome> createState() => _GradeHomeState();
+  ConsumerState<GradeRecordsPage> createState() => _GradeRecordsState();
 }
 
-class _GradeHomeState extends ConsumerState<GradeHome> {
+class _GradeRecordsState extends ConsumerState<GradeRecordsPage> {
   List<GradeCourse> rows = [];
   bool busy = true, accountInvalidated = false;
   int generation = 0;
@@ -125,7 +150,7 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
   }
 
   @override
-  void didUpdateWidget(covariant GradeHome oldWidget) {
+  void didUpdateWidget(covariant GradeRecordsPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.repository != widget.repository) {
       rows = [];
@@ -170,8 +195,10 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
     if (!sessionValid) return;
     final repository = widget.repository;
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => GradeEditor(repository: repository, course: course),
+      MaterialPageRoute<bool>(
+        builder: (_) => course == null
+            ? GradeBatchPage(repository: repository)
+            : GradeEditor(repository: repository, course: course),
       ),
     );
     if (mounted) await refresh();
@@ -210,39 +237,6 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             onPressed: busy ? null : () => edit(),
             icon: const Icon(Icons.add),
             label: const Text('성적 입력'),
-          ),
-          OutlinedButton.icon(
-            onPressed: busy
-                ? null
-                : () async {
-                    if (!sessionValid || widget.repository.owner == null) {
-                      return;
-                    }
-                    final repository = widget.repository;
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => TranscriptCapturePage(
-                          owner: repository.owner!,
-                          enforceAuth: repository is SupabaseGradeRepository,
-                          onApply: (context, values) async {
-                            if (!mounted || !sessionValid) return false;
-                            return await Navigator.of(context).push<bool>(
-                                  MaterialPageRoute<bool>(
-                                    builder: (_) => GradeEditor(
-                                      repository: repository,
-                                      initialValues: values,
-                                    ),
-                                  ),
-                                ) ??
-                                false;
-                          },
-                        ),
-                      ),
-                    );
-                    if (mounted) await refresh();
-                  },
-            icon: const Icon(Icons.document_scanner_outlined),
-            label: const Text('성적표 사진 · PDF 입력'),
           ),
           OutlinedButton(
             onPressed: busy
@@ -317,15 +311,12 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
                 isThreeLine: true,
                 title: Text(row.values['subject_name']?.toString() ?? '과목'),
                 subtitle: Text(
-                  "${row.context['academic_year']}학년도 · ${row.context['grade']}학년 ${row.context['semester']}학기\n${gradeSchemeLabel(row.values['scheme'])} · ${row.values['rank_grade'] ?? row.values['achievement'] ?? row.values['completion_mark'] ?? '미입력'} · 정정 ${row.revision}",
+                  "${row.context['academic_year']}학년도 · ${row.context['grade']}학년 ${row.context['semester']}학기\n${gradeSchemeLabel(row.values['scheme'])} · ${row.values['rank_grade'] ?? row.values['achievement'] ?? row.values['completion_mark'] ?? '미입력'}",
                 ),
                 trailing: const Icon(Icons.edit_outlined),
                 onTap: () => edit(row),
               ),
             ),
-          const Divider(),
-          const Text('대학별 공식 환산 · 응용 문제 · 기여 포인트'),
-          const Text('공식 자료와 계산 검증을 준비하고 있어요. 현재 이용·결제·포인트 지급은 제공하지 않아요.'),
         ],
       ),
     );
@@ -1082,8 +1073,11 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                   _ => group == 'overall' || group.startsWith('grade:'),
                 };
               }).toList()..sort(
-                (a, b) =>
-                    a['group'].toString().compareTo(b['group'].toString()),
+                (a, b) => a['group'] == 'overall'
+                    ? -1
+                    : b['group'] == 'overall'
+                    ? 1
+                    : a['group'].toString().compareTo(b['group'].toString()),
               );
           return RefreshIndicator(
             onRefresh: refresh,
@@ -1092,12 +1086,10 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
               padding: const EdgeInsets.all(16),
               children: [
                 Text(
-                  '학점·이수단위 가중 평균',
+                  '나의 성적 분석',
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
-                const Text(
-                  '같은 평가체계끼리 계산해요. 등급 또는 가중치가 없는 과목은 등급 평균에서 제외해요. 대학별 환산점수가 아니에요.',
-                ),
+                const Text('입력한 성적의 변화와 교과별 흐름을 확인해요.'),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   key: ValueKey('analysis-scheme-$shownScheme'),
@@ -1138,9 +1130,7 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                 if (section == 'term')
                   const Padding(
                     padding: EdgeInsets.only(bottom: 12),
-                    child: Text(
-                      '기록한 학기만 시간순으로 표시해요. 없는 학기를 0으로 채우거나 이어 추정하지 않아요. 등급은 낮을수록 높아요.',
-                    ),
+                    child: Text('기록한 학기의 변화예요. 숫자가 작을수록 높은 성적이에요.'),
                   ),
                 if (filtered.isEmpty)
                   const Padding(
@@ -1165,7 +1155,7 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                             row['average'] == null
                                 ? '등급 평균 산출 불가'
                                 : '평균 ${row['average']}등급',
-                            style: Theme.of(context).textTheme.titleLarge,
+                            style: Theme.of(context).textTheme.headlineLarge,
                           ),
                           if (section == 'term' &&
                               row['average'] is num &&
@@ -1209,7 +1199,7 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                       MaterialPageRoute<void>(
                         builder: (_) => Scaffold(
                           appBar: AppBar(title: const Text('성적 관리')),
-                          body: GradeHome(repository: repository),
+                          body: GradeRecordsPage(repository: repository),
                         ),
                       ),
                     );

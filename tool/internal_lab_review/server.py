@@ -23,6 +23,10 @@ RPCS = {
     'internal_grade_list': (), 'internal_grade_metrics': (),
     'internal_grade_save': ('p_id', 'p_expected', 'p_request', 'p_context', 'p_values'),
     'internal_grade_remove': ('p_id', 'p_expected', 'p_request'),
+    'internal_grade_save_batch': ('p_request', 'p_items'),
+    'internal_grade_draft_get': (),
+    'internal_grade_draft_save': ('p_request', 'p_expected', 'p_payload'),
+    'internal_grade_draft_remove': ('p_request', 'p_expected'),
 }
 ERRORS = ('REVISION_CONFLICT', 'REQUEST_REUSED', 'RECORD_DELETED', 'AUTH_REQUIRED',
           'ACADEMIC_CONTEXT', 'GRADE_RANGE', 'SCHEME_CONTEXT', 'FIELD_NOT_APPLICABLE',
@@ -32,7 +36,8 @@ ERRORS = ('REVISION_CONFLICT', 'REQUEST_REUSED', 'RECORD_DELETED', 'AUTH_REQUIRE
           'REPLACEMENT_SCOPE', 'REPLACEMENT_CYCLE', 'REPLACEMENT_CONFLICT',
           'REPLACEMENT_REFERENCED', 'EXCEPTION_EVIDENCE_REQUIRED', 'COMPLETION_FIELDS_NOT_RECORDED',
           'RECORDING_YEAR_UNSUPPORTED', 'RECORDING_CONTEXT', 'DELIVERY_RANK_NOT_RECORDED',
-          'EARNED_CREDITS_RANGE', 'INPUT_TOO_LARGE')
+          'EARNED_CREDITS_RANGE', 'INPUT_TOO_LARGE', 'BATCH_ITEMS', 'BATCH_SIZE', 'BATCH_ITEM',
+          'BATCH_DUPLICATE_ID', 'DRAFT_PAYLOAD', 'DRAFT_SIZE', 'DRAFT_CHANGED', 'INVALID_REQUEST', 'OCR_PROVENANCE', 'OCR_SOURCE_DUPLICATE')
 
 
 def clean_env():
@@ -80,7 +85,10 @@ def rpc(sql, name, params):
                 raise ValueError('INVALID_REQUEST')
             args.append(str(value))
         else:
-            if not isinstance(value, dict):
+            if key == 'p_items':
+                if not isinstance(value, list):
+                    raise ValueError('INVALID_REQUEST')
+            elif not isinstance(value, dict):
                 raise ValueError('INVALID_REQUEST')
             encoded = json.dumps(value, ensure_ascii=False, allow_nan=False).replace("'", "''")
             args.append("'" + encoded + "'::jsonb")
@@ -130,7 +138,7 @@ def handler(sql):
             name = self.path.removeprefix('/rpc/') if self.path.startswith('/rpc/') else ''
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if not 0 < length <= 65536 or name not in RPCS:
+                if not 0 < length <= 1200000 or name not in RPCS:
                     raise ValueError('INVALID_REQUEST')
                 params = json.loads(self.rfile.read(length), parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
                 self.reply(200, rpc(sql, name, params))
@@ -138,7 +146,7 @@ def handler(sql):
                 self.reply(400, {'error': 'INVALID_REQUEST'})
             except subprocess.CalledProcessError as error:
                 code = next((c for c in sorted(ERRORS, key=len, reverse=True) if c in error.stderr), 'VALIDATION_FAILED')
-                self.reply(409 if code in ERRORS[:3] else 422, {'error': code})
+                self.reply(409 if code in (*ERRORS[:3], 'DRAFT_CHANGED', 'OCR_SOURCE_DUPLICATE') else 422, {'error': code})
             except subprocess.TimeoutExpired:
                 self.reply(503, {'error': 'DATABASE_TIMEOUT'})
     return Handler

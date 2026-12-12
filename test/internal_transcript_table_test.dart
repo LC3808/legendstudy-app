@@ -46,6 +46,51 @@ List<TranscriptCell> course(
 ];
 void main() {
   const parser = TranscriptTableParser();
+  test(
+    'actual Android synthetic OCR omissions require review and remain null',
+    () {
+      final observed = jsonDecode(
+        File('test/fixtures/transcript_ocr/android-mlkit-observed.json')
+            .readAsStringSync(),
+      ) as Map;
+      final cells = (observed['cells'] as List)
+          .map(
+            (c) => TranscriptCell(
+              text: c['text'] as String,
+              region: TranscriptRegion(
+                page: 0,
+                left: (c['left'] as num).toDouble(),
+                top: (c['top'] as num).toDouble(),
+                right: (c['right'] as num).toDouble(),
+                bottom: (c['bottom'] as num).toDouble(),
+              ),
+            ),
+          )
+          .toList();
+      final table = parser.parse(cells, scheme: 'rank9');
+      final english = table.rows.singleWhere(
+        (r) => r.fields['subject_name']?.value == '영어',
+      );
+      expect(english.fields['credits']?.value, isNull);
+      expect(english.fields['achievement']?.value, isNull);
+      expect(
+        english.unresolved,
+        containsAll([
+          'REVIEW:BLANK_CELL:credits',
+          'REVIEW:BLANK_CELL:achievement',
+        ]),
+      );
+      expect(() => english.toGradeValues(confirmed: true), throwsStateError);
+      final corrected = english.withEdits({
+        'credits': '3',
+        'achievement': 'C',
+      }, sourceConfirmed: true);
+      final verified = [
+        for (final row in table.rows) identical(row, english) ? corrected : row,
+      ];
+      expect(calculateTranscriptMean(verified, scheme: 'rank9').average, 1.9);
+    },
+  );
   test('geometry headers independent of token order; blanks remain null', () {
     final cells = [
       ...headers(),
@@ -58,7 +103,14 @@ void main() {
     expect(p.rows[1].fields['rank_grade']!.state, TranscriptValueState.blank);
     expect(() => p.rows[0].toGradeValues(confirmed: false), throwsStateError);
     expect(p.rows[0].toGradeValues(confirmed: true)['subject_name'], '문학');
-    expect(p.rows[1].toGradeValues(confirmed: true)['units'], null);
+    expect(p.rows[1].unresolved, contains('REVIEW:BLANK_CELL:units'));
+    expect(() => p.rows[1].toGradeValues(confirmed: true), throwsStateError);
+    expect(
+      p.rows[1]
+          .withEdits({}, sourceConfirmed: true)
+          .toGradeValues(confirmed: true)['units'],
+      null,
+    );
   });
   test(
     'repeated headers across pages; continuation requires original review',

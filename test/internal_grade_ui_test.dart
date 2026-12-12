@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/features/internal_grades/grade_pages.dart';
+import 'package:legendstudy_app/features/internal_grades/grade_batch_page.dart';
 import 'package:legendstudy_app/features/internal_grades/internal_grades.dart';
 import 'package:legendstudy_app/features/school/school_providers.dart';
 import 'package:legendstudy_app/internal_lab_preview.dart' show PreviewSchools;
@@ -124,7 +125,10 @@ void main() {
   }
 
   testWidgets('empty state does not fabricate student scores', (t) async {
-    await mount(t, GradeHome(repository: MemoryGradeRepository('empty')));
+    await mount(
+      t,
+      GradeRecordsPage(repository: MemoryGradeRepository('empty')),
+    );
     expect(find.textContaining('아직 입력한 성적'), findsOneWidget);
     expect(t.takeException(), isNull);
     await capture(t, 'home-empty');
@@ -178,17 +182,20 @@ void main() {
     await capture(t, 'input-200');
   });
   testWidgets('native home opens actual input route', (t) async {
-    await mount(t, GradeHome(repository: MemoryGradeRepository('empty')));
+    await mount(
+      t,
+      GradeRecordsPage(repository: MemoryGradeRepository('empty')),
+    );
     await t.tap(find.widgetWithText(FilledButton, '성적 입력'));
     await t.pumpAndSettle();
-    expect(find.byType(GradeEditor), findsOneWidget);
+    expect(find.byType(GradeBatchPage), findsOneWidget);
     expect(t.takeException(), isNull);
   });
   testWidgets(
     'review milestone native surfaces use explicit synthetic records',
     (t) async {
       final r = await repo();
-      await mount(t, GradeHome(repository: r));
+      await mount(t, GradeRecordsPage(repository: r));
       await capture(t, 'milestone-home');
       await mount(
         t,
@@ -215,60 +222,4 @@ void main() {
       expect(t.takeException(), isNull);
     },
   );
-  testWidgets('empty home accepts a newly entered course and refreshes', (
-    t,
-  ) async {
-    final r = MemoryGradeRepository('synthetic');
-    await mount(t, GradeHome(repository: r));
-    await t.tap(find.widgetWithText(FilledButton, '성적 입력'));
-    await t.pumpAndSettle();
-    Future<void> reach(Finder finder) async {
-      FocusManager.instance.primaryFocus?.unfocus();
-      await t.pumpAndSettle();
-      await t.scrollUntilVisible(
-        finder,
-        240,
-        scrollable: find.byType(Scrollable).first,
-        maxScrolls: 60,
-      );
-      await t.ensureVisible(finder);
-      await t.pumpAndSettle();
-    }
-
-    for (final e in {'entry_year': '2025', 'academic_year': '2026'}.entries) {
-      await reach(find.byKey(ValueKey(e.key)));
-      await t.enterText(find.byKey(ValueKey(e.key)), e.value);
-    }
-    for (final e in {'grade': '2학년', 'semester': '1학기'}.entries) {
-      await reach(find.byKey(ValueKey(e.key)));
-      await t.tap(find.byKey(ValueKey(e.key)));
-      await t.pumpAndSettle();
-      await t.tap(find.text(e.value).last);
-      await t.pumpAndSettle();
-    }
-    await reach(find.byKey(const ValueKey('curriculum')));
-    await t.enterText(find.byKey(const ValueKey('curriculum')), '2022');
-    final school = find.byWidgetPredicate(
-      (w) => w is TextField && w.decoration?.labelText == '학교 검색',
-    );
-    await reach(school);
-    await t.enterText(school, '합성');
-    await reach(find.widgetWithText(OutlinedButton, '검색'));
-    await t.tap(find.widgetWithText(OutlinedButton, '검색'));
-    await t.pumpAndSettle();
-    for (final e in {
-      'subject_name': '직접 입력한 합성 국어',
-      'credits': '3',
-      'rank_grade': '2',
-    }.entries) {
-      await reach(find.byKey(ValueKey(e.key)));
-      await t.enterText(find.byKey(ValueKey(e.key)), e.value);
-    }
-    await reach(find.widgetWithText(FilledButton, '저장'));
-    await t.tap(find.widgetWithText(FilledButton, '저장'));
-    await t.pumpAndSettle();
-    expect((await r.list()).single.values['subject_name'], '직접 입력한 합성 국어');
-    expect(find.byType(GradeHome), findsOneWidget);
-    expect(t.takeException(), isNull);
-  });
 }

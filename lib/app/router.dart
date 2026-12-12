@@ -1,3 +1,4 @@
+import '../features/wrong_notes/wrong_note_host.dart';
 import '../features/lab/lab_coming_soon_page.dart';
 import '../features/internal_grades/grade_pages.dart';
 import '../features/badges/badge_pages.dart';
@@ -95,6 +96,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         ? '/auth/owner-check'
         : '/home',
     routes: [
+      GoRoute(
+        path: '/wrong-notes',
+        builder: (_, state) => WrongNoteHost(attemptId: state.uri.queryParameters['attempt']),
+      ),
       GoRoute(
         path: '/study/schools',
         builder: (_, _) => const SchoolRankingPage(),

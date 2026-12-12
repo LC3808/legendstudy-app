@@ -1,3 +1,4 @@
+import '../../wrong_notes/wrong_note_host.dart';
 import '../../learning/learning_widgets.dart';
 
 import 'package:flutter/material.dart';
@@ -31,6 +32,7 @@ class StudyPage extends ConsumerWidget {
       builder: (context, _) => ShellPage(
         children: [
           const AppHeader(title: '학습'),
+          const WrongNoteEntry(label: '누적 오답 및 복습'),
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Row(

@@ -39,6 +39,10 @@ try:
     assert parsed['status'] == 'PASS'
     (HERE / 'test-result.json').write_text(result.stdout)
     print(result.stdout, end='')
+    batch_result = run(['python3', HERE / 'test_batch_runtime.py'], env=env)
+    assert json.loads(batch_result.stdout)['status'] == 'PASS'
+    (HERE / 'batch-test-result.json').write_text(batch_result.stdout)
+    print(batch_result.stdout, end='')
 except subprocess.CalledProcessError as error:
     print(error.stderr)
     raise

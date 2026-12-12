@@ -45,6 +45,44 @@ TranscriptValue _value(String key, String raw, String scheme) {
   if ({'미응시', '미이수', '해당없음', '해당 없음', '미수강'}.contains(t)) {
     return TranscriptValue(raw, null, TranscriptValueState.notTaken);
   }
+  if (key == 'achievement_distribution') {
+    final compact = t.replaceAll(RegExp(r'\s+|%'), '');
+    final matches = RegExp(
+      r'([A-E])(?:[:：](\d+(?:\.\d{1,2})?)|\((\d+(?:\.\d{1,2})?)\))',
+      caseSensitive: false,
+    ).allMatches(compact).toList();
+    final distribution = <String, num>{};
+    var consumed = 0;
+    for (final match in matches) {
+      if (match.start != consumed) {
+        return TranscriptValue(raw, null, TranscriptValueState.ambiguous);
+      }
+      consumed = match.end;
+      final label = match.group(1)!.toUpperCase();
+      final number = num.parse(match.group(2) ?? match.group(3)!);
+      if (distribution.containsKey(label) ||
+          number > 100 ||
+          (scheme == 'rank5' &&
+              (number * 10 - (number * 10).round()).abs() > .0000001)) {
+        return TranscriptValue(raw, null, TranscriptValueState.ambiguous);
+      }
+      distribution[label] = number;
+    }
+    if (distribution.isEmpty || consumed != compact.length) {
+      return TranscriptValue(raw, null, TranscriptValueState.ambiguous);
+    }
+    final total = distribution.values.fold<num>(0, (sum, n) => sum + n);
+    if ((scheme == 'rank9' && (total - 100).abs() > .0000001) ||
+        total > 100.2500001 ||
+        (distribution.length == 5 && (total - 100).abs() > .2500001)) {
+      return TranscriptValue(raw, null, TranscriptValueState.ambiguous);
+    }
+    return TranscriptValue(
+      raw,
+      Map<String, num>.unmodifiable(distribution),
+      TranscriptValueState.value,
+    );
+  }
   if (_numberColumns.contains(key)) {
     // A dash, OCR letter O, comma or compound score is not guessed as a number.
     if (!RegExp(r'^\d+(?:\.\d{1,2})?$').hasMatch(t)) {
@@ -242,6 +280,7 @@ const _knownColumns = {
   'enrollment_count',
   'rank_grade',
   'achievement',
+  'achievement_distribution',
 };
 const _aliases = <String, String>{
   '과목': 'subject_name',
@@ -266,6 +305,8 @@ const _aliases = <String, String>{
   '원점수/과목평균': 'score_mean',
   '원점수/과목평균(표준편차)': 'score_mean_stddev',
   '성취도(수강자수)': 'achievement_count',
+  '성취도별분포': 'achievement_distribution',
+  '성취도별분포비율': 'achievement_distribution',
 };
 String _compact(String s) => s.replaceAll(RegExp(r'\s+'), '');
 
@@ -512,6 +553,16 @@ class TranscriptTableParser {
               e.value.state != TranscriptValueState.blank,
         )) {
           rowIssues.add('REVIEW:EMPTY_RESULT_OR_WRAPPED_SUBJECT');
+        }
+        // An absent recognized-column cell may be genuinely blank or an OCR
+        // omission. Never infer zero/completion; require source review once.
+        for (final field in fields.entries) {
+          if (field.value.state == TranscriptValueState.blank &&
+              field.key != 'subject_group' &&
+              !(field.key == 'rank_grade' && scheme == 'achievement') &&
+              !(field.key == 'stddev' && scheme != 'rank9')) {
+            rowIssues.add('REVIEW:BLANK_CELL:${field.key}');
+          }
         }
         final name = fields['subject_name']?.raw ?? '';
         if (name.contains('평균')) {

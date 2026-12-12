@@ -206,7 +206,92 @@ Future<NormalizedTranscriptImage> normalizeTranscriptImage(
 
 /// Local rendering only. No OCR or file leaves the device. The result can be
 /// passed to readPages; each PDF page remains separately addressable.
-Future<List<Uint8List>> renderTranscriptPdf(Uint8List bytes) async {
+Future<List<Uint8List>> renderTranscriptPdf(Uint8List bytes) async =>
+    (await _readTranscriptPdf(
+      bytes,
+      recognize: false,
+    )).map((p) => p.uprightBytes).toList();
+
+/// Digital glyph rectangles are used before OCR. If the page has no usable
+/// table text, including scanned pages, the same local geometry OCR is used.
+/// PDF text is untrusted source evidence and still requires user confirmation.
+Future<List<TranscriptGeometryPage>> readTranscriptPdf(
+  Uint8List bytes, {
+  DeviceTranscriptGeometryReader? reader,
+  String scheme = 'rank5',
+}) =>
+    _readTranscriptPdf(bytes, recognize: true, reader: reader, scheme: scheme);
+
+TranscriptGeometryPage reindexTranscriptPage(
+  TranscriptGeometryPage source,
+  int page,
+) => TranscriptGeometryPage(
+  uprightBytes: source.uprightBytes,
+  width: source.width,
+  height: source.height,
+  engineVersion: source.engineVersion,
+  confidenceScopes: source.confidenceScopes,
+  cells: List.unmodifiable(
+    source.cells.map(
+      (c) => TranscriptCell(
+        text: c.text,
+        confidence: c.confidence,
+        region: TranscriptRegion(
+          page: page,
+          left: c.region.left,
+          top: c.region.top,
+          right: c.region.right,
+          bottom: c.region.bottom,
+        ),
+      ),
+    ),
+  ),
+);
+
+/// Preserve exact non-whitespace tokens and real glyph bounds, including slash,
+/// parentheses and decimal punctuation. No synthetic/equal-width boxes.
+List<TranscriptCell> transcriptPdfTextCells(
+  PdfPageRawText raw, {
+  required int page,
+  required double width,
+  required double height,
+}) {
+  if (raw.fullText.length > 200000 ||
+      raw.charRects.length != raw.fullText.length ||
+      !width.isFinite ||
+      !height.isFinite ||
+      width <= 0 ||
+      height <= 0) {
+    return [];
+  }
+  final cells = <TranscriptCell>[];
+  for (final match in RegExp(r'\S+').allMatches(raw.fullText)) {
+    if (match.group(0)!.length > 2000 || cells.length >= 10000) return [];
+    final boxes = raw.charRects
+        .sublist(match.start, match.end)
+        .where((b) => b.isNotEmpty)
+        .toList();
+    if (boxes.isEmpty) continue;
+    final box = boxes.reduce((a, b) => a.merge(b));
+    final region = TranscriptRegion(
+      page: page,
+      left: box.left / width,
+      top: (height - box.top) / height,
+      right: box.right / width,
+      bottom: (height - box.bottom) / height,
+    );
+    if (!region.valid) return [];
+    cells.add(TranscriptCell(text: match.group(0)!, region: region));
+  }
+  return cells;
+}
+
+Future<List<TranscriptGeometryPage>> _readTranscriptPdf(
+  Uint8List bytes, {
+  required bool recognize,
+  DeviceTranscriptGeometryReader? reader,
+  String scheme = 'rank5',
+}) async {
   if (bytes.length < 5 ||
       bytes.length > DeviceTranscriptGeometryReader.maxPageBytes ||
       String.fromCharCodes(bytes.take(5)) != '%PDF-') {
@@ -222,9 +307,10 @@ Future<List<Uint8List>> renderTranscriptPdf(Uint8List bytes) async {
         doc.pages.length > DeviceTranscriptGeometryReader.maxPages) {
       throw const FormatException('TRANSCRIPT_PDF_LIMIT');
     }
-    final output = <Uint8List>[];
+    final output = <TranscriptGeometryPage>[];
     var total = 0;
-    for (final page in doc.pages) {
+    for (var index = 0; index < doc.pages.length; index++) {
+      final page = doc.pages[index];
       final longest = math.max(page.width, page.height);
       if (!longest.isFinite ||
           longest <= 0 ||
@@ -239,8 +325,12 @@ Future<List<Uint8List>> renderTranscriptPdf(Uint8List bytes) async {
       );
       if (raster == null) throw const FormatException('TRANSCRIPT_PDF_RENDER');
       ui.Image? image;
+      late Uint8List pngBytes;
+      late int width, height;
       try {
         image = await raster.createImage();
+        width = image.width;
+        height = image.height;
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
         if (png == null ||
             png.lengthInBytes > DeviceTranscriptGeometryReader.maxPageBytes) {
@@ -250,10 +340,54 @@ Future<List<Uint8List>> renderTranscriptPdf(Uint8List bytes) async {
         if (total > DeviceTranscriptGeometryReader.maxTotalBytes) {
           throw const FormatException('TRANSCRIPT_BATCH_LIMIT');
         }
-        output.add(png.buffer.asUint8List());
+        pngBytes = png.buffer.asUint8List();
       } finally {
         image?.dispose();
         raster.dispose();
+      }
+      var cells = <TranscriptCell>[];
+      if (recognize && page.rotation.index == 0) {
+        try {
+          final raw = await page.loadText();
+          if (raw != null) {
+            cells = transcriptPdfTextCells(
+              raw,
+              page: index,
+              width: page.width,
+              height: page.height,
+            );
+          }
+        } catch (_) {
+          /* OCR fallback for malformed/missing embedded text. */
+        }
+      }
+      final hasTable =
+          cells.isNotEmpty &&
+          const TranscriptTableParser()
+              .parse([
+                ...output.expand((p) => p.cells),
+                ...cells,
+              ], scheme: scheme)
+              .rows
+              .any((r) => r.source.any((c) => c.region.page == index));
+      if (recognize && !hasTable) {
+        output.add(
+          await (reader ?? DeviceTranscriptGeometryReader()).readPage(
+            pngBytes,
+            page: index,
+          ),
+        );
+      } else {
+        output.add(
+          TranscriptGeometryPage(
+            uprightBytes: pngBytes,
+            cells: List.unmodifiable(cells),
+            width: width,
+            height: height,
+            engineVersion: 'pdfrx-glyph-table-v1',
+            confidenceScopes: const {},
+          ),
+        );
       }
     }
     return output;
