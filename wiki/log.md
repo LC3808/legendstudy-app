@@ -6433,3 +6433,6 @@ Owner직접실행위임후Migration20261212050511적용,38응시/461발생/339�
 
 - 최종 정적 검사: SQL314문장·105FK·50표RLS, OpenAPI42/116, 합성Schema11·Rule5 PASS. 런타임/DB 적용0. 재현 스크립트와검증결과는기존Wiki/design아래에보존.
 - 공식 게시22b98714 push 후 official checker 전체PASS(current-status11,905bytes/links4,446). 설계소스d59e199b, Wiki만선택게시·APP90hash보존·기존e4e9c417제품미병합.
+## 2026-12-12 사용자 확보 우선 사업 전략 확정
+
+Owner결정을제품전략/수익화/장기데이터/수능오답/내신문서에연결. 무료단계출시·통합프리미엄공동출시/상품·구독HOLD·기존무료/논술/광고보존,공통서버entitlement 및KPI정의v1반영. 실제KPI수집/수치산출·제품코드/DB/빌드/배포변경0,진행개발중단0. [단일전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄).

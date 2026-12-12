@@ -1,5 +1,9 @@
 # Academic Analytics → Achievement → Admissions Engine Roadmap
 
+## 최신 출시 정책 — 2026-12-12
+
+[사용자 확보 우선](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄)에 따라 완성된 무료 성적 관리·기본 분석은 단계 출시하고, 심층 입시 분석/합격 가능성 예측/AI 학습 전략은 통합 프리미엄 후보로 보존한다. 전체 통합 프리미엄 완성 후 공동 출시하며 기존 무료 기능을 임의 유료화하지 않는다. 내신2028/5등급 상세 구조 우선·대량구축후속. 기존 공식규칙/개인예측 구분과 근거 검증은 유지하며 이번 후보 채택을 예측 구현·정확도 승인으로 확대하지 않는다.
+
 ## Phased and source-gated — Owner clarification 2026-09-30
 
 Academic/Admission은 CANCELLED/UNKNOWN이 아니라 **PHASED + SOURCE_GATED**다.
