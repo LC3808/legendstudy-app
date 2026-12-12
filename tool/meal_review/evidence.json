@@ -1,0 +1,34 @@
+{
+  "verified_on": "2026-12-12",
+  "base_source": "9d668c2d96519557ddcdd44b52c1f12d69a75b27",
+  "branch": "codex/meal-community-20261212",
+  "scope": "synthetic isolated; no production mutations",
+  "tests": {
+    "postgresql17": 60,
+    "flutter_community": 6,
+    "flutter_meal_deletion_regression": 51,
+    "deno_image_deletion_worker": 26,
+    "changed_files_analyze": "PASS",
+    "media_typecheck": "PASS",
+    "browser_comment_persisted_rows": 1
+  },
+  "builds": {
+    "android_debug": "BUILT",
+    "ios_simulator": "BUILT",
+    "flutter_web_review": "BUILT"
+  },
+  "screenshots": "build/meal-review/screenshots (12 independent PNGs; synthetic tray fixture)",
+  "preview": "http://127.0.0.1:8786",
+  "not_tested": [
+    "Production JWT/Storage/Edge E2E",
+    "physical camera/permissions/HEIC",
+    "deployed cleanup cron observation",
+    "Store submission/approval"
+  ],
+  "deployment": "APPROVAL_PENDING / DEPLOYMENT_PENDING",
+  "native_build_metadata": {
+    "version": "1.0.6",
+    "build": 88,
+    "note": "Inherited pubspec compile-only debug/simulator artifacts; NOT installed or a Store candidate. APP91 release artifacts preserved."
+  }
+}

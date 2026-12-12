@@ -153,3 +153,7 @@ features and meaningful Guest/free access remain. This update implements nothing
 ## 2026-11-30 Owner 우선순위
 
 [최신결정](decisions.md#2026-11-30--고1고2-학습-강화-및-매출-전-운영비-억제): 고1·고2 학습서비스 강화/장기유료전환, 매출전운영비억제, PITR보류. 현 단계는 P0운영안정성 확인과기존APP89 QA준비이며 신규제품·운영변경승인은아니다. 가입추세와매출보고는실제계측과구분한다.
+
+## 2026-12-12 Meal community parallel delivery
+
+Owner는 급식 자랑을 무료 사용자 참여 기능으로 승격해 내신 LAB 개선과 병행 구현하도록 지시했다. [현재 구현·검수·운영 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)와 [결정](decisions.md#2026-12-12--급식-자랑-무료-커뮤니티-격리-구현-승인)을 따른다. 사진 피드·작성·댓글·좋아요·소유자 관리·신고/차단/관리자까지 초기 범위이며 하단 탭/새 상품/대댓글/개인메시지는 추가하지 않는다. 운영 Migration/배포·스토어는 별도 절차, APP91과 내신 진행은 보존한다.

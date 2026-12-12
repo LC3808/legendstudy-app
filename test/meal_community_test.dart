@@ -1,0 +1,305 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:legendstudy_app/core/theme/app_theme.dart';
+import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
+import 'package:legendstudy_app/features/meal_community/meal_repository.dart';
+import 'package:legendstudy_app/features/meal_community/meal_pages.dart';
+import 'package:legendstudy_app/features/personal/personal_providers.dart';
+import 'package:legendstudy_app/features/personal/domain/personal_models.dart';
+import 'package:legendstudy_app/features/school/school_providers.dart';
+import 'package:legendstudy_app/features/school/domain/school.dart';
+import 'package:legendstudy_app/features/school/presentation/home_meal_card.dart';
+
+const user = '00000000-0000-4000-8000-000000000001';
+final picture = File('test/fixtures/meal_community/tray.png').readAsBytesSync();
+MealJson post({bool mine = false}) => {
+  'id': 'p1',
+  'author_id': mine ? user : 'other',
+  'nickname': mine ? '급식탐험가' : '점심이좋아',
+  'school_name': '검수고등학교',
+  'body': '오늘은 달걀말이가 제일 맛있었어요!',
+  'created_at': '2026-12-12T03:20:00Z',
+  'state': 'published',
+  'mine': mine,
+  'images': [
+    {'id': 'i1'},
+  ],
+  'liked': false,
+  'likes': 12,
+  'comments': 1,
+};
+
+class FakeMeals implements MealCommunityApi {
+  bool fail = false;
+  final calls = <String>[];
+  final requests = <MealJson>[];
+  @override
+  Future<dynamic> call(String a, [MealJson d = const {}]) async {
+    calls.add(a);
+    requests.add(d);
+    if (fail && ['like', 'create'].contains(a)) throw Exception('offline');
+    return switch (a) {
+      'policy' => {'max_images': 3, 'max_bytes': 5242880, 'accepted': true},
+      'feed' => [post(mine: d['scope'] == 'mine')],
+      'detail' => post(),
+      'comments' => [
+        {
+          'id': 'c1',
+          'author_id': user,
+          'nickname': '급식탐험가',
+          'school_name': '검수고등학교',
+          'body': '우리 학교도 오늘 달걀말이 나왔어요.',
+          'created_at': '2026-12-12T04:00:00Z',
+          'mine': true,
+          'is_author': false,
+          'liked': false,
+          'likes': 2,
+        },
+      ],
+      'admin_queue' => {
+        'pending': [
+          {...post(), 'state': 'pending'},
+        ],
+        'reports': [
+          {
+            'post_id': 'p1',
+            'comment_id': null,
+            'author_id': 'other',
+            'body': '오늘 점심 사진',
+            'reason': 'privacy',
+            'created_at': '2026-12-12T04:00:00Z',
+          },
+        ],
+      },
+      'blocks' => [
+        {'id': 'other', 'nickname': '차단한 사용자'},
+      ],
+      _ => {},
+    };
+  }
+
+  @override
+  Future<void> prepare() async {}
+  @override
+  Future<String> upload(String id, Uint8List bytes) async => id;
+  @override
+  Future<Uint8List> image(String id, {bool feed = true}) async => picture;
+}
+
+class PickPhoto implements MealPhotoPicker {
+  @override
+  Future<Uint8List?> pick(ImageSource source) async => picture;
+}
+
+class SelectedSchool extends SchoolSelection {
+  @override
+  Future<School?> build() async => const School(
+    officeCode: 'T10',
+    schoolCode: '100001',
+    name: '검수고등학교',
+    schoolType: '고등학교',
+    address: '',
+  );
+}
+
+final boundary = GlobalKey();
+Future<void> mount(
+  WidgetTester t,
+  Widget page,
+  FakeMeals api, {
+  double scale = 1,
+  double width = 390,
+}) async {
+  t.view.physicalSize = Size(width, 844);
+  t.view.devicePixelRatio = 1;
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: [
+        mealCommunityApiProvider.overrideWithValue(api),
+        mealPhotoPickerProvider.overrideWithValue(PickPhoto()),
+        authStateProvider.overrideWith(
+          (ref) => Stream.value(const AuthStatus(user)),
+        ),
+        currentProfileProvider.overrideWith(
+          (ref) async => const UserProfile(
+            id: user,
+            displayName: '급식탐험가',
+            neisOfficeCode: 'T10',
+            neisSchoolCode: '100001',
+          ),
+        ),
+        schoolSelectionProvider.overrideWith(SelectedSchool.new),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light.copyWith(
+          textTheme: AppTheme.light.textTheme.apply(fontFamily: 'MealReview'),
+          appBarTheme: AppTheme.light.appBarTheme.copyWith(
+            titleTextStyle: AppTheme.light.appBarTheme.titleTextStyle?.copyWith(
+              fontFamily: 'MealReview',
+            ),
+          ),
+          chipTheme: AppTheme.light.chipTheme.copyWith(
+            labelStyle: AppTheme.light.chipTheme.labelStyle?.copyWith(
+              fontFamily: 'MealReview',
+            ),
+          ),
+        ),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
+          child: RepaintBoundary(key: boundary, child: child!),
+        ),
+        home: page,
+      ),
+    ),
+  );
+  await t.pumpAndSettle();
+  expect(t.takeException(), isNull);
+}
+
+Future<void> capture(WidgetTester t, String name) async {
+  if (!const bool.fromEnvironment('MEAL_RENDER')) return;
+  await t.runAsync(() async {
+    await precacheImage(MemoryImage(picture), boundary.currentContext!);
+  });
+  await t.pumpAndSettle();
+  await t.runAsync(() async {
+    final im =
+        await (boundary.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary)
+            .toImage(pixelRatio: 2);
+    final b = await im.toByteData(format: ui.ImageByteFormat.png);
+    Directory('build/meal-review/screenshots').createSync(recursive: true);
+    File('build/meal-review/screenshots/$name.png')
+        .writeAsBytesSync(b!.buffer.asUint8List());
+    im.dispose();
+  });
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    await (FontLoader('MealReview')..addFont(
+          File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
+              .readAsBytes()
+              .then(ByteData.sublistView),
+        ))
+        .load();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+  });
+  tearDown(() {});
+  testWidgets('feed renders, filters and optimistic failure rolls back', (
+    t,
+  ) async {
+    final api = FakeMeals();
+    await mount(t, const MealFeedPage(), api);
+    await capture(t, '02-feed');
+    await t.tap(find.text('우리 학교'));
+    await t.pumpAndSettle();
+    expect(api.requests.any((r) => r['scope'] == 'school'), true);
+    await capture(t, '03-school-feed');
+    api.fail = true;
+    await t.tap(find.text('12'));
+    await t.pumpAndSettle();
+    expect(find.text('12'), findsOneWidget);
+    expect(find.textContaining('완료하지 못했어요'), findsOneWidget);
+  });
+  testWidgets('compose selection and failed submit preserve draft', (t) async {
+    final api = FakeMeals()..fail = true;
+    await mount(t, const MealComposePage(), api);
+    await t.tap(find.text('사진 선택 (0/3)'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), '오늘 급식 최고!');
+    await capture(t, '04-compose');
+    await t.ensureVisible(find.text('등록하기'));
+    await t.tap(find.text('등록하기'));
+    await t.pumpAndSettle();
+    expect(find.text('오늘 급식 최고!'), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+    expect(api.calls.where((a) => a == 'create').length, 1);
+  });
+  testWidgets('detail comments and report sheet', (t) async {
+    final api = FakeMeals();
+    await mount(t, const MealDetailPage(id: 'p1'), api);
+    await capture(t, '05-detail');
+    await t.drag(find.byType(ListView), const Offset(0, -400));
+    await t.pumpAndSettle();
+    await capture(t, '06-comments');
+    await t.tap(find.byKey(const Key('meal-post-menu')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('신고'));
+    await t.pumpAndSettle();
+    await capture(t, '07-report');
+    await t.tap(find.text('얼굴·개인정보 노출'));
+    await t.pumpAndSettle();
+    expect(api.calls, contains('report'));
+  });
+  testWidgets('admin review and approval', (t) async {
+    final api = FakeMeals();
+    await mount(t, const MealAdminPage(), api);
+    await capture(t, '08-admin');
+    await t.ensureVisible(find.text('공개 승인'));
+    await t.tap(find.text('공개 승인'));
+    await t.pumpAndSettle();
+    expect(api.calls, contains('moderate'));
+  });
+  testWidgets('own posts, editing and blocks', (t) async {
+    final api = FakeMeals();
+    await mount(t, const MealFeedPage(initialScope: 'mine'), api);
+    await capture(t, '09-my-posts');
+    await mount(t, MealComposePage(post: post(mine: true)), api);
+    await capture(t, '10-edit');
+    expect(find.text('사진 삭제'), findsOneWidget);
+    await mount(t, const MealBlocksPage(), api);
+    await capture(t, '11-blocks');
+    await t.tap(find.text('차단 해제'));
+    await t.pumpAndSettle();
+    expect(api.calls, contains('block'));
+  });
+  testWidgets('meal entry and small large text layouts', (t) async {
+    final api = FakeMeals();
+    await mount(
+      t,
+      Scaffold(
+        appBar: AppBar(title: const Text('우리 학교 급식')),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: MealSummary(
+            meals: const [
+              Meal(
+                date: '20261212',
+                mealType: '중식',
+                menuItems: ['찰현미밥', '미역국', '닭갈비', '달걀말이', '배추김치'],
+              ),
+            ],
+            schoolName: '검수고등학교',
+            now: DateTime.utc(2026, 12, 12, 3),
+          ),
+        ),
+      ),
+      api,
+    );
+    await t.tap(find.byKey(const Key('meal-expand')));
+    await t.pumpAndSettle();
+    await capture(t, '01-meal-entry');
+    for (final page in [
+      const MealFeedPage(),
+      const MealComposePage(),
+      const MealDetailPage(id: 'p1'),
+      const MealAdminPage(),
+    ]) {
+      await mount(t, page, api, scale: 2, width: 320);
+      expect(t.takeException(), isNull);
+    }
+    await capture(t, '12-small-large-text');
+  });
+}

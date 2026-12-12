@@ -262,3 +262,8 @@ APP88→후보의 동일bundle·서명 업데이트는 NOT_TESTED. QA의별도bu
 기존QA빌드iOS DART_DEFINES에BADGES_RELEASE_ENABLED없음(코드defaultfalse)확인. 운영지급과앱조회gate를구분하고동일제품e403소스의별도QA에BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true로양OS빌드준비. 기존APP89/기존QA산출물보존. APP88동일서명업데이트/Store제출은미실행.
 
 배지ON QA: 양OS build/install PASS(1.0.8/90,별도bundle),source e403f2cd 동일·BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true. Android APK SHA2564e9577a281f97273d2cbeb3320af16664efdb5adf569a2708cb605377785b1bc, iOS Runner SHA256bfb262ed45e8063d57263fd40ef8bdb1743725569982ffb79c5abbb16d521c7e. 별도보존 /private/tmp/app90-badge-liveqa-20261208. Store wrapper변경46bd2d76는Dart QA소스변경아님. 기기설치를실제지급대상UI검증PASS로확대하지않음.
+
+
+## 2026-12-12 급식 커뮤니티 격리 빌드
+
+[급식 구현·검수·출시 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). APP91 source9d668c2d 기반 독립 branch `codex/meal-community-20261212`. Android debug APK/iOS simulator Runner.app BUILT, 공유 Flutter/SQL/서버 검증 TESTED. 이 검증 빌드는 저장소 pubspec 기본값1.0.6(88)을 유지한 컴파일 산출물이며 기기 설치·출시 후보가 아니다. 운영 APP91 1.0.9(91) 정식 산출물·출시 상태는 보존한다. 양OS 업로드/제출/승인/출시0, 새 출시 버전/날짜 미지정. 기능 기본OFF, 운영 Migration/Edge/Storage/cleanup·실계정/실기기 QA APPROVAL_PENDING/DEPLOYMENT_PENDING/NOT_TESTED. 마지막검증2026-12-12.

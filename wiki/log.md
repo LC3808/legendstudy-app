@@ -6301,3 +6301,7 @@ Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불�
 ## 2026-12-12 — 오답노트 Claude 리뷰 보완
 
 WN1/4/5/6 수정, 운영 dependency 읽기 확인, 실제20테이블/38함수 격리28PASS. Flutter2876/9SKIP·Analyze·Python46·SQL98PASS. WN2/3/7 잔여 분리, 승인140·READY685 보존. [범위·근거·미완료](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증). 운영 변경0.
+
+## 2026-12-12 — Meal community isolated implementation
+
+[급식 무료 커뮤니티](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)를 APP91 기반 별도 worktree에 구현. Native 피드/작성/상세/댓글/MY/신고·차단/관리자, server-authoritative RPC·private media·탈퇴 cleanup. SQL60/Flutter6/기존급식·탈퇴51/Deno26 PASS, Android debug·Web 검수판 BUILT. 합성 로컬 DB 브라우저 댓글 저장1 확인·개별12렌더. [소스](https://github.com/LC3808/legendstudy-app/tree/codex/meal-community-20261212). 운영 DB/Edge/Store 변경0, 실제기기·운영JWT/Storage·cleanup관측 NOT_TESTED, default OFF. 내신 병행·APP91보존.

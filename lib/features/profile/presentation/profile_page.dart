@@ -1,3 +1,4 @@
+import '../../meal_community/meal_repository.dart';
 import '../../badges/badge_pages.dart';
 import '../../applications/applications_page.dart';
 import '../../credits/credit_balance.dart';
@@ -86,9 +87,9 @@ class ProfilePage extends ConsumerWidget {
                                 children: [
                                   Text(
                                     p?.displayName ?? '닉네임 설정',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleLarge,
                                   ),
                                   if (p?.displayName?.trim().isNotEmpty != true)
                                     TextButton(
@@ -162,6 +163,12 @@ class ProfilePage extends ConsumerWidget {
           const AspirationsCard(),
           const SizedBox(height: 12),
           const ApplicationsEntry(),
+          if (mealCommunityEnabled)
+            LsListRow(
+              title: '내 급식 자랑',
+              icon: Icons.photo_camera_outlined,
+              onTap: () => context.push('/my/meal-posts'),
+            ),
           const SectionHeader('나의 자료'),
           LsCard(
             level: LsSurfaceLevel.group,

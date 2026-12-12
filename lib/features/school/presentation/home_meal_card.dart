@@ -1,3 +1,6 @@
+import '../../meal_community/meal_repository.dart';
+import '../../meal_community/meal_pages.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -272,11 +275,20 @@ class _MealSummaryState extends State<MealSummary> {
               Flexible(
                 child: Align(
                   alignment: Alignment.centerRight,
-                  child: Text(
-                    widget.schoolName!,
-                    textAlign: TextAlign.right,
-                    style: AppTokens.secondary,
-                  ),
+                  child: mealCommunityEnabled
+                      ? TextButton(
+                          onPressed: () => context.push('/my/school'),
+                          child: Text(
+                            widget.schoolName!,
+                            textAlign: TextAlign.right,
+                            style: AppTokens.secondary,
+                          ),
+                        )
+                      : Text(
+                          widget.schoolName!,
+                          textAlign: TextAlign.right,
+                          style: AppTokens.secondary,
+                        ),
                 ),
               ),
             ],
@@ -298,6 +310,15 @@ class _MealSummaryState extends State<MealSummary> {
             ),
           ],
         ),
+        if (!expanded && mealCommunityEnabled)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => context.push('/meals/community'),
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: const Text('급식 자랑'),
+            ),
+          ),
         if (!expanded)
           Text(
             plan.isEmpty
@@ -308,9 +329,15 @@ class _MealSummaryState extends State<MealSummary> {
           ),
         if (expanded) ...[
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: 12,
+            runSpacing: 12,
             children: [
+              if (mealCommunityEnabled)
+                TextButton.icon(
+                  onPressed: () => context.push('/meals/community'),
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: const Text('급식 자랑'),
+                ),
               for (final option in dates.take(3))
                 ChoiceChip(
                   showCheckmark: false,
@@ -337,6 +364,30 @@ class _MealSummaryState extends State<MealSummary> {
               Text(meal.menuItems.join('\n')),
             ],
         ],
+        if (expanded && mealCommunityEnabled)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Consumer(
+              builder: (context, ref, _) => OutlinedButton.icon(
+                onPressed: () async {
+                  try {
+                    if (await mealReady(context, ref) && context.mounted) {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const MealComposePage(),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (context.mounted) mealSnack(context, e);
+                  }
+                },
+                icon: const Icon(Icons.add_a_photo_outlined),
+                label: const Text('급식 사진 자랑하기'),
+              ),
+            ),
+          ),
       ],
     );
   }

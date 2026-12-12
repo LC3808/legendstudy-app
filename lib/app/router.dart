@@ -1,3 +1,5 @@
+import '../features/meal_community/meal_pages.dart';
+import '../features/meal_community/meal_repository.dart';
 import '../features/wrong_notes/wrong_note_host.dart';
 import '../features/badges/badge_pages.dart';
 import '../features/learning/learning_widgets.dart';
@@ -127,6 +129,20 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      if (mealCommunityEnabled) ...[
+        GoRoute(
+          path: '/meals/community',
+          builder: (_, _) => const MealFeedPage(),
+        ),
+        GoRoute(
+          path: '/my/meal-posts',
+          builder: (_, _) => const MealFeedPage(initialScope: 'mine'),
+        ),
+        GoRoute(
+          path: '/my/admin/meals',
+          builder: (_, _) => const MealAdminPage(),
+        ),
+      ],
       GoRoute(path: '/', redirect: (context, state) => '/home'),
       GoRoute(path: '/browse', redirect: (_, _) => '/materials'),
       GoRoute(path: '/saved', redirect: (_, _) => '/my/saved'),
