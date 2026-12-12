@@ -96,6 +96,10 @@
       "sha256": "f1ec30930c31d5b31b08e2b88bdaf22ecfde89f5ef2953fcd720a7b27cb9ecc1",
       "bytes": 2369
     },
+    "supabase/config.toml": {
+      "sha256": "a5a4018edd40d95f02b51ac5fc776648103c2f96693b9b3171d5d2e7f95c5779",
+      "bytes": 537
+    },
     "supabase/functions/account-deletion-worker/storage.ts": {
       "sha256": "73bc5718b61125ef365ab3161fb443f9292fca7756a05b5849e5c900088ff985",
       "bytes": 1136
