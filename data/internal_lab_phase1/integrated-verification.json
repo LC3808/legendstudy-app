@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "scope": "Integrated M1–2 isolated implementation; overall product PARTIAL",
+  "source_sha": "b0d84733cedc32b7541a9260a79fe6e9b8f7b47e",
+  "claude_selected_source": "c211e9a0241c03de270076faaf167e3546cc3850",
+  "released_app91_source": "9d668c2d96519557ddcdd44b52c1f12d69a75b27",
+  "tests": {
+    "postgresql17": {
+      "existing": 117,
+      "new": 98,
+      "total": 215,
+      "fail": 0
+    },
+    "http_real_postgresql": 10,
+    "flutter_real_postgresql": 3,
+    "flutter_full": {
+      "pass": 2999,
+      "skip": 11,
+      "fail": 0,
+      "note": "9 legacy skips and 2 explicit local server tests; the latter pass separately"
+    },
+    "final_ui_after_last_layout_change": 23,
+    "ocr_targeted": 59,
+    "android_native_ocr": 1,
+    "dart_analyze": "PASS",
+    "openapi_3_1": "PASS"
+  },
+  "ocr_observation": {
+    "fixture": "test/fixtures/transcript_ocr/synthetic-table.png",
+    "device": "emulator-5580 Android36",
+    "target_cells": 27,
+    "matched_cells": 25,
+    "missing": [
+      "English credits",
+      "English achievement"
+    ],
+    "full_automatic_accuracy": false,
+    "requires_original_review": true,
+    "explicit_corrected_weighted_mean": 1.9,
+    "generalization": "NOT_TESTED"
+  },
+  "manual_web": {
+    "two_course_atomic_save": "PASS",
+    "observed_mean": 2.4,
+    "home_refresh": "PASS"
+  },
+  "apk": {
+    "path": "/Users/woojinchang/Downloads/LegendStudy_InternalLAB_M1M2_20261212/internal-lab-m1m2-synthetic-qa.apk",
+    "bytes": 229653315,
+    "sha256": "7303398cecb16be3f5692e466f66b25491d0dd2ec44e27fa5fce94d4d05fa2ba",
+    "package": "com.legendstudy.app.internallabqa",
+    "version_name": "1.0.9-internal-lab-qa",
+    "version_code": 91,
+    "repository": "explicit memory preview; empty at startup, restart clears synthetic inputs"
+  },
+  "web": {
+    "url": "http://127.0.0.1:9080/",
+    "backend": "http://127.0.0.1:8766/",
+    "repository": "loopback synthetic PostgreSQL8RPC",
+    "build": "PASS"
+  },
+  "not_tested": [
+    "physical camera/picker E2E",
+    "iOS native OCR/new build",
+    "varied actual report formats",
+    "Hosted JWT and account-deletion Worker",
+    "production load/performance",
+    "web digital PDF upload E2E"
+  ],
+  "not_implemented": [
+    "M3 detailed admissions and scenarios",
+    "M4 full exam content delivery",
+    "M5 peer/cohort and integrated mock analyses",
+    "M6 paid AI/private generation/printable PDF and full WEB product",
+    "M7 commercial activation",
+    "WEB image/scanned PDF OCR Worker"
+  ],
+  "production_changes": 0,
+  "real_student_import": 0,
+  "paid_ai_calls": 0
+}

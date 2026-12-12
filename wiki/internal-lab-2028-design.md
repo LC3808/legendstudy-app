@@ -1,6 +1,6 @@
 # 내신 LAB — 2028 대입 중심 Codex 독립 설계
 
-**현재: 2026-12-12 Owner 설계 종료·실제 개발 승인.** [첫 실행 마일스톤](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12)의 SQL/RPC/Flutter/Rule v2를 구현·격리 검증했다. 아래 문서 중심 CROSS_REVIEW_PENDING 및 구현 전 gate는 설계 동결 당시 이력이며 전체 개발 차단 조건으로 사용하지 않는다. 운영 Migration/실데이터 HOLD는 유지한다.
+**현재: Codex 통합 구현 진행.** [M1–2 실제 코드·실측 검증](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12)이 현재 기준이다. Claude 종료·선택 통합 및 기존 2028 설계를 계승한다. 아래 독립 설계/교차검증 대기는 역사이며 구현 gate가 아니다. 운영 Migration/연구실데이터 HOLD는 유지한다.
 
 **기준일 2026-12-12 / CODEX_DESIGN_COMPLETE · CROSS_REVIEW_PENDING · NOT_IMPLEMENTED.** [기존 전체 명세](internal-lab-system-spec.md)를 계승한 추가 설계다. 핵심 대상은 2025학년도 고교 입학생을 중심으로 하는 2028 대입·첫 내신 5등급 cohort이며, 기존 9등급 기록·분석도 유지한다. 입학연도만으로 적용 규정을 확정하지 않는다. 2028 지원자 안에도 졸업생·다른 교육과정 이수자가 있으므로 대입연도, 고교 입학연도, 교육과정, 학기별 기재 규정, 대학 지원자 유형을 각각 보존한다.
 

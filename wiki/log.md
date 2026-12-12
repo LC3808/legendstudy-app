@@ -6461,3 +6461,8 @@ Owner가 실제 개발 승인·문서CROSS_REVIEW_PENDING gate 해제를 결정�
 NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·Rule Schema중복not 결함 수정. source/data생명주기와7보존답변 계승. 코드범위별 Codex독립검토, Claude수행으로표시하지않음. 기존 APP91/운영데이터/서비스 변경0·유료AI0·학생반입0. Full50schema/42API·HostedJWT/탈퇴E2E·전체대학환산·APP91출시통합은 후속, 실제구현 계속. 공식 main에는 Wiki만 선택게시한다.
 
 공식 게시 `b1862563` push 후 공식 main checkout의 `python3 -B tool/check_wiki_handoff.py --official` 전체 PASS. current-status11,319bytes/내부링크4,525, 공식원격·출시·Git정합성 확인. 제품 구현3ebc8c03은 main미병합, Wiki/검수이미지/정적설계결함 증거만 선택게시.
+
+
+## 2026-12-12 — 내신 통합 M1–2·실제 Android OCR 검수
+
+[통합 구현·실측](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex 단독 책임 전환, Claude c211e9a0 UI패턴/출시APP91 제품코드 선택통합. atomic8RPC·typed서버draft·촬영/PDF표 preview·다중행입력·기존study연결 구현. SQL215/HTTP10/FlutterSQL3/전체Flutter2999PASS·11SKIP 및 최종UI23PASS, Analyze/OpenAPI PASS. Android실제OCR 합성27칸중25칸 인식·누락2칸 저장차단 및 수정후1.90 확인; 일반정확도인증아님. NativeQA/WEB검수판 BUILT·운영/유료AI/학생자료/결제변경0. M3–7와Hosted/물리촬영/iOS/WEB사진Worker 남음, 별도인수문서0.
