@@ -12,6 +12,8 @@ import 'package:legendstudy_app/features/school/domain/school.dart';
 
 import 'meal_community_test.dart' as review;
 
+import 'package:legendstudy_app/features/school/presentation/home_meal_card.dart';
+
 class Profiles implements ProfileRepository {
   Profiles({this.nickname, this.school = false});
   String? nickname;
@@ -65,6 +67,23 @@ class Schools implements SchoolRepository {
   Future<School?> find(String officeCode, String schoolCode) async => school;
   @override
   Future<List<Meal>> meals(School school, String date) async => [];
+}
+
+class WelcomeMeals extends review.FakeMeals {
+  bool seen = false;
+  @override
+  Future<dynamic> call(
+    String action, [
+    Map<String, dynamic> data = const {},
+  ]) async {
+    if (action == 'notification_settings' &&
+        data['claim_school_prompt'] == true) {
+      final show = !seen;
+      seen = true;
+      return {'show_school_prompt': show};
+    }
+    return super.call(action, data);
+  }
 }
 
 class Draft extends ConsumerStatefulWidget {
@@ -167,6 +186,7 @@ void main() {
     await t.tap(find.text('게시하기'));
     await t.pumpAndSettle();
     expect(find.text('학교 검색'), findsNothing);
+    await review.capture(t, 'school-nickname-only');
     await t.enterText(find.widgetWithText(TextField, '닉네임 입력'), '가' * 21);
     await t.pump();
     expect(find.text('닉네임은 공백을 제외한 1~20자로 입력해 주세요.'), findsOneWidget);
@@ -239,4 +259,133 @@ void main() {
       isEmpty,
     );
   });
+  for (final width in [360.0, 390.0]) {
+    testWidgets('school welcome later and contextual setup $width', (t) async {
+      final api = WelcomeMeals();
+      final profiles = Profiles();
+      await review.mount(
+        t,
+        const MealFeedPage(),
+        api,
+        width: width,
+        profiles: profiles,
+        schools: Schools(),
+      );
+      expect(find.text('우리 학교를 등록해 보세요!'), findsOneWidget);
+      await review.capture(t, 'school-${width.toInt()}-welcome');
+      await t.tap(find.text('나중에 하기'));
+      await t.pumpAndSettle();
+      expect(find.text('점심이좋아'), findsOneWidget);
+      await t.tap(find.text('우리 학교'));
+      await t.pumpAndSettle();
+      expect(find.text('우리 학교 급식 사진을 모아보세요.'), findsOneWidget);
+      await review.capture(t, 'school-${width.toInt()}-missing');
+      await t.tap(find.text('학교 설정하기'));
+      await t.pumpAndSettle();
+      expect(find.text('닉네임 입력'), findsNothing);
+      await t.enterText(find.widgetWithText(TextField, '학교 검색'), '검수');
+      await t.pump();
+      await t.tap(find.text('검색'));
+      await t.pumpAndSettle();
+      await review.capture(t, 'school-${width.toInt()}-search');
+      await t.tap(find.text('설정 완료'));
+      await t.pumpAndSettle();
+      expect(profiles.school, isTrue);
+      expect(profiles.nickname, isNull);
+      expect(find.text('점심이좋아'), findsOneWidget);
+      expect(api.requests.where((d) => d['scope'] == 'school'), isNotEmpty);
+      await t.pumpWidget(const SizedBox());
+      profiles.school = false;
+      await review.mount(
+        t,
+        const MealFeedPage(),
+        api,
+        width: width,
+        profiles: profiles,
+        schools: Schools(),
+      );
+      expect(find.text('우리 학교를 등록해 보세요!'), findsNothing);
+      await t.pumpWidget(const SizedBox());
+    });
+    testWidgets('home missing and configured school header $width', (t) async {
+      final profiles = Profiles();
+      await review.mount(
+        t,
+        const Scaffold(body: SingleChildScrollView(child: HomeMealCard())),
+        review.FakeMeals(),
+        width: width,
+        profiles: profiles,
+        schools: Schools(),
+        dynamicSchool: true,
+      );
+      expect(find.text('학교 설정'), findsOneWidget);
+      expect(find.text('급식 자랑'), findsOneWidget);
+      await review.capture(t, 'school-${width.toInt()}-home-missing');
+      await t.pumpWidget(const SizedBox());
+      profiles.school = true;
+      await review.mount(
+        t,
+        const Scaffold(body: SingleChildScrollView(child: HomeMealCard())),
+        review.FakeMeals(),
+        width: width,
+        profiles: profiles,
+        schools: Schools(),
+        dynamicSchool: true,
+      );
+      expect(find.text('검수고등학교'), findsOneWidget);
+      await review.capture(t, 'school-${width.toInt()}-home-set');
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+  testWidgets(
+    'welcome primary action updates the mounted home after saving school',
+    (t) async {
+      final profiles = Profiles();
+      final api = WelcomeMeals();
+      await review.mount(
+        t,
+        Scaffold(
+          body: Column(
+            children: [
+              const HomeMealCard(),
+              Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MealFeedPage(),
+                    ),
+                  ),
+                  child: const Text('게시판 열기'),
+                ),
+              ),
+            ],
+          ),
+        ),
+        api,
+        profiles: profiles,
+        schools: Schools(),
+        dynamicSchool: true,
+      );
+      await t.tap(find.text('게시판 열기'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('학교 설정하기'));
+      await t.pumpAndSettle();
+      expect(find.text('닉네임 입력'), findsNothing);
+      await t.enterText(find.widgetWithText(TextField, '학교 검색'), '검수');
+      await t.pump();
+      await t.tap(find.text('검색'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('설정 완료'));
+      await t.pumpAndSettle();
+      expect(find.text('점심이좋아'), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(find.text('검수고등학교'), findsOneWidget);
+      expect(find.text('학교 설정'), findsNothing);
+      expect(profiles.nameWrites, 0);
+      await t.pumpWidget(const SizedBox());
+    },
+  );
 }

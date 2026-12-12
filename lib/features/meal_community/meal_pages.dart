@@ -568,6 +568,8 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
   Object? error;
   int generation = 0;
   final scroll = ScrollController();
+  bool schoolMissing = false;
+  String? promptedOwner;
   @override
   void dispose() {
     scroll.dispose();
@@ -587,6 +589,113 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
       }
     });
     Future.microtask(() => load(reset: true));
+    WidgetsBinding.instance.addPostFrameCallback((_) => welcomeSchool());
+  }
+
+  Future<bool> setupSchool() async {
+    final owner = ref.read(authStateProvider).value?.userId;
+    if (owner == null) {
+      await context.push('/auth');
+      return false;
+    }
+    try {
+      final profile = await ref.read(currentProfileProvider.future);
+      if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
+        return false;
+      }
+      final saved = await showMealProfileSetup(
+        context,
+        profile,
+        requireNickname: false,
+      );
+      if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
+        return false;
+      }
+      if (saved) await load(reset: true);
+      return saved;
+    } catch (e) {
+      if (mounted) mealSnack(context, e);
+      return false;
+    }
+  }
+
+  Future<void> welcomeSchool() async {
+    try {
+      final auth = await ref.read(authStateProvider.future);
+      final owner = auth.userId;
+      if (!mounted || owner == null || promptedOwner == owner) return;
+      promptedOwner = owner;
+      final profile = await ref.read(currentProfileProvider.future);
+      if (!mounted ||
+          ref.read(authStateProvider).value?.userId != owner ||
+          (profile?.neisOfficeCode?.isNotEmpty == true &&
+              profile?.neisSchoolCode?.isNotEmpty == true)) {
+        return;
+      }
+      final result = await ref.read(mealCommunityApiProvider).call(
+        'notification_settings',
+        {'claim_school_prompt': true},
+      ) as Map;
+      if (!mounted ||
+          ref.read(authStateProvider).value?.userId != owner ||
+          result['show_school_prompt'] != true) {
+        return;
+      }
+      final setup = await showModalBottomSheet<bool>(
+        context: context,
+        useSafeArea: true,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (c) => SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const CircleAvatar(
+                  radius: 32,
+                  backgroundColor: AppTokens.primarySoft,
+                  child: Icon(
+                    Icons.school_outlined,
+                    size: 32,
+                    color: AppTokens.primary,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  '우리 학교를 등록해 보세요!',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(c).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  '매일 우리 학교 급식을 확인하고\n친구들의 급식 사진도 구경해요.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 28),
+                FilledButton(
+                  onPressed: () => Navigator.pop(c, true),
+                  child: const Text('학교 설정하기'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.pop(c, false),
+                  child: const Text('나중에 하기'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
+        return;
+      }
+      if (setup == true) await setupSchool();
+    } catch (_) {
+      // Optional guidance must never block reading the national feed.
+    }
   }
 
   Future<void> load({bool reset = false, bool preserve = false}) async {
@@ -598,6 +707,21 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
       error = null;
     });
     try {
+      schoolMissing = false;
+      if (scope == 'school') {
+        final profile = await ref.read(currentProfileProvider.future);
+        if (!mounted || g != generation) return;
+        schoolMissing =
+            profile?.neisOfficeCode?.isNotEmpty != true ||
+            profile?.neisSchoolCode?.isNotEmpty != true;
+        if (schoolMissing) {
+          setState(() {
+            posts = [];
+            more = false;
+          });
+          return;
+        }
+      }
       final data = await ref.read(mealCommunityApiProvider).call('feed', {
         'scope': scope,
         'sort': sort,
@@ -721,6 +845,7 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
       generation++;
       posts = [];
       Future.microtask(() => load(reset: true));
+      Future.microtask(welcomeSchool);
     });
     return Scaffold(
       appBar: AppBar(
@@ -870,6 +995,30 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
               );
             }
             if (index == posts.length + 1) {
+              if (schoolMissing && !loading) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 48,
+                    horizontal: 16,
+                  ),
+                  child: Column(
+                    children: [
+                      const Icon(
+                        Icons.school_outlined,
+                        size: 40,
+                        color: AppTokens.primary,
+                      ),
+                      const SizedBox(height: 16),
+                      const Text('우리 학교 급식 사진을 모아보세요.'),
+                      const SizedBox(height: 20),
+                      FilledButton(
+                        onPressed: setupSchool,
+                        child: const Text('학교 설정하기'),
+                      ),
+                    ],
+                  ),
+                );
+              }
               return Column(
                 children: [
                   if (loading) const CircularProgressIndicator(),
@@ -881,8 +1030,8 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
                     ),
                     if (error.toString().contains('SCHOOL_REQUIRED'))
                       TextButton(
-                        onPressed: () => context.push('/my/school'),
-                        child: const Text('학교 설정'),
+                        onPressed: setupSchool,
+                        child: const Text('학교 설정하기'),
                       ),
                     if (ref.read(authStateProvider).value?.userId == null)
                       TextButton(

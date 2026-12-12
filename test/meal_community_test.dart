@@ -252,6 +252,7 @@ Future<void> mount(
   double width = 390,
   ProfileRepository? profiles,
   SchoolRepository? schools,
+  bool dynamicSchool = false,
 }) async {
   t.view.physicalSize = Size(width, 844);
   t.view.devicePixelRatio = 1;
@@ -277,7 +278,11 @@ Future<void> mount(
                   neisSchoolCode: '100001',
                 ),
         ),
-        schoolSelectionProvider.overrideWith(SelectedSchool.new),
+        schoolSelectionProvider.overrideWith(
+          dynamicSchool ? SchoolSelection.new : SelectedSchool.new,
+        ),
+        if (dynamicSchool)
+          mealBoundaryRefreshEnabledProvider.overrideWithValue(false),
       ],
       child: MaterialApp(
         theme: AppTheme.light.copyWith(
