@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from tool.internal_admissions.service import dispatch as admission_dispatch
 from tool.internal_admissions.adapter import RequestError
 from tool.essay_lab.school_generation import SchoolGenerationReviewService
+from tool.essay_lab.school_generation_v2 import SchoolGenerationMultiReviewService
 
 BIN = Path('/opt/homebrew/opt/postgresql@17/bin')
 OWNER = '00000000-0000-0000-0000-000000000001'
@@ -124,6 +125,7 @@ def rpc(sql, name, params):
 
 def handler(sql):
     generation = SchoolGenerationReviewService(isolated_fixture=True, owner=OWNER)
+    generation_v2 = SchoolGenerationMultiReviewService(isolated_fixture=True, owner=OWNER)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
             pass  # Never log grade values or payloads.
@@ -167,7 +169,8 @@ def handler(sql):
                     raise ValueError('INVALID_REQUEST')
                 params = json.loads(self.rfile.read(length), parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
                 if self.path.startswith('/school-generation/'):
-                    self.reply(200, generation.dispatch('POST', self.path, params))
+                    service = generation_v2 if self.path.startswith('/school-generation/v2/') else generation
+                    self.reply(200, service.dispatch('POST', self.path, params))
                 else:
                     self.reply(200, rpc(sql, name, params))
             except RequestError as error:

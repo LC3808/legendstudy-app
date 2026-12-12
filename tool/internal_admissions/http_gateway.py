@@ -77,7 +77,7 @@ def handler(backend_factory, dispatch, request_error, *, allowed_origins=()):
                 status = 403
             elif code in {'REVISION_CONFLICT', 'REQUEST_REUSED', 'RECORD_DELETED', 'GRADE_SNAPSHOT_CHANGED_RETRY'}:
                 status = 409
-            elif code in {'BACKEND_UNAVAILABLE', 'BACKEND_RESPONSE_BUDGET'}:
+            elif code in {'BACKEND_UNAVAILABLE', 'BACKEND_RESPONSE_BUDGET', 'FEATURE_DISABLED'}:
                 status = 503
             else:
                 status = 400
@@ -133,7 +133,17 @@ def handler(backend_factory, dispatch, request_error, *, allowed_origins=()):
                                     parse_constant=invalid_constant, object_pairs_hook=unique_object)
                 if not isinstance(params, dict):
                     self.fail('INVALID_REQUEST')
-                result = dispatch(self.path[5:], params, backend_factory(bearer))
+                backend = backend_factory(bearer)
+                # Fail closed on an absent deployment, malformed capability, or OFF.
+                # Use the caller's JWT; never cache availability across requests.
+                try:
+                    capabilities = backend.rpc('internal_lab_capabilities', {})
+                except (request_error, OSError, ValueError, TypeError, KeyError):
+                    self.fail('FEATURE_DISABLED')
+                if (not isinstance(capabilities, dict)
+                        or capabilities.get('admissions_analysis') is not True):
+                    self.fail('FEATURE_DISABLED')
+                result = dispatch(self.path[5:], params, backend)
                 self.reply(200, result)
             except request_error as error:
                 self.reject(error)

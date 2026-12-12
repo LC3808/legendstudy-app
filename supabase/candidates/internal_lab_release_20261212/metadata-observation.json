@@ -1,0 +1,233 @@
+{
+  "scope": "catalog metadata only; no student rows",
+  "buckets": [
+    {
+      "id": "profile-avatars",
+      "mime": [
+        "image/png"
+      ],
+      "limit": 1048576,
+      "public": false
+    },
+    {
+      "id": "math-private",
+      "mime": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "application/pdf"
+      ],
+      "limit": 20971520,
+      "public": false
+    },
+    {
+      "id": "essay-material-originals",
+      "mime": [
+        "application/pdf"
+      ],
+      "limit": 33554432,
+      "public": false
+    },
+    {
+      "id": "notice-media",
+      "mime": [
+        "image/webp"
+      ],
+      "limit": 5242880,
+      "public": false
+    }
+  ],
+  "lifecycle": [
+    {
+      "md5": "5bb28e0026f17746239e4369a772a5ce",
+      "name": "account_private.allowed",
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "u uuid",
+      "security_definer": true
+    },
+    {
+      "md5": "e48a7203c22b570c80e65ed51a7d20c9",
+      "name": "account_private.lock_subject",
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "u uuid",
+      "security_definer": true
+    },
+    {
+      "md5": "657945f59ed98429a189ac47d46c1a0d",
+      "name": "account_private.personal_write_gate",
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "",
+      "security_definer": true
+    }
+  ],
+  "project_ref": "stlhijzpjfgwwdgunlsd",
+  "verified_at": "2026-12-12T11:50:07.941239+00:00",
+  "dependencies": [
+    {
+      "type": "uuid",
+      "column": "attempt_id",
+      "nullable": "NO",
+      "relation": "mock_exam_result_snapshots"
+    },
+    {
+      "type": "uuid",
+      "column": "user_id",
+      "nullable": "NO",
+      "relation": "mock_exam_result_snapshots"
+    },
+    {
+      "type": "smallint",
+      "column": "academic_year",
+      "nullable": "YES",
+      "relation": "mock_exam_result_snapshots"
+    },
+    {
+      "type": "smallint",
+      "column": "grade_level",
+      "nullable": "YES",
+      "relation": "mock_exam_result_snapshots"
+    },
+    {
+      "type": "jsonb",
+      "column": "grade_basis",
+      "nullable": "NO",
+      "relation": "mock_exam_result_snapshots"
+    },
+    {
+      "type": "uuid",
+      "column": "id",
+      "nullable": "NO",
+      "relation": "student_target_universities"
+    },
+    {
+      "type": "uuid",
+      "column": "user_id",
+      "nullable": "NO",
+      "relation": "student_target_universities"
+    },
+    {
+      "type": "uuid",
+      "column": "university_id",
+      "nullable": "NO",
+      "relation": "student_target_universities"
+    },
+    {
+      "type": "timestamp with time zone",
+      "column": "created_at",
+      "nullable": "NO",
+      "relation": "student_target_universities"
+    },
+    {
+      "type": "uuid",
+      "column": "id",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    },
+    {
+      "type": "uuid",
+      "column": "user_id",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    },
+    {
+      "type": "timestamp with time zone",
+      "column": "started_at",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    },
+    {
+      "type": "timestamp with time zone",
+      "column": "ended_at",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    },
+    {
+      "type": "jsonb",
+      "column": "active_segments",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    },
+    {
+      "type": "timestamp with time zone",
+      "column": "created_at",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    },
+    {
+      "type": "boolean",
+      "column": "include_in_study_total",
+      "nullable": "NO",
+      "relation": "study_sessions"
+    }
+  ],
+  "existing_rpc": [
+    "account_service_allowed",
+    "list_own_mock_results",
+    "list_own_wrong_notes"
+  ],
+  "new_relation_count": 0,
+  "storage_policy_count": 148,
+  "storage_observation": "148 existing policies reference bucket_id; package adds a restrictive new-bucket gate. Real Storage API behavior NOT_TESTED.",
+  "default_acl": [
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "kind": "S",
+      "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "kind": "f",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "kind": "r",
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "kind": "S",
+      "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "kind": "f",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "kind": "r",
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "kind": "S",
+      "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "kind": "f",
+      "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "kind": "r",
+      "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+    }
+  ]
+}

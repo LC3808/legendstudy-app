@@ -53,6 +53,7 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
   @override
   void initState() {
     super.initState();
+    if (widget.repository.multiSubject) count = 2;
     load();
   }
 
@@ -66,6 +67,8 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
       result = null;
       job = null;
       pendingRequest = null;
+      count = widget.repository.multiSubject ? 2 : 3;
+      difficulty = 'standard';
       loading = true;
       busy = false;
       load();
@@ -105,7 +108,9 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
         for (final s in sources.where((s) => selected.contains(s.id)))
           s.reference(),
       ],
-      'scope': 'linear_equation',
+      'scope': widget.repository.multiSubject
+          ? 'authored_subject'
+          : 'linear_equation',
       'difficulty': difficulty,
       'count': count,
     };
@@ -306,7 +311,7 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
                             style: LabText.card,
                           ),
                           subtitle: Text(
-                            '${source.text}\n일차방정식 · 합성 원본',
+                            '${source.text}\n${widget.repository.multiSubject ? '독립 제작 검수 원본' : '일차방정식 · 합성 원본'}',
                             style: AppTokens.secondary,
                           ),
                           value: selected.contains(source.id),
@@ -314,6 +319,9 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
                               ? null
                               : (v) => setState(() {
                                   pendingRequest = null;
+                                  if (widget.repository.multiSubject) {
+                                    selected.clear();
+                                  }
                                   v == true
                                       ? selected.add(source.id)
                                       : selected.remove(source.id);
@@ -325,31 +333,51 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
                     gap(20),
                     const LabSectionHeader('생성 조건'),
                     gap(),
-                    const Text('범위: 일차방정식', style: AppTokens.body),
-                    gap(),
-                    DropdownButtonFormField<String>(
-                      initialValue: difficulty,
-                      isExpanded: true,
-                      decoration: const InputDecoration(labelText: '목표 난이도'),
-                      items: const [
-                        DropdownMenuItem(value: 'easy', child: Text('기초')),
-                        DropdownMenuItem(value: 'standard', child: Text('보통')),
-                        DropdownMenuItem(value: 'challenge', child: Text('도전')),
-                      ],
-                      onChanged: busy || pendingRequest != null
-                          ? null
-                          : (v) => setState(() {
-                              difficulty = v!;
-                              pendingRequest = null;
-                            }),
+                    Text(
+                      widget.repository.multiSubject
+                          ? '범위: 선택 과목의 독립 제작 문항'
+                          : '범위: 일차방정식',
+                      style: AppTokens.body,
                     ),
+                    gap(),
+                    if (widget.repository.multiSubject)
+                      const Text(
+                        '난이도: 검수용 고정 · AI 난이도 조절 미실행',
+                        style: AppTokens.caption,
+                      )
+                    else
+                      DropdownButtonFormField<String>(
+                        initialValue: difficulty,
+                        isExpanded: true,
+                        decoration: const InputDecoration(labelText: '목표 난이도'),
+                        items: const [
+                          DropdownMenuItem(value: 'easy', child: Text('기초')),
+                          DropdownMenuItem(
+                            value: 'standard',
+                            child: Text('보통'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'challenge',
+                            child: Text('도전'),
+                          ),
+                        ],
+                        onChanged: busy || pendingRequest != null
+                            ? null
+                            : (v) => setState(() {
+                                difficulty = v!;
+                                pendingRequest = null;
+                              }),
+                      ),
                     gap(),
                     DropdownButtonFormField<int>(
                       initialValue: count,
                       isExpanded: true,
                       decoration: const InputDecoration(labelText: '문항 수'),
                       items: [
-                        for (final n in [1, 3, 5, 10])
+                        for (final n
+                            in (widget.repository.multiSubject
+                                ? [1, 2]
+                                : [1, 3, 5, 10]))
                           DropdownMenuItem(value: n, child: Text('$n문항')),
                       ],
                       onChanged: busy || pendingRequest != null
@@ -360,8 +388,10 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
                             }),
                     ),
                     gap(),
-                    const Text(
-                      '검수판은 일차방정식 계산과 정답·풀이 단계만 확인해요. 실제 난이도와 교육 적합성은 아직 검증하지 않았어요.',
+                    Text(
+                      widget.repository.multiSubject
+                          ? '독립 제작 참조 답안과 지원 계산을 확인해요. 실제 AI 생성·독립 모델 의미 검증은 아직 실행하지 않았어요.'
+                          : '검수판은 일차방정식 계산과 정답·풀이 단계만 확인해요. 실제 난이도와 교육 적합성은 아직 검증하지 않았어요.',
                       style: AppTokens.caption,
                     ),
                     gap(),
@@ -376,11 +406,19 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(job!.label, style: LabText.section),
+                          Text(
+                            widget.repository.multiSubject &&
+                                    job!.state == 'completed'
+                                ? '검수용 PDF 준비 완료'
+                                : job!.label,
+                            style: LabText.section,
+                          ),
                           gap(8),
                           Text(switch (job!.state) {
                             'completed' =>
-                              '독립 계산으로 정답과 풀이 단계를 확인했어요. 공개 자료로 게시하지 않아요.',
+                              widget.repository.multiSubject
+                                  ? '참조 답안 대조·지원 계산 확인. 모델 의미 검증은 미실행이며 공개 자료로 게시하지 않아요.'
+                                  : '독립 계산으로 정답과 풀이 단계를 확인했어요. 공개 자료로 게시하지 않아요.',
                             'failed' => '정답·해설 검증을 통과하지 못해 파일을 제공하지 않아요.',
                             'reconciling' => '중복 생성 없이 처리 결과를 확인해야 해요.',
                             'revoked' => '원본 문항을 다시 선택해 주세요.',

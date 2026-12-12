@@ -27,7 +27,7 @@ void main() {
   final generation = server.isEmpty
       ? null
       : SchoolGenerationPage(
-          repository: ReviewSchoolGenerationRepository(server),
+          repository: ReviewSchoolGenerationRepository(server, multiSubject: true),
         );
   runApp(
     ProviderScope(

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-12",
+  "status": "LOCAL_REFERENCE_DATA_ONLY_NOT_DB_APPLIED",
+  "canonical_design": "wiki/design/internal-lab-schema.draft.sql:official_outcome_statistics",
+  "source_manifest": "institutional_adiga_sources.json",
+  "datasets": [
+    {
+      "file": "official_outcomes.json",
+      "sha256": "66aacea0497e00106c535532fb23fe81034ec2f3a041e233f742f80cb9469b29",
+      "records": 9435,
+      "target": "official_outcome_statistics",
+      "field_mapping": {
+        "id": "id",
+        "route_id": "route_id (provisional stable UUID; database route FK unresolved)",
+        "source_id+source_sha256": "source_asset_id (requires source_asset resolution; not inserted)",
+        "metric_key": "metric_key",
+        "value": "value (exact decimal string or null)",
+        "unit": "unit",
+        "population": "population",
+        "scheme_revision_id": "scheme_revision_id (null: historical exact revision unresolved)",
+        "revision": "revision",
+        "comparison_contract": "comparison_contract"
+      },
+      "db_import_blockers": [
+        "target tables are design only, not deployed",
+        "route/source FK resolution required",
+        "historical exact scheme/rule revision unresolved",
+        "phase/campus mapping unresolved where marked"
+      ]
+    },
+    {
+      "file": "institutional_quotas_2028.json",
+      "sha256": "87fc2af1ce3a30bd116de32d555f04562c77c14b91a2bc40f6b84807727fa1f4",
+      "records": 1070,
+      "target": "admission route planned quota facts; not an admission outcome",
+      "db_import_blockers": [
+        "original university source crosscheck pending",
+        "campus_as_published must not be auto-mapped",
+        "selected pages not complete route coverage"
+      ]
+    }
+  ],
+  "application_writes": 0,
+  "actual_student_records": 0,
+  "production_ddl": 0
+}

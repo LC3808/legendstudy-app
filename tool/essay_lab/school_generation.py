@@ -159,13 +159,15 @@ class SchoolGenerationReviewService:
             current = self.sources.get(old['id'])
             require(current == old and current['rights']['generation'] and current['rights']['private_share'], 'SOURCE_CHANGED')
 
-    def submit(self, owner, payload):
+    def validate_spec(self, payload):
         shape(payload, 'request_id sources scope difficulty count')
         try: UUID(payload['request_id'])
         except (ValueError, TypeError, AttributeError): raise Invalid('REQUEST_ID') from None
         require(payload['scope'] == 'linear_equation' and payload['difficulty'] in ('easy', 'standard', 'challenge'), 'SPEC')
         require(type(payload['count']) is int and 1 <= payload['count'] <= 10, 'COUNT')
         require(isinstance(payload['sources'], list) and 1 <= len(payload['sources']) <= 2, 'SOURCES')
+    def submit(self, owner, payload):
+        self.validate_spec(payload)
         selected = []; ids = set()
         for ref in payload['sources']:
             shape(ref, 'id revision content_revision rights_revision sha256')
@@ -185,7 +187,7 @@ class SchoolGenerationReviewService:
             job_id = str(uuid4())
             self.jobs[job_id] = dict(id=job_id, owner=owner, state='queued', attempts=0, created_at=time.time(),
                                     history=['queued'], receipts=[], checkpoint=None, result=None,
-                                    input=dict(domain='school_exam', synthetic=True, provider_binding=BINDING,
+                                    input=dict(domain='school_exam', synthetic=True, provider_binding=deepcopy(self.provider.binding),
                                                spec=dict(scope=payload['scope'], difficulty=payload['difficulty'], count=payload['count'], sources=selected)))
             self.requests[key] = (fingerprint, job_id)
             return self.status(owner, job_id)
@@ -210,12 +212,15 @@ class SchoolGenerationReviewService:
             if self.status(owner, job_id)['state'] != 'queued': return self.status(owner, job_id)
             # In production the existing queue owns invocation; this isolated
             # test adapter synchronously drives the same Worker once.
-            worker = SchoolGenerationWorker(lambda name, args: self.rpc(owner, name, args), self.provider, {},
+            worker = self.make_worker(owner, job)
+            worker.execute(job_id)
+            return self.status(owner, job_id)
+
+    def make_worker(self, owner, job):
+        return SchoolGenerationWorker(lambda name, args: self.rpc(owner, name, args), self.provider, {},
                 ExactLinearReviewer(), lambda e, v, o: {'job': e, 'input': digest(v), 'output': digest(o), 'checker': CHECKER},
                 lambda receipt: job['receipts'].append(deepcopy(receipt)),
                 lambda args: job.update(checkpoint=deepcopy(args)), isolated_fixture=True)
-            worker.execute(job_id)
-            return self.status(owner, job_id)
 
     def retry(self, owner, job_id):
         with self.lock:
@@ -232,7 +237,7 @@ class SchoolGenerationReviewService:
                 require(job['state'] == 'queued' and job['attempts'] < 2, 'CLAIM_DENIED')
                 job.update(state='running', run_id=str(uuid4()), lease_token=str(uuid4()), attempts=job['attempts']+1)
                 job['history'].append('running')
-                return dict(run_id=job['run_id'], lease_token=job['lease_token'], input=deepcopy(job['input']), provider_binding=BINDING)
+                return dict(run_id=job['run_id'], lease_token=job['lease_token'], input=deepcopy(job['input']), provider_binding=deepcopy(job['input']['provider_binding']))
             require(args.get('p_run') == job.get('run_id') and args.get('p_token') == job.get('lease_token'), 'LEASE_FENCE')
             if action == 'finalize_success' and job['state'] == 'completed':
                 require(digest(args['p_output']) == job['output_hash'], 'FINALIZE_REUSED')
@@ -247,12 +252,19 @@ class SchoolGenerationReviewService:
             require(action == 'finalize_success', 'RPC_UNKNOWN')
             output = args['p_output']
             # Validate again at commit boundary, even a forged worker payload.
-            ExactLinearReviewer().verify({'job': job['id'], 'input': digest(job['input']), 'output': digest({'items': output['items']}), 'checker': CHECKER},
-                                         job['id'], job['input'], {'items': output['items']})
-            require(output['validation'] == {'checker': CHECKER, 'scope': 'exact_linear_arithmetic_only', 'status': 'passed'}, 'VALIDATION_REQUIRED')
-            job['result'] = self.render(job, output); job['output_hash'] = digest(output)
+            self.validate_output(job, output)
+            try: rendered = self.render(job, output)
+            except Exception:
+                job['state'] = 'failed'; job['history'].append('failed'); job['result'] = None
+                raise Invalid('PDF_RENDER_FAILED') from None
+            job['result'] = rendered; job['output_hash'] = digest(output)
             job['validation'] = output['validation']; job['state'] = 'completed'; job['history'].append('completed')
             return job['id']
+
+    def validate_output(self, job, output):
+        ExactLinearReviewer().verify({'job': job['id'], 'input': digest(job['input']), 'output': digest({'items': output['items']}), 'checker': CHECKER},
+                                     job['id'], job['input'], {'items': output['items']})
+        require(output['validation'] == {'checker': CHECKER, 'scope': 'exact_linear_arithmetic_only', 'status': 'passed'}, 'VALIDATION_REQUIRED')
 
     def render(self, job, output):
         title = ['SYNTHETIC REVIEW ONLY - NOT A REAL SCHOOL EXAM',

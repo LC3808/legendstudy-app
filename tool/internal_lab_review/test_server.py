@@ -92,6 +92,44 @@ class ReviewServerTest(unittest.TestCase):
             self.assertTrue(data.startswith(b'%PDF-'))
             self.assertEqual(hashlib.sha256(data).hexdigest(),document['sha256'])
 
+    def test_multi_subject_http_uses_shared_job_and_separate_korean_pdfs(self):
+        from tool.essay_lab.school_pdf_v2 import ready
+        if not ready():
+            self.skipTest('Isolated Korean PDF runtime is not installed')
+        import base64
+        import hashlib
+        def call(path, params):
+            request = urllib.request.Request(
+                f'http://127.0.0.1:{self.server.server_port}/school-generation/v2/{path}',
+                data=json.dumps(params).encode(),
+                headers={'Content-Type': 'application/json', 'X-Lab-Review': TOKEN})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        catalog = call('catalog', {})
+        self.assertEqual({s['subject'] for s in catalog['sources']},
+                         {'국어', '영어', '수학', '사회', '과학'})
+        source = next(s for s in catalog['sources'] if s['subject'] == '수학')
+        request = dict(request_id=str(uuid.uuid4()), scope='authored_subject',
+                       difficulty='standard', count=2, sources=[{
+                           k: source[k] for k in ('id', 'revision', 'content_revision', 'sha256')
+                       } | {'rights_revision': source['rights']['revision']}])
+        job = call('jobs', request)
+        self.assertEqual(call('jobs', request)['id'], job['id'])
+        self.assertEqual(call('jobs/' + job['id'] + '/run', {})['state'], 'completed')
+        # Distinct HTTP clients restore the same owner-scoped job and artifacts.
+        app = call('jobs/' + job['id'] + '/result', {})
+        web = call('jobs/' + job['id'] + '/result', {})
+        self.assertEqual(app, web)
+        self.assertEqual(app['review_status'], 'private_fixture_review')
+        self.assertTrue(app['synthetic'])
+        self.assertEqual({d['role'] for d in app['documents']},
+                         {'question', 'answer_explanation'})
+        for document in app['documents']:
+            raw = base64.b64decode(document['data_base64'])
+            self.assertTrue(raw.startswith(b'%PDF-'))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), document['sha256'])
+            self.assertGreaterEqual(document['page_count'], 1)
+
     def test_full_rpc_flow(self):
         context=dict(entry_year=2025,academic_year=2026,grade=2,semester=1,school_office='SYNTHETIC',school_code='SYNTHETIC-01',curriculum='2022')
         values=dict(subject_name='합성 수학',subject_group='수학',scheme='rank5',credits=3,rank_grade=2)

@@ -44,6 +44,7 @@ class SchoolGenerationJob {
 
 abstract class SchoolGenerationRepository {
   bool get preview => false;
+  bool get multiSubject => false;
   bool get enabled => false;
   Future<List<SchoolGenerationSource>> sources();
   Future<SchoolGenerationJob> submit(Map<String, dynamic> request);
@@ -74,9 +75,12 @@ class UnavailableSchoolGenerationRepository extends SchoolGenerationRepository {
 }
 
 class ReviewSchoolGenerationRepository extends SchoolGenerationRepository {
-  ReviewSchoolGenerationRepository(String url, {http.Client? transport})
-    : _base = Uri.parse(url),
-      _http = transport ?? http.Client() {
+  ReviewSchoolGenerationRepository(
+    String url, {
+    http.Client? transport,
+    this.multiSubject = false,
+  }) : _base = Uri.parse(url),
+       _http = transport ?? http.Client() {
     if (_base.scheme != 'http' ||
         !['127.0.0.1', 'localhost', '10.0.2.2'].contains(_base.host) ||
         _base.userInfo.isNotEmpty ||
@@ -88,6 +92,8 @@ class ReviewSchoolGenerationRepository extends SchoolGenerationRepository {
       );
     }
   }
+  @override
+  final bool multiSubject;
   final Uri _base;
   final http.Client _http;
   bool _disposed = false;
@@ -106,7 +112,7 @@ class ReviewSchoolGenerationRepository extends SchoolGenerationRepository {
     _active();
     final response = await _http
         .post(
-          _base.resolve('/school-generation/$path'),
+          _base.resolve('/school-generation/${multiSubject ? 'v2/' : ''}$path'),
           headers: {
             'Content-Type': 'application/json',
             'X-Lab-Review': 'synthetic-review-only',
@@ -174,14 +180,23 @@ class ReviewSchoolGenerationRepository extends SchoolGenerationRepository {
 SchoolExamGenerationResult decodeSchoolGenerationResult(
   Map<String, dynamic> value,
 ) {
+  final validation = value['validation'] as Map?;
+  final linear =
+      value['review_status'] == 'private_validation_passed' &&
+      validation?['status'] == 'passed' &&
+      validation?['checker'] == 'independent-linear-exact-v1';
+  final authored =
+      value['review_status'] == 'private_fixture_review' &&
+      value['content_contract'] == 'school-content-v2' &&
+      validation?['status'] == 'fixture_checked' &&
+      validation?['model_semantic'] == 'not_run' &&
+      validation?['publication_allowed'] == false &&
+      validation?['checker'] == 'school-content-structural-reference-v2';
   if (value['domain'] != 'school_exam' ||
       value['schema_version'] != 1 ||
       value['synthetic'] != true ||
-      value['review_status'] != 'private_validation_passed' ||
       value['publication'] != 'private_review_only' ||
-      (value['validation'] as Map?)?['status'] != 'passed' ||
-      (value['validation'] as Map?)?['checker'] !=
-          'independent-linear-exact-v1') {
+      !(linear || authored)) {
     throw const FormatException('GENERATION_VALIDATION_REQUIRED');
   }
   final documents = value['documents'] as List;

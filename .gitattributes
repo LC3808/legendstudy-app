@@ -3,3 +3,7 @@ test/fixtures/transcript_ocr/digital-synthetic-table.pdf binary
 
 # Generated review PDFs preserve their xref byte offsets and trailing spaces.
 wiki/assets/internal-lab-followup/*.pdf binary
+
+wiki/assets/official-data-20261212/*.pdf binary
+# Preserve the upstream font license verbatim.
+wiki/assets/official-data-20261212/ai-font-OFL.txt whitespace=-blank-at-eol

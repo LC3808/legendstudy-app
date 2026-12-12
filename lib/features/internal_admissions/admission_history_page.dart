@@ -1,0 +1,254 @@
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../internal_grades/lab_presentation.dart';
+
+/// Compact server DTO shares route/source metadata without changing reported values.
+Map<String, dynamic> expandAdmissionHistory(Map<String, dynamic> data) {
+  if (data['schema_version'] != 2) return data;
+  final routes = data['routes'] as List;
+  final sources = data['sources'] as List;
+  final units = data['metric_units'] as Map;
+  final records = <Map<String, dynamic>>[];
+  for (final raw in data['metric_rows'] as List) {
+    final r = raw as List;
+    final route = routes[r[0] as int] as Map;
+    final source = sources[r[4] as int] as Map;
+    records.add({
+      'route_id': route['id'],
+      'route': route,
+      'metric_key': r[1],
+      'value': r[2],
+      'value_status': r[3],
+      'source_id': source['id'],
+      'source_sha256': source['source_sha256'],
+      'unit': units[r[1]],
+      'locator': {
+        'section': r[5],
+        'table_index': r[6],
+        'row_index': r[7],
+        'column_index': r[8],
+      },
+    });
+  }
+  return {'records': records, 'sources': sources};
+}
+
+/// Public university aggregates only. Never receives the user's grade snapshot.
+class AdmissionHistoryPage extends StatefulWidget {
+  const AdmissionHistoryPage({
+    super.key,
+    required this.history,
+    required this.title,
+  });
+  final Map<String, dynamic> history;
+  final String title;
+  @override
+  State<AdmissionHistoryPage> createState() => _AdmissionHistoryState();
+}
+
+class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
+  late final Map<String, dynamic> history = expandAdmissionHistory(
+    widget.history,
+  );
+  int? year;
+  bool rural = false;
+  String? unit;
+  List<Map<String, dynamic>> get records => [
+    for (final r in history['records'] as List? ?? [])
+      Map<String, dynamic>.from(r as Map),
+  ];
+  static const labels = {
+    'recruitment_places': '모집 인원',
+    'competition_ratio': '경쟁률',
+    'supplementary_last_rank': '최종 충원합격 순위',
+    'school_grade_cut_50': '등록자 교과등급 50%',
+    'school_grade_cut_70': '등록자 교과등급 70%',
+    'school_grade_cut_90': '등록자 교과등급 90%',
+    'converted_score_cut_50': '등록자 환산점수 50%',
+    'converted_score_cut_70': '등록자 환산점수 70%',
+    'conversion_maximum': '환산 만점',
+    'school_grade_mean': '등록자 평균 등급',
+  };
+  @override
+  Widget build(BuildContext context) {
+    final rows = records;
+    final years =
+        rows
+            .map((r) => (r['route'] as Map)['admission_year'] as int)
+            .toSet()
+            .toList()
+          ..sort((a, b) => b.compareTo(a));
+    final selectedYear = year ?? (years.isEmpty ? null : years.first);
+    final matching = rows.where((r) {
+      final route = r['route'] as Map;
+      return route['admission_year'] == selectedYear &&
+          (!rural || route['applicant_scope'] == 'rural');
+    }).toList();
+    final units =
+        matching
+            .map((r) => (r['route'] as Map)['unit'] as String)
+            .toSet()
+            .toList()
+          ..sort();
+    final selectedUnit = units.contains(unit)
+        ? unit
+        : (units.isEmpty ? null : units.first);
+    final groups = <String, List<Map<String, dynamic>>>{};
+    for (final r in matching.where(
+      (r) => (r['route'] as Map)['unit'] == selectedUnit,
+    )) {
+      groups.putIfAbsent(r['route_id'] as String, () => []).add(r);
+    }
+    final sources = {
+      for (final s in history['sources'] as List? ?? []) (s as Map)['id']: s,
+    };
+    return LabPageTheme(
+      child: Scaffold(
+        appBar: AppBar(title: const Text('공개 입결', maxLines: 2, softWrap: true)),
+        body: ListView(
+          padding: const EdgeInsets.all(LabSpace.page),
+          children: [
+            Text(widget.title, style: LabText.section),
+            const SizedBox(height: LabSpace.gap),
+            const Text(
+              '과거 9등급제의 공개 결과예요. 현재 5등급 성적과 직접 비교하거나 합격 가능성을 계산하지 않아요.',
+            ),
+            const SizedBox(height: LabSpace.section),
+            if (years.isEmpty) const Text('아직 원문 연도와 모집단위가 확인된 입결 자료가 없어요.'),
+            if (years.isNotEmpty) ...[
+              DropdownButtonFormField<int>(
+                initialValue: selectedYear,
+                decoration: const InputDecoration(labelText: '입학 연도'),
+                items: [
+                  for (final y in years)
+                    DropdownMenuItem(value: y, child: Text('$y학년도')),
+                ],
+                onChanged: (v) => setState(() {
+                  year = v;
+                  unit = null;
+                }),
+              ),
+              const SizedBox(height: LabSpace.field),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('농어촌 전형만 보기'),
+                subtitle: const Text('개인의 농어촌 지원자격을 판정하지 않아요.'),
+                value: rural,
+                onChanged: (v) => setState(() {
+                  rural = v;
+                  unit = null;
+                }),
+              ),
+              const SizedBox(height: LabSpace.field),
+              if (units.isNotEmpty)
+                DropdownButtonFormField<String>(
+                  key: ValueKey('$selectedYear-$rural-$selectedUnit'),
+                  initialValue: selectedUnit,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: '당시 모집단위'),
+                  items: [
+                    for (final u in units)
+                      DropdownMenuItem(
+                        value: u,
+                        child: Text(
+                          u,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: (v) => setState(() => unit = v),
+                ),
+              const SizedBox(height: LabSpace.section),
+              const Text(
+                '전형명과 모집단위는 당시 원문 기준이며, 현재 전형과 같다는 뜻은 아니에요. 충원합격 순위는 충원 인원이 아니에요.',
+              ),
+              const SizedBox(height: LabSpace.gap),
+              if (groups.isEmpty) const Text('이 조건의 확인된 공개 자료가 없어요.'),
+              for (final group in groups.values) ...[
+                LabSurface(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        (group.first['route'] as Map)['track'] as String,
+                        style: LabText.card,
+                      ),
+                      const SizedBox(height: LabSpace.gap),
+                      for (final r in group)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: LabSpace.caption,
+                          ),
+                          child: Wrap(
+                            spacing: 12,
+                            runSpacing: 4,
+                            children: [
+                              Text(
+                                labels[r['metric_key']] ??
+                                    r['metric_key'] as String,
+                              ),
+                              Text(
+                                r['value'] == null
+                                    ? '비공개·확인 불가'
+                                    : '${r['value']} ${r['unit']}',
+                                style: AppTokens.cardTitle,
+                              ),
+                            ],
+                          ),
+                        ),
+                      TextButton.icon(
+                        icon: const Icon(Icons.source_outlined),
+                        label: const Text('원문과 지표 기준'),
+                        onPressed: () => showLabDetails(
+                          context,
+                          '공개 자료 근거',
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '최종 등록자 결과이며, 표에서 비공개·해석 불가인 값은 숫자 0으로 바꾸지 않았어요. 모집 시기와 정확한 환산식 버전이 모두 확인되지 않아 직접 비교는 제공하지 않아요.',
+                              ),
+                              const SizedBox(height: LabSpace.gap),
+                              Text(
+                                '대입정보포털 어디가 · ${sources[group.first['source_id']]?['portal_year'] ?? ''}학년도 정보 페이지',
+                              ),
+                              Text(
+                                '원문 SHA-256\n${group.first['source_sha256']}',
+                              ),
+                              for (final r in group)
+                                Text(
+                                  '${labels[r['metric_key']] ?? r['metric_key']} · 표 ${(r['locator'] as Map)['table_index']}, 행 ${(r['locator'] as Map)['row_index']}, 열 ${(r['locator'] as Map)['column_index']} (0부터)',
+                                ),
+                              TextButton(
+                                onPressed: () {
+                                  final url = Uri.tryParse(
+                                    '${sources[group.first['source_id']]?['url']}',
+                                  );
+                                  if (url != null && url.scheme == 'https') {
+                                    launchUrl(
+                                      url,
+                                      mode: LaunchMode.externalApplication,
+                                    );
+                                  }
+                                },
+                                child: const Text('어디가 원문 열기'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: LabSpace.gap),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

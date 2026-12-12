@@ -19,10 +19,12 @@ try:
     from .adapter import RequestError, snapshot, adapt, scenario_rows, csat_input, fingerprint, uid, grade_integer
     from .rules_2028 import catalog, entry, compiled
     from .rule_v2 import RuleError
+    from .official_data import history
 except ImportError:
     from adapter import RequestError, snapshot, adapt, scenario_rows, csat_input, fingerprint, uid, grade_integer
     from rules_2028 import catalog, entry, compiled
     from rule_v2 import RuleError
+    from official_data import history
 
 RPC_ARGS={
  'internal_admissions_catalog':set(), 'internal_admissions_goal_list':set(),
@@ -116,7 +118,7 @@ def analyze(backend,params):
     return dict(catalog=c,actual=actual,scenario=scenario,improvements=improvements,
                 comparison={'status':'unavailable','reason':'OUTCOME_NOT_AVAILABLE'},
                 prediction={'status':'unavailable','reason':'MODEL_NOT_READY'},
-                actual_records_modified=False)
+                actual_records_modified=False,public_history=history(c['university_id'],c['campus']))
 
 
 def dispatch(name,params,backend):
@@ -172,7 +174,7 @@ class HttpSupabaseBackend:
             raise RequestError('BACKEND_UNAVAILABLE') from None
 
     def rpc(self,name,params):
-        if name not in RPC_ARGS.keys()|{'internal_grade_list'} or name=='internal_admissions_analyze':raise RequestError('RPC_FORBIDDEN')
+        if name not in RPC_ARGS.keys()|{'internal_grade_list','internal_lab_capabilities'} or name=='internal_admissions_analyze':raise RequestError('RPC_FORBIDDEN')
         # Revalidate immutable owner/account at every RPC. SQL also gates account_service_allowed.
         if self._request('/auth/v1/user',None).get('id')!=self.owner:raise RequestError('AUTH_OWNER_CHANGED')
         return self._request('/rest/v1/rpc/'+name,params)

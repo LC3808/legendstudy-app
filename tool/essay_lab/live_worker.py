@@ -312,11 +312,15 @@ class OpenAIResponses:
     """Explicit model/key injection, store:false, no tools, no SDK automatic retries.
     Request deadline < immutable 120s DB lease. No raw response/error logs.
     """
-    def __init__(self, key, model, schema, timeout=75, transport=urlopen, *, instructions=PROMPT, prompt_version=PROMPT_VERSION):
+    def __init__(self, key, model, schema, timeout=75, transport=urlopen, *, instructions=PROMPT, prompt_version=PROMPT_VERSION, max_output_tokens=12000, reasoning_effort=None, schema_name='essay_evaluation_13'):
         require(bool(key) and bool(model) and 0<timeout<=75,'PROVIDER_CONFIG')
         self.key=key;self.model=model;self.schema=schema;self.timeout=timeout;self.transport=transport
         text(instructions,50000);text(prompt_version,160)
         self.instructions=instructions;self.prompt_version=prompt_version
+        require(type(max_output_tokens) is int and 1<=max_output_tokens<=12000,'OUTPUT_TOKEN_LIMIT')
+        require(reasoning_effort in (None,'low','medium','high'),'REASONING_EFFORT')
+        require(isinstance(schema_name,str) and schema_name.replace('_','').isalnum() and len(schema_name)<=64,'SCHEMA_NAME')
+        self.max_output_tokens=max_output_tokens;self.reasoning_effort=reasoning_effort;self.schema_name=schema_name
 
     def evaluate(self, value):
         from .runtime_effects import drive_sync
@@ -326,7 +330,8 @@ class OpenAIResponses:
         from .runtime_effects import drive_async
         return await drive_async(self.response_steps(value),self)
 
-    def response_steps(self, value):
+    def request_payload(self, value):
+        """Exact JSON body, shared with domain admission/budget guards."""
         schema=deepcopy(self.schema)
         # Pin transport identity to the server input; the provider must not invent hashes or IDs.
         for field in ('attempt_id','answer_hash'):
@@ -347,14 +352,19 @@ class OpenAIResponses:
             pinned={'type':'string','enum':list(dict.fromkeys(ids))}
             if member=='evidence_ids':target[member]['items']=pinned
             else:target[member]=pinned
-        payload={'model':self.model,'store':False,'max_output_tokens':12000,
+        payload={'model':self.model,'store':False,'max_output_tokens':self.max_output_tokens,
                  'instructions':self.instructions,'input':encoded(value).decode(),
-                 'text':{'format':{'type':'json_schema','name':'essay_evaluation_13','strict':True,'schema':schema}}}
+                 'text':{'format':{'type':'json_schema','name':self.schema_name,'strict':True,'schema':schema}}}
+        if self.reasoning_effort is not None:payload['reasoning']={'effort':self.reasoning_effort}
         if value.get('official_images'):
             text_value={k:v for k,v in value.items() if k!='official_images'}
             text_value['official_images']=[{k:v for k,v in image.items() if k!='data'} for image in value['official_images']]
             payload['input']=[{'role':'user','content':[{'type':'input_text','text':encoded(text_value).decode()}]+[
                 {'type':'input_image','image_url':'data:image/png;base64,'+image['data'],'detail':'high'} for image in value['official_images']]}]
+        return payload
+
+    def response_steps(self, value):
+        payload=self.request_payload(value)
         request=Request('https://api.openai.com/v1/responses',data=encoded(payload),headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'})
         started=time.monotonic()
         try:

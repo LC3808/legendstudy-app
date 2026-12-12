@@ -15,15 +15,27 @@ except ImportError:
 class GatewayTest(unittest.TestCase):
     def setUp(self):
         self.calls = []
+        self.capability_calls = []
+        self.capabilities = {'admissions_analysis': True}
+        self.dispatched = []
         def backend(token):
             self.calls.append(token)
             if token == 'expired':
                 raise RequestError('AUTH_REQUIRED')
-            return token
+            test = self
+            class Backend:
+                owner = token
+                def rpc(self, name, params):
+                    test.capability_calls.append((name, params, self.owner))
+                    if isinstance(test.capabilities, Exception):
+                        raise test.capabilities
+                    return test.capabilities
+            return Backend()
         def dispatch(name, params, owner):
+            self.dispatched.append(name)
             if params.get('error'):
                 raise RequestError(params['error'])
-            return {'rpc': name, 'owner': owner, 'params': params}
+            return {'rpc': name, 'owner': owner.owner, 'params': params}
         self.server = ThreadingHTTPServer(('127.0.0.1', 0), handler(
             backend, dispatch, RequestError, allowed_origins=['https://lab.example.test']))
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -100,6 +112,29 @@ class GatewayTest(unittest.TestCase):
             response = self.call(body=json.dumps({'error': code}))
             self.assertEqual(response[0], status)
             self.assertEqual(response[2]['error'], code if ' ' not in code else 'REQUEST_REJECTED')
+
+    def test_capability_unavailable_or_not_literal_true_blocks_dispatch(self):
+        for value in [None, [], {}, {'admissions_analysis': False},
+                      {'admissions_analysis': 1}, {'admissions_analysis': 'true'},
+                      RequestError('BACKEND_UNAVAILABLE'), OSError('offline')]:
+            self.capabilities = value
+            status, headers, body = self.call()
+            self.assertEqual(status, 503)
+            self.assertEqual(body, {'error': 'FEATURE_DISABLED'})
+            self.assertEqual(headers['Cache-Control'], 'no-store')
+        self.assertEqual(self.dispatched, [])
+
+    def test_capability_is_rechecked_for_off_restore_and_history(self):
+        self.assertEqual(self.call()[0], 200)
+        self.capabilities = {'admissions_analysis': False}
+        self.assertEqual(self.call(path='/rpc/internal_admissions_history')[0], 503)
+        self.capabilities = {'admissions_analysis': True}
+        self.assertEqual(self.call(headers={'Authorization': 'Bearer owner2'})[0], 200)
+        self.assertEqual(self.capability_calls, [
+            ('internal_lab_capabilities', {}, 'synthetic-owner'),
+            ('internal_lab_capabilities', {}, 'synthetic-owner'),
+            ('internal_lab_capabilities', {}, 'owner2')])
+        self.assertEqual(len(self.dispatched), 2)
 
     def test_origin_configuration_requires_exact_https(self):
         for value in ['*', 'https://site.test/', 'http://site.test', 'https://user@site.test', 'https://site.test?x=1']:

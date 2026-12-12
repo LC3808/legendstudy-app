@@ -13,6 +13,7 @@ import '../profile/presentation/aspirations_page.dart';
 import '../school_exams/school_exams_page.dart';
 import '../universities/application/university_providers.dart';
 import 'admission_repository.dart';
+import 'admission_history_page.dart';
 import 'admission_charts.dart';
 import 'admission_scenario_page.dart';
 
@@ -950,6 +951,20 @@ class _AdmissionAnalysisState extends ConsumerState<AdmissionAnalysisPage> {
                 onPressed: () => admissionDetails(context, widget.catalog),
                 icon: const Icon(Icons.info_outline),
                 label: const Text('공식 자료와 계산 범위'),
+              ),
+              TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => AdmissionHistoryPage(
+                      title: widget.catalog.title,
+                      history: Map<String, dynamic>.from(
+                        result!.data['public_history'] as Map? ?? {},
+                      ),
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.history_edu),
+                label: const Text('공개 입결 보기'),
               ),
             ],
           ],

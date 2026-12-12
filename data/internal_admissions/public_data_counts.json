@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-12",
+  "outcomes": {
+    "university_count": 2,
+    "known_campus_identities": 2,
+    "unresolved_campus_identity_buckets": 1,
+    "metric_count": 9435,
+    "numeric_metric_count": 8448,
+    "null_metric_count": 987,
+    "null_status_counts": {
+      "unparsed": 96,
+      "not_disclosed": 891
+    },
+    "route_count": 1921,
+    "rural_metric_count": 1381,
+    "rural_route_count": 297,
+    "identities": [
+      {
+        "university": "가천대학교",
+        "campus": null,
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "unit_count": 73,
+        "track_name_count": 16,
+        "route_count": 969,
+        "metric_count": 4401,
+        "numeric_count": 4298
+      },
+      {
+        "university": "연세대학교",
+        "campus": "미래",
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "unit_count": 16,
+        "track_name_count": 21,
+        "route_count": 227,
+        "metric_count": 1246,
+        "numeric_count": 1170
+      },
+      {
+        "university": "연세대학교",
+        "campus": "서울",
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "unit_count": 141,
+        "track_name_count": 13,
+        "route_count": 725,
+        "metric_count": 3788,
+        "numeric_count": 2980
+      }
+    ],
+    "selection_phase_verified": false,
+    "comparison_enabled": false
+  },
+  "plan_2028": {
+    "university_count": 4,
+    "quota_records": 1070,
+    "rural_quota_records": 141,
+    "route_keys": 1070,
+    "source_pages": [
+      7,
+      26,
+      234,
+      295
+    ],
+    "university_original_crosscheck": "PENDING",
+    "outcome_records": 0,
+    "new_service_bindings": 0,
+    "candidate_logical_rules": 1,
+    "candidate_rank_profiles": [
+      5,
+      9
+    ]
+  },
+  "source_acquisition": {
+    "adiga_pdf_count": 4,
+    "adiga_pdf_pages": 4075,
+    "outcome_html_count": 12,
+    "outcome_html_with_extracted_data": 9,
+    "outcome_html_without_results": 3
+  },
+  "history_transport": {
+    "schema_version": 2,
+    "largest_tested_identity": "연세 서울",
+    "utf8_bytes": 545122,
+    "metric_rows": 3788
+  }
+}
