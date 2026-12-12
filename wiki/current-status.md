@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**내신 LAB 실제개발:** [첫마일스톤·검수판](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). SQL117/기출25/Rule61/Flutter2926PASS·DartAnalyze PASS, NativeQA/Web BUILT. 문서교차검증은개발gate아님. 실반입/OCR/셀티/결제·운영배포HOLD.
+**내신 LAB 통합 PARTIAL:** [M1–2 구현·검수](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex통합책임·Claude종료/선택통합·APP91회귀. 8RPC/SQL215·Flutter2999PASS·11SKIP, AndroidOCR합성25/27칸·누락검수. NativeQA/WEB BUILT. M3–7/물리촬영/iOS/Hosted미완; 연구OCR·실반입·셀티·결제/운영배포HOLD.
 
 ## 2026-12-12 오답노트
 
@@ -38,6 +38,8 @@
 - 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
 
 ## 진행·미완료·승인·다음 작업
+
+**신규개발 최우선:** 내신 M1–2 검수→M3 공식전형·시뮬레이션/M4 기출 콘텐츠 연결. Hosted·물리촬영/iOS 검증 후 운영 적용은 Owner 결정.
 
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
@@ -75,7 +77,7 @@
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": null,
   "unreleased": [
-    "내신M1 격리후보·검수판 BUILT, 운영Migration/배포미승인;통합프리미엄HOLD"
+    "내신통합M1–2 검수판BUILT·APP91선택통합;운영Migration/배포미승인·프리미엄HOLD"
   ],
   "web": {
     "source": "dd71b63fe7c57264c3375e250fdab467dea4186f",
@@ -97,7 +99,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "내신M1 구현·SQL117/Rule61/Flutter2926PASS·검수판BUILT;APP91보존",
+    "내신통합8RPC/SQL215/Flutter2999PASS·검수판BUILT·APP91보존",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"
