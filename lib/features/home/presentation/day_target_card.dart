@@ -6,6 +6,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../shared/widgets/shell_widgets.dart';
 import '../day_event_providers.dart';
+import '../calendar_preferences.dart';
+import '../../school/presentation/school_schedule_section.dart';
+import '../../school/domain/school_schedule.dart';
 import '../day_target_providers.dart' show dayTargetClockProvider;
 import '../domain/day_event.dart';
 import '../domain/admission_day_event.dart';
@@ -14,18 +17,162 @@ import '../domain/day_target.dart' show koreanCalendarDay;
 /// Home representative D-Day card plus a compact list of upcoming events.
 /// The representative (user-chosen primary, else nearest upcoming) is a single
 /// strong row: `📅 title · date(요일)  D-N` with 설정 trailing (no large hero row).
-class DayTargetCard extends ConsumerWidget {
+class DayTargetCard extends ConsumerStatefulWidget {
   const DayTargetCard({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DayTargetCard> createState() => _DayTargetCardState();
+}
+
+class _DayTargetCardState extends ConsumerState<DayTargetCard> {
+  bool expanded = false;
+  final Map<String, String> pendingPins = {};
+  Future<void> pinSchedule(SchoolScheduleEvent event) async {
+    if (event.name.runes.length > dayEventMaxTitle) {
+      await selectSchedule(
+        event,
+        ref.read(dayTargetClockProvider).value ?? DateTime.now(),
+      );
+      return;
+    }
+    await addPinned(event, event.date, event.name);
+  }
+
+  Future<bool> addPinned(
+    SchoolScheduleEvent source,
+    DateTime date,
+    String label,
+  ) async {
+    final owner = ref.read(authStateProvider).value?.userId;
+    final pinKey =
+        '$owner|${source.raw['ATPT_OFCDC_SC_CODE']}|${source.raw['SD_SCHUL_CODE']}|${source.raw['AA_YMD']}|${source.name}';
+    final before = ref.read(dayEventsProvider).value ?? <DayEvent>[];
+    final preferences = await ref.read(calendarPreferencesProvider.future);
+    if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
+      return false;
+    }
+    final normalized = DateTime.utc(date.year, date.month, date.day);
+    for (final e in before) {
+      final raw = preferences.schoolPins[e.id];
+      if (raw != null &&
+          raw['AA_YMD'] == source.raw['AA_YMD'] &&
+          raw['EVENT_NM'] == source.name &&
+          raw['SD_SCHUL_CODE'] == source.raw['SD_SCHUL_CODE'] &&
+          raw['ATPT_OFCDC_SC_CODE'] == source.raw['ATPT_OFCDC_SC_CODE']) {
+        return true;
+      }
+    }
+    final retryId = pendingPins[pinKey];
+    if (retryId != null && before.any((e) => e.id == retryId)) {
+      await ref
+          .read(calendarPreferencesProvider.notifier)
+          .pin(retryId, source.raw);
+      pendingPins.remove(pinKey);
+      return true;
+    }
+    final ids = before.map((e) => e.id).toSet();
+    final saved = await ref
+        .read(dayEventsProvider.notifier)
+        .addEvent(date, label);
+    if (!mounted ||
+        !saved ||
+        ref.read(authStateProvider).value?.userId != owner) {
+      return false;
+    }
+    final created = ref
+        .read(dayEventsProvider)
+        .value!
+        .firstWhere(
+          (e) =>
+              !ids.contains(e.id) &&
+              e.date == normalized &&
+              e.label == label.trim(),
+        );
+    pendingPins[pinKey] = created.id!;
+    await ref
+        .read(calendarPreferencesProvider.notifier)
+        .pin(created.id!, source.raw);
+    pendingPins.remove(pinKey);
+    return true;
+  }
+
+  Future<void> selectSchedule(SchoolScheduleEvent event, DateTime now) async {
+    final owner = ref.read(authStateProvider).value?.userId;
+    final add = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(event.name, style: AppTokens.sectionTitle),
+              const SizedBox(height: 8),
+              Text(formatEventDate(event.date), style: AppTokens.body),
+              if (event.content.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(event.content),
+              ],
+              if (event.grades.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text('${event.grades.join(', ')}학년'),
+              ],
+              if (event.closure.isNotEmpty &&
+                  event.closure != '해당없음' &&
+                  event.closure != '-') ...[
+                const SizedBox(height: 8),
+                Text(event.closure),
+              ],
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: const Text('나의 D-Day로 설정'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (add != true ||
+        !mounted ||
+        ref.read(authStateProvider).value?.userId != owner) {
+      return;
+    }
+    await showDialog<(DateTime, String)>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _EventFormDialog(
+        initial: null,
+        now: now,
+        seedName: event.name,
+        seedDate: event.date,
+        onApply: (date, label) async {
+          if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
+            return false;
+          }
+          return addPinned(event, date, label);
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(dayEventsProvider);
     final auth = ref.watch(authStateProvider);
     final now = ref.watch(dayTargetClockProvider).value ?? DateTime.now();
     final events = state.isLoading || state.hasError
         ? const <DayEvent>[]
         : state.value!;
-    final rep = representativeEvent(events, now);
+    final hidden =
+        ref.watch(calendarPreferencesProvider).value?.hidden ?? <String>{};
+    final rep = representativeEvent(
+      events.where((e) => !hidden.contains(e.id)).toList(),
+      now,
+    );
     final ready =
         !state.isLoading &&
         !state.hasError &&
@@ -33,28 +180,49 @@ class DayTargetCard extends ConsumerWidget {
         !auth.hasError;
 
     return DailyUtilityCard(
-      title: rep?.label ?? 'D-DAY',
+      title: 'D-Day · 학교 일정',
       icon: Icons.event_outlined,
       accentColor: AppTokens.info,
       wrapHeader: true,
-      heading: rep == null ? null : _RepInfo(target: rep, now: now),
-      action: TextButton(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-        ),
-        onPressed: ready ? () => _openManageSheet(context, ref, now) : null,
-        child: const Text('설정'),
+
+      action: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          TextButton(
+            onPressed: ready ? () => _openManageSheet(context, ref, now) : null,
+            child: const Text('설정'),
+          ),
+          IconButton(
+            key: const Key('day-school-expand'),
+            tooltip: expanded ? '일정 접기' : '일정 펼치기',
+            onPressed: () => setState(() => expanded = !expanded),
+            icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
+          ),
+        ],
       ),
-      body: state.isLoading
-          ? const Text('일정을 불러오는 중이에요.')
-          : state.hasError
-          ? TextButton(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (state.isLoading)
+            const Text('일정을 불러오는 중이에요.')
+          else if (state.hasError)
+            TextButton(
               onPressed: () => ref.invalidate(dayEventsProvider),
               child: const Text('일정을 불러오지 못했어요. 다시 시도'),
             )
-          : rep == null
-          ? const Text('목표 날짜를 설정해 주세요.')
-          : _CompactEvents(events: compactUpcoming(events, now, rep), now: now),
+          else if (rep == null)
+            const SizedBox.shrink()
+          else ...[
+            _RepInfo(target: rep, now: now),
+          ],
+          SchoolScheduleSection(
+            expanded: expanded,
+            now: now,
+            onSelect: (event) => selectSchedule(event, now),
+            onPin: pinSchedule,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -102,99 +270,6 @@ class _RepInfo extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Up to two upcoming non-representative events, one line each, with an
-/// expand/collapse toggle when more exist. Local UI state only.
-class _CompactEvents extends StatefulWidget {
-  const _CompactEvents({required this.events, required this.now});
-  final List<DayEvent> events;
-  final DateTime now;
-
-  @override
-  State<_CompactEvents> createState() => _CompactEventsState();
-}
-
-class _CompactEventsState extends State<_CompactEvents> {
-  static const _collapsedCount = 2;
-  bool _expanded = false;
-
-  @override
-  Widget build(BuildContext context) {
-    if (widget.events.isEmpty) return const SizedBox.shrink();
-    final hidden = widget.events.length - _collapsedCount;
-    final visible = _expanded
-        ? widget.events
-        : widget.events.take(_collapsedCount).toList();
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final e in visible) _CompactRow(event: e, now: widget.now),
-          if (hidden > 0)
-            TextButton(
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                minimumSize: const Size(48, 48),
-              ),
-              onPressed: () => setState(() => _expanded = !_expanded),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(child: Text(_expanded ? '접기' : '일정 $hidden개 더보기')),
-                  const SizedBox(width: 6),
-                  Icon(
-                    _expanded ? Icons.expand_less : Icons.expand_more,
-                    size: 24,
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CompactRow extends StatelessWidget {
-  const _CompactRow({required this.event, required this.now});
-  final DayEvent event;
-  final DateTime now;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (event.admission != null) const _AdmissionBadge(),
-                Text(
-                  '${event.label} · ${event.displayDate}',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTokens.body.copyWith(color: AppTokens.textPrimary),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            event.dLabel(now),
-            style: AppTokens.body.copyWith(
-              fontWeight: FontWeight.w700,
-              color: AppTokens.info,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -612,7 +687,16 @@ class _HiddenAdmissionRow extends StatelessWidget {
 
 /// Reused add/edit form: name + date picker. Returns (date, label) or null.
 class _EventFormDialog extends StatefulWidget {
-  const _EventFormDialog({required this.initial, required this.now});
+  const _EventFormDialog({
+    required this.initial,
+    required this.now,
+    this.seedName,
+    this.seedDate,
+    this.onApply,
+  });
+  final String? seedName;
+  final DateTime? seedDate;
+  final Future<bool> Function(DateTime, String)? onApply;
   final DayEvent? initial;
   final DateTime now;
 
@@ -623,9 +707,12 @@ class _EventFormDialog extends StatefulWidget {
 class _EventFormDialogState extends State<_EventFormDialog> {
   final _form = GlobalKey<FormState>();
   late final TextEditingController _label = TextEditingController(
-    text: widget.initial?.label,
+    text: widget.initial?.label ?? widget.seedName,
   );
-  late DateTime _date = widget.initial?.date ?? koreanCalendarDay(widget.now);
+  late DateTime _date =
+      widget.initial?.date ?? widget.seedDate ?? koreanCalendarDay(widget.now);
+  bool busy = false;
+  String? saveError;
 
   @override
   void dispose() {
@@ -645,7 +732,13 @@ class _EventFormDialogState extends State<_EventFormDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (saveError != null)
+                Text(
+                  saveError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
               TextFormField(
+                enabled: !busy,
                 controller: _label,
                 maxLength: dayEventMaxTitle,
                 decoration: const InputDecoration(
@@ -682,12 +775,35 @@ class _EventFormDialogState extends State<_EventFormDialog> {
           child: const Text('취소'),
         ),
         TextButton(
-          onPressed: () {
-            if (_form.currentState!.validate()) {
-              Navigator.pop(context, (_date, _label.text));
-            }
-          },
-          child: const Text('적용'),
+          onPressed: busy
+              ? null
+              : () async {
+                  if (!_form.currentState!.validate()) return;
+                  if (widget.onApply == null) {
+                    Navigator.pop(context, (_date, _label.text));
+                    return;
+                  }
+                  setState(() {
+                    busy = true;
+                    saveError = null;
+                  });
+                  try {
+                    final saved = await widget.onApply!(_date, _label.text);
+                    if (!context.mounted) return;
+                    if (saved) {
+                      Navigator.pop(context, (_date, _label.text));
+                    } else {
+                      setState(() => saveError = '로그인 상태가 변경됐어요. 다시 시도해 주세요.');
+                    }
+                  } catch (_) {
+                    if (mounted) {
+                      setState(() => saveError = '저장하지 못했어요. 다시 시도해 주세요.');
+                    }
+                  } finally {
+                    if (mounted) setState(() => busy = false);
+                  }
+                },
+          child: Text(busy ? '저장 중…' : '적용'),
         ),
       ],
     );

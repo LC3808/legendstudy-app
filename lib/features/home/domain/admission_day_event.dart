@@ -15,6 +15,9 @@ class AdmissionDayEvent {
     this.sourceUrl,
     this.sourceNote,
     this.unavailableReason,
+    this.associationKind = 'application',
+    this.admissionNames = const [],
+    this.divisionNames = const [],
   });
 
   final String officialEventId;
@@ -30,6 +33,16 @@ class AdmissionDayEvent {
   final int revision;
   final bool canRestore;
   final String? unavailableReason;
+  final String associationKind;
+  final List<String> admissionNames;
+  final List<String> divisionNames;
+
+  String get associationLabel => switch (associationKind) {
+    'interest' => '관심 대학 일정',
+    'both' => '관심·지원 대학 일정',
+    'unlinked' => '공식 일정',
+    _ => '입시 일정',
+  };
 
   bool get isActive => status == 'ACTIVE';
   bool get isDismissed => status == 'DISMISSED';
@@ -53,6 +66,27 @@ class AdmissionDayEvent {
         throw FormatException('Invalid admission event $key');
       }
       return value;
+    }
+
+    final association = row['association_kind'] ?? 'application';
+    if (!const {
+      'interest',
+      'application',
+      'both',
+      'unlinked',
+    }.contains(association)) {
+      throw const FormatException('Invalid admission event association');
+    }
+    List<String> names(String key) {
+      final value = row[key];
+      if (value == null) return const [];
+      if (value is! List ||
+          value.any((v) => v is! String || v.trim().isEmpty)) {
+        throw FormatException('Invalid admission event $key');
+      }
+      return List<String>.unmodifiable(
+        value.cast<String>().map((v) => v.trim()).toSet(),
+      );
     }
 
     final status = requiredText('status');
@@ -90,6 +124,9 @@ class AdmissionDayEvent {
       revision: revision,
       canRestore: row['can_restore'] as bool,
       unavailableReason: row['unavailable_reason'] as String?,
+      associationKind: association as String,
+      admissionNames: names('admission_names'),
+      divisionNames: names('division_names'),
     );
   }
 }

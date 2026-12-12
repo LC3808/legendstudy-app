@@ -583,8 +583,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('입시 일정'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('day-school-expand')));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('· 입시 일정'), findsOneWidget);
         final fetches = repo.fetches;
+        await tester.tap(find.byKey(const Key('day-school-expand')));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('설정'));
         await tester.pumpAndSettle();
         expect(repo.fetches, greaterThan(fetches));

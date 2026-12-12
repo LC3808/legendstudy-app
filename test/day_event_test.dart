@@ -26,8 +26,11 @@ class FakeDayEventRepository implements DayEventRepository {
       [..._list()]..sort(compareEvents);
 
   @override
-  Future<DayEvent> addEvent(DateTime date, String label,
-      {bool primary = false}) async {
+  Future<DayEvent> addEvent(
+    DateTime date,
+    String label, {
+    bool primary = false,
+  }) async {
     final list = _list();
     if (primary) {
       for (var i = 0; i < list.length; i++) {
@@ -35,7 +38,11 @@ class FakeDayEventRepository implements DayEventRepository {
       }
     }
     final event = DayEvent(
-        id: 'e${_seq++}', date: date, label: label, isPrimary: primary);
+      id: 'e${_seq++}',
+      date: date,
+      label: label,
+      isPrimary: primary,
+    );
     list.add(event);
     return event;
   }
@@ -67,8 +74,11 @@ class ThrowingDayEventRepository implements DayEventRepository {
   @override
   Future<List<DayEvent>> fetchEvents() async => const [];
   @override
-  Future<DayEvent> addEvent(DateTime date, String label, {bool primary = false}) =>
-      throw Exception('backend down');
+  Future<DayEvent> addEvent(
+    DateTime date,
+    String label, {
+    bool primary = false,
+  }) => throw Exception('backend down');
   @override
   Future<DayEvent> updateEvent(String id, DateTime date, String label) =>
       throw Exception('backend down');
@@ -79,10 +89,12 @@ class ThrowingDayEventRepository implements DayEventRepository {
 }
 
 Future<ProviderContainer> _authed(String owner, DayEventRepository repo) async {
-  final c = ProviderContainer(overrides: [
-    authStateProvider.overrideWith((ref) => Stream.value(AuthStatus(owner))),
-    dayEventRepositoryProvider.overrideWith((ref) => repo),
-  ]);
+  final c = ProviderContainer(
+    overrides: [
+      authStateProvider.overrideWith((ref) => Stream.value(AuthStatus(owner))),
+      dayEventRepositoryProvider.overrideWith((ref) => repo),
+    ],
+  );
   // Let the auth stream settle, then build the events provider once against the
   // settled identity (so its first build reads the repository, not a loading []).
   c.listen(authStateProvider, (_, _) {});
@@ -112,7 +124,11 @@ void main() {
     test('representative honors chosen primary over the nearest event', () {
       final near = DayEvent(id: 'a', date: DateTime(2026, 10, 1), label: '수행');
       final farPrimary = DayEvent(
-          id: 'b', date: DateTime(2027, 11, 18), label: '수능', isPrimary: true);
+        id: 'b',
+        date: DateTime(2027, 11, 18),
+        label: '수능',
+        isPrimary: true,
+      );
       expect(representativeEvent([near, farPrimary], now)?.id, 'b');
     });
 
@@ -123,23 +139,38 @@ void main() {
       expect(representativeEvent(const [], now), isNull);
     });
 
-    test('compact excludes representative and past, sorts ascending, keeps today',
-        () {
-      final today = DayEvent(id: 't', date: DateTime(2026, 9, 26), label: '오늘');
-      final soon = DayEvent(id: 's', date: DateTime(2026, 10, 1), label: '곧');
-      final later = DayEvent(id: 'l', date: DateTime(2026, 10, 3), label: '나중');
-      final past = DayEvent(id: 'p', date: DateTime(2026, 9, 1), label: '지남');
-      final rep = later;
-      final compact = compactUpcoming([today, soon, later, past], now, rep);
-      expect(compact.map((e) => e.id).toList(), ['t', 's']); // no rep, no past
-    });
+    test(
+      'compact excludes representative and past, sorts ascending, keeps today',
+      () {
+        final today = DayEvent(
+          id: 't',
+          date: DateTime(2026, 9, 26),
+          label: '오늘',
+        );
+        final soon = DayEvent(id: 's', date: DateTime(2026, 10, 1), label: '곧');
+        final later = DayEvent(
+          id: 'l',
+          date: DateTime(2026, 10, 3),
+          label: '나중',
+        );
+        final past = DayEvent(id: 'p', date: DateTime(2026, 9, 1), label: '지남');
+        final rep = later;
+        final compact = compactUpcoming([today, soon, later, past], now, rep);
+        expect(compact.map((e) => e.id).toList(), [
+          't',
+          's',
+        ]); // no rep, no past
+      },
+    );
 
     test('title limit is 15 code points', () {
       expect(dayEventMaxTitle, 15);
       final ok = DayEvent(date: DateTime(2026, 10, 1), label: '가' * 15);
       expect(ok.label.runes.length, 15);
-      expect(() => DayEvent(date: DateTime(2026, 10, 1), label: '가' * 16),
-          throwsFormatException);
+      expect(
+        () => DayEvent(date: DateTime(2026, 10, 1), label: '가' * 16),
+        throwsFormatException,
+      );
     });
   });
 
@@ -189,7 +220,9 @@ void main() {
       // Owner A stores an event.
       final a = await _authed('A', repo);
       await a.read(dayEventsProvider.future);
-      await a.read(dayEventsProvider.notifier).addEvent(DateTime(2026, 10, 1), 'A일정');
+      await a
+          .read(dayEventsProvider.notifier)
+          .addEvent(DateTime(2026, 10, 1), 'A일정');
       expect(a.read(dayEventsProvider).value!.length, 1);
       a.dispose();
       // A different owner sees none of A's events.
@@ -199,42 +232,54 @@ void main() {
       expect(await b.read(dayEventsProvider.future), isEmpty);
     });
 
-    test('save failure is not shown as success and does not mutate state', () async {
-      final c = await _authed('A', ThrowingDayEventRepository());
-      addTearDown(c.dispose);
-      final ctrl = c.read(dayEventsProvider.notifier);
-      await expectLater(
-          ctrl.addEvent(DateTime(2026, 10, 1), '수능'), throwsA(isA<Exception>()));
-      expect(c.read(dayEventsProvider).value, isEmpty);
-    });
+    test(
+      'save failure is not shown as success and does not mutate state',
+      () async {
+        final c = await _authed('A', ThrowingDayEventRepository());
+        addTearDown(c.dispose);
+        final ctrl = c.read(dayEventsProvider.notifier);
+        await expectLater(
+          ctrl.addEvent(DateTime(2026, 10, 1), '수능'),
+          throwsA(isA<Exception>()),
+        );
+        expect(c.read(dayEventsProvider).value, isEmpty);
+      },
+    );
 
-    test('guest events stay in session and never reach the repository', () async {
-      var repoTouched = false;
-      final repo = FakeDayEventRepository(() {
-        repoTouched = true;
-        return 'never';
-      });
-      final auth = StreamController<AuthStatus>();
-      final c = ProviderContainer(overrides: [
-        authStateProvider.overrideWith((ref) => auth.stream),
-        dayEventRepositoryProvider.overrideWith((ref) => repo),
-      ]);
-      final sub = c.listen(dayEventsProvider, (_, _) {});
-      auth.add(const AuthStatus(null));
-      await Future<void>.delayed(Duration.zero);
-      await c.read(dayEventsProvider.future);
-      await c.read(dayEventsProvider.notifier).addEvent(DateTime(2026, 10, 1), '게스트');
-      expect(c.read(dayEventsProvider).value!.single.label, '게스트');
-      expect(repoTouched, isFalse);
-      // Signing in must not inherit guest session events.
-      auth.add(const AuthStatus('A'));
-      await Future<void>.delayed(Duration.zero);
-      await c.read(dayEventsProvider.future);
-      expect(c.read(dayEventsProvider).value, isEmpty);
-      sub.close();
-      c.dispose();
-      await auth.close();
-    });
+    test(
+      'guest events stay in session and never reach the repository',
+      () async {
+        var repoTouched = false;
+        final repo = FakeDayEventRepository(() {
+          repoTouched = true;
+          return 'never';
+        });
+        final auth = StreamController<AuthStatus>();
+        final c = ProviderContainer(
+          overrides: [
+            authStateProvider.overrideWith((ref) => auth.stream),
+            dayEventRepositoryProvider.overrideWith((ref) => repo),
+          ],
+        );
+        final sub = c.listen(dayEventsProvider, (_, _) {});
+        auth.add(const AuthStatus(null));
+        await Future<void>.delayed(Duration.zero);
+        await c.read(dayEventsProvider.future);
+        await c
+            .read(dayEventsProvider.notifier)
+            .addEvent(DateTime(2026, 10, 1), '게스트');
+        expect(c.read(dayEventsProvider).value!.single.label, '게스트');
+        expect(repoTouched, isFalse);
+        // Signing in must not inherit guest session events.
+        auth.add(const AuthStatus('A'));
+        await Future<void>.delayed(Duration.zero);
+        await c.read(dayEventsProvider.future);
+        expect(c.read(dayEventsProvider).value, isEmpty);
+        sub.close();
+        c.dispose();
+        await auth.close();
+      },
+    );
   });
 
   group('home card', () {
@@ -251,20 +296,31 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final repo = FakeDayEventRepository(() => 'A');
-      final c = ProviderContainer(overrides: [
-        authStateProvider.overrideWith((ref) => Stream.value(const AuthStatus('A'))),
-        dayEventRepositoryProvider.overrideWith((ref) => repo),
-        dayTargetClockProvider.overrideWith((ref) => Stream.value(now)),
-      ]);
-      await tester.pumpWidget(UncontrolledProviderScope(
-        container: c,
-        child: MaterialApp(
-          theme: AppTheme.light,
-          home: const Scaffold(
-            body: Padding(padding: EdgeInsets.all(20), child: DayTargetCard()),
+      final c = ProviderContainer(
+        overrides: [
+          authStateProvider.overrideWith(
+            (ref) => Stream.value(const AuthStatus('A')),
+          ),
+          dayEventRepositoryProvider.overrideWith((ref) => repo),
+          dayTargetClockProvider.overrideWith((ref) => Stream.value(now)),
+        ],
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: MaterialApp(
+            theme: AppTheme.light,
+            home: const Scaffold(
+              body: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.all(20),
+                  child: DayTargetCard(),
+                ),
+              ),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle(); // auth + events settle through the widget
       final ctrl = c.read(dayEventsProvider.notifier);
       for (final e in seeded) {
@@ -276,46 +332,55 @@ void main() {
 
     for (final scale in [1.0, 2.0]) {
       for (final width in [360.0, 428.0]) {
-        testWidgets('compact list, more/less, no overflow ${width}px ${scale}x',
-            (tester) async {
-          final seeded = [
-            DayEvent(date: DateTime(2027, 11, 18), label: '수능 대표 일정 테스트', isPrimary: true),
-            DayEvent(date: DateTime(2026, 10, 1), label: '국어 수행평가 매우 긴 제목'),
-            DayEvent(date: DateTime(2026, 10, 3), label: '영어 수행평가'),
-            DayEvent(date: DateTime(2026, 10, 6), label: '중간고사'),
-            DayEvent(date: DateTime(2026, 10, 8), label: '수학 수행'),
-          ];
-          final c = await pumpCard(tester, seeded, scale: scale,
-              size: Size(width, 900));
-          addTearDown(c.dispose);
+        testWidgets(
+          'calendar expands and collapses, no overflow ${width}px ${scale}x',
+          (tester) async {
+            final seeded = [
+              DayEvent(
+                date: DateTime(2027, 11, 18),
+                label: '수능 대표 일정 테스트',
+                isPrimary: true,
+              ),
+              DayEvent(date: DateTime(2026, 10, 1), label: '국어 수행평가 매우 긴 제목'),
+              DayEvent(date: DateTime(2026, 10, 3), label: '영어 수행평가'),
+              DayEvent(date: DateTime(2026, 10, 6), label: '중간고사'),
+              DayEvent(date: DateTime(2026, 10, 8), label: '수학 수행'),
+            ];
+            final c = await pumpCard(
+              tester,
+              seeded,
+              scale: scale,
+              size: Size(width, 900),
+            );
+            addTearDown(c.dispose);
 
-          // Representative (primary) hierarchy: date shown in the heading.
-          expect(find.textContaining('수능 대표 일정 테스트 · 2027.11.18.(목)'),
-              findsOneWidget);
-          // Collapsed: 4 upcoming non-primary -> show 2, hide 2.
-          expect(find.text('일정 2개 더보기'), findsOneWidget);
-          expect(find.byIcon(Icons.expand_more), findsOneWidget);
-          final toggle = find.ancestor(of: find.text('일정 2개 더보기'), matching: find.byType(TextButton));
-          expect(tester.getSize(toggle).height, greaterThanOrEqualTo(48));
-          expect(find.textContaining('국어 수행평가 매우 긴 제목 · 2026.10.01.(목)'),
-              findsOneWidget);
+            // Representative (primary) hierarchy: date shown in the heading.
+            expect(
+              find.textContaining('수능 대표 일정 테스트 · 2027.11.18.(목)'),
+              findsOneWidget,
+            );
+            await tester.tap(find.byKey(const Key('day-school-expand')));
+            await tester.pumpAndSettle();
+            expect(find.byType(GridView), findsOneWidget);
+            expect(find.text('나의 주요 일정'), findsOneWidget);
+            expect(find.text('국어 수행평가 매우 긴 제목'), findsOneWidget);
+            expect(find.text('수학 수행'), findsOneWidget);
+            await tester.ensureVisible(
+              find.byKey(const Key('day-school-expand')),
+            );
+            await tester.tap(find.byKey(const Key('day-school-expand')));
+            await tester.pumpAndSettle();
+            expect(find.byType(GridView), findsNothing);
 
-          await tester.tap(find.text('일정 2개 더보기'));
-          await tester.pumpAndSettle();
-          expect(find.text('접기'), findsOneWidget);
-          expect(find.textContaining('수학 수행 · 2026.10.08.(목)'), findsOneWidget);
-
-          await tester.tap(find.text('접기'));
-          await tester.pumpAndSettle();
-          expect(find.text('일정 2개 더보기'), findsOneWidget);
-
-          expect(tester.takeException(), isNull);
-        });
+            expect(tester.takeException(), isNull);
+          },
+        );
       }
     }
 
-    testWidgets('manage sheet opens with add + radio, no overflow 360px 2x',
-        (tester) async {
+    testWidgets('manage sheet opens with add + radio, no overflow 360px 2x', (
+      tester,
+    ) async {
       final c = await pumpCard(
         tester,
         [
@@ -334,9 +399,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('representative shows one strong row: title·date + D-N + 설정',
-        (tester) async {
-      final rep = DayEvent(date: DateTime(2026, 11, 13), label: '수능', isPrimary: true);
+    testWidgets('representative shows one strong row: title·date + D-N + 설정', (
+      tester,
+    ) async {
+      final rep = DayEvent(
+        date: DateTime(2026, 11, 13),
+        label: '수능',
+        isPrimary: true,
+      );
       final c = await pumpCard(tester, [rep]);
       addTearDown(c.dispose);
       expect(find.textContaining('수능 · ${rep.displayDate}'), findsOneWidget);
@@ -345,8 +415,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('delete confirm: 취소 keeps the event, 삭제 removes it',
-        (tester) async {
+    testWidgets('delete confirm: 취소 keeps the event, 삭제 removes it', (
+      tester,
+    ) async {
       final c = await pumpCard(tester, [
         DayEvent(date: DateTime(2027, 11, 18), label: '수능', isPrimary: true),
         DayEvent(date: DateTime(2026, 10, 1), label: '국어 수행'),
