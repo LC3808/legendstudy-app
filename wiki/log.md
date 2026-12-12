@@ -6520,3 +6520,5 @@ Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반
 Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정 즉시공개·hidden 작성자수정 유지·관리자 사후 검색/학교필터/복구 구현. guest NULL fail-closed와 실제HTTP19, 배포guard8, SQL170/복구7, focusedFlutter53/최종UI12 PASS. [정책·리뷰 조치·패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 운영/스토어 변경0; main 후보 통합과 최종 승인 단계 분리.
 
 - 후속 통합 검증: 최신 main fdf6046d에 APP91 소스+급식23de56ca를 선별 적용한 별도 후보, 전체Flutter2898/9SKIP·ON123 PASS. package manifest31 SHA591a080c…afa291, 생산DB metadata만 재확인·신규배포0. APP92 1.0.10(92)는 관리콘솔 최신build 확인 전 제안; signed build/main 반영/운영실계정 QA/Store 승인 단계 잔여.
+
+- 최종 후보5957b94a push 및 [draft PR#12](https://github.com/LC3808/legendstudy-app/pull/12) 생성. 제품23de56ca·ZIP70,856bytes/SHA9e204d09…00f575. 실제병합/배포0, 최종승인 대기.

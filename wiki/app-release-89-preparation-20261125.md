@@ -475,3 +475,5 @@ Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-ap
 Android/iOS 각각 IMPLEMENTED·격리TESTED. **새 정식 signed build는 미생성**(최종 main 통합/출시범위/버전 승인 전), AAB/IPA/Archive 경로·크기·SHA 없음. 이전 debug/simulator 빌드를 APP92 정식 산출물로 재명명하지 않음. UPLOADED/SUBMITTED/APPROVED/RELEASED 모두 미진행. APP91 산출물·운영 보존. 실제 Auth/Storage/카메라/HEIC/운영자 문의·신고 대응·탈퇴/cleanup/기능OFF 복구는 승인 후 hosted/기기 검증 대상.
 
 예정 업데이트 설명(양OS): “급식 자랑이 추가됐어요. 우리 학교와 전국의 급식 사진을 나누고, 댓글과 좋아요로 소통해 보세요. 신고와 차단 기능으로 편하게 이용할 수 있어요.”
+
+통합 후보 source [`5957b94a`](https://github.com/LC3808/legendstudy-app/commit/5957b94aa5f9cd10376c46077b6eae0e9d940847) push 완료, main 반영 APPROVAL_PENDING. 운영 패키지/ZIP 해시는 위 연결된 feature 문서에 고정 기록. 정식 signed build·스토어 제출은 아직 진행하지 않았다.
