@@ -109,6 +109,7 @@ Future<void> mount(
   Set<int> years = const {},
   DateTime? clock,
   MemoryCalendarStore? store,
+  String reviewLabel = '공식 공개 일정 · 계정 연결은 검수용',
 }) async {
   t.view.physicalSize = Size(width, 844);
   t.view.devicePixelRatio = 1;
@@ -144,16 +145,13 @@ Future<void> mount(
           key: review.boundary,
           child: Column(
             children: [
-              const Material(
+              Material(
                 color: Color(0xFFEFF6FF),
                 child: SafeArea(
                   bottom: false,
                   child: SizedBox(
                     width: double.infinity,
-                    child: Text(
-                      '공식 공개 일정 · 계정 연결은 검수용',
-                      textAlign: TextAlign.center,
-                    ),
+                    child: Text(reviewLabel, textAlign: TextAlign.center),
                   ),
                 ),
               ),
@@ -574,7 +572,14 @@ void main() {
       ];
     final days = FakeDayEventRepository(() => review.user);
     await days.addEvent(DateTime.utc(2027, 11, 18), '나의 목표', primary: true);
-    await mount(t, schools, Profiles(), days, width: 360);
+    await mount(
+      t,
+      schools,
+      Profiles(),
+      days,
+      width: 360,
+      reviewLabel: '합성 일정·계정 검수 화면',
+    );
     await t.tap(find.byKey(const Key('day-school-expand')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('calendar-day-2026-12-14')));
@@ -608,7 +613,14 @@ void main() {
       for (final date in [19, 18, 17, 16, 15, 14]) {
         await days.addEvent(DateTime.utc(2026, 12, date), '일정 $date');
       }
-      await mount(t, Schedules(), Profiles(), days, width: 360);
+      await mount(
+        t,
+        Schedules(),
+        Profiles(),
+        days,
+        width: 360,
+        reviewLabel: '합성 일정·계정 검수 화면',
+      );
       await t.tap(find.byKey(const Key('day-school-expand')));
       await t.pumpAndSettle();
       expect(find.text('일정 14'), findsOneWidget);
