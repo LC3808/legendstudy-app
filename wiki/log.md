@@ -1,3 +1,7 @@
+## 2026-12-12 — 급식 자랑 출시 전 Claude 독립 코드 리뷰
+
+검토대상 `58008f25`(origin/codex/meal-community-20261212; main에는 제품코드 미포함). 격리PG17.11 재현 SQL161PASS(격리65·차단48·알림41·롤아웃7)+probe3종, Flutter3.47.6 전체2898PASS/9SKIP·AnalyzePASS·급식5파일63PASS. Muselry 54e20f0 read-only 대조로 단방향→양방향 차단 하드닝 확인, 자원/인증정보 혼입0. **P0 1건**: `meal_private.visible`이 비로그인시 NULL을 반환해 PL/pgSQL `IF NULL` 가드가 무력화 → 게스트가 pending/hidden 글의 본문·닉네임·학교·사진까지 도달(`verify_jwt=false` meal-media 경유). 수정SQL 검증완료, 기존65 PASS 유지. P1 0건, P2 1(worker 배포순서), P3 5. 판정 **PASS WITH FIXES**, 운영DB적용은 수정 전 BLOCKED. 제품코드·운영DB·Worker·Muselry·내신LAB·Codex브랜치 변경0. [전문](roadmap-monetization-and-in-app-learning.md#independent-pre-release-review--20261212).
+
 ## 2026-12-12 — 내신 LAB 소비자 UI 품질 개선
 
 제품ee9bec26 전용브랜치. 12주요화면·공통여백/타이포·숫자/차트·간결한 입력/대학/PDF/인사이트 적용, 전23장byte보존·후73장. Flutter3047PASS/11SKIP·AnalyzePASS, WEB실제86.50→88.00/원본보존·PDF확인. WEB/별도AndroidQA BUILT, 운영·APP91·Backend변경0. 물리촬영제외·Hosted/Owner시각검수잔여. [개별 전후](internal-lab-ui-spec.md#2026-12-12-소비자-ui-품질-개선)·[구현/검증](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12).

@@ -726,3 +726,133 @@ Owner 실행 순서: `precheck.sql` → `apply.sql` → `notifications.sql` → 
 최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.
 
 최종 제품 source: [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25). 공식 main은 Wiki/검수이미지 선택 게시이며 제품 merge/운영 배포 없음.
+
+### Independent pre-release review — 20261212
+
+Claude가 급식 자랑 출시 전 최종 독립 코드 리뷰를 수행했다. 기존 PASS 결과 재인용이 아니라 격리 PostgreSQL 17.11(loopback 전용 cluster)과 pinned Flutter 3.47.6으로 **직접 재현**했다. 제품 코드·운영 DB·Worker·Muselry·내신 LAB 변경0, 기능 활성화0, 스토어 제출0. 리뷰 전용 detached worktree만 사용했고 Codex 작업 브랜치는 변경하지 않았다.
+
+#### A. 검토 대상
+
+제품 source는 origin/main이 아니라 `origin/codex/meal-community-20261212` HEAD [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25)이다. **origin/main `8c0cb599`에는 `lib/features/meal_community/`와 `supabase/candidates/meal_community_20261212/`가 존재하지 않는다**(Wiki/검수이미지만 게시됨). 선행 `bbb5d3d4`(Muselry 재활용·양방향 차단), `a348b7b5`(알림·출시준비)도 같은 브랜치에만 있다. 검토 범위는 meal_community Dart 5파일(2,066줄), 운영 패키지 17파일, `supabase/functions/meal-media` 4파일, `account-deletion-worker/storage.ts`, 급식 테스트 5파일이다.
+
+#### B. 뮤즐리 자산 재활용
+
+`~/development/muselry-app-release`를 read-only로 확인했고 로컬 HEAD `54e20f0`은 코드 주석의 인용 SHA와 일치한다(작업트리 clean, 변경0). Muselry `20260904_user_blocks.sql`은 `blocker_id` 기준 **단방향** RLS이며 클라이언트가 테이블에 직접 접근한다. LegendStudy는 `meal_private.blocked(a,b)`에서 양방향 OR + `user_blocks_reverse` 인덱스로 서버 강제하고 클라이언트 테이블 권한을 전부 revoke했다. apply.sql:30의 "bilateral access is LegendStudy hardening" 주장은 **정확**하다. Muselry가 이미 고친 self-report 회귀(`can_report_review`)는 `SELF_REPORT_DENIED`로 계승되었고 재현 확인했다.
+
+오염 검사: 급식 기능·패키지·Edge 전체에서 Muselry 식별자는 **출처 표기 주석 6건뿐**이고 런타임 자원·인증정보·URL 혼입0이다. Muselry project ref는 `cwvylnmbsofsnqthlmwb`, LegendStudy는 `stlhijzpjfgwwdgunlsd`로 분리 확인. 커밋된 비밀값0(service-role 키는 `Deno.env.get`만 사용).
+
+#### C. DB·RLS·RPC·Storage
+
+구조는 견고하다. public 7테이블 전부 RLS 활성 + anon/authenticated 권한 전면 revoke로 **정책 없이 직접 접근 불가**, 모든 경로가 단일 `public.meal_community` SECURITY DEFINER RPC를 통과한다. 모든 함수가 `search_path=''`이고, 특권 함수(`meal_media_register/ready/cleanup`, `meal_school_resolve`)는 service_role 전용이다. Storage는 private 버킷 + **restrictive** 정책으로 기존/미래의 광범위 permissive 정책이 있어도 meal-photos를 노출시키지 못한다.
+
+재현한 공격 시도는 모두 차단되었다: 작성자 ID·학교·닉네임·state·좋아요수 payload 위조(서버 profile이 전부 덮어씀), 관리자 권한 위조 6종, meal_private 직접 읽기/쓰기, 좋아요·신고 state 직접 조작, 특권 함수 클라이언트 호출 4종.
+
+#### D. 사용자 차단 및 공개 승인 — P0 결함 1건 확인
+
+양방향 차단은 **실제 서버 차단**이다. A가 B를 차단하면 양쪽 피드·상세·사진·댓글·좋아요·신고가 모두 `NOT_FOUND`이고, 해제 시 정상 복구된다. `block`은 배타 advisory lock, 나머지는 공유 lock으로 직렬화되어 차단과 동시 요청이 경쟁하지 않는다. 사진은 **장기 signed URL을 발급하지 않고** 매 요청마다 RPC로 재인가하므로 "차단 이전 발급 URL" 문제가 구조적으로 없다.
+
+그러나 **비로그인 경로에서 공개 승인과 관리자 숨김이 모두 우회된다.**
+
+- 위치: `supabase/candidates/meal_community_20261212/apply.sql:34-36`(`meal_private.visible`), 가드 `apply.sql:54`·`apply.sql:57`, 노출 경로 `supabase/functions/meal-media/index.ts:115-129`, `supabase/config.toml` `[functions.meal-media] verify_jwt = false`.
+- 원인: `auth.uid()`가 NULL일 때 `p.author_id=auth.uid()`가 NULL이 되어 `visible()`이 false가 아니라 **NULL**을 반환한다. PL/pgSQL `IF NULL`은 분기하지 않으므로 `raise exception 'NOT_FOUND'`가 실행되지 않는다. `feed`는 WHERE절(NULL=제외)과 `x.state='published'` 중복 가드가 있어 안전하지만, `detail`·`comments`·`image`는 이 IF 가드에만 의존한다.
+- 재현(격리 DB): 게스트가 `pending`·`hidden` 게시글의 `detail`을 그대로 수신한다 — 본문, 닉네임, 학교명, author_id, 이미지 id. 이어서 `image`가 Storage 경로를 반환한다. 로그인 사용자 B는 동일 요청에서 정상적으로 `NOT_FOUND`를 받는다(대조군 확인).
+- 실제 노출: meal-media는 `verify_jwt=false`이고 `action:"image"` 분기(index.ts:115)가 `getUser()` 검사(index.ts:131)보다 **먼저** 반환한다. 익명 요청의 RPC는 anon으로 실행되어 위 NULL 경로를 타고, 경로를 받은 뒤 **service 클라이언트**가 Storage에서 내려받아 PNG 바이트를 그대로 응답한다. 즉 인증정보 없이 사진 원본까지 도달한다.
+- 조건: 게시글/이미지 UUID만 있으면 된다. 추측은 어렵지만 **추측할 필요가 없다** — 공개 피드가 모든 독자에게 id를 내려준다. 작성자가 글을 수정하면 `state`가 `pending`으로 돌아가고(재현 확인), 운영자가 `hide`로 내려도 그 id는 이미 유포된 상태다. 따라서 **이미 공개된 글의 승인 전 수정본과 운영자가 내린 게시물이 로그아웃만 하면 계속 열람된다.**
+- 영향: 사전 승인 정책 무력화, 운영자 takedown 무력화, 승인 전 학생 사진·닉네임·학교명의 비인증 노출.
+- 기존 시험이 놓친 이유: `test_isolated.py:45`의 "pending image private"는 `actor=B`(로그인 사용자)로만 확인하고, `actor=None`은 `test_isolated.py:51`의 승인 **후** 경로에서만 쓴다. 게스트 × 미공개 조합이 비어 있었다.
+
+권장 수정(격리 환경에서 검증 완료):
+
+```sql
+create or replace function meal_private.visible(p public.meal_posts) returns boolean
+language sql stable security definer set search_path='' as $$
+ select coalesce(account_private.allowed(p.author_id),false)
+   and (p.state='published'
+        or (auth.uid() is not null and p.author_id=auth.uid())
+        or coalesce(public.admin_operator(),false))
+   and not meal_private.blocked(auth.uid(),p.author_id)
+   and not exists(select 1 from public.meal_reports r
+                  where r.reporter_id=auth.uid() and r.post_id=p.id)
+$$;
+```
+
+더해 `apply.sql:54`·`apply.sql:57`의 가드를 `not coalesce(meal_private.visible(p),false)`로 감싸 3값 논리를 2중으로 차단하고, `test_isolated.py`에 게스트 × (pending·hidden·수정후 pending) × (detail·comments·image) 회귀를 추가할 것을 권고한다. 본 수정 적용 후 게스트 요청 6종이 전부 `NOT_FOUND`로 바뀌고 기존 65 검사는 **그대로 PASS**함을 확인했다.
+
+승인 경로 자체는 건전하다. `moderate/approve`는 `expected_updated_at` 일치를 요구해 운영자 승인과 사용자 수정의 경쟁을 거부하고(`REVIEW_CHANGED`), 수정은 항상 `pending`으로 되돌아가며 기존 승인 상태를 재사용할 수 없다. 일반 사용자의 `moderation=true` 위조는 `OPERATOR_REQUIRED`로 거부된다.
+
+#### E. 회원 탈퇴 및 알림
+
+탈퇴 계약은 유지된다. `DELETION_PENDING` 즉시 게시글·상세·사진이 게스트에게서 사라지고 본인 접근은 `ACCOUNT_UNAVAILABLE`이 된다. `auth.users` 삭제 시 게시글·댓글·좋아요·신고·차단관계(양방향)가 전부 cascade하고 사진 2변형이 erasure 큐에 들어간다. Worker 변경은 `storage.ts` 1파일뿐이며 manifest의 before/after 해시가 이를 확인한다 — v39의 나머지 파일은 해시 동일. 로직은 소유자 scope·중첩경로 fail-closed·20배치 상한·실패 시 전파 후 재시도로 안전하다. 다만 **worker를 `apply.sql`보다 먼저 배포하면 meal-photos 버킷 부재로 기존 탈퇴가 전면 실패**하므로 문서화된 순서를 반드시 지켜야 한다(코드 주석에도 명시됨).
+
+알림은 기존 알림센터를 그대로 쓰고 읽음 상태를 재설정하지 않는다. 핵심 강점은 `notification_visible`이 **읽는 시점에** `notification_allowed`를 재평가한다는 점이다 — 나중에 차단·신고·숨김·삭제가 일어나면 이미 생성된 알림도 소급해 사라진다. 자기 활동 제외, 좋아요 하루 묶음, 좋아요 취소 시 event 행 삭제, 학교 알림 opt-in 기본 OFF, 설정 반영, 학교 변경 후 대상 제외를 모두 재현 확인했다. 알림 본문에 UGC나 작성자 식별정보를 복사하지 않는 점도 확인했다. 운영 함수 교체는 md5 드리프트 가드로 원자적으로 보호된다.
+
+#### F. UI/UX
+
+렌더 하네스 `tool/meal_review/main.dart`가 `MealFeedPage`/`MealDetailPage`/`MealComposePage`/`MealAdminPage` 등 **실제 제품 위젯을 그대로 마운트**하므로 17개 캡처는 신뢰할 수 있는 근거다. "검수용 합성 자료" 배너는 `tool/`과 테스트에만 있고 **`lib/` 제품 코드에는 존재하지 않는다** — 합성 자료의 제품 노출0을 확인했다.
+
+Owner 승인 디자인을 유지한 상태에서 실사용 방해 요소는 발견하지 못했다. 피드 카드 여백·테두리·4:3 contain 사진·좋아요/댓글 수, 상세의 하단 고정 댓글 입력(`SafeArea`+Scaffold inset), 270자부터 나타나는 counter, 로딩/오류/빈 상태와 "사진 다시 보기" 재시도, 신고·차단이 게시글과 개별 댓글 양쪽 메뉴에서 도달 가능한 점, 관리자 화면의 공개 승인/삭제·신고 종결/숨김/콘텐츠 삭제가 모두 정상이다. 글자 2배 렌더에서 overflow 예외는 없고 레이아웃이 재배치된다(최대 배율에서 "검토 중" 배지와 "· 8시간 전"이 줄바꿈되는 미세한 정렬 차이는 가독성에 영향 없음 — P3 관찰로만 기록하고 수정 요청하지 않는다). 디자인 취향에 대한 추가 수정 제안은 하지 않는다.
+
+#### G. UGC 정책
+
+Apple 1.2 / Play UGC의 필수 항목이 실제 구현으로 충족된다: 필터(서버 `text_ok` 개인정보·링크·욕설 정규식 + **모든 게시글·수정의 사전 수동 승인**), 신고(게시글·댓글, 사유 6종, 운영자 큐·종결, 신고 즉시 신고자에게 숨김), 차단(양방향 서버 차단·목록·해제), 동의(`meal-v1` 이용 기준 동의 게이트), 연락(`/my/feedback` 접수와 `/my/admin/feedback` 응답). 반복 위반자 7일 이용 제한도 동작하며 제한 중에는 작성·댓글·좋아요·차단·신고·업로드가 전부 거부된다. **정책 미구현으로 인한 출시 차단 사항은 없다.** 다만 심사 통과를 보장하지 않으며, 실제 운영 담당자·응답 주기·공개 연락정보 표기는 기존 Wiki 기록대로 제출 전 확인 대상이다.
+
+#### H. 운영 적용 패키지
+
+재실행·부분 실패·복구 설계가 견고하다. `precheck`의 read-only 확인, `notifications.sql`의 제약·consumer md5 드리프트 가드와 `ALREADY_INSTALLED` 가드, 두 rollback의 fail-closed(`LIVE_DATA_PRESERVE_AND_REVIEW`, `LIVE_NOTIFICATION_DATA_PRESERVE`, 알림 먼저 제거 강제), 기본 OFF 2중 게이트(`enabled`/`notifications_enabled` 모두 false + Flutter `MEAL_COMMUNITY_ENABLED` 컴파일 플래그 기본 false), `disable.sql`의 데이터 보존형 중지가 모두 의도대로 동작했다. cleanup은 Vault secret 32자 이상과 중복 job을 선검사한다. 고아 Storage 파일은 게시 실패 시 staged 행으로 남아 **소유자에게조차 열람되지 않고** 1일 후 sweep된다. 운영 DB는 변경하지 않았다.
+
+#### I. 독립 시험 결과
+
+| 항목 | 결과 |
+| --- | --- |
+| `test_isolated.py` | 65 PASS (격리 PG 17.11에서 직접 재현) |
+| `test_block_contract.py` | 48 PASS |
+| `test_notifications.py` | 41 PASS |
+| `test_rollout.py` | 7 PASS |
+| Claude 추가 probe 3종 | 게스트 가시성·payload/권한 위조·수명주기/탈퇴/제한/rate limit |
+| `flutter analyze` (3.47.6) | No issues found |
+| `flutter test` 전체 | **2,898 PASS / 9 skip / 0 fail** (급식 OFF 상태 = 기존 서비스 회귀 없음) |
+| 급식 테스트 5파일 | 63 PASS |
+
+rate limit 실측: 댓글 5/분, 게시글 10/시간, staged 업로드 20개에서 정확히 차단된다.
+
+#### J. 발견 사항
+
+| 등급 | 내용 | 출시 차단 |
+| --- | --- | --- |
+| **P0** | 비로그인 3값 논리로 `pending`/`hidden` 게시글의 본문·닉네임·학교명·사진이 노출(위 D항, 재현 완료) | **예** |
+| P2 | worker를 `apply.sql`보다 먼저 배포하면 기존 회원 탈퇴 전면 실패. 순서 준수와 postcheck 확인 필요 | 아니오(절차) |
+| P3 | 사진이 PNG 전용. 실측 1600px 사진 1.92 MB + 640px 0.32 MB로 JPEG 대비 Storage·전송량이 수 배. `no-store`와 `autoDispose`로 피드 스크롤마다 Edge 호출·Storage 다운로드가 반복되어 사용자 증가 시 운영비의 주 병목 | 아니오 |
+| P3 | `sort=popular`이 조건에 맞는 모든 게시글의 좋아요 수를 계산한 뒤 정렬하므로 LIMIT pushdown이 없다. 현재 규모는 무관하나 게시글 수 증가 시 명백한 병목 | 아니오 |
+| P3 | `like`/`comment_like`에서 `value`가 누락되면 `(p_data->>'value')::boolean`이 NULL이 되어 조용히 취소 분기를 탄다. 현재 클라이언트는 항상 전송하므로 영향 없음 | 아니오 |
+| P3 | 차단 직전에 커밋된 좋아요 행이 남아 집계에 계속 포함된다(차단자는 글 자체를 볼 수 없음) | 아니오 |
+| P3 | 같은 글을 다른 날 재승인하면 학교 알림 dedupe 키의 날짜가 달라져 중복 발송될 수 있다 | 아니오 |
+
+P1에 해당하는 결함은 없다. 핵심 기능 사용 불가, 차단 정책 우회, 탈퇴 중대 결함, Migration 실패 위험, 스토어 UGC 필수 정책 미충족은 **모두 해당 없음**으로 확인했다.
+
+#### K. Codex 필수 수정
+
+1. `meal_private.visible`을 위 D항 SQL로 교체해 NULL 반환을 제거한다(필수).
+2. `apply.sql:54`·`apply.sql:57` 가드를 `not coalesce(meal_private.visible(p),false)`로 감싼다(권고, 2중 방어).
+3. `test_isolated.py`에 게스트 × pending/hidden/수정후pending × detail/comments/image 회귀를 추가한다(필수 — 없으면 같은 결함이 재발한다).
+4. 수정 후 SQL 4개 suite를 재실행한다. 제품 Dart 코드 수정은 필요하지 않다.
+
+#### L. 실제 출시 차단 사항
+
+P0 1건. 운영 DB 적용 전에 `apply.sql`을 고쳐야 한다. **아직 운영에 설치되지 않았으므로 운영 데이터 영향은 없고, 설치 전에 패키지만 수정하면 된다.**
+
+#### M. NOT_TESTED
+
+실제 Hosted Supabase의 Auth/JWT·PostgREST·Storage 동작, meal-media Edge Function의 실제 HTTP 거동(위 D항 노출 경로는 격리 DB 재현 + 코드 경로 확인이며 Hosted 실호출 아님), 실제 기기 촬영·HEIC·권한 거절·실제 iOS/Android 키보드·IME, 서명 빌드·스토어 심사, 운영자 실제 처리량과 신고 응답 시간, cleanup cron 실제 실행, Worker 실제 배포. 격리 PASS를 운영 검증 PASS로 전이하지 않는다.
+
+#### N. 최종 출시 판단
+
+**B. PASS WITH FIXES** — K항 수정 후 운영 적용 단계로 진행 가능하다.
+
+1. **제품 코드(Flutter) 출시 준비:** PASS. analyze 무결, 전체 2,898 테스트 PASS, 차단 결함 없음.
+2. **운영 DB 적용 가능 여부:** 현재 **BLOCKED**. P0 수정 전 `apply.sql`을 적용해서는 안 된다. 수정·재검증 후 해제.
+3. **Hosted 환경 검증 잔여:** M항 전체 NOT_TESTED. 변동 없음.
+4. **스토어 제출 준비:** 2와 3이 닫힌 후. UGC 정책 요건 자체는 충족.
+
+설계 전반의 보안 수준은 높다. 단일 RPC 게이트웨이, 전면 권한 revoke, restrictive Storage 정책, 양방향 차단, 읽기 시점 알림 재평가, fail-closed rollback은 이 규모의 제품에서 드물게 견고하다. 발견된 결함은 그 설계의 틈이 아니라 **한 함수의 3값 논리 한 줄**이며, 수정 범위도 그에 상응한다. 불필요한 개선 제안이나 반복 검증으로 출시를 지연시킬 사유는 없다.
+
+검토 환경: 격리 PostgreSQL 17.11 loopback cluster(운영 자원 미사용), Flutter 3.47.6/Dart 3.13.5, detached review worktree. 운영 DB·Worker·Muselry·내신 LAB·Codex 브랜치 변경0.
