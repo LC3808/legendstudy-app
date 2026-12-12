@@ -6,7 +6,7 @@
 
 ## 2026-12-12 오답노트
 
-[오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증): WN보완·Flutter2876/9SKIP·Python46·SQL98·실제스키마28PASS. 기술140/READY685보존. 외부E2E·고유문항 미검증, 운영미적용.
+[오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증): Claude최종통합·WN보완·Flutter2876/9SKIP·Python46·SQL98·실제스키마28PASS. 기술140/READY685보존. 외부E2E·고유문항 미검증, 운영미적용.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 

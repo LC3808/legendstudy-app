@@ -6389,3 +6389,7 @@ Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재�
 ## 2026-12-12 — 오답노트 Claude 리뷰 보완
 
 개발 `0d50ecb8`: WN1/4/5/6 수정, 운영 dependency 읽기 확인, 실제20테이블/38함수 격리28PASS. Flutter2876/9SKIP·Analyze·Python46·SQL98PASS. WN2/3/7 잔여 분리, 승인140·READY685 보존. [범위·근거·미완료](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증). 운영 변경0.
+
+## 2026-12-12 — Claude 최종 리뷰 문서 선택 통합
+
+리뷰 `7d462268`의 Wiki 차이만 공식 문서에 반영. 검토대상d4a63d3d/보완소스0d50ecb8·기존 최신 결과 보존. 로컬290 상태별 원시 집계 재확인·140 시각 대조와 Claude NOT_TESTED 구분. [최종 기록·정확한 재검토 범위·잔여](task03-mixed-scoring-20261111.md#2026-12-12--claude-최종-기록-통합과-재검토-범위-확정). 제품/운영 변경0, 전체 회귀 반복 없음.
