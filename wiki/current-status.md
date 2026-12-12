@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**내신 LAB 통합 PARTIAL:** [M1–2 구현·검수](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex통합책임·Claude종료/선택통합·APP91회귀. 8RPC/SQL215·Flutter2999PASS·11SKIP, AndroidOCR합성25/27칸·누락검수. NativeQA/WEB BUILT. M3–7/물리촬영/iOS/Hosted미완; 연구OCR·실반입·셀티·결제/운영배포HOLD.
+**내신 LAB PARTIAL:** [Track A/B/C 구현·검수](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12). 목표/공식교과환산·미래학기/기출PDF·개인인사이트/비교OFF기반. Flutter3036·SQL318·Rule98PASS, WEB/AndroidQA BUILT. iOS합성OCR27/27(단일표본); Owner자동검증만. Hosted·완전대학총점·실촬영·프리미엄미완. M1–2/APP91보존·연구/셀티/결제/운영배포HOLD.
 
 ## 2026-12-12 오답노트
 

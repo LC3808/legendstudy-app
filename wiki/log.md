@@ -1,5 +1,10 @@
 ## 2026-12-08 — APP90 최종 정보 위계 폴리싱
 
+
+## 2026-12-12 — 내신 Track A/B/C 실제 구현
+
+제품04b98ff1 전용브랜치 push. 목표CRUD·공식2028부분환산/미래학기·개선순위, 무료학교PDF검색/열람/다운로드/기여, 개인인사이트·peer기반OFF 구현. Flutter3036/11SKIP·SQL318·Rule98·HTTP11PASS·AnalyzePASS. WEB목표86.50→가정88.00 및PDF다운로드 확인, iOS단일합성표27/27자동PASS. WEB/별도AndroidQA BUILT, 물리촬영은Owner자동검증한정. APP91/운영변경0·연구/셀티/결제HOLD. [구현·화면·한계](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12).
+
 제품 `e403f2cd6d9ff98bc83726013391196adf25f5ca`. 공통flat·홈 브랜드·통계 요약/차트·LAB 아이콘·자료/MY/알림 목록 정리. 전체2841PASS/9SKIP·AnalyzePASS·렌더62PASS, 18개별+8전후. 운영/지급/Store변경0, 실기기·업데이트·시각승인·Claude2대기. [근거](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱).
 
 ## 2026-12-08 — 카드 경계와 성적 행 구분 보강

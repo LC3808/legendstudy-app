@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "source_sha": "04b98ff124a6d3276b50ef11182e6ef77219038b",
+  "scope": "Track A/B/C isolated implementation; overall product PARTIAL",
+  "preserved_m1m2": "b0d84733cedc32b7541a9260a79fe6e9b8f7b47e",
+  "tests": {
+    "flutter_full": {
+      "pass": 3036,
+      "skip": 11,
+      "fail": 0
+    },
+    "postgresql17": {
+      "grades": 215,
+      "admissions": 25,
+      "school_exams": 37,
+      "insights": 41,
+      "total": 318
+    },
+    "python_rule_and_service": 98,
+    "http_real_sql": 11,
+    "focused": {
+      "admissions": 14,
+      "school_exams": 19,
+      "personal_insights": 20
+    },
+    "font_ui": {
+      "admissions": 7,
+      "insights": 5
+    },
+    "dart_analyze": "PASS"
+  },
+  "manual_web": {
+    "target_catalog_select_save": "PASS",
+    "synthetic_component_actual": "86.50",
+    "next_semester_scenario": "88.00",
+    "original_records_unchanged": "PASS",
+    "pdf_render": "PASS",
+    "pdf_download": {
+      "bytes": 752,
+      "sha256": "918591af6d0cf0a3125cb0fe896f582d4b05d3dd2b2538e5f674c05fe211fdfb"
+    }
+  },
+  "ios_ocr": {
+    "fixture": "synthetic-table.png",
+    "real_student_data": false,
+    "engine": "ios-vision-token-boxes-v1",
+    "width": 1600,
+    "height": 1000,
+    "observed_cells": 43,
+    "parsed_rows": 3,
+    "expected_source_cells": 27,
+    "matched_source_cells": 27,
+    "missing_fields": [],
+    "coverage": 1.0,
+    "full_automatic_accuracy": true,
+    "weighted_mean_after_explicit_synthetic_user_correction": 1.9,
+    "user_confirmation_still_required": true,
+    "scope": "single synthetic raster fixture; not general OCR accuracy or camera E2E",
+    "verification_date": "2026-12-12",
+    "platform": "iOS 26.5 Simulator (iPhone 17 Pro)",
+    "physical_camera": "NOT_TESTED: Owner limited this run to automated verification",
+    "result": "PASS"
+  },
+  "apk": {
+    "path": "/Users/woojinchang/Downloads/LegendStudy_InternalLAB_ABC_20261212/internal-lab-abc-synthetic-emulator-qa.apk",
+    "bytes": 230069179,
+    "sha256": "b81133f7c8e66a6cdac59bec523c641f467e6668a1569203d4dc7abfc6cca01e",
+    "package": "com.legendstudy.app.internallabqa",
+    "version_name": "1.0.9-internal-lab-qa",
+    "version_code": 91,
+    "backend": "http://10.0.2.2:8767",
+    "scope": "synthetic Android emulator QA; not independent physical-device release"
+  },
+  "web": {
+    "url": "http://127.0.0.1:9080/",
+    "backend": "http://127.0.0.1:8767/",
+    "build": "PASS",
+    "synthetic_only": true
+  },
+  "not_tested": [
+    "physical camera and native file picker/save (Owner automatic-only)",
+    "Hosted auth/RLS/account deletion worker",
+    "production performance",
+    "diverse real school report OCR",
+    "new native UI installation E2E"
+  ],
+  "not_implemented": [
+    "persisted grade-target/scenario CRUD",
+    "complete official admission totals and more rank9 university bindings",
+    "WEB image/scanned PDF OCR Worker",
+    "real school content population/publication",
+    "paid AI and premium activation"
+  ],
+  "peer_comparison_enabled": false,
+  "production_changes": 0,
+  "real_student_import": 0,
+  "paid_ai_calls": 0,
+  "store_uploads": 0
+}

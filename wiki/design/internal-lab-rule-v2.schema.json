@@ -174,7 +174,8 @@
                       "group_code",
                       "category",
                       "scheme_revision_id",
-                      "completion"
+                      "completion",
+                      "area"
                     ]
                   },
                   "in": {
@@ -1264,7 +1265,8 @@
                       "calc_grade",
                       "calc_achievement",
                       "calc_score",
-                      "calc_selected"
+                      "calc_selected",
+                      "area"
                     ]
                   }
                 },
