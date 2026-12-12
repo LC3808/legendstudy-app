@@ -1,0 +1,70 @@
+{
+  "checked_on": "2026-12-12",
+  "implementation_scope": "First milestone isolated academic CRUD/analysis and Rule v2 foundation",
+  "source_baseline": "353554c3",
+  "released_preserved": "9d668c2d96519557ddcdd44b52c1f12d69a75b27",
+  "production_mutations": 0,
+  "paid_ai_calls": 0,
+  "real_student_data": false,
+  "grade_sql": {
+    "passed": 117,
+    "scope": "disposable PostgreSQL17 synthetic auth, real RPC/RLS/concurrency/cascade"
+  },
+  "school_exam_sql": {
+    "passed": 25,
+    "scope": "existing candidate isolated regression"
+  },
+  "admissions": {
+    "passed": 61,
+    "v2_new": 39,
+    "existing": 22,
+    "full_official_calculators": 0
+  },
+  "http_sql": {
+    "passed": 7
+  },
+  "flutter": {
+    "passed": 2926,
+    "skipped": 10,
+    "failed": 0,
+    "skip_note": "9 existing + 1 explicit local SQL integration; integration separately2PASS",
+    "command": "Flutter3.47 flutter test --reporter expanded",
+    "additional_final_domain_tests": 9,
+    "ui_tests_included": 13
+  },
+  "flutter_sql_integration": {
+    "passed": 2,
+    "scope": "real localSQL save/retry/list/edit/delete + scales, noHostedJWT"
+  },
+  "analyze": {
+    "dart": "PASS no issues",
+    "flutter_command": "tool LSP JSON parse failure; sameSDK dart analyze completed"
+  },
+  "manual_browser": "PASS local Flutter UI inventedinput→save→overall/subject/term average 2.00; not seeded product score",
+  "artifacts": {
+    "apk": {
+      "path": "/Users/woojinchang/Downloads/LegendStudy_InternalLAB_M1_20261212/internal-lab-m1-synthetic-qa.apk",
+      "sha256": "f5d9aea852196d898e13339022ae3ab1e606004560e54bfb0b95fd28496a75d6",
+      "bytes": 264344873,
+      "manifest": "package: name='com.legendstudy.app.internallabqa' versionCode='88' versionName='1.0.6-internal-lab-qa' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "mode": "empty synthetic memory; resets onrestart; notinstalled"
+    },
+    "web": {
+      "path": "build/web",
+      "review_url": "http://127.0.0.1:9080",
+      "mode": "synthetic local PostgreSQL via8765",
+      "warnings": [
+        "existing flutter_tts WASM dryrun incompatibility; compiled JS successfully",
+        "Cupertino font family warning; MaterialIcons bundled"
+      ]
+    }
+  },
+  "limitations": [
+    "Hosted JWT/lifecycle worker untested",
+    "No full50table/full42endpoint claim",
+    "No national course profile registry or all-university calculator",
+    "APP90-based isolated branch preserves APP91; release integration notperformed",
+    "Claude model review notexecuted; Codex independent actualcode review performed",
+    "No production SQL or deployment approval requested/executed"
+  ]
+}

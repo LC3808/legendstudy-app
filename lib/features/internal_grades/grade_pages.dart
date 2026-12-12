@@ -10,6 +10,60 @@ import 'transcript_capture_page.dart';
 
 const internalLabEnabled = bool.fromEnvironment('INTERNAL_LAB_ENABLED');
 
+final internalGradeRepositoryProvider = Provider.autoDispose<GradeRepository>((
+  ref,
+) {
+  ref.watch(authStateProvider.select((value) => value.value?.userId));
+  final repository = SupabaseGradeRepository(
+    ref.watch(supabaseClientProvider)!,
+  );
+  ref.onDispose(repository.dispose);
+  return repository;
+});
+
+String gradeSchemeLabel(Object? scheme) => switch (scheme) {
+  'rank5' => '5등급제',
+  'rank9' => '9등급제',
+  'pass' => '이수 여부(P)',
+  'ungraded' => '등급 미기재',
+  _ => '성취도 전용',
+};
+
+String gradeSaveError(Object failure) {
+  final text = failure.toString();
+  const messages = {
+    'TERM_IDENTITY_IMMUTABLE':
+        '저장한 성적의 학년도·학년·학기는 바꿀 수 없어요. 다른 학기 성적은 새로 입력해 주세요.',
+    'ACADEMIC_CONTEXT': '입학 연도·학년도·학년·학기·학교를 확인해 주세요.',
+    'UNSUPPORTED_CURRICULUM': '교육과정은 성적표에 따라 2015 또는 2022로 입력해 주세요.',
+    'COHORT_REVIEW_REQUIRED': '입학 연도와 교육과정이 맞지 않아요. 성적표의 당시 정보를 확인해 주세요.',
+    'SCHEME_CONTEXT': '2022 교육과정은 5등급, 2015 교육과정은 9등급 기록을 확인해 주세요.',
+    'GRADE_RANGE': '석차등급은 5등급제에서 1~5, 9등급제에서 1~9의 정수로 입력해 주세요.',
+    'WEIGHT_AMBIGUOUS': '학점과 이수단위 중 성적표에 있는 한 항목만 입력해 주세요.',
+    'NUMERIC_RANGE': '점수·학점은 소수 둘째 자리까지 입력하세요. 학점·이수단위·만점은 0보다 커야 해요.',
+    'SCORE_RANGE': '원점수가 만점보다 커요. 성적표를 다시 확인해 주세요.',
+    'DISTRIBUTION': '성취도 분포의 항목과 합계를 성적표와 대조해 주세요.',
+    'ENROLLMENT_RANGE': '수강자 수는 1명 이상의 정수로 입력해 주세요.',
+    'ACHIEVEMENT': '이 과목에 기재된 성취도 범위를 확인해 주세요.',
+    'EXCEPTION_EVIDENCE_REQUIRED':
+        '예외 기재 확인이 필요해요. 상세 입력에서 실제 학교 확인 근거를 적어 주세요.',
+    'RECORDING_CONTEXT': '상세 입력의 자료 종류·운영 방식·기재 근거를 확인해 주세요.',
+    'REPLACEMENT': '재이수·대체이수의 대상 성적과 상태를 확인해 주세요.',
+    'COMPLETION_FIELDS_NOT_RECORDED':
+        '미수강 또는 학생부 미이수 기록에는 점수·학점·성취도·P를 입력하지 않아요. 해당 항목을 비워 주세요.',
+    'PROFILE': '과목 기재 유형과 평가체계를 함께 확인해 주세요.',
+    'COMPLETION': '이수 상태·P 표시·취득 학점을 성적표와 대조해 주세요.',
+    'FIELD_NOT_APPLICABLE': '이 교육과정·평가체계에 기재하지 않는 값이 있어요. 상세 입력을 확인해 주세요.',
+    'REVISION_CONFLICT':
+        '다른 기기에서 수정한 성적이에요. 입력값은 유지했어요. 목록으로 돌아가 새 기록을 확인해 주세요.',
+    'ACCOUNT_CHANGED': '계정이 변경되었어요. 다시 진입해 주세요.',
+  };
+  for (final item in messages.entries) {
+    if (text.contains(item.key)) return item.value;
+  }
+  return '저장하지 못했어요. 입력값은 유지했어요. 연결과 평가 항목을 확인하고 다시 시도해 주세요.';
+}
+
 class InternalLabEntry extends ConsumerWidget {
   const InternalLabEntry({super.key});
   @override
@@ -43,23 +97,44 @@ class InternalLabEntry extends ConsumerWidget {
     }
     return GradeHome(
       key: ValueKey(auth.value!.userId),
-      repository: SupabaseGradeRepository(client),
+      repository: ref.watch(internalGradeRepositoryProvider),
     );
   }
 }
 
-class GradeHome extends StatefulWidget {
+class GradeHome extends ConsumerStatefulWidget {
   const GradeHome({super.key, required this.repository, this.schoolExams});
   final GradeRepository repository;
   final Widget? schoolExams;
   @override
-  State<GradeHome> createState() => _GradeHomeState();
+  ConsumerState<GradeHome> createState() => _GradeHomeState();
 }
 
-class _GradeHomeState extends State<GradeHome> {
+class _GradeHomeState extends ConsumerState<GradeHome> {
   List<GradeCourse> rows = [];
-  bool busy = true;
-  String? error;
+  bool busy = true, accountInvalidated = false;
+  int generation = 0;
+  String? error, selectedTerm;
+  bool get sessionValid {
+    if (accountInvalidated) return false;
+    if (widget.repository is! SupabaseGradeRepository) return true;
+    final auth = ref.read(authStateProvider);
+    return !auth.isLoading &&
+        !auth.hasError &&
+        auth.value?.userId == widget.repository.owner;
+  }
+
+  @override
+  void didUpdateWidget(covariant GradeHome oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.repository != widget.repository) {
+      rows = [];
+      selectedTerm = null;
+      accountInvalidated = false;
+      refresh();
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -67,123 +142,194 @@ class _GradeHomeState extends State<GradeHome> {
   }
 
   Future<void> refresh() async {
+    final current = ++generation;
+    final repository = widget.repository;
     setState(() {
       busy = true;
       error = null;
     });
     try {
-      final next = await widget.repository.list();
-      if (mounted) setState(() => rows = next);
+      final next = await repository.list();
+      if (mounted && current == generation && sessionValid) {
+        next.sort((a, b) => termKey(b).compareTo(termKey(a)));
+        setState(() {
+          rows = next;
+          if (!rows.any((r) => termKey(r) == selectedTerm)) selectedTerm = null;
+        });
+      }
     } catch (_) {
-      if (mounted) {
+      if (mounted && current == generation && sessionValid) {
         setState(() => error = '성적을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
       }
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted && current == generation) setState(() => busy = false);
     }
   }
 
   Future<void> edit([GradeCourse? course]) async {
+    if (!sessionValid) return;
+    final repository = widget.repository;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            GradeEditor(repository: widget.repository, course: course),
+        builder: (_) => GradeEditor(repository: repository, course: course),
       ),
     );
     if (mounted) await refresh();
   }
 
+  String termKey(GradeCourse row) =>
+      '${row.context['academic_year']}:${row.context['grade']}:${row.context['semester']}';
+  String termLabel(String key) {
+    final p = key.split(':');
+    return '${p[0]}학년도 · ${p[1]}학년 ${p[2]}학기';
+  }
+
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      Text('내신 LAB', style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 8),
-      const Text('학기별 기록을 쌓고 같은 평가체계 안에서 변화를 확인하세요.'),
-      const SizedBox(height: 16),
-      FilledButton.icon(
-        onPressed: busy ? null : () => edit(),
-        icon: const Icon(Icons.add),
-        label: const Text('성적 입력'),
-      ),
-      OutlinedButton.icon(
-        onPressed: busy
-            ? null
-            : () async {
-                await Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => TranscriptCapturePage(
-                      owner: widget.repository.owner!,
-                      enforceAuth: widget.repository is SupabaseGradeRepository,
-                      onApply: (context, values) async =>
-                          await Navigator.of(context).push<bool>(
-                            MaterialPageRoute<bool>(
-                              builder: (_) => GradeEditor(
-                                repository: widget.repository,
-                                initialValues: values,
-                              ),
-                            ),
-                          ) ??
-                          false,
+  Widget build(BuildContext context) {
+    if (widget.repository is SupabaseGradeRepository) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Center(child: CircularProgressIndicator());
+      }
+    }
+    if (!sessionValid) {
+      accountInvalidated = true;
+      return const Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.'));
+    }
+    return RefreshIndicator(
+      onRefresh: refresh,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('내신 LAB', style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: 8),
+          const Text('학기별 기록을 쌓고 같은 평가체계 안에서 변화를 확인하세요.'),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: busy ? null : () => edit(),
+            icon: const Icon(Icons.add),
+            label: const Text('성적 입력'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy
+                ? null
+                : () async {
+                    if (!sessionValid || widget.repository.owner == null) {
+                      return;
+                    }
+                    final repository = widget.repository;
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => TranscriptCapturePage(
+                          owner: repository.owner!,
+                          enforceAuth: repository is SupabaseGradeRepository,
+                          onApply: (context, values) async {
+                            if (!mounted || !sessionValid) return false;
+                            return await Navigator.of(context).push<bool>(
+                                  MaterialPageRoute<bool>(
+                                    builder: (_) => GradeEditor(
+                                      repository: repository,
+                                      initialValues: values,
+                                    ),
+                                  ),
+                                ) ??
+                                false;
+                          },
+                        ),
+                      ),
+                    );
+                    if (mounted) await refresh();
+                  },
+            icon: const Icon(Icons.document_scanner_outlined),
+            label: const Text('성적표 사진 · PDF 입력'),
+          ),
+          OutlinedButton(
+            onPressed: busy
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          GradeAnalysis(repository: widget.repository),
                     ),
                   ),
-                );
-                if (mounted) await refresh();
-              },
-        icon: const Icon(Icons.document_scanner_outlined),
-        label: const Text('성적표 사진 · PDF 입력'),
-      ),
-      OutlinedButton(
-        onPressed: busy
-            ? null
-            : () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => GradeAnalysis(repository: widget.repository),
+            child: const Text('성적 분석'),
+          ),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => widget.schoolExams ?? const SchoolExamsPage(),
+              ),
+            ),
+            child: const Text('우리 학교 기출문제 · 업로드'),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '학기별 성적',
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
-        child: const Text('성적 분석'),
-      ),
-      OutlinedButton(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => widget.schoolExams ?? const SchoolExamsPage(),
+              IconButton(
+                tooltip: '성적 새로고침',
+                onPressed: busy ? null : refresh,
+                icon: const Icon(Icons.refresh),
+              ),
+            ],
           ),
-        ),
-        child: const Text('우리 학교 기출문제 · 업로드'),
-      ),
-      const SizedBox(height: 20),
-      Text('학기별 성적', style: Theme.of(context).textTheme.titleLarge),
-      if (busy) const LinearProgressIndicator(),
-      if (error != null) ...[
-        Text(error!),
-        TextButton(onPressed: refresh, child: const Text('다시 시도')),
-      ],
-      if (!busy && error == null && rows.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('아직 입력한 성적이 없어요. 아는 항목부터 입력해 주세요.'),
-        ),
-      for (final row in rows)
-        Card(
-          child: ListTile(
-            isThreeLine: true,
-            title: Text(row.values['subject_name']?.toString() ?? '과목'),
-            subtitle: Text(
-              "${row.context['academic_year']}학년도 · ${row.context['grade']}학년 ${row.context['semester']}학기\n${row.values['scheme'] == 'rank5'
-                  ? '5등급제'
-                  : row.values['scheme'] == 'rank9'
-                  ? '9등급제'
-                  : '성취도 전용'} · ${row.values['rank_grade'] ?? row.values['achievement'] ?? '미입력'} · 정정 ${row.revision}",
+          if (rows.isNotEmpty) ...[
+            Text(
+              '입력 ${rows.length}과목 · 기록한 학기 ${rows.map(termKey).toSet().length}개',
             ),
-            trailing: const Icon(Icons.edit_outlined),
-            onTap: () => edit(row),
-          ),
-        ),
-      const Divider(),
-      const Text('대학별 공식 환산 · 응용 문제 · 기여 포인트'),
-      const Text('공식 자료와 계산 검증을 준비하고 있어요. 현재 이용·결제·포인트 지급은 제공하지 않아요.'),
-    ],
-  );
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              key: ValueKey('term-filter-$selectedTerm'),
+              initialValue: selectedTerm ?? 'all',
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '조회할 학기'),
+              items: [
+                const DropdownMenuItem(value: 'all', child: Text('전체 학기')),
+                for (final key in rows.map(termKey).toSet())
+                  DropdownMenuItem(value: key, child: Text(termLabel(key))),
+              ],
+              onChanged: (value) =>
+                  setState(() => selectedTerm = value == 'all' ? null : value),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (busy) const LinearProgressIndicator(),
+          if (error != null) ...[
+            Text(error!),
+            TextButton(onPressed: refresh, child: const Text('다시 시도')),
+          ],
+          if (!busy && error == null && rows.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Text('아직 입력한 성적이 없어요. 아는 항목부터 입력해 주세요.'),
+            ),
+          for (final row in rows.where(
+            (r) => selectedTerm == null || termKey(r) == selectedTerm,
+          ))
+            Card(
+              child: ListTile(
+                isThreeLine: true,
+                title: Text(row.values['subject_name']?.toString() ?? '과목'),
+                subtitle: Text(
+                  "${row.context['academic_year']}학년도 · ${row.context['grade']}학년 ${row.context['semester']}학기\n${gradeSchemeLabel(row.values['scheme'])} · ${row.values['rank_grade'] ?? row.values['achievement'] ?? row.values['completion_mark'] ?? '미입력'} · 정정 ${row.revision}",
+                ),
+                trailing: const Icon(Icons.edit_outlined),
+                onTap: () => edit(row),
+              ),
+            ),
+          const Divider(),
+          const Text('대학별 공식 환산 · 응용 문제 · 기여 포인트'),
+          const Text('공식 자료와 계산 검증을 준비하고 있어요. 현재 이용·결제·포인트 지급은 제공하지 않아요.'),
+        ],
+      ),
+    );
+  }
 }
 
 class GradeEditor extends ConsumerStatefulWidget {
@@ -208,9 +354,28 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
   late String id;
   String request = const Uuid().v4();
   String scheme = 'rank5', group = '국어', category = 'general';
-  bool busy = false, detail = false;
-  String? error, office, school;
+  bool busy = false, detail = false, accountInvalidated = false;
+  bool get sessionValid {
+    if (accountInvalidated) return false;
+    if (widget.repository is! SupabaseGradeRepository) return true;
+    final auth = ref.read(authStateProvider);
+    return !auth.isLoading &&
+        !auth.hasError &&
+        auth.value?.userId == widget.repository.owner;
+  }
+
+  void changed() => request = const Uuid().v4();
+  String? error,
+      office,
+      school,
+      courseProfile,
+      completionStatus,
+      completionMark;
+  String? delivery, documentKind, replacementCourse;
+  Future<List<GradeCourse>>? replacementChoices;
   static const labels = {
+    'exception_evidence': '예외 기재 확인 근거',
+    'earned_credits': '실제 취득 학점',
     'entry_year': '입학 연도',
     'academic_year': '학년도',
     'grade': '학년',
@@ -239,19 +404,31 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
     final initial = c?.values ?? widget.initialValues ?? <String, dynamic>{};
     id = c?.id ?? const Uuid().v4();
     for (final key in labels.keys) {
+      Object? initialValue = c?.context[key] ?? initial[key];
+      if (key.startsWith('distribution_')) {
+        initialValue =
+            (initial['achievement_distribution'] as Map?)?[key.substring(13)];
+      }
+      if (key == 'exception_evidence') {
+        initialValue = (initial['recording_context'] as Map?)?[key];
+      }
       fields[key] = TextEditingController(
-        text:
-            (key.startsWith('distribution_')
-                    ? ((initial['achievement_distribution'] as Map?)?[key
-                              .substring(13)] ??
-                          '')
-                    : (c?.context[key] ?? initial[key] ?? ''))
-                .toString(),
+        text: (initialValue ?? '').toString(),
       );
     }
     scheme = initial['scheme'] as String? ?? 'rank5';
     group = initial['subject_group'] as String? ?? '국어';
     category = initial['category'] as String? ?? 'general';
+    courseProfile = initial['course_profile'] as String?;
+    completionStatus = initial['completion_status'] as String?;
+    completionMark = initial['completion_mark'] as String?;
+    delivery = (initial['recording_context'] as Map?)?['delivery'] as String?;
+    documentKind =
+        (initial['recording_context'] as Map?)?['document_kind'] as String?;
+    replacementCourse = initial['replaces_course_key'] as String?;
+    if (['retaken', 'substituted'].contains(completionStatus)) {
+      replacementChoices = widget.repository.list();
+    }
     office = c?.context['school_office'] as String?;
     school = c?.context['school_code'] as String?;
   }
@@ -270,7 +447,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
         child: TextFormField(
           key: ValueKey(key),
           controller: fields[key],
-          enabled: !busy,
+          enabled: !busy && !(widget.course != null && key == 'academic_year'),
           keyboardType: numeric
               ? const TextInputType.numberWithOptions(decimal: true)
               : TextInputType.text,
@@ -299,7 +476,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
   }
 
   Future<void> save({bool another = false}) async {
-    if (!form.currentState!.validate()) return;
+    if (!sessionValid || busy || !form.currentState!.validate()) return;
     if (office == null || school == null) {
       setState(() => error = '학교를 다시 선택해 주세요.');
       return;
@@ -314,6 +491,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
         expectedRevision: widget.course?.revision ?? 0,
         requestId: request,
         context: {
+          ...?widget.course?.context,
           for (final k in ['entry_year', 'academic_year', 'grade', 'semester'])
             k: value(k),
           'curriculum': value('curriculum', text: true),
@@ -321,10 +499,30 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
           'school_code': school,
         },
         values: {
+          ...?widget.course?.values,
+          ...?widget.initialValues,
           'subject_name': value('subject_name', text: true),
           'subject_group': group,
           'category': category,
           'scheme': scheme,
+          if (courseProfile != null) 'course_profile': courseProfile,
+          if (completionStatus != null) 'completion_status': completionStatus,
+          'completion_mark': completionMark,
+          'earned_credits': value('earned_credits'),
+          'replaces_course_key': replacementCourse,
+          if (delivery != null ||
+              documentKind != null ||
+              fields['exception_evidence']!.text.trim().isNotEmpty ||
+              widget.course?.values['recording_context'] != null ||
+              widget.initialValues?['recording_context'] != null)
+            'recording_context': {
+              ...?((widget.course?.values['recording_context'] ??
+                      widget.initialValues?['recording_context'])
+                  as Map?),
+              if (delivery != null) 'delivery': delivery,
+              if (documentKind != null) 'document_kind': documentKind,
+              'exception_evidence': value('exception_evidence', text: true),
+            },
           for (final k in [
             'credits',
             'units',
@@ -334,13 +532,17 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
             'enrollment_count',
           ])
             k: value(k),
-          'rank_grade': scheme == 'achievement' ? null : value('rank_grade'),
+          'rank_grade': ['rank5', 'rank9'].contains(scheme)
+              ? value('rank_grade')
+              : null,
           'stddev':
               fields['curriculum']!.text.trim() == '2022' ||
                   scheme == 'achievement'
               ? null
               : value('stddev'),
-          'achievement': value('achievement', text: true),
+          'achievement': ['pass', 'ungraded'].contains(scheme)
+              ? null
+              : value('achievement', text: true),
           'achievement_distribution':
               fields.entries.any(
                 (e) =>
@@ -355,11 +557,14 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
               : null,
         },
       );
-      if (!mounted) return;
+      if (!mounted || !sessionValid) return;
       if (another) {
         setState(() {
           id = const Uuid().v4();
           request = const Uuid().v4();
+          courseProfile = completionStatus = completionMark =
+              replacementCourse = null;
+          replacementChoices = null;
           for (final k in labels.keys.where(
             (k) => ![
               'entry_year',
@@ -378,12 +583,9 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
       } else {
         Navigator.pop(context, true);
       }
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => error =
-              '저장하지 못했어요. 평가 항목을 확인해 주세요. 다른 기기에서 수정했다면 목록을 새로 불러와 주세요.',
-        );
+    } catch (failure) {
+      if (mounted && sessionValid) {
+        setState(() => error = gradeSaveError(failure));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -391,6 +593,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
   }
 
   Future<void> remove() async {
+    if (!sessionValid || busy) return;
     final yes = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -408,7 +611,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
         ],
       ),
     );
-    if (yes != true || !mounted) return;
+    if (yes != true || !mounted || !sessionValid) return;
     setState(() => busy = true);
     try {
       await widget.repository.remove(
@@ -416,7 +619,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
         expectedRevision: widget.course!.revision,
         requestId: const Uuid().v4(),
       );
-      if (mounted) Navigator.pop(context);
+      if (mounted && sessionValid) Navigator.pop(context, true);
     } catch (_) {
       if (mounted) {
         setState(() => error = '삭제하지 못했어요. 목록을 새로 불러온 뒤 다시 시도해 주세요.');
@@ -427,138 +630,355 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      widget.repository is SupabaseGradeRepository &&
-          ref.watch(authStateProvider).value?.userId != widget.repository.owner
-      ? const Scaffold(body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')))
-      : Scaffold(
-          appBar: AppBar(
-            title: Text(widget.course == null ? '성적 입력' : '성적 정정'),
-          ),
-          body: Form(
-            key: form,
-            onChanged: () {
-              request = const Uuid().v4();
-            },
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                const Text('아는 항목부터 입력하세요. 비워 둔 값은 0으로 계산하지 않아요.'),
-                const SizedBox(height: 16),
-                for (final k in [
-                  'entry_year',
-                  'academic_year',
-                  'grade',
-                  'semester',
-                ])
-                  field(k, required: true),
-                field('curriculum', required: true, numeric: false),
-                Text('당시 학교: ${school ?? '미선택'}'),
-                SchoolSearchPicker(
-                  enabled: !busy,
-                  onChanged: (s) => setState(() {
-                    office = s?.officeCode;
-                    school = s?.schoolCode;
-                  }),
-                ),
-                const Text('학교를 바꿔도 이전 성적의 학교 기록은 유지돼요.'),
-                DropdownButtonFormField<String>(
-                  initialValue: scheme,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: '성적표 평가체계'),
-                  items: const [
-                    DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
-                    DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
-                    DropdownMenuItem(
-                      value: 'achievement',
-                      child: Text('성취도 전용'),
-                    ),
-                  ],
-                  onChanged: busy ? null : (v) => setState(() => scheme = v!),
-                ),
-                const Text('입학 연도만으로 자동 환산하지 않아요. 성적표의 교육과정과 평가체계를 확인하세요.'),
-                DropdownButtonFormField<String>(
-                  initialValue: group,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: '교과'),
-                  items: [
-                    for (final g in <String>{
-                      '국어',
-                      '영어',
-                      '수학',
-                      '사회',
-                      '과학',
-                      '기타',
-                      group,
-                    })
-                      DropdownMenuItem(value: g, child: Text(g)),
-                  ],
-                  onChanged: busy ? null : (v) => setState(() => group = v!),
-                ),
-                DropdownButtonFormField<String>(
-                  initialValue: category,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: '과목 구분'),
-                  items: const [
-                    DropdownMenuItem(value: 'general', child: Text('공통·일반')),
-                    DropdownMenuItem(value: 'career', child: Text('진로선택')),
-                    DropdownMenuItem(value: 'convergence', child: Text('융합선택')),
-                  ],
-                  onChanged: busy ? null : (v) => setState(() => category = v!),
-                ),
-                field('subject_name', required: true, numeric: false),
-                field('credits'),
-                field('units'),
-                if (scheme != 'achievement') field('rank_grade'),
-                field('achievement', numeric: false),
-                SwitchListTile(
-                  title: const Text('상세 입력'),
-                  value: detail,
-                  onChanged: busy ? null : (v) => setState(() => detail = v),
-                ),
-                if (detail)
-                  for (final k in [
-                    'raw_score',
-                    'maximum_score',
-                    'mean',
-                    'stddev',
-                    'enrollment_count',
-                  ])
-                    if (k != 'stddev' ||
-                        (fields['curriculum']!.text.trim() != '2022' &&
-                            scheme != 'achievement'))
-                      field(k),
-                if (detail) ...[
-                  const Text('성적표에 성취도 분포가 있으면 입력하세요. 입력한 비율의 합계는 100%여야 해요.'),
-                  for (final label in ['A', 'B', 'C', 'D', 'E'])
-                    field('distribution_$label'),
-                ],
-                if (error != null)
-                  Text(
-                    error!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                if (busy) const LinearProgressIndicator(),
-                FilledButton(
-                  onPressed: busy ? null : () => save(),
-                  child: const Text('저장'),
-                ),
-                if (widget.course == null)
-                  OutlinedButton(
-                    onPressed: busy ? null : () => save(another: true),
-                    child: const Text('저장하고 다음 과목 입력'),
-                  ),
-                if (widget.course != null)
-                  TextButton(
-                    onPressed: busy ? null : remove,
-                    child: const Text('성적 삭제'),
-                  ),
-              ],
+  Widget build(BuildContext context) {
+    if (widget.repository is SupabaseGradeRepository) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Center(child: CircularProgressIndicator());
+      }
+    }
+    if (!sessionValid) {
+      accountInvalidated = true;
+      return const Scaffold(
+        body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.course == null ? '성적 입력' : '성적 정정')),
+      body: Form(
+        key: form,
+        onChanged: () => setState(changed),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const Text('아는 항목부터 입력하세요. 비워 둔 값은 0으로 계산하지 않아요.'),
+            const SizedBox(height: 16),
+            Text(
+              '1. 학년 · 학기 선택',
+              style: Theme.of(context).textTheme.titleLarge,
             ),
-          ),
-        );
+            const SizedBox(height: 12),
+            if (widget.course != null)
+              const Text('저장한 학년도·학년·학기는 유지돼요. 다른 학기 성적은 새로 입력하세요.'),
+            for (final k in ['entry_year', 'academic_year'])
+              field(k, required: true),
+            for (final k in ['grade', 'semester'])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: DropdownButtonFormField<String>(
+                  key: ValueKey(k),
+                  initialValue: fields[k]!.text.isEmpty
+                      ? null
+                      : fields[k]!.text,
+                  decoration: InputDecoration(labelText: labels[k]),
+                  items: [
+                    for (var n = 1; n <= (k == 'grade' ? 3 : 2); n++)
+                      DropdownMenuItem(
+                        value: '$n',
+                        child: Text('$n${k == 'grade' ? '학년' : '학기'}'),
+                      ),
+                  ],
+                  validator: (v) => v == null ? '선택해 주세요.' : null,
+                  onChanged: busy || widget.course != null
+                      ? null
+                      : (v) => setState(() {
+                          fields[k]!.text = v!;
+                          changed();
+                        }),
+                ),
+              ),
+            field('curriculum', required: true, numeric: false),
+            Text('당시 학교: ${school ?? '미선택'}'),
+            SchoolSearchPicker(
+              enabled: !busy,
+              onChanged: (s) {
+                if (!mounted || !sessionValid) return;
+                setState(() {
+                  changed();
+                  office = s?.officeCode;
+                  school = s?.schoolCode;
+                });
+              },
+            ),
+            const Text('학교를 바꿔도 이전 성적의 학교 기록은 유지돼요.'),
+            const SizedBox(height: 24),
+            Text('2. 과목 성적 입력', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: scheme,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '성적표 평가체계'),
+              items: const [
+                DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
+                DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
+                DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
+                DropdownMenuItem(value: 'pass', child: Text('이수 여부(P)')),
+                DropdownMenuItem(value: 'ungraded', child: Text('등급 미기재')),
+              ],
+              onChanged: busy
+                  ? null
+                  : (v) => setState(() {
+                      scheme = v!;
+                      changed();
+                    }),
+            ),
+            const Text('입학 연도만으로 자동 환산하지 않아요. 성적표의 교육과정과 평가체계를 확인하세요.'),
+            DropdownButtonFormField<String>(
+              initialValue: group,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '교과'),
+              items: [
+                for (final g in <String>{
+                  '국어',
+                  '영어',
+                  '수학',
+                  '사회',
+                  '과학',
+                  '기타',
+                  group,
+                })
+                  DropdownMenuItem(value: g, child: Text(g)),
+              ],
+              onChanged: busy
+                  ? null
+                  : (v) => setState(() {
+                      group = v!;
+                      changed();
+                    }),
+            ),
+            DropdownButtonFormField<String>(
+              initialValue: category,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '과목 구분'),
+              items: const [
+                DropdownMenuItem(value: 'general', child: Text('공통·일반')),
+                DropdownMenuItem(value: 'career', child: Text('진로선택')),
+                DropdownMenuItem(value: 'convergence', child: Text('융합선택')),
+              ],
+              onChanged: busy
+                  ? null
+                  : (v) => setState(() {
+                      category = v!;
+                      changed();
+                    }),
+            ),
+            field('subject_name', required: true, numeric: false),
+            const Text('학점 또는 이수단위 중 성적표에 있는 한 항목만 입력하세요.'),
+            field('credits'),
+            field('units'),
+            if (scheme == 'rank5' || scheme == 'rank9') ...[
+              Text(scheme == 'rank5' ? '5등급제 · 1~5등급' : '9등급제 · 1~9등급'),
+              field('rank_grade'),
+            ],
+            if (!['pass', 'ungraded'].contains(scheme))
+              field('achievement', numeric: false),
+            DropdownButtonFormField<String>(
+              key: const ValueKey('course_profile'),
+              initialValue: courseProfile,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '과목 기재 유형'),
+              items: [
+                for (final e in const {
+                  'standard': '석차등급 기재 과목',
+                  'achievement_ae': '성취도 A~E 과목',
+                  'achievement_ac': '성취도 A~C 과목',
+                  'liberal_arts': '교양 · 이수 여부',
+                  'outside_school': '학교 밖 교육',
+                }.entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.value)),
+              ],
+              validator: (v) =>
+                  !['rank5', 'rank9'].contains(scheme) && v == null
+                  ? '성적표의 기재 유형을 선택해 주세요.'
+                  : null,
+              onChanged: busy
+                  ? null
+                  : (v) => setState(() {
+                      courseProfile = v;
+                      changed();
+                    }),
+            ),
+            DropdownButtonFormField<String>(
+              key: const ValueKey('completion_status'),
+              initialValue: completionStatus,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '이수 상태 (선택)'),
+              items: [
+                for (final e in const {
+                  'completed': '이수',
+                  'not_taken': '미수강',
+                  'not_completed': '미이수',
+                  'retaken': '재이수',
+                  'substituted': '대체이수',
+                  'unknown': '확인 필요',
+                }.entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.value)),
+              ],
+              onChanged: busy
+                  ? null
+                  : (v) => setState(() {
+                      completionStatus = v;
+                      if (!['retaken', 'substituted'].contains(v)) {
+                        replacementCourse = null;
+                      }
+                      changed();
+                      if (['retaken', 'substituted'].contains(v)) {
+                        replacementChoices ??= widget.repository.list();
+                      }
+                    }),
+            ),
+            if (['retaken', 'substituted'].contains(completionStatus))
+              FutureBuilder<List<GradeCourse>>(
+                future: replacementChoices,
+                builder: (context, snapshot) {
+                  if (snapshot.hasError) {
+                    return const Text('이전 성적을 불러오지 못했어요. 목록을 새로 확인해 주세요.');
+                  }
+                  if (!snapshot.hasData) return const LinearProgressIndicator();
+                  final choices = snapshot.data!
+                      .where(
+                        (r) =>
+                            r.id != id &&
+                            r.context['curriculum'] ==
+                                fields['curriculum']!.text.trim(),
+                      )
+                      .toList();
+                  return DropdownButtonFormField<String>(
+                    initialValue: replacementCourse,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      labelText: '재이수·대체 대상 성적',
+                    ),
+                    items: [
+                      for (final r in choices)
+                        DropdownMenuItem(
+                          value: r.id,
+                          child: Text(
+                            '${r.context['academic_year']}학년도 ${r.context['semester']}학기 · ${r.values['subject_name']}',
+                          ),
+                        ),
+                      if (replacementCourse != null &&
+                          !choices.any((r) => r.id == replacementCourse))
+                        DropdownMenuItem(
+                          value: replacementCourse,
+                          child: const Text('기존 연결 성적'),
+                        ),
+                    ],
+                    validator: (v) => v == null ? '대상 성적을 선택해 주세요.' : null,
+                    onChanged: busy
+                        ? null
+                        : (v) => setState(() {
+                            replacementCourse = v;
+                            changed();
+                          }),
+                  );
+                },
+              ),
+            if (scheme == 'pass')
+              DropdownButtonFormField<String>(
+                initialValue: completionMark,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: '성적표의 이수 표시'),
+                items: const [
+                  DropdownMenuItem(value: 'P', child: Text('P · 이수')),
+                  DropdownMenuItem(value: '', child: Text('표시 없음')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        completionMark = v == '' ? null : v;
+                        changed();
+                      }),
+              ),
+            const Text('미입력·미수강·미이수는 달라요. 확인된 상태만 선택하고 미기재 점수란은 비워 두세요.'),
+            SwitchListTile(
+              title: const Text('상세 입력'),
+              value: detail,
+              onChanged: busy ? null : (v) => setState(() => detail = v),
+            ),
+            if (detail)
+              for (final k in [
+                'earned_credits',
+                'raw_score',
+                'maximum_score',
+                'mean',
+                'stddev',
+                'enrollment_count',
+              ])
+                if (k != 'stddev' ||
+                    (fields['curriculum']!.text.trim() != '2022' &&
+                        scheme != 'achievement'))
+                  field(k),
+            if (detail) ...[
+              DropdownButtonFormField<String>(
+                initialValue: documentKind,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: '확인한 자료'),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'student_record',
+                    child: Text('학교생활기록부'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'internal_report',
+                    child: Text('학교 내부 성적표'),
+                  ),
+                ],
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        documentKind = v;
+                        changed();
+                      }),
+              ),
+              DropdownButtonFormField<String>(
+                initialValue: delivery,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: '수업 운영 방식'),
+                items: const [
+                  DropdownMenuItem(value: 'regular', child: Text('일반 수업')),
+                  DropdownMenuItem(value: 'joint', child: Text('공동교육과정')),
+                  DropdownMenuItem(value: 'online', child: Text('온라인학교')),
+                  DropdownMenuItem(value: 'outside', child: Text('학교 밖 교육')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        delivery = v;
+                        changed();
+                      }),
+              ),
+              const Text('예외 기재가 있으면 학교에서 확인한 근거를 입력하세요. 확인되지 않은 근거를 만들지 마세요.'),
+              field('exception_evidence', numeric: false),
+              const Text('성적표에 기재된 성취도 분포를 그대로 입력하세요. 없는 항목은 비워 두세요.'),
+              for (final label in ['A', 'B', 'C', 'D', 'E'])
+                field('distribution_$label'),
+            ],
+            if (error != null)
+              Text(
+                error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            if (busy) const LinearProgressIndicator(),
+            FilledButton(
+              onPressed: busy ? null : () => save(),
+              child: const Text('저장'),
+            ),
+            if (widget.course == null)
+              OutlinedButton(
+                onPressed: busy ? null : () => save(another: true),
+                child: const Text('저장하고 다음 과목 입력'),
+              ),
+            if (widget.course != null)
+              TextButton(
+                onPressed: busy ? null : remove,
+                child: const Text('성적 삭제'),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class GradeAnalysis extends ConsumerStatefulWidget {
@@ -570,6 +990,17 @@ class GradeAnalysis extends ConsumerStatefulWidget {
 
 class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
   late Future<List<Map<String, dynamic>>> result;
+  bool accountInvalidated = false;
+  String scheme = 'rank5', section = 'overall';
+  bool get sessionValid {
+    if (accountInvalidated) return false;
+    if (widget.repository is! SupabaseGradeRepository) return true;
+    final auth = ref.read(authStateProvider);
+    return !auth.isLoading &&
+        !auth.hasError &&
+        auth.value?.userId == widget.repository.owner;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -577,82 +1008,223 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      widget.repository is SupabaseGradeRepository &&
-          ref.watch(authStateProvider).value?.userId != widget.repository.owner
-      ? const Scaffold(body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')))
-      : Scaffold(
-          appBar: AppBar(title: const Text('성적 분석')),
-          body: FutureBuilder<List<Map<String, dynamic>>>(
-            future: result,
-            builder: (context, s) {
-              if (s.connectionState != ConnectionState.done) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (s.hasError) {
-                return Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Text('분석을 불러오지 못했어요.'),
-                      TextButton(
-                        onPressed: () => setState(
-                          () => result = widget.repository.metrics(),
-                        ),
-                        child: const Text('다시 시도'),
-                      ),
-                    ],
-                  ),
-                );
-              }
-              return ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  const Text(
-                    '학점·이수단위 가중 평균',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                  ),
-                  const Text(
-                    '같은 평가체계끼리 계산해요. 성취도 전용·등급 또는 가중치 누락 과목은 등급 평균에서 제외해요. 대학별 환산점수가 아니에요.',
-                  ),
-                  const SizedBox(height: 16),
-                  ...metricWidgets(s.data ?? []),
-                ],
-              );
-            },
+  void didUpdateWidget(covariant GradeAnalysis oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.repository != widget.repository) {
+      accountInvalidated = false;
+      result = widget.repository.metrics();
+    }
+  }
+
+  Future<void> refresh() async {
+    if (!sessionValid) return;
+    final next = widget.repository.metrics();
+    setState(() => result = next);
+    try {
+      await next;
+    } catch (_) {
+      /* FutureBuilder displays the retry state. */
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.repository is SupabaseGradeRepository) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Center(child: CircularProgressIndicator());
+      }
+    }
+    if (!sessionValid) {
+      accountInvalidated = true;
+      return const Scaffold(
+        body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('성적 분석'),
+        actions: [
+          IconButton(
+            tooltip: '분석 새로고침',
+            onPressed: refresh,
+            icon: const Icon(Icons.refresh),
           ),
-        );
-  List<Widget> metricWidgets(List<Map<String, dynamic>> data) => [
-    if (data.isEmpty) const Text('분석할 성적이 아직 없어요.'),
-    for (final row in data)
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${label(row['group'].toString())} · ${row['scheme'] == 'rank5'
-                    ? '5등급'
-                    : row['scheme'] == 'rank9'
-                    ? '9등급'
-                    : '성취도 전용'}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              Text(
-                row['average'] == null
-                    ? '등급 평균 산출 불가'
-                    : '평균 ${row['average']}등급',
-              ),
-              Text(
-                '입력 ${row['count']}과목 · 계산 ${row['eligible_count']}과목 · 제외 ${row['missing_count']}과목',
-              ),
-              Text('학점 ${row['credits']} · 이수단위 ${row['units']}'),
-            ],
-          ),
-        ),
+        ],
       ),
-  ];
+      body: FutureBuilder<List<Map<String, dynamic>>>(
+        future: result,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('분석을 불러오지 못했어요.'),
+                  TextButton(onPressed: refresh, child: const Text('다시 시도')),
+                ],
+              ),
+            );
+          }
+          final data = snapshot.data ?? [];
+          final available = data.map((r) => r['scheme'].toString()).toSet();
+          final shownScheme = scheme;
+          final filtered =
+              data.where((r) {
+                if (r['scheme'] != shownScheme) return false;
+                final group = r['group'].toString();
+                return switch (section) {
+                  'subject' => group == 'major' || group.startsWith('subject:'),
+                  'term' => group.startsWith('term:'),
+                  _ => group == 'overall' || group.startsWith('grade:'),
+                };
+              }).toList()..sort(
+                (a, b) =>
+                    a['group'].toString().compareTo(b['group'].toString()),
+              );
+          return RefreshIndicator(
+            onRefresh: refresh,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  '학점·이수단위 가중 평균',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                const Text(
+                  '같은 평가체계끼리 계산해요. 등급 또는 가중치가 없는 과목은 등급 평균에서 제외해요. 대학별 환산점수가 아니에요.',
+                ),
+                const SizedBox(height: 16),
+                DropdownButtonFormField<String>(
+                  key: ValueKey('analysis-scheme-$shownScheme'),
+                  initialValue: shownScheme,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: '분석할 평가체계'),
+                  items: [
+                    for (final value in <String>{
+                      'rank5',
+                      'rank9',
+                      ...available,
+                    })
+                      DropdownMenuItem(
+                        value: value,
+                        child: Text(gradeSchemeLabel(value)),
+                      ),
+                  ],
+                  onChanged: (v) => setState(() => scheme = v!),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final item in const {
+                      'overall': '전체 · 학년',
+                      'subject': '교과별',
+                      'term': '학기 추이',
+                    }.entries)
+                      ChoiceChip(
+                        label: Text(item.value),
+                        selected: section == item.key,
+                        onSelected: (_) => setState(() => section = item.key),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                if (section == 'term')
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      '기록한 학기만 시간순으로 표시해요. 없는 학기를 0으로 채우거나 이어 추정하지 않아요. 등급은 낮을수록 높아요.',
+                    ),
+                  ),
+                if (filtered.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Text(
+                      '이 조건으로 분석할 성적이 아직 없어요. 입력한 학기와 평가체계를 확인해 주세요.',
+                    ),
+                  ),
+                for (final row in filtered)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${label(row['group'].toString())} · ${gradeSchemeLabel(row['scheme'])}',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            row['average'] == null
+                                ? '등급 평균 산출 불가'
+                                : '평균 ${row['average']}등급',
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          if (section == 'term' &&
+                              row['average'] is num &&
+                              ['rank5', 'rank9'].contains(shownScheme)) ...[
+                            const SizedBox(height: 8),
+                            LinearProgressIndicator(
+                              value:
+                                  ((row['average'] as num).toDouble() /
+                                          (shownScheme == 'rank5' ? 5 : 9))
+                                      .clamp(0, 1),
+                              semanticsLabel:
+                                  '${label(row['group'].toString())} 평균',
+                              semanticsValue:
+                                  '${((row['average'] as num).toDouble() / (shownScheme == 'rank5' ? 5 : 9) * 100).round()}',
+                            ),
+                          ],
+                          const SizedBox(height: 8),
+                          Text(
+                            '입력 ${row['count']}과목 · 계산 ${row['eligible_count']}과목 · 제외 ${row['missing_count']}과목',
+                          ),
+                          Text('학점 ${row['credits']} · 이수단위 ${row['units']}'),
+                        ],
+                      ),
+                    ),
+                  ),
+                const ExpansionTile(
+                  title: Text('계산 기준 확인'),
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text(
+                        '과목 등급 × 학점(또는 이수단위)의 합을 계산 대상 가중치 합으로 나눠요. 최종 결과는 소수 둘째 자리에서 표시해요. 5등급과 9등급을 섞거나 서로 환산하지 않아요. 미입력·미수강·미이수는 0등급이 아니에요.',
+                      ),
+                    ),
+                  ],
+                ),
+                OutlinedButton(
+                  onPressed: () async {
+                    final repository = widget.repository;
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => Scaffold(
+                          appBar: AppBar(title: const Text('성적 관리')),
+                          body: GradeHome(repository: repository),
+                        ),
+                      ),
+                    );
+                    if (mounted && sessionValid) await refresh();
+                  },
+                  child: const Text('성적 입력 · 정정'),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   String label(String value) {
     if (value == 'overall') return '전체';
     if (value == 'major') return '주요 교과';

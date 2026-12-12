@@ -71,6 +71,7 @@ void main() {
       values: {
         ...values,
         'scheme': 'achievement',
+        'recording_context': {'exception_evidence': '합성 융합선택 fixture'},
         'rank_grade': null,
         'achievement': 'A',
       },
@@ -160,7 +161,13 @@ void main() {
         {...values, 'scheme': 'achievement'},
         {
           ...values,
-          'achievement_distribution': {'A': 40},
+          'achievement_distribution': {
+            'A': 40,
+            'B': 40,
+            'C': 0,
+            'D': 0,
+            'E': 0,
+          },
         },
       ]) {
         expect(() => validateGrade(context, v), throwsFormatException);

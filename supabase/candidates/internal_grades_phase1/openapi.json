@@ -1,0 +1,553 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LegendStudy Internal Grades RPC — executable milestone contract",
+    "version": "1.1.0-isolated"
+  },
+  "servers": [],
+  "paths": {
+    "/rest/v1/rpc/internal_grade_save": {
+      "post": {
+        "operationId": "internal_grade_save",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "p_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "p_expected": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p_request": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "p_context": {
+                    "$ref": "#/components/schemas/Context"
+                  },
+                  "p_values": {
+                    "$ref": "#/components/schemas/Values"
+                  }
+                },
+                "required": [
+                  "p_id",
+                  "p_expected",
+                  "p_request",
+                  "p_context",
+                  "p_values"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          },
+          "401": {
+            "description": "Missing/invalid JWT"
+          },
+          "403": {
+            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          }
+        }
+      }
+    },
+    "/rest/v1/rpc/internal_grade_remove": {
+      "post": {
+        "operationId": "internal_grade_remove",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "p_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "p_expected": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "p_request": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "p_id",
+                  "p_expected",
+                  "p_request"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          },
+          "401": {
+            "description": "Missing/invalid JWT"
+          },
+          "403": {
+            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          }
+        }
+      }
+    },
+    "/rest/v1/rpc/internal_grade_list": {
+      "post": {
+        "operationId": "internal_grade_list",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          },
+          "401": {
+            "description": "Missing/invalid JWT"
+          },
+          "403": {
+            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          }
+        }
+      }
+    },
+    "/rest/v1/rpc/internal_grade_metrics": {
+      "post": {
+        "operationId": "internal_grade_metrics",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result; deletion may have an empty body depending on PostgREST representation headers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Metric"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, stale revision, reused request or deleted record; inspect PostgREST message code"
+          },
+          "401": {
+            "description": "Missing/invalid JWT"
+          },
+          "403": {
+            "description": "Foreign or deletion-pending user; deny by account_service_allowed and ownership"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Context": {
+        "type": "object",
+        "required": [
+          "entry_year",
+          "academic_year",
+          "grade",
+          "semester",
+          "school_office",
+          "school_code",
+          "curriculum"
+        ],
+        "properties": {
+          "entry_year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "academic_year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "grade": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "semester": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "school_office": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "school_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "curriculum": {
+            "enum": [
+              "2015",
+              "2022"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "Values": {
+        "type": "object",
+        "required": [
+          "subject_name",
+          "scheme"
+        ],
+        "properties": {
+          "subject_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "scheme": {
+            "enum": [
+              "rank5",
+              "rank9",
+              "achievement",
+              "pass",
+              "ungraded"
+            ]
+          },
+          "course_profile": {
+            "enum": [
+              "standard",
+              "achievement_ae",
+              "achievement_ac",
+              "liberal_arts",
+              "outside_school",
+              null
+            ]
+          },
+          "completion_status": {
+            "enum": [
+              "unknown",
+              "completed",
+              "not_taken",
+              "not_completed",
+              "retaken",
+              "substituted",
+              null
+            ]
+          },
+          "completion_mark": {
+            "enum": [
+              "P",
+              null
+            ]
+          },
+          "recording_context": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "replaces_course_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "distribution_validation": {
+            "readOnly": true,
+            "enum": [
+              "absent",
+              "incomplete",
+              "rounded_complete",
+              "exact_total"
+            ]
+          },
+          "assessment_scheme_revision": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "achievement_distribution": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "credits": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "units": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "earned_credits": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "raw_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "maximum_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "mean": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "stddev": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01
+          },
+          "rank_grade": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 9
+          },
+          "achievement": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              null
+            ]
+          },
+          "enrollment_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "additionalProperties": true,
+        "description": "Exact profile/field applicability, null versus zero, decimal precision and cross-field constraints are enforced by internal_grade_validate; source-catalog verification remains PILOT_REVIEW_REQUIRED."
+      },
+      "Course": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "context",
+          "values"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "values": {
+            "$ref": "#/components/schemas/Values"
+          }
+        }
+      },
+      "Metric": {
+        "type": "object",
+        "required": [
+          "scheme",
+          "group",
+          "count",
+          "eligible_count",
+          "missing_count",
+          "credits",
+          "units",
+          "average",
+          "method"
+        ],
+        "properties": {
+          "scheme": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "average": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "method": {
+            "const": "weighted_rank_v1"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eligible_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "credits": {
+            "type": "number"
+          },
+          "units": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "x-contract-notes": [
+    "Local review /rpc adapter uses same params/DTO but fixture auth and 409/422 errors; it is not production PostgREST authentication.",
+    "Save/remove idempotency is per-owner p_request plus exact payload. Same id requires p_expected current revision.",
+    "list/metrics currently return all current rows for the authenticated owner. Cursor pagination and batch transcript APIs remain unimplemented; full-system 42-endpoint design is not this implementation.",
+    "APP and WEB use the same public RPC, auth.uid and lifecycle policy. No hosted installation authorized."
+  ]
+}

@@ -7,10 +7,15 @@ import 'features/school/domain/school.dart';
 import 'features/school/school_providers.dart';
 import 'features/internal_grades/grade_pages.dart';
 import 'features/internal_grades/internal_grades.dart';
+import 'features/internal_grades/review_grade_repository.dart';
 import 'features/school_exams/school_exams_page.dart';
 import 'features/school_exams/school_exams.dart';
 
 void main() {
+  const server = String.fromEnvironment('INTERNAL_LAB_REVIEW_SERVER');
+  final GradeRepository repository = server.isEmpty
+      ? MemoryGradeRepository('synthetic-preview-owner')
+      : ReviewGradeRepository(server);
   runApp(
     ProviderScope(
       overrides: [schoolRepositoryProvider.overrideWithValue(PreviewSchools())],
@@ -19,9 +24,13 @@ void main() {
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         supportedLocales: const [Locale('ko')],
         home: Scaffold(
-          appBar: AppBar(title: const Text('내신 LAB 격리 검수 · 합성 자료')),
+          appBar: AppBar(
+            title: Text(
+              server.isEmpty ? '합성 검수 · 재시작 시 입력 초기화' : '합성 검수 · 격리 SQL 서버 연결',
+            ),
+          ),
           body: GradeHome(
-            repository: MemoryGradeRepository('synthetic-preview-owner'),
+            repository: repository,
             schoolExams: SchoolExamsPage(
               repository: SyntheticSchoolExamRepository(),
             ),
