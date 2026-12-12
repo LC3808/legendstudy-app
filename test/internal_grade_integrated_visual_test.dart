@@ -147,6 +147,9 @@ void main() {
       t.view.physicalSize = const Size(390, 900);
       await t.pumpAndSettle();
       await shot('home-390');
+      await t.drag(find.byType(ListView).first, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await shot('home-lower-390');
       await mount(const GradeRegistrationPage());
       await shot('registration-390');
       t.view.physicalSize = const Size(360, 900);

@@ -191,6 +191,7 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
     IconData icon,
     VoidCallback action,
   ) => LabSurface(
+    outlined: true,
     child: InkWell(
       onTap: action,
       borderRadius: BorderRadius.circular(16),
@@ -366,6 +367,12 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             if (records.isNotEmpty) ...[
               const SizedBox(height: 16),
               OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(
+                    color: AppTokens.cardBorder,
+                    width: 1.2,
+                  ),
+                ),
                 onPressed: () =>
                     open(GradeAnalysis(repository: widget.repository)),
                 icon: const Icon(Icons.bar_chart),
@@ -398,21 +405,24 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             if (widget.studyInsights != null) ...[
               const SizedBox(height: 16),
               OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(
+                    color: AppTokens.cardBorder,
+                    width: 1.2,
+                  ),
+                ),
                 onPressed: () => open(widget.studyInsights!),
                 child: const Text('학습 현황 보기'),
               ),
             ],
             const SizedBox(height: LabSpace.section),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('학기별 성적 관리', style: AppTokens.cardTitle),
-              subtitle: Text(
-                recordError
-                    ? '성적 목록을 다시 확인해 주세요.'
-                    : '${records.map((r) => '${r.context['academic_year']}:${r.context['semester']}').toSet().length}개 학기 · ${records.length}과목',
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => open(
+            feature(
+              '학기별 성적 관리',
+              recordError
+                  ? '성적 목록을 다시 확인해 주세요.'
+                  : '${records.map((r) => '${r.context['academic_year']}:${r.context['semester']}').toSet().length}개 학기 · ${records.length}과목',
+              Icons.edit_note_outlined,
+              () => open(
                 Scaffold(
                   appBar: AppBar(title: const Text('학기별 성적 관리')),
                   body: GradeRecordsPage(
