@@ -10,6 +10,8 @@ import '../../core/supabase/supabase_providers.dart';
 import '../personal/personal_providers.dart';
 import '../school/school_providers.dart';
 import 'meal_repository.dart';
+import 'like_controller.dart';
+import 'like_state.dart';
 
 const mealGuidelines =
     '급식 사진과 이야기를 나눠요. 다른 학생의 얼굴·이름·연락처, 욕설·괴롭힘, 광고·성적인 내용은 올릴 수 없어요. 신고된 내용은 검토 후 숨기거나 삭제하며 반복 위반 시 이용이 제한돼요.';
@@ -67,13 +69,20 @@ String mealTime(dynamic value) {
 }
 
 class MealPhoto extends ConsumerWidget {
-  const MealPhoto(this.id, {this.feed = true, super.key});
+  const MealPhoto(
+    this.id, {
+    this.feed = true,
+    this.moderation = false,
+    super.key,
+  });
   final String id;
   final bool feed;
+  final bool moderation;
   @override
   Widget build(BuildContext context, WidgetRef ref) => ref
-      .watch(mealImageProvider((id: id, feed: feed)))
+      .watch(mealImageProvider((id: id, feed: feed, moderation: moderation)))
       .when(
+        skipLoadingOnRefresh: false,
         data: (bytes) => ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: 480),
           child: Image.memory(
@@ -90,8 +99,9 @@ class MealPhoto extends ConsumerWidget {
           height: 180,
           child: Center(
             child: TextButton.icon(
-              onPressed: () =>
-                  ref.invalidate(mealImageProvider((id: id, feed: feed))),
+              onPressed: () => ref.invalidate(
+                mealImageProvider((id: id, feed: feed, moderation: moderation)),
+              ),
               icon: const Icon(Icons.refresh),
               label: const Text('사진 다시 보기'),
             ),
@@ -106,64 +116,87 @@ class MealLike extends StatefulWidget {
     required this.liked,
     required this.count,
     required this.change,
+    this.userId,
   });
+  final String? userId;
   final bool liked;
   final int count;
-  final Future<void> Function(bool) change;
+  final Future<dynamic> Function(bool) change;
   @override
   State<MealLike> createState() => _MealLikeState();
 }
 
 class _MealLikeState extends State<MealLike> {
-  late bool liked = widget.liked;
-  late int count = widget.count;
-  bool busy = false;
+  late LikeState confirmed;
+  late final LikeController controller;
+  @override
+  void initState() {
+    super.initState();
+    confirmed = LikeState(liked: widget.liked, likeCount: widget.count);
+    controller = LikeController(
+      userId: widget.userId,
+      initial: confirmed,
+      load: () async => confirmed,
+      write: (liked) async {
+        final result = await widget.change(liked);
+        confirmed = result is Map && result['likes'] is num
+            ? LikeState(
+                liked: result['liked'] == true,
+                likeCount: (result['likes'] as num).toInt(),
+              )
+            : LikeState(liked: liked, likeCount: controller.state.likeCount);
+      },
+      onChanged: () {},
+    );
+  }
+
   @override
   void didUpdateWidget(covariant MealLike old) {
     super.didUpdateWidget(old);
-    if (!busy) {
-      liked = widget.liked;
-      count = widget.count;
+    if (old.liked != widget.liked || old.count != widget.count) {
+      controller.sync(LikeState(liked: widget.liked, likeCount: widget.count));
     }
   }
 
   @override
-  Widget build(BuildContext context) => TextButton.icon(
-    onPressed: busy
-        ? null
-        : () async {
-            final before = liked;
-            setState(() {
-              busy = true;
-              liked = !liked;
-              count += liked ? 1 : -1;
-            });
-            try {
-              await widget.change(liked);
-            } catch (e) {
-              if (mounted) {
-                setState(() {
-                  liked = before;
-                  count += before ? 1 : -1;
-                });
-                mealSnack(this.context, e);
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) => TextButton.icon(
+      onPressed: controller.state.inFlight
+          ? null
+          : () async {
+              try {
+                await controller.toggle();
+              } catch (e) {
+                if (context.mounted) mealSnack(context, e);
               }
-            } finally {
-              if (mounted) setState(() => busy = false);
-            }
-          },
-    icon: Icon(
-      liked ? Icons.favorite : Icons.favorite_border,
-      color: liked ? Colors.redAccent : null,
+            },
+      icon: Icon(
+        controller.state.liked ? Icons.favorite : Icons.favorite_border,
+        color: controller.state.liked ? Colors.redAccent : null,
+      ),
+      label: Text('${controller.state.likeCount}'),
     ),
-    label: Text('$count'),
   );
 }
 
 class MealPostCard extends ConsumerWidget {
-  const MealPostCard(this.post, {this.detail = false, this.onTap, super.key});
+  const MealPostCard(
+    this.post, {
+    this.detail = false,
+    this.moderation = false,
+    this.onTap,
+    super.key,
+  });
   final MealJson post;
   final bool detail;
+  final bool moderation;
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context, WidgetRef ref) => Column(
@@ -183,14 +216,22 @@ class MealPostCard extends ConsumerWidget {
           onTap: onTap,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: MealPhoto('${post['images'][0]['id']}', feed: !detail),
+            child: MealPhoto(
+              '${post['images'][0]['id']}',
+              feed: !detail,
+              moderation: moderation,
+            ),
           ),
         ),
       if (detail)
         for (final image in (post['images'] as List).skip(1))
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: MealPhoto('${image['id']}', feed: false),
+            child: MealPhoto(
+              '${image['id']}',
+              feed: false,
+              moderation: moderation,
+            ),
           ),
       if ('${post['body']}'.isNotEmpty)
         Padding(
@@ -205,7 +246,10 @@ class MealPostCard extends ConsumerWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           MealLike(
-            key: ValueKey('post-${post['id']}'),
+            userId: ref.watch(authStateProvider).value?.userId,
+            key: ValueKey(
+              'post-${post['id']}-${ref.watch(authStateProvider).value?.userId}',
+            ),
             liked: post['liked'] == true,
             count: (post['likes'] as num).toInt(),
             change: (value) => ref.read(mealCommunityApiProvider).call('like', {
@@ -247,6 +291,7 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
   }
 
   Future<void> load({bool reset = false}) async {
+    if (!mounted) return;
     final g = ++generation;
     if (reset) posts = [];
     setState(() {
@@ -293,6 +338,11 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(mealVisibilityRevisionProvider, (_, _) {
+      Future.microtask(() {
+        if (mounted) load(reset: true);
+      });
+    });
     ref.listen(authStateProvider, (a, b) {
       generation++;
       posts = [];
@@ -695,13 +745,15 @@ Future<void> mealReport(
 }
 
 class MealDetailPage extends ConsumerStatefulWidget {
-  const MealDetailPage({required this.id, super.key});
+  const MealDetailPage({required this.id, this.moderation = false, super.key});
   final String id;
+  final bool moderation;
   @override
   ConsumerState<MealDetailPage> createState() => _MealDetailState();
 }
 
 class _MealDetailState extends ConsumerState<MealDetailPage> {
+  int generation = 0;
   MealJson? post;
   List<MealJson> comments = [];
   Object? error;
@@ -721,14 +773,20 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
   }
 
   Future<void> load({bool next = false}) async {
+    if (!mounted) return;
+    final g = ++generation;
     try {
       final api = ref.read(mealCommunityApiProvider);
-      final p = await api.call('detail', {'id': widget.id});
+      final p = await api.call('detail', {
+        'id': widget.id,
+        'moderation': widget.moderation,
+      });
       final rows = await api.call('comments', {
         'id': widget.id,
         'offset': next ? comments.length : 0,
+        'moderation': widget.moderation,
       }) as List;
-      if (!mounted) return;
+      if (!mounted || g != generation) return;
       setState(() {
         post = Map<String, dynamic>.from(p as Map);
         if (!next) comments = [];
@@ -737,9 +795,9 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
         error = null;
       });
     } catch (e) {
-      if (mounted) setState(() => error = e);
+      if (mounted && g == generation) setState(() => error = e);
     } finally {
-      if (mounted) setState(() => loading = false);
+      if (mounted && g == generation) setState(() => loading = false);
     }
   }
 
@@ -768,7 +826,7 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
         await mealReport(context, ref, widget.id);
         await load();
       } else if (action == 'block') {
-        await api.call('block', {'id': post!['author_id'], 'value': true});
+        await mealSetBlock(ref, post!['author_id'] as String, true);
         if (mounted) Navigator.pop(context);
       } else if (action == 'delete') {
         final yes = await showDialog<bool>(
@@ -802,7 +860,7 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
       if (action == 'report') {
         await mealReport(context, ref, c['id'] as String, comment: true);
       } else if (action == 'block') {
-        await api.call('block', {'id': c['author_id'], 'value': true});
+        await mealSetBlock(ref, c['author_id'] as String, true);
       } else if (action == 'delete') {
         await api.call('delete_comment', {'id': c['id']});
       } else if (action == 'edit') {
@@ -837,8 +895,19 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
   );
   @override
   Widget build(BuildContext context) {
+    ref.listen(mealVisibilityRevisionProvider, (_, _) {
+      generation++;
+      setState(() {
+        post = null;
+        comments = [];
+        loading = true;
+      });
+      Future.microtask(load);
+    });
     ref.listen(authStateProvider, (a, b) {
       if (a?.value?.userId != b.value?.userId) {
+        generation++;
+        loading = true;
         input.clear();
         comments = [];
         post = null;
@@ -884,7 +953,11 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                   child: ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
-                      MealPostCard(post!, detail: true),
+                      MealPostCard(
+                        post!,
+                        detail: true,
+                        moderation: widget.moderation,
+                      ),
                       const SizedBox(height: 28),
                       Text(
                         '댓글',
@@ -942,7 +1015,13 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                               const SizedBox(height: 8),
                               Text(c['body'] as String),
                               MealLike(
-                                key: ValueKey('comment-${c['id']}'),
+                                userId: ref
+                                    .watch(authStateProvider)
+                                    .value
+                                    ?.userId,
+                                key: ValueKey(
+                                  'comment-${c['id']}-${ref.watch(authStateProvider).value?.userId}',
+                                ),
                                 liked: c['liked'] == true,
                                 count: (c['likes'] as num).toInt(),
                                 change: (v) =>
@@ -994,6 +1073,8 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                                           'request_id': requestId,
                                           'body': input.text.trim(),
                                         });
+                                    generation++;
+                                    loading = true;
                                     input.clear();
                                     requestId = const Uuid().v4();
                                     await load();
@@ -1019,6 +1100,7 @@ class MealBlocksPage extends ConsumerStatefulWidget {
 
 class _MealBlocksState extends ConsumerState<MealBlocksPage> {
   late Future<dynamic> data;
+  bool busy = false;
   @override
   void initState() {
     super.initState();
@@ -1026,47 +1108,73 @@ class _MealBlocksState extends ConsumerState<MealBlocksPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('차단한 사용자')),
-    body: FutureBuilder(
-      future: data,
-      builder: (c, s) {
-        if (s.hasError) return Center(child: Text(mealError(s.error!)));
-        if (!s.hasData) return const Center(child: CircularProgressIndicator());
-        final rows = s.data as List;
-        return ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            if (rows.isEmpty) const Text('차단한 사용자가 없어요.'),
-            for (final r in rows)
-              ListTile(
-                title: Text(r['nickname'] as String),
-                trailing: TextButton(
-                  child: const Text('차단 해제'),
-                  onPressed: () async {
-                    try {
-                      await ref.read(mealCommunityApiProvider).call('block', {
-                        'id': r['id'],
-                        'value': false,
-                      });
-                      if (mounted) {
-                        setState(
-                          () => data = ref
-                              .read(mealCommunityApiProvider)
-                              .call('blocks'),
-                        );
-                      }
-                    } catch (e) {
-                      if (context.mounted) mealSnack(context, e);
-                    }
-                  },
-                ),
+  Widget build(BuildContext context) {
+    ref.listen(authStateProvider, (_, _) {
+      setState(() => data = ref.read(mealCommunityApiProvider).call('blocks'));
+    });
+    return Scaffold(
+      appBar: AppBar(title: const Text('차단한 사용자')),
+      body: FutureBuilder(
+        future: data,
+        builder: (c, s) {
+          if (s.hasError) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(mealError(s.error!)),
+                  TextButton(
+                    onPressed: () => setState(
+                      () => data = ref
+                          .read(mealCommunityApiProvider)
+                          .call('blocks'),
+                    ),
+                    child: const Text('다시 시도'),
+                  ),
+                ],
               ),
-          ],
-        );
-      },
-    ),
-  );
+            );
+          }
+          if (s.connectionState == ConnectionState.waiting || !s.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final rows = s.data as List;
+          return ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              if (rows.isEmpty) const Text('차단한 사용자가 없어요.'),
+              for (final r in rows)
+                ListTile(
+                  title: Text(r['nickname'] as String),
+                  trailing: TextButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            setState(() => busy = true);
+                            try {
+                              await mealSetBlock(ref, r['id'] as String, false);
+                              if (mounted) {
+                                setState(
+                                  () => data = ref
+                                      .read(mealCommunityApiProvider)
+                                      .call('blocks'),
+                                );
+                              }
+                            } catch (e) {
+                              if (context.mounted) mealSnack(context, e);
+                            } finally {
+                              if (mounted) setState(() => busy = false);
+                            }
+                          },
+                    child: const Text('차단 해제'),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }
 
 class MealAdminPage extends ConsumerStatefulWidget {
@@ -1126,6 +1234,7 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
                   MealPostCard(
                     Map<String, dynamic>.from(p as Map),
                     detail: true,
+                    moderation: true,
                   ),
                   Wrap(
                     spacing: 12,
@@ -1169,8 +1278,10 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
                         onPressed: () => Navigator.push(
                           context,
                           MaterialPageRoute<void>(
-                            builder: (_) =>
-                                MealDetailPage(id: r['post_id'] as String),
+                            builder: (_) => MealDetailPage(
+                              id: r['post_id'] as String,
+                              moderation: true,
+                            ),
                           ),
                         ),
                         child: const Text('사진·내용 확인'),

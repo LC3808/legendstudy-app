@@ -54,11 +54,15 @@ class LocalMealApi implements MealCommunityApi {
   }
 
   @override
-  Future<Uint8List> image(String id, {bool feed = true}) async =>
-      (await request('/image', {
-        'id': id,
-        'size': feed ? 'feed' : 'detail',
-      })).bodyBytes;
+  Future<Uint8List> image(
+    String id, {
+    bool feed = true,
+    bool moderation = false,
+  }) async => (await request('/image', {
+    'id': id,
+    'size': feed ? 'feed' : 'detail',
+    'moderation': moderation,
+  })).bodyBytes;
 }
 
 class ReviewSchool extends SchoolSelection {

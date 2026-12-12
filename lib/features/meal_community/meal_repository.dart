@@ -14,7 +14,11 @@ abstract class MealCommunityApi {
   Future<dynamic> call(String action, [MealJson data = const {}]);
   Future<void> prepare();
   Future<String> upload(String id, Uint8List bytes);
-  Future<Uint8List> image(String id, {bool feed = true});
+  Future<Uint8List> image(
+    String id, {
+    bool feed = true,
+    bool moderation = false,
+  });
 }
 
 class SupabaseMealCommunityApi implements MealCommunityApi {
@@ -68,11 +72,20 @@ class SupabaseMealCommunityApi implements MealCommunityApi {
   }
 
   @override
-  Future<Uint8List> image(String id, {bool feed = true}) async {
+  Future<Uint8List> image(
+    String id, {
+    bool feed = true,
+    bool moderation = false,
+  }) async {
     checkOwner();
     final response = await client.functions.invoke(
       'meal-media',
-      body: {'action': 'image', 'id': id, 'size': feed ? 'feed' : 'detail'},
+      body: {
+        'action': 'image',
+        'id': id,
+        'size': feed ? 'feed' : 'detail',
+        'moderation': moderation,
+      },
     );
     checkOwner();
     return response.data as Uint8List;
@@ -86,9 +99,10 @@ final mealCommunityApiProvider = Provider<MealCommunityApi>((ref) {
   return SupabaseMealCommunityApi(client, owner);
 });
 final mealImageProvider = FutureProvider.autoDispose
-    .family<Uint8List, ({String id, bool feed})>(
-      (ref, key) =>
-          ref.watch(mealCommunityApiProvider).image(key.id, feed: key.feed),
+    .family<Uint8List, ({String id, bool feed, bool moderation})>(
+      (ref, key) => ref
+          .watch(mealCommunityApiProvider)
+          .image(key.id, feed: key.feed, moderation: key.moderation),
     );
 
 abstract class MealPhotoPicker {
@@ -166,4 +180,23 @@ String mealError(Object e) {
     if (text.contains(entry.key)) return entry.value;
   }
   return '완료하지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
+}
+
+// Muselry block_provider/review_provider invalidation pattern, adapted to all meal surfaces.
+class MealVisibilityRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+  void changed() => state++;
+}
+
+final mealVisibilityRevisionProvider =
+    NotifierProvider<MealVisibilityRevision, int>(MealVisibilityRevision.new);
+Future<void> mealSetBlock(WidgetRef ref, String id, bool value) async {
+  final api = ref.read(mealCommunityApiProvider);
+  await api.call('block', {'id': id, 'value': value});
+  if (!identical(api, ref.read(mealCommunityApiProvider))) {
+    throw const SignedOutException();
+  }
+  ref.invalidate(mealImageProvider);
+  ref.read(mealVisibilityRevisionProvider.notifier).changed();
 }

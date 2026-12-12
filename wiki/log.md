@@ -6305,3 +6305,7 @@ WN1/4/5/6 수정, 운영 dependency 읽기 확인, 실제20테이블/38함수 �
 ## 2026-12-12 — Meal community isolated implementation
 
 [급식 무료 커뮤니티](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)를 APP91 기반 별도 worktree에 구현. Native 피드/작성/상세/댓글/MY/신고·차단/관리자, server-authoritative RPC·private media·탈퇴 cleanup. SQL65/Flutter6/기존급식·탈퇴51/Deno26 PASS, Android debug·Web 검수판 BUILT. 합성 로컬 DB 브라우저 댓글 저장1 확인·개별12렌더. [소스](https://github.com/LC3808/legendstudy-app/tree/codex/meal-community-20261212). 운영 DB/Edge/Store 변경0, 실제기기·운영JWT/Storage·cleanup관측 NOT_TESTED, default OFF. 내신 병행·APP91보존.
+
+## 2026-12-12 — Meal Muselry reuse validation
+
+Muselry 공식 제품54e20f0 읽기 전용 확인. LikeController/State·원본6시험 이식, block invalidation·자기신고/개인정보 회귀 재사용, 양방향 서버차단·동시성·관리자 검토 우회방지 보완. SQL113/Flutter65·변경analyze·Edge typecheck PASS. [원본/적용/미완료](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 운영변경0·APP91/내신보존.

@@ -4,13 +4,15 @@
   "branch": "codex/meal-community-20261212",
   "scope": "synthetic isolated; no production mutations",
   "tests": {
-    "postgresql17": 65,
-    "flutter_community": 6,
+    "postgresql17": 113,
+    "flutter_community": 8,
     "flutter_meal_deletion_regression": 51,
     "deno_image_deletion_worker": 26,
     "changed_files_analyze": "PASS",
     "media_typecheck": "PASS",
-    "browser_comment_persisted_rows": 1
+    "browser_comment_persisted_rows": 1,
+    "ported_muselry_like_controller": 6,
+    "browser_block_unblock_feed": "PASS"
   },
   "builds": {
     "android_debug": "BUILT",
@@ -30,5 +32,11 @@
     "version": "1.0.6",
     "build": 88,
     "note": "Inherited pubspec compile-only debug/simulator artifacts; NOT installed or a Store candidate. APP91 release artifacts preserved."
+  },
+  "reused_source": {
+    "repository": "LC3808/muselry-app",
+    "branch": "claude/release-20261012",
+    "head": "54e20f093756df06fc86d354b6c5c5399b95e510",
+    "access": "read-only"
   }
 }

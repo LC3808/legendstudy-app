@@ -90,7 +90,31 @@ class FakeMeals implements MealCommunityApi {
   @override
   Future<String> upload(String id, Uint8List bytes) async => id;
   @override
-  Future<Uint8List> image(String id, {bool feed = true}) async => picture;
+  Future<Uint8List> image(
+    String id, {
+    bool feed = true,
+    bool moderation = false,
+  }) async => picture;
+}
+
+class BlockMeals extends FakeMeals {
+  bool blocked = true;
+  @override
+  Future<dynamic> call(String a, [MealJson d = const {}]) async {
+    if (a == 'feed') return blocked ? [] : [post()];
+    if (a == 'block') {
+      blocked = d['value'] == true;
+      return {};
+    }
+    if (a == 'blocks') {
+      return blocked
+          ? [
+              {'id': 'other', 'nickname': '차단한 사용자'},
+            ]
+          : [];
+    }
+    return super.call(a, d);
+  }
 }
 
 class PickPhoto implements MealPhotoPicker {
@@ -302,4 +326,39 @@ void main() {
     }
     await capture(t, '12-small-large-text');
   });
+  testWidgets('ported unblock invalidation restores mounted feed', (t) async {
+    final api = BlockMeals();
+    await mount(t, const MealFeedPage(), api);
+    expect(find.text('점심이좋아'), findsNothing);
+    await t.tap(find.byTooltip('차단 관리'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('차단 해제'));
+    await t.pumpAndSettle();
+    expect(find.text('차단한 사용자가 없어요.'), findsOneWidget);
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(find.text('점심이좋아'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+  testWidgets(
+    'reused like controller reconciles server count in actual button',
+    (t) async {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MealLike(
+              userId: user,
+              liked: false,
+              count: 2,
+              change: (_) async => {'liked': true, 'likes': 9},
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.byType(TextButton));
+      await t.pumpAndSettle();
+      expect(find.text('9'), findsOneWidget);
+      expect(find.byIcon(Icons.favorite), findsOneWidget);
+    },
+  );
 }

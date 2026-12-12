@@ -6,6 +6,8 @@ This file defines the operating rules for all AI agents working on LegendStudy.
 
 LegendStudy is a standalone project. It must remain completely separate from Muselry in code, database, Supabase project, OAuth configuration, bundle identifiers, secrets, wiki, CI/CD, and deployment.
 
+Owner-approved source/pattern/test reuse from Muselry is allowed as an independently adapted copy (2026-12-12 decision in wiki/decisions.md). Muselry remains read-only; no runtime service, user data, credentials, configuration, or deployment is shared.
+
 A simple WebView wrapper is not allowed. The app must be implemented as a real native mobile application experience.
 
 ## Official Wiki and release handoff

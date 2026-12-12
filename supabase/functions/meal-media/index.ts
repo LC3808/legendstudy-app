@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
     if (body.action === "image") {
       const r = await client.rpc("meal_community", {
         p_action: "image",
-        p_data: { id: body.id, size: body.size },
+        p_data: { id: body.id, size: body.size, moderation: body.moderation === true },
       });
       if (r.error) throw r.error;
       const file = await bucket.download(r.data.path);
