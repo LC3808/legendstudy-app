@@ -367,3 +367,54 @@ APP90 전달 AAB·IPA SHA256는 Phase0 기록과 동일함을 종료 전 재확�
 구현 소스: [`8e19da86`](https://github.com/LC3808/legendstudy-app/commit/8e19da86). 이후 문서 커밋은 APK 제품 코드 변경이 아니다.
 
 공식 게시 검증: main `00a0c74a` Wiki12파일만 push 후 공식 main checkout의 `python3 tool/check_wiki_handoff.py --official` 전체 PASS(11,997 bytes/4,391 links). 제품 소스8e19da86 미병합, 구현 브랜치37e40962 push 확인. 이 검사 근거 추가도 문서만 변경한다.
+
+
+## Phase 1 transcript tables — 2026-12-12
+
+Owner는 Phase0 공식 `42ef2ae5` 완료를 재확인하고 Phase1 구현을 계속하도록 지시했다. 기존 조사·설계를 반복하지 않는다. 성적표 사진의 표·셀 인식, 과목/단위·학점/원점수/등급/성취도, 교과 조합 평균, 빈 셀·미이수, 다중 페이지를 우선한다. 원본 대조와 이수단위 가중평균 재계산을 거쳐 확인한 성적만 기존 입력 계약으로 전달한다. 일반 학생 자동입력과 연구 Import는 같은 파서를 재사용한다. 합성·적법 비식별 fixture만 검증에 사용한다. 아래는 작업 중 구현 기록이며 최종 검증은 후속 절에 기록한다.
+
+### 이번 변경의 일곱 보존 검토
+
+1. 성적 사실은 학년도·학기·학교·평가체계 맥락과 함께 입력한다. OCR 인식/사용자 대조/성적 저장 시점은 같은 사건으로 간주하지 않는다.
+2. 작업 중 원본 이미지·페이지·셀 좌표와 source hash/revision을 연결한다. 연구 staging은 확인한 typed snapshot과 source hash/engine version을 보존한다. 닫거나 삭제한 원본을 다시 복원한다고 보장하지 않는다.
+3. 기존 성적 정정은 revision/CAS 계약을 사용한다. 연구 staging도 append revision과 현재 projection을 분리하며 명시 삭제가 이력 보존보다 우선한다.
+4. 일반 학생은 기존 auth.users.id를 유지한다. 연구는 dataset별 명시적인 불투명 participant key로 학기들을 연결하며 이름/학번 OCR로 동일 학생이나 앱 계정을 추정하지 않는다. 학교/연도 변화는 같은 참여자의 과거 snapshot을 바꾸지 않는다.
+5. 확인한 성적은 Learning 사실이다. 연구 데이터와 앱 자기보고 성적은 provenance가 다르며 지원·합격 Outcome이나 목표값으로 바꾸지 않는다.
+6. OCR 작업 사본은 기기 메모리에서만 처리하고 계정 전환·종료 때 해제한다. 연구 Import는 격리 local staging이며 실제 연구자료 수집·동의·보관기간·운영자 접근·외부 제공을 승인하거나 운영 DB에 적재하지 않는다.
+7. 인식한 보고 평균은 검산 근거, 재계산 평균은 derived다. 누락·미이수와 실제0을 분리하고 5/9등급·성취도를 혼합하지 않는다. 불명확한 셀은 추측해 채우지 않고 원본 대조/수정 대상으로 남긴다.
+
+
+### 실제 구현과 기존 성적 입력 연결
+
+- Native `recognizeTable`: Android MLKit element 좌표, iOS Vision 실제 비공백 substring 좌표를 정상 방향 PNG의 top-left normalized 좌표로 전달한다. 기존 논술 `recognize` 응답 계약은 그대로 유지한다. iOS confidence는 line 범위이며 Android element confidence와 동일 확률로 취급하지 않는다. 외부 OCR/LLM 호출0.
+- `device_transcript_ocr.dart`: EXIF decoder 이후 명시 회전·정규화 PNG, 이미지당20MB/20MP·총80MB/20page, 실제 PDFium 래스터화(긴 변2500px). 암호/초과/잘못된 좌표는 거부한다. PDF도 페이지별로 정렬·회전·삭제할 수 있다. 학교 기출 PDF 편집기로 확대 적용한 것은 아니다.
+- `transcript_table.dart`: 헤더·좌표로 과목/교과/학점/단위/원점수/과목평균/표준편차/등급/성취도/수강자수를 연결한다. 알려진 두 줄·분리 헤더, `85/70.2(10.5)`와 `A(120)` 복합 셀의 정확한 문법만 분해한다. 각 값은 관측 원본 셀에 연결한다. 빈칸 NULL·미이수·모호값은 별개 상태다.
+- 반복 헤더는 페이지마다 다시 연결하고 헤더 없는 다음 페이지는 이전 열 좌표를 후보로 사용하되 REVIEW 경고를 붙인다. 중복/줄바꿈 후보·낮은 confidence·미지 열은 사용자 확인 전 확정하지 않는다. 미지 열은 필요한 값의 명시 매핑/직접 수정 또는 명시 제외가 필요하다. 임의 숫자 보정0. 범용 양식/원근·기울임/셀 병합의 완전 자동 해석을 보장하지 않는다.
+- `transcript_capture_page.dart`: 촬영/다중사진/PDF→순서·회전→표 인식→원본 확대·셀 위치 표시→수정·행별 대조→같은 학생/학기·누락/중복 확인→기존 `GradeEditor(initialValues)`에서 학적/학교·학기 선택 후 저장. 파서·검수 화면에는 DB 쓰기 기능이 없다. typed 확인값만 기존 validateGrade/RPC로 전달하며 raw OCR·원본 이미지는 DB payload에 포함하지 않는다. 원본 대조는 문서 진위 인증이 아니다.
+- 교과 조합 전체/국영수/국영수사/국영수과 가중평균을 정확한 hundredth 가중치와 half-up2로 계산한다. 5/9/성취도 원척도를 섞지 않는다. 보고 평균과 재계산 평균을 분리하며 범위·산식 미확인/누락이 있으면 숫자가 우연히 같아도 일치 판정하지 않는다. 불일치는 원본 검토 대상이며 과목값을 자동 덮어쓰지 않는다.
+- 계정 전환 때 진행 중 결과를 generation/owner로 버리고 해당 검수 세션은 이전 계정으로 돌아와도 다시 열리지 않는다. 화면 이미지 cache를 evict하고 참조를 해제한다. 원본 갤러리·image_picker 소유 임시파일의 삭제를 보장하지 않으며 임시파일 보관은 기기 정책/추가 lifecycle 검증 범위다. 앱 강제종료 복원·영속 OCR 초안은 미제공.
+
+### 여러 학기 연구 Import
+
+`transcript_research_import.dart`의 격리 메모리 staging을 준비했다. dataset UUID+명시적 participant UUID로 안정된 가명을 만들며 이름/학번/OCR 문자열로 학생을 추정하지 않는다. 다른 dataset은 다른 가명이다. 당시 학기·NEIS·교육과정·평가체계 snapshot, 확인한 typed course·원본 field state/page, source SHA256/revision·engine, confirmed/recorded/published 시점을 구분한다. 연구를 앱 auth.users로 자동 연결하지 않는다.
+
+같은 학생의 학기별 transcript와 정정 revision을 deep immutable하게 보존하고 expectedRevision/CAS, requestId exact replay, source revision 재사용 충돌을 검사한다. 명시 삭제는 해당 학생 자료를 제거하고 같은 staging session에서 replay를 막는다. **재시작 후 지속되는 DB·삭제 tombstone·연구 운영 Import UI는 미구현**이다. local staging API/검증 구조 준비이며 실제 학생 데이터 수집/연구 동의/운영 적재 승인이 아니다. 자유 텍스트의 개인정보를 자동 비식별화한다고 주장하지 않는다.
+
+### 합성 증거와 검수판
+
+`test/fixtures/transcript_ocr/`의 단일/복합 표 PNG·PDF·실제 macOS Vision JSON을 저장했다. 재현 도구는 `tool/internal_transcript_ocr/synthetic_vision.swift`다. 단일43/복합31 관측 토큰에서 각각3과목의8개 요구 필드와 전체 가중평균1.90을 검증했다. 별도 geometry fixture는 여러 페이지·5/9·빈칸·미이수·미지 열·오인식·미검수 부분평균을 검증한다. 합성 표를 실제 학교/학생 자료로 표시하지 않는다.
+
+[사진·PDF 입력](assets/internal-lab-phase1/transcript-capture.png) · [원본 셀 대조·200% 글자](assets/internal-lab-phase1/transcript-row-200.png)는 실제 Flutter 위젯 렌더다. API mock의 수동좌표를 실제 OCR 정확도 결과로 세지 않았으며 actual Vision fixture와 별도 구분했다.
+
+남은 검증: 양OS 실기기 카메라/EXIF·선택기·개인 임시파일 lifecycle, 흐림/원근·회전 사진·손글씨·다양한 학교/병합셀·페이지 사이 분할행의 정확도 및 성능. 무조건 자동확정/100% OCR 정확도·전체 Phase1 DONE을 선언하지 않는다. 운영DB/서비스배포/Store제출/공개/결제/포인트/유료AI0, APP90·오답노트·셀티/AWS HOLD 보존. 연구 실데이터·Hosted 보안/삭제·전체 대학 공식 환산 등 기존 Phase1 잔여는 계속 남는다.
+
+
+### 실행 검증과 소스
+
+구현 소스 [`e4e9c417`](https://github.com/LC3808/legendstudy-app/commit/e4e9c417). 전체 Flutter **2,909 PASS / 기존9 SKIP / 실패0**, 최종 집중 **48 PASS**(geometry/PDF8, parser19, research14, privacy5, UI2), 전체 `dart analyze` **No issues found**, diff/link 검사 PASS. UI 테스트 초기 compile/스크롤·캡처 대기 오류는 수정했고 최종 실행으로 재확인했다. 실제 학생 데이터나 양OS 실기기 성공으로 확대하지 않는다.
+
+Android **BUILT**, 검수 APK `build/internal-lab-review/internal-lab-transcript-qa.apk`, SHA256 `bfd66d6d172b09311f1e96fb1250b27d3a55bd48ab2f6978bb29c5cfc28f6822`. `aapt`로 별도 패키지 `com.legendstudy.app.internallabqa`, 기반 version1.0.6-internal-lab-qa/build88을 확인했다. APP90 출시버전으로 변경하지 않았다. 설치/업로드/제출/출시0. 기존 AGP/Kotlin/Gradle 향후지원 경고는 별도 유지한다.
+
+APP90 AAB/IPA SHA256는 기존37a42be7…/85041469…와 동일, 기존890a clean 확인. SQL/운영DB는 이번 변경 대상이 아니며 앞선 격리 성적37/기출25 결과를 이번에 재실행했다고 표시하지 않는다. 상세 실행 증거는 전용 개발 브랜치 `data/internal_lab_phase1/transcript-verification.json`에 보존한다.
+
+iOS **BUILT (Simulator DEBUG)**, 최종 소스 `Runner.app` compile PASS. 실기기 설치/서명IPA/Store UPLOADED·SUBMITTED·APPROVED·RELEASED는 이번에 수행하지 않았다. 기존 flutter_tts SwiftPM 미지원 향후경고는 유지한다. Android/iOS 모두 앱 실제기기 TESTED나 RELEASED로 올리지 않는다.
