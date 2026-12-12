@@ -150,3 +150,110 @@ Deno.test("guest GET and CORS supported; writes rejected", async () => {
     405,
   );
 });
+
+const scheduleRow = {
+  ATPT_OFCDC_SC_CODE: "B10",
+  SD_SCHUL_CODE: "7010057",
+  SCHUL_NM: "가락고등학교",
+  AY: "2026",
+  AA_YMD: "20261214",
+  EVENT_NM: "기말고사(1,2)",
+  EVENT_CNTNT: "",
+  SBTR_DD_SC_NM: "해당없음",
+  ONE_GRADE_EVENT_YN: "Y",
+  TW_GRADE_EVENT_YN: "Y",
+  THREE_GRADE_EVENT_YN: "N",
+  FR_GRADE_EVENT_YN: "*",
+  FIV_GRADE_EVENT_YN: "*",
+  SIX_GRADE_EVENT_YN: "*",
+  LOAD_DTM: "20261212",
+  DGHT_CRSE_SC_NM: "주간",
+  SCHUL_CRSE_SC_NM: "고등학교",
+};
+Deno.test("schedule uses bounded real month and allowlisted original fields", async () => {
+  const handler = createHandler(
+    () => "test-key",
+    ((input: string | URL | Request) => {
+      const url = new URL(String(input));
+      equal(url.pathname, "/hub/SchoolSchedule");
+      equal(url.searchParams.get("AA_FROM_YMD"), "20280201");
+      equal(url.searchParams.get("AA_TO_YMD"), "20280229");
+      equal(url.searchParams.get("pSize"), "1000");
+      return response({
+        SchoolSchedule: [{
+          head: [{ list_total_count: 1 }, { RESULT: { CODE: "INFO-000" } }],
+        }, { row: [{ ...scheduleRow, PRIVATE: "omitted" }] }],
+      });
+    }) as typeof fetch,
+  );
+  const result = await handler(
+    req("action=schedule&office=B10&school=7010057&month=202802"),
+  );
+  equal(result.status, 200);
+  equal(await result.json(), { rows: [scheduleRow] });
+});
+Deno.test("schedule rejects incomplete response instead of showing truncated month", async () => {
+  const handler = createHandler(
+    () => "test-key",
+    (() =>
+      response({
+        SchoolSchedule: [{
+          head: [{ list_total_count: 19 }, { RESULT: { CODE: "INFO-000" } }],
+        }, { row: [scheduleRow] }],
+      })) as typeof fetch,
+  );
+  equal(
+    (await handler(
+      req("action=schedule&office=B10&school=7010057&month=202612"),
+    )).status,
+    502,
+  );
+});
+Deno.test("schedule invalid months and extra parameters never reach upstream", async () => {
+  const handler = createHandler(
+    () => "test-key",
+    (() => {
+      throw Error("must not fetch");
+    }) as typeof fetch,
+  );
+  for (
+    const month of [
+      "202600",
+      "202613",
+      "2026-12",
+      "20261201",
+      "199912",
+      "210001",
+    ]
+  ) {
+    equal(
+      (await handler(
+        req("action=schedule&office=B10&school=7010057&month=" + month),
+      )).status,
+      400,
+    );
+  }
+  equal(
+    (await handler(
+      req("action=schedule&office=B10&school=7010057&month=202612&url=x"),
+    )).status,
+    400,
+  );
+});
+Deno.test("schedule no-data stays empty and unavailable stays failure", async () => {
+  for (
+    const [body, status] of [[{ RESULT: { CODE: "INFO-200" } }, 200], [{
+      RESULT: { CODE: "ERROR-300" },
+    }, 502]] as const
+  ) {
+    const handler = createHandler(
+      () => "test-key",
+      (() => response(body)) as typeof fetch,
+    );
+    const result = await handler(
+      req("action=schedule&office=B10&school=7010057&month=202612"),
+    );
+    equal(result.status, status);
+    if (status === 200) equal(await result.json(), { rows: [] });
+  }
+});

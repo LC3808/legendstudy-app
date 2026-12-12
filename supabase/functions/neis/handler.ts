@@ -20,6 +20,25 @@ const mealFields = [
   "MLSV_YMD",
   "DDISH_NM",
 ];
+const scheduleFields = [
+  "ATPT_OFCDC_SC_CODE",
+  "SD_SCHUL_CODE",
+  "SCHUL_NM",
+  "AY",
+  "AA_YMD",
+  "EVENT_NM",
+  "EVENT_CNTNT",
+  "SBTR_DD_SC_NM",
+  "ONE_GRADE_EVENT_YN",
+  "TW_GRADE_EVENT_YN",
+  "THREE_GRADE_EVENT_YN",
+  "FR_GRADE_EVENT_YN",
+  "FIV_GRADE_EVENT_YN",
+  "SIX_GRADE_EVENT_YN",
+  "LOAD_DTM",
+  "DGHT_CRSE_SC_NM",
+  "SCHUL_CRSE_SC_NM",
+];
 const reply = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers });
 const validCode = (s: string | null): s is string =>
@@ -42,12 +61,16 @@ export function createHandler(
       ? "schoolInfo"
       : action === "meals"
       ? "mealServiceDietInfo"
+      : action === "schedule"
+      ? "SchoolSchedule"
       : null;
     if (!endpoint) return reply(400, { error: "invalid_request" });
     const allowed = action === "search"
       ? ["action", "q"]
       : action === "school"
       ? ["action", "office", "school"]
+      : action === "schedule"
+      ? ["action", "office", "school", "month"]
       : ["action", "office", "school", "date"];
     for (const name of params.keys()) {
       if (!allowed.includes(name) || params.getAll(name).length !== 1) {
@@ -72,6 +95,18 @@ export function createHandler(
       }
       query.set("ATPT_OFCDC_SC_CODE", office);
       query.set("SD_SCHUL_CODE", school);
+      if (action === "schedule") {
+        const month = params.get("month");
+        if (!month || !/^(20\d{2})(0[1-9]|1[0-2])$/.test(month)) {
+          return reply(400, { error: "invalid_request" });
+        }
+        const last = new Date(
+          Date.UTC(Number(month.slice(0, 4)), Number(month.slice(4)), 0),
+        ).getUTCDate();
+        query.set("AA_FROM_YMD", `${month}01`);
+        query.set("AA_TO_YMD", `${month}${last}`);
+        query.set("pSize", "1000");
+      }
       if (action === "meals") {
         const date = params.get("date");
         if (!date || !/^\d{8}$/.test(date)) {
@@ -112,16 +147,30 @@ export function createHandler(
       const rows = entries.flatMap((e: { row?: unknown[] }) =>
         e.row ?? []
       ) as Record<string, unknown>[];
-      const fields = endpoint === "schoolInfo" ? schoolFields : mealFields;
+      const fields = endpoint === "schoolInfo"
+        ? schoolFields
+        : endpoint === "SchoolSchedule"
+        ? scheduleFields
+        : mealFields;
+      const total = (entries as { head?: { list_total_count?: number }[] }[])
+        .flatMap((e) => e.head ?? [])
+        .find((e: { list_total_count?: number }) => e.list_total_count != null)
+        ?.list_total_count;
       if (
-        rows.length > 100 ||
+        endpoint === "SchoolSchedule" &&
+        (!Number.isInteger(total) || total !== rows.length)
+      ) return reply(502, { error: "upstream_incomplete" });
+      if (
+        rows.length > (endpoint === "SchoolSchedule" ? 1000 : 100) ||
         rows.some((row: Record<string, unknown>) =>
           !row || typeof row !== "object" ||
           fields.some((name) =>
             typeof row[name] !== "string" &&
-            !(endpoint === "schoolInfo" &&
-              ["SCHUL_KND_SC_NM", "ORG_RDNMA"].includes(name) &&
-              row[name] === null)
+            !((endpoint === "schoolInfo" &&
+                ["SCHUL_KND_SC_NM", "ORG_RDNMA"].includes(name) ||
+              endpoint === "SchoolSchedule" &&
+                !["ATPT_OFCDC_SC_CODE", "SD_SCHUL_CODE", "AA_YMD", "EVENT_NM"]
+                  .includes(name)) && row[name] == null)
           )
         )
       ) {
