@@ -135,6 +135,24 @@ def build_rule(c):
         component=b.n('if',b.cmp(credits,'le',b.const(70)),b.n('multiply',base,factor),base)
         components={'curricular':b.n('round',component,scale=4,mode='half_up',stage='display_only_not_official_final_rounding')}
         csat=b.const(True) # Selected management scope has no CSAT minimum; not a claim about the applicant.
+    elif c['key'].startswith('gachon-'):
+        eligible=b.n('filter',rows,field='group_code',**{'in':['국어','수학','영어','과학']})
+        points=b.lookup('rank_grade',{1:100,2:99,3:98,4:80,5:30})
+        scored=b.n('map_rows',eligible,points,output_field='calc_score')
+        mean=b.n('weighted_mean',scored,value_field='calc_score',weight_field='weight',missing='unknown')
+        components={'curricular':b.n('round',mean,scale=4,mode='half_up',stage='display_only_not_official_final_rounding')}
+        # 2028 integrated social and integrated science are separately listed areas.
+        names=('korean','math','english','social','science') if c['key'].endswith('rural') else ('korean','math','english','science')
+        csat=b.minimum([areas[a] for a in names],2,2)
+    elif c['key'].startswith('dankook-'):
+        eligible=b.n('filter',rows,field='group_code',**{'in':['국어','영어','수학','사회','과학','한국사']})
+        points=b.lookup('rank_grade',{1:100,2:99,3:98,4:97,5:96,6:95,7:70,8:40,9:0})
+        scored=b.n('map_rows',eligible,points,output_field='calc_score')
+        mean=b.n('weighted_mean',scored,value_field='calc_score',weight_field='weight',missing='unknown')
+        component=b.n('multiply',mean,b.const('0.95'))
+        components={'curricular':b.n('round',component,scale=3,mode='half_up',stage='official_curricular_after_weight')}
+        inquiry=b.n('min',areas['social'],areas['science'])
+        csat=b.n('and',b.minimum([areas['korean'],areas['math'],areas['english'],inquiry],2,6),b.cmp(areas['history'],'ge',b.const(1)))
     else:
         components={'curricular':b.unknown('CONVERSION_TABLE_NOT_PUBLISHED')}
         science=b.n('if',b.cmp(areas['science'],'le',b.const(2)),b.const(1),areas['science'])
@@ -150,9 +168,9 @@ def compiled(catalog_id):
     c=entry(catalog_id)
     if c is None:raise ValueError('CATALOG_NOT_FOUND')
     application=dict(admission_year=c['admission_year'],curriculum=c['curriculum'],university=c['university_id'],
-                     campus=c['campus'],track=c['track'],unit=c['unit'],applicant_scope='2022-rank5')
+                     campus=c['campus'],track=c['track'],unit=c['unit'],applicant_scope=c.get('applicant_scope',f"{c['curriculum']}-rank{c['rank_scale']}"))
     binding=Binding(rule_revision=c['rule_revision'],source_asset_id=c['source']['asset_id'],
                     source_sha256=c['source']['sha256'],scheme_revision_id=c['scheme_revision_id'],
-                    application=application,accepted_profiles={c['scheme_revision_id']:'rank5'},rank_scale=5,
-                    source_checked=True,source_stage='plan')
+                    application=application,accepted_profiles={c['scheme_revision_id']:f"rank{c['rank_scale']}"},rank_scale=c['rank_scale'],
+                    source_checked=True,source_stage=c['source']['stage'])
     return compile_rule(build_rule(c),binding)

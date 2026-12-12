@@ -63,13 +63,13 @@ def calculate(c,rows,csat,source_kind):
         result['calculation_status']='unavailable'
     for key,component in result['components'].items():
         component.update(label=LABELS[key],unit='점',max_value=c.get('component_max','100'),
-                         rounding='display_half_up_4_not_official_final')
+                         rounding=c.get('component_rounding','display_half_up_4_not_official_final'))
     result['primary_component_id']=c['primary_component_id']
     result['excluded_course_ids']=excluded
     result['input_snapshot']=[dict(id=r['id'],revision=r['revision'],context=copy.deepcopy(r['context'])) for r in rows]
     result['source']=copy.deepcopy(c['source'])
     result['component_notice']=c.get('component_notice')
-    result['partial_notice']='시행계획의 일부 교과 성분입니다. 최종 전형 총점·지원자격·합격 가능성이 아닙니다.'
+    result['partial_notice']='공식 자료의 일부 교과 성분입니다. 최종 전형 총점·지원자격·합격 가능성이 아닙니다.'
     condition=result['csat_minimum']
     value=condition['value']
     result['csat']=dict(status='met' if value is True else 'not_met' if value is False else 'unknown',
@@ -88,7 +88,7 @@ def analyze(backend,params):
     rows=snapshot(backend.rpc('internal_grade_list',{}))
     csat,source_kind=csat_input(params['p_csat'])
     actual=calculate(c,rows,csat,source_kind)
-    changed,labels=scenario_rows(rows,params['p_scenario'])
+    changed,labels=scenario_rows(rows,params['p_scenario'],c)
     scenario=None if changed is None else calculate(c,changed,csat,source_kind)
     if scenario is not None:scenario['assumption_kinds']=labels
     primary=c['primary_component_id'];improvements=[]
@@ -96,8 +96,8 @@ def analyze(backend,params):
     excluded=set(actual['excluded_course_ids'])
     for row in rows:
         v=row['values'];g=v.get('rank_grade')
-        if row['id'] in excluded or v.get('scheme')!='rank5' or g is None:continue
-        g=grade_integer(g)
+        if row['id'] in excluded or v.get('scheme')!=f"rank{c['rank_scale']}" or g is None:continue
+        g=grade_integer(g,c['rank_scale'])
         if g==1:continue
         variant=copy.deepcopy(rows)
         next(r for r in variant if r['id']==row['id'])['values']['rank_grade']=g-1
@@ -109,7 +109,7 @@ def analyze(backend,params):
             delta=delta,component_id=primary,status='calculated' if delta is not None else 'unknown',
             reason=None if delta is not None else ','.join(tested.get('reasons',['COMPONENT_UNAVAILABLE'])),
             assumption_kind='existing_course_one_grade_counterfactual',
-            rounding='difference_of_display_half_up_4_components'))
+            rounding='difference_of_rounded_components'))
     improvements.sort(key=lambda x:(x['delta'] is None,-Decimal(x['delta'] or '0'),x['course_id']))
     # A second read rejects mixed snapshots when another client edited during computation.
     if fingerprint(snapshot(backend.rpc('internal_grade_list',{})))!=fingerprint(rows):
@@ -118,7 +118,7 @@ def analyze(backend,params):
     return dict(catalog=c,actual=actual,scenario=scenario,improvements=improvements,
                 comparison={'status':'unavailable','reason':'OUTCOME_NOT_AVAILABLE'},
                 prediction={'status':'unavailable','reason':'MODEL_NOT_READY'},
-                actual_records_modified=False,public_history=history(c['university_id'],c['campus']))
+                actual_records_modified=False,public_history=(history(c['university_id'],c['campus']) if c['campus'] is not None else dict(schema_version=3,routes=[],sources=[],metric_units={},metric_rows=[],comparison_contracts=[],availability='unavailable',reason='CAMPUS_NOT_VERIFIED',comparison={'status':'unavailable','reason':'CAMPUS_NOT_VERIFIED'},prediction={'status':'unavailable','reason':'MODEL_NOT_READY'})))
 
 
 def dispatch(name,params,backend):

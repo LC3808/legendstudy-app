@@ -88,7 +88,7 @@ class _RepInfo extends StatelessWidget {
       runSpacing: 2,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        if (target.admission != null) const _AdmissionBadge(),
+        if (target.admission != null) _AdmissionBadge(event: target.admission!),
         Text(
           '${target.label} · ${target.displayDate}',
           style: AppTokens.cardTitle.copyWith(color: AppTokens.textPrimary),
@@ -175,7 +175,8 @@ class _CompactRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (event.admission != null) const _AdmissionBadge(),
+                if (event.admission != null)
+                  _AdmissionBadge(event: event.admission!),
                 Text(
                   '${event.label} · ${event.displayDate}',
                   maxLines: 2,
@@ -462,7 +463,8 @@ class _EventManageRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (event.admission != null) const _AdmissionBadge(),
+              if (event.admission != null)
+                _AdmissionBadge(event: event.admission!),
               Text(
                 event.admission?.displayTitle ?? event.label,
                 maxLines: event.admission == null ? 2 : null,
@@ -500,7 +502,8 @@ class _EventManageRow extends StatelessWidget {
 }
 
 class _AdmissionBadge extends StatelessWidget {
-  const _AdmissionBadge();
+  const _AdmissionBadge({required this.event});
+  final AdmissionDayEvent event;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -510,7 +513,7 @@ class _AdmissionBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(4),
     ),
     child: Text(
-      '입시 일정',
+      event.associationLabel,
       style: AppTokens.caption.copyWith(
         color: AppTokens.info,
         fontWeight: FontWeight.w600,
@@ -533,6 +536,21 @@ class _AdmissionSource extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (event.associationKind == 'interest')
+          const Text(
+            '관심 대학의 공식 일정이에요. 실제 지원 내역은 아니에요.',
+            style: AppTokens.caption,
+          ),
+        if (event.admissionNames.isNotEmpty)
+          Text(
+            '전형: ${event.admissionNames.join(' · ')}',
+            style: AppTokens.caption,
+          ),
+        if (event.divisionNames.isNotEmpty)
+          Text(
+            '모집단위: ${event.divisionNames.join(' · ')}',
+            style: AppTokens.caption,
+          ),
         if (usable)
           TextButton.icon(
             style: TextButton.styleFrom(
@@ -577,7 +595,14 @@ class _HiddenAdmissionRow extends StatelessWidget {
 
   String get _unavailableMessage => switch (event.unavailableReason) {
     'SOURCE_PENDING' => '공식 일정 확인 중이에요.',
-    'APPLICATION_NOT_MATCHED' => '지원 정보와 연결되지 않은 일정이에요.',
+    'APPLICATION_NOT_MATCHED' =>
+      event.associationKind == 'interest'
+          ? '관심 대학 정보와 연결되지 않은 일정이에요.'
+          : event.associationKind == 'unlinked'
+          ? '현재 관심·지원 대학 정보와 연결되지 않은 공식 일정이에요.'
+          : event.associationKind == 'both'
+          ? '관심·지원 대학 정보와 연결되지 않은 일정이에요.'
+          : '지원 정보와 연결되지 않은 일정이에요.',
     'SOURCE_CANCELLED' || 'NOT_PUBLISHED' => '공개가 중단된 일정이에요.',
     'PAST_EVENT' => '이미 지난 일정이에요.',
     _ => '일정 정보를 확인할 수 없어요. 새로고침 후 다시 확인해 주세요.',
@@ -589,7 +614,7 @@ class _HiddenAdmissionRow extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _AdmissionBadge(),
+        _AdmissionBadge(event: event),
         Text(event.displayTitle, style: AppTokens.body),
         if (event.date != null)
           Text(formatEventDate(event.date!), style: AppTokens.caption),

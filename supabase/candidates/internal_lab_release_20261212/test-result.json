@@ -65,7 +65,7 @@
     "storage_purge_not_falsely_claimed",
     "erased_subject_cannot_replay"
   ],
-  "install_sha256": "e6da219d026ecdca019d77d3dd329436ff5e829529a3aca26e237736a3e7e39d",
-  "verified_at": "2026-12-12T12:04:05.363975+00:00",
+  "install_sha256": "c2551d80b42e9fc399bae00795461da745dbd5274f93f296bc3db0c2fb91933a",
+  "verified_at": "2026-12-12T13:20:05.033158+00:00",
   "scope": "Disposable PostgreSQL 17 SQL/RLS/ACL/lifecycle concurrency; auth.uid synthetic GUC only. Real Auth/JWT/PostgREST/Storage APIs/account-worker/app-web NOT_TESTED."
 }

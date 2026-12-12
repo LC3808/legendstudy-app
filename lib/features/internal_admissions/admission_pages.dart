@@ -83,7 +83,10 @@ Widget admissionCard(Widget child, {Color? color}) =>
 Widget admissionHeading(AdmissionCatalog catalog) => Column(
   crossAxisAlignment: CrossAxisAlignment.start,
   children: [
-    Text('${catalog.year}학년도 · ${catalog.campus}캠퍼스', style: AppTokens.caption),
+    Text(
+      '${catalog.year}학년도 · ${catalog.campusDisplay}',
+      style: AppTokens.caption,
+    ),
     const SizedBox(height: AppTokens.space8),
     Text(catalog.university, style: LabText.title),
     const SizedBox(height: AppTokens.space8),
@@ -880,6 +883,13 @@ class _AdmissionAnalysisState extends ConsumerState<AdmissionAnalysisPage> {
                 icon: const Icon(Icons.tune),
                 label: const Text('목표 성적 시뮬레이션'),
               ),
+              if (!widget.catalog.nextSemesterSupported) ...[
+                const SizedBox(height: LabSpace.caption),
+                const Text(
+                  '이 전형은 다음 학기 성적 가정을 지원하지 않아요. 기존 과목의 한 등급 개선 효과는 아래에서 확인할 수 있어요.',
+                  style: AppTokens.secondary,
+                ),
+              ],
               const SizedBox(height: AppTokens.space32),
               Text('개선 우선순위', style: LabText.section),
               const SizedBox(height: AppTokens.space8),

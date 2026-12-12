@@ -139,20 +139,25 @@ def history(university_id,campus):
  data=json.loads((DATA/'official_outcomes.json').read_text())
  rows=[r for r in data['records'] if r['route']['university_id']==university_id and r['route']['campus']==campus]
  ids={r['source_id'] for r in rows}
- sources=[{k:v for k,v in s.items() if k in ('id','url','title','source_sha256','portal_year','observed_on')} for s in data['sources'] if s['id'] in ids]
+ sources=[{k:v for k,v in s.items() if k in ('id','url','title','source_sha256','portal_year','observed_on','revision','collected_on','published_on','source_author','content_kind','institution')} for s in data['sources'] if s['id'] in ids]
  source_index={s['id']:i for i,s in enumerate(sources)}
- routes=[];route_index={};metrics=[];units={}
+ routes=[];route_index={};metrics=[];units={};contracts=[];contract_index={}
  for r in rows:
   if r['route_id'] not in route_index:
    route_index[r['route_id']]=len(routes);routes.append({'id':r['route_id'],**r['route']})
   units[r['metric_key']]=r['unit'];loc=r['locator']
-  metrics.append([route_index[r['route_id']],r['metric_key'],r['value'],r['value_status'],source_index[r['source_id']],loc['section'],loc['table_index'],loc['row_index'],loc['column_index']])
- return dict(schema_version=2,routes=routes,sources=sources,metric_units=units,metric_rows=metrics,comparison={'status':'unavailable','reason':'HISTORICAL_REGIME_OR_RULE_NOT_COMPARABLE'},prediction={'status':'unavailable','reason':'MODEL_NOT_READY'})
+  contract={k:v for k,v in r['comparison_contract'].items() if k in ('grade_regime','curriculum','denominator','rule_revision_id','source_stage','comparison_allowed','blocked_reasons')}
+  contract.update(population=r['population'],scheme_revision_id=r['scheme_revision_id'])
+  key=json.dumps(contract,sort_keys=True)
+  if key not in contract_index:contract_index[key]=len(contracts);contracts.append(contract)
+  metrics.append([route_index[r['route_id']],r['metric_key'],r['value'],r['value_status'],source_index[r['source_id']],loc['section'],loc['table_index'],loc['row_index'],loc['column_index'],contract_index[key],loc.get('pdf_page')])
+ return dict(schema_version=3,comparison_contracts=contracts,routes=routes,sources=sources,metric_units=units,metric_rows=metrics,comparison={'status':'unavailable','reason':'HISTORICAL_REGIME_OR_RULE_NOT_COMPARABLE'},prediction={'status':'unavailable','reason':'MODEL_NOT_READY'})
 
 def expand_history(data):
  """Lossless display fields; full raw cells and comparison contracts stay offline."""
  rows=[]
- for ri,key,value,status,si,section,table,row,column in data['metric_rows']:
+ for metric_row in data['metric_rows']:
+  ri,key,value,status,si,section,table,row,column=metric_row[:9]
   route=data['routes'][ri];source=data['sources'][si]
-  rows.append(dict(route_id=route['id'],route=route,metric_key=key,value=value,value_status=status,source_id=source['id'],source_sha256=source['source_sha256'],unit=data['metric_units'][key],locator=dict(section=section,table_index=table,row_index=row,column_index=column)))
+  rows.append(dict(comparison_contract=data['comparison_contracts'][metric_row[9]] if data.get('schema_version')==3 else None,route_id=route['id'],route=route,metric_key=key,value=value,value_status=status,source_id=source['id'],source_sha256=source['source_sha256'],unit=data['metric_units'][key],locator=dict(section=section,table_index=table,row_index=row,column_index=column,pdf_page=metric_row[10] if len(metric_row)>10 else None)))
  return {'records':rows,'sources':data['sources']}

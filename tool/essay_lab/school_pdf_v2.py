@@ -61,7 +61,9 @@ def diagram_bytes():
     out=BytesIO();image.save(out,format='PNG');return out.getvalue()
 
 
-def render_paper(paper,sources,*,answers=False):
+def render_paper(paper,sources,*,answers=False,validation_mode="fixture"):
+    require(validation_mode in ("fixture","model_reviewed"),"VALIDATION_MODE")
+    reviewed=validation_mode=="model_reviewed"
     validate_paper(paper,sources)
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
@@ -87,7 +89,7 @@ def render_paper(paper,sources,*,answers=False):
             total=len(self.states)
             for state in self.states:
                 self.__dict__.update(state);self.setFont(face,8);self.setFillColor(colors.HexColor('#64748B'))
-                self.drawString(42,25,'독립 제작 검수자료 · 실제 기출 / 모델 의미 검증 완료 아님')
+                self.drawString(42,25,'비공개 모델 검수자료 · 교과 전문가 검토 대기 · 공개 금지' if reviewed else '독립 제작 검수자료 · 실제 기출 / 모델 의미 검증 완료 아님')
                 self.drawRightString(width-42,25,f'{self._pageNumber} / {total}');Canvas.showPage(self)
             Canvas.save(self)
     class Graph(Flowable):
@@ -131,14 +133,14 @@ def render_paper(paper,sources,*,answers=False):
     for q in paper['items']:
         if q['subject']!=prior:
             if prior is not None:story.append(PageBreak())
-            prior=q['subject'];story += [para(f'레전드스터디+ | {SUBJECTS[prior]} 응용 {role}',heading),para('독립 제작 검수용 · 출제 의도와 정답의 모델 검증은 아직 실행하지 않았습니다.',caption),Spacer(1,8)]
+            prior=q['subject'];story += [para(f'레전드스터디+ | {SUBJECTS[prior]} 응용 {role}',heading),para('독립 제작 원본 · 정답 비공개 풀이와 독립 모델 검수 통과 · 전문가 검토 대기' if reviewed else '독립 제작 검수용 · 출제 의도와 정답의 모델 검증은 아직 실행하지 않았습니다.',caption),Spacer(1,8)]
         if not answers and q['passage_id'] and q['passage_id'] not in printed:
             shared=[i['number'] for i in paper['items'] if i['passage_id']==q['passage_id']];printed.add(q['passage_id'])
             story += [para(f"[{', '.join(map(str,shared))}번 공통 지문]",itemstyle),*blocks(passages[q['passage_id']]['blocks']),Spacer(1,8)]
         title=para(f"{q['number']}번  {'정답 '+q['answer'] if answers else '['+str(q['points'])+'점]'}",itemstyle);title.question_id=q['id']
         content=[title]
         if answers:
-            content += [para('평가 요소: '+q['objective']),*blocks(q['explanation']),para('검증 범위: 고정 참조 답안 일치 및 지원되는 계산 검산. 모델 의미 검증 미실행.',caption)]
+            content += [para('평가 요소: '+q['objective']),*blocks(q['explanation']),para('검증 범위: 독립 풀이 일치 및 모델 8항목 점검. 교과 전문가·난도 검토 미완료.' if reviewed else '검증 범위: 고정 참조 답안 일치 및 지원되는 계산 검산. 모델 의미 검증 미실행.',caption)]
         else:
             content += blocks(q['stem'])
             content += [para(f"{c['id']}) {c['text']}") for c in q['choices']]

@@ -182,13 +182,13 @@ class Binding:
             or self.rank_scale not in (5,9) or type(self.rank_scale) is not int
             or self.source_stage not in {'plan','final','correction','withdrawn'}):
             raise RuleError('INVALID_BINDING')
-        if set(self.application) != APP_KEYS or any(v is None for v in self.application.values()):
+        if set(self.application) != APP_KEYS or any(v is None for k,v in self.application.items() if k!='campus'):
             raise RuleError('APPLICATION_SCOPE_REQUIRED')
         if any(type(v)is not bool for v in (self.source_active,self.source_checked,self.complete_total,self.publication_allowed)):
             raise RuleError('BOOLEAN_POLICY_REQUIRED')
         if type(self.application['admission_year']) is not int or not 2000 <= self.application['admission_year'] <= 2200:
             raise RuleError('APPLICATION_SCOPE_REQUIRED')
-        if any(not isinstance(v,str) or not v or len(v)>200 for k,v in self.application.items() if k!='admission_year'):
+        if any(not isinstance(v,str) or not v or len(v)>200 for k,v in self.application.items() if k!='admission_year' and not (k=='campus' and v is None)):
             raise RuleError('APPLICATION_SCOPE_REQUIRED')
         if not self.accepted_profiles or self.scheme_revision_id not in self.accepted_profiles:
             raise RuleError('PROFILE_BINDING_REQUIRED')

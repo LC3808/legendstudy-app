@@ -18,7 +18,13 @@ class AdmissionCatalog {
   String get id => data['id'] as String;
   String get universityId => data['university_id'] as String;
   String get university => data['university_name'] as String;
-  String get campus => data['campus'] as String;
+  // Display only: an unresolved university scope is never assigned a campus.
+  String get campus =>
+      data['campus'] as String? ??
+      data['campus_display_label'] as String? ??
+      '캠퍼스 미확인';
+  String get campusDisplay => data['campus'] == null ? campus : '$campus캠퍼스';
+  bool get nextSemesterSupported => data['next_semester_supported'] != false;
   String get unit => data['unit'] as String;
   String get track => data['track'] as String;
   int get year => (data['admission_year'] as num).toInt();

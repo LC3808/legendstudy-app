@@ -1,0 +1,22 @@
+{
+  "scope": "LIVE_AUTH_NEGATIVE_ONLY_NO_VALID_ACCOUNT_NO_STUDENT_ROWS",
+  "verified_at": "2026-12-12T13:09:03.256713+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "case": "missing_bearer",
+      "status": 401,
+      "result": "REJECTED"
+    },
+    {
+      "case": "malformed_bearer",
+      "status": 403,
+      "result": "REJECTED"
+    }
+  ],
+  "positive_jwt": "NOT_TESTED",
+  "owner_isolation": "NOT_TESTED",
+  "storage_api": "NOT_TESTED",
+  "account_worker": "NOT_TESTED",
+  "writes": 0
+}

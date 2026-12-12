@@ -3,10 +3,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../internal_grades/lab_presentation.dart';
+import 'admission_history_graphs.dart';
 
 /// Compact server DTO shares route/source metadata without changing reported values.
 Map<String, dynamic> expandAdmissionHistory(Map<String, dynamic> data) {
-  if (data['schema_version'] != 2) return data;
+  if (data['schema_version'] != 2 && data['schema_version'] != 3) return data;
   final routes = data['routes'] as List;
   final sources = data['sources'] as List;
   final units = data['metric_units'] as Map;
@@ -17,6 +18,9 @@ Map<String, dynamic> expandAdmissionHistory(Map<String, dynamic> data) {
     final source = sources[r[4] as int] as Map;
     records.add({
       'route_id': route['id'],
+      if (data['schema_version'] == 3)
+        'comparison_contract':
+            (data['comparison_contracts'] as List)[r[9] as int],
       'route': route,
       'metric_key': r[1],
       'value': r[2],
@@ -29,6 +33,7 @@ Map<String, dynamic> expandAdmissionHistory(Map<String, dynamic> data) {
         'table_index': r[6],
         'row_index': r[7],
         'column_index': r[8],
+        if (r.length > 10 && r[10] != null) 'pdf_page': r[10],
       },
     });
   }
@@ -61,6 +66,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
   ];
   static const labels = {
     'recruitment_places': '모집 인원',
+    'applicant_count': '지원 인원',
+    'csat_percentile_cut_50': '수능 백분위 50%',
+    'csat_percentile_minimum': '수능 백분위 최저',
+    'csat_standard_score_cut_50': '수능 표준점수 50%',
+    'csat_standard_score_minimum': '수능 표준점수 최저',
     'competition_ratio': '경쟁률',
     'supplementary_last_rank': '최종 충원합격 순위',
     'school_grade_cut_50': '등록자 교과등급 50%',
@@ -112,9 +122,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
           children: [
             Text(widget.title, style: LabText.section),
             const SizedBox(height: LabSpace.gap),
-            const Text(
-              '과거 9등급제의 공개 결과예요. 현재 5등급 성적과 직접 비교하거나 합격 가능성을 계산하지 않아요.',
-            ),
+            const Text('과거 입시의 공개 결과예요. 현재 성적과 직접 비교하거나 합격 가능성을 계산하지 않아요.'),
             const SizedBox(height: LabSpace.section),
             if (years.isEmpty) const Text('아직 원문 연도와 모집단위가 확인된 입결 자료가 없어요.'),
             if (years.isNotEmpty) ...[
@@ -166,6 +174,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                 '전형명과 모집단위는 당시 원문 기준이며, 현재 전형과 같다는 뜻은 아니에요. 충원합격 순위는 충원 인원이 아니에요.',
               ),
               const SizedBox(height: LabSpace.gap),
+              if (groups.isNotEmpty)
+                AdmissionHistoryGraphs(
+                  records: rows,
+                  selected: groups.values.expand((g) => g).toList(),
+                ),
               if (groups.isEmpty) const Text('이 조건의 확인된 공개 자료가 없어요.'),
               for (final group in groups.values) ...[
                 LabSurface(
@@ -209,18 +222,39 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                '최종 등록자 결과이며, 표에서 비공개·해석 불가인 값은 숫자 0으로 바꾸지 않았어요. 모집 시기와 정확한 환산식 버전이 모두 확인되지 않아 직접 비교는 제공하지 않아요.',
+                                '공식 자료의 공개 집계값이에요. 지표마다 모집·지원·등록자 등 대상이 다르며, 비공개·해석 불가인 값은 숫자 0으로 바꾸지 않았어요. 정확한 비교 기준이 모두 확인되지 않아 현재 성적과 직접 비교하지 않아요.',
                               ),
                               const SizedBox(height: LabSpace.gap),
                               Text(
-                                '대입정보포털 어디가 · ${sources[group.first['source_id']]?['portal_year'] ?? ''}학년도 정보 페이지',
+                                '${sources[group.first['source_id']]?['title'] ?? sources[group.first['source_id']]?['university_name'] ?? '공식 공개 자료'}',
                               ),
+                              if (sources[group
+                                          .first['source_id']]?['source_author'] !=
+                                      null ||
+                                  sources[group
+                                          .first['source_id']]?['institution'] !=
+                                      null)
+                                Text(
+                                  '${sources[group.first['source_id']]?['source_author'] ?? sources[group.first['source_id']]?['institution']}',
+                                ),
+                              if (sources[group
+                                      .first['source_id']]?['content_kind'] !=
+                                  null)
+                                Text(
+                                  '자료 형식: ${sources[group.first['source_id']]?['content_kind']}',
+                                ),
+                              if (sources[group
+                                      .first['source_id']]?['portal_year'] !=
+                                  null)
+                                Text(
+                                  '${sources[group.first['source_id']]?['portal_year']}학년도 정보 페이지',
+                                ),
                               Text(
                                 '원문 SHA-256\n${group.first['source_sha256']}',
                               ),
                               for (final r in group)
                                 Text(
-                                  '${labels[r['metric_key']] ?? r['metric_key']} · 표 ${(r['locator'] as Map)['table_index']}, 행 ${(r['locator'] as Map)['row_index']}, 열 ${(r['locator'] as Map)['column_index']} (0부터)',
+                                  '${labels[r['metric_key']] ?? r['metric_key']} · ${(r['locator'] as Map)['pdf_page'] != null ? 'PDF ${(r['locator'] as Map)['pdf_page']}쪽 · ' : ''}표 ${(r['locator'] as Map)['table_index']}, 행 ${(r['locator'] as Map)['row_index']}, 열 ${(r['locator'] as Map)['column_index']} (0부터)',
                                 ),
                               TextButton(
                                 onPressed: () {
@@ -234,7 +268,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                                     );
                                   }
                                 },
-                                child: const Text('어디가 원문 열기'),
+                                child: const Text('공식 원문 열기'),
                               ),
                             ],
                           ),

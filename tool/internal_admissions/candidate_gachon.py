@@ -2,7 +2,8 @@
 
 Adiga 2028 summary 4-3 PDF p12: medical/Oriental medicine/pharmacy keep all
 ranked Korean/math/English/social/science courses; rank-point credit mean.
-Original university cross-check is pending. No catalog/SQL/public route exposes
+Original p6 now excludes social for the selected medical scope, contradicting this
+aggregate candidate. Preserved only as a reproducible historical experiment. No catalog/SQL/public route exposes
 this calculation. Prior years and rank5/rank9 remain separate bindings.
 """
 from uuid import uuid5, NAMESPACE_URL
@@ -26,12 +27,12 @@ def candidate(rank_scale=5):
  mean=b.n('weighted_mean',scored,value_field='calc_score',weight_field='weight',missing='unknown')
  display=b.n('round',mean,scale=4,mode='half_up',stage='display_only_not_official_final_rounding')
  c={'source':{'asset_id':asset},'scheme_revision_id':scheme}
- rule=b.finish(c,dict(score=b.unknown('UNIVERSITY_ORIGINAL_CROSSCHECK_PENDING'),eligibility=b.unknown('APPLICANT_DOCUMENTS_NOT_VERIFIED'),csat_minimum=b.unknown('OUTSIDE_THIS_CANDIDATE'),components={'institutional_rank_component':display}))
+ rule=b.finish(c,dict(score=b.unknown('ORIGINAL_SOURCE_CONFLICT_SOCIAL_GROUP'),eligibility=b.unknown('APPLICANT_DOCUMENTS_NOT_VERIFIED'),csat_minimum=b.unknown('OUTSIDE_THIS_CANDIDATE'),components={'institutional_rank_component':display}))
  binding=Binding(rule_revision='adiga-20261020-p12-candidate-v1-rank'+str(rank_scale),source_asset_id=asset,source_sha256=SHA,scheme_revision_id=scheme,application=app,accepted_profiles={scheme:'rank'+str(rank_scale)},rank_scale=rank_scale,source_checked=True,source_stage='plan')
  return compile_rule(rule,binding)
 
 def evaluate(courses,rank_scale=5):
  engine=candidate(rank_scale)
  out=engine.evaluate({'courses':courses},application=engine.binding.application,input_revision='isolated-candidate-input')
- out.update(availability='UNIVERSITY_ORIGINAL_CROSSCHECK_PENDING',public_catalog_enabled=False,official=False)
+ out.update(availability='ORIGINAL_SOURCE_CONFLICT_SOCIAL_GROUP',public_catalog_enabled=False,official=False)
  return out

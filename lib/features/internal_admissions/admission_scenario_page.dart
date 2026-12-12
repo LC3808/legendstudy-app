@@ -107,6 +107,8 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
   @override
   void initState() {
     super.initState();
+    futureEnabled = widget.catalog.nextSemesterSupported;
+    if (!futureEnabled) title.text = '성적 목표';
     if (!widget.repository.preview) {
       ref.listenManual(authStateProvider, (_, next) {
         if (mounted &&
@@ -238,6 +240,10 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
   };
 
   bool valid() {
+    if (futureEnabled && !widget.catalog.nextSemesterSupported) {
+      setState(() => error = '이 전형에서 지원하지 않는 다음 학기 가정을 먼저 빼 주세요.');
+      return false;
+    }
     if (!form.currentState!.validate()) return false;
     if (!futureEnabled && !csatEnabled && preservedImprovements.isEmpty) {
       setState(() => error = '목표 성적 또는 수능 목표를 입력해 주세요.');
@@ -778,7 +784,12 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                           : null,
                     ),
                     const SizedBox(height: LabSpace.section),
-                    Text('다음 학기 목표를 정해 보세요', style: LabText.section),
+                    Text(
+                      widget.catalog.nextSemesterSupported
+                          ? '다음 학기 목표를 정해 보세요'
+                          : '목표 가정을 확인해 보세요',
+                      style: LabText.section,
+                    ),
                     const SizedBox(height: LabSpace.caption),
                     const Text(
                       '실제 성적은 유지돼요. 저장한 목표는 다음에도 불러올 수 있어요.',
@@ -800,21 +811,39 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                         child: const Text('기존 과목 개선 가정 빼기'),
                       ),
                     ],
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text(
-                        '다음 학기 성적 가정',
-                        style: AppTokens.cardTitle,
+                    if (!widget.catalog.nextSemesterSupported) ...[
+                      const Text(
+                        '이 전형은 다음 학기 성적 가정을 지원하지 않아요. 기존 과목의 개선 효과는 입시 분석에서 확인할 수 있어요.',
+                        style: AppTokens.secondary,
                       ),
-                      value: futureEnabled,
-                      onChanged: editingLocked
-                          ? null
-                          : (v) {
-                              futureEnabled = v;
-                              changed();
-                            },
-                    ),
-                    if (futureEnabled) ...[
+                      if (futureEnabled)
+                        TextButton(
+                          onPressed: editingLocked
+                              ? null
+                              : () {
+                                  futureEnabled = false;
+                                  changed();
+                                },
+                          child: const Text('저장된 다음 학기 가정 빼기'),
+                        ),
+                    ],
+                    if (widget.catalog.nextSemesterSupported)
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(
+                          '다음 학기 성적 가정',
+                          style: AppTokens.cardTitle,
+                        ),
+                        value: futureEnabled,
+                        onChanged: editingLocked
+                            ? null
+                            : (v) {
+                                futureEnabled = v;
+                                changed();
+                              },
+                      ),
+                    if (futureEnabled &&
+                        widget.catalog.nextSemesterSupported) ...[
                       const SizedBox(height: LabSpace.field),
                       TextFormField(
                         controller: year,

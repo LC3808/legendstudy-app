@@ -81,18 +81,24 @@ def adapt(rows,c):
         v=r['values'];context=r['context']
         if r['id'] in replaced or v.get('completion_status') in {'not_taken','not_completed'}:
             excluded.append(r['id']);continue
-        if context.get('curriculum')!='2022' or v.get('scheme')=='rank9':
+        if context.get('curriculum')!=c['curriculum'] or v.get('scheme')==('rank9' if c['rank_scale']==5 else 'rank5'):
             issues.append('RULE_PROFILE_MISMATCH');continue
         if v.get('assessment_scheme_revision',2)!=2:issues.append('ASSESSMENT_REVISION_NOT_SUPPORTED')
         # Selected domestic senior route stops at grade 3 semester 1.
-        if context.get('academic_year',9999)>2027 or context.get('grade')==3 and context.get('semester')==2:
+        if context.get('academic_year',9999)>c['admission_year']-1 or context.get('grade')==3 and context.get('semester')==2:
             excluded.append(r['id']);continue
         if c['key'].startswith(('yonsei-mirae','konkuk-glocal')) and v.get('scheme') in {'achievement','pass','ungraded'}:
             excluded.append(r['id']);continue
+        if c.get('required_entry_year') is not None and context.get('entry_year')!=c['required_entry_year']:
+            issues.append('APPLICANT_COHORT_NOT_SUPPORTED');continue
+        if c['key'].startswith('gachon-') and v.get('scheme') in {'achievement','pass','ungraded'}:
+            excluded.append(r['id']);continue
+        if c['key'].startswith('dankook-') and v.get('rank_grade') is None and v.get('subject_group') in {'국어','영어','수학','사회','과학','한국사'}:
+            issues.append('UNRANKED_COURSE_ORDINARY_CURRICULUM_OR_PERCENTILE_NOT_VERIFIED')
         weight=v.get('credits') if v.get('credits') is not None else v.get('units')
         out=dict(course_key=r['id'],scheme_revision_id=c['scheme_revision_id'],
                  category=v.get('category'),group_code=v.get('subject_group'),achievement=v.get('achievement'),
-                 rank_grade=None if v.get('rank_grade') is None else grade_integer(v['rank_grade']),weight=None if weight is None else decimal_text(weight,minimum=Decimal('0'),maximum=Decimal('30')),
+                 rank_grade=None if v.get('rank_grade') is None else grade_integer(v['rank_grade'],c['rank_scale']),weight=None if weight is None else decimal_text(weight,minimum=Decimal('0'),maximum=Decimal('30')),
                  academic_year=context.get('academic_year'),semester=context.get('semester'))
         distribution=v.get('achievement_distribution')
         if distribution is not None:
@@ -106,7 +112,8 @@ def adapt(rows,c):
     return result,sorted(set(issues)),excluded
 
 
-def scenario_rows(actual,scenario):
+def scenario_rows(actual,scenario,c=None):
+    scale=5 if c is None else c['rank_scale']
     if scenario is None:return None,[]
     if not isinstance(scenario,dict) or scenario.keys()-{'next_semester','improve_course_ids'}:raise RequestError('SCENARIO_SHAPE')
     changed=copy.deepcopy(actual);labels=[]
@@ -116,12 +123,13 @@ def scenario_rows(actual,scenario):
     for key in improve:
         uid(key)
         if key not in index:raise RequestError('COURSE_NOT_FOUND')
-        v=index[key]['values'];grade=grade_integer(v.get('rank_grade'))
-        if v.get('scheme')!='rank5':raise RequestError('RULE_PROFILE_MISMATCH')
+        v=index[key]['values'];grade=grade_integer(v.get('rank_grade'),scale)
+        if v.get('scheme')!=f'rank{scale}':raise RequestError('RULE_PROFILE_MISMATCH')
         v['rank_grade']=max(1,grade-1)
     if improve:labels.append('existing_course_one_grade_counterfactual')
     future=scenario.get('next_semester')
     if future is not None:
+        if c is not None and c.get('next_semester_supported') is False:raise RequestError('NEXT_SEMESTER_NOT_SUPPORTED_FOR_CATALOG')
         if not isinstance(future,dict) or set(future)!={'context','courses'}:raise RequestError('SCENARIO_CONTEXT')
         context=future['context'];courses=future['courses']
         if not isinstance(context,dict) or set(context)!={'academic_year','grade','semester'}:raise RequestError('SCENARIO_CONTEXT')
@@ -138,7 +146,7 @@ def scenario_rows(actual,scenario):
         if not isinstance(courses,list) or not 1<=len(courses)<=30:raise RequestError('SCENARIO_COURSES')
         for i,v in enumerate(courses):
             if not isinstance(v,dict) or v.keys()-SCENARIO_FIELDS:raise RequestError('SCENARIO_COURSE_FIELDS')
-            if v.get('scheme')!='rank5':raise RequestError('RULE_PROFILE_MISMATCH')
+            if v.get('scheme')!=f'rank{scale}':raise RequestError('RULE_PROFILE_MISMATCH')
             if not isinstance(v.get('subject_name'),str) or not 1<=len(v['subject_name'].strip())<=100:raise RequestError('SUBJECT_REQUIRED')
             integer(v.get('rank_grade'),1,5)
             decimal_text(v.get('credits'),minimum=Decimal('0.01'),maximum=Decimal(30))

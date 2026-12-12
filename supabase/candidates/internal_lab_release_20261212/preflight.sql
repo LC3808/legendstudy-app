@@ -19,4 +19,4 @@ do $$begin if md5(pg_get_functiondef('account_private.lock_subject(uuid)'::regpr
 
 do $$begin if md5(pg_get_functiondef('account_private.personal_write_gate()'::regprocedure))<>'657945f59ed98429a189ac47d46c1a0d' then raise exception 'LIFECYCLE_DEFINITION_CHANGED: account_private.personal_write_gate()';end if;end $$;
 
-do $$begin if exists(select 1 from unnest(array['77fe30b2-f693-4612-a6d3-50e8be5c8f6c'::uuid,'9076637b-d827-5bb6-8e4e-954bd2a05805'::uuid,'ffad67a6-107f-47b7-a1cb-ab61687ffb9f'::uuid])u where not exists(select 1 from public.universities v where v.id=u)) then raise exception 'UNIVERSITY_CATALOG_DEPENDENCY_MISSING';end if;end $$;
+do $$begin if exists(select 1 from unnest(array['77fe30b2-f693-4612-a6d3-50e8be5c8f6c'::uuid,'9076637b-d827-5bb6-8e4e-954bd2a05805'::uuid,'a9e38cdc-9593-4c60-b8a6-698133f48518'::uuid,'bdae801b-e46e-449f-9211-0a440f8eb78d'::uuid,'ffad67a6-107f-47b7-a1cb-ab61687ffb9f'::uuid])u where not exists(select 1 from public.universities v where v.id=u)) then raise exception 'UNIVERSITY_CATALOG_DEPENDENCY_MISSING';end if;end $$;

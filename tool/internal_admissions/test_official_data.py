@@ -16,10 +16,10 @@ class PublicFacts(unittest.TestCase):
   self.assertEqual(metric('학생부등급90% cut')[0],'school_grade_cut_90')
  def test_real_source_counts_unique_and_years(self):
   data=json.loads((DATA/'official_outcomes.json').read_text());rows=data['records']
-  self.assertEqual(len(rows),9435);self.assertEqual(len({r['id'] for r in rows}),9435)
-  self.assertEqual({r['route']['admission_year'] for r in rows},{2023,2024,2025})
+  self.assertEqual(len(rows),13551);self.assertEqual(len({r['id'] for r in rows}),13551)
+  self.assertEqual({r['route']['admission_year'] for r in rows},{2023,2024,2025,2026})
   self.assertFalse(any(r['comparison_contract']['comparison_allowed'] for r in rows))
-  self.assertEqual(sum(r['route']['applicant_scope']=='rural' for r in rows),1381)
+  self.assertEqual(sum(r['route']['applicant_scope']=='rural' for r in rows),1741)
  def test_real_rural_gold_2023_and_2025(self):
   rows=expand_history(history('9076637b-d827-5bb6-8e4e-954bd2a05805','미래'))['records']
   for year,quota,ratio,rank,cut in [(2023,'17','3.47','11','4.48'),(2025,'16','5.31','28','4.43')]:
@@ -54,8 +54,8 @@ class PublicFacts(unittest.TestCase):
  def test_2028_quota_source_rows_and_rural_gold(self):
   from import_institutional_quotas import parse_units
   rows=json.loads((DATA/'institutional_quotas_2028.json').read_text())['records']
-  self.assertEqual(len(rows),1070);self.assertEqual(len({r['id'] for r in rows}),1070)
-  self.assertEqual(len({r['university_id'] for r in rows}),4)
+  self.assertEqual(len(rows),4204);self.assertEqual(len({r['id'] for r in rows}),4204)
+  self.assertEqual(len({r['university_id'] for r in rows}),10)
   for name,total in [('학생부교과(농어촌(교과))',84),('학생부종합(농어촌(종합))',72)]:
    self.assertEqual(sum(int(r['value']) for r in rows if r['track']==name),total)
   self.assertFalse(any(r['rule_catalog_enabled'] for r in rows))

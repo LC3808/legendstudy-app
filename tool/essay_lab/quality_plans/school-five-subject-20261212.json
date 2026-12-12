@@ -1,0 +1,81 @@
+{
+  "plan": {
+    "version": 1,
+    "purpose": "private_five_subject_quality_evaluation",
+    "generator": "gpt-6.2-sol",
+    "reviewer": "gpt-6.3-astra",
+    "subjects": [
+      "korean",
+      "english",
+      "math",
+      "social",
+      "science"
+    ],
+    "sources": [
+      {
+        "id": "authored-korean",
+        "sha256": "5d029058a220b8309c8ac39de0fa89e24f052dd0067029a81e9403b2d13a864d",
+        "revision": 1,
+        "rights_revision": 1
+      },
+      {
+        "id": "authored-english",
+        "sha256": "c3f989f8581cbf7e697c7bff9e71700eade5456f9ebfffea0abffb65d8872166",
+        "revision": 1,
+        "rights_revision": 1
+      },
+      {
+        "id": "authored-math",
+        "sha256": "415bec9a66b66efb9a3847b985475c302b709d0ae2226d4ac1fdbf82a607b3bf",
+        "revision": 1,
+        "rights_revision": 1
+      },
+      {
+        "id": "authored-social",
+        "sha256": "206b3e35574858157c32c14f63f4bc7ac0766dbd291154aa98e4648fb4c42dba",
+        "revision": 1,
+        "rights_revision": 1
+      },
+      {
+        "id": "authored-science",
+        "sha256": "22b06e163a8bf1532b99a8aee3b27026bbe275c35ef1650e53dc7065b1147438",
+        "revision": 1,
+        "rights_revision": 1
+      }
+    ],
+    "questions_per_subject": 2,
+    "total_questions": 10,
+    "max_calls": 15,
+    "budget_usd": 5,
+    "output_tokens_per_call": 4096,
+    "stages": [
+      "source_analysis_and_generation",
+      "blind_solve_without_answer_explanation",
+      "independent_eight_check_review",
+      "private_A4_PDF"
+    ],
+    "source_rights": "independently_authored_fixture_only",
+    "publication": false,
+    "production_writes": false,
+    "automatic_retry": false,
+    "cost": {
+      "previous_two_stage_estimate_usd": 1.84,
+      "blind_per_item_input_tokens": 6000,
+      "blind_per_item_output_tokens": 1000,
+      "blind_10_items_estimate_usd": 0.88,
+      "total_estimate_usd": 2.72,
+      "scope": "per-item token scenario; 5 two-item jobs; estimate not invoice or vendor hard cap",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "verified_on": "2026-12-12"
+    },
+    "source_code_hashes": {
+      "school_quality_run.py": "15218cb3d1ecaf99f9c8cecc23036e12bad5b565baa893e02f301290a29d0e64",
+      "school_content_v2.py": "e4450517268ca045a1f67cb5300da4cd5912493680ffc6e243cf063282293c03",
+      "school_generation_v2.py": "4509ef41fd2f8b461b3966d71b4fe0eafd125a165d947ca8c0110c0705eaedaa",
+      "school_model_v2.py": "36fef16c81417e23082371d7656b9795743ee3f94d9ef2229a8b52fc54ec3888",
+      "school_pdf_v2.py": "ba54b58f93c00950fbe272c84bdec8862ddf4cb84e3920c79a3447bd4f5b645b",
+      "live_worker.py": "5b7feff0feed8486e44e07c2a3ca53bdb48a79186305fe855fdcf346d8e58542"
+    }
+  },
+  "plan_sha256": "a06b616a0066de828ba0112297d72ec219e4b8fc75b4d80d5e067c9ff2d02f0f"
+}

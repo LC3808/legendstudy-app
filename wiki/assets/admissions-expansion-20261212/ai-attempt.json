@@ -1,0 +1,51 @@
+{
+  "verified_on": "2026-12-12",
+  "status": "BLOCKED_AUTHENTICATION",
+  "plan_sha256": "a06b616a0066de828ba0112297d72ec219e4b8fc75b4d80d5e067c9ff2d02f0f",
+  "attempted_requests": 1,
+  "completed_generation_requests": 0,
+  "blind_requests": 0,
+  "full_review_requests": 0,
+  "http_status": 401,
+  "error_code": "PROVIDER_REJECTED",
+  "provider_reported_usage": null,
+  "actual_billed_cost_usd": null,
+  "retained_local_reservation_usd": 0.063278,
+  "quality_evaluation": "NOT_RUN; no successful generated content",
+  "pdf_generated": 0,
+  "automatic_retries": 0,
+  "production_writes": 0,
+  "publication": false,
+  "events": [
+    {
+      "calls": 0,
+      "job": "bdf0fe63-7a85-47ba-92af-3e582060b2e0",
+      "reserved_usd": 0,
+      "stage": "before_job",
+      "subject": "korean"
+    },
+    {
+      "calls": 1,
+      "component": "before_provider_call",
+      "model": "gpt-6.2-sol",
+      "reservation_usd": 0.063278,
+      "reserved_usd": 0.063278
+    },
+    {
+      "job": "bdf0fe63-7a85-47ba-92af-3e582060b2e0",
+      "receipt": {
+        "code": "PROVIDER_REJECTED",
+        "component": "execution_failure",
+        "http_status": 401,
+        "provider_call": "possible",
+        "stage": "provider"
+      }
+    }
+  ],
+  "evidence_hashes": {
+    "report.json": "8c1e3af7eb63935a920a3d3882325da1239fc03a4615b410139bdfcb64bb84d5",
+    "audit.jsonl": "f0b615ac908e08011bdcd5528b3a55afc534fc270b137c9d986f5e601d9604a3",
+    "plan.json": "a06b616a0066de828ba0112297d72ec219e4b8fc75b4d80d5e067c9ff2d02f0f"
+  },
+  "remaining": "This one-time run stopped after authentication rejection. No retry or credential replacement performed. New execution approval is needed only to resume this consumed run."
+}

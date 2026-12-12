@@ -127,11 +127,28 @@ void main() {
     await t.pumpAndSettle();
   }
 
+  Future<void> capture(WidgetTester t, String name) async {
+    await t.runAsync(() async {
+      RenderObject? b = t.renderObject(find.byType(Scaffold).first);
+      while (b is! RenderRepaintBoundary) {
+        b = b?.parent;
+      }
+      final image = await b.toImage(pixelRatio: 2);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      await Directory('wiki/assets/admissions-expansion-20261212')
+          .create(recursive: true);
+      await File('wiki/assets/admissions-expansion-20261212/$name.png')
+          .writeAsBytes(data!.buffer.asUint8List());
+      image.dispose();
+    });
+  }
+
   testWidgets(
     'real public rural data remains separate from other routes and missing values',
     (t) async {
       await mount(t);
-      expect(find.textContaining('과거 9등급제'), findsOneWidget);
+      expect(find.textContaining('과거 입시의 공개 결과'), findsOneWidget);
+      expect(find.textContaining('합격 가능성을 계산하지'), findsOneWidget);
       await t.tap(find.byType(Switch));
       await t.pumpAndSettle();
       await t.scrollUntilVisible(
@@ -140,7 +157,51 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('농어촌학생전형'), findsOneWidget);
-      expect(find.textContaining('합격 가능성을 계산하지'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'actual university PDF shows CSAT labels and its own source page',
+    (t) async {
+      final data = jsonDecode(
+        File('data/internal_admissions/official_outcomes.json')
+            .readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final source = (data['sources'] as List).singleWhere(
+        (s) => s['id'] == 'konkuk-glocal-2024-2026-outcomes',
+      ) as Map;
+      final rows = (data['records'] as List)
+          .where((r) => r['source_id'] == source['id'])
+          .toList();
+      await t.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: AdmissionHistoryPage(
+            history: {
+              'records': rows,
+              'sources': [source],
+            },
+            title: '건국대학교 · GLOCAL',
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.textContaining('과거 9등급제'), findsNothing);
+      await t.scrollUntilVisible(
+        find.text('원문과 지표 기준'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.ensureVisible(find.text('원문과 지표 기준').first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('원문과 지표 기준').first);
+      await t.pumpAndSettle();
+      expect(find.text(source['title'] as String), findsOneWidget);
+      expect(find.text('건국대학교 GLOCAL 입학처'), findsOneWidget);
+      expect(find.textContaining('PDF 1쪽'), findsWidgets);
+      expect(find.text('공식 원문 열기'), findsOneWidget);
+      expect(find.textContaining('어디가'), findsNothing);
+      expect(find.textContaining('csat_percentile'), findsNothing);
       expect(t.takeException(), isNull);
     },
   );
@@ -151,20 +212,27 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       if (render) {
-        await t.runAsync(() async {
-          RenderObject? b = t.renderObject(find.byType(Scaffold).first);
-          while (b is! RenderRepaintBoundary) {
-            b = b?.parent;
-          }
-          final image = await b.toImage(pixelRatio: 2);
-          final data = await image.toByteData(format: ui.ImageByteFormat.png);
-          await Directory('wiki/assets/official-data-20261212')
-              .create(recursive: true);
-          await File(
-            'wiki/assets/official-data-20261212/admissions-history-${size.$1.toInt()}-${size.$2.toInt()}x.png',
-          ).writeAsBytes(data!.buffer.asUint8List());
-          image.dispose();
-        });
+        await t.scrollUntilVisible(
+          find.text('공개 지표 비교'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await capture(
+          t,
+          'admissions-history-${size.$1.toInt()}-${size.$2.toInt()}x',
+        );
+        await t.scrollUntilVisible(
+          find.text('연도별 공개값'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull);
+        await capture(
+          t,
+          'admissions-history-trend-${size.$1.toInt()}-${size.$2.toInt()}x',
+        );
       }
     });
   }

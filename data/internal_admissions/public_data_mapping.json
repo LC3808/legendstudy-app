@@ -3,12 +3,12 @@
   "checked_on": "2026-12-12",
   "status": "LOCAL_REFERENCE_DATA_ONLY_NOT_DB_APPLIED",
   "canonical_design": "wiki/design/internal-lab-schema.draft.sql:official_outcome_statistics",
-  "source_manifest": "institutional_adiga_sources.json",
+  "source_manifest": "official_outcomes.json:sources; institutional_adiga_sources.json:sources; verified_expansion_evidence.json:sources",
   "datasets": [
     {
       "file": "official_outcomes.json",
-      "sha256": "66aacea0497e00106c535532fb23fe81034ec2f3a041e233f742f80cb9469b29",
-      "records": 9435,
+      "sha256": "d1b32f9e2a20448f2bd857e8b2124527670e1c595ff8a78968df87cf9263dde6",
+      "records": 13551,
       "target": "official_outcome_statistics",
       "field_mapping": {
         "id": "id",
@@ -31,8 +31,8 @@
     },
     {
       "file": "institutional_quotas_2028.json",
-      "sha256": "87fc2af1ce3a30bd116de32d555f04562c77c14b91a2bc40f6b84807727fa1f4",
-      "records": 1070,
+      "sha256": "5cf7df96cb38ce35f51c1608fca63255b695b74ad11a063513e81386925705af",
+      "records": 4204,
       "target": "admission route planned quota facts; not an admission outcome",
       "db_import_blockers": [
         "original university source crosscheck pending",

@@ -4,12 +4,12 @@
   "sources": {
     "supabase/candidates/internal_grades_phase1/candidate.sql": "3fd220387d0f25c69990bf2ee46600a5cf25bb806024975d7cf9c588d98f2c3f",
     "supabase/candidates/internal_admissions_phase1/candidate.sql": "36894b2badea5ea0a8c7b050b4d82d3fd91da680cd6ff5d6dbc9b67bad18743c",
-    "supabase/candidates/internal_admissions_phase1/catalog_seed.sql": "5a32a73548e79684a08a877c0c50876709cd051e9e4e23413b5faf27f7ef4a4b",
+    "supabase/candidates/internal_admissions_phase1/catalog_seed.sql": "946b412809636dc5e47cbca411d6258dcf501234497eee281ca69afb2cc5b23e",
     "supabase/candidates/internal_admissions_phase1/scenario.sql": "4efa1bdf062c17d8886aed748c21f5c40cf8b7d9e79070927dbd1e67c4aa82a8",
     "supabase/candidates/school_exams_phase1/candidate.sql": "f6ed2af879027cd84571a522f4532c01c9e2d714b73f12469b9122a1cb6332a9",
     "supabase/candidates/internal_lab_release_20261212/runtime_controls.sql": "05e6f9150f2d2790a06456bd00fd5a96d7f8ac9e938b0d513209cdd6064ad4d6"
   },
-  "preflight_sha256": "ea75577e77480091b92f96597aa9e013a3fd6a81294d2ebef105a08251a1a114",
+  "preflight_sha256": "9102d0b6fa0fe2724159f6991254245c103b7b82d53bd99beaccd22c783a9fab",
   "package_inputs": {
     "00-preflight.sql": "d184a7105e3028acd5a6f93befa36ad932aff27952536306fab6f1ab0e228a76",
     "20-postflight.sql": "cd8653e4c15df23fe6645b8de12dd257213fecc8a6c0d4a3433e953d3ae83818",
@@ -19,5 +19,5 @@
     "metadata-observation.json": "c658c3cfd76345d79625de64f57e745478279d27e9959df0c38bffc6cb2399ed",
     "build_release.py": "93aa53f592f082aa93efd0f7d58fac3d1251c9051a52de53ff0666929315e6ca"
   },
-  "install_sha256": "e6da219d026ecdca019d77d3dd329436ff5e829529a3aca26e237736a3e7e39d"
+  "install_sha256": "c2551d80b42e9fc399bae00795461da745dbd5274f93f296bc3db0c2fb91933a"
 }
