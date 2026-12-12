@@ -46,11 +46,11 @@ create function public.internal_admissions_catalog_immutable() returns trigger l
 end $$;
 create trigger admissions_catalog_immutable before update on public.internal_admissions_rule_catalog for each row execute function public.internal_admissions_catalog_immutable();
 create function public.internal_admissions_catalog() returns jsonb language plpgsql security definer set search_path='' as $$begin
- if auth.uid() is null or not public.account_service_allowed() then raise exception 'AUTH_REQUIRED';end if;
+ if auth.uid() is null or public.account_service_allowed() is not true then raise exception 'AUTH_REQUIRED';end if;
  return coalesce((select jsonb_agg(metadata order by id) from public.internal_admissions_rule_catalog where active),'[]'::jsonb);
 end $$;
 create function public.internal_admissions_goal_list() returns jsonb language plpgsql security definer set search_path='' as $$begin
- if auth.uid() is null or not public.account_service_allowed() then raise exception 'AUTH_REQUIRED';end if;
+ if auth.uid() is null or public.account_service_allowed() is not true then raise exception 'AUTH_REQUIRED';end if;
  return coalesce((select jsonb_agg(jsonb_build_object('id',g.id,'revision',g.revision,'target_university_id',g.target_university_id,'catalog_id',g.catalog_id,'catalog',r.catalog_snapshot) order by g.created_at,g.id)
  from public.internal_admissions_goals g join public.internal_admissions_goal_revisions r on r.id=g.id and r.revision=g.revision
  where g.user_id=auth.uid() and not g.deleted and g.target_university_id is not null),'[]'::jsonb);
@@ -60,7 +60,7 @@ declare u uuid:=auth.uid();g public.internal_admissions_goals%rowtype;q public.i
  c public.internal_admissions_rule_catalog%rowtype;target uuid;rev integer;result jsonb;
  sig jsonb:=jsonb_build_object('operation','save','id',p_id,'expected',p_expected,'catalog_id',p_catalog_id);
 begin
- if u is null or not public.account_service_allowed() then raise exception 'AUTH_REQUIRED';end if;
+ if u is null or public.account_service_allowed() is not true then raise exception 'AUTH_REQUIRED';end if;
  if p_id is null or p_request is null or p_catalog_id is null or p_expected is null or p_expected<0 then raise exception 'INVALID_REQUEST';end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(u::text,43821));
  select * into q from public.internal_admissions_goal_requests where user_id=u and request_id=p_request;
@@ -101,7 +101,7 @@ create function public.internal_admissions_goal_remove(p_id uuid,p_expected inte
 declare u uuid:=auth.uid();g public.internal_admissions_goals%rowtype;q public.internal_admissions_goal_requests%rowtype;
  sig jsonb:=jsonb_build_object('operation','remove','id',p_id,'expected',p_expected);
 begin
- if u is null or not public.account_service_allowed() then raise exception 'AUTH_REQUIRED';end if;
+ if u is null or public.account_service_allowed() is not true then raise exception 'AUTH_REQUIRED';end if;
  if p_id is null or p_request is null or p_expected is null or p_expected<1 then raise exception 'INVALID_REQUEST';end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(u::text,43821));
  select * into q from public.internal_admissions_goal_requests where user_id=u and request_id=p_request;

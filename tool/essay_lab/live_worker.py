@@ -416,10 +416,20 @@ class Worker:
         from .runtime_effects import drive_async
         return await drive_async(self.execution_steps(evaluation),self)
 
+    def rpc_name(self, action):
+        """Domain adapter hook; the default preserves every existing Essay RPC."""
+        return 'essay_' + action
+
+    def parse_output(self, raw, claim):
+        return parse_provider(raw, claim)
+
+    def build_output(self, out, local):
+        return finalize_payload(out, contract_version='1.3', local_reviews=local)
+
     def execution_steps(self,evaluation):
         """Same evaluator rules; yield only external I/O for sync or async hosting."""
         self.authorize(evaluation)
-        claim=(yield ('rpc', ('essay_claim',{'p_evaluation':evaluation},)))
+        claim=(yield ('rpc', (self.rpc_name('claim'),{'p_evaluation':evaluation},)))
         args={'p_evaluation':evaluation,'p_run':claim['run_id'],'p_token':claim['lease_token']}
         binding=None; stage='binding'
         try:
@@ -435,20 +445,20 @@ class Worker:
             # Usage, if supplied by the adapter, is recorded before terminal/fencing change.
             # A telemetry transport error escapes: do not hide it as provider failure.
             if binding and error.usage is not None:
-                (yield ('rpc', ('essay_record_provider_telemetry',telemetry_payload(args,error.usage,binding),)))
+                (yield ('rpc', (self.rpc_name('record_provider_telemetry'),telemetry_payload(args,error.usage,binding),)))
             if isinstance(error,Unknown):
-                (yield ('rpc', ('essay_timeout',args,)));return 'reconciling'
-            (yield ('rpc', ('essay_finalize_failure',args,)));return 'failed'
+                (yield ('rpc', (self.rpc_name('timeout'),args,)));return 'reconciling'
+            (yield ('rpc', (self.rpc_name('finalize_failure'),args,)));return 'failed'
         except Invalid as error:
             (yield ('receipt_sink', (execution_failure(error,stage),)))
-            (yield ('rpc', ('essay_finalize_failure',args,)));return 'failed'
+            (yield ('rpc', (self.rpc_name('finalize_failure'),args,)));return 'failed'
         try:
             telemetry=telemetry_payload(args,result,binding) if binding else None
         except Invalid as error:
             (yield ('receipt_sink', (execution_failure(error,'telemetry'),)))
-            (yield ('rpc', ('essay_finalize_failure',args,)));return 'failed'
+            (yield ('rpc', (self.rpc_name('finalize_failure'),args,)));return 'failed'
         if telemetry is not None:
-            (yield ('rpc', ('essay_record_provider_telemetry',telemetry,)))
+            (yield ('rpc', (self.rpc_name('record_provider_telemetry'),telemetry,)))
         # Receipt identity is claim-owned. Provider output must match, never overwrite it.
         (yield ('receipt_sink', ({'run_id':claim['run_id'],'provider':binding['provider'] if binding else result.provider,
             'model':binding['model'] if binding else result.model,'input_tokens':result.input_tokens,
@@ -456,26 +466,26 @@ class Worker:
             'latency_ms':result.latency_ms,'output_sha256':sha256(result.raw.encode()).hexdigest(),
             'cost_amount':result.cost_amount},)))
         try:
-            out=parse_provider(result.raw,claim)
+            out=self.parse_output(result.raw,claim)
             try:receipt=(yield ('review_source', (evaluation,value,out,)))
             except (TimeoutError, URLError):raise Unknown('REVIEW_UNAVAILABLE') from None
             local=self.reviewer.verify(receipt,evaluation,value,out)
-            payload=finalize_payload(out,contract_version='1.3',local_reviews=local)
+            payload=self.build_output(out,local)
         except Unknown:
-            (yield ('rpc', ('essay_timeout',args,)));return 'reconciling'
+            (yield ('rpc', (self.rpc_name('timeout'),args,)));return 'reconciling'
         except (Invalid,ProviderFailure) as error:
             # Store only a symbolic boundary code; never exception/request contents.
             code=str(error)
             safe=code if code and len(code)<=80 and all(c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789' for c in code) else 'REVIEW_OR_FINALIZE_REJECTED'
             (yield ('receipt_sink', ({'component':'validation_failure','code':safe},)))
-            (yield ('rpc', ('essay_finalize_failure',args,)));return 'failed'
+            (yield ('rpc', (self.rpc_name('finalize_failure'),args,)));return 'failed'
         # Ambiguous telemetry/finalize transport never causes a second provider invocation.
         final_args=dict(args,p_output=payload)
         (yield ('checkpoint', (final_args,)))
-        return (yield ('rpc', ('essay_finalize_success',final_args,)))
+        return (yield ('rpc', (self.rpc_name('finalize_success'),final_args,)))
 
     def reconcile(self,evaluation):
-        return self.rpc('essay_reconcile',{'p_evaluation':evaluation})
+        return self.rpc(self.rpc_name('reconcile'),{'p_evaluation':evaluation})
 
 
 def output_schema():

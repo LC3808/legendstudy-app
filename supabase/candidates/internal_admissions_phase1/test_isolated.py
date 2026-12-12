@@ -32,7 +32,7 @@ def database():
    def sql(q):return run([BIN/'psql','-X','-qAt','-h','127.0.0.1','-p',port,'-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1'],input=q).stdout.strip()
    sql((ROOT/'supabase/candidates/internal_grades_phase1/fixture.sql').read_text())
    sql((ROOT/'supabase/candidates/internal_grades_phase1/candidate.sql').read_text())
-   sql((HERE/'fixture.sql').read_text());sql((HERE/'candidate.sql').read_text());sql((HERE/'catalog_seed.sql').read_text())
+   sql((HERE/'fixture.sql').read_text());sql((HERE/'candidate.sql').read_text());sql((HERE/'catalog_seed.sql').read_text());sql((HERE/'scenario.sql').read_text())
    yield sql
   finally:run([BIN/'pg_ctl','-D',base/'pg','-m','fast','stop'])
 
@@ -42,7 +42,7 @@ class GoalSqlTest(unittest.TestCase):
  @classmethod
  def tearDownClass(cls):cls.db.__exit__(None,None,None)
  def setUp(self):
-  self.sql('delete from public.internal_admissions_goals;delete from public.student_target_universities;update public.internal_admissions_rule_catalog set active=true;')
+  self.sql('delete from public.internal_grade_scenarios;delete from public.internal_admissions_goals;delete from public.student_target_universities;update public.internal_admissions_rule_catalog set active=true;')
  def call(self,name,args='',owner=A,allowed=True):
   q=f"set test.uid={literal(owner)};set test.allowed={literal('true' if allowed else 'false')};set role authenticated;select public.{name}({args});"
   raw=self.sql(q);return json.loads(raw) if raw else None
@@ -52,7 +52,7 @@ class GoalSqlTest(unittest.TestCase):
  def fails(self,code,fn):
   with self.assertRaises(subprocess.CalledProcessError) as caught:fn()
   self.assertIn(code,caught.exception.stderr)
- def test_catalog(self):self.assertEqual(len(self.call('internal_admissions_catalog')),3)
+ def test_catalog(self):self.assertEqual(len(self.call('internal_admissions_catalog')),len(C))
  def test_save_reuses_existing_interest_and_preserves_fields(self):
   key=str(uuid4());self.sql(f"insert into public.student_target_universities(id,user_id,university_id,status,source,priority,intended_division) values('{key}','{A}','{C[0]['university_id']}','interested','onboarding',3,'기존관심');")
   g=self.save();self.assertEqual(g['target_university_id'],key)
@@ -140,7 +140,74 @@ class GoalSqlTest(unittest.TestCase):
   before=self.sql("select coalesce(jsonb_agg(to_jsonb(t))::text,'[]') from public.internal_grade_records t")
   g=self.save();self.remove(g);self.assertEqual(self.sql("select coalesce(jsonb_agg(to_jsonb(t))::text,'[]') from public.internal_grade_records t"),before)
 
+class ScenarioSqlTest(GoalSqlTest):
+ # Isolated subclass selects only its new scenario tests below, avoiding duplicate goal runs.
+ def payload(self):return dict(title='합성 목표',scenario=dict(next_semester=dict(context=dict(academic_year=2026,grade=2,semester=2),courses=[dict(subject_name='합성 국어',subject_group='국어',category='general',scheme='rank5',credits='3',rank_grade=2,achievement='A')])),csat=None)
+ def scenario_save(self,key=None,expected=0,request=None,payload=None,owner=A,catalog=0):
+  return self.call('internal_admissions_scenario_save',','.join((literal(key or str(uuid4())),str(expected),literal(request or str(uuid4())),literal(C[catalog]['id']),literal(json.dumps(payload if payload is not None else self.payload()))+'::jsonb')),owner)
+ def scenario_list(self,owner=A):return self.call('internal_admissions_scenario_list',literal(C[0]['id']),owner)
+ def scenario_remove(self,g,request=None,owner=A):return self.call('internal_admissions_scenario_remove',','.join((literal(g['id']),str(g['revision']),literal(request or str(uuid4())))),owner)
+ def test_scenario_restore_independent_call(self):
+  g=self.scenario_save();self.assertEqual(self.scenario_list(),[g]);self.assertEqual(g['payload'],self.payload())
+  self.assertEqual(self.sql('select assumptions::text from public.internal_grade_scenarios'),'{}')
+ def test_scenario_history_replay_and_cas(self):
+  key=str(uuid4());q=str(uuid4());g=self.scenario_save(key=key,request=q);p=self.payload();p['title']='수정 목표'
+  h=self.scenario_save(key=key,expected=1,payload=p);self.assertEqual(h['revision'],2)
+  self.assertEqual(self.scenario_save(key=key,request=q),g);self.assertEqual(self.scenario_list(),[h])
+  self.fails('REVISION_CONFLICT',lambda:self.scenario_save(key=key,expected=1))
+  self.fails('REQUEST_REUSED',lambda:self.scenario_save(key=key,request=q,payload=p))
+ def test_scenario_singleton_and_concurrent_retry(self):
+  key=str(uuid4());q=str(uuid4())
+  with ThreadPoolExecutor(max_workers=2) as pool:r=list(pool.map(lambda _:self.scenario_save(key=key,request=q),range(2)))
+  self.assertEqual(r[0],r[1]);self.fails('SCENARIO_ALREADY_EXISTS',lambda:self.scenario_save())
+ def test_scenario_owner_rls_direct_write(self):
+  g=self.scenario_save();self.assertEqual(self.scenario_list(B),[])
+  self.fails('REVISION_CONFLICT',lambda:self.scenario_save(key=g['id'],expected=1,owner=B))
+  self.fails('REVISION_CONFLICT',lambda:self.scenario_remove(g,owner=B))
+  self.assertEqual(self.sql(f"set test.uid='{B}';set role authenticated;select count(*) from public.internal_admissions_scenario_revisions"),'0')
+  self.fails('permission denied',lambda:self.sql(f"set test.uid='{A}';set role authenticated;update public.internal_grade_scenarios set revision=4"))
+ def test_scenario_null_account_lifecycle_denies_all_admission_rpcs(self):
+  goal=self.save();scenario=self.scenario_save()
+  original=self.sql("select pg_get_functiondef('public.account_service_allowed()'::regprocedure)")
+  try:
+   self.sql("create or replace function public.account_service_allowed() returns boolean language sql stable as $$select null::boolean$$")
+   for action in [lambda:self.call('internal_admissions_catalog'),lambda:self.call('internal_admissions_goal_list'),lambda:self.save(),lambda:self.remove(goal),lambda:self.scenario_list(),lambda:self.scenario_save(key=scenario['id'],expected=1),lambda:self.scenario_remove(scenario)]:
+    self.fails('AUTH_REQUIRED',action)
+  finally:self.sql(original)
+ def test_scenario_account_gate(self):
+  self.fails('AUTH_REQUIRED',lambda:self.call('internal_admissions_scenario_list',literal(C[0]['id']),allowed=False))
+  self.fails('AUTH_REQUIRED',lambda:self.scenario_list(owner=''))
+ def test_scenario_delete_erases_payload_blocks_replay(self):
+  key=str(uuid4());q=str(uuid4());g=self.scenario_save(key=key,request=q);d=str(uuid4())
+  self.scenario_remove(g,d);self.scenario_remove(g,d);self.assertEqual(self.scenario_list(),[])
+  self.assertEqual(self.sql('select count(*) from public.internal_admissions_scenario_revisions'),'0')
+  self.assertNotIn('합성',self.sql('select row_to_json(r) from public.internal_admissions_scenario_requests r'))
+  self.fails('RECORD_DELETED',lambda:self.scenario_save(key=key,request=q))
+  self.fails('RECORD_DELETED',lambda:self.scenario_save(key=key));self.scenario_save()
+ def test_scenario_goal_erase_cascade(self):
+  goal=self.save();self.scenario_save();self.remove(goal)
+  self.assertEqual(self.scenario_list(),[]);self.assertEqual(self.sql('select count(*) from public.internal_admissions_scenario_revisions'),'0')
+ def test_scenario_account_cleanup(self):
+  owner=str(uuid4());self.sql(f"insert into auth.users(id) values('{owner}')")
+  g=self.scenario_save(owner=owner);self.sql(f"delete from auth.users where id='{owner}'")
+  self.assertEqual(self.sql(f"select count(*) from public.internal_grade_scenarios where id='{g['id']}'"),'0')
+  self.assertEqual(self.sql(f"select count(*) from public.internal_admissions_scenario_requests where scenario_id='{g['id']}'"),'0')
+ def test_scenario_actual_unchanged_and_baseline_server_read(self):
+  before=self.sql("select coalesce(jsonb_agg(to_jsonb(t))::text,'[]') from public.internal_grade_records t")
+  g=self.scenario_save();expected=json.loads(self.sql("select coalesce(jsonb_agg(jsonb_build_object('id',id,'revision',revision) order by id),'[]') from public.internal_grade_records where not deleted and user_id='"+A+"'"))
+  self.assertEqual(g['baseline_revisions'],expected);self.scenario_remove(g)
+  self.assertEqual(before,self.sql("select coalesce(jsonb_agg(to_jsonb(t))::text,'[]') from public.internal_grade_records t"))
+ def test_scenario_rejects_raw_and_bad_fields(self):
+  p=self.payload();p['raw_ocr']='forbidden';self.fails('SCENARIO_PAYLOAD',lambda:self.scenario_save(payload=p))
+  p=self.payload();p['scenario']['next_semester']['courses'][0]['student_name']='forbidden';self.fails('SCENARIO_COURSE_FIELDS',lambda:self.scenario_save(payload=p))
+  p=self.payload();p['csat']={'source_kind':'official_confirmed','areas':{'math':1}};self.fails('CSAT_SCENARIO_ONLY',lambda:self.scenario_save(payload=p))
+  p=self.payload();p['scenario']['next_semester']['courses'][0]['scheme']='rank9';self.fails('RULE_PROFILE_MISMATCH',lambda:self.scenario_save(payload=p))
+  p=self.payload();p['scenario']['improve_course_ids']=[str(uuid4())];self.fails('SCENARIO_COURSE_NOT_FOUND',lambda:self.scenario_save(payload=p))
+ def test_scenario_catalog_revocation_and_missing_payload(self):
+  self.sql(f"update public.internal_admissions_rule_catalog set active=false where id='{C[0]['id']}'")
+  self.fails('CATALOG_NOT_FOUND',lambda:self.scenario_save())
+
 if __name__=='__main__':
- suite=unittest.defaultTestLoader.loadTestsFromTestCase(GoalSqlTest);result=unittest.TextTestRunner(verbosity=2).run(suite)
+ suite=unittest.defaultTestLoader.loadTestsFromTestCase(GoalSqlTest);suite.addTests(ScenarioSqlTest(n) for n in ScenarioSqlTest.__dict__ if n.startswith('test_scenario_'));result=unittest.TextTestRunner(verbosity=2).run(suite)
  (HERE/'test-result.json').write_text(json.dumps(dict(synthetic=True,production_changes=False,tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),passed=result.wasSuccessful()),indent=2)+'\n')
  raise SystemExit(0 if result.wasSuccessful() else 1)

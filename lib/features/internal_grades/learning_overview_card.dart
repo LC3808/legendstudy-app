@@ -7,6 +7,9 @@ import '../lab/mock_results_panel.dart';
 import '../study/domain/study_models.dart';
 import '../study/scoring/mock_result_history.dart';
 import '../study/study_providers.dart';
+import '../wrong_notes/wrong_note_host.dart';
+import '../wrong_notes/wrong_notes.dart';
+import 'learning_chart_data.dart';
 import '../study/trends/study_trends.dart';
 import 'internal_grades.dart';
 import 'learning_insight_summary.dart';
@@ -41,12 +44,14 @@ class LearningOverviewCard extends ConsumerStatefulWidget {
     this.gradeMetrics,
     this.loadGrades = true,
     this.compact = false,
-  });
+    this.previewData,
+  }) : assert(preview || previewData == null);
   final GradeRepository repository;
   final bool preview, loadGrades, compact;
   final List<Map<String, dynamic>>? gradeMetrics;
   final int? nowMs;
   final LearningOverviewSummary? summaryOverride;
+  final LearningInsightPreviewData? previewData;
   @override
   ConsumerState<LearningOverviewCard> createState() => _LearningOverviewState();
 }
@@ -60,10 +65,14 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
   int generation = 0;
   List<Map<String, dynamic>> metrics = [];
   List<MockResultRecord> mocks = [];
+  LearningReviewSummary? review;
   @override
   void initState() {
     super.initState();
-    nowMs = widget.nowMs ?? DateTime.now().millisecondsSinceEpoch;
+    nowMs =
+        widget.nowMs ??
+        (widget.preview ? widget.previewData?.asOfMs : null) ??
+        DateTime.now().millisecondsSinceEpoch;
     if (!widget.preview) {
       ref.listenManual(authStateProvider, (_, next) {
         if (expired || !mounted) return;
@@ -75,6 +84,7 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
             generation++;
             metrics = [];
             mocks = [];
+            review = null;
           });
         } else if (!next.isLoading && valid && loading) {
           load();
@@ -102,7 +112,9 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
   Future<void> load() async {
     final token = ++generation;
     List<Map<String, dynamic>> grades = [];
-    List<MockResultRecord> results = [];
+    List<MockResultRecord> results = widget.preview
+        ? (widget.previewData?.mockResults ?? [])
+        : [];
     var failed = false, complete = true;
     try {
       grades = widget.loadGrades
@@ -138,12 +150,45 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
         complete = false;
       }
     }
+    if (!mounted || token != generation || !valid) return;
+    LearningReviewSummary? latestReview =
+        widget.preview && widget.previewData != null
+        ? learningReviewSummary(widget.previewData!.reviewNotes, complete: true)
+        : null;
+    if (!widget.preview &&
+        !widget.compact &&
+        ref.read(wrongNoteEnabledProvider)) {
+      final notes = <WrongNote>[];
+      var allNotes = true;
+      try {
+        final source = ref.read(wrongNoteRepositoryProvider);
+        if (source == null || source.owner != widget.repository.owner) {
+          throw StateError('ACCOUNT_CHANGED');
+        }
+        WrongNote? after;
+        for (var page = 0; page < 5; page++) {
+          final rows = await source.list('all', after: after);
+          if (!mounted || token != generation || !valid) return;
+          notes.addAll(rows);
+          if (rows.length < 50) break;
+          if (page == 4) {
+            allNotes = false;
+            break;
+          }
+          after = rows.last;
+        }
+      } catch (_) {
+        allNotes = false;
+      }
+      latestReview = learningReviewSummary(notes, complete: allNotes);
+    }
     if (mounted && token == generation && valid) {
       setState(() {
         metrics = widget.loadGrades ? grades : (widget.gradeMetrics ?? []);
         mocks = results;
         academicError = failed;
         historyComplete = complete;
+        review = latestReview;
         loading = false;
       });
     }
@@ -157,9 +202,17 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
       generation++;
       metrics = [];
       mocks = [];
+      review = null;
       return;
     }
     if (!widget.loadGrades) metrics = widget.gradeMetrics ?? [];
+    if (widget.preview &&
+        oldWidget.previewData != widget.previewData &&
+        valid) {
+      nowMs = widget.nowMs ?? widget.previewData?.asOfMs ?? nowMs;
+      load();
+    }
+    if (oldWidget.compact != widget.compact && valid) load();
     if (widget.nowMs != null && widget.nowMs != oldWidget.nowMs && valid) {
       nowMs = widget.nowMs!;
       load();
@@ -183,12 +236,14 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
       nowMs,
     );
     final records = widget.preview
-        ? const AsyncData<List<StudyRecord>>([])
+        ? AsyncData<List<StudyRecord>>(widget.previewData?.studyRecords ?? [])
         : ref.watch(trendRemoteProvider(range));
     final local = widget.preview
         ? <StudyRecord>[]
         : ref.watch(learningLocalRecordsProvider);
-    final goal = widget.preview ? null : ref.watch(learningStudyGoalProvider);
+    final goal = widget.preview
+        ? widget.previewData?.goal
+        : ref.watch(learningStudyGoalProvider);
     return records.when(
       skipLoadingOnReload: false,
       skipLoadingOnRefresh: false,
@@ -215,6 +270,10 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
           summary: summary,
           records: [...rows, ...local],
           compact: widget.compact,
+          mockResults: mocks,
+          mockHistoryComplete: historyComplete,
+          reviewSummary: review,
+          onReview: () => _go('/wrong-notes'),
           loading: loading && widget.summaryOverride == null,
           academicError: academicError,
           onStart: () => _go('/study'),

@@ -1,4 +1,4 @@
-"""Three narrowly bound 2028 plan scopes. Arithmetic is executed only by Rule v2.
+"""Narrowly bound 2028 plan scopes. Arithmetic is executed only by Rule v2.
 
 Source pages/hashes live in track_a_catalog.json. Display rounding is explicitly
 NOT an official final-score rule. Undisclosed selection/deduction rules stay unknown.
@@ -121,6 +121,20 @@ def build_rule(c):
         # Inquiry is best ONE of social/science, not two separately selected areas.
         inquiry=b.n('min',areas['social'],areas['science'])
         csat=b.minimum([areas['korean'],areas['math'],areas['english'],inquiry],2,7)
+    elif c['key'].startswith('konkuk-glocal'):
+        group=b.n('filter',rows,field='group_code',**{'in':['국어','영어','수학','사회','한국사','역사','도덕']})
+        eligible=b.n('filter',group,field='category',**{'in':['common','general','general_elective','career','career_elective']})
+        rank=b.lookup('rank_grade',{1:5,2:4,3:3,4:'1.5',5:0})
+        ach=b.lookup('achievement',{'A':5,'B':'4.5','C':4,'D':'2.5','E':0})
+        points=b.n('add',rank,ach,scope='row')
+        scored=b.n('map_rows',eligible,points,output_field='calc_score')
+        mean=b.n('weighted_mean',scored,value_field='calc_score',weight_field='weight',missing='unknown')
+        base=b.n('add',b.n('multiply',mean,b.const(70)),b.const(300))
+        credits=b.n('sum',eligible,field='weight',missing='unknown')
+        factor=b.n('subtract',b.const('0.96'),b.n('multiply',b.n('subtract',b.const(70),credits),b.const('0.002')))
+        component=b.n('if',b.cmp(credits,'le',b.const(70)),b.n('multiply',base,factor),base)
+        components={'curricular':b.n('round',component,scale=4,mode='half_up',stage='display_only_not_official_final_rounding')}
+        csat=b.const(True) # Selected management scope has no CSAT minimum; not a claim about the applicant.
     else:
         components={'curricular':b.unknown('CONVERSION_TABLE_NOT_PUBLISHED')}
         science=b.n('if',b.cmp(areas['science'],'le',b.const(2)),b.const(1),areas['science'])

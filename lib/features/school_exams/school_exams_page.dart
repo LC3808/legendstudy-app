@@ -93,7 +93,9 @@ class SchoolExamsPage extends ConsumerStatefulWidget {
     this.uploadsOnly = false,
     this.initialSchool,
     this.downloadService,
+    this.generationPage,
   });
+  final Widget? generationPage;
   final School? initialSchool;
   final SchoolExamDownloadService? downloadService;
   final SchoolExamRepository? repository;
@@ -400,6 +402,17 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
               ),
             ),
           const SizedBox(height: LabSpace.section),
+          if (!widget.uploadsOnly && widget.generationPage != null) ...[
+            OutlinedButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => widget.generationPage!),
+              ),
+              icon: const Icon(Icons.auto_awesome_outlined),
+              label: const Text('응용 문제 만들기'),
+            ),
+            const SizedBox(height: LabSpace.button),
+          ],
           OutlinedButton.icon(
             onPressed: repo?.owner == null
                 ? null

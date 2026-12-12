@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/theme/app_theme.dart';
+import 'internal_lab_preview_data.dart';
 import 'features/school/domain/school.dart';
 import 'features/school/school_providers.dart';
 import 'features/internal_grades/grade_pages.dart';
@@ -14,12 +15,20 @@ import 'features/internal_grades/internal_grades.dart';
 import 'features/internal_grades/review_grade_repository.dart';
 import 'features/school_exams/school_exams_page.dart';
 import 'features/school_exams/school_exams.dart';
+import 'features/school_exams/school_generation_page.dart';
+import 'features/school_exams/school_generation_repository.dart';
 
 void main() {
   const server = String.fromEnvironment('INTERNAL_LAB_REVIEW_SERVER');
   final GradeRepository repository = server.isEmpty
       ? MemoryGradeRepository('synthetic-preview-owner')
       : ReviewGradeRepository(server);
+  final insightPreview = internalLabInsightPreviewData();
+  final generation = server.isEmpty
+      ? null
+      : SchoolGenerationPage(
+          repository: ReviewSchoolGenerationRepository(server),
+        );
   runApp(
     ProviderScope(
       overrides: [schoolRepositoryProvider.overrideWithValue(PreviewSchools())],
@@ -41,6 +50,7 @@ void main() {
               compact: true,
               repository: repository,
               preview: true,
+              previewData: insightPreview,
             ),
             targetPage: server.isEmpty
                 ? null
@@ -49,14 +59,17 @@ void main() {
                     grades: repository,
                     schoolExams: SchoolExamsPage(
                       repository: SyntheticSchoolExamRepository(),
+                      generationPage: generation,
                     ),
                   ),
             studyInsights: LearningInsightsPage(
               repository: repository,
               preview: true,
+              previewData: insightPreview,
             ),
             schoolExams: SchoolExamsPage(
               repository: SyntheticSchoolExamRepository(),
+              generationPage: generation,
             ),
           ),
         ),

@@ -87,7 +87,7 @@ def adapt(rows,c):
         # Selected domestic senior route stops at grade 3 semester 1.
         if context.get('academic_year',9999)>2027 or context.get('grade')==3 and context.get('semester')==2:
             excluded.append(r['id']);continue
-        if c['key'].startswith('yonsei-mirae') and v.get('scheme') in {'achievement','pass','ungraded'}:
+        if c['key'].startswith(('yonsei-mirae','konkuk-glocal')) and v.get('scheme') in {'achievement','pass','ungraded'}:
             excluded.append(r['id']);continue
         weight=v.get('credits') if v.get('credits') is not None else v.get('units')
         out=dict(course_key=r['id'],scheme_revision_id=c['scheme_revision_id'],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uuid/uuid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/supabase/supabase_providers.dart';
@@ -14,6 +15,7 @@ import 'admission_pages.dart'
         admissionHeading,
         admissionDetails;
 import 'admission_repository.dart';
+import 'admission_charts.dart';
 
 /// A hypothesis editor. The only write-capable repository exposed here is the
 /// admissions repository; actual academic records are read only.
@@ -37,6 +39,7 @@ class _CoursePlan {
       credits = TextEditingController();
   final TextEditingController name, credits;
   final a = TextEditingController(), b = TextEditingController();
+  final extraDistribution = <String, dynamic>{};
   String group = '국어', category = 'general', achievement = 'A';
   int rank = 2;
   Map<String, dynamic> json(int scale) => {
@@ -47,8 +50,11 @@ class _CoursePlan {
     'credits': credits.text.trim(),
     'rank_grade': rank,
     'achievement': achievement,
-    if (a.text.trim().isNotEmpty || b.text.trim().isNotEmpty)
+    if (extraDistribution.isNotEmpty ||
+        a.text.trim().isNotEmpty ||
+        b.text.trim().isNotEmpty)
       'achievement_distribution': {
+        ...extraDistribution,
         if (a.text.trim().isNotEmpty) 'A': a.text.trim(),
         if (b.text.trim().isNotEmpty) 'B': b.text.trim(),
       },
@@ -64,6 +70,13 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
   final form = GlobalKey<FormState>();
   final scroll = ScrollController();
   final year = TextEditingController();
+  final title = TextEditingController(text: '다음 학기 목표');
+  AdmissionScenario? saved;
+  Map<String, dynamic>? pendingSave, pendingDelete;
+  bool baselineChanged = false;
+  List<String> preservedImprovements = [];
+  bool get editingLocked =>
+      busy || pendingSave != null || pendingDelete != null;
   final plans = <_CoursePlan>[];
   final csatGrades = <String, int?>{
     'korean': null,
@@ -115,6 +128,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
     final token = ++generation;
     try {
       final records = await widget.grades.list();
+      final stored = await widget.repository.scenarios(widget.catalog.id);
       if (!active || token != generation) return;
       records.sort((a, b) => term(b).compareTo(term(a)));
       if (records.isNotEmpty) {
@@ -136,12 +150,219 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
         year.text = '';
         grade = 1;
       }
-      plans.add(_CoursePlan());
+      if (stored.isNotEmpty) {
+        saved = stored.single;
+        restore(saved!.payload);
+        final current = {for (final row in records) row.id: row.revision};
+        baselineChanged =
+            current.length != saved!.baselineRevisions.length ||
+            saved!.baselineRevisions.any(
+              (r) => current[r['id']] != r['revision'],
+            );
+      }
+      if (plans.isEmpty) plans.add(_CoursePlan());
     } catch (e) {
       if (active) error = admissionError(e);
     } finally {
       if (active && token == generation) setState(() => loading = false);
     }
+  }
+
+  void restore(Map<String, dynamic> payload) {
+    title.text = payload['title'] as String;
+    final scenario = payload['scenario'] as Map?;
+    preservedImprovements = List<String>.from(
+      scenario?['improve_course_ids'] as List? ?? [],
+    );
+    final future = scenario?['next_semester'] as Map?;
+    futureEnabled = future != null;
+    if (future != null) {
+      final ctx = future['context'] as Map;
+      year.text = '${ctx['academic_year']}';
+      grade = (ctx['grade'] as num).toInt();
+      semester = (ctx['semester'] as num).toInt();
+      for (final row in future['courses'] as List) {
+        final p = _CoursePlan();
+        p.name.text = row['subject_name'] as String;
+        p.credits.text = '${row['credits']}';
+        p.group = row['subject_group'] as String;
+        p.category = row['category'] as String;
+        p.rank = (row['rank_grade'] as num).toInt();
+        p.achievement = row['achievement'] as String;
+        final distribution = row['achievement_distribution'] as Map? ?? {};
+        for (final key in ['C', 'D', 'E']) {
+          if (distribution.containsKey(key)) {
+            p.extraDistribution[key] = distribution[key];
+          }
+        }
+        p.a.text = '${distribution['A'] ?? ''}';
+        p.b.text = '${distribution['B'] ?? ''}';
+        plans.add(p);
+      }
+    }
+    final csat = payload['csat'] as Map?;
+    csatEnabled = csat != null;
+    for (final key in csatGrades.keys) {
+      csatGrades[key] = ((csat?['areas'] as Map?)?[key] as num?)?.toInt();
+    }
+  }
+
+  Map<String, dynamic> payload() => {
+    'title': title.text.trim(),
+    'scenario': futureEnabled || preservedImprovements.isNotEmpty
+        ? {
+            if (preservedImprovements.isNotEmpty)
+              'improve_course_ids': preservedImprovements,
+            if (futureEnabled)
+              'next_semester': {
+                'context': {
+                  'academic_year': int.parse(year.text),
+                  'grade': grade,
+                  'semester': semester,
+                },
+                'courses': plans
+                    .map((p) => p.json(widget.catalog.rankScale))
+                    .toList(),
+              },
+          }
+        : null,
+    'csat': csatEnabled
+        ? {
+            'source_kind': 'scenario',
+            'areas': {
+              for (final e in csatGrades.entries)
+                if (e.value != null) e.key: e.value,
+            },
+          }
+        : null,
+  };
+
+  bool valid() {
+    if (!form.currentState!.validate()) return false;
+    if (!futureEnabled && !csatEnabled && preservedImprovements.isEmpty) {
+      setState(() => error = '목표 성적 또는 수능 목표를 입력해 주세요.');
+      return false;
+    }
+    if (csatEnabled && csatGrades.values.every((v) => v == null)) {
+      setState(() => error = '수능 목표 등급을 한 영역 이상 입력해 주세요.');
+      return false;
+    }
+    return true;
+  }
+
+  Future<void> saveTarget() async {
+    if (!active || busy || pendingDelete != null) return;
+    if (pendingSave == null) {
+      if (!valid()) return;
+      pendingSave = admissionSnapshot({
+        'id': saved?.id ?? const Uuid().v4(),
+        'expected': saved?.revision ?? 0,
+        'request': const Uuid().v4(),
+        'payload': payload(),
+      });
+    }
+    final command = pendingSave!;
+    final token = ++generation;
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      final next = await widget.repository.saveScenario(
+        id: command['id'] as String,
+        expectedRevision: command['expected'] as int,
+        requestId: command['request'] as String,
+        catalogId: widget.catalog.id,
+        payload: Map<String, dynamic>.from(command['payload'] as Map),
+      );
+      if (!active || token != generation) return;
+      setState(() {
+        saved = next;
+        pendingSave = null;
+        baselineChanged = false;
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('목표를 저장했어요.')));
+      }
+    } catch (e) {
+      if (active && token == generation) {
+        setState(() => error = admissionError(e));
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> deleteTarget() async {
+    if (!active || busy || saved == null || pendingSave != null) return;
+    if (pendingDelete == null) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('저장한 목표를 삭제할까요?'),
+          content: const Text('목표와 수정 이력이 삭제돼요. 실제 성적은 유지돼요.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('취소'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('삭제'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !active) return;
+      pendingDelete = {
+        'id': saved!.id,
+        'expected': saved!.revision,
+        'request': const Uuid().v4(),
+      };
+    }
+    final command = pendingDelete!;
+    final token = ++generation;
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await widget.repository.removeScenario(
+        id: command['id'] as String,
+        expectedRevision: command['expected'] as int,
+        requestId: command['request'] as String,
+      );
+      if (!active || token != generation) return;
+      setState(() {
+        saved = null;
+        pendingDelete = null;
+        baselineChanged = false;
+      });
+    } catch (e) {
+      if (active && token == generation) {
+        setState(() => error = admissionError(e));
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> reloadTarget() async {
+    if (!active || busy) return;
+    setState(() {
+      pendingSave = null;
+      pendingDelete = null;
+      saved = null;
+      result = null;
+      error = null;
+      loading = true;
+      for (final p in plans) {
+        p.dispose();
+      }
+      plans.clear();
+    });
+    await load();
   }
 
   int term(GradeCourse c) =>
@@ -153,11 +374,8 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
     generation++;
   });
   Future<void> calculate() async {
-    if (!active || busy || !form.currentState!.validate()) return;
-    if (!futureEnabled && !csatEnabled) {
-      setState(() => error = '목표 성적 또는 수능 목표를 입력해 주세요.');
-      return;
-    }
+    if (!active || editingLocked || !valid()) return;
+    final input = payload();
     final token = ++generation;
     setState(() {
       busy = true;
@@ -167,29 +385,8 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
     try {
       final next = await widget.repository.analyze(
         widget.catalog.id,
-        scenario: futureEnabled
-            ? {
-                'next_semester': {
-                  'context': {
-                    'academic_year': int.parse(year.text),
-                    'grade': grade,
-                    'semester': semester,
-                  },
-                  'courses': plans
-                      .map((p) => p.json(widget.catalog.rankScale))
-                      .toList(),
-                },
-              }
-            : null,
-        csat: csatEnabled
-            ? {
-                'source_kind': 'scenario',
-                'areas': {
-                  for (final e in csatGrades.entries)
-                    if (e.value != null) e.key: e.value,
-                },
-              }
-            : null,
+        scenario: input['scenario'] as Map<String, dynamic>?,
+        csat: input['csat'] as Map<String, dynamic>?,
       );
       if (active && token == generation) {
         setState(() => result = next);
@@ -216,6 +413,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
   void dispose() {
     scroll.dispose();
     year.dispose();
+    title.dispose();
     for (final p in plans) {
       p.dispose();
     }
@@ -235,7 +433,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
     items: [
       for (final v in values) DropdownMenuItem(value: v, child: Text(title(v))),
     ],
-    onChanged: busy
+    onChanged: editingLocked
         ? null
         : (v) {
             if (v != null) {
@@ -264,7 +462,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
 
   String? positive(String? v) {
     final n = num.tryParse(v ?? '');
-    return n == null || !n.isFinite || n <= 0 || n > 20
+    return n == null || !n.isFinite || n <= 0 || n > 30
         ? '0보다 큰 학점을 입력해 주세요.'
         : null;
   }
@@ -287,7 +485,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
             if (plans.length > 1)
               IconButton(
                 tooltip: '목표 과목 삭제',
-                onPressed: busy
+                onPressed: editingLocked
                     ? null
                     : () {
                         setState(() {
@@ -304,7 +502,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
         const SizedBox(height: LabSpace.field),
         TextFormField(
           controller: p.name,
-          enabled: !busy,
+          enabled: !editingLocked,
           decoration: const InputDecoration(
             labelText: '과목명',
             hintText: '예: 수학',
@@ -325,7 +523,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
           ),
           TextFormField(
             controller: p.credits,
-            enabled: !busy,
+            enabled: !editingLocked,
             decoration: const InputDecoration(labelText: '학점'),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: TextInputAction.done,
@@ -346,7 +544,25 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
             choice(
               '교과',
               p.group,
-              ['국어', '수학', '영어', '사회', '과학', '한국사', '기타'],
+              [
+                '국어',
+                '수학',
+                '영어',
+                '사회',
+                '과학',
+                '한국사',
+                '기타',
+                if (![
+                  '국어',
+                  '수학',
+                  '영어',
+                  '사회',
+                  '과학',
+                  '한국사',
+                  '기타',
+                ].contains(p.group))
+                  p.group,
+              ],
               (v) => v,
               (v) => p.group = v,
             ),
@@ -361,15 +577,26 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                 'convergence',
                 'physical_education',
                 'arts',
+                if (![
+                  'common',
+                  'general',
+                  'career',
+                  'convergence',
+                  'physical_education',
+                  'arts',
+                ].contains(p.category))
+                  p.category,
               ],
-              (v) => {
-                'common': '공통',
-                'general': '일반선택',
-                'career': '진로선택',
-                'convergence': '융합선택',
-                'physical_education': '체육',
-                'arts': '예술',
-              }[v]!,
+              (v) =>
+                  {
+                    'common': '공통',
+                    'general': '일반선택',
+                    'career': '진로선택',
+                    'convergence': '융합선택',
+                    'physical_education': '체육',
+                    'arts': '예술',
+                  }[v] ??
+                  v,
               (v) => p.category = v,
             ),
             const SizedBox(height: LabSpace.field),
@@ -390,7 +617,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                 const SizedBox(height: LabSpace.field),
                 TextFormField(
                   controller: p.a,
-                  enabled: !busy,
+                  enabled: !editingLocked,
                   decoration: const InputDecoration(labelText: 'A 비율 (%)'),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -402,7 +629,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                 const SizedBox(height: LabSpace.field),
                 TextFormField(
                   controller: p.b,
-                  enabled: !busy,
+                  enabled: !editingLocked,
                   decoration: const InputDecoration(labelText: 'B 비율 (%)'),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -487,7 +714,17 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                     admissionHeading(widget.catalog),
                     const SizedBox(height: LabSpace.section),
                     if (result != null) ...[
-                      if (futureEnabled) resultCard(actual, forecast),
+                      if (futureEnabled ||
+                          preservedImprovements.isNotEmpty) ...[
+                        resultCard(actual, forecast),
+                        const SizedBox(height: LabSpace.gap),
+                        admissionCard(
+                          AdmissionComparisonChart(
+                            actual: result!.actual,
+                            target: result!.scenario ?? {},
+                          ),
+                        ),
+                      ],
                       if (csatEnabled) ...[
                         if (futureEnabled) const SizedBox(height: LabSpace.gap),
                         admissionCard(
@@ -499,6 +736,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                               Text(switch (csat['status']) {
                                 'met' => '목표 등급은 기준을 충족해요',
                                 'not_met' => '목표 등급을 조정해 보세요',
+                                'not_required' => '이 모집단위는 수능 최저를 적용하지 않아요',
                                 _ => '확인할 정보가 더 필요해요',
                               }, style: LabText.section),
                               const SizedBox(height: LabSpace.gap),
@@ -512,13 +750,56 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                       ],
                       const SizedBox(height: LabSpace.section),
                     ],
+                    if (saved != null) ...[
+                      Text(
+                        '저장한 목표 · 수정 ${saved!.revision}',
+                        style: LabText.card,
+                      ),
+                      const SizedBox(height: LabSpace.caption),
+                      const Text(
+                        '계산할 때는 현재 실제 성적을 함께 반영해요.',
+                        style: AppTokens.secondary,
+                      ),
+                      if (baselineChanged)
+                        const Text(
+                          '저장 후 실제 성적이 달라졌어요. 다시 계산해 주세요.',
+                          style: AppTokens.secondary,
+                        ),
+                      const SizedBox(height: LabSpace.section),
+                    ],
+                    TextFormField(
+                      controller: title,
+                      enabled: !editingLocked,
+                      decoration: const InputDecoration(labelText: '목표 이름'),
+                      maxLength: 60,
+                      onChanged: (_) => changed(),
+                      validator: (v) => v == null || v.trim().isEmpty
+                          ? '목표 이름을 입력해 주세요.'
+                          : null,
+                    ),
+                    const SizedBox(height: LabSpace.section),
                     Text('다음 학기 목표를 정해 보세요', style: LabText.section),
                     const SizedBox(height: LabSpace.caption),
                     const Text(
-                      '실제 성적은 유지돼요. 입력한 가정은 이 화면에서만 사용해요.',
+                      '실제 성적은 유지돼요. 저장한 목표는 다음에도 불러올 수 있어요.',
                       style: AppTokens.secondary,
                     ),
                     const SizedBox(height: LabSpace.gap),
+                    if (preservedImprovements.isNotEmpty) ...[
+                      Text(
+                        '기존 과목 ${preservedImprovements.length}개의 한 등급 개선 가정을 함께 불러왔어요.',
+                        style: AppTokens.secondary,
+                      ),
+                      TextButton(
+                        onPressed: editingLocked
+                            ? null
+                            : () {
+                                preservedImprovements = [];
+                                changed();
+                              },
+                        child: const Text('기존 과목 개선 가정 빼기'),
+                      ),
+                    ],
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text(
@@ -526,7 +807,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                         style: AppTokens.cardTitle,
                       ),
                       value: futureEnabled,
-                      onChanged: busy
+                      onChanged: editingLocked
                           ? null
                           : (v) {
                               futureEnabled = v;
@@ -537,7 +818,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                       const SizedBox(height: LabSpace.field),
                       TextFormField(
                         controller: year,
-                        enabled: !busy,
+                        enabled: !editingLocked,
                         decoration: const InputDecoration(labelText: '다음 학년도'),
                         keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.next,
@@ -571,7 +852,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                           child: planCard(index, p),
                         ),
                       OutlinedButton.icon(
-                        onPressed: busy || plans.length >= 30
+                        onPressed: editingLocked || plans.length >= 30
                             ? null
                             : () {
                                 plans.add(_CoursePlan());
@@ -587,7 +868,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                       title: const Text('수능 목표 입력', style: AppTokens.cardTitle),
                       subtitle: const Text('목표 등급으로 기준을 확인해요.'),
                       value: csatEnabled,
-                      onChanged: busy
+                      onChanged: editingLocked
                           ? null
                           : (v) {
                               csatEnabled = v;
@@ -622,7 +903,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                               for (var i = 1; i <= 9; i++)
                                 DropdownMenuItem(value: i, child: Text('$i등급')),
                             ],
-                            onChanged: busy
+                            onChanged: editingLocked
                                 ? null
                                 : (v) {
                                     csatGrades[e.key] = v;
@@ -641,7 +922,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                         ),
                       ),
                     FilledButton(
-                      onPressed: busy
+                      onPressed: editingLocked
                           ? null
                           : () {
                               FocusManager.instance.primaryFocus?.unfocus();
@@ -649,6 +930,43 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                             },
                       child: Text(busy ? '계산하고 있어요' : '시뮬레이션 실행'),
                     ),
+                    const SizedBox(height: LabSpace.button),
+                    OutlinedButton(
+                      onPressed: busy || pendingDelete != null
+                          ? null
+                          : saveTarget,
+                      child: Text(
+                        pendingSave == null ? '목표 저장' : '같은 요청으로 저장 재시도',
+                      ),
+                    ),
+                    if (saved != null) ...[
+                      const SizedBox(height: LabSpace.button),
+                      TextButton(
+                        onPressed: busy || pendingSave != null
+                            ? null
+                            : deleteTarget,
+                        child: Text(
+                          pendingDelete == null ? '저장한 목표 삭제' : '삭제 재시도',
+                        ),
+                      ),
+                    ],
+                    if (error != null &&
+                        pendingSave == null &&
+                        pendingDelete == null)
+                      TextButton(
+                        onPressed: busy ? null : reloadTarget,
+                        child: const Text('서버에서 다시 불러오기'),
+                      ),
+                    if (pendingSave != null || pendingDelete != null) ...[
+                      const Text(
+                        '응답을 확인하지 못했어요. 같은 요청으로 재시도하거나 서버에 저장된 목표를 다시 불러오세요.',
+                        style: AppTokens.secondary,
+                      ),
+                      TextButton(
+                        onPressed: busy ? null : reloadTarget,
+                        child: const Text('서버에서 다시 불러오기'),
+                      ),
+                    ],
                     const SizedBox(height: LabSpace.gap),
                   ],
                 ),

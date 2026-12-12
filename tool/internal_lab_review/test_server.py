@@ -48,6 +48,50 @@ class ReviewServerTest(unittest.TestCase):
         self.assertEqual(self.call('internal_admissions_goal_remove',dict(p_id=goal['p_id'],p_expected=1,p_request=str(uuid.uuid4()))),(200,None))
         self.call('internal_grade_remove',dict(p_id=course['p_id'],p_expected=1,p_request=str(uuid.uuid4())))
 
+    def test_scenario_persists_across_http_clients_without_grade_writes(self):
+        catalog=self.call('internal_admissions_catalog')[1][0]
+        goal=dict(p_id=str(uuid.uuid4()),p_expected=0,p_request=str(uuid.uuid4()),p_catalog_id=catalog['id'])
+        self.assertEqual(self.call('internal_admissions_goal_save',goal)[0],200)
+        before=self.call('internal_grade_list')
+        request=dict(p_id=str(uuid.uuid4()),p_expected=0,p_request=str(uuid.uuid4()),p_catalog_id=catalog['id'],
+                     p_payload=dict(title='합성 목표',scenario=None,csat=dict(source_kind='scenario',areas=dict(korean=2,math=2,english=2,history=2))))
+        status,saved=self.call('internal_admissions_scenario_save',request)
+        self.assertEqual(status,200,saved)
+        self.assertEqual(saved['revision'],1)
+        self.assertEqual(self.call('internal_admissions_scenario_save',request),(200,saved))
+        self.assertEqual(self.call('internal_admissions_scenario_list',dict(p_catalog_id=catalog['id'])),(200,[saved]))
+        self.assertEqual(self.call('internal_admissions_scenario_save',dict(request,p_request=str(uuid.uuid4())))[0],409)
+        corrected=dict(request,p_expected=1,p_request=str(uuid.uuid4()),p_payload=dict(request['p_payload'],title='수정된 합성 목표'))
+        status,changed=self.call('internal_admissions_scenario_save',corrected)
+        self.assertEqual(status,200,changed);self.assertEqual(changed['revision'],2)
+        self.assertEqual(before,self.call('internal_grade_list'))
+        self.assertEqual(self.call('internal_admissions_scenario_remove',dict(p_id=request['p_id'],p_expected=2,p_request=str(uuid.uuid4()))),(200,None))
+        self.assertEqual(self.call('internal_admissions_scenario_list',dict(p_catalog_id=catalog['id'])),(200,[]))
+        self.call('internal_admissions_goal_remove',dict(p_id=goal['p_id'],p_expected=1,p_request=str(uuid.uuid4())))
+
+    def test_generation_http_two_documents_and_idempotent_job(self):
+        import base64
+        import hashlib
+        def call(path, params):
+            request=urllib.request.Request(f'http://127.0.0.1:{self.server.server_port}/school-generation/{path}',
+                data=json.dumps(params).encode(),headers={'Content-Type':'application/json','X-Lab-Review':TOKEN})
+            with urllib.request.urlopen(request,timeout=10) as response:return json.load(response)
+        catalog=call('catalog',{})
+        source=catalog['sources'][0]
+        payload=dict(request_id=str(uuid.uuid4()),sources=[dict(id=source['id'],revision=source['revision'],
+            content_revision=source['content_revision'],rights_revision=source['rights']['revision'],sha256=source['sha256'])],
+            scope='linear_equation',difficulty='standard',count=3)
+        queued=call('jobs',payload)
+        self.assertEqual(call('jobs',payload),queued)
+        self.assertEqual(call('jobs/'+queued['id']+'/run',{})['state'],'completed')
+        result=call('jobs/'+queued['id']+'/result',{})
+        self.assertEqual(len(result['documents']),2)
+        self.assertEqual(len({d['role'] for d in result['documents']}),2)
+        for document in result['documents']:
+            data=base64.b64decode(document['data_base64'])
+            self.assertTrue(data.startswith(b'%PDF-'))
+            self.assertEqual(hashlib.sha256(data).hexdigest(),document['sha256'])
+
     def test_full_rpc_flow(self):
         context=dict(entry_year=2025,academic_year=2026,grade=2,semester=1,school_office='SYNTHETIC',school_code='SYNTHETIC-01',curriculum='2022')
         values=dict(subject_name='합성 수학',subject_group='수학',scheme='rank5',credits=3,rank_grade=2)

@@ -99,6 +99,44 @@
       },
       "rule_revision": "track-a-20261212-v1",
       "scheme_revision_id": "167a9135-61e1-5a9f-a9be-268c92e7bf95"
+    },
+    {
+      "id": "eeb09f94-d719-5987-a1ca-9151067464ab",
+      "key": "konkuk-glocal-2028-business",
+      "university_id": "77fe30b2-f693-4612-a6d3-50e8be5c8f6c",
+      "university_name": "건국대학교",
+      "campus": "GLOCAL",
+      "unit": "경영학과",
+      "track": "학생부교과 교과우수",
+      "admission_year": 2028,
+      "curriculum": "2022",
+      "rank_scale": 5,
+      "availability": "partial_component",
+      "primary_component_id": "curricular",
+      "component_max": "1000",
+      "component_notice": "출결 가산점 반영 전 교과 점수예요. 전형 총점은 제공하지 않아요.",
+      "csat_policy": "not_required",
+      "source": {
+        "url": "https://enter.kku.ac.kr/upload_data/mojib/20260429144549_68.pdf",
+        "title": "2028학년도 건국대학교 GLOCAL캠퍼스 대학입학전형 시행계획",
+        "published_on": "2026-04",
+        "revision": "202604-plan-rechecked-20261212",
+        "sha256": "b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5",
+        "asset_id": "ec7e5480-f9db-52c4-b06a-1602720514aa",
+        "stage": "plan",
+        "checked_on": "2026-12-12",
+        "pdf_pages": [
+          2,
+          4,
+          5,
+          40,
+          41
+        ],
+        "final_guideline": false,
+        "archived_relative": "konkuk-glocal-2028/b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5.pdf"
+      },
+      "rule_revision": "track-a-20261212-v2",
+      "scheme_revision_id": "167a9135-61e1-5a9f-a9be-268c92e7bf95"
     }
   ]
 }

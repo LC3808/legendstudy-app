@@ -13,12 +13,17 @@ import '../profile/presentation/aspirations_page.dart';
 import '../school_exams/school_exams_page.dart';
 import '../universities/application/university_providers.dart';
 import 'admission_repository.dart';
+import 'admission_charts.dart';
 import 'admission_scenario_page.dart';
 
 String admissionError(Object error) {
   final value = error.toString();
   if (value.contains('ACCOUNT_CHANGED') || value.contains('AUTH_REQUIRED')) {
     return '계정이 변경됐어요. 다시 진입해 주세요.';
+  }
+  if (value.contains('CATALOG_NOT_FOUND') ||
+      value.contains('CATALOG_REVISION_MISMATCH')) {
+    return '공식 기준이 변경되었거나 확인이 필요해요. 목표 전형을 다시 선택해 주세요.';
   }
   if (value.contains('REVISION_CONFLICT')) {
     return '다른 화면에서 목표가 바뀌었어요. 새로고침해 주세요.';
@@ -105,6 +110,13 @@ Future<void> admissionDetails(BuildContext context, AdmissionCatalog catalog) =>
               '교과 환산점수는 현재 확인된 교과 반영 항목의 점수예요. 전형 총점이나 합격 가능성을 뜻하지 않아요.',
               style: AppTokens.body,
             ),
+            if (catalog.data['component_notice'] != null) ...[
+              const SizedBox(height: AppTokens.space16),
+              Text(
+                catalog.data['component_notice'].toString(),
+                style: AppTokens.secondary,
+              ),
+            ],
             const SizedBox(height: AppTokens.space16),
             Text(
               catalog.source['title']?.toString() ?? '공식 전형 자료',
@@ -288,7 +300,9 @@ class _AdmissionGoalsState extends ConsumerState<AdmissionGoalsPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('이 전형 목표를 지울까요?'),
-        content: const Text('관심 대학과 실제 성적은 유지돼요.'),
+        content: const Text(
+          '이 전형에 저장한 성적 목표와 수정 이력도 삭제돼요. 관심 대학과 실제 성적은 유지돼요.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -720,6 +734,12 @@ class _AdmissionAnalysisState extends ConsumerState<AdmissionAnalysisPage> {
 
   Widget improvementRow(Map<String, dynamic> item, int index) {
     final delta = item['delta'];
+    final known = result!.improvements
+        .where((r) => r['component_id'] == item['component_id'])
+        .map((r) => double.tryParse('${r['delta']}'))
+        .whereType<double>()
+        .where((n) => n.isFinite && n > 0);
+    final maximum = known.fold<double>(0, (a, b) => a > b ? a : b);
     final name = Text(
       item['subject_name']?.toString() ?? '과목 확인',
       style: AppTokens.cardTitle,
@@ -762,6 +782,10 @@ class _AdmissionAnalysisState extends ConsumerState<AdmissionAnalysisPage> {
                   style: AppTokens.secondary,
                 ),
                 if (large) ...[const SizedBox(height: AppTokens.space8), value],
+                AdmissionImprovementBar(
+                  value: double.tryParse('$delta'),
+                  maximum: maximum,
+                ),
               ],
             ),
           ),

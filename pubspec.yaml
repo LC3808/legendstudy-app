@@ -23,6 +23,7 @@ dependencies:
   crypto: ^3.0.7
   image_picker: ^1.2.3
   file_selector: 1.1.0
+  share_plus: 10.1.4 # Native/Web PDF share; compatible cached version.
   pdfrx: ^2.6.5
   # In-app purchase (Apple IAP + Google Play Billing) for 논술 Credit. The app
   # never grants Credit — purchases are verified and granted server-side.

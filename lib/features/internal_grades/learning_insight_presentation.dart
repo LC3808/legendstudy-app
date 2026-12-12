@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../study/domain/study_models.dart';
+import '../study/scoring/mock_result_history.dart';
+import 'learning_chart_data.dart';
+import 'learning_history_charts.dart';
 import '../study/trends/study_trends.dart';
 import 'lab_presentation.dart';
 import 'learning_insight_summary.dart';
@@ -18,12 +21,20 @@ class LearningInsightPresentation extends StatelessWidget {
     this.loading = false,
     this.academicError = false,
     this.onRefresh,
+    this.mockResults = const [],
+    this.mockHistoryComplete = true,
+    this.reviewSummary,
+    this.onReview,
   });
   final LearningOverviewSummary summary;
   final List<StudyRecord> records;
   final VoidCallback onStart;
   final VoidCallback? onRefresh;
   final bool compact, loading, academicError;
+  final List<MockResultRecord> mockResults;
+  final bool mockHistoryComplete;
+  final LearningReviewSummary? reviewSummary;
+  final VoidCallback? onReview;
 
   @override
   Widget build(BuildContext context) {
@@ -177,6 +188,27 @@ class LearningInsightPresentation extends StatelessWidget {
               ],
             ),
           ),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: const Text('주차·과목별 기록'),
+            children: [
+              LearningStudyGraphs(records: records, nowMs: summary.asOfMs),
+            ],
+          ),
+          if (mockResults.isNotEmpty || !mockHistoryComplete) ...[
+            const SizedBox(height: LabSpace.section),
+            const LabSectionHeader('모의고사 성적 추이'),
+            LabSurface(
+              child: LearningMockGraph(
+                series: learningMockSeries(
+                  mockResults,
+                  summary.asOfMs,
+                  historyComplete: mockHistoryComplete,
+                ),
+                historyComplete: mockHistoryComplete,
+              ),
+            ),
+          ],
           if (changes.isNotEmpty) ...[
             const SizedBox(height: LabSpace.section),
             const LabSectionHeader('성적의 변화'),
@@ -233,6 +265,11 @@ class LearningInsightPresentation extends StatelessWidget {
                 ],
               ),
             ),
+          ],
+          if (reviewSummary != null && onReview != null) ...[
+            const SizedBox(height: LabSpace.section),
+            const LabSectionHeader('오답을 내 것으로'),
+            LearningReviewCard(summary: reviewSummary!, onReview: onReview!),
           ],
           if (loading)
             const Padding(

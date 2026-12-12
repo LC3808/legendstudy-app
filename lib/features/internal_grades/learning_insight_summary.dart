@@ -198,12 +198,13 @@ List<AcademicInsightChange> mockLearningChanges(
         r.attemptNumber != 1 ||
         r.subjectId == null ||
         r.gradeLevel == null ||
+        r.academicYear == null ||
         r.gradeCount != 9 ||
         !['official_absolute', 'official_raw'].contains(r.basis['method'])) {
       continue;
     }
     final key =
-        '${r.subjectId}/${r.gradeLevel}/${r.basis['method']}/${r.gradeCount}';
+        '${r.subjectId}/${r.academicYear}/${r.gradeLevel}/${r.basis['method']}/${r.gradeCount}/${r.variant}';
     (groups[key] ??= []).add(r);
   }
   final changes = <AcademicInsightChange>[];

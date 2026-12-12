@@ -179,4 +179,28 @@ class ServiceTest(unittest.TestCase):
   n=next(n for n in rule['nodes'] if n['op']=='filter' and n['params']['field']=='category');n['params']['field']='area'
   with self.assertRaisesRegex(RuleError,'ROW_DOMAIN'):compile_rule(rule,compiled(c['id']).binding)
 
+class KonkukRuleTest(unittest.TestCase):
+ def test_kku_rank_achievement_weight_and_low_credits(self):
+  r=result(3,rows=[row()]);c=r['actual']['components']['curricular']
+  # (4+4.5)*70+300 =895; credits3 gives factor .826.
+  self.assertEqual(c['value'],'739.27');self.assertEqual(c['max_value'],'1000')
+  self.assertIsNone(r['actual']['score']);self.assertEqual(r['actual']['csat']['status'],'not_required')
+  self.assertEqual(r['improvements'][0]['delta'],'57.82')
+ def test_kku_official_70_boundary_not_smoothed(self):
+  rows=[row(1,1,'30','A'),row(2,1,'30','A'),row(3,1,'10','A')]
+  self.assertEqual(result(3,rows=rows)['actual']['components']['curricular']['value'],'960')
+  rows[-1]['values']['credits']='11'
+  self.assertEqual(result(3,rows=rows)['actual']['components']['curricular']['value'],'1000')
+ def test_kku_filters_categories_groups_and_nonrank(self):
+  rows=[row(),row(2,5,category='convergence'),row(3,5,group='과학')]
+  r=row(4);r['values']['scheme']='achievement';r['values']['rank_grade']=None;rows.append(r)
+  self.assertEqual(result(3,rows=rows)['actual']['components']['curricular']['value'],'739.27')
+ def test_kku_zero_and_missing_not_assumed(self):
+  self.assertIsNone(result(3,rows=[row(credits='0')])['actual']['components']['curricular']['value'])
+  self.assertIsNone(result(3,rows=[row(achievement=None)])['actual']['components']['curricular']['value'])
+  self.assertEqual(result(3,rows=[row(grade=5,achievement='E')])['actual']['components']['curricular']['value'],'247.8')
+ def test_kku_rank9_no_implicit_conversion(self):
+  r=row();r['values']['scheme']='rank9'
+  self.assertIsNone(result(3,rows=[r])['actual']['components']['curricular']['value'])
+
 if __name__=='__main__':unittest.main()

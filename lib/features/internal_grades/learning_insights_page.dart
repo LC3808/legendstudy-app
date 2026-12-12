@@ -10,15 +10,18 @@ import 'internal_grades.dart';
 import 'learning_insights.dart';
 import 'learning_overview_card.dart';
 import 'lab_presentation.dart';
+import 'learning_chart_data.dart';
 
 class LearningInsightsPage extends ConsumerStatefulWidget {
   const LearningInsightsPage({
     super.key,
     required this.repository,
     this.preview = false,
-  });
+    this.previewData,
+  }) : assert(preview || previewData == null);
   final GradeRepository repository;
   final bool preview;
+  final LearningInsightPreviewData? previewData;
   @override
   ConsumerState<LearningInsightsPage> createState() => _LearningInsightsState();
 }
@@ -33,7 +36,9 @@ class _LearningInsightsState extends ConsumerState<LearningInsightsPage> {
   @override
   void initState() {
     super.initState();
-    asOfMs = DateTime.now().millisecondsSinceEpoch;
+    asOfMs =
+        (widget.preview ? widget.previewData?.asOfMs : null) ??
+        DateTime.now().millisecondsSinceEpoch;
     if (!widget.preview) {
       ref.listenManual(authStateProvider, (_, next) {
         if (!mounted || expired) return;
@@ -117,7 +122,7 @@ class _LearningInsightsState extends ConsumerState<LearningInsightsPage> {
     final day = koreanDay(asOfMs);
     final range = (dayStartMs(day.subtract(const Duration(days: 29))), asOfMs);
     final remote = widget.preview
-        ? const AsyncData<List<StudyRecord>>([])
+        ? AsyncData<List<StudyRecord>>(widget.previewData?.studyRecords ?? [])
         : ref.watch(trendRemoteProvider(range));
     return LabPageTheme(
       child: Scaffold(
@@ -129,7 +134,11 @@ class _LearningInsightsState extends ConsumerState<LearningInsightsPage> {
               icon: const Icon(Icons.refresh),
               onPressed: () {
                 if (!widget.preview) ref.invalidate(trendRemoteProvider(range));
-                setState(() => asOfMs = DateTime.now().millisecondsSinceEpoch);
+                setState(
+                  () => asOfMs =
+                      (widget.preview ? widget.previewData?.asOfMs : null) ??
+                      DateTime.now().millisecondsSinceEpoch,
+                );
                 _loadGrades();
               },
             ),
@@ -141,6 +150,7 @@ class _LearningInsightsState extends ConsumerState<LearningInsightsPage> {
             LearningOverviewCard(
               repository: widget.repository,
               preview: widget.preview,
+              previewData: widget.previewData,
               nowMs: asOfMs,
               gradeMetrics: grades,
               loadGrades: false,

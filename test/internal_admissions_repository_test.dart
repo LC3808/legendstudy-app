@@ -270,4 +270,90 @@ void main() {
       throwsUnsupportedError,
     );
   });
+  test('saved scenario RPC captures immutable payload and restores through a new repository', () async {
+    final input = <String, dynamic>{
+      'title': '합성 목표',
+      'scenario': null,
+      'csat': {
+        'source_kind': 'scenario',
+        'areas': {'math': 2},
+      },
+    };
+    Map<String, dynamic>? stored;
+    final transport = AdmissionHttpProbe((request) {
+      final p = body(request);
+      if (request.url.path.endsWith('_save')) {
+        stored = {
+          'id': p['p_id'],
+          'revision': 1,
+          'catalog_id': p['p_catalog_id'],
+          'payload': p['p_payload'],
+          'baseline_revisions': [
+            {'id': 'synthetic-grade', 'revision': 3},
+          ],
+        };
+        return admissionReply(stored);
+      }
+      if (request.url.path.endsWith('_remove')) {
+        stored = null;
+        return admissionReply(null);
+      }
+      return admissionReply([if (stored != null) stored]);
+    });
+    final first = ServerAdmissionRepository.review(
+      'http://127.0.0.1:9080',
+      transport: transport,
+    );
+    final future = first.saveScenario(
+      id: 'scenario-1',
+      expectedRevision: 0,
+      requestId: 'request-1',
+      catalogId: 'catalog-1',
+      payload: input,
+    );
+    (input['csat']['areas'] as Map)['math'] = 9;
+    final saved = await future;
+    expect(saved.payload['csat']['areas']['math'], 2);
+    expect(
+      body(transport.requests.first)['p_payload']['csat']['areas']['math'],
+      2,
+    );
+    expect(
+      () => saved.payload['csat']['areas']['math'] = 8,
+      throwsUnsupportedError,
+    );
+    final second = ServerAdmissionRepository.review(
+      'http://127.0.0.1:9080',
+      transport: transport,
+    );
+    expect((await second.scenarios('catalog-1')).single.data, saved.data);
+    await second.removeScenario(
+      id: saved.id,
+      expectedRevision: saved.revision,
+      requestId: 'delete-1',
+    );
+    expect(await second.scenarios('catalog-1'), isEmpty);
+    expect(
+      transport.requests.every(
+        (r) => r.url.path.contains('internal_admissions_scenario_'),
+      ),
+      isTrue,
+    );
+    first.dispose();
+    second.dispose();
+  });
+  test(
+    'saved scenario late response is rejected after repository disposal',
+    () async {
+      final pending = Completer<http.StreamedResponse>();
+      final repo = ServerAdmissionRepository.review(
+        'http://127.0.0.1:9080',
+        transport: AdmissionHttpProbe((_) => pending.future),
+      );
+      final future = repo.scenarios('catalog-1');
+      repo.dispose();
+      pending.complete(admissionReply([]));
+      await expectLater(future, throwsStateError);
+    },
+  );
 }

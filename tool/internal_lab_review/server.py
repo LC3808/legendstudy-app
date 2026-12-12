@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tool.internal_admissions.service import dispatch as admission_dispatch
 from tool.internal_admissions.adapter import RequestError
+from tool.essay_lab.school_generation import SchoolGenerationReviewService
 
 BIN = Path('/opt/homebrew/opt/postgresql@17/bin')
 OWNER = '00000000-0000-0000-0000-000000000001'
@@ -28,6 +29,9 @@ RPCS = {
     'internal_admissions_catalog': (), 'internal_admissions_goal_list': (),
     'internal_admissions_goal_save': ('p_id', 'p_expected', 'p_request', 'p_catalog_id'),
     'internal_admissions_goal_remove': ('p_id', 'p_expected', 'p_request'),
+    'internal_admissions_scenario_list': ('p_catalog_id',),
+    'internal_admissions_scenario_save': ('p_id', 'p_expected', 'p_request', 'p_catalog_id', 'p_payload'),
+    'internal_admissions_scenario_remove': ('p_id', 'p_expected', 'p_request'),
     'internal_admissions_analyze': ('p_catalog_id', 'p_scenario', 'p_csat'),
     'internal_grade_list': (), 'internal_grade_metrics': (),
     'internal_grade_save': ('p_id', 'p_expected', 'p_request', 'p_context', 'p_values'),
@@ -46,7 +50,9 @@ ERRORS = ('REVISION_CONFLICT', 'REQUEST_REUSED', 'RECORD_DELETED', 'AUTH_REQUIRE
           'REPLACEMENT_REFERENCED', 'EXCEPTION_EVIDENCE_REQUIRED', 'COMPLETION_FIELDS_NOT_RECORDED',
           'RECORDING_YEAR_UNSUPPORTED', 'RECORDING_CONTEXT', 'DELIVERY_RANK_NOT_RECORDED',
           'EARNED_CREDITS_RANGE', 'INPUT_TOO_LARGE', 'BATCH_ITEMS', 'BATCH_SIZE', 'BATCH_ITEM',
-          'BATCH_DUPLICATE_ID', 'DRAFT_PAYLOAD', 'DRAFT_SIZE', 'DRAFT_CHANGED', 'INVALID_REQUEST', 'OCR_PROVENANCE', 'OCR_SOURCE_DUPLICATE', 'CATALOG_NOT_FOUND', 'GOAL_ALREADY_EXISTS', 'GOAL_LIMIT')
+          'BATCH_DUPLICATE_ID', 'DRAFT_PAYLOAD', 'DRAFT_SIZE', 'DRAFT_CHANGED', 'INVALID_REQUEST', 'OCR_PROVENANCE', 'OCR_SOURCE_DUPLICATE', 'CATALOG_NOT_FOUND', 'GOAL_ALREADY_EXISTS', 'GOAL_LIMIT', 'SCENARIO_ALREADY_EXISTS', 'SCENARIO_PAYLOAD', 'SCENARIO_TITLE',
+          'SCENARIO_EMPTY', 'SCENARIO_COURSE_IDS', 'SCENARIO_COURSE_NOT_FOUND', 'SCENARIO_CONTEXT',
+          'SCENARIO_COURSES', 'SCENARIO_COURSE_FIELDS', 'CSAT_SCENARIO_ONLY')
 
 
 def clean_env():
@@ -80,6 +86,7 @@ def synthetic_database():
             sql((admissions/'fixture.sql').read_text())
             sql((admissions/'candidate.sql').read_text())
             sql((admissions/'catalog_seed.sql').read_text())
+            sql((admissions/'scenario.sql').read_text())
             yield sql
         finally:
             command([BIN/'pg_ctl', '-D', base/'pg', '-m', 'fast', 'stop'])
@@ -112,10 +119,11 @@ def rpc(sql, name, params):
     result = sql("begin; set local role authenticated; "
                  f"set local test.uid='{OWNER}'; set local test.allowed='true'; "
                  f"select public.{name}({','.join(args)}); commit;")
-    return None if name in ('internal_grade_remove', 'internal_admissions_goal_remove') else json.loads(result)
+    return None if name in ('internal_grade_remove', 'internal_admissions_goal_remove', 'internal_admissions_scenario_remove') else json.loads(result)
 
 
 def handler(sql):
+    generation = SchoolGenerationReviewService(isolated_fixture=True, owner=OWNER)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
             pass  # Never log grade values or payloads.
@@ -155,10 +163,13 @@ def handler(sql):
             name = self.path.removeprefix('/rpc/') if self.path.startswith('/rpc/') else ''
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if not 0 < length <= 1200000 or name not in RPCS:
+                if not 0 < length <= 1200000 or (name not in RPCS and not self.path.startswith('/school-generation/')):
                     raise ValueError('INVALID_REQUEST')
                 params = json.loads(self.rfile.read(length), parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
-                self.reply(200, rpc(sql, name, params))
+                if self.path.startswith('/school-generation/'):
+                    self.reply(200, generation.dispatch('POST', self.path, params))
+                else:
+                    self.reply(200, rpc(sql, name, params))
             except RequestError as error:
                 self.reply(422, {'error': str(error)})
             except (ValueError, TypeError, AttributeError):

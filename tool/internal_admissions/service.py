@@ -5,7 +5,7 @@ same authenticated user's bearer for Auth and RPC; no service-role credentials.
 Run behind an HTTPS reverse proxy; the supplied listener binds loopback only.
 """
 from decimal import Decimal
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
@@ -28,6 +28,9 @@ RPC_ARGS={
  'internal_admissions_catalog':set(), 'internal_admissions_goal_list':set(),
  'internal_admissions_goal_save':{'p_id','p_expected','p_request','p_catalog_id'},
  'internal_admissions_goal_remove':{'p_id','p_expected','p_request'},
+ 'internal_admissions_scenario_list':{'p_catalog_id'},
+ 'internal_admissions_scenario_save':{'p_id','p_expected','p_request','p_catalog_id','p_payload'},
+ 'internal_admissions_scenario_remove':{'p_id','p_expected','p_request'},
  'internal_admissions_analyze':{'p_catalog_id','p_scenario','p_csat'},
 }
 LABELS={'grade_a':'교과 A 환산 성분','curricular':'교과 환산 성분'}
@@ -57,12 +60,13 @@ def calculate(c,rows,csat,source_kind):
             component.update(status='unknown',value=None,reasons=issues,missing_fields=[])
         result['calculation_status']='unavailable'
     for key,component in result['components'].items():
-        component.update(label=LABELS[key],unit='점',max_value='100',
+        component.update(label=LABELS[key],unit='점',max_value=c.get('component_max','100'),
                          rounding='display_half_up_4_not_official_final')
     result['primary_component_id']=c['primary_component_id']
     result['excluded_course_ids']=excluded
     result['input_snapshot']=[dict(id=r['id'],revision=r['revision'],context=copy.deepcopy(r['context'])) for r in rows]
     result['source']=copy.deepcopy(c['source'])
+    result['component_notice']=c.get('component_notice')
     result['partial_notice']='시행계획의 일부 교과 성분입니다. 최종 전형 총점·지원자격·합격 가능성이 아닙니다.'
     condition=result['csat_minimum']
     value=condition['value']
@@ -70,6 +74,8 @@ def calculate(c,rows,csat,source_kind):
         source_kind=source_kind,simulation=True,
         summary='입력한 모의/가정 등급의 조건 검토' if source_kind else '수능 등급 미입력',
         conditions=[condition],reasons=condition['reasons'])
+    if c.get('csat_policy')=='not_required':
+        result['csat'].update(status='not_required',source_kind='official_plan',simulation=False,summary='이 모집단위는 수능 최저를 적용하지 않아요.')
     return result
 
 
@@ -118,7 +124,7 @@ def dispatch(name,params,backend):
     if len(json.dumps(params,default=str).encode())>100000:raise RequestError('INPUT_TOO_LARGE')
     if name=='internal_admissions_analyze':return analyze(backend,params)
     if name=='internal_admissions_catalog':return verified_catalog(backend)
-    if name=='internal_admissions_goal_save':
+    if name in ('internal_admissions_goal_save','internal_admissions_scenario_save'):
         if not any(c['id']==params['p_catalog_id'] for c in verified_catalog(backend)):raise RequestError('CATALOG_NOT_FOUND')
     return backend.rpc(name,copy.deepcopy(params))
 
@@ -172,36 +178,18 @@ class HttpSupabaseBackend:
         return self._request('/rest/v1/rpc/'+name,params)
 
 
-def serve(port,url,key):
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self,*args):pass
-        def do_POST(self):
-            status=200
-            try:
-                if self.headers.get('Origin') is not None:raise RequestError('BROWSER_ORIGIN_NOT_SUPPORTED')
-                host=self.headers.get('Host','')
-                if host not in {f'127.0.0.1:{port}',f'localhost:{port}'}:raise RequestError('HOST_FORBIDDEN')
-                length=int(self.headers.get('Content-Length','0'))
-                if not 0<length<=100000:raise RequestError('INPUT_TOO_LARGE')
-                if self.headers.get('Transfer-Encoding'):raise RequestError('TRANSFER_ENCODING_FORBIDDEN')
-                auth=self.headers.get('Authorization','')
-                if not auth.startswith('Bearer '):raise RequestError('AUTH_REQUIRED')
-                name=self.path.removeprefix('/rpc/')
-                if self.path!='/rpc/'+name:raise RequestError('INVALID_REQUEST')
-                params=json.loads(self.rfile.read(length),parse_float=Decimal)
-                result=dispatch(name,params,HttpSupabaseBackend(url,key,auth[7:]))
-            except RequestError as error:
-                code=str(error) if re.fullmatch('[A-Z0-9_]{1,100}',str(error)) else 'REQUEST_REJECTED'
-                status=403 if code.startswith('AUTH_') else 409 if code=='GRADE_SNAPSHOT_CHANGED_RETRY' else 400
-                result={'error':code}
-            except (ValueError,RuleError,TypeError,KeyError):
-                status=400;result={'error':'REQUEST_REJECTED'}
-            body=json.dumps(result,ensure_ascii=False,default=str).encode()
-            self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store')
-            self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
-    ThreadingHTTPServer(('127.0.0.1',port),Handler).serve_forever()
+def serve(port,url,key,web_origins=()):
+    try:
+        from .http_gateway import handler
+    except ImportError:
+        from http_gateway import handler
+    gateway=handler(lambda bearer:HttpSupabaseBackend(url,key,bearer),dispatch,RequestError,
+                    allowed_origins=web_origins)
+    ThreadingHTTPServer(('127.0.0.1',port),gateway).serve_forever()
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8767);args=parser.parse_args()
-    serve(args.port,os.environ['LEGENDSTUDY_SUPABASE_URL'],os.environ['LEGENDSTUDY_SUPABASE_PUBLISHABLE_KEY'])
+    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8767)
+    parser.add_argument('--web-origin',action='append',default=[],help='Exact allowed HTTPS browser origin; repeat for each approved APP/WEB host')
+    args=parser.parse_args()
+    serve(args.port,os.environ['LEGENDSTUDY_SUPABASE_URL'],os.environ['LEGENDSTUDY_SUPABASE_PUBLISHABLE_KEY'],args.web_origin)

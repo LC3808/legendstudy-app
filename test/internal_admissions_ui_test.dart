@@ -124,6 +124,58 @@ class FakeAdmissionRepository extends AdmissionRepository {
     return AdmissionAnalysis(actualServiceFixture());
   }
 
+  final scenarioRows = <AdmissionScenario>[];
+  final scenarioCommands = <Map<String, dynamic>>[];
+  final scenarioReceipts = <String, AdmissionScenario>{};
+  bool loseScenarioSave = false;
+  @override
+  Future<List<AdmissionScenario>> scenarios(String catalogId) async =>
+      scenarioRows.where((r) => r.catalogId == catalogId).toList();
+  @override
+  Future<AdmissionScenario> saveScenario({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+    required String catalogId,
+    required Map<String, dynamic> payload,
+  }) async {
+    scenarioCommands.add(
+      admissionSnapshot({
+        'id': id,
+        'expected': expectedRevision,
+        'request': requestId,
+        'payload': payload,
+      }),
+    );
+    final prior = scenarioReceipts[requestId];
+    if (prior != null) return prior;
+    final next = AdmissionScenario({
+      'id': id,
+      'revision': expectedRevision + 1,
+      'catalog_id': catalogId,
+      'catalog': catalogRows.singleWhere((c) => c.id == catalogId).data,
+      'payload': payload,
+      'baseline_revisions': <Map<String, dynamic>>[],
+    });
+    scenarioRows.removeWhere((r) => r.id == id);
+    scenarioRows.add(next);
+    scenarioReceipts[requestId] = next;
+    if (loseScenarioSave) {
+      loseScenarioSave = false;
+      throw TimeoutException('synthetic response lost');
+    }
+    return next;
+  }
+
+  @override
+  Future<void> removeScenario({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+  }) async {
+    scenarioRows.removeWhere((r) => r.id == id);
+  }
+
   @override
   void dispose() {}
 }
@@ -273,11 +325,10 @@ void main() {
       }
       final image = await boundary.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await Directory('wiki/assets/internal-lab-ui-quality/after')
+      await Directory('wiki/assets/internal-lab-followup')
           .create(recursive: true);
-      await File(
-        'wiki/assets/internal-lab-ui-quality/after/admissions-$name.png',
-      ).writeAsBytes(data!.buffer.asUint8List());
+      await File('wiki/assets/internal-lab-followup/admissions-$name.png')
+          .writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
   }
@@ -403,7 +454,7 @@ void main() {
       await reach(t, find.text('시뮬레이션 실행'));
       await t.tap(find.text('시뮬레이션 실행'));
       await t.pumpAndSettle();
-      await reach(t, find.text('91.90점'), delta: -350);
+      await reach(t, find.text('91.90점').first, delta: -350);
       expect(find.text('현재 86.50점'), findsOneWidget);
       final call = repo.analyses.last;
       expect(call['scenario']['next_semester']['context'], {
@@ -494,7 +545,7 @@ void main() {
     await reach(t, find.text('시뮬레이션 실행'));
     await t.tap(find.text('시뮬레이션 실행'));
     await t.pumpAndSettle();
-    await reach(t, find.text('91.90점'), delta: -350);
+    await reach(t, find.text('91.90점').first, delta: -350);
     expect(t.takeException(), isNull);
     expect(grades.unexpectedCalls, 0);
   });
@@ -541,7 +592,7 @@ void main() {
       await reach(t, find.text('시뮬레이션 실행'));
       await t.tap(find.text('시뮬레이션 실행'));
       await t.pumpAndSettle();
-      await reach(t, find.text('91.90점'), delta: -350);
+      await reach(t, find.text('91.90점').first, delta: -350);
       await shot(t, 'scenario');
       await mount(
         t,
@@ -729,4 +780,94 @@ void main() {
     await reach(t, find.text('이 전형 선택').first);
     await shot(t, 'catalog-200');
   });
+  testWidgets(
+    'saved target restores on new page and retry uses immutable same request',
+    (t) async {
+      final repo = FakeAdmissionRepository()..loseScenarioSave = true;
+      final grades = ReadOnlyGradeProbe();
+      Widget page() => AdmissionScenarioPage(
+        repository: repo,
+        grades: grades,
+        catalog: repo.catalogRows.first,
+      );
+      await mount(t, page());
+      await fillPlan(t);
+      await reach(t, find.text('목표 저장'));
+      await t.tap(find.text('목표 저장'));
+      await t.pumpAndSettle();
+      expect(repo.scenarioRows, hasLength(1));
+      await reach(t, find.text('같은 요청으로 저장 재시도'));
+      await t.tap(find.text('같은 요청으로 저장 재시도'));
+      await t.pumpAndSettle();
+      expect(repo.scenarioCommands, hasLength(2));
+      expect(repo.scenarioCommands[0], repo.scenarioCommands[1]);
+      await mount(t, page());
+      expect(find.text('저장한 목표 · 수정 1'), findsOneWidget);
+      await reach(t, input('과목명'));
+      expect(t.widget<TextFormField>(input('과목명')).controller!.text, '합성 수학');
+      await t.enterText(input('과목명'), '합성 수정 수학');
+      await reach(t, find.text('목표 저장'));
+      await t.tap(find.text('목표 저장'));
+      await t.pumpAndSettle();
+      expect(repo.scenarioRows.single.revision, 2);
+      await mount(t, page());
+      await shot(t, 'saved-target-restored-360');
+      expect(find.text('저장한 목표 · 수정 2'), findsOneWidget);
+      await reach(t, find.text('저장한 목표 삭제'));
+      await t.tap(find.text('저장한 목표 삭제'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('삭제').last);
+      await t.pumpAndSettle();
+      expect(repo.scenarioRows, isEmpty);
+      expect(grades.unexpectedCalls, 0);
+      expect(grades.row.revision, 3);
+    },
+  );
+  testWidgets(
+    'current target comparison graphs render at compact normal and 200 percent',
+    (t) async {
+      if (!render) return;
+      for (final setting in [(360.0, 1.0), (390.0, 1.0), (360.0, 2.0)]) {
+        final repo = FakeAdmissionRepository();
+        final grades = ReadOnlyGradeProbe();
+        await mount(
+          t,
+          AdmissionScenarioPage(
+            repository: repo,
+            grades: grades,
+            catalog: repo.catalogRows.first,
+          ),
+          width: setting.$1,
+          scale: setting.$2,
+        );
+        await fillPlan(t);
+        await reach(t, find.text('시뮬레이션 실행'));
+        await t.tap(find.text('시뮬레이션 실행'));
+        await t.pumpAndSettle();
+        await reach(t, find.text('현재와 목표 비교'), delta: -250);
+        expect(find.byType(LinearProgressIndicator), findsNWidgets(2));
+        await shot(
+          t,
+          'comparison-${setting.$1.toInt()}-${setting.$2 == 2 ? '200' : 'normal'}',
+        );
+        await reach(t, find.text('목표 저장'));
+        await t.tap(find.text('목표 저장'));
+        await t.pumpAndSettle();
+        await mount(
+          t,
+          AdmissionScenarioPage(
+            repository: repo,
+            grades: grades,
+            catalog: repo.catalogRows.first,
+          ),
+          width: setting.$1,
+          scale: setting.$2,
+        );
+        await shot(
+          t,
+          'restored-${setting.$1.toInt()}-${setting.$2 == 2 ? '200' : 'normal'}',
+        );
+      }
+    },
+  );
 }

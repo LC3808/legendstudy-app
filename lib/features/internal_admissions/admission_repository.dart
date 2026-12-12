@@ -40,6 +40,20 @@ class AdmissionGoal {
       AdmissionCatalog(Map<String, dynamic>.from(data['catalog'] as Map));
 }
 
+class AdmissionScenario {
+  AdmissionScenario(Map<String, dynamic> json) : data = admissionSnapshot(json);
+  final Map<String, dynamic> data;
+  String get id => data['id'] as String;
+  int get revision => (data['revision'] as num).toInt();
+  String get catalogId => data['catalog_id'] as String;
+  Map<String, dynamic> get payload =>
+      Map<String, dynamic>.from(data['payload'] as Map);
+  List<Map<String, dynamic>> get baselineRevisions => [
+    for (final row in data['baseline_revisions'] as List? ?? [])
+      Map<String, dynamic>.from(row as Map),
+  ];
+}
+
 class AdmissionAnalysis {
   AdmissionAnalysis(Map<String, dynamic> json) : data = admissionSnapshot(json);
   final Map<String, dynamic> data;
@@ -68,6 +82,19 @@ abstract class AdmissionRepository {
     required String catalogId,
   });
   Future<void> removeGoal({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+  });
+  Future<List<AdmissionScenario>> scenarios(String catalogId);
+  Future<AdmissionScenario> saveScenario({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+    required String catalogId,
+    required Map<String, dynamic> payload,
+  });
+  Future<void> removeScenario({
     required String id,
     required int expectedRevision,
     required String requestId,
@@ -213,6 +240,44 @@ class ServerAdmissionRepository extends AdmissionRepository {
     required String requestId,
   }) async {
     await _call('internal_admissions_goal_remove', {
+      'p_id': id,
+      'p_expected': expectedRevision,
+      'p_request': requestId,
+    });
+  }
+
+  @override
+  Future<List<AdmissionScenario>> scenarios(String catalogId) async => [
+    for (final row in await _call('internal_admissions_scenario_list', {
+      'p_catalog_id': catalogId,
+    }) as List)
+      AdmissionScenario(Map<String, dynamic>.from(row as Map)),
+  ];
+  @override
+  Future<AdmissionScenario> saveScenario({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+    required String catalogId,
+    required Map<String, dynamic> payload,
+  }) async => AdmissionScenario(
+    Map<String, dynamic>.from(
+      await _call('internal_admissions_scenario_save', {
+        'p_id': id,
+        'p_expected': expectedRevision,
+        'p_request': requestId,
+        'p_catalog_id': catalogId,
+        'p_payload': payload,
+      }) as Map,
+    ),
+  );
+  @override
+  Future<void> removeScenario({
+    required String id,
+    required int expectedRevision,
+    required String requestId,
+  }) async {
+    await _call('internal_admissions_scenario_remove', {
       'p_id': id,
       'p_expected': expectedRevision,
       'p_request': requestId,
