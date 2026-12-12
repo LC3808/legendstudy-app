@@ -1,0 +1,31 @@
+{
+  "status": "CANDIDATE_NOT_DEPLOYED",
+  "papers": 2,
+  "questions": 40,
+  "integer_keys": 2,
+  "decimal_keys": 0,
+  "existing_math_key_ids_preserved": 0,
+  "existing_ready_replaced": 0,
+  "grade_cutoffs_created": 0,
+  "dependency": "A then B01/B02; draft keys; D2 policies; separate B feature activation; C publication approval. No automatic global switch.",
+  "input_sha256": "6a00d5c3d482347cda0d4ec4f49eeea81d61b466ab245f3b2d62d073bb94b917",
+  "source_review_limit": "Official current files and checked issuer index as of2026-12-06; no claim about future corrections",
+  "sequence": [
+    "00_preflight.sql",
+    "01_seed_draft.sql",
+    "02_verify_draft.sql",
+    "D2_GRADE_POLICY_SEED",
+    "03_publish_after_grade_approval.sql",
+    "04_postflight.sql"
+  ],
+  "rollback": "05_withdraw_preserve.sql",
+  "rollback_history_preserved": true,
+  "files_sha256": {
+    "04_postflight.sql": "94c9149246c8247f0e4030191dd1f3a257ce1b5ae0894a64272f4260b6cf70e6",
+    "01_seed_draft.sql": "0234465caefd765fdf856408b3b4ec304d5350964616d8c6344cea2eea589637",
+    "03_publish_after_grade_approval.sql": "cc2bb7068ef968b1f4516c0dd095cfbb4d55e850544b6d37a01555be03b88b4a",
+    "05_withdraw_preserve.sql": "1da05cf496cb28b15721acf4019bd4f1b6405380a3d7f5aba3cd11eb7d625ac3",
+    "02_verify_draft.sql": "8ff0cc7de0a2fe959e4b3e131139d36185cd5f9d35d66acf2c3b07cd4df7451c",
+    "00_preflight.sql": "2002f547a315b9bd00b8feb98c4246ec82c368a365cd6c3db5e97c0f2d41ce4e"
+  }
+}

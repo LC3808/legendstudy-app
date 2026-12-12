@@ -1,0 +1,455 @@
+{
+  "rows": [
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "1542ea4a-28df-5c9f-baa5-770dff544c74",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        90,
+        83,
+        75,
+        63,
+        50,
+        33,
+        21,
+        18
+      ],
+      "upper_bounds": [
+        91,
+        85,
+        77,
+        66,
+        52,
+        35,
+        24,
+        20
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/czG0CS/btsPiGLSmR4/AAAAAAAAAAAAAAAAAAAAACdcRU5-LqoR6JOAqbRSeoAbdDsDxz2G5PAnva02ZJZX/img.png",
+        "post_url": "https://legendstudy.com/1668",
+        "sha256": "8ddb82faabcae20dbe94c44995de7d56abe044281e2c64a462ec0a7366c3b293",
+        "file": "1668_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "934bfca3-210c-5ab5-a995-2c2b3b3b96fe",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        93,
+        86,
+        77,
+        66,
+        52,
+        35,
+        24,
+        20
+      ],
+      "upper_bounds": [
+        94,
+        88,
+        80,
+        69,
+        55,
+        38,
+        27,
+        23
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/czG0CS/btsPiGLSmR4/AAAAAAAAAAAAAAAAAAAAACdcRU5-LqoR6JOAqbRSeoAbdDsDxz2G5PAnva02ZJZX/img.png",
+        "post_url": "https://legendstudy.com/1668",
+        "sha256": "8ddb82faabcae20dbe94c44995de7d56abe044281e2c64a462ec0a7366c3b293",
+        "file": "1668_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "44e1e730-410c-52e5-a935-ffbf3a2e56a2",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        86,
+        78,
+        68,
+        53,
+        36,
+        21,
+        15,
+        14
+      ],
+      "upper_bounds": [
+        88,
+        80,
+        70,
+        55,
+        38,
+        23,
+        17,
+        16
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/zrzU3/btsPinTDeEc/AAAAAAAAAAAAAAAAAAAAAJq7e2y3JGlMJT886T5vV4ui6fOQRyp3rJ3NitNdqXhO/img.png",
+        "post_url": "https://legendstudy.com/1668",
+        "sha256": "96af1f67c2d078894b5512b78adad8eed55e7a3f22a87c5ed54e4241dbc653cf",
+        "file": "1668_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "6ba7e5fe-e312-51cd-8307-f67644ab37bc",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        83,
+        74,
+        64,
+        49,
+        32,
+        18,
+        12,
+        11
+      ],
+      "upper_bounds": [
+        85,
+        77,
+        67,
+        52,
+        35,
+        20,
+        14,
+        12
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/zrzU3/btsPinTDeEc/AAAAAAAAAAAAAAAAAAAAAJq7e2y3JGlMJT886T5vV4ui6fOQRyp3rJ3NitNdqXhO/img.png",
+        "post_url": "https://legendstudy.com/1668",
+        "sha256": "96af1f67c2d078894b5512b78adad8eed55e7a3f22a87c5ed54e4241dbc653cf",
+        "file": "1668_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "99b51acb-e2ca-5b6f-bfe7-bc923be6b159",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        88,
+        79,
+        69,
+        53,
+        36,
+        21,
+        15,
+        14
+      ],
+      "upper_bounds": [
+        90,
+        82,
+        72,
+        57,
+        39,
+        24,
+        17,
+        16
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/zrzU3/btsPinTDeEc/AAAAAAAAAAAAAAAAAAAAAJq7e2y3JGlMJT886T5vV4ui6fOQRyp3rJ3NitNdqXhO/img.png",
+        "post_url": "https://legendstudy.com/1668",
+        "sha256": "96af1f67c2d078894b5512b78adad8eed55e7a3f22a87c5ed54e4241dbc653cf",
+        "file": "1668_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "418db8ec-a5ce-5328-8bab-6702c738bc42",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "언어와 매체 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        88,
+        80,
+        70,
+        60,
+        44,
+        28,
+        19,
+        13
+      ],
+      "upper_bounds": [
+        89,
+        81,
+        71,
+        61,
+        46,
+        29,
+        20,
+        13
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/cfhXuz/dJMcacD77Ba/AAAAAAAAAAAAAAAAAAAAAKSnf8t2GUKkKn1W3pdSqZQ9jtXTVC8AdIWu2n0f6nly/img.png",
+        "post_url": "https://legendstudy.com/1708",
+        "sha256": "dac93f55c2576410b440f7d847854fe66fa31099427709f44823d406d59e17ae",
+        "file": "1708_2.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "언어와 매체",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "0ac831db-4b95-594b-839b-ce52556e81b6",
+      "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "paper_variant": "화법과 작문 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        90,
+        81,
+        72,
+        61,
+        46,
+        29,
+        20,
+        14
+      ],
+      "upper_bounds": [
+        92,
+        84,
+        74,
+        64,
+        49,
+        33,
+        22,
+        17
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/p6eCq/dJMcafgvTXU/AAAAAAAAAAAAAAAAAAAAAPJSL2i8zzIPbi-eV2D86qNOep2mCShyWac2xa2xDh-s/img.png",
+        "post_url": "https://legendstudy.com/1708",
+        "sha256": "b22337937497e4d1645636c9fb6057732ac892056c78385e1221d616a1081f7a",
+        "file": "1708_1.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "화법과 작문",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "e6946b73-91d6-5ca6-9b4c-292fe7e9da92",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "기하 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        80,
+        72,
+        62,
+        48,
+        26,
+        15,
+        11,
+        9
+      ],
+      "upper_bounds": [
+        81,
+        73,
+        64,
+        49,
+        28,
+        15,
+        12,
+        9
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/b6Jupi/dJMcacD77Ca/AAAAAAAAAAAAAAAAAAAAAPh3TBulJr_7Ay0mZkmDq_PNzrUcxAVCEH1EVcePCfKG/img.png",
+        "post_url": "https://legendstudy.com/1708",
+        "sha256": "b6b40f033a75429a9ac97144e483e422006160734a695d584f56aa869bf0cffd",
+        "file": "1708_5.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "기하",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "d647ad5f-9f5f-5466-b7cc-62da831f3e24",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "미적분 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        80,
+        72,
+        61,
+        45,
+        26,
+        12,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        81,
+        73,
+        64,
+        49,
+        27,
+        13,
+        9,
+        7
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/dKL2sq/dJMcabykhU9/AAAAAAAAAAAAAAAAAAAAALdLVq7hqTOMPWV46HtwcaS92oWZJ2VwdxBBi7dzV-b1/img.png",
+        "post_url": "https://legendstudy.com/1708",
+        "sha256": "d3ad74246dc8c8251ab442ad94583066558311bdf25c03d13c5ede431bc94796",
+        "file": "1708_4.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "미적분",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "3deb826b-ba86-52df-aa37-f681db8111ae",
+      "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "paper_variant": "확률과 통계 · 공통",
+      "max_score": 100,
+      "lower_bounds": [
+        84,
+        76,
+        66,
+        51,
+        29,
+        15,
+        12,
+        9
+      ],
+      "upper_bounds": [
+        84,
+        77,
+        67,
+        52,
+        30,
+        16,
+        12,
+        10
+      ],
+      "method_version": "legendstudy-exact-choice-reviewed-raw-range-v1",
+      "source": {
+        "name": "LegendStudy 동일 시험 선택과목 원점수 범위",
+        "url": "https://blog.kakaocdn.net/dna/bJ2QxK/dJMcai5fBJ0/AAAAAAAAAAAAAAAAAAAAADtm3xPjG5Pswb29EJStpeFvGIY3TNEqBOrScLqEkFp6/img.png",
+        "post_url": "https://legendstudy.com/1708",
+        "sha256": "f96f5d2da2e514c53e1761541c0edf873f6bb5ad7625a8deef802d8b986222c3",
+        "file": "1708_3.png",
+        "score_kind": "raw_estimate_range",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "choice": "확률과 통계",
+        "ignored_columns": [
+          "표준점수",
+          "N수생보정",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED"
+    }
+  ],
+  "count": 10
+}

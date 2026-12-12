@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:legendstudy_app/features/notices/notices.dart';
+
+import 'integrated_notification_center_test.dart' show Services;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -66,12 +70,11 @@ NotificationFeed _feed(List<UserNotification> items) => NotificationFeed(
   offset: 0,
 );
 
-ProviderContainer _container({
-  required bool signedIn,
-  NotificationApi? api,
-}) {
+ProviderContainer _container({required bool signedIn, NotificationApi? api}) {
   final c = ProviderContainer(
     overrides: [
+      noticeApiProvider.overrideWithValue(Services([])),
+      noticeUnreadProvider.overrideWith((ref) async => 0),
       authStateProvider.overrideWith(
         (ref) => Stream.value(AuthStatus(signedIn ? 'u1' : null)),
       ),
@@ -104,7 +107,10 @@ Future<NotificationFeed> _feedFuture(ProviderContainer c) {
 void main() {
   group('NotificationTarget mapping', () {
     test('server values map to the allowlist', () {
-      expect(NotificationTarget.fromServer('inquiry'), NotificationTarget.inquiry);
+      expect(
+        NotificationTarget.fromServer('inquiry'),
+        NotificationTarget.inquiry,
+      );
       expect(
         NotificationTarget.fromServer('essay_evaluation'),
         NotificationTarget.essayEvaluation,
@@ -128,7 +134,10 @@ void main() {
     });
 
     test('unknown / null are not navigable (fail safe, no URL)', () {
-      expect(NotificationTarget.fromServer('something_new'), NotificationTarget.unknown);
+      expect(
+        NotificationTarget.fromServer('something_new'),
+        NotificationTarget.unknown,
+      );
       expect(NotificationTarget.fromServer(null), NotificationTarget.unknown);
       expect(NotificationTarget.unknown.route, isNull);
       expect(NotificationTarget.unknown.canNavigate, isFalse);
@@ -193,7 +202,9 @@ void main() {
       expect(feed.items.length, 2);
       expect(feed.unread, 2);
 
-      final missing = NotificationFeed.fromJson({'dto_version': 'notification-v1'});
+      final missing = NotificationFeed.fromJson({
+        'dto_version': 'notification-v1',
+      });
       expect(missing.items, isEmpty);
       expect(missing.unread, 0);
     });
@@ -288,6 +299,8 @@ void main() {
     testWidgets('badge caps at 99+', (t) async {
       final c = ProviderContainer(
         overrides: [
+          noticeApiProvider.overrideWithValue(Services([])),
+          noticeUnreadProvider.overrideWith((ref) async => 0),
           authStateProvider.overrideWith(
             (ref) => Stream.value(const AuthStatus('u1')),
           ),
@@ -336,7 +349,7 @@ void main() {
       await t.pumpWidget(host(const NotificationsPage(), c));
       await t.pumpAndSettle();
       expect(find.text('t-1'), findsOneWidget);
-      expect(find.text('모두 읽음'), findsOneWidget);
+      expect(find.text('나의 알림 모두 읽음'), findsOneWidget);
     });
   });
 }

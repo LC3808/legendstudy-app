@@ -1,3 +1,6 @@
+import '../../meal_community/meal_repository.dart';
+import '../../meal_community/meal_pages.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -234,6 +237,8 @@ class _MealSummaryState extends State<MealSummary> {
         ? '오늘 급식'
         : date.compareTo(today) < 0
         ? '지난 급식'
+        : date == koreanDateOffset(widget.now, 1)
+        ? '내일 급식'
         : '다음 급식';
     final meals = all.where((m) => m.date == date).toList();
     void toggle() {
@@ -253,7 +258,7 @@ class _MealSummaryState extends State<MealSummary> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Icon(
               Icons.restaurant_outlined,
@@ -262,12 +267,26 @@ class _MealSummaryState extends State<MealSummary> {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.titleMedium,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(label, style: Theme.of(context).textTheme.titleMedium),
+                  if (mealCommunityEnabled)
+                    FilledButton.tonalIcon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppTokens.primarySoft,
+                        foregroundColor: AppTokens.primaryInk,
+                      ),
+                      onPressed: () => context.push('/meals/community'),
+                      icon: const Icon(Icons.photo_camera_outlined, size: 20),
+                      label: const Text('급식 자랑'),
+                    ),
+                ],
               ),
             ),
-            if (widget.schoolName != null) ...[
+            if (widget.schoolName != null && !mealCommunityEnabled) ...[
               const SizedBox(width: 12),
               Flexible(
                 child: Align(
@@ -282,6 +301,14 @@ class _MealSummaryState extends State<MealSummary> {
             ],
           ],
         ),
+        if (widget.schoolName != null && mealCommunityEnabled)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => context.push('/my/school'),
+              child: Text(widget.schoolName!, style: AppTokens.secondary),
+            ),
+          ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -308,8 +335,8 @@ class _MealSummaryState extends State<MealSummary> {
           ),
         if (expanded) ...[
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: 12,
+            runSpacing: 12,
             children: [
               for (final option in dates.take(3))
                 ChoiceChip(
@@ -337,6 +364,30 @@ class _MealSummaryState extends State<MealSummary> {
               Text(meal.menuItems.join('\n')),
             ],
         ],
+        if (expanded && mealCommunityEnabled)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Consumer(
+              builder: (context, ref, _) => OutlinedButton.icon(
+                onPressed: () async {
+                  try {
+                    if (await mealReady(context, ref) && context.mounted) {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const MealComposePage(),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (context.mounted) mealSnack(context, e);
+                  }
+                },
+                icon: const Icon(Icons.add_a_photo_outlined),
+                label: const Text('급식 사진 자랑하기'),
+              ),
+            ),
+          ),
       ],
     );
   }

@@ -1,0 +1,667 @@
+{
+  "subjects": [
+    {
+      "id": "2710d864-2933-55d0-8bb0-67b02a2d95b8",
+      "code": "chemistry_1",
+      "name": "화학Ⅰ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "19055543-21ed-5bc9-ba48-c5b05ad4695e",
+      "code": "chemistry_2",
+      "name": "화학Ⅱ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "315e6181-f764-5bf5-b392-2a5d65919568",
+      "code": "earth_science_1",
+      "name": "지구과학Ⅰ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "1897530a-b75f-5785-b7de-dd3c41442a14",
+      "code": "earth_science_2",
+      "name": "지구과학Ⅱ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "cf82e588-4309-5e5b-b593-4945f5541a3a",
+      "code": "east_asian_history",
+      "name": "동아시아사",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "c6c44267-16f0-5657-b166-ec0a6b25b139",
+      "code": "economics",
+      "name": "경제",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+      "code": "english",
+      "name": "영어",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "5597fd61-904e-5fd0-8426-a901f31e8009",
+      "code": "ethics_thought",
+      "name": "윤리와 사상",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "code": "integrated_science",
+      "name": "통합과학",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "code": "integrated_social",
+      "name": "통합사회",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "code": "korean",
+      "name": "국어",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "6f06297a-ede7-5a03-b130-e4da6fd08200",
+      "code": "korean_geography",
+      "name": "한국지리",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+      "code": "korean_history",
+      "name": "한국사",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "71d132fb-238f-5296-af51-869f69e57f4d",
+      "code": "life_ethics",
+      "name": "생활과 윤리",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "86e0339e-e610-56b1-8531-425e0b14418a",
+      "code": "life_science_1",
+      "name": "생명과학Ⅰ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "0f3aa8d1-226d-560c-9f9b-0e2dd99aa342",
+      "code": "life_science_2",
+      "name": "생명과학Ⅱ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "code": "math",
+      "name": "수학",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "0764c70f-1f80-555b-ab8d-f81cddd36643",
+      "code": "physics_1",
+      "name": "물리학Ⅰ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "31171ead-5998-5149-9a79-a62242cf2764",
+      "code": "physics_2",
+      "name": "물리학Ⅱ",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "a22d614a-c6e8-5b83-af9a-ee4c85aeefa5",
+      "code": "politics_law",
+      "name": "정치와 법",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "57ec3296-d7a1-5eeb-bcd4-b7ae96c07112",
+      "code": "society_culture",
+      "name": "사회·문화",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "d7665f30-741c-5a97-9530-99085fcfc85f",
+      "code": "world_geography",
+      "name": "세계지리",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    },
+    {
+      "id": "5ceb7f37-8948-5917-9b79-db71b1d258a8",
+      "code": "world_history",
+      "name": "세계사",
+      "is_active": true,
+      "taxonomy_version": "v1"
+    }
+  ],
+  "checked_at": "2026-12-06T09:38:01.206972+00:00",
+  "registry_schema": [
+    {
+      "type": "uuid",
+      "table": "content_items",
+      "column": "id",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "content_items",
+      "column": "source_post_id",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "source_content_key",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "slug",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "content_type",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "title",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "summary",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "source_url",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "content_items",
+      "column": "published_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "content_items",
+      "column": "source_updated_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "content_items",
+      "column": "feed_updated_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "content_items",
+      "column": "thumbnail_url",
+      "nullable": "YES"
+    },
+    {
+      "type": "boolean",
+      "table": "content_items",
+      "column": "is_active",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "content_items",
+      "column": "merged_into_content_item_id",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "content_items",
+      "column": "created_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "content_items",
+      "column": "updated_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "exam_subjects",
+      "column": "id",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "exam_subjects",
+      "column": "content_item_id",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "exam_subjects",
+      "column": "source_subject_key",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "exam_subjects",
+      "column": "subject_id",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exam_subjects",
+      "column": "raw_subject_label",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exam_subjects",
+      "column": "taxonomy_version",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exam_subjects",
+      "column": "mapping_status",
+      "nullable": "NO"
+    },
+    {
+      "type": "numeric",
+      "table": "exam_subjects",
+      "column": "mapping_confidence",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exam_subjects",
+      "column": "mapping_note",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exam_subjects",
+      "column": "mapping_rule_version",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "exam_subjects",
+      "column": "verified_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "integer",
+      "table": "exam_subjects",
+      "column": "display_order",
+      "nullable": "NO"
+    },
+    {
+      "type": "boolean",
+      "table": "exam_subjects",
+      "column": "is_active",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "exam_subjects",
+      "column": "created_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "exam_subjects",
+      "column": "updated_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "exams",
+      "column": "content_item_id",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "content_type",
+      "nullable": "YES"
+    },
+    {
+      "type": "smallint",
+      "table": "exams",
+      "column": "year",
+      "nullable": "YES"
+    },
+    {
+      "type": "smallint",
+      "table": "exams",
+      "column": "academic_year",
+      "nullable": "YES"
+    },
+    {
+      "type": "smallint",
+      "table": "exams",
+      "column": "exam_month",
+      "nullable": "YES"
+    },
+    {
+      "type": "date",
+      "table": "exams",
+      "column": "exam_date",
+      "nullable": "YES"
+    },
+    {
+      "type": "date",
+      "table": "exams",
+      "column": "sort_date",
+      "nullable": "YES"
+    },
+    {
+      "type": "smallint",
+      "table": "exams",
+      "column": "grade_level",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "raw_grade_label",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "exam_type",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "raw_exam_type",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "exam_round",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "curriculum_version",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "exams",
+      "column": "normalization_note",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "exams",
+      "column": "created_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "exams",
+      "column": "updated_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "resources",
+      "column": "id",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "resources",
+      "column": "content_item_id",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "resources",
+      "column": "exam_subject_id",
+      "nullable": "YES"
+    },
+    {
+      "type": "uuid",
+      "table": "resources",
+      "column": "source_post_id",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "source_resource_key",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "resource_type",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "title",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "source_label",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "source_url",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "link_kind",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "file_url",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "mime_type",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "file_extension",
+      "nullable": "YES"
+    },
+    {
+      "type": "bigint",
+      "table": "resources",
+      "column": "file_size",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "resources",
+      "column": "link_status",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "resources",
+      "column": "last_checked_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "integer",
+      "table": "resources",
+      "column": "display_order",
+      "nullable": "NO"
+    },
+    {
+      "type": "boolean",
+      "table": "resources",
+      "column": "is_active",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "resources",
+      "column": "created_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "resources",
+      "column": "updated_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "uuid",
+      "table": "source_posts",
+      "column": "id",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "source",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "external_post_id",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "url",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "title",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "category",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "source_posts",
+      "column": "source_published_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "source_posts",
+      "column": "source_updated_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "raw_excerpt",
+      "nullable": "YES"
+    },
+    {
+      "type": "jsonb",
+      "table": "source_posts",
+      "column": "raw_metadata",
+      "nullable": "NO"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "content_hash",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "parser_version",
+      "nullable": "YES"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "source_posts",
+      "column": "last_crawled_at",
+      "nullable": "YES"
+    },
+    {
+      "type": "text",
+      "table": "source_posts",
+      "column": "source_status",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "source_posts",
+      "column": "created_at",
+      "nullable": "NO"
+    },
+    {
+      "type": "timestamp with time zone",
+      "table": "source_posts",
+      "column": "updated_at",
+      "nullable": "NO"
+    }
+  ],
+  "missing_scope_existing_exams": []
+}

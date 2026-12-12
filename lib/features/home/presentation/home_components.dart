@@ -1,3 +1,5 @@
+import '../../badges/badge_pages.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,25 +26,69 @@ class HomeGreeting extends ConsumerWidget {
     final name = owner != null && profile?.id == owner
         ? profile?.displayName?.trim()
         : null;
+    final greeting = Semantics(
+      header: true,
+      child: Text(
+        name?.isNotEmpty == true
+            ? '$name님, 반가워요'
+            : owner != null
+            ? '오늘도 반가워요'
+            : '오늘도 공부를 시작해 볼까요?',
+        style: AppTokens.cardTitle,
+      ),
+    );
+    final actions = Row(
+      key: const ValueKey('home-header-actions'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        notificationEntry ?? const NotificationBell(),
+        const BadgeHeaderIcon(),
+        if (editEntry != null) editEntry!,
+      ],
+    );
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppTokens.space12),
-      child: Row(
+      padding: const EdgeInsets.only(bottom: AppTokens.space16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                name?.isNotEmpty == true
-                    ? '$name님, 반가워요'
-                    : owner != null
-                    ? '오늘도 반가워요'
-                    : '오늘도 공부를 시작해 볼까요?',
-                style: AppTokens.cardTitle,
-              ),
-            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final titleStyle = AppTokens.pageTitle.copyWith(
+                color: AppTokens.textPrimary,
+                letterSpacing: -.6,
+              );
+              final title = Text('LegendStudy+', style: titleStyle);
+              final measurement = TextPainter(
+                text: TextSpan(text: 'LegendStudy+', style: titleStyle),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+              )..layout();
+              final fits =
+                  measurement.width + 12 + 48 * 3 <= constraints.maxWidth;
+              measurement.dispose();
+              if (fits) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [title, actions],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  title,
+                  const SizedBox(height: 8),
+                  Align(alignment: Alignment.centerRight, child: actions),
+                ],
+              );
+            },
           ),
-          if (editEntry != null) editEntry!,
-          notificationEntry ?? const NotificationBell(),
+          const SizedBox(height: 16),
+          greeting,
+          const SizedBox(height: 6),
+          const Text(
+            '기출부터 성적 관리까지, 오늘의 학습을 이어가세요.',
+            style: AppTokens.secondary,
+          ),
         ],
       ),
     );
@@ -66,7 +112,10 @@ class HomeStudyCard extends ConsumerWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               const Text('오늘 공부', style: AppTokens.secondary),
-              Text(studyDuration(study.week.last), style: AppTokens.hero),
+              Text(
+                studyDuration(study.week.last),
+                style: AppTokens.hero.copyWith(color: AppTokens.primary),
+              ),
             ],
           )
         : Text(study.summary);
@@ -74,7 +123,10 @@ class HomeStudyCard extends ConsumerWidget {
       title: '나의 공부 시간',
       accentColor: AppTokens.info,
       icon: Icons.timer_outlined,
-      body: body,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [body, const HomeBadgeSummary()],
+      ),
       action: TextButton(
         onPressed: () => context.go('/study'),
         child: const Text('학습으로 이동'),

@@ -1,0 +1,95 @@
+{
+  "verified_on": "2026-12-12",
+  "base_source": "9d668c2d96519557ddcdd44b52c1f12d69a75b27",
+  "branch": "codex/meal-community-20261212",
+  "scope": "synthetic isolated; no production mutations",
+  "tests": {
+    "postgresql17": 113,
+    "flutter_community": 8,
+    "flutter_meal_deletion_regression": 51,
+    "deno_image_deletion_worker": 26,
+    "changed_files_analyze": "PASS",
+    "media_typecheck": "PASS",
+    "browser_comment_persisted_rows": 1,
+    "ported_muselry_like_controller": 6,
+    "browser_block_unblock_feed": "PASS"
+  },
+  "builds": {
+    "android_debug": "BUILT",
+    "ios_simulator": "BUILT",
+    "flutter_web_review": "BUILT"
+  },
+  "screenshots": "build/meal-review/screenshots (12 independent PNGs; synthetic tray fixture)",
+  "preview": "http://127.0.0.1:8786",
+  "not_tested": [
+    "Production JWT/Storage/Edge E2E",
+    "physical camera/permissions/HEIC",
+    "deployed cleanup cron observation",
+    "Store submission/approval"
+  ],
+  "deployment": "APPROVAL_PENDING / DEPLOYMENT_PENDING",
+  "native_build_metadata": {
+    "version": "1.0.6",
+    "build": 88,
+    "note": "Inherited pubspec compile-only debug/simulator artifacts; NOT installed or a Store candidate. APP91 release artifacts preserved."
+  },
+  "reused_source": {
+    "repository": "LC3808/muselry-app",
+    "branch": "claude/release-20261012",
+    "head": "54e20f093756df06fc86d354b6c5c5399b95e510",
+    "access": "read-only"
+  },
+  "immediate_publication_20261212": {
+    "product": "23de56ca1a744b27773d67f7ea73c18fe935283d",
+    "main_base": "fdf6046d9205e2b122a4add6ebe17ed39a3a2d7a",
+    "integration_branch": "codex/meal-release-integration-20261212",
+    "flutter_all": {
+      "pass": 2898,
+      "skip": 9
+    },
+    "flutter_meal_on_regression_pass": 123,
+    "sql": {
+      "core": 78,
+      "block": 48,
+      "notifications": 44,
+      "rollout": 7,
+      "guest_http": 19,
+      "deployment_guard": 8
+    },
+    "dart_analyze": "PASS (2 changed files)",
+    "deno_edge_check": "PASS",
+    "hosted": "NOT_TESTED",
+    "signed_builds": "NOT_BUILT_APPROVAL_PENDING",
+    "manifest_sha256": "591a080c45ede824b51674c2f2d5c49d8c8460f5b531a1fa7cdf683f64afa291",
+    "logs": {
+      "meal-integration-flutter-all": {
+        "sha256": "79b35bfe8c8b7ac6dfd015aef22be7be9a240da8de076f442240628a22e00945",
+        "path": "/private/tmp/meal-integration-flutter-all.log"
+      },
+      "meal-integration-feature-on": {
+        "sha256": "d0b675124582bf20a5010e236586d0e1c35038b1787f6dae6ff7ff74d4c132d7",
+        "path": "/private/tmp/meal-integration-feature-on.log"
+      },
+      "meal-immediate-http": {
+        "sha256": "3cdaeaebcd7f382df76e284366800bc4cf9c1abe2a4084360ca0c7eab275941a",
+        "path": "/private/tmp/meal-immediate-http.log"
+      },
+      "meal-immediate-guard": {
+        "sha256": "93e90f273ec192673916423dc7c221e20c1beb09d90aad170d8d4df2e16a6693",
+        "path": "/private/tmp/meal-immediate-guard.log"
+      },
+      "meal-immediate-rollout": {
+        "sha256": "8f470375ad637781d927c726e97ae3a928a18a8be749f951189043cc22f6a6af",
+        "path": "/private/tmp/meal-immediate-rollout.log"
+      },
+      "meal-immediate-dart-analyze": {
+        "sha256": "892e88fc599bfa5a8789b73add92c059642d9886213f2da6b045ddd5d288b6ca",
+        "path": "/private/tmp/meal-immediate-dart-analyze.log"
+      },
+      "meal-immediate-deno": {
+        "sha256": "fd7320a0ada343d81816858d8e2c24c84a99daf7f68799498c4861f4e5e9b9db",
+        "path": "/private/tmp/meal-immediate-deno.log"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "masters": [
+    {
+      "id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+      "code": "korean",
+      "name": "국어",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+      "code": "math",
+      "name": "수학",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+      "code": "english",
+      "name": "영어",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+      "code": "korean_history",
+      "name": "한국사",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "code": "integrated_social",
+      "name": "통합사회",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "code": "integrated_science",
+      "name": "통합과학",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "71d132fb-238f-5296-af51-869f69e57f4d",
+      "code": "life_ethics",
+      "name": "생활과 윤리",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "5597fd61-904e-5fd0-8426-a901f31e8009",
+      "code": "ethics_thought",
+      "name": "윤리와 사상",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "6f06297a-ede7-5a03-b130-e4da6fd08200",
+      "code": "korean_geography",
+      "name": "한국지리",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "d7665f30-741c-5a97-9530-99085fcfc85f",
+      "code": "world_geography",
+      "name": "세계지리",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "cf82e588-4309-5e5b-b593-4945f5541a3a",
+      "code": "east_asian_history",
+      "name": "동아시아사",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "5ceb7f37-8948-5917-9b79-db71b1d258a8",
+      "code": "world_history",
+      "name": "세계사",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "c6c44267-16f0-5657-b166-ec0a6b25b139",
+      "code": "economics",
+      "name": "경제",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "a22d614a-c6e8-5b83-af9a-ee4c85aeefa5",
+      "code": "politics_law",
+      "name": "정치와 법",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "57ec3296-d7a1-5eeb-bcd4-b7ae96c07112",
+      "code": "society_culture",
+      "name": "사회·문화",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "0764c70f-1f80-555b-ab8d-f81cddd36643",
+      "code": "physics_1",
+      "name": "물리학Ⅰ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "2710d864-2933-55d0-8bb0-67b02a2d95b8",
+      "code": "chemistry_1",
+      "name": "화학Ⅰ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "86e0339e-e610-56b1-8531-425e0b14418a",
+      "code": "life_science_1",
+      "name": "생명과학Ⅰ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "315e6181-f764-5bf5-b392-2a5d65919568",
+      "code": "earth_science_1",
+      "name": "지구과학Ⅰ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "31171ead-5998-5149-9a79-a62242cf2764",
+      "code": "physics_2",
+      "name": "물리학Ⅱ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "19055543-21ed-5bc9-ba48-c5b05ad4695e",
+      "code": "chemistry_2",
+      "name": "화학Ⅱ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "0f3aa8d1-226d-560c-9f9b-0e2dd99aa342",
+      "code": "life_science_2",
+      "name": "생명과학Ⅱ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "1897530a-b75f-5785-b7de-dd3c41442a14",
+      "code": "earth_science_2",
+      "name": "지구과학Ⅱ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    }
+  ],
+  "exams": [],
+  "sources": []
+}

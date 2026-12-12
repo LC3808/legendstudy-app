@@ -1,0 +1,31 @@
+{
+  "environment": "disposable PostgreSQL17, no remote DB calls",
+  "status": "PASS",
+  "checks": [
+    "install 4 exams / 96 identities / 110 inactive rows",
+    "typed payload equality and inactive flags",
+    "RLS policies, function definitions, grants unchanged",
+    "existing user bookmark unchanged",
+    "existing exam remains active",
+    "anon sees no new content",
+    "authenticated sees no new subjects",
+    "user cannot create exams",
+    "idempotent reapply unchanged",
+    "non-destructive stop and preserved-ID reapply",
+    "changed master identity fails closed",
+    "disabled master fails closed",
+    "concurrent non-advisory exam writer blocked before duplicate check",
+    "modified candidate row fails closed",
+    "same exam different ID collision fails closed",
+    "no invented subject master",
+    "missing taxonomy retained unmapped",
+    "CSAT academic and execution years separate",
+    "source and subject identities unique"
+  ],
+  "not_tested": [
+    "production installation",
+    "public activation",
+    "answer-key readiness",
+    "device flow for absent exams"
+  ]
+}

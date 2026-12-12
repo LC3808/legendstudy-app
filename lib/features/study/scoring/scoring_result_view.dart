@@ -1,3 +1,5 @@
+import '../../wrong_notes/wrong_note_host.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -5,6 +7,7 @@ import 'scoring_display_title.dart';
 import 'scoring_models.dart';
 import 'exam_title_banner.dart';
 import 'practice_grade.dart';
+import 'mock_result_history.dart';
 
 /// Presentation only; the immutable score, answer and provenance stay intact.
 class ScoringResultView extends StatelessWidget {
@@ -14,7 +17,11 @@ class ScoringResultView extends StatelessWidget {
     required this.guest,
     this.sessionChanges,
     this.canReadResult,
+    this.storedResult,
+    this.gradeMessage,
   });
+  final MockResultRecord? storedResult;
+  final String? gradeMessage;
   final ScoringAttempt attempt;
   final bool guest;
   final Listenable? sessionChanges;
@@ -60,8 +67,11 @@ class ScoringResultView extends StatelessWidget {
                       key: ValueKey('review-jump-$n'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: color,
-                        side: BorderSide(color: color),
-                        minimumSize: const Size(56, 48),
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                        ),
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                       ),
                       onPressed: () => openAnswers(context, n),
                       child: Text('$n번'),
@@ -78,18 +88,28 @@ class ScoringResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final score = attempt.result!;
+    // Version-pinned resolver enforces official A/B before external C and
+    // backtested internal D. Stored authenticated projections stay authoritative.
     final referenceGrade = PracticeGrade.forAttempt(attempt);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ExamTitleBanner(title: attempt.title, subject: attempt.subject),
+        if (!guest)
+          WrongNoteEntry(
+            attemptId: attempt.id,
+            label: storedResult == null ? '이번 시험 오답 확인' : '해당 시험 오답 확인',
+          ),
+        if (storedResult?.examContext.isNotEmpty == true)
+          Text(storedResult!.examContext, style: AppTokens.caption),
         const SizedBox(height: 20),
         Container(
           key: const Key('score-summary-banner'),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: const Color(0xFFEAF2FA),
-            border: Border.all(color: AppTokens.info, width: 1.5),
+            color: Theme.of(context).colorScheme.primaryContainer,
+            border: Border.all(color: AppTokens.cardBorder, width: 1.25),
+            boxShadow: AppTokens.majorSurfaceShadow,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -100,17 +120,28 @@ class ScoringResultView extends StatelessWidget {
                 child: ExcludeSemantics(
                   child: Text(
                     '${score.rawScore} / ${score.maxScore}점',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
-                      color: AppTokens.info,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                 ),
               ),
-              if (score.hasGradeBasis && score.grade != null) ...[
+              if (gradeMessage != null) ...[
                 const SizedBox(height: 6),
-                Text(score.gradeLabel, style: AppTokens.sectionTitle),
+                Text(gradeMessage!),
+              ] else if (storedResult != null) ...[
+                const SizedBox(height: 6),
+                Text(storedResult!.gradeLabel, style: AppTokens.sectionTitle),
+                if (storedResult!.gradeKind != 'unavailable')
+                  Material(
+                    color: Colors.transparent,
+                    child: ExpansionTile(
+                      title: const Text('적용 등급컷'),
+                      children: [Text(storedResult!.cutoffDescription)],
+                    ),
+                  ),
               ] else if (referenceGrade != null) ...[
                 const SizedBox(height: 10),
                 Text(
@@ -118,15 +149,38 @@ class ScoringResultView extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 23,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF8E4600),
+                    color: AppTokens.primaryInk,
                   ),
                 ),
-                if (referenceGrade.estimated)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 4),
-                    child: Text('유사 시험 원점수 기준', style: TextStyle(fontSize: 13)),
+                Material(
+                  color: Colors.transparent,
+                  child: ExpansionTile(
+                    title: const Text('적용 등급컷'),
+                    children: [
+                      for (final basis in referenceGrade.basis) Text(basis),
+                      for (final url in referenceGrade.urls)
+                        SelectableText(url),
+                      if (referenceGrade.estimated)
+                        const Text(
+                          '과거 동일 유형 시험 자료로 산출한 추정입니다. 실제 성적표 등급과 다를 수 있어요.',
+                        ),
+                      for (var i = 0; i < referenceGrade.thresholds.length; i++)
+                        Text(
+                          '${i + 1}등급: '
+                          '${referenceGrade.thresholds[i][0] == referenceGrade.thresholds[i][1] ? referenceGrade.thresholds[i][0] : '${referenceGrade.thresholds[i][0]}~${referenceGrade.thresholds[i][1]}'}점',
+                        ),
+                    ],
                   ),
+                ),
+              ] else if (score.hasGradeBasis && score.grade != null) ...[
+                const SizedBox(height: 6),
+                Text(score.gradeLabel, style: AppTokens.sectionTitle),
               ],
+              if (gradeMessage == null &&
+                  storedResult == null &&
+                  !score.hasGradeBasis &&
+                  referenceGrade == null)
+                const Text('등급 산출 준비 중'),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 20,
@@ -158,7 +212,7 @@ class ScoringResultView extends StatelessWidget {
           icon: const Icon(Icons.fact_check_outlined),
           label: const Text('답안 확인'),
           style: FilledButton.styleFrom(
-            backgroundColor: AppTokens.textPrimary,
+            backgroundColor: AppTokens.primary,
             foregroundColor: Colors.white,
             minimumSize: const Size(48, 52),
           ),
@@ -300,7 +354,9 @@ class _AnswerCard extends StatelessWidget {
                 : a.submitted == null
                 ? Colors.white
                 : const Color(0xFFFFF4F4),
-            border: Border.all(color: color, width: 1.2),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(

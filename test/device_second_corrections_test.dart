@@ -299,38 +299,41 @@ void main() {
       }
     },
   );
-  test('seven days, weekday order, compact weekly/monthly labels and dynamic zero-safe ratios', () {
-    final day = DateTime.utc(2026, 9, 23);
-    final days = trendDates(TrendPeriod.daily, day);
-    expect(days.length, 7);
-    expect(days.first, DateTime.utc(2026, 9, 17));
-    expect(days.last, day);
-    expect(trendLabels(TrendPeriod.daily, days), [
-      '목',
-      '금',
-      '토',
-      '일',
-      '월',
-      '화',
-      '수',
-    ]);
-    final weeks = trendLabels(
-      TrendPeriod.weekly,
-      trendDates(TrendPeriod.weekly, day),
-    );
-    expect(weeks.where((s) => s.isNotEmpty).toList(), ['8월', '9월']);
-    expect(
-      trendLabels(TrendPeriod.monthly, trendDates(TrendPeriod.monthly, day)),
-      ['4월', '5월', '6월', '7월', '8월', '9월'],
-    );
-    final max = studyChartCeiling([0, 30, 60, 120, 180]);
-    expect(max, 180);
-    expect(studyBarHeight(180, max), 160);
-    expect(studyBarHeight(90, max), 80);
-    expect(studyBarHeight(45, max), 40);
-    expect(studyBarHeight(0, max), 0);
-    expect(studyBarHeight(0, studyChartCeiling([0, 0])), 0);
-  });
+  test(
+    'seven days, weekday order, compact weekly/monthly labels and dynamic zero-safe ratios',
+    () {
+      final day = DateTime.utc(2026, 9, 23);
+      final days = trendDates(TrendPeriod.daily, day);
+      expect(days.length, 7);
+      expect(days.first, DateTime.utc(2026, 9, 17));
+      expect(days.last, day);
+      expect(trendLabels(TrendPeriod.daily, days), [
+        '목',
+        '금',
+        '토',
+        '일',
+        '월',
+        '화',
+        '수',
+      ]);
+      final weeks = trendLabels(
+        TrendPeriod.weekly,
+        trendDates(TrendPeriod.weekly, day),
+      );
+      expect(weeks.where((s) => s.isNotEmpty).toList(), ['8월', '9월']);
+      expect(
+        trendLabels(TrendPeriod.monthly, trendDates(TrendPeriod.monthly, day)),
+        ['4월', '5월', '6월', '7월', '8월', '9월'],
+      );
+      final max = studyChartCeiling([0, 30, 60, 120, 180]);
+      expect(max, 180);
+      expect(studyBarHeight(180, max), 160);
+      expect(studyBarHeight(90, max), 80);
+      expect(studyBarHeight(45, max), 40);
+      expect(studyBarHeight(0, max), 0);
+      expect(studyBarHeight(0, studyChartCeiling([0, 0])), 0);
+    },
+  );
   testWidgets(
     'LAB detail routes are independent and old scores URL remains valid',
     (t) async {
@@ -346,7 +349,7 @@ void main() {
         UncontrolledProviderScope(container: c, child: const LegendStudyApp()),
       );
       await t.pumpAndSettle();
-      // Canonical LAB home: 내신 LAB / 수능 LAB are 준비 중 detail pages.
+      // School analysis stays pending; mock LAB reaches the existing native results.
       await t.tap(find.text('내신 LAB'));
       await t.pumpAndSettle();
       expect(find.byType(LabComingSoonPage), findsOneWidget);
@@ -355,7 +358,11 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('수능 LAB'));
       await t.pumpAndSettle();
-      expect(find.byType(LabComingSoonPage), findsOneWidget);
+      expect(find.byType(ScoreOverviewPage), findsOneWidget);
+      expect(find.byType(LabComingSoonPage), findsNothing);
+      expect(find.text('수능 LAB'), findsOneWidget);
+      expect(find.text('수능 LAB 성적 기록'), findsNothing);
+      expect(find.text('모의고사로 가기'), findsOneWidget);
       router.pop();
       await t.pumpAndSettle();
       // Legacy score URLs still resolve (routes preserved, reachable from MY).

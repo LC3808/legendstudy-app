@@ -1,0 +1,16 @@
+{
+  "status": "ISOLATED_TESTED_OWNER_APPROVAL_REQUIRED",
+  "production_applied": false,
+  "payout_executed": false,
+  "source_engine_md5": "a45a29db452aca46704a18054d24e20a",
+  "sha256": {
+    "20261207155103_badge_period_history_bundle_candidate.sql": "4aaf972c9d263074994a3d2edccf9269a37d6bdf11c2e71c6c7d3c675e8d9f0a",
+    "preflight.sql": "0e652c2d8f2f0006be40da534e970fa76b54229c1bb96952f082b56705f24367",
+    "verify.sql": "26c040c4034496b0c54f748e46098927e5b418017675e3fabc3fd52dda5bd637",
+    "rollback.sql": "a58d26b0bf6c62ad85d89822d608313f5eba93f7ccfbdad7833365f1715b00b1",
+    "reapply.sql": "f8723ae26de1ddf6ffda126e057d24cee90b4e55d09764f92f6a8f55fb4437bc",
+    "preview.sql": "16abe50972b37dfa1fb3365a5a7ac03fc58d95df23e42dc1f687d77ee64d28b8",
+    "source-fingerprint-expression.sql": "7c8d9d74202716d5d8b91319c24ed5b4e9a6385a49f20808323aee3f14a2fe0d",
+    "build_approval_packet.py": "8ff97fde6bb5e740cedf403675de7cfc3f093ff2f595c751637b7af7c6733062"
+  }
+}

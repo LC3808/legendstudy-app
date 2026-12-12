@@ -1,3 +1,7 @@
+import '../features/meal_community/meal_pages.dart';
+import '../features/meal_community/meal_repository.dart';
+import '../features/wrong_notes/wrong_note_host.dart';
+import '../features/badges/badge_pages.dart';
 import '../features/learning/learning_widgets.dart';
 import '../features/analytics/usage_tracking.dart';
 import '../features/notices/notices.dart';
@@ -94,6 +98,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         : '/home',
     routes: [
       GoRoute(
+        path: '/wrong-notes',
+        builder: (_, state) =>
+            WrongNoteHost(attemptId: state.uri.queryParameters['attempt']),
+      ),
+      GoRoute(
         path: '/study/schools',
         builder: (_, _) => const SchoolRankingPage(),
       ),
@@ -120,6 +129,25 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      if (mealCommunityEnabled) ...[
+        GoRoute(
+          path: '/meals/community/:postId',
+          builder: (_, state) =>
+              MealDetailPage(id: state.pathParameters['postId']!),
+        ),
+        GoRoute(
+          path: '/meals/community',
+          builder: (_, _) => const MealFeedPage(),
+        ),
+        GoRoute(
+          path: '/my/meal-posts',
+          builder: (_, _) => const MealFeedPage(initialScope: 'mine'),
+        ),
+        GoRoute(
+          path: '/my/admin/meals',
+          builder: (_, _) => const MealAdminPage(),
+        ),
+      ],
       GoRoute(path: '/', redirect: (context, state) => '/home'),
       GoRoute(path: '/browse', redirect: (_, _) => '/materials'),
       GoRoute(path: '/saved', redirect: (_, _) => '/my/saved'),
@@ -164,6 +192,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: NoticeDetailPage(id: state.pathParameters['id']!),
         ),
       ),
+      GoRoute(path: '/badges', builder: (_, _) => const BadgeExperiencePage()),
       GoRoute(
         path: '/notifications',
         builder: (_, _) =>
@@ -233,11 +262,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'csat-mock',
                     builder: (_, _) => const NestedPage(
                       title: '수능 LAB',
-                      child: LabComingSoonPage(
-                        title: '수능 LAB',
-                        lead: '모의고사·수능 성적을 입력하면 영역별 강점과 보완이 필요한 부분을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
-                        note: '성적 변화까지 한눈에 확인할 수 있도록 준비하고 있습니다.',
-                      ),
+                      child: ScoreOverviewPage(),
                     ),
                   ),
                   GoRoute(
@@ -264,6 +289,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/my',
                 builder: (context, state) => const ProfilePage(),
                 routes: [
+                  GoRoute(path: 'badges', redirect: (_, _) => '/badges'),
                   GoRoute(
                     path: 'credits',
                     builder: (_, _) => const NestedPage(

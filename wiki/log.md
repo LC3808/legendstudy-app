@@ -6514,3 +6514,9 @@ Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반
 ## 2026-12-12 — 내신 LAB 공식 공개 자료·운영 준비
 
 제품 `d1887f22`: 종합PDF/기관 조사→2028모집1070·3개년입결9435지표→공개입결 화면,5과목한글분리PDF와Worker수정,기본OFF실행SQL62checks. Flutter3091/11SKIP·AnalyzePASS. 실제Auth/Storage/유료AI/전체환산/운영배포미완. [실제 범위·출처·차단점](internal-lab-phase0-20261212.md#official-public-data--2026-12-12). 급식 별도진행·APP91/HOLD보존.
+
+## 2026-12-12 — 급식 즉시 공개·P0/P2 수정
+
+Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정 즉시공개·hidden 작성자수정 유지·관리자 사후 검색/학교필터/복구 구현. guest NULL fail-closed와 실제HTTP19, 배포guard8, SQL170/복구7, focusedFlutter53/최종UI12 PASS. [정책·리뷰 조치·패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 운영/스토어 변경0; main 후보 통합과 최종 승인 단계 분리.
+
+- 후속 통합 검증: 최신 main fdf6046d에 APP91 소스+급식23de56ca를 선별 적용한 별도 후보, 전체Flutter2898/9SKIP·ON123 PASS. package manifest31 SHA591a080c…afa291, 생산DB metadata만 재확인·신규배포0. APP92 1.0.10(92)는 관리콘솔 최신build 확인 전 제안; signed build/main 반영/운영실계정 QA/Store 승인 단계 잔여.

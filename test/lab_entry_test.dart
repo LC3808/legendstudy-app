@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -107,19 +106,19 @@ void main() {
           expect(find.byType(LegendStudyLabEntry), findsOneWidget);
           await tester.ensureVisible(find.byType(LegendStudyLabEntry));
           await tester.pumpAndSettle();
+          expect(find.text('웹에서 이용하기 ↗'), findsNothing);
           expect(
-            tester.getSize(find.widgetWithText(TextButton, '웹에서 이용하기 ↗')).height,
-            greaterThanOrEqualTo(48),
+            find.text('긴 답안을 작성하거나 결과를 자세히 살펴볼 때는 웹에서 더 편리하게 이용할 수 있어요.'),
+            findsOneWidget,
+          );
+          expect(find.text('이용 가능'), findsNothing);
+          expect(
+            tester.getTopLeft(find.text('수능 LAB')).dy,
+            lessThan(tester.getTopLeft(find.text('내신 LAB')).dy),
           );
           await preview.capture(tester, name);
           await nativeCapture?.call(name);
-          // The 논술 LAB card sits below the two 준비 중 cards; under 200% text the
-          // secondary web CTA can fall past the fold, so scroll it in before tap.
-          await tester.ensureVisible(find.text('웹에서 이용하기 ↗'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('웹에서 이용하기 ↗'));
-          await tester.pumpAndSettle();
-          expect(opened.map((u) => u.toString()), [legendStudyLabUrl]);
+          expect(opened, isEmpty);
           expect(find.byType(home ? HomePage : LabPage), findsOneWidget);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
@@ -127,39 +126,4 @@ void main() {
       }
     }
   }
-  testWidgets(
-    'LAB busy prevents duplicate; safe failure allows retry and return',
-    (tester) async {
-      final pending = Completer<bool>();
-      var calls = 0;
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            externalOpenerProvider.overrideWithValue((uri) {
-              calls++;
-              if (calls == 1) return pending.future;
-              if (calls == 2) throw StateError('private platform error');
-              return Future.value(true);
-            }),
-          ],
-          child: preview.app(const LegendStudyLabEntry()),
-        ),
-      );
-      await tester.tap(find.text('웹에서 이용하기 ↗'));
-      await tester.tap(find.text('웹에서 이용하기 ↗'));
-      await tester.pump();
-      expect(calls, 1);
-      pending.complete(false);
-      await tester.pumpAndSettle();
-      expect(find.text('외부 링크를 열지 못했어요. 다시 시도해 주세요.'), findsOneWidget);
-      await tester.tap(find.text('웹에서 이용하기 ↗'));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('private platform'), findsNothing);
-      expect(find.text('외부 링크를 열지 못했어요. 다시 시도해 주세요.'), findsOneWidget);
-      await tester.tap(find.text('웹에서 이용하기 ↗'));
-      await tester.pumpAndSettle();
-      expect(calls, 3);
-      expect(find.text('외부 링크를 열지 못했어요. 다시 시도해 주세요.'), findsNothing);
-    },
-  );
 }
