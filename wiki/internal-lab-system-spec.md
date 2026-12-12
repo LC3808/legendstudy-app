@@ -4,6 +4,8 @@
 
 현재 작업은 설계 검증까지다. 기존 구현 후보 `e4e9c417`/개발 브랜치 `codex/internal-lab-phase1-20261212`는 참고·보존하며 추가 Backend/제품 구현, 실제 데이터 확보·반입·전수 OCR·엑셀 재작업을 보류한다. Owner가 이 명세를 검토한 후 후속 구현 범위를 확정한다. 이전 Phase1 구현·OCR 테스트는 역사적 증거이며 이번 상세 명세의 구현 완료 근거가 아니다. APP90/오답노트/Taxonomy15fe19c2/셀티·AWS HOLD를 유지한다.
 
+추가 Owner 결정: **2028 대입·첫5등급 cohort 중심**의 [Codex 독립 설계·공식 근거](internal-lab-2028-design.md)를 적용한다. 9등급 지속 지원, Claude 독립안 수령·교차 검증·통합안 검토 전 대규모 구현/실제 구축/운영 Migration 금지. 기존 상세 명세의 프로필·분포·Rule 계약은 이 후속 수정과 함께 읽는다.
+
 ## A. 5개 시스템과 공통 인프라
 
 ```mermaid
@@ -57,7 +59,7 @@ D1은 명칭이 아닌 공식/검수 key와 버전을 제공한다. D2와 D4는 
 
 ## C–E. 논리 ERD·물리 Schema·Dictionary
 
-전체 관계도와 **50개 목표 테이블 / 476개 컬럼**은 [Dictionary](internal-lab-data-dictionary.md)에 있으며 PK/FK/type/NULL/Unique/Check/Index/RLS/revision/생성·수정·삭제를 각 테이블에 정의했다. 50개를 한꺼번에 배포하는 계획이 아니다. 기능별 구현에 필요한 하위 집합과 후속 확장 표를 구분해 단계적으로 검토한다. DDL은 `wiki/design/internal-lab-schema.draft.sql`이며 migrations/ 폴더 밖에 두고 DDL 실행 전 강제 예외+마지막 ROLLBACK으로 오적용을 차단한다. 실제 Migration 파일은 Owner 검토 후 별도 생성한다.
+전체 관계도와 **50개 목표 테이블 / 494개 컬럼**은 [Dictionary](internal-lab-data-dictionary.md)에 있으며 PK/FK/type/NULL/Unique/Check/Index/RLS/revision/생성·수정·삭제를 각 테이블에 정의했다. 50개를 한꺼번에 배포하는 계획이 아니다. 기능별 구현에 필요한 하위 집합과 후속 확장 표를 구분해 단계적으로 검토한다. DDL은 `wiki/design/internal-lab-schema.draft.sql`이며 migrations/ 폴더 밖에 두고 DDL 실행 전 강제 예외+마지막 ROLLBACK으로 오적용을 차단한다. 실제 Migration 파일은 Owner 검토 후 별도 생성한다.
 
 핵심 논리 cardinality: user 1:N context revisions·transcripts; transcript 1:N transcript revisions; revision 1:N course results. curriculum revision 1:N subject/scheme revisions. university 1:N 연도·캠퍼스 unit; unit 1:N route; route 1:N rule revision/공식 입결. dataset 1:N 연구학생; 연구학생 1:N 학기 revision·지원; 지원 1:N outcome event. exam 1:N source revision; source 1:N asset links·문항 occurrence; content revision N:M passage/answer/explanation via content_links. job 1:N inputs/attempts, job 0..1 usage reservation; account 1:N ledger, ledger N:M earn allocations. trial은 user×canonical trial subject에 정확히 최대1 claim.
 
@@ -93,8 +95,8 @@ CourseFacts의 숫자는 exact decimal로 파싱하고 DB numeric/서버 Decimal
 
 | 값/범위 | 검증·출력 |
 |---|---|
-| 원점수/만점/평균/stddev/수강자수/성취도분포 | 모두 optional NULL; present일 때 type/range·원점수≤만점, stddev≥0, 수강자수 양정수, scheme 허용필드, 분포 항목별0..100 및 exact합100. 대시/문자O는0으로 바꾸지 않음 |
-| 미이수/미수강 | completion=not_taken + 성적값NULL. 빈 등급은 unknown/blank이며 미이수로 단정0. row 누락도 coverage에 표시 |
+| 원점수/만점/평균/stddev/수강자수/성취도분포 | 모두 optional NULL; present일 때 type/range·원점수≤만점, stddev≥0, 수강자수 양정수, scheme 허용필드, 분포 항목별0..100 및 해당 기재 프로필의 반올림 오차 검사. 대시/문자O는0으로 바꾸지 않음 |
+| 미수강/미이수 | not_taken은 미수강+성적NULL. not_completed는 수강 후 미이수이며 별도 사실/학점 상태. retaken/substituted는 이전 과목 연결을 보존. 빈 등급·행 누락으로 단정하지 않음 |
 | 학기 평균 | 선택한 한 학기 exact revisions, 같은scheme 안 `Σrank×weight/Σweight`; 반올림 최종1회 half-up2. eligible/missing/not_taken/weight_sum 포함 |
 | 누적 평균 | 명시 학기 목록의 course들을 합산; 학기 평균들의 단순평균 금지. 중복 학기 latest/지정 revision 선택을 요청에 고정 |
 | 전체/교과 조합 | 전체, 국영수/국영수사/국영수과 및 선택교과, 매핑불명은 분모0으로 넣지 않고 missing. 진접고 미확보1학년1학기를 완전6학기 성적으로 표현0 |
@@ -220,7 +222,7 @@ DSL v1은 JSON AST allowlist. 입력 leaf=`course`, `context`, `csat`의 명명 
 |---|---|---|
 | N1 체험단위 | 교과군/공식세부과목, 교육과정변경·수능/내신체험공유범위·문항수 | resolver/policy확정전claim불가, 횟수policy변경초기화금지 |
 | N2 보상·회수 | 가치delta판정담당, 지급량·유효기간·기여분쟁·기사용분회수 | award/expire/reversal실제발행0 |
-| N3 상품 | 통합feature·기간·quota·가격·points환산/중첩·환불·만료중세션 | grant/quote실제상품미활성 |
+| N3 상품 | 확정된 수능/내신 통합 프리미엄 내 세부feature·기간·quota·가격·points환산/중첩·환불·만료중세션 | grant/quote실제상품미활성 |
 | N4 권리 | 학교기출원본/파생/AI변형허용근거, 공개승인역할·이의신청 | verified rights없는공개/생성0 |
 | N5 연구 governance | 진접고/향후dataset 목적·적법취득·동의·비식별검수·접근자·retention/철회 | source보존만, 전수OCR·ImportHOLD |
 | N6 개인정보 보관 | 개인원본/초안/학습·연구·transaction·suppression·provider사용고지 | 정해지지않은장기보관/재가입지문수집0 |
@@ -242,3 +244,5 @@ A 전체시스템/B Domain: 이 문서A–B. C ERD/D 물리Schema/E Dictionary: 
 설계 소스는 전용 브랜치 `d59e199b`이다. 공식 게시 시 main `09b3fe63`의 APP90 출시 확인·APP91 준비 기록을 보존해 Wiki 변경만 선택 반영했다. 이 작업은 해당 제품 코드의 병합·배포를 수행하지 않는다.
 
 공식 Wiki 게시 `22b98714` push 후 공식 main checkout에서 `python3 tool/check_wiki_handoff.py --official`을 실행해 OFFICIAL_WIKI/HANDOFF_READINESS/WIKI_STRUCTURE/RELEASE_CONSISTENCY/GIT_BASELINE PASS를 확인했다. current-status 11,905bytes, 내부 링크 4,446개. 이 검사는 문서·Git 정합성 검사이며 운영 런타임 검증이 아니다. APP90 AAB/IPA의 기존 SHA256 일치도 확인했다.
+
+2028 추가 설계는 50테이블494컬럼·42API/125Schema·DSL v2 28연산으로 보완했다. 기존 정적 검증16건에 2028 합성 계약31건을 추가했다. 상세 근거·미확정·교차검증 상태는 [2028 설계](internal-lab-2028-design.md)를 따른다. 이전 476컬럼/116Schema 검증 수치는 당시 이력이다.

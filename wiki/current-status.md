@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-[내신 상세설계 검토대기](internal-lab-system-spec.md): 1A/B/C 명세. 추가구현·자료반입·진접고OCR HOLD, 운영0.
+[내신2028 설계](internal-lab-2028-design.md): Codex완료·Claude교차검증대기. 구현·자료반입·진접고OCR·운영HOLD.
 
 ## 2026-12-12 오답노트
 

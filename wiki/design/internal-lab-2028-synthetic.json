@@ -1,0 +1,257 @@
+{
+  "synthetic": true,
+  "component": "grade_A_only",
+  "not_full_official_conversion": true,
+  "rule": {
+    "dsl_version": "2",
+    "source_asset_id": "00000000-0000-4000-8000-000000000001",
+    "scheme_revision_id": "00000000-0000-4000-8000-000000000001",
+    "nodes": [
+      {
+        "id": "courses",
+        "op": "ref",
+        "scope": "dataset",
+        "args": [],
+        "params": {
+          "path": "courses"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "rank",
+        "op": "row_field",
+        "scope": "row",
+        "args": [],
+        "params": {
+          "field": "rank_grade"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "rank_points",
+        "op": "lookup",
+        "scope": "row",
+        "args": [
+          "rank"
+        ],
+        "params": {
+          "entries": [
+            {
+              "key": 1,
+              "value": 70
+            },
+            {
+              "key": 2,
+              "value": 63
+            },
+            {
+              "key": 3,
+              "value": 45
+            },
+            {
+              "key": 4,
+              "value": 25
+            },
+            {
+              "key": 5,
+              "value": 0
+            }
+          ],
+          "missing": "unknown"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "graded",
+        "op": "map_rows",
+        "scope": "dataset",
+        "args": [
+          "courses",
+          "rank_points"
+        ],
+        "params": {
+          "output_field": "calc_grade"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "achievement",
+        "op": "row_field",
+        "scope": "row",
+        "args": [],
+        "params": {
+          "field": "achievement"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "achievement_points",
+        "op": "lookup",
+        "scope": "row",
+        "args": [
+          "achievement"
+        ],
+        "params": {
+          "entries": [
+            {
+              "key": "A",
+              "value": 30
+            },
+            {
+              "key": "B",
+              "value": 27
+            },
+            {
+              "key": "C",
+              "value": 20
+            },
+            {
+              "key": "D",
+              "value": 10
+            },
+            {
+              "key": "E",
+              "value": 0
+            }
+          ],
+          "missing": "unknown"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "both",
+        "op": "map_rows",
+        "scope": "dataset",
+        "args": [
+          "graded",
+          "achievement_points"
+        ],
+        "params": {
+          "output_field": "calc_achievement"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "g",
+        "op": "row_field",
+        "scope": "row",
+        "args": [],
+        "params": {
+          "field": "calc_grade"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "a",
+        "op": "row_field",
+        "scope": "row",
+        "args": [],
+        "params": {
+          "field": "calc_achievement"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "per_course",
+        "op": "add",
+        "scope": "row",
+        "args": [
+          "g",
+          "a"
+        ],
+        "params": {},
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "scored",
+        "op": "map_rows",
+        "scope": "dataset",
+        "args": [
+          "both",
+          "per_course"
+        ],
+        "params": {
+          "output_field": "calc_score"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "score",
+        "op": "weighted_mean",
+        "scope": "dataset",
+        "args": [
+          "scored"
+        ],
+        "params": {
+          "value_field": "calc_score",
+          "weight_field": "weight",
+          "missing": "unknown"
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "eligibility",
+        "op": "unknown",
+        "scope": "dataset",
+        "args": [],
+        "params": {
+          "reason": "synthetic_component_only",
+          "missing_fields": []
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "csat",
+        "op": "unknown",
+        "scope": "dataset",
+        "args": [],
+        "params": {
+          "reason": "actual_result_not_available",
+          "missing_fields": []
+        },
+        "source_locator": "SYNTHETIC: U1 grade-A arithmetic slice only; not full conversion"
+      },
+      {
+        "id": "total_unavailable",
+        "op": "unknown",
+        "scope": "dataset",
+        "args": [],
+        "params": {
+          "reason": "full_route_not_computable_from_grade_A_only",
+          "missing_fields": [
+            "grade_B_detail",
+            "qualitative_stage"
+          ]
+        },
+        "source_locator": "SYNTHETIC partial-result contract"
+      }
+    ],
+    "outputs": {
+      "score": "total_unavailable",
+      "eligibility": "eligibility",
+      "csat_minimum": "csat",
+      "components": {
+        "grade_a": "score"
+      }
+    }
+  },
+  "rows": [
+    {
+      "rank_grade": 2,
+      "achievement": "B",
+      "weight": "3"
+    },
+    {
+      "rank_grade": 1,
+      "achievement": "A",
+      "weight": "4"
+    },
+    {
+      "rank_grade": 3,
+      "achievement": "C",
+      "weight": "3"
+    }
+  ],
+  "expected_component": "86.50",
+  "expected_total": null
+}

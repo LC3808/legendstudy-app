@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LegendStudy Internal LAB DESIGN ONLY",
-    "version": "1.0.0-draft",
+    "version": "1.0-design-2028-review",
     "description": "No endpoint is deployed by this design. Owner review precedes implementation."
   },
   "servers": [],
@@ -2326,6 +2326,9 @@
             "enum": [
               "completed",
               "not_taken",
+              "not_completed",
+              "retaken",
+              "substituted",
               "unknown"
             ]
           },
@@ -2337,7 +2340,9 @@
                 "present",
                 "blank",
                 "not_applicable",
-                "unreadable"
+                "not_recorded",
+                "unreadable",
+                "unknown"
               ]
             }
           },
@@ -2361,6 +2366,47 @@
               "null"
             ],
             "maxLength": 200
+          },
+          "recording_context": {
+            "$ref": "#/components/schemas/RecordingContext"
+          },
+          "completion_mark": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "P",
+                  "F",
+                  "I"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "earned_credits": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 9999999.99
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "replaces_course_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -2382,7 +2428,11 @@
           "field_states",
           "source_regions",
           "subject_group_label",
-          "category_label"
+          "category_label",
+          "recording_context",
+          "completion_mark",
+          "earned_credits",
+          "replaces_course_key"
         ],
         "allOf": [
           {
@@ -2429,6 +2479,62 @@
                   "type": "null"
                 },
                 "achievement": {
+                  "type": "null"
+                },
+                "earned_credits": {
+                  "type": "null"
+                },
+                "completion_mark": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "completion": {
+                  "const": "not_completed"
+                },
+                "recording_context": {
+                  "properties": {
+                    "document_kind": {
+                      "const": "student_record"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "weight": {
+                  "type": "null"
+                },
+                "weight_kind": {
+                  "type": "null"
+                },
+                "raw_score": {
+                  "type": "null"
+                },
+                "maximum_score": {
+                  "type": "null"
+                },
+                "course_mean": {
+                  "type": "null"
+                },
+                "standard_deviation": {
+                  "type": "null"
+                },
+                "rank_grade": {
+                  "type": "null"
+                },
+                "achievement": {
+                  "type": "null"
+                },
+                "achievement_distribution": {
+                  "type": "null"
+                },
+                "enrollment_count": {
                   "type": "null"
                 }
               }
@@ -2703,6 +2809,34 @@
               "maxLength": 500
             },
             "maxItems": 1000
+          },
+          "source_stage": {
+            "type": "string",
+            "enum": [
+              "advance_notice",
+              "plan",
+              "final",
+              "correction"
+            ]
+          },
+          "calculation_status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "components": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/AnalysisComponent"
+            }
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/ComparisonGate"
           }
         },
         "required": [
@@ -2715,7 +2849,33 @@
           "input_hash",
           "rule_hash",
           "trace",
-          "limitations"
+          "limitations",
+          "source_stage",
+          "calculation_status",
+          "components",
+          "comparison"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "calculation_status": {
+                  "enum": [
+                    "partial",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "type": "null"
+                }
+              }
+            }
+          }
         ]
       },
       "Prediction": {
@@ -6855,6 +7015,844 @@
         "required": [
           "items",
           "page"
+        ]
+      },
+      "RecordingContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "academic_year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "common",
+              "general",
+              "career",
+              "convergence",
+              "vocational",
+              "special_education",
+              "liberal",
+              "unknown"
+            ]
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "regular",
+              "joint",
+              "online_school",
+              "outside_school",
+              "online_content",
+              "unknown"
+            ]
+          },
+          "document_kind": {
+            "type": "string",
+            "enum": [
+              "student_record",
+              "school_report",
+              "manual",
+              "unknown"
+            ]
+          },
+          "remarks": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "academic_year",
+          "category",
+          "delivery",
+          "document_kind",
+          "remarks"
+        ]
+      },
+      "AnalysisComponent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "calculated",
+              "needs_input",
+              "rule_incomplete",
+              "qualitative_only",
+              "not_applicable"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "source_locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "reason_codes": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "value",
+          "maximum",
+          "unit",
+          "source_locator",
+          "reason_codes"
+        ]
+      },
+      "ComparisonGate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "comparable",
+              "outcome_not_available",
+              "incomparable_regime",
+              "incomparable_population",
+              "unknown_metadata"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "reference_revision_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "reason_codes",
+          "reference_revision_id"
+        ]
+      },
+      "Csat2028Snapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exam_regime": {
+            "const": "csat2028"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "actual",
+              "mock",
+              "scenario"
+            ]
+          },
+          "exam_occurrence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taken_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "areas": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "area": {
+                  "type": "string",
+                  "enum": [
+                    "korean",
+                    "mathematics",
+                    "english",
+                    "korean_history",
+                    "integrated_social",
+                    "integrated_science",
+                    "vocational",
+                    "second_language_hanja"
+                  ]
+                },
+                "taken": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "grade": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "standard_score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "percentile": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "area",
+                "taken",
+                "grade",
+                "standard_score",
+                "percentile"
+              ]
+            }
+          }
+        },
+        "required": [
+          "exam_regime",
+          "source_kind",
+          "exam_occurrence_id",
+          "taken_on",
+          "areas"
+        ]
+      },
+      "RecordingDefinition": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scheme_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "grade_regime": {
+            "type": "string",
+            "enum": [
+              "rank5",
+              "rank9",
+              "achievement",
+              "pass",
+              "ungraded"
+            ]
+          },
+          "allowed_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "raw_score",
+                "course_mean",
+                "standard_deviation",
+                "achievement",
+                "achievement_distribution",
+                "rank_grade",
+                "enrollment_count",
+                "completion_mark"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "achievement_labels": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "distribution_decimal_places": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "applies_to": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "subject_revision_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "uniqueItems": true
+              },
+              "group_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "category_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "common",
+                    "general",
+                    "career",
+                    "convergence",
+                    "vocational",
+                    "special_education",
+                    "liberal"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "delivery_modes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "regular",
+                    "joint",
+                    "online_school",
+                    "outside_school",
+                    "online_content"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "school_programs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "minimum_enrollment": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "maximum_enrollment": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "subject_revision_ids",
+              "group_codes",
+              "category_codes",
+              "delivery_modes",
+              "school_programs",
+              "minimum_enrollment",
+              "maximum_enrollment"
+            ]
+          }
+        },
+        "required": [
+          "scheme_key",
+          "grade_regime",
+          "allowed_fields",
+          "achievement_labels",
+          "distribution_decimal_places",
+          "source_locator",
+          "applies_to"
+        ]
+      },
+      "CreditPolicy": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_asset_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source_locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "applicability": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "attendance_numerator": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attendance_denominator": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "achievement_threshold_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remediation_rule": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "automatic_award": {
+            "const": false
+          }
+        },
+        "required": [
+          "source_asset_id",
+          "source_locator",
+          "applicability",
+          "attendance_numerator",
+          "attendance_denominator",
+          "achievement_threshold_percent",
+          "remediation_rule",
+          "automatic_award"
+        ]
+      },
+      "ApplicantScope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "branch_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "grade_regime": {
+            "type": "string",
+            "enum": [
+              "rank5",
+              "rank9",
+              "other",
+              "mixed_requires_review"
+            ]
+          },
+          "accepted_profile_revisions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 1000
+          },
+          "curriculum_revision_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 1000
+          },
+          "graduation_status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "expected",
+                "graduated",
+                "equivalent",
+                "unknown"
+              ]
+            },
+            "maxItems": 1000
+          },
+          "eligibility_rule_output": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "source_locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "branch_key",
+          "grade_regime",
+          "accepted_profile_revisions",
+          "curriculum_revision_ids",
+          "graduation_status",
+          "eligibility_rule_output",
+          "source_locator"
+        ]
+      },
+      "RuleCoverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "quantitative",
+                    "qualitative",
+                    "condition"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "verified",
+                    "partial",
+                    "unpublished",
+                    "unsupported"
+                  ]
+                },
+                "source_locators": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "maxItems": 1000
+                },
+                "required_inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "maxItems": 1000
+                },
+                "rule_output": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "verification_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "maxItems": 1000
+                }
+              },
+              "required": [
+                "key",
+                "kind",
+                "state",
+                "source_locators",
+                "required_inputs",
+                "rule_output",
+                "verification_evidence"
+              ]
+            },
+            "maxItems": 1000
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "component_keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "maxItems": 1000
+                },
+                "weighting_rule_output": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "selection_rule_output": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "is_final": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "stage_key",
+                "component_keys",
+                "weighting_rule_output",
+                "selection_rule_output",
+                "is_final"
+              ]
+            },
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "components",
+          "stages"
+        ]
+      },
+      "OutcomeComparisonContract": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "admission_year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "grade_regime": {
+            "type": "string",
+            "enum": [
+              "rank5",
+              "rank9",
+              "other",
+              "unknown"
+            ]
+          },
+          "curriculum_revision_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 1000
+          },
+          "applicant_scope_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "route_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "metric_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "population_kind": {
+            "type": "string",
+            "enum": [
+              "applicants",
+              "admitted",
+              "enrolled",
+              "unknown"
+            ]
+          },
+          "denominator_definition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample_size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rule_revision_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "publication_status": {
+            "type": "string",
+            "enum": [
+              "published",
+              "not_yet_published",
+              "withheld",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "admission_year",
+          "grade_regime",
+          "curriculum_revision_ids",
+          "applicant_scope_key",
+          "route_id",
+          "metric_key",
+          "unit",
+          "population_kind",
+          "denominator_definition",
+          "sample_size",
+          "rule_revision_id",
+          "publication_status"
         ]
       }
     }

@@ -144,13 +144,18 @@ REVOKE ALL ON lab_private.subject_aliases FROM PUBLIC, anon, authenticated;
 CREATE TABLE lab_private.assessment_scheme_revisions (
   id uuid primary key default gen_random_uuid(),
   curriculum_id uuid not null references lab_private.curriculum_revisions(id) on delete restrict,
-  scheme text not null check(scheme in ('rank9','rank5','achievement')),
+  scheme text not null check(scheme in ('rank9','rank5','achievement','pass','ungraded')),
   revision integer not null check(revision > 0),
   definition jsonb not null,
   source_asset_id uuid not null references lab_private.assets(id) on delete restrict,
   state text not null check(state in ('draft','verified','retired')),
   created_at timestamptz not null default now(),
-  unique(curriculum_id,scheme,revision)
+  scheme_key text not null,
+  effective_from date not null,
+  effective_until date,
+  credit_policy jsonb not null,
+  unique(curriculum_id,scheme_key,revision),
+  check(effective_until is null or effective_until > effective_from)
 );
 CREATE INDEX assessment_scheme_revisions_q0 ON lab_private.assessment_scheme_revisions (curriculum_id,scheme,state);
 CREATE INDEX assessment_scheme_revisions_q1 ON lab_private.assessment_scheme_revisions (source_asset_id);
@@ -242,14 +247,19 @@ CREATE TABLE lab_private.course_results (
   standard_deviation numeric(9,2) check(standard_deviation >= 0),
   enrollment_count integer check(enrollment_count > 0),
   achievement_distribution jsonb,
-  completion text not null check(completion in ('completed','not_taken','unknown')),
+  completion text not null check(completion in ('completed','not_taken','not_completed','retaken','substituted','unknown')),
   field_states jsonb not null,
   source_regions jsonb,
   created_at timestamptz not null default now(),
+  recording_context jsonb not null,
+  completion_mark text check(completion_mark in ('P','F','I')),
+  earned_credits numeric(9,2) check(earned_credits >= 0),
+  replaces_course_key uuid,
   unique(transcript_revision_id,course_key),
   check((weight is null) = (weight_kind is null)),
   check(maximum_score is null or raw_score is null or raw_score <= maximum_score),
-  check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))
+  check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null)),
+  check(completion <> 'not_taken' or (earned_credits is null and completion_mark is null))
 );
 CREATE INDEX course_results_q0 ON lab_private.course_results (transcript_revision_id,subject_revision_id);
 CREATE INDEX course_results_q1 ON lab_private.course_results (subject_revision_id);
@@ -314,7 +324,7 @@ CREATE TABLE lab_private.admission_rule_revisions (
   route_id uuid not null references lab_private.admission_routes(id) on delete restrict,
   revision integer not null check(revision > 0),
   source_asset_id uuid not null references lab_private.assets(id) on delete restrict,
-  source_kind text not null check(source_kind in ('plan','final','correction')),
+  source_kind text not null check(source_kind in ('advance_notice','plan','final','correction')),
   source_locator jsonb not null,
   valid_from date not null,
   valid_until date,
@@ -322,12 +332,19 @@ CREATE TABLE lab_private.admission_rule_revisions (
   rule_ast jsonb not null,
   verification text not null check(verification in ('draft','verified','superseded','withdrawn')),
   created_at timestamptz not null default now(),
+  applicant_scope jsonb not null,
+  dsl_version text not null check(dsl_version in ('1','2')),
+  coverage jsonb not null,
+  supersedes_id uuid references lab_private.admission_rule_revisions(id) on delete restrict,
+  published_on date not null,
   unique(route_id,revision),
-  check(valid_until is null or valid_until > valid_from)
+  check(valid_until is null or valid_until > valid_from),
+  check(supersedes_id is null or supersedes_id <> id)
 );
 CREATE INDEX admission_rule_revisions_q0 ON lab_private.admission_rule_revisions (route_id,verification,valid_from);
 CREATE INDEX admission_rule_revisions_q1 ON lab_private.admission_rule_revisions (source_asset_id);
 CREATE INDEX admission_rule_revisions_q2 ON lab_private.admission_rule_revisions (scheme_revision_id);
+CREATE INDEX admission_rule_revisions_supersedes ON lab_private.admission_rule_revisions (supersedes_id);
 ALTER TABLE lab_private.admission_rule_revisions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE lab_private.admission_rule_revisions FORCE ROW LEVEL SECURITY;
 REVOKE ALL ON lab_private.admission_rule_revisions FROM PUBLIC, anon, authenticated;
@@ -345,6 +362,7 @@ CREATE TABLE lab_private.official_outcome_statistics (
   scheme_revision_id uuid references lab_private.assessment_scheme_revisions(id) on delete restrict,
   revision integer not null check(revision > 0),
   created_at timestamptz not null default now(),
+  comparison_contract jsonb not null,
   unique(route_id,metric_key,revision)
 );
 CREATE INDEX official_outcome_statistics_q0 ON lab_private.official_outcome_statistics (route_id,metric_key);
@@ -379,7 +397,7 @@ CREATE TABLE lab_private.admission_evaluations (
   user_id uuid not null references auth.users(id) on delete cascade,
   rule_revision_id uuid not null references lab_private.admission_rule_revisions(id) on delete restrict,
   model_revision_id uuid references lab_private.prediction_model_revisions(id) on delete restrict,
-  kind text not null check(kind in ('conversion','prediction')),
+  kind text not null check(kind in ('conversion','conditions','comparison','prediction')),
   input_manifest jsonb not null,
   result jsonb not null,
   created_at timestamptz not null default now(),
@@ -491,14 +509,19 @@ CREATE TABLE lab_private.research_course_results (
   standard_deviation numeric(9,2) check(standard_deviation >= 0),
   enrollment_count integer check(enrollment_count > 0),
   achievement_distribution jsonb,
-  completion text not null check(completion in ('completed','not_taken','unknown')),
+  completion text not null check(completion in ('completed','not_taken','not_completed','retaken','substituted','unknown')),
   field_states jsonb not null,
   source_regions jsonb,
   created_at timestamptz not null default now(),
+  recording_context jsonb not null,
+  completion_mark text check(completion_mark in ('P','F','I')),
+  earned_credits numeric(9,2) check(earned_credits >= 0),
+  replaces_course_key uuid,
   unique(transcript_revision_id,course_key),
   check((weight is null) = (weight_kind is null)),
   check(maximum_score is null or raw_score is null or raw_score <= maximum_score),
-  check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))
+  check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null)),
+  check(completion <> 'not_taken' or (earned_credits is null and completion_mark is null))
 );
 CREATE INDEX research_course_results_q0 ON lab_private.research_course_results (transcript_revision_id,subject_revision_id);
 CREATE INDEX research_course_results_q1 ON lab_private.research_course_results (subject_revision_id);
