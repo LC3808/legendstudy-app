@@ -6524,3 +6524,7 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 - 최종 후보5957b94a push 및 [draft PR#12](https://github.com/LC3808/legendstudy-app/pull/12) 생성. 제품23de56ca·ZIP70,856bytes/SHA9e204d09…00f575. 실제병합/배포0, 최종승인 대기.
 
 - 공식Wiki42e4ca4b 게시 후 후보 문서충돌3개를 canonical main으로 정리, 후보head96da348b push; 제품 파일은 검증5957b94a와 동일. main 제품 merge0.
+
+## 2026-12-12 — 급식 소비자 UI/UX 보완
+
+사진 중심 피드·간결한 탭/정렬·아바타·확대·작성/댓글·빈 화면·스크롤 복귀 보완. 제품cb0d634a/후보03246144 push, [실제 Flutter20화면·검증](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212): 관련126/최종15/Analyze PASS. 합성 사진/학교 명시, backend·운영·APP91·내신 변경0.

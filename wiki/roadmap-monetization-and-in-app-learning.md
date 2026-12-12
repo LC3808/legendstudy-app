@@ -792,3 +792,24 @@ Final integration source: [`5957b94aa5f9cd10376c46077b6eae0e9d940847`](https://g
 Reviewable [draft PR #12](https://github.com/LC3808/legendstudy-app/pull/12) opened; no reviewer requested, no merge/deployment executed. Owner approval applies to this concrete integration candidate and the separately hashed deployment package.
 
 Canonical-Wiki sync: latest integration head [`96da348b`](https://github.com/LC3808/legendstudy-app/commit/96da348b) incorporates official Wiki42e4ca4b into the candidate. Three Wiki conflicts were resolved using canonical main documents; product/test/asset/SQL/tool/data bytes remain identical to tested5957b94a. This is main→candidate documentation synchronization, not product merge into main. PR#12 remains draft/approval-pending.
+
+### Consumer photo UI — 20261212
+
+Owner 추가 지시를 적용해 UI/UX에 집중했다. 브랜드 blue 유지, 오늘/지난/내일 급식 제목 옆 진입 버튼 가시성·간격 보완. 전국/우리 학교+작은 정렬 메뉴, 내 게시글/설정은 더보기. 아바타·학교·상대 시간, 큰 사진/스와이프/장수/확대, 즉각적인 빨간 하트, 짧은 코멘트 순으로 카드 구성. 작성은 두 장 이상 썸네일·교체/삭제·하단 고정 게시 버튼, 실패 초안 유지·성공 피드 복귀. 댓글 아바타/본문 정렬·고정 입력창, 빈 피드는 첫 사진 CTA만 표시. 상세 복귀는 해당 글만 갱신해 스크롤 유지; 당겨 새로고침·추가 페이지 로딩 제공. 기존 UGC·차단·P0/P2·즉시공개·알림 계약 및 운영 패키지 변경0.
+
+제품 [`cb0d634a`](https://github.com/LC3808/legendstudy-app/commit/cb0d634a29166fd874c07f060ccbb6b84f5c6738), 통합 후보 [`03246144`](https://github.com/LC3808/legendstudy-app/commit/03246144c6c30e73f5ccebd62016c264238d2b2c), [draft PR#12](https://github.com/LC3808/legendstudy-app/pull/12) 갱신. 변경 관련 Flutter126 PASS, 최종 사진 UI15 PASS, Dart3파일 Analyze PASS; backend manifest31파일 일치. 전체2898/9SKIP은 앞선 통합 검증 이력이며 이번에는 관련 변경분만 실행. main 제품 반영/운영배포0, APP91·내신 작업 보존.
+
+실제 Flutter 렌더20장(360/390dp), 한빛·푸른·새봄 등 합성 학교/게시글과 image_gen으로 생성한 검수 전용 급식 사진2종 사용. 사진은 테스트 fixture에만 존재하며 제품 asset/운영 데이터가 아니다. [사진 생성 prompt·출처·PNG hash](https://github.com/LC3808/legendstudy-app/blob/03246144/tool/meal_review/evidence.json). 사진 디코딩 완료를 캡처 전에 검증했으며 gray placeholder 검수 아님. 키보드는300dp viewInsets로 위치/등록 동작 검증; 실제 OS 키보드·카메라/HEIC·hosted는 NOT_TESTED.
+
+| 실제 화면 | 360dp | 390dp |
+|---|---|---|
+| 기존 급식/진입 | [화면](assets/meal-community-20261212/ui-360-entry.png) | [화면](assets/meal-community-20261212/ui-390-entry.png) |
+| 전국 피드 | [화면](assets/meal-community-20261212/ui-360-national.png) | [화면](assets/meal-community-20261212/ui-390-national.png) |
+| 우리 학교 | [화면](assets/meal-community-20261212/ui-360-school.png) | [화면](assets/meal-community-20261212/ui-390-school.png) |
+| 게시글 작성 | [화면](assets/meal-community-20261212/ui-360-compose.png) | [화면](assets/meal-community-20261212/ui-390-compose.png) |
+| 사진 스와이프 | [화면](assets/meal-community-20261212/ui-360-swipe.png) | [화면](assets/meal-community-20261212/ui-390-swipe.png) |
+| 사진 확대 | [화면](assets/meal-community-20261212/ui-360-zoom.png) | [화면](assets/meal-community-20261212/ui-390-zoom.png) |
+| 상세 | [화면](assets/meal-community-20261212/ui-360-detail.png) | [화면](assets/meal-community-20261212/ui-390-detail.png) |
+| 댓글 | [화면](assets/meal-community-20261212/ui-360-comments.png) | [화면](assets/meal-community-20261212/ui-390-comments.png) |
+| 키보드 인셋 | [화면](assets/meal-community-20261212/ui-360-keyboard.png) | [화면](assets/meal-community-20261212/ui-390-keyboard.png) |
+| 빈 게시판 | [화면](assets/meal-community-20261212/ui-360-empty.png) | [화면](assets/meal-community-20261212/ui-390-empty.png) |

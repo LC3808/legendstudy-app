@@ -479,3 +479,5 @@ Android/iOS 각각 IMPLEMENTED·격리TESTED. **새 정식 signed build는 미�
 통합 후보 source [`5957b94a`](https://github.com/LC3808/legendstudy-app/commit/5957b94aa5f9cd10376c46077b6eae0e9d940847) push 완료, main 반영 APPROVAL_PENDING. 운영 패키지/ZIP 해시는 위 연결된 feature 문서에 고정 기록. 정식 signed build·스토어 제출은 아직 진행하지 않았다.
 
 최종 통합 head96da348b는 공식Wiki 동기화만 추가했고 검증제품5957b94a와 제품파일 동일. 제품의 main 반영은 여전히 승인 대기.
+
+2026-12-12 소비자 UI 추가 보완: 제품cb0d634a/통합후보03246144, [사진 피드/작성/댓글 실제20렌더](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212), Flutter관련126/최종UI15/Analyze PASS. 기존 운영 패키지SHA 불변. main 제품 반영·정식 서명 빌드·배포/Store는 이전 승인 대기 상태를 유지한다.
