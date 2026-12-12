@@ -410,3 +410,8 @@ Owner UI 품질 지시를 기존 Light & Refined와 AppTokens 위에서 구현�
 ### 2026-12-12 내신 핵심 배너 경계 보강
 
 Owner 후속 요청으로 홈의 내신 요약과 대학 분석의 교과 환산점수 배너만 강조한다. `LabSurface.emphasized`는 기존 `AppTokens.cardBorder`(#A6B4C7) 1.4dp 테두리와 `shadowMd`(검정계열10%, y4/blur12)를 재사용한다. 배경색·모서리20dp·내부 여백·배치·나머지 카드는 유지한다. [최신 화면](internal-lab-phase0-20261212.md#banner-emphasis--2026-12-12).
+
+
+### 2026-12-12 내신 홈 하단 메뉴 경계 보강
+
+Owner 후속 요청으로 목표 대학·학교 시험 대비·학기별 성적 관리 메뉴와 성적 분석/학습 현황 버튼에 `cardBorder`1.2dp를 적용했다. 메뉴 카드는 그림자 없이, 상단 강조 배너는 기존1.4dp/그림자를 유지한다. `LabSurface.outlined`는 필요한 메뉴에서만 사용한다. [화면](internal-lab-phase0-20261212.md#home-menu-outline--2026-12-12).

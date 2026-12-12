@@ -6488,3 +6488,8 @@ Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적
 ## 2026-12-12 — Meal Muselry reuse validation
 
 Muselry 공식 제품54e20f0 읽기 전용 확인. LikeController/State·원본6시험 이식, block invalidation·자기신고/개인정보 회귀 재사용, 양방향 서버차단·동시성·관리자 검토 우회방지 보완. SQL113/Flutter65·변경analyze·Edge typecheck PASS. [원본/적용/미완료](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 운영변경0·APP91/내신보존.
+
+
+## 2026-12-12 — 내신 홈 하단 메뉴 테두리 보강
+
+Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분석/학습현황 버튼1.2dp경계. 렌더12/AnalyzePASS·WEB갱신, 운영변경0. [개별 화면](internal-lab-phase0-20261212.md#home-menu-outline--2026-12-12).
