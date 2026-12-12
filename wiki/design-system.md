@@ -423,3 +423,7 @@ Owner 후속 요청으로 목표 대학·학교 시험 대비·학기별 성적 
 ### 2026-12-12 급식 자랑 공통 규격 적용
 
 [실제 개별15렌더](roadmap-monetization-and-in-app-learning.md#실제-flutter-검수-이미지). 내신 LAB에서 확정한 AppTokens/페이지20·섹션32/버튼12·제목24·작성자17·radius20, 은은한 groupBorder/shadowSm를 급식 화면에 적용했다. 신규 전역 테마나 Muselry 디자인 복제 없음. 관리자 raw reason을 한국어로 변경, 문의/기준/알림설정을 명확히 노출. 합성 fixture를 상단에 표시하고390dp/320dp·글자2배 검수. 사진 촬영/실기기/Owner 시각 승인과 별개.
+
+### 2026-12-12 급식 최종 UI 보완
+
+[최종17렌더](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212): 제목옆 tonal진입·선택필터 배경, 필터/정렬1줄, 사진swipe·상대시간, 사진관리1메뉴, 댓글header2dp/간격24dp·하단row·270자부터counter. Popup만 scoped 흰색/gray1px/radius16/그림자3. 전역 테마·권한 변경0. NEW는 출시일 미정으로 하드코딩하지 않는다. Flutter123+OFF4 PASS; keyboard는 합성inset 검증, 실기기와 구분.
