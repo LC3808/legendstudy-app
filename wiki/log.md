@@ -6557,3 +6557,8 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 ## 2026-12-12 달력 잔여 마무리
 
 제품7f612dec. 학교고정 개인복제 제거·1회고정/해제·주요일정 날짜순4개/더보기. 변경6+개인UI7/AnalyzePASS,새렌더3. 기존DB/공식자료/검증보존·운영0. [상세](home-personalization-and-events.md#잔여-마무리--2026-12-12-owner-최종-지시).
+
+
+## 2026-12-12 달력 계정 동기화
+
+제품b99a5c6b. 기존Home revision/RPC 재사용, 학교·시험 선택 계정 저장·CAS·첫이관·재진입/복귀 갱신. 개인D-Day/입시계약보존. Flutter27/SQLdelta1/AnalyzePASS·운영0/적용대기. [적용순서·검증](home-personalization-and-events.md#계정-간-달력-표시-설정-동기화--2026-12-12).
