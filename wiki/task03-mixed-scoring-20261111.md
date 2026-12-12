@@ -779,3 +779,29 @@ Owner 지시로 현재 대화에서만 `codex/wrong-note-phase2-quality`를 이�
 19,535행 중 검수된 시험 내부 물리 문항140, 나머지19,395행의 물리 동일성 미확정. 검증된 cross-key 병합0이며 **전체 실제 고유 문항 수 NOT_VERIFIED**. 전체 저장량/전 과목 정확도/ETA를 이 수학 표본에서 추정 확정하지 않는다. 잔여80을 원본 부재와 identity/variant/resource/Catalog 미확정으로 구분한 목록을 저장했으나, 자체 확보 불가능 판정이 끝나지 않아 Owner 추가 제공 확정 목록은 아직 미완료다.
 
 운영 패키지6개 SQL 해시 일치 재확인. 기존12/11 읽기 전용 snapshot/dry-run 및77 SQL calls 증거를 보존하되 이번 배치의 최신 운영 조회로 바꾸어 보고하지 않는다. **운영 전체 scoring/capture/lifecycle 의존 그래프와 APP90 서버 E2E는 NOT_TESTED**, 승인 패키지는 PARTIAL. 운영 Migration/소급/feature flag 변경0. 다음은 검증 수학 유형 증분 생산, 한국사 확대 및 다른 과목 전체 Pilot, 잔여80 정밀 매핑, 고유 문항 계보, 운영 전체 호환성 검증이다. 무료 Phase2 재개발·APP90 변경·원본 변경·배지/채점 운영 변경·구독 활성화·콘텐츠 공개 없음.
+
+## 2026-12-12 — Claude 독립 코드 리뷰 오답노트 Phase2
+
+Claude가 독립 Reviewer로 Codex 구현을 재신뢰 없이 검증했다. 격리 worktree 사용, **제품 코드·운영 DB·소급·공개·구독 변경0**. 아래는 Claude 검토 결과이며 위 Codex 구현 기록과 구분한다.
+
+**범위 commit.** 공식 main `6ac3f2d7`. 오답 개발 시작 직전 기준 `59aaab2f`(최초 오답 `4aa2e0fc`의 부모, main merge-base `4b6e8dd7`). 검토 범위 `4aa2e0fc..d4a63d3d`. 종료 원격 HEAD **`d4a63d3d`**=`origin/codex/wrong-note-phase2-quality`. charter의 `e7a686aa`는 `d4a63d3d`의 ancestor(이후 3커밋 `1b7476b9`/`1c17c5a4`/`d4a63d3d`). 원격 freshness 검증됨; 운영 DB 실제 적용 상태 조회 불가=NOT_TESTED.
+
+**독립 테스트(Claude 직접 실행).**
+- SQL 후보 하니스 무수정 재실행 **76/76 PASS**(Codex 수치 일치).
+- `candidate.sql`을 **운영 컬럼 타입(`accepted_answers_snapshot smallint[]`/`points_snapshot smallint`)으로 직접 설치·`list_own_wrong_notes` 실행 PASS** — 축소 스키마(int[]/numeric)와의 괴리로 인한 운영 전용 실패 가설을 반증. 디스포저블 PG17에서 `smallint[] UNION ALL integer[]`→`integer[]` 정상 해소 확인.
+- Flutter(fvm 3.47.7): 오답 관련 파일 `analyze` 이슈0, 타깃 테스트 **41/41 PASS**(320/390dp·scale1.0/2.0 네이티브 플로우 포함).
+- Python `test_refinement` **4/4 OK**. `test_pipeline`/`test_review`는 pymupdf+원본 PDF 부재로 **NOT_TESTED**. 전체 Flutter2869/로컬 전체 SQL/운영 스키마 클론=NOT_TESTED. 신규 오답 테스트에 SKIP·약화 assertion 없음.
+
+**데이터·보안·삭제 계약.** `(answer_key_version_id,question_number)`+revision 식별, answer_key_versions가 시험·선택과목·변형을 고정→혼입 구조적 차단. 뷰 `security_invoker=true`로 기존 소유자 RLS 위임, 쓰기는 전부 SECURITY DEFINER(클라이언트 테이블 쓰기 grant 없음)·`search_path=''`. 타 사용자 `[]`·anon/무JWT/차단계정 `AUTH_REQUIRED` 재현. 성적 삭제=attempt 직접 DELETE+신규 BEFORE DELETE 트리거 보존(기존 트리거는 INSERT/UPDATE guard뿐→충돌0). 명시 삭제 비가역·replay 부활 차단(`submitted_at<=deleted_at OR attempt=ANY(blocked)`), 신규 응시는 새 오답 정상 등록. 회원 탈퇴 cascade 시 guard로 보존 재생성 차단·개인데이터 삭제. 삭제 전후 attempt 해시/원점수 불변(채점 비훼손).
+
+**결함.** P0·P1 **0건**.
+- **P2 WN-1(migration 순서):** `candidate.sql`이 `public.mock_exam_result_snapshots`(별도 후보 `supabase/migrations/20261206072046_mock_result_snapshots.sql`, 자체 `APPROVAL_PENDING_NOT_DEPLOYED`)에 하드 의존하나 preflight/steps가 하드 게이트가 아니다→순서가 어긋나면 컬럼 grant/뷰 생성에서 트랜잭션 abort. preflight에 `to_regclass('public.mock_exam_result_snapshots') is not null` 단정+package.json steps에 선행 후보(`mock_results_20261206`) 명시 권장.
+- **P2 WN-2(검증 범위):** `full_production_schema_clone: NOT_TESTED`(package 자체 선언). Claude가 컬럼 타입 설치는 확인했으나 전체 운영 스키마(모든 restrictive 정책+실제 snapshots 테이블) 클론 dry-run 미실행. 배포 전 1회 수행 권장.
+- **P2 WN-3(콘텐츠 정확도):** answer_match186/290(64%)·points_match149/290(51%)·`accuracy NOT_VERIFIED`·시각 정확도 독립검증 불가→대량 구축 선결. 현재 `publication_allowed:false`/HOLD로 **올바르게** 차단됨.
+- **P3:** blocked_attempts 중복 누적(무해·배열 증가), `WrongNote.points` null-safe 렌더, 상세 버튼 저장중 busy 피드백, 추출 휴리스틱(`확인 사항`·국어34/수학22 경계) 비정형 레이아웃 재점검.
+
+**콘텐츠 독립 검수=NOT_TESTED(근거).** 원본 PDF·908 크롭 PNG(67MB)가 리포지토리에 없고 pymupdf 부재→수학/한국사 시각 정확도·정답/배점 대조 독립 검증 불가. `measure_pilot.py`의 `visual_accuracy=NOT_TESTED`·`physical_unique_questions=NOT_VERIFIED`와 일치. 영역 연결률을 시각 정확도로 승격하지 않는다. `refine.py`는 시험 UUID 하드코딩0의 **일반화 로직**(공지상자 제외/선택과목 컬럼/경계)이며 특정 시험 임시예외가 아니다.
+
+**영역별 판정.** ① 무료 오답노트 운영 적용=**PASS WITH FIXES**(P0/P1 없음; 배포 전 WN-1·WN-2 해소, `account_private.allowed(uuid)` 운영 시그니처 확인; 플래그 dark 유지). ② 전체 콘텐츠 대량 구축=**BLOCKED**(WN-3; Codex 자체 HOLD 정확). ③ 프리미엄 착수=**PASS**(무료/프리미엄 권한 분리·서버 검증형 게이팅 지원). 한 영역 미완료가 타 영역을 일괄 차단하지 않으며, 실제 위험·영향 범위 기준으로 판단했다.
+
+근거: 본 범위 diff 및 `supabase/candidates/wrong_note_phase2/`, `tool/test_wrong_note_phase2_sql.py`, `lib/features/wrong_notes/`, `tool/wrong_note_content/`. Claude 검토는 제품 코드·운영 변경을 포함하지 않는다.
