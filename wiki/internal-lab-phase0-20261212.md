@@ -693,3 +693,10 @@ Backend 계약·SQL·Rule Engine·학습 집계 원본 로직·repository·기�
 Owner 요청에 따라 홈 내신 요약/대학 환산점수 두 배너에 진한 테두리와 부드러운 그림자를 추가했다. 제품 `9b6f889f`, 기존 토큰 `cardBorder`1.4dp·`shadowMd` 재사용. 계산·Backend·배치 변경0. 기존 렌더12PASS(360/390dp·200%), 변경 파일 Analyze PASS. WEB 검수판을 갱신하며 이전 APK는 UI 품질 개선본 그대로다. 운영 배포0.
 
 [홈](assets/internal-lab-ui-quality/banner-emphasis/integrated-home-390.png) · [대학 분석](assets/internal-lab-ui-quality/banner-emphasis/admissions-analysis-390.png) · [홈200%](assets/internal-lab-ui-quality/banner-emphasis/integrated-home-200.png) · [대학200%](assets/internal-lab-ui-quality/banner-emphasis/admissions-analysis-200.png). 기존 전후 PNG·해시 기록은 그대로 보존한다.
+
+
+## Home menu outline — 2026-12-12
+
+제품 `8a1ede52`: Owner 요청으로 홈 하단 메뉴 카드/보조 버튼에 기존 토큰 기반1.2dp 테두리를 보강했다. 학기별 성적 관리도 동일 메뉴 형태로 통일했다. 상단 배너/다른 화면의 버튼 테마/계산·Backend는 유지한다. 최종 기존 렌더12PASS(360/390dp·200%), 변경 파일 Analyze PASS, WEB검수판 갱신. 운영/APP91변경0, 이전APK보존.
+
+[홈](assets/internal-lab-ui-quality/menu-outline/integrated-home-390.png) · [하단 메뉴 전체](assets/internal-lab-ui-quality/menu-outline/integrated-home-lower-390.png) · [200%](assets/internal-lab-ui-quality/menu-outline/integrated-home-200.png). 과거 PNG·검증 자료는 보존했다.

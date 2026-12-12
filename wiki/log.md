@@ -6480,3 +6480,8 @@ NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·R
 ## 2026-12-12 — 내신 홈·대학 배너 경계 보강
 
 Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적용. 렌더12/AnalyzePASS·WEB갱신, Backend/APP91/운영변경0. [개별 화면](internal-lab-phase0-20261212.md#banner-emphasis--2026-12-12).
+
+
+## 2026-12-12 — 내신 홈 하단 메뉴 테두리 보강
+
+Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분석/학습현황 버튼1.2dp경계. 렌더12/AnalyzePASS·WEB갱신, 운영변경0. [개별 화면](internal-lab-phase0-20261212.md#home-menu-outline--2026-12-12).
