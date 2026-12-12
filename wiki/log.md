@@ -6476,17 +6476,41 @@ NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·R
 
 [통합 구현·실측](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex 단독 책임 전환, Claude c211e9a0 UI패턴/출시APP91 제품코드 선택통합. atomic8RPC·typed서버draft·촬영/PDF표 preview·다중행입력·기존study연결 구현. SQL215/HTTP10/FlutterSQL3/전체Flutter2999PASS·11SKIP 및 최종UI23PASS, Analyze/OpenAPI PASS. Android실제OCR 합성27칸중25칸 인식·누락2칸 저장차단 및 수정후1.90 확인; 일반정확도인증아님. NativeQA/WEB검수판 BUILT·운영/유료AI/학생자료/결제변경0. M3–7와Hosted/물리촬영/iOS/WEB사진Worker 남음, 별도인수문서0.
 
+## 2026-12-12 — Meal community isolated implementation
+
+[급식 무료 커뮤니티](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)를 APP91 기반 별도 worktree에 구현. Native 피드/작성/상세/댓글/MY/신고·차단/관리자, server-authoritative RPC·private media·탈퇴 cleanup. SQL65/Flutter6/기존급식·탈퇴51/Deno26 PASS, Android debug·iOS simulator·Web 검수판 BUILT. 합성 로컬 DB 브라우저 댓글 저장1 확인·개별12렌더. [소스](https://github.com/LC3808/legendstudy-app/tree/e0fd604b). 운영 DB/Edge/Store 변경0, 실제기기·운영JWT/Storage·cleanup관측 NOT_TESTED, default OFF. 내신 병행·APP91보존.
+
 
 ## 2026-12-12 — 내신 홈·대학 배너 경계 보강
 
 Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적용. 렌더12/AnalyzePASS·WEB갱신, Backend/APP91/운영변경0. [개별 화면](internal-lab-phase0-20261212.md#banner-emphasis--2026-12-12).
+
+## 2026-12-12 — Meal Muselry reuse validation
+
+Muselry 공식 제품54e20f0 읽기 전용 확인. LikeController/State·원본6시험 이식, block invalidation·자기신고/개인정보 회귀 재사용, 양방향 서버차단·동시성·관리자 검토 우회방지 보완. SQL113/Flutter65·변경analyze·Edge typecheck PASS. [원본/적용/미완료](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 운영변경0·APP91/내신보존.
 
 
 ## 2026-12-12 — 내신 홈 하단 메뉴 테두리 보강
 
 Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분석/학습현황 버튼1.2dp경계. 렌더12/AnalyzePASS·WEB갱신, 운영변경0. [개별 화면](internal-lab-phase0-20261212.md#home-menu-outline--2026-12-12).
 
-
 ## 2026-12-12 — 내신 목표 저장·그래프·응용문제 검수
 
 제품91d07f21/소스611b9651. 목표성적 서버revision 저장·복원, 현재/목표·개선효과·4주/도넛/모의그래프, 건국GLOCAL2028 교과 규칙, 기존Worker 기반 합성생성·분리PDF를 구현. Flutter3084/11SKIP·SQL37·입시Python113·HTTP13·Worker30·AnalyzePASS, WEB/QA APK BUILT. 실제WEB 저장/reload복원·86.50→88.00·원본불변·생성PDF렌더 확인. NULL lifecycle 차단 결함 수정. 운영/유료AI/실학생반입0, 급식별도브랜치 유지. [화면·시험·미완료](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12).
+
+## 2026-12-12 급식 출시 준비 — UI·알림·복구 패키지
+
+bbb5d3d4 보존, [실제15화면·알림·운영절차](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212) 추가. SQL154+rollout7/Flutter120+flagOFF4/Analyze·양OS컴파일/Web PASS. 공통 알림센터·수신설정·서버중지·빈설치복구, 실제 v39와 다른 task worker를 발견해 storage.ts-only 오프라인 패키지/11해시 검증으로 운영ACK 보존; 조합후보Storage3 PASS. 운영쓰기/배포/Store0, APP91·LAB·Muselry 변경0. 공식 main 선택게시·checker로 마무리, 운영/실기기/Store는 잔여.
+
+## 2026-12-12 급식 진입 위치 조정
+
+Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반영. source7c7180ad·Flutter50/Analyze PASS. [실제 화면](assets/meal-community-20261212/01-meal-entry.png) 갱신, 운영·내신 보존.
+
+## 2026-12-12 급식 최종 UI 및 출시 준비 종료
+
+[최종 화면·운영패키지·잔여](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). a348b7b5/7c7180ad 보존, UI·화면시험만 변경. Flutter123+OFF4/Analyze PASS·17렌더. SQL154/복구7 근거보존·서버변경0. 운영메타 preflight PASS_SCOPED, 실제Auth/Storage/HEIC/탈퇴/UGC운영 및 Store 잔여. Muselry client텍스트분류와 사진자동검사 차이 확인, 모든글·수정 수동승인 유지. OS푸시·확장기능 후속, APP91/내신/뮤즐리 운영 변경0.
+
+
+## 2026-12-12 — 내신 LAB 공식 공개 자료·운영 준비
+
+제품 `d1887f22`: 종합PDF/기관 조사→2028모집1070·3개년입결9435지표→공개입결 화면,5과목한글분리PDF와Worker수정,기본OFF실행SQL62checks. Flutter3091/11SKIP·AnalyzePASS. 실제Auth/Storage/유료AI/전체환산/운영배포미완. [실제 범위·출처·차단점](internal-lab-phase0-20261212.md#official-public-data--2026-12-12). 급식 별도진행·APP91/HOLD보존.

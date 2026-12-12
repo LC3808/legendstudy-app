@@ -1,0 +1,119 @@
+{
+  "verified_on": "2026-12-12",
+  "product_commit": "d1887f22d0ccda4627c84121a9573ae872c23177",
+  "overall": "PARTIAL",
+  "tests": {
+    "flutter_full": {
+      "passed": 3091,
+      "skipped": 11,
+      "scope": "before final compact-history delta"
+    },
+    "flutter_final_admissions": 30,
+    "admissions_python_final": 130,
+    "gateway_python_included_in_admissions": 12,
+    "school_python": 47,
+    "school_flutter": 16,
+    "school_ui_render": 3,
+    "local_http": 14,
+    "release_sql_pg17": 62,
+    "final_analyze": "PASS",
+    "release_manifest": "PASS",
+    "note": "Overlapping suites are not summed."
+  },
+  "public_data": {
+    "new_pdf_files": 9,
+    "new_hwp_files": 1,
+    "new_html_files": 12,
+    "xlsx_csv_files": 0,
+    "api_data_calls": 0,
+    "quota_2028_universities": 4,
+    "quota_2028_records": 1070,
+    "quota_rural_records": 141,
+    "historical_years": [
+      2023,
+      2024,
+      2025
+    ],
+    "historical_universities": 2,
+    "known_campuses": 2,
+    "unresolved_campus_buckets": 1,
+    "historical_metric_records": 9435,
+    "numeric": 8448,
+    "null": 987,
+    "historical_routes": 1921,
+    "historical_rural_metrics": 1381,
+    "historical_rural_routes": 297,
+    "actual_2028_outcomes": 0,
+    "new_verified_rule_bindings": 0
+  },
+  "browser": {
+    "status": "PASS",
+    "viewport": "390x844",
+    "flow": [
+      "saved synthetic goal",
+      "analysis",
+      "public history",
+      "2025 Mirae AI semiconductor results",
+      "rural filter",
+      "source SHA and table/row/column detail"
+    ],
+    "screenshots": {
+      "admissions-history-live.jpg": {
+        "bytes": 41630,
+        "sha256": "875c716480c1996238ab4c8be88a202e56050bbf23e41b9f97b9ce3c7608f7a0"
+      },
+      "admissions-rural-live.jpg": {
+        "bytes": 40520,
+        "sha256": "0bf1b06d9ab51ce209758f16b4caa9bd4bf1f3d89eb732fd7372b49334274b71"
+      }
+    },
+    "fixture_scope": "Student grades synthetic; historical outcome source public institutional data."
+  },
+  "builds": {
+    "web": {
+      "status": "BUILT",
+      "mode": "debug JavaScript",
+      "path": "build/internal-lab-official-data-web",
+      "review_url": "http://127.0.0.1:9081/",
+      "warnings": "WASM dry-run flutter_tts interop warnings; no WASM success claim"
+    },
+    "android": {
+      "status": "BUILT",
+      "installed": "NOT_TESTED",
+      "uploaded": false,
+      "path": "/Users/woojinchang/Downloads/LegendStudy_OfficialAdmissions_20261212/internal-lab-official-data-synthetic-emulator-qa.apk",
+      "manifest": "package: name='com.legendstudy.app.internallabqa' versionCode='91' versionName='1.0.9-internal-lab-qa' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "bytes": 233754124,
+      "sha256": "139e7dc253ccab090857f1f0d8fae40d1f07033fbebfeb3e1dc03d1fa36f6d31",
+      "backend": "http://10.0.2.2:8769",
+      "scope": "emulator synthetic QA only",
+      "warnings": "AGP/Kotlin future support warnings"
+    },
+    "ios": {
+      "status": "NOT_BUILT_THIS_DELTA",
+      "physical_device": "EXCLUDED_BY_OWNER"
+    }
+  },
+  "source_archive": {
+    "path": "/Users/woojinchang/Downloads/LegendStudy_OfficialAdmissions_20261212/official-source-snapshot.tar.gz",
+    "sha256": "b3e6867e81f8a21961c5ee0e12d026f650f7cf57a85972fd7cd2ba9e32ba5d53",
+    "bytes": 105668752,
+    "files": 40,
+    "unique_sha256": 40,
+    "scope": "includes previously acquired originals"
+  },
+  "production_ddl": 0,
+  "production_deployments": 0,
+  "paid_ai_calls": 0,
+  "real_student_research_imports": 0,
+  "remaining": [
+    "New university candidate original cross-check and binding activation",
+    "96 unparsed historical values and unresolved campus/phase/denominator metadata",
+    "Real Auth/JWT/PostgREST/Storage/account deletion and APP/WEB account-switch verification",
+    "School trusted byte validator, rights review and file purge consumer",
+    "Hosted Gateway/Worker deployment after Owner approval",
+    "Paid model execution and subject quality verification within separate authorization",
+    "Physical device validation excluded this round"
+  ],
+  "official_wiki_publication": "Recorded by official main commit and post-push --official checker, not inferred from this task file."
+}

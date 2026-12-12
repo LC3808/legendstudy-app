@@ -519,3 +519,210 @@ No payment, ads, campaign, reward, telemetry or data sharing starts from this en
 ## 2026-12-12 내신 실제 개발 전환
 
 Owner는 내신 상세 설계를 완료 기준으로 수용하고 격리 SQL/Backend/Native UI 구현을 승인했다. 문서 교차검증 대기는 전체 구현을 차단하지 않는다. [첫 실행 결과](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). 사용자확보·무료순차·통합프리미엄·실구독결제HOLD와 운영배포 별도 결정은 그대로다.
+
+## Meal community 20261212
+
+**2026-12-12 · PARTIAL — 격리 구현/검수판 제공, 운영 미적용.** §18의 PLANNED는 역사 상태이며 이번 [Owner 구현 승인](decisions.md#2026-12-12--급식-자랑-무료-커뮤니티-격리-구현-승인)이 급식 자랑 범위를 승격했다. 잡담·대댓글·주간 인기·배지는 후속이다. APP91 출시 및 내신 LAB UI 작업은 보존한다.
+
+### Source and reuse
+
+- [작업 소스](https://github.com/LC3808/legendstudy-app/tree/e0fd604b) · branch `codex/meal-community-20261212`, APP91 source `9d668c2d` 기반 독립 worktree. 공식 main 제품코드 병합/운영 DB 변경/Edge 배포/스토어 제출 없음.
+- 운영 읽기 확인: dedicated `stlhijzpjfgwwdgunlsd`의 profiles NEIS pair/display_name, admin_users, user_notifications, student_private.school_display_cache 컬럼 확인. meal_posts/user_blocks 기존 테이블 없음. 사용자 행/이메일을 조회하지 않았다.
+- 기존 Auth·profile·학교 picker·NEIS proxy·image_picker·Storage SDK·admin_operator/account_private.allowed·14일 탈퇴 worker 재사용. private avatar를 공개하지 않으며 새 공개 profiles SELECT 없음. 알림/배지 인프라를 중복 구축하지 않았다.
+
+### Native screens and API
+
+실제 진입은 Home 급식 카드의 제목·학교 행 아래 `급식 자랑`, 펼친 날짜 버튼의 Wrap(12dp 간격), 메뉴 아래 `급식 사진 자랑하기`다. 학교 이름 버튼은 기존 `/my/school`로 이동한다. `/meals/community` 전국/우리 학교/내 게시글, 최신/인기, 페이지 조회; `/my/meal-posts` MY; 기존 관리자 문의 화면에서 `/my/admin/meals`로 진입한다. 별도 하단 탭 없음. 작성·수정·상세·하단 댓글·댓글 수정/삭제/좋아요·신고 사유·차단 해제 화면 구현. 작은320dp/2배 글자 자동 레이아웃 검증과 개별12개 PNG 렌더를 수행했다. 사진은 합성 검수 식판이며 실제 학생 사진이 아니다.
+
+`lib/features/meal_community/`의 repository는 기존 auth 상태를 감시하며 계정 전환 시 이전 응답을 거부한다. 작성 중 내용/사진과 요청 UUID를 실패 후 보존하고 중복 전송 잠금/재시도를 제공한다. 사진 교체/삭제·최소1장, 서버정책 최대3장, 코멘트200자·댓글300자. 좋아요는 낙관 갱신/실패 복구, 서버 Unique 쌍/원본 행 count. 피드는 지연 생성하며 이미지는 autoDispose와 Flutter 이미지 캐시를 사용한다.
+
+DB 후보는 `supabase/candidates/meal_community_20261212/`의 `precheck.sql`, `apply.sql`, `postcheck.sql`, `cleanup_schedule.sql`, `rollback.sql`이다. 공개7테이블(RLS ON/직접 SELECT·DML 미허용), private policy/terms/restrictions/cleanup/audit와 좁은 `meal_community` RPC. 서버가 auth.uid의 프로필과 검증된 NEIS cache에서 작성자/학교를 결정한다. 게시 시각/수정 시각/학교 스냅샷을 보존하고 현재 프로필 변경을 과거 글에 전파하지 않는다. 학교 cache 미해결 시 media `prepare`가 기존 NEIS proxy로 서버 확인한다. 학교는 자기 설정이며 재학 인증이 아니다.
+
+`meal-media`는 실제 이미지 디코딩·픽셀 재인코딩으로 EXIF/GPS 제거, 비율 유지1600px 상세/640px 피드 PNG, 5MiB/1200만픽셀 상한을 검증한다. 업로드 완료 attestation 전에는 글에 붙일 수 없다. 별도 private meal-photos bucket에는 클라이언트 직접 권한이 없으며 restrictive Storage 정책으로 넓은 permissive 정책이 있어도 직접 접근을 차단하고 image RPC로 공개/소유/차단/탈퇴 상태를 확인한 뒤 bytes를 반환한다. 임의 MIME·경로·타인 사진·동일 UUID 충돌을 거부한다. 삭제/교체/탈퇴는 원본 및 파생 경로를 cleanup queue로 넘기고 Storage API로 제거한다. 탈퇴 worker의 기존 소유자 prefix 정리에 meal-photos를 등록했다.
+
+초기 안전 구현 선택은 **사진/수정글 관리자 확인 후 공개**, 텍스트 개인정보/링크/욕설 필터, 사용자별 작성 속도 제한, 신고자에게 즉시 숨김, 차단자의 글/댓글/사진 조회 배제다. 관리자 대기 사진/신고 목록·공개 승인·숨김·삭제·신고 종결·7일 이용 제한·최소 감사 기록을 제공한다. 검토 화면 이후 수정된 글의 승인은 expected_updated_at으로 차단한다. 이용 기준 동의는 서버에 version/시각을 남긴다. 문의는 기존 feedback을 사용한다.
+
+### Seven preservation questions
+
+1. 게시/수정/검토 시각과 작성 당시 NEIS 코드쌍·학교명·닉네임을 구분한다.
+2. 학교 당시 맥락을 스냅샷으로 보존한다. 사진 원본의 개인정보 metadata는 의도적으로 폐기하며 재학 인증을 추정하지 않는다.
+3. 프로필 UPDATE는 과거 게시물을 변경하지 않는다. 본문 정정은 updated_at, 삭제는 권리 행사로 처리하며 삭제 본문을 별도 아카이브하지 않는다.
+4. 동일 auth.users.id를 재사용하고 전학이 과거 작성 주체를 바꾸지 않는다.
+5. 커뮤니티 참여를 Learning/Decision/Outcome의 성적·입시 사실로 편입하지 않는다.
+6. 공개 닉네임/학교/사진/본문만, private Storage·권한·차단·신고·탈퇴 연동. B2B 활용/학생원본 신규 수집 없음. 검토/삭제와 무관한 영구 보존 없음.
+7. 좋아요·댓글 수는 원본 행에서 서버 계산, 인기도를 학업 능력으로 해석하지 않는다.
+
+### Verification and review build
+
+- PostgreSQL17 loopback 합성 fixture **65 PASS**: 권한/학교 위조/타인 사진/미완료 업로드/중복·동시16좋아요/수정·삭제/필터·정렬·페이지/신고·차단·관리자·검토 stale/탈퇴·cleanup/RLS. 운영 JWT·Storage 서비스 E2E와 구분한다.
+- Flutter 화면/동작 **6 PASS**, 기존 급식·탈퇴 **51 PASS**. 코드 변경 파일 Dart analyze 및 media Deno check PASS. 서버 이미지/탈퇴 worker **26 PASS**: 위조/큰파일·dimension 폭탄·비율·metadata 제거 포함.
+- 개별 PNG: `build/meal-review/screenshots/01-meal-entry.png`부터 `12-small-large-text.png`까지. 실제 Flutter 렌더를 읽고 글꼴·이미지 로딩을 보완했다. 기능 테스트를 Owner 시각 승인으로 대체하지 않는다.
+- `tool/meal_review/`는 실제 로컬 PostgreSQL에 연결하는 격리 Flutter 검수판이다. 실행 중 URL `http://127.0.0.1:8786`, API8765/DB55447, 합성 학생1/학생2/관리자 선택. 브라우저에서 댓글 입력·등록 후 DB row1 확인. 운영 계정/서비스 연결 없음. 재현은 seed.py/server.py/build.sh, 합성 이미지 fixture. 이 로컬 API는 production Auth/Storage 대체물이 아니다.
+- Android 디버그 APK BUILT, Flutter Web 검수 renderer BUILT. iOS simulator BUILT. 기존 package version/build를 유지하며 신규 Store 후보를 지정하지 않았다. 양OS UPLOADED/SUBMITTED/APPROVED/RELEASED 아님.
+
+### Deployment and remaining scope
+
+`MEAL_COMMUNITY_ENABLED` 기본 false. **DEPLOYMENT_PENDING / APPROVAL_PENDING**: 운영 apply, private bucket/media Edge/탈퇴 worker 동시 rollout, cleanup token+Vault 및15분 cron 설치/관측, 활성화 빌드와 스토어 제출. 앱 공개 전에 운영 JWT A/B·Storage/미디어 업로드·탈퇴14일 workflow와 관리자 실계정 E2E 확인이 필요하다. iOS/Android 실제 기기 카메라·권한 거절·HEIC·네트워크 단절 및 앱 복귀는 **NOT_TESTED**. 원격 hosted 검수판 없음; 로컬 검수판과 혼동하지 않는다. 초기 bbb5d3d4 시점에는 알림 producer가 없었다. 아래 Meal release preparation에서 기존 앱 알림센터 연동을 추가했으며 OS push 발송은 포함하지 않는다.
+
+Owner 실행 순서: precheck(기존 관계가 예상과 다르면 중지) → apply → media/탈퇴 worker 배포 → 동일 MEAL_CLEANUP_TOKEN과 Vault `meal_media_cleanup_token` 설정 → cleanup_schedule → postcheck/실제 계정·Storage·삭제/운영자 검수 → 앱 flag 활성화/스토어 절차. Secret을 SQL 파일/채팅에 기록하지 않는다. 원복은 먼저 앱 진입 비활성화; 사용 데이터가 있으면 rollback.sql이 거부하므로 보존·복구 계획을 별도 검토한다. 빈 후보만 관계를 제거하고 Storage bucket은 API로 확인/삭제한다.
+
+[Apple UGC1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content), [Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937), [Supabase Storage access](https://supabase.com/docs/guides/storage/security/access-control)를2026-12-12 확인했다. 신고/차단/필터·관리자 처리/약관/연락 동선을 구현했으나 운영 대응 체계·개인정보 처리방침/스토어 표기 갱신·실제 심사 통과까지 인증한 것은 아니다. 출시 전 최신 정책 재확인 및 실제 운영 담당자 준비가 필요하다.
+
+### Muselry reuse — 20261212
+
+Owner 추가 결정에 따라 Muselry를 **읽기 전용** 참조했다. `~/development/muselry-app-release`의 clean HEAD `54e20f093756df06fc86d354b6c5c5399b95e510`와 `git ls-remote`의 공식 제품 branch `claude/release-20261012`가 일치한다. main(`0b51f8d`)은 최신 제품 기준이 아니다. AGENTS → index/current → 관련 코드·테스트·Git·보안/UGC Wiki만 조사했다. Wiki의 `7949c70`은1.0.6+52 보안 소스·제출 근거이며 이번에 스토어 출시/운영 DB를 재확인하지 않았다. Muselry 파일/Git/DB/Storage/운영설정 변경0, 사용자행·비밀값 반입0. LegendStudy APP91·내신 LAB과 서비스 독립성 보존.
+
+| 재사용 자산·원본 위치(위 SHA 고정) | LegendStudy 적용·검증 |
+| --- | --- |
+| [block repository](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/data/repositories/block_repository.dart), [block provider](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/presentation/providers/block_provider.dart), [관리 화면](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/presentation/screens/mypage/blocked_users_screen.dart) · 최초 `befe085` | 본인 목록/해제, 인증 변경 시 재조회, 관련 피드 invalidation·실패 재시도 패턴 이식. school/nickname DTO·Riverpod3·AppTokens/20dp/12dp로 적용; private avatar/profile SELECT 복제 없음. 피드·상세·사진 갱신, 오래된 상세 응답 배제, 해제 연속 요청 억제. |
+| [block SQL](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/supabase/migrations/20260904_user_blocks.sql), [report fix](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/supabase/migrations/20260904_review_reports_rls_fix.sql) · migration `4f3b995` | 소유자·자기차단 금지·unique·cascade·역방향 index·자기신고 금지 회귀 계약 재사용. FK는 LegendStudy auth.users, direct table 대신 좁은 RPC. 신고자 서버 확정. |
+| [LikeController](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/features/likes/like_controller.dart), [LikeState](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/features/likes/like_state.dart), [원본 테스트](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/test/user_activity_likes_test.dart) · `b98d1e1` | 실제 코드 `like_controller.dart/like_state.dart` 이식. StateNotifier→ChangeNotifier, 현재 Auth에 맞춘 예외/세션 key, 기존 Like 버튼과 RPC의 실제 count 연결. 빠른 탭·실패 복구·성공 후 조회 실패·dispose 지연 응답·비로그인/비활성·음수 방지 **원본6테스트 실제 이식·PASS**. |
+| [review repository](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/data/repositories/review_repository.dart), [comment repository](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/data/repositories/comment_repository.dart), [likes SQL](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/supabase/migrations/20260907_user_activity_likes.sql) | 공개/차단 필터를 정렬·페이지 앞에 적용하는 시나리오와 unique/서버집계/소유자 쓰기 패턴 재사용. 학교 사진 피드·댓글 좋아요·사진 검토는 기존 LegendStudy 구현 유지, museum/visit 모델은 반입하지 않음. |
+| [image upload](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/features/review/services/review_image_upload_service.dart), [review providers deletion](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/presentation/providers/review_provider.dart) | 원비율·EXIF 제거·immutable UUID path·삭제 전 경로 확보/실패 관측 계약 교차확인. 이미 구현된 LegendStudy 서버 재인코딩·private bucket·두 variant cleanup queue 유지. Muselry media bucket/public URL/키 복제 없음. |
+| [개인정보 수정/시험](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/test/profile_security_compatibility_test.dart), [보안 결과](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/wiki/reports/2026-12-03-supabase-security-phase1.md), [UGC 심사 기록](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/wiki/release/store-submission.md) | profiles email/wildcard 미노출 결함을 block DTO(id/nickname)·직접 SELECT 거부 시험으로 재현. Store의 실제 차단/해제/신고 검수 경험 재사용하되 LegendStudy Store PASS로 전이하지 않음. Muselry 탈퇴 Storage 미삭제 후속이 기록되어 있어 해당 결함을 복제하지 않고 기존 queue/worker 유지. |
+
+**원본의 검증 한계와 신규 보완:** Muselry `BlockRepository`는 명시적으로 단방향 화면 숨김이며 리뷰 query에 클라이언트 block ID를 전달한다. likes INSERT에는 단방향 DB 조건이 있으나 전 영역의 양방향 강제·동시 차단 검증은 확인되지 않았다. 차단 전용 SQL/RLS/Integration 자동시험과 댓글 좋아요·완성된 관리자 UGC 처리 UI도 확인된 자산으로 확정하지 않는다. 원본의 PASS를 옮겨 적지 않았다.
+
+LegendStudy는 `meal_private.blocked(a,b)`의 **양방향 서버 판정**을 feed/detail/comments/댓글수/image 및 댓글·게시글 좋아요 쓰기에 적용한다. block/unblock은 exclusive transaction advisory lock, 나머지 쓰기는 shared lock을 먼저 획득해 진행 중인 차단 뒤 stale 쓰기가 통과하지 않도록 한다(블록 변경은 전역 직렬화, 일반 쓰기는 병행 가능; 대규모 부하 성능은 미측정). 한쪽 해제로 반대쪽 차단을 지울 수 없다. 신고·모더레이션·계정 정리는 기존 구현과 결합한다. 작성자가 관리자를 차단해 검토를 회피하지 못하도록 **명시적 moderation 읽기만 admin_operator 검증 후 허용**, 일반 읽기/사회적 쓰기는 우회하지 않는다. 비관리자 flag 위조·관리자 좋아요 우회도 거부 시험했다. 공개 비로그인 읽기는 기존 제품 정책 유지: 계정 차단은 이미 내려받은 사진 회수/익명 공개 열람 방지를 보장하지 않는다.
+
+알림은 원본 댓글 trigger/목록 구현을 확인했으나 차단자 알림 필터·서버 suppress 검증은 확인하지 못했다. bbb5d3d4 당시 LegendStudy 급식 알림 producer는 미구현/비활성이라 당시 차단 알림 검증은 **NOT_APPLICABLE(미출시)**, 전체 알림 구현완료가 아니다. 사용자 검색도 급식 범위에 없으며 새 디렉터리를 만들지 않았다. 알림 도입 시 기존 pipeline에 생성/목록/발송 직전 양방향 판정과 수신 설정을 연결해야 한다. 기존 공개 댓글/사진·관리자·탈퇴 기능은 유지한다.
+
+**실행 근거:** `test_block_contract.py` **48 PASS**(원본 ownership/unique/self-report/filter/privacy/cascade 시나리오 재작성 + 양방향·관리자·동시 요청 신규 검증), 기존 SQL65 PASS → 합계**113**. `meal_reused_like_test.dart` 원본6 PASS, community Widget8 PASS(해제 후 mounted feed·실제 버튼 서버 count 추가), 기존급식/탈퇴51 PASS → Flutter**65**. 변경 파일 analyze 및 Edge typecheck PASS. 이미지/탈퇴 Deno26은 앞선 검증 근거 보존. SQL/RLS/RPC는 localhost PostgreSQL17 합성 계정으로 실제 실행했고 production JWT/Storage/실기기/스토어는 여전히 NOT_TESTED. 이식 후 native compile/Web 검수판 재빌드 결과는 기존 release 문서에 기록한다. [LegendStudy 작업 소스](https://github.com/LC3808/legendstudy-app/tree/bbb5d3d4).
+
+저장·보존 검토7문답은 위 Seven preservation questions를 계승한다. 이번은 새 수집/학업판정 없이 양방향 관계 조회·쓰기 제한, auth.users cascade, 공개 profile 최소화이며 원본 학생정보·운영 자원 공유가 아니다. 운영 후보는 기존 apply.sql의 미적용 패키지 갱신이며 운영 실행은 Owner 절차다.
+
+### Meal release preparation — 20261212
+
+Owner는 bbb5d3d4/SQL113/Flutter65를 보존하고 실제 화면·급식 알림·출시패키지 보완을 승인했다. 저장 전 보존검토7답: (1) 원본 댓글/좋아요/공개시각과 알림 생성·읽음시각을 분리, (2) 원본 UGC FK와 이벤트 출처를 유지, (3) 하루 묶음은 현재 알림 projection이며 원본 댓글/좋아요를 덮어쓰지 않음, (4) 동일 auth.users와 작성시학교 스냅샷/현재수신학교를 구분, (5) 커뮤니티는 성적·입시 사실 아님, (6) private 수신설정·관계 참조만 추가하고 본문/사진/실명 복제 없이 차단·삭제시 노출 제외, (7) 묶음알림을 행동횟수/학업지표로 해석하지 않음. 공통 user_notifications와 기존 owner RPC를 확장하고 별도 inbox/push infrastructure는 만들지 않는다.
+
+#### 최종 구현과 실제 검증
+
+- bbb5d3d4의 Muselry 독립 이식/SQL113/Flutter65와 이미지·탈퇴Deno26 근거 유지. 신규 조사/전체 재설계 없이 알림·UI·운영 패키지만 보완했다. 사용자 데이터/운영 설정 공유0, APP91·내신 LAB 변경0.
+- 공통 LAB 기준을 급식 페이지에 적용: 페이지20dp, 섹션32dp/제목-내용16dp, 버튼 간12dp, 제목24px, 작성자17px, 카드 radius20·공식 groupBorder/shadowSm. 사진 원비율·넓은 카드 유지. 관리자 내부 reason은 한국어로 표시하고 문의 동선을 기존 `/my/feedback`으로 연결했다.
+- 기존 `public.user_notifications` 및 owner list/count/read RPC를 재사용. 댓글1건당 알림1, 게시글/댓글 좋아요는 **동일 대상·한국 날짜 하루1개**로 묶고 읽음·최초 생성시각을 재좋아요/동시 요청으로 초기화하지 않는다. 학교 알림은 기본OFF opt-in, 최초 사진 공개 시 현재 학교 코드쌍 일치 수신자에게만 생성(과거 글 소급 발송 없음). 본인 활동 제외. 모든 meal 알림은 생성과 list/unread 집계 전에 양방향 차단·삭제·신고·계정 상태·수신설정을 재판정한다. 같은 묶음에 차단되지 않은 다른 활동이 남으면 일반 알림은 유지된다.
+- 실제 운영 메타데이터에서 기존 알림센터와 badge producer를 확인했다. 일반 사용자별 전체 push/알림 preference나 APNs/FCM token infra는 확인되지 않았다. 기존 알림·읽음·badge 계약은 유지하고 private **급식 전용** master/comments/likes/school 설정만 추가했다. MY 설정과 피드 종 아이콘에서 변경하며 저장/차단 후 cached inbox를 갱신한다. OS permission을 바꾸지 않으며 **앱 안 알림**이다. 휴대폰 push 발송 구현/검증으로 주장하지 않는다.
+- 알림에는 UGC 본문·닉네임·사진·학교명을 복사하지 않는다. private event가 원본 FK를 참조하며 댓글/게시글 삭제 시 해당 inbox를 정리하고 auth 삭제 시 설정·actor event·recipient inbox를 cascade한다. 좋아요 취소로 비어 있는 일반 묶음 row는 당일 dedupe/읽음 보존을 위해 비노출 상태로 남는다.
+- PostgreSQL17 고정 localhost 합성 DB: 원본65 + 차단48 + 신규 알림41 = **154 PASS**. 알림41에는 차단 양방향/미읽음/소유권/설정/동시16좋아요/자기활동/취소·재좋아요/학교변경·opt-in/삭제·탈퇴/기능중지/타 알림 보존 포함. `test_rollout.py` **7 PASS**: 기본OFF, 활성화/중지, 사용설정·동의기록 삭제 거부, 빈 설치 복구/재적용. 운영 JWT/Storage E2E와 구분한다.
+- Flutter 관련10파일 **120 PASS**(community9·원본 likes6·알림센터/경로·기존급식/탈퇴 회귀), flagOFF route **4 PASS**, 변경파일 Analyze 및 diff whitespace PASS. 각 화면390dp와320dp/글자2배 렌더 예외0. Android debug APK/iOS simulator Runner.app/격리 Web **BUILT**. 기존Deno26 보존, 운영v39와 결합한 Storage후보도 별도3 PASS/Edge typecheck PASS.
+- 격리 브라우저에서 합성 학생2의 댓글→학생1 공통 알림센터 읽지 않음1→게시글 상세→읽음 전환을 실제 확인했다. `tool/meal_review` seed/API도 동일 후보SQL과 공통 inbox를 쓰도록 갱신했다. 운영 DB·Edge·실사용자·스토어 변경0.
+
+#### 실제 Flutter 검수 이미지
+
+다음은 디자인 모형이 아닌 실제 widget 렌더이다. **합성 학생·학교·급식 그림·글**이며 운영 사진이 아니다. 모든 이미지 상단에 합성 표시, 파일을 기존 Wiki assets에 보존했다. 실제 사진 촬영/HEIC/물리기기 키보드 승인 근거가 아니다.
+
+| 요청 화면 | 개별 이미지 |
+| --- | --- |
+| 기존 급식·상단 진입 | [01 급식 진입](assets/meal-community-20261212/01-meal-entry.png) |
+| 전국 | [02 전국 피드](assets/meal-community-20261212/02-feed.png) |
+| 우리 학교 | [03 학교 피드](assets/meal-community-20261212/03-school-feed.png) |
+| 작성 | [04 작성](assets/meal-community-20261212/04-compose.png) |
+| 상세 | [05 상세](assets/meal-community-20261212/05-detail.png) |
+| 댓글·좋아요 | [06 댓글](assets/meal-community-20261212/06-comments.png) |
+| 신고·차단 | [14 메뉴](assets/meal-community-20261212/14-report-block-menu.png), [07 신고](assets/meal-community-20261212/07-report.png), [11 차단해제](assets/meal-community-20261212/11-blocks.png) |
+| 관리자 | [08 공개검토](assets/meal-community-20261212/08-admin.png), [15 신고처리](assets/meal-community-20261212/15-admin-reports.png) |
+| 추가 | [13 알림설정](assets/meal-community-20261212/13-notification-settings.png), [09 내글](assets/meal-community-20261212/09-my-posts.png), [10 수정](assets/meal-community-20261212/10-edit.png), [12 좁은화면·확대](assets/meal-community-20261212/12-small-large-text.png) |
+
+#### 출시 필수 항목과 UGC 점검
+
+| 항목 | 후보 구현/검증 | 출시 전 잔여 |
+| --- | --- | --- |
+| 글·댓글 작성/삭제, 좋아요/취소 | 기존 RPC/Flutter 회귀 PASS | 실제 Auth A/B·오프라인·복귀 |
+| 사진 업로드/접근 | private meal-photos, server re-encode/EXIF제거·RPC권한, 공개전 검토 | 실제 Storage/Edge·카메라/HEIC·권한거절 |
+| 신고/관리자/차단 | 공개 글·댓글의 작성자와 콘텐츠를 함께 신고, 관리자 숨김/삭제/7일 제한·종결·감사, 양방향 서버제한 | 실제 admin_operator 계정과 담당자·응답운영 확정 |
+| 부적절 콘텐츠 | 텍스트 입력 필터·사진 공개전 관리자 승인·신고 후 본인목록 제외 | 운영 검토 담당자/대응시간·우회표현 지속 보완 |
+| 기준/동의/연락 | meal-v1 금지행위 명시·작성전 서버동의 검증·기존 문의 연결 | 공개 개인정보처리방침/연락정보·Store UGC/등급 응답 점검 |
+| 탈퇴/데이터 정리 | Auth cascade·미디어 cleanup·삭제대기 접근차단·v39 worker 안전 패키지 | 운영14일 erasure·실제Storage/API 및 cleanup 관측 |
+| 알림 | 공통 inbox·수신설정·자기활동/차단 제외·좋아요 묶음 PASS | 운영 Auth·페이지/미읽음·현재설정 확인, 학교동기 fanout 부하 미측정 |
+
+[Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)와 [Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937)를2026-12-12 재확인했다. 필터/신고/차단/동의/연락 구현을 항목별 대응했지만 지속적인 moderation 운영 및 심사 통과까지 인증한 것은 아니다. Muselry의 기존 심사 기록 재사용 근거는 위 표를 유지한다. 후속 대댓글/DM/유료 커뮤니티를 초기 출시 조건으로 추가하지 않는다.
+
+#### Owner 운영 적용·중지·복구
+
+전체 상태 **PARTIAL**: 구현·격리검증·빌드 완료, **DEPLOYMENT_PENDING / APPROVAL_PENDING**, 운영·실기기 QA **NOT_TESTED**. 신규 Store 후보/버전/출시일 미지정. 패키지는 `supabase/candidates/meal_community_20261212/`. 아래 순서가 앞선 초기 apply-only 순서를 대체한다. SQL editor에서는 각 파일 전체를 순서대로 실행하며 중간 오류/드리프트가 나오면 다음 단계로 진행하지 않는다. 원본 notify consumer와 constraint hash를 설치 트랜잭션 안에서 비교한다. 이미 적용된 DB에 apply를 재실행하지 않는다.
+
+1. Owner 승인 후 LegendStudy 전용 project `stlhijzpjfgwwdgunlsd` 확인, 현재 DB/Storage·worker 소스와 기존 grant/constraint 백업 → `precheck.sql`. 기존 meal_posts/user_blocks는 NULL, 필요한 account/admin/school 함수·profiles 필드가 존재해야 한다. 운영 알림 consumer 두 함수·allowlist 두 제약 hash는 notifications.sql 기대값과 일치해야 한다. secret/사용자행을 Wiki로 반입하지 않는다.
+2. `apply.sql` → `notifications.sql`. private bucket·RLS/RPC·알림 확장 설치이며 `enabled=false`, `notifications_enabled=false`. `notifications_consumers*.sql`은 비교용 원본/후보이고 별도 실행하지 않는다. 테스트 fixture/test 파일은 운영 실행 금지.
+3. meal-media Edge와 **아래 v39 기반 별도 worker 패키지** 배포. cleanup token은 서버 환경과 Vault `meal_media_cleanup_token`에 동일한 강한 값으로 Owner가 설정하고 소스/채팅에 남기지 않는다. `cleanup_schedule.sql`로15분 job 설치. 기존 삭제worker/알림 ACK cron·설정·secret은 그대로 유지한다. **급식 worktree의 account-deletion-worker 전체 디렉터리를 직접 배포하면 안 된다.**
+4. `postcheck.sql`: RLS true/client direct grant false, bucket public=false, 두 gate false, narrow RPC grant/auth 검증, notification private SELECT=false·settings EXECUTE=true 확인. consumer 후보 hash는 list `e250a210c9f9802e28d9c2c1817d10da`, count `b3fb289df8b1802b3d0d6055ab5b3870`. 관리자 역할은 기존 admin_operator 계약 사용, 신규 임의 권한 부여 없음.
+5. Owner의 통제된 실계정 QA 창에서만 `activate.sql`로 두 gate ON. 공개 앱 flag는 아직OFF로 두고 전용 검수빌드에서 A/B/admin의 사진작성→공개승인→댓글/좋아요→알림/차단→신고처리→삭제/탈퇴 정리 및 cleanup 성공을 확인한다. 실패 즉시 `disable.sql`. 과거 글/활동 알림 소급생성 없음. 학교 알림은 opt-in 계정만 확인한다.
+6. 실기기/UGC운영·개인정보/Store 표기 검수 후 출시 통합 source/version 지정, `MEAL_COMMUNITY_ENABLED=true`로 서명빌드. APP91과 별도 승인/업로드/제출/승인/출시 결과를 기존 release 문서에 확인 기록한다. 컴파일 성공을 출시로 전이하지 않는다.
+
+**즉시 중지:** `disable.sql`로 서버 조회·작성/사진 접근과 급식 알림을 중지(관리자 처리·삭제 cleanup은 유지). 다음 앱 빌드에서 flagOFF. UGC/동의/차단/설정/읽음/queue는 보존. 알림만 중지하려면 `update meal_private.policy set notifications_enabled=false;`이며 재활성은 승인 후 true. 휴대폰 push나 기존 다른 서비스 알림을 끄지 않는다.
+
+**미사용 설치 제거만:** 알림/설정/event가 없고 소비자 소스 hash가 그대로일 때 `notifications_rollback.sql` → `rollback.sql`. 사용한 동의/차단/감사/제한/UGC/cleanup 기록이 있으면 제거를 거부한다(격리시험7 PASS). 이미 사용했다면 disable 후 데이터 보존·forward repair. Storage bucket 제거는 object가 비었음을 Storage API로 확인한 뒤 수행하며 metadata SQL 삭제 금지. 기존 v39 worker로 돌아가야 할 경우 meal-photos가 남아 있으면 탈퇴 사진 정리가 빠지므로 무조건 되돌리지 않는다. 급식만 중지하고 검증된 정리 worker를 유지하는 것이 기본이다.
+
+#### 운영 탈퇴 worker 소스 보존
+
+2026-12-12 read-only get_edge_function으로 ACTIVE **v39/verify_jwt=false**의 runtime11파일을 읽어 기존 ACK manifest after11해시와 전부 일치 확인. 급식 브랜치의 server/worker는 운영본과 달라 전체 폴더 배포를 배제했다. `prepare_worker.py`는 다운로드 원본11파일의 before hash를 검증하고 새 임시 프로젝트에 복사한 뒤 **storage.ts만** 검증된 두 bucket 정리 코드로 교체한다. 나머지10파일·ACK token/benefit/provider/finance 계약은 byte 동일. 원본을 수정하지 않는다. 실제 v39 소스로 패키지 생성/after11해시/타입 검사 및 Storage3시험 PASS. 운영 배포0.
+
+```sh
+# 읽기/로컬 준비 단계: meal feature checkout에서 실행. 아래 경로는 예시로 새 폴더 사용.
+MEAL_REPO="$PWD"
+MEAL_RUN=$(mktemp -d /private/tmp/legendstudy-meal-rollout.XXXXXX)
+mkdir -p "$MEAL_RUN/before/supabase"
+printf '[functions.account-deletion-worker]
+verify_jwt = false
+' > "$MEAL_RUN/before/supabase/config.toml"
+supabase functions download account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_RUN/before"
+python3 "$MEAL_REPO/supabase/candidates/meal_community_20261212/prepare_worker.py" prepare "$MEAL_RUN/before/supabase/functions/account-deletion-worker" --output "$MEAL_RUN/candidate"
+# Owner 운영 승인·SQL/bucket 설치 후에만 실행:
+supabase functions deploy meal-media --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_REPO"
+supabase functions deploy account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_RUN/candidate"
+# 배포 후 별도 after 디렉터리로 다시 download, after 해시 검증 및 실제 QA:
+mkdir -p "$MEAL_RUN/after/supabase"
+cp "$MEAL_RUN/candidate/supabase/config.toml" "$MEAL_RUN/after/supabase/config.toml"
+supabase functions download account-deletion-worker --project-ref stlhijzpjfgwwdgunlsd --use-api --workdir "$MEAL_RUN/after"
+python3 "$MEAL_REPO/supabase/candidates/meal_community_20261212/prepare_worker.py" after "$MEAL_RUN/after/supabase/functions/account-deletion-worker"
+```
+
+CLI deploy/download 옵션은 설치된 `--help`로 확인했고 [공식 배포 지침](https://supabase.com/docs/guides/functions/deploy)을 교차 확인했다. 드리프트 시 기존 정책/운영 기능을 덮어쓰지 말고 패키지를 재생성해야 한다. 코드와 hash는 승인 가능한 후보이며 이 문서 기록/명령 제공이 운영 실행 결과가 아니다.
+
+검증 제품 source: [`a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b`](https://github.com/LC3808/legendstudy-app/commit/a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b). 공식 main에는 Wiki·이미지만 선택 게시하며 미출시 제품 merge/배포 없음.
+
+### 급식 제목 옆 진입 버튼 — 20261212
+
+Owner 요청으로 급식 자랑 버튼을 날짜/날짜칩 영역에서 제목 바로 오른쪽으로 이동했다. 오늘 급식·지난 급식·내일 급식에 동일 적용하고 펼침/접힘 위치를 통일했다. 정확히 다음 날은 내일 급식, 그 이후 제공일은 기존 다음 급식 표시를 유지한다. 학교명은 그 아래 오른쪽, 작성 CTA와 날짜 선택 동작은 유지. 관련 Flutter50 PASS·변경 Analyze PASS, 실제 합성 렌더01 갱신. 운영/APP91/내신 변경0; native 재빌드/배포 없음.
+
+제품 source: [`7c7180ad`](https://github.com/LC3808/legendstudy-app/commit/7c7180ad). 공식 main은 Wiki·이미지만 게시.
+
+### Final UI closeout — 20261212
+
+Owner의 최종 지시에 따라 a348b7b5와 제목 옆 배치7c7180ad를 보존하고 UI만 보완했다. SQL/RLS/RPC/권한·알림·승인 정책 변경0. APP91·내신 LAB·Muselry 운영 변경0. 추가 전체 설계/반복 리뷰 없이 변경분 시험과 기존 출시 패키지를 재사용한다.
+
+**최종 UI:** 제목 옆 급식 자랑 버튼에 브랜드 연한 배경/진한 글자, 선택된 학교 필터 배경. NEW는 검토했으나 출시일/종료일 미정인 현재 하드코딩하지 않고 배경색으로 가시성을 강화했다. 필터3개+정렬 아이콘을 한 줄 중심으로 구성하고 아래 여백을16dp로 줄여 사진 노출을 앞당겼다. 기존 최신/인기 정렬 계약은 유지하며 별도 인기 순위 서비스는 추가하지 않는다. 여러 사진은 4:3 영역에서 원비율 contain·좌우 PageView·현재장수 표시, 카드 테두리/그림자 유지. 선택 좋아요는 기존 빨간 하트를 보존. 시간은 방금/분/시간/일 전 우선,7일 이상 날짜로 표시한다.
+
+작성 사진의 교체/삭제는 사진 위 관리 메뉴 하나로 모았다(기존 저장사진 삭제/새사진 추가, 새 초안사진 교체·삭제 계약 유지). 학교/닉네임 자동표시·촬영/갤러리·서버사진한도 유지. 댓글은 닉네임-학교2dp, 댓글간24dp; 입력과 등록을 하단 한 줄에 두고 Scaffold keyboard inset에 맞춰 이동. 입력은1–4줄,300자 제한 그대로이며270자부터 counter 표시. 신고/차단/사진/정렬 메뉴는 흰색·1px groupBorder·radius16·그림자3 적용, 전역 테마 변경 없음.
+
+**변경분 검증:** 기존 SQL154/복구7/Deno26 및 v39 Storage3 근거 보존(서버 파일 변경0으로 이번에 반복 실행하지 않음). Flutter 관련10파일 **123 PASS** = 기존120 + 상대시간 경계/사진 스와이프·빨간하트/키보드 inset·counter·댓글등록3. 기능OFF경로4 PASS, 변경3파일 Analyze·diff whitespace PASS. 일반390dp/320dp·글자2배 렌더 예외0. 캡처 중만 Flutter의 실제 그림자 렌더를 켜고 원상복구하여 테스트용 검은 그림자 대체표현을 제외했다. 키보드 검증은 **합성 viewInsets300px**, 실제 iOS/Android 키보드·IME/HEIC 검증 아님. 실제 렌더17개 갱신, 운영 이미지/사용자데이터 사용0.
+
+화면: [급식 진입](assets/meal-community-20261212/01-meal-entry.png) · [전국](assets/meal-community-20261212/02-feed.png) · [학교](assets/meal-community-20261212/03-school-feed.png) · [작성](assets/meal-community-20261212/04-compose.png) · [상세](assets/meal-community-20261212/05-detail.png) · [댓글](assets/meal-community-20261212/06-comments.png) · [신고](assets/meal-community-20261212/07-report.png) · [신고·차단 메뉴](assets/meal-community-20261212/14-report-block-menu.png) · [관리자](assets/meal-community-20261212/15-admin-reports.png) · [스와이프/빨간하트](assets/meal-community-20261212/16-photo-swipe-liked.png) · [키보드 영역 모사](assets/meal-community-20261212/17-comment-keyboard.png). 기존09–13 MY/수정/차단/확대/알림설정도 갱신했다. 모두 합성 표시를 포함한다.
+
+#### 현재 공개 정책과 운영 부담
+
+LegendStudy `apply.sql`에서 새 글 state 기본pending, 수정도pending으로 돌아가며 `moderate/approve`만 published로 바꾼다. **모든 새 게시글과 수정 게시글은 수동 승인 대상**이다. 텍스트/사진 교체 후 재검토가 필요하고 공개 전 글은 일반피드에 나오지 않는다. 댓글은 서버 금칙/개인정보·링크 필터와 권한/차단 검사를 거치며 게시글과 같은 사전 수동승인 대상은 아니다. 기존 신고·숨김·삭제·7일제한·감사·양방향 차단 유지.
+
+Muselry 공식제품 `claude/release-20261012`와 로컬 SHA `54e20f093756df06fc86d354b6c5c5399b95e510` 일치를 read-only ls-remote로 재확인했다. [review_repository.dart](https://github.com/LC3808/muselry-app/blob/54e20f093756df06fc86d354b6c5c5399b95e510/lib/data/repositories/review_repository.dart)의 KoreanContentFilter는 **클라이언트 텍스트 키워드/정규식** 검사로 normal→published, suspicious→pending_review를 결정한다. 코드 주석의90%는 원본PoC20사례 근거이지 LegendStudy 사진 검증 PASS가 아니다. 서버 기반 사진 자동 안전검사·정상/의심 분류는 확인된 재사용 자산으로 확정하지 않는다. 따라서 뮤즐리의 기존 신고/차단/필터 경험은 재사용하되 **자동 검사 없는 자동 공개 전환은 하지 않았다**.
+
+운영자는 새 글/수정 건마다1–3장과 본문을 검토하고 별도 신고 큐를 처리해야 한다. 승인 전까지 게시가 지연되므로 담당자·확인 주기·신고 대응시간을 정하고 초기 유입에 맞춰 queue를 확인해야 한다. 실제 처리량/평균 검토시간은 미측정이며 임의 수치로 staffing을 보장하지 않는다. 장기 정상 자동공개/의심만 검토는 검증된 서버 이미지 검사와 우회방지 계약이 갖춰진 후 별도 도입한다.
+
+#### 운영 적용 패키지와 실제 출시 차단
+
+기존 [Owner 운영 실행 순서](#owner-운영-적용중지복구)와 [v39 보존 패키지](#운영-탈퇴-worker-소스-보존)를 그대로 사용한다. 운영 SQL/Edge 변경은 이번에도0. 2026-12-12 read-only preflight: meal_posts/user_blocks/meal notification_settings/meal-photos bucket 모두미설치, account_allowed/subject_lock/admin_operator/school_cache 및 profiles4필드 존재. 기존 notification consumer2/constraint2 hash는 패키지 기대값과 일치. 이는 **설치 전 metadata PASS_SCOPED**이며 실제 Auth/JWT·RLS/Storage 동작 PASS가 아니다.
+
+Owner 실행 순서: `precheck.sql` → `apply.sql` → `notifications.sql` → meal-media 및 검증된 v39 storage-only worker 패키지 배포·secret설정 → `cleanup_schedule.sql` → `postcheck.sql` → 승인된 통제 QA 창에서 `activate.sql` → 실제기기/계정 검증 → 출시 flagON·서명/Store 절차. 전용 project확인·드리프트중지·비밀값비기록 원칙 유지. 오류 시 `disable.sql`, 사용데이터가 있으면 삭제rollback 금지. 빈설치만 `notifications_rollback.sql` → `rollback.sql`. 각 파일/정확한 명령·예상hash·복구 조건은 위 기존 절차에 모두 있다.
+
+| 출시 전에 닫아야 할 항목 | 현재 근거/상태 |
+| --- | --- |
+| Owner 승인·운영 DB/Storage/Edge/cleanup 설치 | APPROVAL_PENDING / DEPLOYMENT_PENDING; metadata만 확인 |
+| 실제 Auth·사진 업로드/접근·댓글/좋아요·알림·관리자/양방향차단·탈퇴/미디어정리·OFF/재개 | NOT_TESTED; 전용 A/B/admin 계정으로 위 순서 검증 |
+| 실제 iOS/Android 촬영·HEIC·권한거절·키보드·오프라인/복귀 | NOT_TESTED. 기존 native picker→decode/resize→PNG→server sanitize 경로 유지, HEIC 실제 성공을 추정하지 않음 |
+| UGC 운영·연락·스토어 표기 | 신고/차단/동의/사진승인/문의 동선 IMPLEMENTED; 실제 운영담당·응답주기·공개 연락정보·개인정보/UGC·등급/심사 제출 전 확인 |
+| 공개 앱 배포 | 새 source/version 통합·서명빌드·스토어 절차 미진행, APP91 보존 |
+
+운영자 연락/대응 수단은 급식 기준 화면·작성 화면→기존 `/my/feedback`, `feedback_submissions` 접수 및 `/my/admin/feedback` 상태처리, 급식 `/my/admin/meals` 공개승인/신고 종결/숨김/삭제/사용자 제한이다. 실제 DB에서 feedback_submissions와 is_feedback_admin 존재를 확인했다. 접수 성공·관리자 접근·응답 담당자의 실제 운영 검증은 별도이며, 관리자 기능 존재만으로 신고 대응이 운영 중이라고 주장하지 않는다. [Apple UGC](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)/[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937)의 필터·신고·차단·동의·연락 항목에 대한 기존 검토를 계승하고 심사 승인으로 전이하지 않는다.
+
+**출시 차단이 아닌 후속 범위:** OS푸시(앱안알림센터는 유지), 대댓글, 팔로우, 개인메시지, 별도 급식 인기 순위, 급식 배지. 자동 이미지검사/의심분류도 현재 수동승인 정책의 대체 기능으로 별도 개발한다. 후속기능 때문에 핵심 출시를 지연하지 않는다. 전체 서비스 RELEASED가 아니라 **개발·출시 준비 완료 / 운영 출시 PARTIAL**이다.
+
+최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.
+
+최종 제품 source: [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25). 공식 main은 Wiki/검수이미지 선택 게시이며 제품 merge/운영 배포 없음.
