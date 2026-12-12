@@ -836,6 +836,8 @@ P1에 해당하는 결함은 없다. 핵심 기능 사용 불가, 차단 정책 
 3. `test_isolated.py`에 게스트 × pending/hidden/수정후pending × detail/comments/image 회귀를 추가한다(필수 — 없으면 같은 결함이 재발한다).
 4. 수정 후 SQL 4개 suite를 재실행한다. 제품 Dart 코드 수정은 필요하지 않다.
 
+위 1–3을 적용·검증한 패치를 [`supabase/candidates/meal_community_20261212_p0_visible_fix/`](../supabase/candidates/meal_community_20261212_p0_visible_fix/README.md)에 정리했다. `0001-fix-meal-visible-null-guest-bypass.patch`는 `58008f25` 체크아웃에서 `git apply`로 적용되며(`--check` 통과 확인) `apply.sql`과 `test_isolated.py` 2파일만 건드린다. 추가한 회귀 10건이 **수정 전 apply.sql에서는 실패**함을 먼저 확인한 뒤 채택했고, 적용 후 격리 재검증은 `test_isolated` **75 PASS**(65+10), 차단 48·알림 41·롤아웃 7 PASS로 총 **171 PASS**다. 이미 설치된 DB용 비상 경로 `fix_visible.sql`도 포함했으며(미설치 DB에서는 `MEAL_COMMUNITY_NOT_INSTALLED`로 거부) 설치 전 현재 상황에서는 패치 경로를 사용한다. 운영 DB·Codex 브랜치에는 적용하지 않았다.
+
 #### L. 실제 출시 차단 사항
 
 P0 1건. 운영 DB 적용 전에 `apply.sql`을 고쳐야 한다. **아직 운영에 설치되지 않았으므로 운영 데이터 영향은 없고, 설치 전에 패키지만 수정하면 된다.**

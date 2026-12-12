@@ -1,6 +1,6 @@
 ## 2026-12-12 — 급식 자랑 출시 전 Claude 독립 코드 리뷰
 
-검토대상 `58008f25`(origin/codex/meal-community-20261212; main에는 제품코드 미포함). 격리PG17.11 재현 SQL161PASS(격리65·차단48·알림41·롤아웃7)+probe3종, Flutter3.47.6 전체2898PASS/9SKIP·AnalyzePASS·급식5파일63PASS. Muselry 54e20f0 read-only 대조로 단방향→양방향 차단 하드닝 확인, 자원/인증정보 혼입0. **P0 1건**: `meal_private.visible`이 비로그인시 NULL을 반환해 PL/pgSQL `IF NULL` 가드가 무력화 → 게스트가 pending/hidden 글의 본문·닉네임·학교·사진까지 도달(`verify_jwt=false` meal-media 경유). 수정SQL 검증완료, 기존65 PASS 유지. P1 0건, P2 1(worker 배포순서), P3 5. 판정 **PASS WITH FIXES**, 운영DB적용은 수정 전 BLOCKED. 제품코드·운영DB·Worker·Muselry·내신LAB·Codex브랜치 변경0. [전문](roadmap-monetization-and-in-app-learning.md#independent-pre-release-review--20261212).
+검토대상 `58008f25`(origin/codex/meal-community-20261212; main에는 제품코드 미포함). 격리PG17.11 재현 SQL161PASS(격리65·차단48·알림41·롤아웃7)+probe3종, Flutter3.47.6 전체2898PASS/9SKIP·AnalyzePASS·급식5파일63PASS. Muselry 54e20f0 read-only 대조로 단방향→양방향 차단 하드닝 확인, 자원/인증정보 혼입0. **P0 1건**: `meal_private.visible`이 비로그인시 NULL을 반환해 PL/pgSQL `IF NULL` 가드가 무력화 → 게스트가 pending/hidden 글의 본문·닉네임·학교·사진까지 도달(`verify_jwt=false` meal-media 경유). 수정SQL 검증완료. Codex 이관용 패치 `supabase/candidates/meal_community_20261212_p0_visible_fix/` 정리(58008f25에 git apply 확인, 회귀10건이 수정전 실패함을 선확인, 적용후 격리 171PASS). P1 0건, P2 1(worker 배포순서), P3 5. 판정 **PASS WITH FIXES**, 운영DB적용은 수정 전 BLOCKED. 제품코드·운영DB·Worker·Muselry·내신LAB·Codex브랜치 변경0. [전문](roadmap-monetization-and-in-app-learning.md#independent-pre-release-review--20261212).
 
 ## 2026-12-12 — 내신 LAB 소비자 UI 품질 개선
 

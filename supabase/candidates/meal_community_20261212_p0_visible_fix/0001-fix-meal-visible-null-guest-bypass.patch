@@ -1,0 +1,72 @@
+diff --git a/supabase/candidates/meal_community_20261212/apply.sql b/supabase/candidates/meal_community_20261212/apply.sql
+index b877a1cd..fc90dc7a 100644
+--- a/supabase/candidates/meal_community_20261212/apply.sql
++++ b/supabase/candidates/meal_community_20261212/apply.sql
+@@ -31,8 +31,10 @@ create function meal_private.author() returns uuid language plpgsql security def
+ create function meal_private.blocked(a uuid,b uuid) returns boolean language sql stable security definer set search_path='' as $$
+  select exists(select 1 from public.user_blocks where (blocker_user_id=a and blocked_user_id=b) or (blocker_user_id=b and blocked_user_id=a))
+ $$;
++-- Guests have a null auth.uid(); p.author_id=auth.uid() would make this NULL, and
++-- PL/pgSQL treats IF NULL as false, so every caller guard must receive a real boolean.
+ create function meal_private.visible(p public.meal_posts) returns boolean language sql stable security definer set search_path='' as $$
+- select account_private.allowed(p.author_id) and (p.state='published' or p.author_id=auth.uid() or coalesce(public.admin_operator(),false)) and not meal_private.blocked(auth.uid(),p.author_id) and not exists(select 1 from public.meal_reports r where r.reporter_id=auth.uid() and r.post_id=p.id)
++ select coalesce(account_private.allowed(p.author_id),false) and (p.state='published' or (auth.uid() is not null and p.author_id=auth.uid()) or coalesce(public.admin_operator(),false)) and not meal_private.blocked(auth.uid(),p.author_id) and not exists(select 1 from public.meal_reports r where r.reporter_id=auth.uid() and r.post_id=p.id)
+ $$;
+ create function meal_private.text_ok(b text) returns boolean language sql immutable set search_path='' as $$select b !~* '([[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}|01[016789][- .]?[0-9]{3,4}[- .]?[0-9]{4}|https?://|씨발|시발|병신|개새끼|죽여)' and b !~ '[[:cntrl:]]'$$;
+ create function meal_private.image_cleanup() returns trigger language plpgsql security definer set search_path='' as $$begin insert into meal_private.cleanup(path) values(old.detail_path),(old.feed_path) on conflict do nothing;return old;end$$;
+@@ -51,10 +53,10 @@ begin
+  if p_data->>'scope' in ('school','mine') and u is null then raise exception 'SIGN_IN_REQUIRED';end if;select * into profile from public.profiles where id=u;
+  if p_data->>'scope'='school' and profile.neis_school_code is null then raise exception 'SCHOOL_REQUIRED';end if;
+  select coalesce(jsonb_agg(j order by rank_likes desc,created_at desc,id desc),'[]'::jsonb) into result from (select meal_private.post_json(x) j,x.created_at,x.id,case when p_data->>'sort'='popular' then (select count(*) from public.meal_post_likes l where l.post_id=x.id) else 0 end rank_likes from public.meal_posts x where meal_private.visible(x) and (x.state='published' or (p_data->>'scope'='mine' and x.author_id=u)) and (coalesce(p_data->>'scope','all')='all' or (p_data->>'scope'='mine' and x.author_id=u) or (p_data->>'scope'='school' and x.office_code=profile.neis_office_code and x.school_code=profile.neis_school_code) or (p_data->>'scope'='selected' and x.office_code=p_data->>'office' and x.school_code=p_data->>'school')) order by rank_likes desc,x.created_at desc,x.id desc limit lim offset off)s;return result;end if;
+- if p_action in ('detail','comments') then select * into p from public.meal_posts where id=(p_data->>'id')::uuid;if p.id is null or not account_private.allowed(p.author_id) or (not meal_private.visible(p) and not (admin and coalesce(p_data->>'moderation','false')='true')) then raise exception 'NOT_FOUND';end if;
++ if p_action in ('detail','comments') then select * into p from public.meal_posts where id=(p_data->>'id')::uuid;if p.id is null or not account_private.allowed(p.author_id) or (not coalesce(meal_private.visible(p),false) and not (admin and coalesce(p_data->>'moderation','false')='true')) then raise exception 'NOT_FOUND';end if;
+  if p_action='detail' then return meal_private.post_json(p);end if;
+  select coalesce(jsonb_agg(j order by created_at,id),'[]'::jsonb) into result from (select mc.created_at,mc.id,jsonb_build_object('id',mc.id,'author_id',mc.author_id,'nickname',mc.nickname,'school_name',mc.school_name,'body',mc.body,'created_at',mc.created_at,'mine',mc.author_id=u,'is_author',mc.author_id=p.author_id,'likes',(select count(*) from public.meal_comment_likes where comment_id=mc.id),'liked',exists(select 1 from public.meal_comment_likes where comment_id=mc.id and user_id=u)) j from public.meal_comments mc where mc.post_id=p.id and not mc.hidden and account_private.allowed(mc.author_id) and not meal_private.blocked(u,mc.author_id) and not exists(select 1 from public.meal_reports r where r.reporter_id=u and r.comment_id=mc.id) order by mc.created_at,mc.id limit lim offset off)s;return result;end if;
+- if p_action='image' then select x.* into p from public.meal_post_images i join public.meal_posts x on x.id=i.post_id where i.id=(p_data->>'id')::uuid;if p.id is null or not account_private.allowed(p.author_id) or (not meal_private.visible(p) and not (admin and coalesce(p_data->>'moderation','false')='true')) then raise exception 'NOT_FOUND';end if;return (select jsonb_build_object('path',case when p_data->>'size'='feed' then feed_path else detail_path end) from public.meal_post_images where id=(p_data->>'id')::uuid);end if;
++ if p_action='image' then select x.* into p from public.meal_post_images i join public.meal_posts x on x.id=i.post_id where i.id=(p_data->>'id')::uuid;if p.id is null or not account_private.allowed(p.author_id) or (not coalesce(meal_private.visible(p),false) and not (admin and coalesce(p_data->>'moderation','false')='true')) then raise exception 'NOT_FOUND';end if;return (select jsonb_build_object('path',case when p_data->>'size'='feed' then feed_path else detail_path end) from public.meal_post_images where id=(p_data->>'id')::uuid);end if;
+  -- A block commits before any later interaction can pass visibility checks.
+  -- Shared locks permit concurrent writes; exclusive lock serializes relationship changes.
+  if p_action='block' then perform pg_advisory_xact_lock(5513,1);
+@@ -86,8 +88,8 @@ begin
+  if (select count(*) from public.meal_posts where author_id=u and created_at>now()-interval '1 hour')>=10 then raise exception 'RATE_LIMIT';end if;
+  insert into public.meal_posts(id,author_id,nickname,office_code,school_code,school_name,body) values(target,u,profile.display_name,profile.neis_office_code,profile.neis_school_code,school,vbody) returning * into p;update public.meal_post_images set post_id=target where id=any(ids);return meal_private.post_json(p);end if;
+  if p_action in ('edit_comment','delete_comment','comment_like','report_comment') then select * into c from public.meal_comments where id=target for update;select * into p from public.meal_posts where id=c.post_id;
+- if c.id is null or c.hidden or p.id is null or not meal_private.visible(p) or not account_private.allowed(c.author_id) or meal_private.blocked(u,c.author_id) then raise exception 'NOT_FOUND';end if;
+- else select * into p from public.meal_posts where id=target for update;if p.id is null or not meal_private.visible(p) then raise exception 'NOT_FOUND';end if;end if;
++ if c.id is null or c.hidden or p.id is null or not coalesce(meal_private.visible(p),false) or not account_private.allowed(c.author_id) or meal_private.blocked(u,c.author_id) then raise exception 'NOT_FOUND';end if;
++ else select * into p from public.meal_posts where id=target for update;if p.id is null or not coalesce(meal_private.visible(p),false) then raise exception 'NOT_FOUND';end if;end if;
+  if p_action='edit' then if p.author_id<>u then raise exception 'OWNER_REQUIRED';end if;
+  if p_data ? 'images' then
+  select array_agg(value::uuid) into ids from jsonb_array_elements_text(p_data->'images');
+diff --git a/supabase/candidates/meal_community_20261212/test_isolated.py b/supabase/candidates/meal_community_20261212/test_isolated.py
+index 59b24e95..1c8a1378 100644
+--- a/supabase/candidates/meal_community_20261212/test_isolated.py
++++ b/supabase/candidates/meal_community_20261212/test_isolated.py
+@@ -43,6 +43,9 @@ check(call('create',args)['id']==pid,'create idempotent retry')
+ check('IDEMPOTENCY_CONFLICT' in call('create',{**args,'body':'변경'},ok=False),'retry payload conflict')
+ check(call('feed',actor=B)==[] and len(call('feed',{'scope':'mine'}))==1,'pending only own feed')
+ check('NOT_FOUND' in call('image',{'id':i},actor=B,ok=False),'pending image private')
++check('NOT_FOUND' in call('detail',{'id':pid},actor=None,ok=False),'guest cannot read pending detail')
++check('NOT_FOUND' in call('comments',{'id':pid},actor=None,ok=False),'guest cannot read pending comments')
++check('NOT_FOUND' in call('image',{'id':i},actor=None,ok=False),'guest cannot read pending image')
+ check('OPERATOR_REQUIRED' in call('moderate',{'id':pid,'decision':'approve'},ok=False),'nonadmin moderation denied')
+ check(len(call('admin_queue',actor=ADMIN)['pending'])==1,'admin pending queue')
+ check('REVIEW_CHANGED' in call('moderate',{'id':pid,'decision':'approve','expected_updated_at':'2000-01-01T00:00:00Z'},ADMIN,False),'stale moderator approval rejected')
+@@ -50,6 +53,17 @@ call('moderate',{'id':pid,'decision':'approve'},ADMIN)
+ check(len(call('feed',actor=None))==1,'approved guest feed')
+ check(call('image',{'id':i},actor=None)['path'].endswith('-detail.png'),'approved image authorized')
+ check('OWNER_REQUIRED' in call('edit',{'id':pid,'body':'bad'},B,False),'foreign post edit denied')
++call('moderate',{'id':pid,'decision':'hide'},ADMIN)
++check('NOT_FOUND' in call('detail',{'id':pid},actor=None,ok=False),'guest cannot read hidden detail')
++check('NOT_FOUND' in call('image',{'id':i},actor=None,ok=False),'guest cannot read hidden image')
++check('NOT_FOUND' in call('detail',{'id':pid},actor=B,ok=False),'hidden post denied to signed-in reader')
++call('moderate',{'id':pid,'decision':'approve'},ADMIN)
++call('edit',{'id':pid,'body':'수정한 점심 본문'})
++check(call('detail',{'id':pid})['state']=='pending','edit returns published post to moderation')
++check('NOT_FOUND' in call('detail',{'id':pid},actor=None,ok=False),'guest cannot read edited pending detail')
++check('NOT_FOUND' in call('image',{'id':i},actor=None,ok=False),'guest cannot read edited pending image')
++call('moderate',{'id':pid,'decision':'approve'},ADMIN)
++check(len(call('feed',actor=None))==1,'reapproved post public again')
+ check('OWNER_REQUIRED' in call('delete',{'id':pid},B,False),'foreign post delete denied')
+ with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(lambda _:call('like',{'id':pid,'value':True},B),range(16)))
+ check(call('detail',{'id':pid})['likes']==1,'16 concurrent likes counted once')
