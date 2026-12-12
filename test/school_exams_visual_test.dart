@@ -95,12 +95,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await capture(tester, find.byKey(const Key('capture')), 'school-search');
+    await capture(tester, find.byKey(const Key('capture')), 'school-trackb-search');
     await tester.ensureVisible(find.textContaining('합성 중간고사'));
     await tester.tap(find.textContaining('합성 중간고사'));
     await tester.pumpAndSettle();
-    expect(find.text('합성 검수 이미지.png'), findsOneWidget);
-    await tester.tap(find.text('합성 검수 이미지.png'));
+    expect(find.textContaining('합성 검수 이미지.png'), findsOneWidget);
+    await tester.tap(find.text('미리보기'));
     await tester.pumpAndSettle();
     expect(find.byType(Image), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -110,7 +110,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('시험지 업로드'));
     await tester.pumpAndSettle();
-    await capture(tester, find.byType(Scaffold).last, 'school-upload');
+    await capture(tester, find.byType(Scaffold).last, 'school-trackb-upload');
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -138,6 +138,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await capture(tester, find.byKey(const Key('status')), 'school-status');
+    await capture(tester, find.byKey(const Key('status')), 'school-trackb-status');
   });
 }

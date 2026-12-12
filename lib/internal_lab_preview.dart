@@ -6,6 +6,9 @@ import 'core/theme/app_theme.dart';
 import 'features/school/domain/school.dart';
 import 'features/school/school_providers.dart';
 import 'features/internal_grades/grade_pages.dart';
+import 'features/internal_admissions/admission_pages.dart';
+import 'features/internal_admissions/admission_repository.dart';
+import 'features/internal_grades/learning_overview_card.dart';
 import 'features/internal_grades/learning_insights_page.dart';
 import 'features/internal_grades/internal_grades.dart';
 import 'features/internal_grades/review_grade_repository.dart';
@@ -32,6 +35,19 @@ void main() {
           ),
           body: GradeHome(
             repository: repository,
+            learningSummary: LearningOverviewCard(
+              repository: repository,
+              preview: true,
+            ),
+            targetPage: server.isEmpty
+                ? null
+                : AdmissionGoalsPage(
+                    repository: ServerAdmissionRepository.review(server),
+                    grades: repository,
+                    schoolExams: SchoolExamsPage(
+                      repository: SyntheticSchoolExamRepository(),
+                    ),
+                  ),
             studyInsights: LearningInsightsPage(
               repository: repository,
               preview: true,

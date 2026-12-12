@@ -8,6 +8,7 @@ import '../study/domain/study_models.dart';
 import '../study/trends/study_trends.dart';
 import 'internal_grades.dart';
 import 'learning_insights.dart';
+import 'learning_overview_card.dart';
 
 class LearningInsightsPage extends ConsumerStatefulWidget {
   const LearningInsightsPage({
@@ -135,6 +136,14 @@ class _LearningInsightsState extends ConsumerState<LearningInsightsPage> {
       body: ListView(
         padding: const EdgeInsets.all(AppTokens.pagePadding),
         children: [
+          LearningOverviewCard(
+            repository: widget.repository,
+            preview: widget.preview,
+            nowMs: asOfMs,
+            gradeMetrics: grades,
+            loadGrades: false,
+          ),
+          const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             children: [

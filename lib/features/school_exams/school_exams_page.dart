@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:image_picker/image_picker.dart';
@@ -7,11 +6,21 @@ import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/supabase/supabase_providers.dart';
 import 'school_exams.dart';
+import 'school_exam_download.dart';
+import '../school/domain/school.dart';
 import '../school/presentation/school_search_picker.dart';
 import '../school/school_providers.dart';
 
 class SchoolExamsPage extends ConsumerStatefulWidget {
-  const SchoolExamsPage({super.key, this.repository, this.uploadsOnly = false});
+  const SchoolExamsPage({
+    super.key,
+    this.repository,
+    this.uploadsOnly = false,
+    this.initialSchool,
+    this.downloadService,
+  });
+  final School? initialSchool;
+  final SchoolExamDownloadService? downloadService;
   final SchoolExamRepository? repository;
   final bool uploadsOnly;
   @override
@@ -28,9 +37,15 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
       year = TextEditingController();
   int? grade, semester;
   String? examType;
+  School? selectedSchool;
   @override
   void initState() {
     super.initState();
+    if (widget.initialSchool != null) {
+      selectedSchool = widget.initialSchool;
+      school.text = selectedSchool!.name;
+      _initialSchool = false;
+    }
     Future.microtask(load);
   }
 
@@ -42,7 +57,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
     super.dispose();
   }
 
-  bool _initialSchool = true;
+  bool _initialSchool = true, _privateLocked = false;
   int _loadGeneration = 0;
   Future<void> load() async {
     if (!mounted) return;
@@ -54,8 +69,14 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
     try {
       if (_initialSchool && widget.repository == null && !widget.uploadsOnly) {
         _initialSchool = false;
-        final selected = ref.read(schoolSelectionProvider).value;
-        if (selected != null) school.text = selected.name;
+        try {
+          final selected = await ref.read(schoolSelectionProvider.future);
+          if (!mounted || generation != _loadGeneration) return;
+          selectedSchool = selected;
+          if (selected != null) school.text = selected.name;
+        } catch (_) {
+          // Public search is independent from a profile/default-school failure.
+        }
       }
       final client = widget.repository == null
           ? ref.read(supabaseClientProvider)
@@ -65,6 +86,8 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
           (client == null ? null : SupabaseSchoolExamRepository(client));
       if (repo == null) throw StateError('NOT_CONFIGURED');
       final result = await repo!.search({
+        'office_code': selectedSchool?.officeCode,
+        'school_code': selectedSchool?.schoolCode,
         'school_name': school.text.trim(),
         'subject': subject.text.trim(),
         'academic_year': int.tryParse(year.text),
@@ -76,8 +99,8 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
         setState(() => rows = result);
       }
     } catch (_) {
-      if (mounted) {
-        setState(() => error = '자료를 불러오지 못했어요. 로그인과 격리 서버 연결을 확인해 주세요.');
+      if (mounted && generation == _loadGeneration) {
+        setState(() => error = '자료를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
       }
     } finally {
       if (mounted && generation == _loadGeneration) {
@@ -88,11 +111,24 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.uploadsOnly && repo != null && !repo!.synthetic) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      if (auth.value?.userId != repo!.owner) _privateLocked = true;
+      if (_privateLocked) {
+        return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
+      }
+    }
     ref.listen(authStateProvider, (_, next) {
       if (widget.repository == null) {
         setState(() {
           rows = [];
           repo = null;
+          selectedSchool = null;
+          school.clear();
+          _initialSchool = true;
         });
         load();
       }
@@ -110,10 +146,28 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
           if (!widget.uploadsOnly) ...[
             TextField(
               controller: school,
+              onChanged: (_) => selectedSchool = null,
               decoration: const InputDecoration(
                 labelText: '학교 검색 · 없으면 다른 학교도 찾아보세요',
               ),
             ),
+            if (selectedSchool != null)
+              Text('선택한 학교 · ${selectedSchool!.name}'),
+            if (widget.repository?.synthetic != true)
+              ExpansionTile(
+                title: const Text('학교 코드로 정확히 찾기'),
+                children: [
+                  SchoolSearchPicker(
+                    inlineSearch: true,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedSchool = value;
+                        school.text = value?.name ?? '';
+                      });
+                    },
+                  ),
+                ],
+              ),
             TextField(
               controller: subject,
               decoration: const InputDecoration(labelText: '과목'),
@@ -153,6 +207,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                     DropdownMenuItem(value: null, child: Text('모든 시험')),
                     DropdownMenuItem(value: 'midterm', child: Text('중간')),
                     DropdownMenuItem(value: 'final', child: Text('기말')),
+                    DropdownMenuItem(value: 'performance', child: Text('수행평가')),
                     DropdownMenuItem(value: 'other', child: Text('기타')),
                   ],
                   onChanged: (v) => setState(() => examType = v),
@@ -178,6 +233,23 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
             icon: const Icon(Icons.upload_file),
             label: const Text('시험지 업로드'),
           ),
+          if (!widget.uploadsOnly && repo?.owner != null)
+            TextButton(
+              onPressed: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => SchoolExamsPage(
+                      repository: repo,
+                      uploadsOnly: true,
+                      downloadService: widget.downloadService,
+                    ),
+                  ),
+                );
+                load();
+              },
+              child: const Text('내 업로드 · 검수 상태'),
+            ),
           if (repo?.owner == null) const Text('업로드와 내 자료 확인은 로그인이 필요해요.'),
           if (loading) const LinearProgressIndicator(),
           if (error != null) ...[
@@ -195,7 +267,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                 isThreeLine: true,
                 title: Text(row.title),
                 subtitle: Text(
-                  '${row.school} · ${row.subject}\n${row.statusLabel}${row.synthetic ? ' · 합성 검수자료' : ''}',
+                  '${row.school} · ${row.subject} · ${row.data['academic_year']}학년도\n${row.data['grade']}학년 ${row.data['semester']}학기 · ${row.roleLabel} · ${row.statusLabel}${row.synthetic ? ' · 합성 검수자료' : ''}',
                 ),
                 onTap: () async {
                   try {
@@ -209,6 +281,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                           record: row,
                           files: files,
                           repository: capturedRepo,
+                          downloadService: widget.downloadService,
                         ),
                       ),
                     );
@@ -254,11 +327,38 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     ])
       k: TextEditingController(),
   };
-  final year = TextEditingController(text: '2026');
+  final year = TextEditingController(
+    text: DateTime.now().toUtc().add(const Duration(hours: 9)).year.toString(),
+  );
   final files = <SchoolExamFile>[];
   int grade = 1, semester = 1;
   String type = 'midterm', role = 'question';
-  bool confirmed = false, busy = false;
+  bool confirmed = false, busy = false, locked = false;
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.repository.synthetic) {
+      Future.microtask(() async {
+        try {
+          final school = await ref.read(schoolSelectionProvider.future);
+          if (!mounted ||
+              locked ||
+              fields['school_code']!.text.isNotEmpty ||
+              school == null) {
+            return;
+          }
+          setState(() {
+            fields['school_name']!.text = school.name;
+            fields['office_code']!.text = school.officeCode;
+            fields['school_code']!.text = school.schoolCode;
+          });
+        } catch (_) {
+          /* Manual NEIS selection remains available. */
+        }
+      });
+    }
+  }
+
   String? error;
   SchoolExamDraft? pending;
   @override
@@ -301,7 +401,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           await SchoolExamFile.inspect(file.name, await file.readAsBytes()),
         );
       }
-      if (!mounted) return;
+      if (!mounted || locked) return;
       final all = [...files, ...added];
       if (all.fold<int>(0, (n, f) => n + f.pageCount) > 40 ||
           all.fold<int>(0, (n, f) => n + f.bytes.length) > 80 * 1024 * 1024) {
@@ -364,6 +464,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
       if (!widget.repository.synthetic &&
           next.value?.userId != widget.repository.owner) {
         setState(() {
+          locked = true;
           files.clear();
           for (final field in fields.values) {
             field.clear();
@@ -373,6 +474,9 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
         if (Navigator.canPop(context)) Navigator.pop(context);
       }
     });
+    if (locked) {
+      return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('시험지 업로드')),
       body: Form(
@@ -599,106 +703,197 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
   }
 }
 
-class SchoolExamFilePreview extends ConsumerWidget {
+class SchoolExamFilePreview extends ConsumerStatefulWidget {
   const SchoolExamFilePreview({super.key, required this.file, this.repository});
   final SchoolExamFile file;
   final SchoolExamRepository? repository;
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      repository != null &&
-          !repository!.synthetic &&
-          repository!.owner != null &&
-          ref.watch(authStateProvider).value?.userId != repository!.owner
-      ? const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')))
-      : Scaffold(
-          appBar: AppBar(title: Text(file.name)),
-          body: file.isPdf
-              ? PdfViewer.data(file.bytes, sourceName: file.hash)
-              : InteractiveViewer(
-                  child: Center(child: Image.memory(file.bytes)),
-                ),
-        );
+  ConsumerState<SchoolExamFilePreview> createState() =>
+      _SchoolExamFilePreviewState();
 }
 
-class SchoolExamReadPage extends ConsumerWidget {
+class _SchoolExamFilePreviewState extends ConsumerState<SchoolExamFilePreview> {
+  final pdfController = PdfViewerController();
+  bool locked = false;
+  @override
+  Widget build(BuildContext context) {
+    final repo = widget.repository;
+    if (repo != null && !repo.synthetic && repo.owner != null) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      if (auth.value?.userId != repo.owner) locked = true;
+    }
+    if (locked) {
+      return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
+    }
+    final file = widget.file;
+    return Scaffold(
+      appBar: AppBar(title: Text(file.name)),
+      body: file.isPdf
+          ? PdfViewer.data(
+              file.bytes,
+              sourceName: file.hash,
+              controller: pdfController,
+            )
+          : InteractiveViewer(child: Center(child: Image.memory(file.bytes))),
+    );
+  }
+}
+
+class SchoolExamReadPage extends ConsumerStatefulWidget {
   const SchoolExamReadPage({
     super.key,
     required this.record,
     required this.files,
     required this.repository,
+    this.downloadService,
   });
   final SchoolExamRecord record;
   final List<SchoolExamFile> files;
   final SchoolExamRepository repository;
+  final SchoolExamDownloadService? downloadService;
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      !repository.synthetic &&
-          repository.owner != null &&
-          ref.watch(authStateProvider).value?.userId != repository.owner
-      ? const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')))
-      : Scaffold(
-          appBar: AppBar(title: Text(record.title)),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              Text('${record.statusLabel} · revision ${record.revision}'),
-              if (record.synthetic) const Text('합성 검수자료 · 실제 기출 아님'),
-              if (files.isEmpty)
-                const Text('열람할 파일이 없어요. 파일 검증 또는 검수 완료가 필요해요.'),
-              for (final file in files)
-                ListTile(
-                  title: Text(file.name),
-                  subtitle: Text('${file.pageCount}쪽'),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => SchoolExamFilePreview(
-                        file: file,
-                        repository: repository,
-                      ),
-                    ),
-                  ),
-                  trailing: file.isPdf
-                      ? IconButton(
-                          tooltip: '무료 다운로드',
-                          icon: const Icon(Icons.download),
-                          onPressed: () async {
-                            try {
-                              final fresh = await repository.read(record);
-                              final matches = fresh.where(
-                                (f) => f.hash == file.hash,
-                              );
-                              if (matches.isEmpty) {
-                                throw StateError('WITHDRAWN');
-                              }
-                              await const MethodChannel(
-                                'com.legendstudy.app/pdf-download',
-                              ).invokeMethod<bool>('save', {
-                                'bytes': matches.first.bytes,
-                                'name': 'school-exam.pdf',
-                              });
-                            } catch (_) {
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('다운로드 권한 또는 저장 상태를 확인해 주세요.'),
-                                  ),
-                                );
-                              }
-                            }
-                          },
-                        )
-                      : null,
-                ),
-              if (record.status != 'approved' && record.status != 'withdrawn')
-                OutlinedButton(
-                  onPressed: () async {
-                    await repository.withdraw(record);
-                    if (context.mounted) Navigator.pop(context);
-                  },
-                  child: const Text('내 업로드 철회'),
-                ),
-            ],
+  ConsumerState<SchoolExamReadPage> createState() => _SchoolExamReadPageState();
+}
+
+class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
+  late final downloader = widget.downloadService ?? SchoolExamDownloadService();
+  bool busy = false, locked = false;
+  bool get active =>
+      mounted &&
+      !locked &&
+      (widget.repository.synthetic ||
+          widget.repository.owner == null ||
+          ref.read(authStateProvider).value?.userId == widget.repository.owner);
+  void notice(String value) {
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(value)));
+    }
+  }
+
+  Future<void> download(SchoolExamFile file) async {
+    setState(() => busy = true);
+    try {
+      final result = await downloader.download(
+        repository: widget.repository,
+        record: widget.record,
+        file: file,
+        active: () => active,
+      );
+      if (!active) return;
+      notice(switch (result) {
+        SchoolExamSaveResult.saved => 'PDF를 저장했어요.',
+        SchoolExamSaveResult.browserRequested =>
+          '브라우저에 다운로드를 요청했어요. 다운로드 목록을 확인해 주세요.',
+        SchoolExamSaveResult.cancelled => '저장을 취소했어요.',
+      });
+    } catch (_) {
+      if (active) notice('파일을 저장하지 못했어요. 자료 권한과 연결을 확인하고 다시 시도해 주세요.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> preview(SchoolExamFile file) async {
+    setState(() => busy = true);
+    try {
+      final fresh = await widget.repository.read(widget.record);
+      if (!mounted || !active) return;
+      final current = fresh.where((f) => f.hash == file.hash).single;
+      await Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => SchoolExamFilePreview(
+            file: current,
+            repository: widget.repository,
           ),
-        );
+        ),
+      );
+    } catch (_) {
+      if (active) notice('접근 권한이 없거나 철회된 자료예요.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.repository.synthetic && widget.repository.owner != null) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      if (auth.value?.userId != widget.repository.owner) locked = true;
+    }
+    if (locked) {
+      return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
+    }
+    final record = widget.record;
+    return Scaffold(
+      appBar: AppBar(title: Text(record.title)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('${record.school} · ${record.subject}'),
+          Text(record.statusLabel),
+          if (record.status == 'approved')
+            const Text('검수된 공개 자료 · 무료 열람 및 PDF 다운로드'),
+          if (record.synthetic) const Text('합성 검수자료 · 실제 기출 아님'),
+          if (widget.files.isEmpty)
+            const Text('열람할 파일이 없어요. 파일 검증 또는 검수 완료가 필요해요.'),
+          if (busy) const LinearProgressIndicator(),
+          for (final file in widget.files)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      file.roleLabel,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text('${file.name} · ${file.pageCount}쪽'),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        TextButton.icon(
+                          onPressed: busy ? null : () => preview(file),
+                          icon: const Icon(Icons.visibility_outlined),
+                          label: const Text('미리보기'),
+                        ),
+                        if (file.isPdf)
+                          TextButton.icon(
+                            onPressed: busy ? null : () => download(file),
+                            icon: const Icon(Icons.download_outlined),
+                            label: const Text('무료 다운로드'),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          if ((record.canWithdraw || record.status != 'approved') &&
+              record.status != 'withdrawn')
+            OutlinedButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      try {
+                        await widget.repository.withdraw(record);
+                        if (context.mounted && active) Navigator.pop(context);
+                      } catch (_) {
+                        if (active) notice('철회하지 못했어요. 다시 확인해 주세요.');
+                      }
+                    },
+              child: const Text('내 업로드 철회'),
+            ),
+        ],
+      ),
+    );
+  }
 }

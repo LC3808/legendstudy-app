@@ -1,0 +1,21 @@
+{
+  "fixture": "synthetic-table.png",
+  "real_student_data": false,
+  "engine": "ios-vision-token-boxes-v1",
+  "width": 1600,
+  "height": 1000,
+  "observed_cells": 43,
+  "parsed_rows": 3,
+  "expected_source_cells": 27,
+  "matched_source_cells": 27,
+  "missing_fields": [],
+  "coverage": 1.0,
+  "full_automatic_accuracy": true,
+  "weighted_mean_after_explicit_synthetic_user_correction": 1.9,
+  "user_confirmation_still_required": true,
+  "scope": "single synthetic raster fixture; not general OCR accuracy or camera E2E",
+  "verification_date": "2026-12-12",
+  "platform": "iOS 26.5 Simulator (iPhone 17 Pro)",
+  "physical_camera": "NOT_TESTED: Owner limited this run to automated verification",
+  "result": "PASS"
+}

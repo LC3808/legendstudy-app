@@ -6,8 +6,25 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import 'school_exam_synthetic_pdf.dart';
+
 class SchoolExamFile {
-  SchoolExamFile(this.name, this.bytes, this.mime, this.pageCount);
+  SchoolExamFile(
+    this.name,
+    this.bytes,
+    this.mime,
+    this.pageCount, {
+    this.role = 'question',
+  });
+  final String role;
+  String get roleLabel =>
+      const {
+        'question': '문제지',
+        'answer': '정답표',
+        'explanation': '해설',
+        'answer_explanation': '정답·해설',
+      }[role] ??
+      '자료';
   final String name, mime;
   final Uint8List bytes;
   final int pageCount;
@@ -79,6 +96,14 @@ class SchoolExamDraft {
         throw const FormatException('시험 정보를 모두 확인해 주세요.');
       }
     }
+    if (![
+      'midterm',
+      'final',
+      'performance',
+      'other',
+    ].contains(metadata['exam_type'])) {
+      throw const FormatException('시험 유형을 확인해 주세요.');
+    }
     if (!['question', 'answer', 'explanation'].contains(role) ||
         files.isEmpty ||
         files.length > 40 ||
@@ -115,7 +140,15 @@ class SchoolExamRecord {
   String get school => data['school_name'] as String? ?? '';
   String get subject => data['subject'] as String? ?? '';
   bool get synthetic => data['synthetic'] == true;
+  String get roleLabel =>
+      const {
+        'question': '문제지',
+        'answer': '정답표',
+        'explanation': '해설',
+      }[data['material_role']] ??
+      '시험 자료';
   String get status => data['status'] as String? ?? 'quarantined';
+  bool get canWithdraw => data['can_withdraw'] == true;
   String get statusLabel =>
       {
         'uploading': '업로드 중',
@@ -239,16 +272,55 @@ class SupabaseSchoolExamRepository extends SchoolExamRepository {
       params: {'p_id': record.id},
     );
     final result = <SchoolExamFile>[];
-    for (final row in (rows as List)) {
+    if ((rows as List).length > 40) throw StateError('ASSET_LIMIT');
+    var totalBytes = 0, totalPages = 0;
+    for (final row in rows) {
       final bucket = row['bucket'] as String;
+      if (!['school-exam-private', 'school-exam-public'].contains(bucket)) {
+        throw StateError('INVALID_MANIFEST');
+      }
+      if (bucket == 'school-exam-private') checkOwner();
       final bytes = await client.storage
           .from(bucket)
           .download(row['path'] as String);
       if (bucket == 'school-exam-private') checkOwner();
-      result.add(
-        await SchoolExamFile.inspect('자료 ${result.length + 1}', bytes),
+      totalBytes += bytes.length;
+      if (totalBytes > 80 * 1024 * 1024) throw StateError('ASSET_LIMIT');
+      if (row['sha256'] != sha256.convert(bytes).toString()) {
+        throw StateError('SOURCE_HASH_MISMATCH');
+      }
+      final checked = await SchoolExamFile.inspect(
+        '자료 ${result.length + 1}',
+        bytes,
       );
       if (bucket == 'school-exam-private') checkOwner();
+      if (checked.mime != row['mime'] ||
+          checked.pageCount != row['page_count']) {
+        throw StateError('INVALID_MANIFEST');
+      }
+      totalPages += checked.pageCount;
+      if (totalPages > 40) throw StateError('ASSET_LIMIT');
+      final role = row['material_role'] as String? ?? 'question';
+      final label =
+          const {
+            'question': '문제지',
+            'answer': '정답표',
+            'explanation': '해설',
+          }[role] ??
+          '자료';
+      result.add(
+        SchoolExamFile(
+          '$label-${result.length + 1}.${checked.isPdf
+              ? 'pdf'
+              : checked.mime == 'image/png'
+              ? 'png'
+              : 'jpg'}',
+          bytes,
+          checked.mime,
+          checked.pageCount,
+          role: role,
+        ),
+      );
     }
     return result;
   }
@@ -294,7 +366,10 @@ class SyntheticSchoolExamRepository extends SchoolExamRepository {
               (e) =>
                   e.value == null ||
                   e.value == '' ||
-                  r.data[e.key].toString().contains(e.value.toString()),
+                  (['school_name', 'subject'].contains(e.key)
+                      ? (r.data[e.key]?.toString().toLowerCase() ?? '')
+                            .contains(e.value.toString().toLowerCase())
+                      : r.data[e.key]?.toString() == e.value.toString()),
             ),
       )
       .toList();
@@ -305,13 +380,24 @@ class SyntheticSchoolExamRepository extends SchoolExamRepository {
     records.add(
       SchoolExamRecord({
         ...draft.metadata,
+        'material_role': draft.role,
+        'can_withdraw': true,
         'id': draft.requestId,
         'revision': 1,
         'synthetic': true,
         'status': 'quarantined',
       }),
     );
-    files[draft.requestId] = List.of(draft.files);
+    files[draft.requestId] = [
+      for (final file in draft.files)
+        SchoolExamFile(
+          file.name,
+          file.bytes,
+          file.mime,
+          file.pageCount,
+          role: draft.role,
+        ),
+    ];
   }
 
   @override
@@ -328,31 +414,19 @@ class SyntheticSchoolExamRepository extends SchoolExamRepository {
       return files[record.id]!;
     }
     if (record.id == 'fixture-public') {
-      final recorder = ui.PictureRecorder();
-      final canvas = ui.Canvas(recorder);
-      canvas.drawRect(
-        const ui.Rect.fromLTWH(0, 0, 600, 800),
-        ui.Paint()..color = const ui.Color(0xffffffff),
-      );
-      final text = ui.ParagraphBuilder(ui.ParagraphStyle(fontSize: 24))
-        ..pushStyle(ui.TextStyle(color: const ui.Color(0xff17233b)))
-        ..addText(
-          'SYNTHETIC QA ONLY — NOT A SCHOOL EXAM\n\nMath sample\n\n1. 2 + 3 = ?\n\nAnswer: 5\n\nPermission-reviewed synthetic fixture',
-        );
-      final paragraph = text.build()
-        ..layout(const ui.ParagraphConstraints(width: 540));
-      canvas.drawParagraph(paragraph, const ui.Offset(30, 40));
-      final picture = recorder.endRecording();
-      final image = await picture.toImage(600, 800);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      image.dispose();
-      picture.dispose();
       return [
         SchoolExamFile(
-          'synthetic-qa.png',
-          data!.buffer.asUint8List(),
-          'image/png',
+          '합성-문제지.pdf',
+          syntheticSchoolExamPdf(answers: false),
+          'application/pdf',
           1,
+        ),
+        SchoolExamFile(
+          '합성-정답해설.pdf',
+          syntheticSchoolExamPdf(answers: true),
+          'application/pdf',
+          1,
+          role: 'answer_explanation',
         ),
       ];
     }

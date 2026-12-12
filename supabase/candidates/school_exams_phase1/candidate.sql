@@ -17,6 +17,8 @@ create table public.school_exam_assets (
  mime text not null check(mime in ('image/jpeg','image/png','application/pdf')), byte_size integer not null check(byte_size between 1 and 20971520), page_count integer not null check(page_count between 1 and 40),
  private_path text not null unique, validated boolean not null default false,
  public_path text unique, public_sha256 text check(public_sha256~'^[a-f0-9]{64}$'),
+ public_mime text check(public_mime in ('image/jpeg','image/png','application/pdf')),
+ public_page_count integer check(public_page_count between 1 and 40),
  unique(upload_id,ordinal),unique(upload_id,source_sha256)
 );
 create table public.school_exam_erasure_jobs (
@@ -89,8 +91,8 @@ create function public.school_exam_search(p_filters jsonb default '{}',p_own boo
 begin
  if p_filters is null or jsonb_typeof(p_filters)<>'object' or exists(select 1 from jsonb_object_keys(p_filters)k where k not in ('office_code','school_code','school_name','academic_year','grade','semester','exam_type','subject')) then raise exception 'INVALID_FILTER';end if;
  if p_own and (auth.uid() is null or not public.account_service_allowed())then raise exception 'AUTH_REQUIRED';end if;
- return(select coalesce(jsonb_agg(x.row),'[]')from(select (select jsonb_object_agg(k,u.metadata->k) from unnest(array['office_code','school_code','school_name','academic_year','grade','semester','exam_type','exam_name','subject','curriculum','publisher','textbook','scope','exam_date'])k)||jsonb_build_object('id',u.id,'revision',u.revision,'status',u.status,'synthetic',u.synthetic)row from public.school_exam_uploads u where
- (case when p_own then u.owner_id=auth.uid() else u.status='approved' and u.rights_approved and u.technical_approved and exists(select 1 from public.school_exam_assets a where a.upload_id=u.id and a.validated and a.public_path is not null) end)
+ return(select coalesce(jsonb_agg(x.row),'[]')from(select (select jsonb_object_agg(k,u.metadata->k) from unnest(array['office_code','school_code','school_name','academic_year','grade','semester','exam_type','exam_name','subject','curriculum','publisher','textbook','scope','exam_date'])k)||jsonb_build_object('id',u.id,'revision',u.revision,'status',u.status,'synthetic',u.synthetic,'material_role',u.material_role,'can_withdraw',p_own)row from public.school_exam_uploads u where
+ (case when p_own then u.owner_id=auth.uid() else u.status='approved' and u.rights_approved and u.technical_approved and exists(select 1 from public.school_exam_assets a where a.upload_id=u.id and a.validated and a.public_path is not null and a.public_sha256 is not null and a.public_mime is not null and a.public_page_count is not null) end)
  and not exists(select 1 from jsonb_each_text(p_filters)f where f.value is not null and f.value<>'' and (case when f.key in ('school_name','subject') then position(lower(f.value) in lower(coalesce(u.metadata->>f.key,'')))=0 else (u.metadata->>f.key)is distinct from f.value end)) order by u.created_at desc,u.id limit 50)x);
 end $$;
 create function public.school_exam_files(p_id uuid)returns jsonb language plpgsql stable security definer set search_path='' as $$
@@ -99,7 +101,7 @@ begin
  select * into u from public.school_exam_uploads where id=p_id;
  own:=u.owner_id=auth.uid() and public.account_service_allowed();
  if not found or u.status='withdrawn' or not(coalesce(own,false) or (u.status='approved' and u.technical_approved and u.rights_approved))then raise exception 'FORBIDDEN';end if;
- return(select coalesce(jsonb_agg(jsonb_build_object('bucket',case when own then 'school-exam-private'else 'school-exam-public'end,'path',case when own then private_path else public_path end)order by ordinal),'[]')from public.school_exam_assets where upload_id=p_id and (own or (validated and public_path is not null)));
+ return(select coalesce(jsonb_agg(jsonb_build_object('bucket',case when own then 'school-exam-private'else 'school-exam-public'end,'path',case when own then private_path else public_path end,'sha256',case when own then source_sha256 else public_sha256 end,'mime',case when own then mime else public_mime end,'page_count',case when own then page_count else public_page_count end,'material_role',u.material_role)order by ordinal),'[]')from public.school_exam_assets where upload_id=p_id and (own or (validated and public_path is not null and public_sha256 is not null and public_mime is not null and public_page_count is not null)));
 end $$;
 create function public.school_exam_withdraw(p_id uuid,p_revision int)returns void language plpgsql security definer set search_path='' as $$
 declare u public.school_exam_uploads;
@@ -121,7 +123,7 @@ grant execute on function public.school_exam_search(jsonb,boolean),public.school
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)values('school-exam-private','school-exam-private',false,20971520,array['image/jpeg','image/png','application/pdf']),('school-exam-public','school-exam-public',false,20971520,array['image/jpeg','image/png','application/pdf']);
 create function public.school_exam_object_allowed(p_path text,p_write boolean,p_public boolean)returns boolean language sql stable security definer set search_path='' as $$
  select exists(select 1 from public.school_exam_assets a join public.school_exam_uploads u on u.id=a.upload_id where
- case when p_public then not p_write and a.public_path=p_path and a.validated and u.status='approved' and u.technical_approved and u.rights_approved
+ case when p_public then not p_write and a.public_path=p_path and a.validated and a.public_sha256 is not null and a.public_mime is not null and a.public_page_count is not null and u.status='approved' and u.technical_approved and u.rights_approved
  else a.private_path=p_path and u.owner_id=auth.uid() and public.account_service_allowed() and (case when p_write then u.status='uploading' else u.status<>'withdrawn' end) end)
 $$;
 revoke all on function public.school_exam_object_allowed(text,boolean,boolean)from public;

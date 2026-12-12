@@ -14,12 +14,21 @@ import socket
 import subprocess
 import tempfile
 import uuid
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tool.internal_admissions.service import dispatch as admission_dispatch
+from tool.internal_admissions.adapter import RequestError
+
 BIN = Path('/opt/homebrew/opt/postgresql@17/bin')
 OWNER = '00000000-0000-0000-0000-000000000001'
 TOKEN = 'synthetic-review-only'  # Public fixture marker, never a production credential.
 RPCS = {
+    'internal_admissions_catalog': (), 'internal_admissions_goal_list': (),
+    'internal_admissions_goal_save': ('p_id', 'p_expected', 'p_request', 'p_catalog_id'),
+    'internal_admissions_goal_remove': ('p_id', 'p_expected', 'p_request'),
+    'internal_admissions_analyze': ('p_catalog_id', 'p_scenario', 'p_csat'),
     'internal_grade_list': (), 'internal_grade_metrics': (),
     'internal_grade_save': ('p_id', 'p_expected', 'p_request', 'p_context', 'p_values'),
     'internal_grade_remove': ('p_id', 'p_expected', 'p_request'),
@@ -37,7 +46,7 @@ ERRORS = ('REVISION_CONFLICT', 'REQUEST_REUSED', 'RECORD_DELETED', 'AUTH_REQUIRE
           'REPLACEMENT_REFERENCED', 'EXCEPTION_EVIDENCE_REQUIRED', 'COMPLETION_FIELDS_NOT_RECORDED',
           'RECORDING_YEAR_UNSUPPORTED', 'RECORDING_CONTEXT', 'DELIVERY_RANK_NOT_RECORDED',
           'EARNED_CREDITS_RANGE', 'INPUT_TOO_LARGE', 'BATCH_ITEMS', 'BATCH_SIZE', 'BATCH_ITEM',
-          'BATCH_DUPLICATE_ID', 'DRAFT_PAYLOAD', 'DRAFT_SIZE', 'DRAFT_CHANGED', 'INVALID_REQUEST', 'OCR_PROVENANCE', 'OCR_SOURCE_DUPLICATE')
+          'BATCH_DUPLICATE_ID', 'DRAFT_PAYLOAD', 'DRAFT_SIZE', 'DRAFT_CHANGED', 'INVALID_REQUEST', 'OCR_PROVENANCE', 'OCR_SOURCE_DUPLICATE', 'CATALOG_NOT_FOUND', 'GOAL_ALREADY_EXISTS', 'GOAL_LIMIT')
 
 
 def clean_env():
@@ -67,6 +76,10 @@ def synthetic_database():
             sql((ROOT/'supabase/candidates/internal_grades_phase1/fixture.sql').read_text())
             sql("set legendstudy.isolated='yes';\n" +
                 (ROOT/'supabase/candidates/internal_grades_phase1/candidate.sql').read_text())
+            admissions = ROOT/'supabase/candidates/internal_admissions_phase1'
+            sql((admissions/'fixture.sql').read_text())
+            sql((admissions/'candidate.sql').read_text())
+            sql((admissions/'catalog_seed.sql').read_text())
             yield sql
         finally:
             command([BIN/'pg_ctl', '-D', base/'pg', '-m', 'fast', 'stop'])
@@ -75,10 +88,14 @@ def synthetic_database():
 def rpc(sql, name, params):
     if name not in RPCS or not isinstance(params, dict) or set(params) != set(RPCS[name]):
         raise ValueError('INVALID_REQUEST')
+    if name == 'internal_admissions_analyze':
+        class Backend:
+            def rpc(self, n, p): return rpc(sql, n, p)
+        return admission_dispatch(name, params, Backend())
     args = []
     for key in RPCS[name]:
         value = params[key]
-        if key in ('p_id', 'p_request'):
+        if key in ('p_id', 'p_request', 'p_catalog_id'):
             args.append("'" + str(uuid.UUID(value)) + "'::uuid")
         elif key == 'p_expected':
             if type(value) is not int or not 0 <= value <= 2147483647:
@@ -95,7 +112,7 @@ def rpc(sql, name, params):
     result = sql("begin; set local role authenticated; "
                  f"set local test.uid='{OWNER}'; set local test.allowed='true'; "
                  f"select public.{name}({','.join(args)}); commit;")
-    return None if name == 'internal_grade_remove' else json.loads(result)
+    return None if name in ('internal_grade_remove', 'internal_admissions_goal_remove') else json.loads(result)
 
 
 def handler(sql):
@@ -142,6 +159,8 @@ def handler(sql):
                     raise ValueError('INVALID_REQUEST')
                 params = json.loads(self.rfile.read(length), parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
                 self.reply(200, rpc(sql, name, params))
+            except RequestError as error:
+                self.reply(422, {'error': str(error)})
             except (ValueError, TypeError, AttributeError):
                 self.reply(400, {'error': 'INVALID_REQUEST'})
             except subprocess.CalledProcessError as error:

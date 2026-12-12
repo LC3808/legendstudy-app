@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "python_tests": 98,
+  "python_passed": true,
+  "sql_tests": 25,
+  "sql_passed": true,
+  "production_changes": false,
+  "paid_ai_calls": 0,
+  "real_student_execution": false,
+  "complete_official_golden": "NOT_AVAILABLE",
+  "production_auth_transport": "NOT_TESTED"
+}

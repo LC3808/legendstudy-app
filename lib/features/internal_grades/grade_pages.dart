@@ -10,7 +10,9 @@ import 'grade_home_page.dart';
 import 'learning_insights_page.dart';
 import 'grade_batch_page.dart';
 import '../universities/application/university_providers.dart';
-import '../profile/presentation/aspirations_page.dart';
+import '../internal_admissions/admission_repository.dart';
+import '../internal_admissions/admission_pages.dart';
+import 'learning_overview_card.dart';
 export 'grade_home_page.dart' show GradeHome;
 
 const internalLabEnabled = bool.fromEnvironment('INTERNAL_LAB_ENABLED');
@@ -25,6 +27,17 @@ final internalGradeRepositoryProvider = Provider.autoDispose<GradeRepository>((
   ref.onDispose(repository.dispose);
   return repository;
 });
+
+final internalAdmissionRepositoryProvider =
+    Provider.autoDispose<AdmissionRepository>((ref) {
+      ref.watch(authStateProvider.select((value) => value.value?.userId));
+      final repository = ServerAdmissionRepository.production(
+        ref.watch(supabaseClientProvider)!,
+        serviceUrl: const String.fromEnvironment('INTERNAL_ADMISSIONS_API_URL'),
+      );
+      ref.onDispose(repository.dispose);
+      return repository;
+    });
 
 String gradeSchemeLabel(Object? scheme) => switch (scheme) {
   'rank5' => '5등급제',
@@ -110,9 +123,12 @@ class InternalLabEntry extends ConsumerWidget {
           : targets.value?.isNotEmpty == true
           ? targets.value!.map((item) => item.displayLabel).join(' · ')
           : null,
-      targetPage: Scaffold(
-        appBar: AppBar(title: const Text('목표 대학 · 학과')),
-        body: const AspirationsPage(),
+      targetPage: AdmissionGoalsPage(
+        repository: ref.watch(internalAdmissionRepositoryProvider),
+        grades: ref.watch(internalGradeRepositoryProvider),
+      ),
+      learningSummary: LearningOverviewCard(
+        repository: ref.watch(internalGradeRepositoryProvider),
       ),
       key: ValueKey(auth.value!.userId),
       repository: ref.watch(internalGradeRepositoryProvider),

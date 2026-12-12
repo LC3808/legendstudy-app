@@ -20,10 +20,11 @@ class GradeHome extends ConsumerStatefulWidget {
     this.schoolExams,
     this.studyInsights,
     this.targetPage,
+    this.learningSummary,
     this.targetSummary,
   });
   final GradeRepository repository;
-  final Widget? schoolExams, studyInsights, targetPage;
+  final Widget? schoolExams, studyInsights, targetPage, learningSummary;
   final String? targetSummary;
   @override
   ConsumerState<GradeHome> createState() => _GradeHomeState();
@@ -363,7 +364,7 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text('목표 대학 · 학과', style: AppTokens.sectionTitle),
+                const Text('대학 입시 분석', style: AppTokens.sectionTitle),
                 const SizedBox(height: 8),
                 Text(
                   widget.targetSummary ?? '등록된 목표가 없어요.',
@@ -376,7 +377,7 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
                         builder: (_) => widget.targetPage!,
                       ),
                     ),
-                    child: const Text('목표 확인하기'),
+                    child: const Text('목표 대학 · 학과 선택 및 분석'),
                   ),
               ],
             ),
@@ -422,6 +423,10 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
                   '오늘의 공부와 성적 변화를 함께 확인해요.',
                   style: AppTokens.secondary,
                 ),
+                if (widget.learningSummary != null) ...[
+                  const SizedBox(height: 12),
+                  widget.learningSummary!,
+                ],
                 if (widget.studyInsights != null) ...[
                   const SizedBox(height: 16),
                   OutlinedButton(

@@ -22,7 +22,9 @@ void main() {
       'private ${preview ? 'preview' : 'reader'} hides bytes on signout or account switch',
       (tester) async {
         final auth = StreamController<AuthStatus>();
-        addTearDown(() { unawaited(auth.close()); });
+        addTearDown(() {
+          unawaited(auth.close());
+        });
         final repo = PrivateTestRepository();
         final asset = SchoolExamFile(
           'private-owner-file.png',
@@ -65,6 +67,9 @@ void main() {
         expect(find.byType(Image), findsNothing);
         expect(find.text('private-owner-title'), findsNothing);
         expect(find.text('private-owner-file.png'), findsNothing);
+        expect(find.text('계정이 변경되어 자료를 닫았어요.'), findsOneWidget);
+        auth.add(AuthStatus(repo.owner));
+        await tester.pumpAndSettle();
         expect(find.text('계정이 변경되어 자료를 닫았어요.'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },

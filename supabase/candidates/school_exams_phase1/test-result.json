@@ -17,6 +17,18 @@
     "school filter exact pair",
     "subject filter",
     "public only derivative",
+    "owner approved can withdraw",
+    "public search cannot withdraw",
+    "public manifest digest mime page role",
+    "filter academic_year",
+    "filter grade",
+    "filter semester",
+    "filter exam_type",
+    "filter office_code",
+    "incomplete derivative hidden",
+    "incomplete derivative no files",
+    "derivative metadata separate from original",
+    "owner retains original metadata",
     "CAS mismatch",
     "withdraw removes search",
     "withdraw removes access",
@@ -26,7 +38,7 @@
     "account cascade contributions",
     "orphan storage no client access"
   ],
-  "count": 25,
+  "count": 37,
   "status": "PASS",
   "scope": "local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED"
 }

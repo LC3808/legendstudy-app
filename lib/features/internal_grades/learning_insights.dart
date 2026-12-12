@@ -24,15 +24,17 @@ class LearningInsightSnapshot {
   bool get hasRecords => recordCount > 0;
 }
 
-LearningInsightSnapshot learningInsight(
+class LearningRecordSelection {
+  LearningRecordSelection(List<StudyRecord> records, this.excludedCount)
+    : records = List.unmodifiable(records);
+  final List<StudyRecord> records;
+  final int excludedCount;
+}
+
+LearningRecordSelection selectLearningRecords(
   List<StudyRecord> input,
-  int nowMs, {
-  int days = 7,
-}) {
-  if (![1, 7, 30].contains(days)) throw ArgumentError.value(days);
-  final day = koreanDay(nowMs);
-  final start = dayStartMs(day.subtract(Duration(days: days - 1)));
-  final end = nowMs;
+  int nowMs,
+) {
   final byId = <String, StudyRecord>{};
   final conflicts = <String>{};
   var excluded = 0;
@@ -54,8 +56,31 @@ LearningInsightSnapshot learningInsight(
   for (final id in conflicts) {
     byId.remove(id);
   }
-  final records = <StudyRecord>[];
+  final eligible = <StudyRecord>[];
   for (final record in byId.values) {
+    if (record.endedMs > nowMs ||
+        (record.mode == 'mock_exam' && !record.includeInStudyTotal)) {
+      excluded++;
+      continue;
+    }
+    eligible.add(record);
+  }
+  return LearningRecordSelection(eligible, excluded);
+}
+
+LearningInsightSnapshot learningInsight(
+  List<StudyRecord> input,
+  int nowMs, {
+  int days = 7,
+}) {
+  if (![1, 7, 30].contains(days)) throw ArgumentError.value(days);
+  final day = koreanDay(nowMs);
+  final start = dayStartMs(day.subtract(Duration(days: days - 1)));
+  final end = nowMs;
+  final selection = selectLearningRecords(input, nowMs);
+  var excluded = selection.excludedCount;
+  final records = <StudyRecord>[];
+  for (final record in selection.records) {
     if (record.endedMs > nowMs ||
         record.startedMs >= end ||
         record.endedMs <= start ||

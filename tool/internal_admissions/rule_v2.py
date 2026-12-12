@@ -25,7 +25,7 @@ SCHEMA_PATH = Path(__file__).resolve().parents[2] / 'wiki/design/internal-lab-ru
 MAX_NODES, MAX_ROWS, MAX_DEPTH, MAX_STEPS = 10000, 500, 32, 200000
 NUM_FIELDS = {'rank_grade','weight','earned_credits','academic_year','semester',
               'distribution_A','distribution_B','distribution_C','distribution_D','distribution_E','csat_grade'}
-TEXT_FIELDS = {'achievement','completion','subject_revision_id','group_code','category','scheme_revision_id'}
+TEXT_FIELDS = {'achievement','completion','subject_revision_id','group_code','category','scheme_revision_id','area'}
 CALC_FIELDS = {'calc_grade':'num','calc_achievement':'num','calc_score':'num','calc_selected':'bool'}
 REF_TYPES = {'courses':'rows','csat':'rows','context.entry_year':'num','context.grade':'num',
              'context.semester':'num','applicant.graduation_year':'num',
@@ -354,7 +354,7 @@ class CompiledRule:
                 typ=_field_type(name)
                 if name.startswith('calc_') and name not in source.calculated:
                     raise RuleError('CALCULATED_FIELD_NOT_AVAILABLE')
-                if name=='csat_grade' and source.domain!='csat' or name=='rank_grade' and source.domain!='courses':
+                if name in {'csat_grade','area'} and source.domain!='csat' or name=='rank_grade' and source.domain!='courses':
                     raise RuleError('ROW_DOMAIN_MISMATCH')
                 return typ
             if op in {'map_rows','filter_where'}:

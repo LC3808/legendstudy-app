@@ -26,6 +26,28 @@ class ReviewServerTest(unittest.TestCase):
         try:
             with urllib.request.urlopen(request,timeout=10) as response: return response.status,json.load(response)
         except urllib.error.HTTPError as response: return response.code,json.load(response)
+    def test_admissions_real_sql_goal_and_rule_flow(self):
+        c=dict(entry_year=2025,academic_year=2026,grade=2,semester=1,school_office='SYNTHETIC',school_code='SYNTHETIC-01',curriculum='2022')
+        v=dict(subject_name='합성 국어',subject_group='국어',category='common',scheme='rank5',credits=3,rank_grade=2,achievement='B',assessment_scheme_revision=2)
+        course=dict(p_id=str(uuid.uuid4()),p_expected=0,p_request=str(uuid.uuid4()),p_context=c,p_values=v)
+        status,saved=self.call('internal_grade_save',course);self.assertEqual(status,200,saved)
+        catalog=self.call('internal_admissions_catalog')[1]
+        seoul=next(x for x in catalog if x['campus']=='서울' and x['university_name']=='연세대학교')
+        goal=dict(p_id=str(uuid.uuid4()),p_expected=0,p_request=str(uuid.uuid4()),p_catalog_id=seoul['id'])
+        status,g=self.call('internal_admissions_goal_save',goal);self.assertEqual(status,200,g)
+        self.assertEqual(self.call('internal_admissions_goal_save',goal),(200,g))
+        before=self.call('internal_grade_list')
+        params=dict(p_catalog_id=seoul['id'],p_scenario={'next_semester':{'context':{'academic_year':2026,'grade':2,'semester':2},'courses':[dict(v,credits='3',rank_grade=1,achievement='A')]}},p_csat={'source_kind':'scenario','areas':{'korean':1,'math':1,'english':1,'history':1}})
+        params['p_scenario']['next_semester']['courses'][0].pop('assessment_scheme_revision')
+        status,analysis=self.call('internal_admissions_analyze',params);self.assertEqual(status,200,analysis)
+        self.assertEqual(analysis['actual']['components']['grade_a']['value'],'90')
+        self.assertEqual(analysis['scenario']['components']['grade_a']['value'],'95')
+        self.assertEqual(analysis['actual']['csat']['status'],'met')
+        self.assertEqual(before,self.call('internal_grade_list'))
+        self.assertEqual(self.call('internal_admissions_goal_list')[1][0]['catalog_id'],seoul['id'])
+        self.assertEqual(self.call('internal_admissions_goal_remove',dict(p_id=goal['p_id'],p_expected=1,p_request=str(uuid.uuid4()))),(200,None))
+        self.call('internal_grade_remove',dict(p_id=course['p_id'],p_expected=1,p_request=str(uuid.uuid4())))
+
     def test_full_rpc_flow(self):
         context=dict(entry_year=2025,academic_year=2026,grade=2,semester=1,school_office='SYNTHETIC',school_code='SYNTHETIC-01',curriculum='2022')
         values=dict(subject_name='합성 수학',subject_group='수학',scheme='rank5',credits=3,rank_grade=2)
