@@ -1,6 +1,6 @@
 # 내신 LAB 데이터 Dictionary와 물리 Schema 초안
 상태: **DESIGNED / OWNER_REVIEW_REQUIRED / NOT_APPLIED**. [상세 아키텍처](internal-lab-system-spec.md) · [API](internal-lab-api-spec.md) · [DDL 초안](design/internal-lab-schema.draft.sql) · [기계 판독 Dictionary](design/internal-lab-schema.json).
-전체50테이블/476컬럼은 최종 목표 시스템의 물리 초안이며 일괄 신규 Migration 제안이 아니다. Domain별 구현 순서에 따라 분리하고, 기존 격리 후보와 대체 관계를 확인한 후 승인된 범위만 후속 구현한다. 운영 기존 테이블을 ALTER/복제하지 않는다. SQL은 DDL 실행 전에 강제 중단하고 끝에 ROLLBACK을 둔 비적용 검토본이다. 함수·trigger·GRANT 구현이 아니며 적용 가능 Migration으로 인증하지 않는다.
+전체50테이블/494컬럼은 최종 목표 시스템의 물리 초안이며 일괄 신규 Migration 제안이 아니다. Domain별 구현 순서에 따라 분리하고, 기존 격리 후보와 대체 관계를 확인한 후 승인된 범위만 후속 구현한다. 운영 기존 테이블을 ALTER/복제하지 않는다. SQL은 DDL 실행 전에 강제 중단하고 끝에 ROLLBACK을 둔 비적용 검토본이다. 함수·trigger·GRANT 구현이 아니며 적용 가능 Migration으로 인증하지 않는다.
 ## 공통 타입·생성·정정·권한 규약
 - PK id는 서버 UUID. `NOT NULL` 또는 PK인 컬럼만 필수이며 나머지는 SQL NULL 허용. NULL은 미상/미수집; 0과 다르다. 빈문자열을 날짜/숫자로 허용하지 않는다. UUID는 object access 권한이 아니다.
 - created_at은 UTC timestamptz 서버 기록시각; academic_year/semester는 KST 학적 의미, admission_year는 대학 입학연도. occurred_at/confirmed_at/published_on을 별도 유지. valid_until/ends_at은 exclusive.
@@ -93,6 +93,7 @@ erDiagram
     uuid id PK
   }
   admission_units ||--o{ admission_routes : "unit_id"
+  admission_rule_revisions |o--o{ admission_rule_revisions : "supersedes_id"
   admission_rule_revisions {
     uuid id PK
   }
@@ -419,14 +420,18 @@ erDiagram
 |---|---|---|
 | `id` | `uuid primary key default gen_random_uuid()` | 불변 식별자 |
 | `curriculum_id` | `uuid not null references lab_private.curriculum_revisions(id) on delete restrict` | 교육과정 버전 |
-| `scheme` | `text not null check(scheme in ('rank9','rank5','achievement'))` | 원척도 |
+| `scheme` | `text not null check(scheme in ('rank9','rank5','achievement','pass','ungraded'))` | 원척도 |
 | `revision` | `integer not null check(revision > 0)` | 1부터 증가하는 CAS revision |
 | `definition` | `jsonb not null` | allowed_fields,achievement_labels,category applicability,missing codes |
 | `source_asset_id` | `uuid not null references lab_private.assets(id) on delete restrict` | 공식 근거 |
 | `state` | `text not null check(state in ('draft','verified','retired'))` | 검수 상태 |
 | `created_at` | `timestamptz not null default now()` | 서버 기록 시각 |
+| `scheme_key` | `text not null` | issuer-scoped 과목 기재 프로필 key; 같은 척도 내 과목 유형 구별 |
+| `effective_from` | `date not null` | 기록 대상 학기의 적용 규정 시작 |
+| `effective_until` | `date` | 규정 끝 exclusive; 과거 snapshot 소급 변경 금지 |
+| `credit_policy` | `jsonb not null` | 공통/선택 및 학년도별 이수기준·source locator; 자동 학점취득 판정 아님 |
 
-**PK:** `id`. **Unique/Check/복합 FK:** `unique(curriculum_id,scheme,revision)`.
+**PK:** `id`. **Unique/Check/복합 FK:** `unique(curriculum_id,scheme_key,revision)` ; `check(effective_until is null or effective_until > effective_from)`.
 
 **Index:** PK·UNIQUE의 자동 B-tree; `(curriculum_id,scheme,state)` ; `(source_asset_id)`.
 
@@ -508,7 +513,7 @@ erDiagram
 | `category_label` | `text` | 원문 일반/진로/융합 구분; 검증된 category와 별도, 미상 NULL |
 | `scheme_revision_id` | `uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict` | 원 평가척도 정확 버전 |
 | `weight_kind` | `text check(weight_kind in ('credits','units'))` | 학점/이수단위, 결측 NULL |
-| `weight` | `numeric(9,2) check(weight > 0)` | 가중치, 결측 NULL |
+| `weight` | `numeric(9,2) check(weight > 0)` | 분석용 원문 학점/단위 가중치; 실제 취득학점과 별도 |
 | `raw_score` | `numeric(9,2) check(raw_score >= 0)` | 0은 실제점수, 결측 NULL |
 | `maximum_score` | `numeric(9,2) check(maximum_score > 0)` | 원점수 만점, 모르면 NULL |
 | `rank_grade` | `smallint check(rank_grade between 1 and 9)` | scheme별 max는 확정 RPC 추가검증 |
@@ -516,13 +521,17 @@ erDiagram
 | `course_mean` | `numeric(9,2)` | 원문 과목 평균 |
 | `standard_deviation` | `numeric(9,2) check(standard_deviation >= 0)` | scheme 허용 여부 추가 검증 |
 | `enrollment_count` | `integer check(enrollment_count > 0)` | 수강자수 |
-| `achievement_distribution` | `jsonb` | 허용 레이블별 decimal %, 합100 검증 |
-| `completion` | `text not null check(completion in ('completed','not_taken','unknown'))` | 빈 셀과 미이수 구분 |
-| `field_states` | `jsonb not null` | 필드별 present/blank/not_applicable/unreadable; raw OCR 없음 |
+| `achievement_distribution` | `jsonb` | 보고된 분포 원값; profile의 반올림 오차 허용, 합100 강제 재정규화 금지 |
+| `completion` | `text not null check(completion in ('completed','not_taken','not_completed','retaken','substituted','unknown'))` | 미수강과 수강 후 미이수·재/대체이수 구분; 원문 확인 필요 |
+| `field_states` | `jsonb not null` | present/blank/not_applicable/not_recorded/unreadable/unknown; raw OCR 없음 |
 | `source_regions` | `jsonb` | asset_page_id와 normalized box, 확인 근거; manual NULL |
 | `created_at` | `timestamptz not null default now()` | 서버 기록 시각 |
+| `recording_context` | `jsonb not null` | RecordingContext: 편제·개설방식·기록연도·원문비고·문서유형 |
+| `completion_mark` | `text check(completion_mark in ('P','F','I'))` | 원문 이수 표식만; 미확보 NULL, 해당 규정에서 허용 여부 추가 검증 |
+| `earned_credits` | `numeric(9,2) check(earned_credits >= 0)` | 실제 취득 학점,0 유효; 미상 NULL |
+| `replaces_course_key` | `uuid` | 재/대체이수의 이전 course_key; 범위/cycle command 검사, 이름 자동매칭 금지 |
 
-**PK:** `id`. **Unique/Check/복합 FK:** `unique(transcript_revision_id,course_key)` ; `check((weight is null) = (weight_kind is null))` ; `check(maximum_score is null or raw_score is null or raw_score <= maximum_score)` ; `check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))`.
+**PK:** `id`. **Unique/Check/복합 FK:** `unique(transcript_revision_id,course_key)` ; `check((weight is null) = (weight_kind is null))` ; `check(maximum_score is null or raw_score is null or raw_score <= maximum_score)` ; `check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))` ; `check(completion <> 'not_taken' or (earned_credits is null and completion_mark is null))`.
 
 **Index:** PK·UNIQUE의 자동 B-tree; `(transcript_revision_id,subject_revision_id)` ; `(subject_revision_id)` ; `(scheme_revision_id)`.
 
@@ -591,18 +600,23 @@ erDiagram
 | `route_id` | `uuid not null references lab_private.admission_routes(id) on delete restrict` | 정확 전형 |
 | `revision` | `integer not null check(revision > 0)` | 1부터 증가하는 CAS revision |
 | `source_asset_id` | `uuid not null references lab_private.assets(id) on delete restrict` | 공식 PDF/정정공고 hash |
-| `source_kind` | `text not null check(source_kind in ('plan','final','correction'))` | 시행계획과 최종 분리 |
+| `source_kind` | `text not null check(source_kind in ('advance_notice','plan','final','correction'))` | 시행계획과 최종 분리 |
 | `source_locator` | `jsonb not null` | page/section/cell별 근거 |
 | `valid_from` | `date not null` | 문서 적용 시작 |
 | `valid_until` | `date` | 끝 exclusive |
-| `scheme_revision_id` | `uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict` | 지원 척도; 혼합은 별도 rule |
-| `rule_ast` | `jsonb not null` | allowlist DSL schema v1 |
+| `scheme_revision_id` | `uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict` | 대표 척도 anchor; accepted_profile_revisions의 성취/P 과목을 배제하는 단일필터 아님 |
+| `rule_ast` | `jsonb not null` | dsl_version의 allowlist schema; v1 또는 행별변환 v2 |
 | `verification` | `text not null check(verification in ('draft','verified','superseded','withdrawn'))` | 공식 예제 검증 완료 여부 |
 | `created_at` | `timestamptz not null default now()` | 서버 기록 시각 |
+| `applicant_scope` | `jsonb not null` | 공식 지원자 분기·교육과정·accepted_profile_revisions·적용 조건 |
+| `dsl_version` | `text not null check(dsl_version in ('1','2'))` | AST 버전; 조용한 재해석 금지 |
+| `coverage` | `jsonb not null` | component/stage별 source·입력·정량/정성·미확정·검증 상태 |
+| `supersedes_id` | `uuid references lab_private.admission_rule_revisions(id) on delete restrict` | 같은 전형 revision의 정정 관계; cycle 금지 |
+| `published_on` | `date not null` | 원문 발표일, valid_from/취득일과 별도 |
 
-**PK:** `id`. **Unique/Check/복합 FK:** `unique(route_id,revision)` ; `check(valid_until is null or valid_until > valid_from)`.
+**PK:** `id`. **Unique/Check/복합 FK:** `unique(route_id,revision)` ; `check(valid_until is null or valid_until > valid_from)` ; `check(supersedes_id is null or supersedes_id <> id)`.
 
-**Index:** PK·UNIQUE의 자동 B-tree; `(route_id,verification,valid_from)` ; `(source_asset_id)` ; `(scheme_revision_id)`.
+**Index:** `(supersedes_id)`; PK·UNIQUE의 자동 B-tree; `(route_id,verification,valid_from)` ; `(source_asset_id)` ; `(scheme_revision_id)`.
 
 ### 17. official_outcome_statistics
 
@@ -621,6 +635,7 @@ erDiagram
 | `scheme_revision_id` | `uuid references lab_private.assessment_scheme_revisions(id) on delete restrict` | 불명 척도 NULL, 비교 차단 |
 | `revision` | `integer not null check(revision > 0)` | 1부터 증가하는 CAS revision |
 | `created_at` | `timestamptz not null default now()` | 서버 기록 시각 |
+| `comparison_contract` | `jsonb not null` | 학년도/척도/지원자/전형/모집단/metric/분모/산식revision/공개상태; 비교 gate |
 
 **PK:** `id`. **Unique/Check/복합 FK:** `unique(route_id,metric_key,revision)`.
 
@@ -656,7 +671,7 @@ erDiagram
 | `user_id` | `uuid not null references auth.users(id) on delete cascade` | 앱 계정 소유자 |
 | `rule_revision_id` | `uuid not null references lab_private.admission_rule_revisions(id) on delete restrict` | 공식 전형 버전 |
 | `model_revision_id` | `uuid references lab_private.prediction_model_revisions(id) on delete restrict` | 예측만 필수 |
-| `kind` | `text not null check(kind in ('conversion','prediction'))` | 계산과 예측 구분 |
+| `kind` | `text not null check(kind in ('conversion','conditions','comparison','prediction'))` | 계산과 예측 구분 |
 | `input_manifest` | `jsonb not null` | own transcript/scenario/mock revisions+hash, as_of |
 | `result` | `jsonb not null` | score or probability interval, eligibility/CSAT tri-state, trace, missing |
 | `created_at` | `timestamptz not null default now()` | 서버 기록 시각 |
@@ -762,7 +777,7 @@ erDiagram
 | `category_label` | `text` | 원문 일반/진로/융합 구분; 검증된 category와 별도, 미상 NULL |
 | `scheme_revision_id` | `uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict` | 원 평가척도 정확 버전 |
 | `weight_kind` | `text check(weight_kind in ('credits','units'))` | 학점/이수단위, 결측 NULL |
-| `weight` | `numeric(9,2) check(weight > 0)` | 가중치, 결측 NULL |
+| `weight` | `numeric(9,2) check(weight > 0)` | 분석용 원문 학점/단위 가중치; 실제 취득학점과 별도 |
 | `raw_score` | `numeric(9,2) check(raw_score >= 0)` | 0은 실제점수, 결측 NULL |
 | `maximum_score` | `numeric(9,2) check(maximum_score > 0)` | 원점수 만점, 모르면 NULL |
 | `rank_grade` | `smallint check(rank_grade between 1 and 9)` | scheme별 max는 확정 RPC 추가검증 |
@@ -770,13 +785,17 @@ erDiagram
 | `course_mean` | `numeric(9,2)` | 원문 과목 평균 |
 | `standard_deviation` | `numeric(9,2) check(standard_deviation >= 0)` | scheme 허용 여부 추가 검증 |
 | `enrollment_count` | `integer check(enrollment_count > 0)` | 수강자수 |
-| `achievement_distribution` | `jsonb` | 허용 레이블별 decimal %, 합100 검증 |
-| `completion` | `text not null check(completion in ('completed','not_taken','unknown'))` | 빈 셀과 미이수 구분 |
-| `field_states` | `jsonb not null` | 필드별 present/blank/not_applicable/unreadable; raw OCR 없음 |
+| `achievement_distribution` | `jsonb` | 보고된 분포 원값; profile의 반올림 오차 허용, 합100 강제 재정규화 금지 |
+| `completion` | `text not null check(completion in ('completed','not_taken','not_completed','retaken','substituted','unknown'))` | 미수강과 수강 후 미이수·재/대체이수 구분; 원문 확인 필요 |
+| `field_states` | `jsonb not null` | present/blank/not_applicable/not_recorded/unreadable/unknown; raw OCR 없음 |
 | `source_regions` | `jsonb` | asset_page_id와 normalized box, 확인 근거; manual NULL |
 | `created_at` | `timestamptz not null default now()` | 서버 기록 시각 |
+| `recording_context` | `jsonb not null` | RecordingContext: 편제·개설방식·기록연도·원문비고·문서유형 |
+| `completion_mark` | `text check(completion_mark in ('P','F','I'))` | 원문 이수 표식만; 미확보 NULL, 해당 규정에서 허용 여부 추가 검증 |
+| `earned_credits` | `numeric(9,2) check(earned_credits >= 0)` | 실제 취득 학점,0 유효; 미상 NULL |
+| `replaces_course_key` | `uuid` | 재/대체이수의 이전 course_key; 범위/cycle command 검사, 이름 자동매칭 금지 |
 
-**PK:** `id`. **Unique/Check/복합 FK:** `unique(transcript_revision_id,course_key)` ; `check((weight is null) = (weight_kind is null))` ; `check(maximum_score is null or raw_score is null or raw_score <= maximum_score)` ; `check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))`.
+**PK:** `id`. **Unique/Check/복합 FK:** `unique(transcript_revision_id,course_key)` ; `check((weight is null) = (weight_kind is null))` ; `check(maximum_score is null or raw_score is null or raw_score <= maximum_score)` ; `check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))` ; `check(completion <> 'not_taken' or (earned_credits is null and completion_mark is null))`.
 
 **Index:** PK·UNIQUE의 자동 B-tree; `(transcript_revision_id,subject_revision_id)` ; `(subject_revision_id)` ; `(scheme_revision_id)`.
 
@@ -1307,3 +1326,7 @@ erDiagram
 ## 논리 중복을 만들지 않는 기준
 
 학교 master는 새 테이블 대신 기존 NEIS API와 당시 code pair snapshot. 대학은 public.universities. 입시 학년도는 smallint 차원이며 사실 없는 연도 table을 만들지 않는다. 기존 subjects는 보존하고 공식 교육과정별 revision/alias bridge만 제안, HOLD15fe19c2 병합0. 개인/연구 course는 공통 CourseFacts schema를 사용하지만 ownership·수집근거가 달라 별도 물리table이다. 일반 평균은 RPC projection이며 metric_snapshot 무조건 신설0; admission_evaluations는 공식rule/model·입력revision 재현이 필요한 결과만 저장한다. 공용/개인 생성 결과는 scope가 다른 content_revisions를 공유하되 owner/권한을 섞지 않는다. point reservation은 usage_reservations와 ledger로 해결하며 별도 중복wallet DB를 만들지 않는다.
+
+## 2028 중심 추가 계약
+
+[2028 독립 설계](internal-lab-2028-design.md)의 프로필·공식 근거·조건 분기를 따른다. 모든 추가 컬럼은 각 표의 기존 RLS/revision/삭제 계약을 상속한다. recording_context/credit_policy/applicant_scope/coverage/comparison_contract는 API JSON Schema 및 2028 명세의 semantic invariant를 적용한다. replaces_course_key는 과거 snapshot의 stable key이므로 단일 row FK가 아니라 같은 owner/dataset 이력 그래프를 command에서 검증한다. 참조한 입력 revision은 evaluation manifest로 고정한다.

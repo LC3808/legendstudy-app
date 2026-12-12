@@ -1,6 +1,6 @@
 # LegendStudy Wiki Index
 
-공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 실제 출시·다음 후보는 [Build88](pdf-white-screen-hotfix-20261117.md) 및 [Build89](app-release-89-preparation-20261125.md)를 읽습니다. 아래 기능 문서는 날짜별 설계·구현·시험 근거이며, 과거 HOLD/OFF를 현재 상태로 사용하지 않습니다.
+공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 APP90·다음 후보 APP91은 [출시 기록](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보)을 읽습니다. [Build88](pdf-white-screen-hotfix-20261117.md)은 역사적 소스 기준입니다. 아래 기능 문서는 날짜별 설계·구현·시험 근거이며, 과거 HOLD/OFF를 현재 상태로 사용하지 않습니다.
 
 This directory is the canonical long-term development knowledge base for LegendStudy.
 
@@ -18,6 +18,8 @@ Newest explicit Owner decisions supersede historical scope; record exact scope,
 not an inferred promotion of a whole roadmap. Current is not historical evidence.
 
 ## Task Routing Map
+
+무료 오답노트 출시: [12/12 운영 적용·APP91·검증범위](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보) · [정식 산출물/업데이트 설명](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보). 양OS BUILT, 업로드Owner절차.
 
 2026-12-06 모의고사 고1·고2 확대: [932조합 채점 연결·등급E18·QA 및 출시 잔여](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 앱 배포0, 전체 PARTIAL.
 
@@ -214,7 +216,7 @@ Monetization / B2B 설계는 아래 상위 Longitudinal Strategy를 먼저 읽�
 
 | Task / aliases | Required canonical reading |
 |---|---|
-| INTERNAL LAB / 내신 LAB / 학교 기출 / 성적표 / 기여 포인트 / CELTY / 셀티 | [현재 Phase1A–C 상세설계](internal-lab-system-spec.md) → [ERD·Schema](internal-lab-data-dictionary.md) → [API](internal-lab-api-spec.md) → [13화면](internal-lab-ui-spec.md) → [기존Phase0·구현증거](internal-lab-phase0-20261212.md) → [장기 데이터 보존](longitudinal-learning-admissions-data-strategy.md) → [과목 HOLD](day-9-subjects-taxonomy.md) → [공통 수익모델](roadmap-monetization-and-in-app-learning.md) |
+| INTERNAL LAB / 내신 LAB / 학교 기출 / 성적표 / 기여 포인트 / CELTY / 셀티 | [2028 독립설계·공식근거·교차검증](internal-lab-2028-design.md) → [Phase1A–C 상세설계](internal-lab-system-spec.md) → [ERD·Schema](internal-lab-data-dictionary.md) → [API](internal-lab-api-spec.md) → [13화면](internal-lab-ui-spec.md) → [기존Phase0·구현증거](internal-lab-phase0-20261212.md) → [장기 데이터 보존](longitudinal-learning-admissions-data-strategy.md) → [과목 HOLD](day-9-subjects-taxonomy.md) → [공통 수익모델](roadmap-monetization-and-in-app-learning.md) |
 | 평가 비용 / 장애 / monitoring / TASK06 | [운영 모니터링](essay-operations-monitoring.md) → [관리자 베타](admin-beta-operations.md) → [Analytics](analytics-v1-implementation-20261030.md) |
 | LAB 피드백 / 오류 신고 / satisfaction / feedback TASK05 | [피드백·오류 신고](essay-feedback-reports.md) → [기존 Inbox](day-11-b3-admin-inbox.md) → [장기 데이터](longitudinal-learning-admissions-data-strategy.md) |
 | BETA / 베타 운영 / 무료 이용 현황 / 복구 / 매일 무료 첨삭 / KST 자정 / beta daily | [관리자 베타 운영](admin-beta-operations.md) → [베타 v2](essay-beta-daily-v2.md) → [기존 원장](essay-beta-credit-design-20261027.md) → [공지](notices-system.md) → [데이터 보존](longitudinal-learning-admissions-data-strategy.md) |

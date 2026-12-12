@@ -429,3 +429,7 @@ iOS **BUILT (Simulator DEBUG)**, 최종 소스 `Runner.app` compile PASS. 실기
 Owner의 개발 순서 조정을 반영했다. [전체 아키텍처와 A–N 연결](internal-lab-system-spec.md), [50테이블·476컬럼 Dictionary/ERD/물리초안](internal-lab-data-dictionary.md), [42개 API/RPC·116 Schema](internal-lab-api-spec.md), [13화면·A–F 동선](internal-lab-ui-spec.md)을 공식 Wiki 내부 상세 문서로 작성했다. 별도 status/인수인계 문서는 만들지 않았다. 진접고2027 대입 cohort 후보의4학기(2024고1-2,2025고2-1/2,2026고3-1)·고1-1미확보·원본보존만·기존OCR운영사용금지를 명시했다.
 
 설계 검증은 SQL 문법/참조, 모든 신규표RLS default deny, OpenAPI/합성 Schema, 내부링크에 한정한다. 실제 DB/RPC 실행·업무원자성·부하·삭제·제품UI 검증완료가 아니다. 기존 구현 source e4e9c417 및 APK/APP90/오답노트·Taxonomy/셀티·AWS HOLD는 보존했고 이번 제품파일 변경0이다. 명세 검토 후 Owner가 후속 실제 Backend·제품 구현 범위를 결정한다.
+
+## 2028 중심 독립 설계 — 2026-12-12
+
+Owner는 2028 대입 및 첫5등급 cohort를 핵심 대상으로 지정했다. [Codex 독립안](internal-lab-2028-design.md)은 공식 기재지침·교육과정·대교협·평가원·대학 입학처를 직접 대조해 기존명세를 보완했다. 9등급 지원과 진접고2027 후보 보존, OCR/DB반입 HOLD 유지. 과거9등급 입결의5등급 환산·혼합 금지. Claude 독립안 수령/교차검증/통합검토 전 대규모 제품구현·실데이터구축·운영Migration 금지. 기존코드·APP90보존, 이번 Wiki 설계/합성정적검사만 수행.

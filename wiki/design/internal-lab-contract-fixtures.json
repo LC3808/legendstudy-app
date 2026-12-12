@@ -44,7 +44,17 @@
             "field_states": {
               "raw_score": "present"
             },
-            "source_regions": []
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
           }
         ],
         "source_asset_id": null,
@@ -97,7 +107,17 @@
             "field_states": {
               "raw_score": "present"
             },
-            "source_regions": []
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
           }
         ],
         "source_asset_id": null,
@@ -151,7 +171,17 @@
             "field_states": {
               "raw_score": "present"
             },
-            "source_regions": []
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
           }
         ],
         "source_asset_id": null,
@@ -206,7 +236,17 @@
             "field_states": {
               "raw_score": "present"
             },
-            "source_regions": []
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
           }
         ],
         "source_asset_id": null,
@@ -244,6 +284,16 @@
           "raw_score": "present"
         },
         "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null,
         "raw_ocr_text": "synthetic-only"
       }
     },
@@ -272,7 +322,17 @@
         "field_states": {
           "raw_score": "blank"
         },
-        "source_regions": []
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
       }
     },
     {
@@ -300,7 +360,17 @@
         "field_states": {
           "raw_score": "present"
         },
-        "source_regions": []
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
       }
     },
     {
@@ -344,7 +414,17 @@
         "field_states": {
           "raw_score": "present"
         },
-        "source_regions": []
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
       }
     },
     {
@@ -372,7 +452,17 @@
         "field_states": {
           "raw_score": "present"
         },
-        "source_regions": []
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
       }
     },
     {

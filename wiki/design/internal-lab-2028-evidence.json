@@ -1,0 +1,96 @@
+{
+  "checked_on": "2026-12-12",
+  "pdf_sources": [
+    {
+      "id": "guide2026",
+      "url": "https://star.moe.go.kr/afile/fileDownload/HtLmn?menuName=m21100&bdId=107752",
+      "bytes": 4926475,
+      "sha256": "c122b02eb6d230976c42474cc5dd96937c084dffd2ea29ce597bbb71d5a974cd",
+      "pdf": true,
+      "checked_on": "2026-12-12",
+      "use": "official source research only; not operational rule seed"
+    },
+    {
+      "id": "csat2028",
+      "url": "https://www.moe.go.kr/boardCnts/fileDown.do?m=020402&s=moe&fileSeq=76dc225437d298122bc7000aab130487",
+      "bytes": 31510407,
+      "sha256": "7176053e8ef34ae26c87918fb5012f21eecf1cf0af984effd9a37bfb10bf5e3d",
+      "pdf": true,
+      "checked_on": "2026-12-12",
+      "use": "official source research only; not operational rule seed"
+    },
+    {
+      "id": "yonsei-seoul",
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "bytes": 311284,
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+      "pdf": true,
+      "checked_on": "2026-12-12",
+      "use": "official source research only; not operational rule seed"
+    },
+    {
+      "id": "yonsei-mirae",
+      "url": "https://admission.yonsei.ac.kr/mirae/admission/data/2028_M_Plan.pdf",
+      "bytes": 480251,
+      "sha256": "4161400373b34e636d015deb2a3a1d585c23c9034771d5da156562b0e6dd0aa4",
+      "pdf": true,
+      "checked_on": "2026-12-12",
+      "use": "official source research only; not operational rule seed"
+    },
+    {
+      "id": "hanyang",
+      "url": "https://go.hanyang.ac.kr/file/download.do?menu=boardfile&file_no=3471",
+      "bytes": 599250,
+      "sha256": "39610c1170c208271cea559496e124b220bf589eb57d916cb7538c60c1f51030",
+      "pdf": true,
+      "checked_on": "2026-12-12",
+      "use": "official source research only; not operational rule seed"
+    }
+  ],
+  "html_sources": [
+    {
+      "id": "R1",
+      "url": "https://star.moe.go.kr/web/contents/m20103.do?id=108056&schM=view"
+    },
+    {
+      "id": "R3",
+      "url": "https://www.hscredit.kr/about/graduation"
+    },
+    {
+      "id": "R4",
+      "url": "https://www.hscredit.kr/curriculum/intro"
+    },
+    {
+      "id": "R6",
+      "url": "https://kcue.or.kr/news/sub02/sub01.php?at=view&idx=2765091"
+    },
+    {
+      "id": "U3_NOTICE",
+      "url": "https://go.hanyang.ac.kr/web/notice/notice_view.do?bn=20977&m_type=IPSI"
+    }
+  ],
+  "failed_retrievals": [
+    {
+      "id": "snu_attachment",
+      "url": "https://admission.snu.ac.kr/undergraduate/notice?bbsidx=168854&fileidx=51182&md=down",
+      "status": "HTTP_404",
+      "scope": "notice read; PDF not verified"
+    }
+  ],
+  "visual_checked_pdf_pages": {
+    "guide2026": [
+      99,
+      100,
+      122
+    ],
+    "yonsei-seoul": [
+      15
+    ],
+    "yonsei-mirae": [
+      14
+    ]
+  },
+  "student_data_read": 0,
+  "production_changes": 0,
+  "claude_review": "NOT_STARTED_RESULT_PENDING"
+}

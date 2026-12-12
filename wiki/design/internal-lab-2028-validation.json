@@ -1,0 +1,137 @@
+{
+  "checked_on": "2026-12-12",
+  "scope": "JSON schema, reference DAG/scope checks and independent arithmetic only",
+  "cases": [
+    {
+      "case": "v2_schema_example",
+      "result": "PASS"
+    },
+    {
+      "case": "v2_graph_scopes",
+      "result": "PASS"
+    },
+    {
+      "case": "cycle_even_if_schema_also_invalid",
+      "result": "PASS"
+    },
+    {
+      "case": "duplicate_node",
+      "result": "PASS"
+    },
+    {
+      "case": "eval_forbidden",
+      "result": "PASS"
+    },
+    {
+      "case": "missing_reference",
+      "result": "PASS"
+    },
+    {
+      "case": "row_escape_to_dataset",
+      "result": "PASS"
+    },
+    {
+      "case": "row_field_wrong_scope",
+      "result": "PASS"
+    },
+    {
+      "case": "unreachable_cycle",
+      "result": "PASS"
+    },
+    {
+      "case": "zero_real_score",
+      "result": "PASS"
+    },
+    {
+      "case": "unearned_zero_not_unenrolled",
+      "result": "PASS"
+    },
+    {
+      "case": "student_record_incomplete_numeric_forbidden",
+      "result": "PASS"
+    },
+    {
+      "case": "student_record_incomplete_markers_preserved",
+      "result": "PASS"
+    },
+    {
+      "case": "negative_earned_credit",
+      "result": "PASS"
+    },
+    {
+      "case": "not_taken_empty_grades",
+      "result": "PASS"
+    },
+    {
+      "case": "not_taken_with_score",
+      "result": "PASS"
+    },
+    {
+      "case": "retaken_immutable_link",
+      "result": "PASS"
+    },
+    {
+      "case": "unrecognized_completion_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "P_separate_from_achievement",
+      "result": "PASS"
+    },
+    {
+      "case": "unknown_recording_field",
+      "result": "PASS"
+    },
+    {
+      "case": "distribution_99_9",
+      "result": "PASS"
+    },
+    {
+      "case": "distribution_100_1",
+      "result": "PASS"
+    },
+    {
+      "case": "distribution_100_3",
+      "result": "PASS"
+    },
+    {
+      "case": "distribution_missing_bucket",
+      "result": "PASS"
+    },
+    {
+      "case": "synthetic_grade_component_86_50",
+      "result": "PASS"
+    },
+    {
+      "case": "partial_total_not_fabricated",
+      "result": "PASS"
+    },
+    {
+      "case": "each3_is_not_sum9",
+      "result": "PASS"
+    },
+    {
+      "case": "csat9_separate_from_school5",
+      "result": "PASS"
+    },
+    {
+      "case": "csat_grade_over9",
+      "result": "PASS"
+    },
+    {
+      "case": "missing_outcome_gate_shape",
+      "result": "PASS"
+    },
+    {
+      "case": "different_regime_gate_shape",
+      "result": "PASS"
+    }
+  ],
+  "passed": 31,
+  "rule_v2_runtime": "NOT_IMPLEMENTED",
+  "database_execution": false,
+  "production_changes": 0,
+  "student_data_used": false,
+  "claude_result": "PENDING",
+  "cross_review": "NOT_STARTED"
+}

@@ -1,6 +1,6 @@
 # 내신 LAB API·RPC 상세 계약
 
-**DESIGN ONLY / NOT_DEPLOYED / Owner 검토 후 구현.** [전체 아키텍처](internal-lab-system-spec.md) · [Dictionary](internal-lab-data-dictionary.md) · [화면](internal-lab-ui-spec.md). [OpenAPI3.1 JSON](design/internal-lab-openapi.json)의42 operation·116 component schema가 요청/응답 필드·필수값·nullable·enum의 기계 판독 원본이다. `servers: []`이며 배포된 endpoint를 주장하지 않는다. 기존 격리 `internal_grade_*`/`school_exam_*` RPC를 지금 교체하거나 호출하지 않는다.
+**DESIGN ONLY / NOT_DEPLOYED / Owner 검토 후 구현.** [전체 아키텍처](internal-lab-system-spec.md) · [Dictionary](internal-lab-data-dictionary.md) · [화면](internal-lab-ui-spec.md). [OpenAPI3.1 JSON](design/internal-lab-openapi.json)의42 operation·125 component schema가 요청/응답 필드·필수값·nullable·enum의 기계 판독 원본이다. `servers: []`이며 배포된 endpoint를 주장하지 않는다. 기존 격리 `internal_grade_*`/`school_exam_*` RPC를 지금 교체하거나 호출하지 않는다.
 
 ## Transport·인증·직렬화
 
@@ -120,6 +120,20 @@ Error는 code,message_key,field_errors[{path,code}],retryable,correlation_id,cur
 
 ## Rule AST 기계 계약
 
-[DSL v1 JSON Schema](design/internal-lab-rule-v1.schema.json)와 [합성 규칙/입력/기댓값](design/internal-lab-rule-synthetic.json)을 제공한다. 각 node는 고유 id/op/정확한 개수의 args/해당 op에만 허용한 params/source_locator다. 21개 연산 variant 이외는 거부한다. compile은 참조된 node 존재·DAG·깊이32·타입·허용 field·official tie-break·source locator를 검사한다. `ref/filter/select_top`은 course set, `weighted_mean/sum/lookup/arithmetic/round`는 exact decimal 또는 unknown, `compare/and/or/not`은 tri-state, `if`는 조건이unknown이면출력도unknown이다. division0·빈대상·알수없는lookup은unknown이며0을생성하지않는다. `min/max/and/or`의다항목은명시binary tree로표현한다. missing 검사를 unknown node/compile field validation으로 처리하고 arbitrary 코드 실행 node는없다. 합성1.90은공식대학환산값이아니다.
+[DSL v1 JSON Schema](design/internal-lab-rule-v1.schema.json)와 [합성 규칙/입력/기댓값](design/internal-lab-rule-synthetic.json)을 제공한다. 각 node는 고유 id/op/정확한 개수의 args/해당 op에만 허용한 params/source_locator다. 21개 연산 variant 이외는 거부한다. compile은 참조된 node 존재·DAG·깊이32·타입·허용 field·official tie-break·source locator를 검사한다. `ref/filter/select_top`은 course set, `weighted_mean/sum/lookup/arithmetic/round`는 exact decimal 또는 unknown, `compare/and/or`은 tri-state, `if`는 조건이unknown이면출력도unknown이다. division0·빈대상·알수없는lookup은unknown이며0을생성하지않는다. `min/max/and/or`의다항목은명시binary tree로표현한다. missing 검사를 unknown node/compile field validation으로 처리하고 arbitrary 코드 실행 node는없다. 합성1.90은공식대학환산값이아니다.
 
 CourseFacts의 subject_group_label/category_label은 공식 과목 매핑 전에도 원문 의미를 보존한다. 공식 group/category는 verified subject revision으로만 판정하며, 문자열만 보고 자동 합산/과목 통합하지 않는다. 연구 entry_year는 미확보 시 NULL이고 대입 cohort에서 역산하지 않는다.
+
+## 2028 추가 API 계약과 DSL v2
+
+[독립 설계](internal-lab-2028-design.md)의 4개 분석 경계와 부분 결과를 적용한다. 총42개 operation을 유지하고 schema는125개다. 기존 Rule v1은 보존하며 새28연산 [v2](design/internal-lab-rule-v2.schema.json)의 `scope`와 행 변환을 별도로 검증한다. all/any는 행의 calc_selected tri-state를 집계한다. empty set은 자동 충족이 아니라 unknown, all은 false 우선·나머지 unknown 전파, any는 true 우선·나머지 unknown 전파, not(unknown)=unknown이다. 필수 응시영역은 선택영역 집계 전에 검사한다.
+
+DB JSON 계약 매핑: assessment_scheme_revisions.definition→RecordingDefinition, credit_policy→CreditPolicy, course_results/research_course_results.recording_context→RecordingContext, admission_rule_revisions.applicant_scope→ApplicantScope, coverage→RuleCoverage, official_outcome_statistics.comparison_contract→OutcomeComparisonContract. 모든값은 서버 source/권한/적용범위를 추가 확인한다. reference로 연결된 실제 input snapshot의 학교 유형·추천·농어촌 판정 등은 verified/self_reported/unknown을 구별하고 자료 없는 자격을 추측하지 않는다.
+
+Csat2028Snapshot은 기존 수능 adapter의 내부 DTO다. 별도 수능 사용자 DB를 만들지 않는다. source_kind=actual/mock는 같은 소유자의 검증된 occurrence/revision 필수, scenario만 occurrence NULL 가능하다. 중복 area·필수응시 누락·영역별 허용 score type은 adapter semantic 검사에서 거부/unknown 처리한다. 한국사·영어 등 절대평가 영역의 표준점수/백분위를 임의 생성하지 않는다.
+
+Conversion.score는 complete에서만 전체 정의된 점수다. 부분 계산은 components로 제공하고 전체 score=NULL. 상태·근거·입력 revision·source stage는 APP/WEB 동일하다. 이 응답 확장은 아직 미배포 설계이며 기존 운영 RPC를 교체하지 않았다.
+
+RecordingDefinition.applies_to의 필드끼리는 AND, 같은 배열의 값끼리는 OR, 빈 배열은 그 축 제한 없음이다. curriculum·효력·실제 편제 및 모든 필수 context가 확인되어 정확히 하나의 프로필로 판정돼야 한다. 복수 일치는 정렬 우선승리가 아니라 SCHEME_CONTEXT, 미상은 확인필요다. 학기 중 규정 변경의 적용례가 불명하면 오늘 날짜로 대입하지 않는다. 검수자는 소인수/공동교육과정 같은 예외가 일반 프로필과 중복되지 않도록 범위를 구성한다.
+
+v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 export한다. coverage의 rule_output은 score/eligibility/csat_minimum 또는 이 components의 export key로만 해석하며 내부 임의 node 접근은 금지한다. 최종총점이 미정이면 outputs.score는 unknown, parts만 값이 있다. reference validator는 schema/DAG/scope 일부를 확인하며 실제 compiler의 타입·필드 가용성·출처 검수는 후속 구현 조건이다.
