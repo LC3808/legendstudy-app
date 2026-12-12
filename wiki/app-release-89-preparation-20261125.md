@@ -371,3 +371,39 @@ App Store 업데이트 설명:
 • 수능 LAB에서 저장한 성적을 모아볼 수 있어요.
 • 학습 성취 배지와 신규 획득 알림을 만나보세요.
 • 수능 D-Day, 학습 통계와 자료 열람의 사용성을 개선했어요.
+
+
+## 2026-12-12 무료 오답노트 운영 적용과 APP91 출시 후보
+
+Owner확인: APP90 **Android/iOS1.0.8(90) RELEASED**, 이후 업로드빌드없음. 12/12 Apple공개lookup도1.0.8(90)/12/9 13:13:04KST, Google Play공개1.0.8확인. Android정확한공개일은미확인. 위12/8 RELEASE_CONFIRMATION_PENDING은당시이력이다. APP90제품59aaab2f와기존Downloads AAB/IPA/Archive는보존한다. 실제관리콘솔로그인은미수행;출시확인근거는Owner+공개Store다.
+
+**APP91 1.0.9(91), 양OS BUILT/UNRELEASED.** 제품 `9d668c2d96519557ddcdd44b52c1f12d69a75b27`; branch codex/wrong-note-phase2-quality. 증거919fe8a5는문서/패키지상태뿐이며제품수정없음. 실행기tool/store-release/Flutter3.47.6·기존production config를재사용, WRONG_NOTE_ENABLED/BADGES_RELEASE_ENABLED/MOCK_DECIMAL_SCORING/ACCOUNT_DELETION_ENABLED 및기존Essay쓰기/평가 ON. 성적저장/알림센터/배지ACK경로보존. Supabase무료오답패키지14:05:11적용·postflight PASS_SCOPED. [운영·검증범위](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보).
+
+정식 전달 폴더: `/Users/woojinchang/Downloads/LegendStudy_APP91_1.0.9_91_9d668c2d` (QA아님). Package/Bundle `com.legendstudy.app`. 소스pubspec의역사값1.0.6+88은건드리지않고실제artifact version/build override1.0.9/91을양OSmanifest/plist로확인했다.
+
+| 파일 | bytes | SHA256 |
+| --- | ---: | --- |
+| app91.aab | 102959504 | fe60f36a41a1044c55011519af8af259b7e91a35ee263fdd1d97e884ad23a603 |
+| legendstudy_app.ipa | 34703804 | dbe1d13603064e3641a47c3b85c15fa1fc350903b458a083b5afa326b8d87b93 |
+
+Archive: 위폴더`Runner.xcarchive`, 빌드원본은개발worktree`build/ios/archive/Runner.xcarchive`. Android기존upload인증서SHA256 `c00f4260d5b95a084335576c03bf36b8914a2f33cb3da701403e0adbacfb8ef1`, jarsigner jar verified. 기존self-signed/타임스탬프/ZIP순서경고보존·Play업로드검증PASS로확대하지않음. IPA AppStoreConnect export, Apple Distribution Copacabana Co./VUKFS69GB4, codesign deep/strict PASS, ZIP CRC양쪽PASS. [실제파일/설정/빌드로그](https://github.com/LC3808/legendstudy-app/tree/919fe8a5/data/wrong_note_content/20261212-free-release).
+
+새후보 양OS IMPLEMENTED·TESTED(상기범위)·BUILT, **UPLOADED/SUBMITTED/APPROVED/RELEASED 아님**. Owner업로드이후확인전에는RELEASE_CONFIRMATION_PENDING. 운영앱교체설치·삭제·초기화0. 새제품코드수정·전체리뷰·전체회귀반복0. 실제기기기본실행/외부E2E NOT_TESTED,Owner수용후속범위.현재추가DB/서명빌드차단사항없음.
+
+Google Play 업데이트 설명:
+
+- 무료 오답노트가 추가됐어요.
+- 자동 채점한 오답과 미응답을 시험·과목별로 모아보세요.
+- 반복 오답을 확인하고 복습 완료·숨김·삭제로 관리하세요.
+- 원본 시험지로 연결해 다시 학습할 수 있어요.
+
+App Store 업데이트 설명:
+
+무료 오답노트로 틀린 문제를 꾸준히 복습하세요.
+
+• 저장한 채점 기록의 오답과 미응답을 자동으로 모아볼 수 있어요.
+• 시험·과목별 분류와 반복 오답 확인을 지원해요.
+• 복습 완료, 숨김·복원, 개별 삭제로 나의 복습 목록을 관리하세요.
+• 원본 시험지를 바로 열어 학습을 이어갈 수 있어요.
+
+문제·해설 통합보기/프리미엄재풀이는이번출시미포함. Store업로드/공개는Owner가진행하며,배포후전용계정검증·로그관측을후속한다.

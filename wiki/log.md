@@ -6419,3 +6419,7 @@ Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→�
 - Owner의 완료된Phase0 `42ef2ae5` 기준을 유지하고 [표·셀 인식 후속](internal-lab-phase0-20261212.md#phase-1-transcript-tables--2026-12-12)을 실제 구현. source e4e9c417, 별도 내신 worktree/branch 유지.
 - Native 좌표·PDF·복합셀/빈칸/미이수/다중페이지·원본 대조·가중평균 검산·확인 후 기존 입력, dataset별 다학기 연구 staging. 합성 actual Vision43/31tokens·3과목8필드·평균1.90 확인.
 - 전체Flutter2909PASS/9SKIP·집중48PASS·전체Analyze clean. 실기기/다양한 실제양식·영속연구Import/Hosted lifecycle은 미검증/잔여. 운영DB/배포/유료AI0, APP90 hash·890a clean, 오답/셀티/AWS HOLD 보존.
+
+## 2026-12-12 무료 오답노트 운영 적용 및 APP91 준비
+
+Owner직접실행위임후Migration20261212050511적용,38응시/461발생/339고유및성적3해시불변. RLS/RPC admin/review·anon거부PASS_SCOPED,핵심Flutter34PASS. 양OS1.0.9(91)정식서명BUILT/미업로드,제품9d668c2d/증거919fe8a5. APP90양OS출시Owner확인. 외부E2E배포후·콘텐츠비차단·운영사용자삭제0. [근거](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보).

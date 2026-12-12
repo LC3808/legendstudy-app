@@ -950,3 +950,22 @@ Owner 새 지시서를 적용. 공식 main `42ef2ae5`의 내신 Phase0를 보존
 **캐시·보안·예외:** 기존무료PDF는접근유지하고프리미엄캐시는private storage/key+revision별로분리. 본문다운로드권한은서버검증후짧은TTL URL, 사용자/세션전환시로컬private cache제거. 서버프록시또는서명URL만료후재검증;다운로드된내용의완전회수는보장하지않음. 네트워크단절시정답확정성공을연출하지않고같은request_id로제출재시도. 오프라인유료본문허용/세션중만료유예는Owner정책미확정이므로기본fail-closed를제안. 콘텐츠revision교체시기존practice는원본참조유지,철회권리본문은노출중단하되이력의최소정오사실은보존. 명시적오답삭제시연결practice이력도삭제대상으로설계하되개인학습삭제와최소replay suppression을분리하고기존mock성적은보존;회원탈퇴때개인cache/attempt/response모두삭제전파.
 
 **다음 구현 전 Owner 결정:** 수능/내신공통상품feature범위·기간/환불/만료중세션정책·오프라인허용·소유자가삭제한노트의재풀이이력삭제범위확정·콘텐츠별이용권리. 가격및결제활성화는미정. 완료된무료기능이나전체콘텐츠생산을이결정의선행조건으로묶지않는다. 설계검증예정:권한없음/만료/회수/다른계정/직접URL/누락공통지문/새본문revision/동일요청재전송/성적불변/명시삭제replay·탈퇴·small/200% 및계정전환.
+
+
+## 2026-12-12 무료 오답노트 운영 적용과 APP91 출시 후보
+
+**운영 APPLIED / 양OS BUILT / Store 업로드 전.** Owner가 무료 출시를 우선하고 외부 E2E·실사용 검증을 배포 후로 이관했다. 뒤이은 “니가 직접해”로 이번 패키지 SQL 실행을 Codex에 명시 위임했다. 이전 운영 미적용/Owner 직접 SQL/외부 E2E 선행 게이트의 현재 상태는 본 절로 대체하고 당시 기록은 보존한다. 제품 소스 `9d668c2d96519557ddcdd44b52c1f12d69a75b27`, 증거 commit `919fe8a5`(제품 변경0). [실행·빌드 증거](https://github.com/LC3808/legendstudy-app/tree/919fe8a5/data/wrong_note_content/20261212-free-release).
+
+**운영 순서와 결과:** 기존 패키지의 preflight + dry-run → candidate transaction 1회 → verify + dry-run → RLS/RPC 읽기 확인. 6개 SQL 해시 모두 기존 승인값과 일치. Migration `20261212050511_free_wrong_note_phase2_launch`, 12/12 14:05:11 KST 적용. 기존 snapshot dependency 재설치0. 14:00:43 사전/14:05:22 사후 모두 38응시·7계정·답안1,130행, 응답오답215+미응답246=461발생, 개인별 고유 key/문항339. attempts/answers/snapshots SHA256 3종 불변. 기존 성적·채점 데이터 UPDATE0, 별도 역사 backfill INSERT0: 원천 view를 통해 기존 오답이 즉시 조회된다.
+
+운영 3테이블 RLS ON·anon SELECT OFF·authenticated 직접 INSERT/UPDATE/DELETE OFF, source view security_invoker=true. 학생RPC3은 authenticated 허용/anon 차단, 보존 trigger는 실행ON/직접호출권한OFF. 실제 운영 SQL의 authenticated role·본인 claim 읽기에서 admin61고유/62발생, review132고유/201발생(첫페이지100), 양쪽 타인 source/타인 attempt 결과0. 필터 RPC 정상. review/삭제/보존 테이블 모두0행: 테스트용 학습/복습/삭제 조작0. 비로그인 실제 REST 조회는401/42501, 함수 존재·접근차단 확인. 이는 hosted Auth 토큰 E2E PASS가 아니다.
+
+[Supabase advisor](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable)의 `set_wrong_note_review_state` authenticated SECURITY DEFINER 알림은 승인된 append-only mutation RPC 구조다. auth.uid/활성계정/자기원천 검사·고정search_path·anon권한차단 및 기존SQL98검증 보존. 신규 범위 밖 운영 전체 security 무결성 선언은 하지 않는다.
+
+**최소 회귀:** 현 제품9d668c2d에서 wrong_notes_phase2 + wrong_note_flow_render 34 PASS,11.807초,SDK3.47.7. 기존 전체 Flutter 2,876PASS/9SKIP 및 Analyze PASS는 `0d50ecb8` 제품 변경분 기준(그 뒤 제품 변경0)이며 이번 재실행 아님. 더 이전2,869결과도 보존. Claude scoped47·SQL98·실운영의존graph28·Worker격리53 및6/6SQL해시 재사용. 정식 빌드 SDK3.47.6. 실제 release 기기 실행/hosted Auth/탈퇴 Worker HTTP/study-badge queue E2E는 NOT_TESTED, Owner 결정에 따라 배포 후. 기본 UI 실행은 Flutter 합성 flow render 수준이며 실기기 PASS로 확대하지 않는다.
+
+**출시 범위:** 기존4진입·시험/과목필터·오답/미응답·반복오답·복습·숨김/복원·명시삭제·replay 부활방지·성적삭제후보존·원본연결. APP90→후보의 runtime 변경은 Dart6파일/823추가행, Android/iOS네이티브·pubspec/lock변경0. 내신 LAB/Taxonomy HOLD/프리미엄 미완성 코드 통합0. 코드의 flag 기본OFF는 보존하고 새 production artifact만 WRONG_NOTE_ENABLED=true. 서버는 준비완료, 기존APP90은 새UI를 노출하지 않는다. 소수채점/배지/계정삭제/기존논술release flags ON. 프리미엄/콘텐츠 운영 공개/구독결제0.
+
+**비파괴 중단:** 기존 stop.sql로 신규RPC3 EXECUTE를 차단하고 데이터·성적삭제보존 trigger는 유지한다. 앱 flag는 compile-time이므로 배포 후 원격 토글처럼 보고하지 않는다. OFF 앱이 필요하면 후속 빌드. 원인/함수해시/Owner범위 확인 후 기존resume.sql로 권한복원. 이번 stop/resume 실행0.
+
+**후속:** Owner Store 업로드/심사/공개 확인, dedicated 테스트계정으로 hosted Auth·회원탈퇴HTTP·학습/배지queue·다양한 시험조회/복습/삭제·성능/오류·기존APP업데이트 추가검증. 실제 사용자 삭제 금지. 콘텐츠160기술검수·READY685/765·잔여80/고유물리문항미확정 및Track C설계는 보존, 이번 새생산/공개0. 콘텐츠 완성은 무료 출시 게이트가 아니다. [정식 파일·해시·업데이트 설명](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보).
