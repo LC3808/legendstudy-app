@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**신규 개발 최우선: [내신 LAB](internal-lab-2028-design.md).** Codex상세설계완료·Claude독립안/교차검증대기. 수능·논술안정운영/수능콘텐츠독립진행. 실제반입·OCR·운영·결제HOLD.
+**내신 LAB 실제개발:** [첫마일스톤·검수판](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). SQL117/기출25/Rule61/Flutter2926PASS·DartAnalyze PASS, NativeQA/Web BUILT. 문서교차검증은개발gate아님. 실반입/OCR/셀티/결제·운영배포HOLD.
 
 ## 2026-12-12 오답노트
 
@@ -75,7 +75,7 @@
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": null,
   "unreleased": [
-    "내신 설계/격리후보와 통합프리미엄 보존·구현/공개 게이트 유지"
+    "내신M1 격리후보·검수판 BUILT, 운영Migration/배포미승인;통합프리미엄HOLD"
   ],
   "web": {
     "source": "dd71b63fe7c57264c3375e250fdab467dea4186f",
@@ -97,7 +97,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "내신 LAB 신규개발 최우선·Codex상세설계완료/Claude교차검증대기;APP91출시DONE",
+    "내신M1 구현·SQL117/Rule61/Flutter2926PASS·검수판BUILT;APP91보존",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"
@@ -114,7 +114,7 @@
     "프리미엄 콘텐츠 공개/구독 활성화 별도"
   ],
   "next": [
-    "Claude 독립안 고정→교차검증→통합설계·Owner검토;수능콘텐츠독립진행",
+    "내신실제코드·RPC/UI검토·batch/registry/대학rule증분구현;문서교차검증차단없음",
     "배포후 dedicated계정 Auth/탈퇴HTTP/학습·배지queue·오답실사용·성능검증",
     "콘텐츠검증유형만확대/권리·운영공개별도"
   ],

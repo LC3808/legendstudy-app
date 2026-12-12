@@ -1,5 +1,7 @@
 # 내신 LAB API·RPC 상세 계약
 
+**실제 구현:** [4개 RPC 계약](https://github.com/LC3808/legendstudy-app/blob/3ebc8c035cbdd8a228fa6cafd434b530720ed8a9/supabase/candidates/internal_grades_phase1/openapi.json)과 [실행 검증](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12)을 현재 연결 기준으로 한다. 아래42 API는 전체 설계 명세이며 모두 구현됐다는 뜻이 아니다. APP/WEB 같은 RPC DTO·인증·revision 계약을 사용한다.
+
 **DESIGN ONLY / NOT_DEPLOYED / Owner 검토 후 구현.** [전체 아키텍처](internal-lab-system-spec.md) · [Dictionary](internal-lab-data-dictionary.md) · [화면](internal-lab-ui-spec.md). [OpenAPI3.1 JSON](design/internal-lab-openapi.json)의42 operation·125 component schema가 요청/응답 필드·필수값·nullable·enum의 기계 판독 원본이다. `servers: []`이며 배포된 endpoint를 주장하지 않는다. 기존 격리 `internal_grade_*`/`school_exam_*` RPC를 지금 교체하거나 호출하지 않는다.
 
 ## Transport·인증·직렬화

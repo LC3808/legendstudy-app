@@ -1,5 +1,7 @@
 # 내신 LAB Phase 1A–1C 상세 시스템 아키텍처
 
+**최신 실행 상태:** [Owner 개발 승인 및 첫 마일스톤](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). 기존 아래 설계 검토/구현 HOLD는 이번 Owner 승인으로 대체되며 CROSS_REVIEW_PENDING이 구현을 차단하지 않는다. 아래 A–N은 전체 목표 명세이고 50테이블 전체 구현 완료를 뜻하지 않는다.
+
 **2026-12-12 Owner 순서 조정 / DESIGNED · OWNER_REVIEW_REQUIRED.** 이 문서는 [Phase0](internal-lab-phase0-20261212.md)의 논리 모델·정책을 구체화한 구현 명세다. 완료된 조사·기초 설계를 다시 시작하지 않는다. [Dictionary·ERD·DDL](internal-lab-data-dictionary.md), [API·RPC](internal-lab-api-spec.md), [13화면·사용자 흐름](internal-lab-ui-spec.md)이 같은 공식 Wiki 상세 명세를 이룬다. 별도 인수인계 상태 문서가 아니다.
 
 현재 작업은 설계 검증까지다. 기존 구현 후보 `e4e9c417`/개발 브랜치 `codex/internal-lab-phase1-20261212`는 참고·보존하며 추가 Backend/제품 구현, 실제 데이터 확보·반입·전수 OCR·엑셀 재작업을 보류한다. Owner가 이 명세를 검토한 후 후속 구현 범위를 확정한다. 이전 Phase1 구현·OCR 테스트는 역사적 증거이며 이번 상세 명세의 구현 완료 근거가 아니다. APP90/91 소스·산출물을 보존한다. 무료 오답노트는 APP91로 출시 완료했으며, 미승인 오답 후보 병합 금지와 Taxonomy15fe19c2/셀티·AWS HOLD를 유지한다.

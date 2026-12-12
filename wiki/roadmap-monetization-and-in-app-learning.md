@@ -515,3 +515,7 @@ No payment, ads, campaign, reward, telemetry or data sharing starts from this en
 ## 2026-12-12 내신 LAB 이용 정책
 
 [내신 LAB Phase 0](internal-lab-phase0-20261212.md)에서 학교 기출 무료 열람/다운로드, AI 응용 프리미엄·과목별1회 체험, 기여 포인트 사용과 수능/내신 통합 구독을 설계한다. 논술 Credit과 별도이며 가격/지급·차감/전환비율/문항수 미확정, 실제 결제 활성화0.
+
+## 2026-12-12 내신 실제 개발 전환
+
+Owner는 내신 상세 설계를 완료 기준으로 수용하고 격리 SQL/Backend/Native UI 구현을 승인했다. 문서 교차검증 대기는 전체 구현을 차단하지 않는다. [첫 실행 결과](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12). 사용자확보·무료순차·통합프리미엄·실구독결제HOLD와 운영배포 별도 결정은 그대로다.
