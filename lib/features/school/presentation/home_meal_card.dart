@@ -268,16 +268,21 @@ class _MealSummaryState extends State<MealSummary> {
             const SizedBox(width: 8),
             Expanded(
               child: Wrap(
-                spacing: 8,
-                runSpacing: 4,
+                spacing: 12,
+                runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(label, style: Theme.of(context).textTheme.titleMedium),
                   if (mealCommunityEnabled)
                     FilledButton.tonalIcon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppTokens.primarySoft,
-                        foregroundColor: AppTokens.primaryInk,
+                        backgroundColor: AppTokens.primary,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size(0, 44),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
                       ),
                       onPressed: () => context.push('/meals/community'),
                       icon: const Icon(Icons.photo_camera_outlined, size: 20),
