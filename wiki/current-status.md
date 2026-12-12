@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
-**급식·달력 PARTIAL:** [급식 학교설정](roadmap-monetization-and-in-app-learning.md#optional-school-welcome--20261212) 보존. [7열 달력](home-personalization-and-events.md#monthly-integrated-calendar--2026-12-12) 검증73/13/20·Analyze PASS,렌더6. 운영/실기기대기·동기화/금칙어GAP.
+**급식·달력 PARTIAL:** [급식 학교설정](roadmap-monetization-and-in-app-learning.md#optional-school-welcome--20261212) 보존. [7열 달력](home-personalization-and-events.md#monthly-integrated-calendar--2026-12-12) 기존73/13/20보존·잔여13/Analyze PASS. 운영/실기기대기·동기화/금칙어GAP.
 
 ## 2026-12-12 오답노트
 

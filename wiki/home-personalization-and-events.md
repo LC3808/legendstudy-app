@@ -305,7 +305,7 @@ Admissions evidence/privacy/model gates still apply.
 
 ## Monthly integrated calendar — 2026-12-12
 
-**PARTIAL — UI IMPLEMENTED/TESTED, 운영 DEPLOYMENT_PENDING·APP 실계정 NOT_TESTED.** 제품 `c542d464`(통합 후보), `fa86f2b0`(기능 브랜치), [draft PR12](https://github.com/LC3808/legendstudy-app/pull/12). APP91/내신 LAB/Muselry 운영 변경0. 과거 월별 전체 타임라인 제안은 아래 Owner 확정 정책으로 대체한다.
+**PARTIAL — UI IMPLEMENTED/TESTED, 운영 DEPLOYMENT_PENDING·APP 실계정 NOT_TESTED.** 최신 후보 `163cc08f`(UI 변경 `7f612dec`, 검수 합성 표시 보완); 초기 검증 제품 `c542d464`/`fa86f2b0` 보존, [draft PR12](https://github.com/LC3808/legendstudy-app/pull/12). APP91/내신 LAB/Muselry 운영 변경0. 과거 월별 전체 타임라인 제안은 아래 Owner 확정 정책으로 대체한다.
 
 ### 확정 표시 정책
 
@@ -326,7 +326,7 @@ Admissions evidence/privacy/model gates still apply.
 - 가락고 `B10/7010057`, 2026년12월 **NEIS 실제19행**. 키 없는 공개 API의5행 제한을 날짜 범위 분할7회로 대조·원본 fixture 보존. 프록시는 `SchoolSchedule`, `AA_FROM_YMD/AA_TO_YMD`, 날짜/행사/내용/학년별Y/N/*/휴업 구분을 allowlist로 반환한다. 불완전 응답은 정상 빈 목록으로 위장하지 않는다. 동일 학교·월 요청 캐시, 학교 변경 별도 키, 오류 재시도 제공. 현재 운영 neis **v41은 schedule 미지원**임을 read-only 확인했다.
 - 대학 연결은 LAB `e782a722`의 [기존 후보](https://github.com/LC3808/legendstudy-app/tree/c542d464/supabase/candidates/internal_admissions_calendar_20261212)·adapter·테스트를 재사용. 연세 서울 추천형/단국 죽전 지역균형 국어국문학과 **공식6건**의 범위·URL·페이지·SHA·revision 보존. 기존 `my_admission_day_events`/개인 숨김·복원/RLS를 그대로 사용하며 관심/지원/both를 구분한다. 구 DTO도 호환. 운영 관심 gate는 OFF, 수시 지원 범위만 지원한다. 정시/전 대학 확보 완료로 주장하지 않는다.
 - 수능 2027학년도(2026-11-19)·2028학년도(2027-11-18), 2026 학년별 전국연합 및6/9월 모의평가의 공식 날짜를 검증했다. [인천교육청 일정](https://www.ice.go.kr/upload/ice/na/bbs_570/2026/04/16f9bd0249ccf5ec99fdaa3e12a5df18.pdf), [평가원 기본계획·부산교육청 제공](https://www.pen.go.kr/upload/main/na/bbs_2282/ntt_1167268/doc_624bv60cf=bbvfe=42vae=8cvb6=7283vadfav8fd5_v8178.pdf), [교육부 2028 수능 발표](https://www.korea.kr/news/policyNewsView.do?newsId=148943916). 2027년 모의고사 상세 원문은 이번 확보·검증 범위 밖이며 날짜를 생성하지 않았다. 이후 공식 정정/신규 발표 반영 필요.
-- 개인/고정 학교의 날짜·제목은 기존 owner `day_targets`; 대학 숨김/복원은 기존 서버 preference. 학교 원본 연결 및 개인 숨김·수능/모의고사 표시 선택은 기존 SharedPreferences의 **기기 내 계정별 표시 설정**이다. 이 메타데이터의 기기 간 동기화/재설치 복원은 미구현이며 대학 서버 숨김과 혼동하지 않는다. Guest는 세션만, 계정 변경 중 늦은 저장을 다른 계정에 적용하지 않는다.
+- 개인 D-Day는 기존 owner `day_targets`; 대학 숨김/복원은 기존 서버 preference. 초기 c542d464의 학교 고정→개인 D-Day 생성은 아래 잔여 수정에서 제거했다. 학교 원본 연결 및 개인 숨김·수능/모의고사 표시 선택은 기존 SharedPreferences의 **기기 내 계정별 표시 설정**이다. 이 메타데이터의 기기 간 동기화/재설치 복원은 미구현이며 대학 서버 숨김과 혼동하지 않는다. Guest는 세션만, 계정 변경 중 늦은 저장을 다른 계정에 적용하지 않는다.
 - 보존 검토7: 행사일/NEIS수정일/검수일 분리; 원본19행·공식URL/revision 보존; 개인 원본/대표를 덮어쓰지 않음; 기존 Auth identity; 일정 표시를 지원/응시/합격 사실로 만들지 않음; 새 개인정보 수집 없음·공개 원문과 owner 표시 설정 분리; 방점/D-n/학년 필터는 파생 UI. Backend 전면 재설계·운영 mutation 없음.
 
 ### 검증과 실제 화면
@@ -351,3 +351,14 @@ Flutter **73 PASS**(달력14 + 기존 D-Day/입시/홈/저장 회귀59), NEIS De
 1. 승인된 통합 source와 manifest 대조. 현재 neis readback/키 존재/기존 학교검색·급식 기준 결과 확인. 승인 후 candidate 작업 폴더에서 `supabase functions deploy neis --project-ref stlhijzpjfgwwdgunlsd --no-verify-jwt`. 기존 서버 NEIS 키 재사용, 키 복사/신규 공개 없음. 실제 schedule19행·빈월·실패·검색·급식을 확인한다. 실패 시 패키지 rollback의 v41 소스에서 같은 명령으로 원복하고 기존 조회를 확인한다.
 2. 관심 연동은 [기존 README 실행 순서](https://github.com/LC3808/legendstudy-app/blob/c542d464/supabase/candidates/internal_admissions_calendar_20261212/README.md#installation-off-and-recovery): `interest-preflight.sql` → preimage 일치 확인 → `interest-install.sql`(OFF) → 현재 관리자 catalog로 공식 자료 import plan → 실제 Auth/APP·WEB/탈퇴 검증 → 별도 활성화 승인 후 `interest-enable.sql`. LAB 연결은 기존 LAB 설치가 있을 때만 `interest-connect-lab.sql`. 복구는 `interest-off.sql`, 원본/숨김 이력 삭제 금지. 검증 acknowledgment를 사실 없이 설정하지 않는다.
 3. 실제 로그인 계정의 학교 설정/NEIS/관심·지원 동기화 및 기기 검수 후 앱 통합·릴리스. **실제 Auth/기기·NEIS 배포·관심 gate 활성화·Store는 미완료**. 학교/시험 표시 메타데이터의 기기 간 동기화와 미확보 대학/미검증 미래 모의고사 자료는 명시적 잔여다.
+
+
+### 잔여 마무리 — 2026-12-12 Owner 최종 지시
+
+대기 중29항목 지시서는 이번 최종 지시로 대체한다. 기존7열/NEIS/입시연동/공식 revision·숨김/복원·관심OFF 후보를 재개발하지 않았다. 제품 `7f612dec`, 검수 fixture 표기 `163cc08f`.
+
+- 학교 고정은 기존 계정별 표시 설정에 원본 참조만 저장하며 `day_targets` INSERT/DELETE를 호출하지 않는다. 긴 제목도 편집창·확인창 없이1회 고정. 개인/대표 D-Day 불변. 고정 해제는 하단 표시만 제거, 방점 유지. 초기 후보가 이미 만든 개인 행도 임의 삭제하지 않는다.
+- 주요 일정은 가까운 날짜순, 지난 일정은 뒤로 정렬. 기본4개와 필요한 경우에만 더보기. 긴 제목2줄, 다른 연도는 연도 표시. 조회 중 이전 계정 표시 설정을 노출하지 않는다.
+- 변경분 **6 PASS**, 영향받는 개인 D-Day UI 회귀 **7 PASS**, 변경5 Dart Analyze PASS. 학교 상세/한번고정/긴제목/실패재시도/개인복제0/주요일정정렬·더보기/시험숨김복원, 360·428dp/2배글자 검증. 기존73/NEIS13/입시20 근거는 재사용하며 이번 재실행으로 합산하지 않는다.
+- 새로운 실제 Flutter 화면만 추가: [개인 복제 없는 학교 고정](assets/dday-calendar-20261212/calendar-final-school-pin.png), [많은 일정](assets/dday-calendar-20261212/calendar-final-many-collapsed.png), [긴 제목](assets/dday-calendar-20261212/calendar-final-long-pin.png). 학교 고정은 기존 공개 fixture, 긴 제목·다수 개인 일정·계정은 합성 검수용으로 화면에 표시.
+- Backend/SQL/공식 데이터 변경0. 11/20 운영 입시 DB 재설치0·운영 mutation0. 기존 적용 패키지는 그대로 유효하며 앱 source만 최신 후보 사용. NEIS 배포/관심 gate 활성화/실계정·기기/Store 승인대기 및 표시 설정의 기기 간 동기화 제한은 유지. 공식 대학 자료 확보는 내신 LAB 담당, 달력 중복 수집0. APP91·급식·내신·Muselry 운영 보존.

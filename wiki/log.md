@@ -6552,3 +6552,8 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 ## 2026-12-12 D-Day 탁상달력 수정
 
 통합후보c542d464/기능fa86f2b0. 7열·날짜상단방점·선택일조회·학교고정·관심/지원/수능/모의고사 정책 반영. 기존LAB 입시후보 재사용, Flutter73/NEIS13/입시20/AnalyzePASS·실제렌더6. 운영변경0, neis/관심OFF/실기기·표시설정동기화 잔여. [상세](home-personalization-and-events.md#monthly-integrated-calendar--2026-12-12).
+
+
+## 2026-12-12 달력 잔여 마무리
+
+제품7f612dec. 학교고정 개인복제 제거·1회고정/해제·주요일정 날짜순4개/더보기. 변경6+개인UI7/AnalyzePASS,새렌더3. 기존DB/공식자료/검증보존·운영0. [상세](home-personalization-and-events.md#잔여-마무리--2026-12-12-owner-최종-지시).
