@@ -1225,3 +1225,7 @@ Owner는 권고한 구분·삭제 계약을 승인했다. 복습 완료, 숨김�
 Owner는 [내신 LAB Phase 0](internal-lab-phase0-20261212.md)의 기존 자산 조사·설계·공식 Wiki commit/push만 승인했다. 성적 관리/대학별 공식 환산·근거 분석/무료 학교 기출/AI 응용 및 개인 맞춤을 기존 LegendStudy 공통 Backend 위에서 설계한다. APP Native·WEB 동일 데이터/엔진, 5/9등급 원척도 보존, 과목별1회 체험, 별도 기여 포인트 및 통합 구독 검토, 논술 첨삭권 별도 종량제 유지. 가격/포인트/체험 문항수 미확정. [기존 학업·예측 경계](roadmap-academic-analytics.md)와 [무료/유료 구분](roadmap-monetization-and-in-app-learning.md)을 계승하며 운영 Migration/배포/결제 활성화·Taxonomy HOLD 병합 금지. 오답노트 작업과 APP90 산출물 보존.
 
 후속 Owner 결정: AWS EC2/저장소 삭제로 셀티 소스·데이터 대부분 유실 추정, Owner가 직접 백업을 찾는다. **셀티 조사·복구만 HOLD**, AWS 재가동/복구 시도 금지, 내신 LAB 개발 선행조건으로 삼지 않는다. 최신 입시제도·공식 대학별 자료로 계속 설계하고 향후 자산 확보 때 별도 재사용 검토한다. 프로젝트 전체 HOLD가 아니다.
+
+## 2026-12-12 — 내신 Phase 1 격리 개발 착수
+
+Owner는 [Phase0 계승 구현](internal-lab-phase0-20261212.md#phase-1-implementation--2026-12-12)의 성적 관리·학교 기출 기반·공식 환산 준비·Native UI 병행 개발과 격리 검증을 승인했다. 별도 worktree/branch, 오답·APP90 보존. 진접고/국영수사과 및8대학 2027/2028 Pilot 후보, 실제 원본 부족 시 합성 자료로 검증하되 실제 기출로 공개하지 않는다. 운영 DB/배포/공개·유료AI·포인트발행/차감·구독결제 금지, 셀티/AWS·Taxonomy HOLD 유지. 가격·포인트 정책 미확정 상태를 계승한다.

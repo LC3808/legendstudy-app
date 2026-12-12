@@ -6405,3 +6405,10 @@ Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재�
 ## 2026-12-12 — 오답 A/B/C 진행
 
 Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→누적160, 기존685매핑유지. 운영read-only38응시/461발생/339고유, Worker격리53PASS. 외부E2E실행안·프리미엄Native/계보/entitlement계약초안, 운영미변경. [근거e0190f99·트랙별한계](task03-mixed-scoring-20261111.md#2026-12-12--리뷰-종료와-track-a-b-c-전환).
+
+## 2026-12-12 — 내신 Phase 1 실제 격리 구현
+
+- [기존 내신 명세 후속](internal-lab-phase0-20261212.md#phase-1-implementation--2026-12-12): APP90제품59aaab2f 기준 별도 codex/internal-lab-phase1-20261212, 공식 Wiki0a376f30 복원. A성적/RPC·Bprivate업로드/검색·C공식자료/DSL·DNative 구현, 운영0.
+- 성적37·학교25 격리 SQL 검증, 입시22+필드provenance34 검증. 검수APK는 com.legendstudy.app.internallabqa, 실제 출시/설치 아님. 화면·정확 미완료·후속은 feature 본문 단일 참조.
+- 독립 리뷰의 public whitelist/NULL CAS/분포/계정전환 P1 보완. 셀티/HOLD·오답브랜치·APP90 파일해시 보존. 본 작업은 전체 서비스 DONE이 아닌 PARTIAL, 운영/실원본/전체 대학 환산 별도.
+- 구현 소스8e19da86; 최종 Flutter2861PASS/9SKIP·AnalyzePASS·Android 별도QA APK BUILT. 공식 main에는 Wiki/검수PNG만 게시하며 제품 미병합.

@@ -297,3 +297,71 @@ WEB은 표 다중 입력·원본/추출 병렬 검수에 적합한 표현, APP�
 ### 공식 게시 및 검사 증거
 
 전용 브랜치 최초 문서 commit `8ad9b30e`를 origin/main에 문서9파일만 fast-forward/push했다. 공식 main checkout에서 push 후 `python3 tool/check_wiki_handoff.py --official` 실행: Task Routing10·WIKI_STRUCTURE·RELEASE_CONSISTENCY·GIT_BASELINE·OFFICIAL_WIKI·HANDOFF_READINESS 모두 PASS. current-status 11,983 bytes, 내부 링크4,380개. `git diff --check` PASS, A–O 제목15개 확인. 검사기는 문서/Git 일치만 보증하며 신규 기능 E2E를 대체하지 않는다. 이 증거 추가도 Wiki만 변경한다.
+
+## Phase 1 implementation — 2026-12-12
+
+**PARTIAL — 격리 구현·검증, 운영 미적용.** Owner 후속 지시로 Phase 0를 종료하고 Track A/B 실제 구현·C 계산 기반·D Native UI에 착수했다. Phase 0 문서의 “이번 구현0”은 과거 단계 기록이며 아래 후속 구현을 취소하지 않는다. 셀티/AWS·Taxonomy15fe19c2 HOLD, APP90/오답노트 보존은 유지한다.
+
+### 제품 기준과 변경 범위
+
+전용 branch `codex/internal-lab-phase1-20261212`, 별도 worktree `~/.codex/worktrees/internal-lab-phase1/레전드스터디 앱`. APP90 제품 `59aaab2f0810bdd531911b5ba59e27695a99383c`에서 분기하고 AGENTS/Wiki/공식 검사기만 최신 main `0a376f30`에서 복원했다. 문서 main을 제품 기준으로 사용하지 않았다. 오답노트 브랜치 변경/미승인 코드 병합0. 미출시 제품은 전용 브랜치에만 push, 공식 main에는 아래 Wiki 증거만 선택 게시한다.
+
+### A–O 구현 보고
+
+| 항목 | 실제 결과 및 경계 |
+|---|---|
+| A 구현 | 직접 성적 입력/정정/삭제·연속입력·서버 가중평균, 학교 시험 메타데이터/비공개 업로드·검색·열람, 공식자료 Catalog·규칙 DSL. 운영 활성화0 |
+| B DB/RPC | `supabase/candidates/internal_grades_phase1/`: assessment scheme revision, current row+immutable course/context/transcript revision 통합, request receipts/tombstone, 분리 scenario. 저장/list/metrics/remove RPC. 복제 metric table 대신 재계산 projection |
+| C Flutter | `lib/features/internal_grades/grade_pages.dart`의 홈·입력·목록·분석. `lib/features/school_exams/school_exams_page.dart`의 검색·업로드·상태·파일 열람. 기존 LAB/MY 경로 유지, 플래그 OFF는 기존 안내 보존 |
+| D 5/9 | 2015/pre2025/rank9, 2022/2025+/rank5와 achievement 구분. 등급·가중치 결측은 평균 제외, 합계·분모 명시, numeric half-up 소수2자리. 5↔9 및 성취도 임의 변환0. 예외 학적은 COHORT_REVIEW_REQUIRED |
+| E 기출 DB | `supabase/candidates/school_exams_phase1/`: NEIS pair·학년도/학년/학기·표준유형/실제명·과목/교육과정·교재/범위·원본 role/hash/revision, private objects, 기술/개인정보/권리검수·공개 분리. 기여 event만 기록·포인트0 |
+| F 검색/열람 | 학교·학년도·학년·학기·유형·과목 필터, 승인된 synthetic fixture 검색/열람과 private 차단 테스트. 운영 자료 공개0. Hosted Storage HTTP/JWT·실제 기기 선택기는 NOT_TESTED |
+| G 인식 | `device_transcript_ocr.dart`가 기존 AnswerOcrEngine 재사용. 여러 페이지 draft·영역·owner·수정 확인 계약. 기존 엔진은 text만 반환하므로 표/셀을 지어내지 않음. 실제 성적표 table/PDF OCR·학교 기출 추출 정확도 NOT_TESTED |
+| H 공식 자료 | `data/internal_admissions/sources.json`: 8대학×2027/2028, 캠퍼스·plan/final/correction 구분, 원문 URL·취득해시·실패 상태. 공개 공식자료만 읽음 |
+| I 계산기 | `tool/internal_admissions/calculator.py`: Decimal allowlist DSL, selection/weights/lookup/명시 반올림/수능최저 simulation·input/rule hashes. full 대학별 공식 환산기 미완료·public flags OFF. 고려2027 p13 제한 산술 예제는 전체 환산 검증 아님 |
+| J 보안/삭제 | auth.uid/account_service_allowed·own RLS·직접쓰기차단·CAS/request hash·private Storage·계정 전환 guard. 성적 삭제는 revision 제거+최소 replay suppression. 기출 삭제/철회/탈퇴는 파일 정리 outbox; 실제 cleanup Worker/Hosted lifecycle 검증 미완료 |
+| K 공통 인프라 | NEIS/학교검색·Supabase identity·Native 사진/파일·pdfrx PDF·원본 hash/region/revision 계약 재사용. 수능 key와 학교 시험 ID를 강제 통합하지 않음. 오답 운영 적용 의존0 |
+| L 검사 | 아래 실제 실행 근거. 운영 E2E·유료 AI·포인트·구독 검사로 확대하지 않음 |
+| M 미완료 | 실제 성적표 표/셀 OCR, 예외 cohort·교육과정 필드 공식 인증, 전체 대학별 규칙/최종요강·goldens, 실제 시험지 정확도, Hosted JWT/Storage/탈퇴 Worker·Native 카메라/선택 실기기 E2E. 목표 시뮬레이션은 분리 저장 계약만, 사용자 기능 미활성 |
+| N 자료 | 진접고 및 다른 학교의 국영수사과·고1/2/3 문제/정답/해설, 촬영·스캔·digital PDF 원본 위치를 Owner에게 일괄 요청. 원본 없는 범위는 합성 fixture로만 검증, 실제 학교 자료로 표시/공개0 |
+| O 다음 | 보안 검토 보완→검수판 Owner 확인→실제 원본 Pilot→공식 평가/전형 규칙 완성·Hosted 격리 통합 검증. 운영 SQL은 별도 Owner 실행·결과 확인. 자동 배포/공개/결제 승인 없음 |
+
+### 계산 및 입력 계약
+
+간편입력은 학적/학기/과목·교과·평가체계·학점 또는 단위·등급/성취도, 상세는 원점수/만점/평균/표준편차/수강자수/성취도 분포다. NULL은 0으로 쓰지 않는다. 정정은 expected revision+request UUID를 사용하고 재시도는 동일 입력 결과, 수정된 요청은 새 UUID. 전학은 과거 snapshot을 바꾸지 않는다. 원본 성적과 목표 scenario는 분리된다.
+
+`sum(rank*weight)/sum(weight)`에서 weight는 학점 OR 이수단위, 둘 동시 입력은 거부한다. rank/weight 없는 과목은 excluded count로 표시. 주요 교과는 국어·영어·수학·사회·과학이며 대학별 반영 교과가 아니다. 전체·주요교과·학년·학기·교과별 그룹을 평가체계별로 분리한다. 서버 numeric 반올림은 2자리 half-up, 1.125→1.13 경계 검증. APP은 production RPC 결과를 표시하며 memory 계산은 합성 검수용이다. WEB도 동일 RPC를 사용할 계약이고 새 WEB 화면을 구현했다는 뜻은 아니다.
+
+현재 scheme catalog는 PILOT_REVIEW_REQUIRED다. 입학 cohort와 교육과정이 맞지 않는 유급/편입 등의 예외는 자동 판정하지 않고 보류한다. `2022`와 성취도 전용은 stddev 입력을 차단한다. 공식 교육과정 전 과목 평가 필드 검증 완료가 아니므로 운영 적용 조건은 별도다.
+
+### 파일·검수 계약
+
+새 dependency file_selector1.1.0은 PDF Native 선택용, 기존 image_picker/pdfrx를 재사용한다. 파일당20MB·총80MB·40page, 실제 PNG/JPEG decode/PDF parse·암호/페이지 제한·sha256 검사. 사진 순서/삭제·미리보기, PDF는 문서 단위 등록. **PDF 내부 페이지를 분할하여 재정렬/삭제하는 편집기는 미구현**이며 사진 파일 순서와 혼동하지 않는다.
+
+업로드는 private staging→metadata finish→quarantined. 기술검증 receipt와 개인정보/권리/내용 검수 전 public 불가. raw source와 공개 derivative 별도이며 학생 업로드만으로 권리 승인하지 않는다. 서버 validator는 로컬 운영자 도구이며 아직 Hosted 자동 파이프라인이 아니다. 공개 자료에서 이름/학번/답안 흔적 자동 마스킹 완성 주장은 없고 미검수는 격리한다. 같은 파일/다른 학교 시험명/과목 identity는 각각 분리한다. 서버 entitlement·포인트 잔액/구독상품은 만들거나 활성화하지 않았다.
+
+### Native 검수판
+
+`lib/internal_lab_preview.dart`는 별도 entrypoint, 운영 Supabase 초기화·analytics·결제 호출 없이 MemoryGradeRepository/SyntheticSchoolExamRepository와 명시적 합성 학교를 사용한다. 신규 성적은 빈 상태에서 직접 입력하며 샘플 성적을 실제 사용자 값으로 표시하지 않는다. 메모리 검수판은 재시작 시 입력이 사라지며 서버 영속 저장 검증과 구분한다. 실제 Supabase repository/RPC 구현은 별도로 존재한다.
+
+Android debug QA: `ORG_GRADLE_PROJECT_internalLabPreview=true flutter build apk --debug --target lib/internal_lab_preview.dart`. 패키지 `com.legendstudy.app.internallabqa`, version `1.0.6-internal-lab-qa`/88(기반 pubspec), 운영 APP90 1.0.8(90)와 별도. 운영 앱 설치·삭제·업로드0. iOS QA 빌드/실기기 실행 NOT_TESTED. Flutter web build는 프로젝트 web target 부재로 미생성, Native APK와 실제 Flutter 렌더로 제공한다.
+
+검수 이미지: [빈 홈](assets/internal-lab-phase1/home-empty.png), [200% 입력](assets/internal-lab-phase1/input-200.png), [200% 분석](assets/internal-lab-phase1/analysis-200.png). 실제 Flutter 위젯 렌더이며 성적 예시는 synthetic다. 화면 검수는 기능 완료나 운영 승인과 별개다.
+
+### 공식 자료 및 보안 리뷰 결과
+
+공식 파일9 PDF, 공지/index7 HTML, HWP형식 미분류2건을 취득 기록하고 요청실패7건은 실패 상태로 남겼다. 8대학×2학년도×10개 요구 규칙 중 **34/160 필드**만 공식 PDF hash/page에 근거하여 구조화했다(고려2027 9, 중앙2027 10, 연세2028 시행계획7, 단국2027 공통8); 나머지126은 NULL. 공식 원본은 `/private/tmp/legendstudy-admissions-phase1-sources`, 재취득 URL/SHA256·document stage는 개발 브랜치 `data/internal_admissions/sources.json`에 보존. 실제 학생 성적 수집0. 단국 죽전 다운로드 경로가 죽전/천안 공동 책자를 제공하므로 URL만으로 캠퍼스 전형을 추정하지 않았다. full 공식 계산기0·계산 공개OFF, 확인한 단순 산술 예제를 대학 전체 검증으로 확대하지 않는다.
+
+병행 작업 후 독립 코드 검토에서 발견한 P1 보완: 공개 시험 응답/필터 whitelist, NULL expected_revision 우회 차단, 성취도 분포 JSON NULL/string 거부, 비공개 reader/preview 계정전환 차단·파일검사 후 owner 재확인·이전 검색응답 generation 차단. 검토 범위 내 잔여 P0/P1 미발견이며 전체 시스템 보안 인증이 아니다. 운영자 권한 확대/실제 데이터 공개 없음.
+
+학교 화면: [검색](assets/internal-lab-phase1/school-search.png), [업로드](assets/internal-lab-phase1/school-upload.png), [검수 상태](assets/internal-lab-phase1/school-status.png). 모두 합성 fixture이며 실제 진접고 시험지가 아니다.
+
+### 최종 실행 검증
+
+최종 코드 전체 Flutter **2,861 PASS / 기존9 SKIP / 실패0**, `dart analyze` **No issues found**. 최초 회귀의 OFF 안내경로 기대 불일치와 수정 중 compile 실패는 보완 후 최종 전체 실행으로 해소했다. 한글 경로의 Flutter Analyze LSP 종료는 동일 SDK `dart analyze` 전체 검사로 대체했고 오류를 숨기거나 assertion을 완화하지 않았다. 모델/OCR·입력·수능/논술 회귀·학교 private 미리보기 계정전환 테스트 포함. 실제 기기 시험으로 확대하지 않는다.
+
+격리 SQL **성적37 / 기출25 PASS**, 입시 Python **22 PASS**, 구조화한 공식 규칙 field provenance **34/34 PASS**. 자료가 없는126 필드는 검증 통과로 세지 않는다. `git diff --check` PASS. Android debug 검수 APK BUILT, 로컬 `build/internal-lab-review/internal-lab-phase1-qa.apk`, SHA256 `8628707af8440ab9665bc3be158b1aca544bbea9e4af0b0a0d7b58fe70c6d717`. manifest package를 `aapt dump badging`으로 확인했다. 기존 Gradle/AGP/Kotlin의 향후지원 경고를 보존했고 SDK upgrade/서명 변경은 하지 않았다. source/명령/범위는 개발 브랜치 `data/internal_lab_phase1/verification.json`에 기록한다.
+
+APP90 전달 AAB·IPA SHA256는 Phase0 기록과 동일함을 종료 전 재확인했다. 기존 worktree890a clean 유지. 새 제품은 전용 branch, 공식 main 게시 범위는 Wiki만이다. DB쓰기/배포/기출공개/포인트/구독/유료AI0. 원본 제공 요청은 미응답이며 셀티 자료는 요청하지 않았다.
+
+구현 소스: [`8e19da86`](https://github.com/LC3808/legendstudy-app/commit/8e19da86). 이후 문서 커밋은 APK 제품 코드 변경이 아니다.
