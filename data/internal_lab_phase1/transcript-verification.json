@@ -54,5 +54,12 @@
     "real layout diversity, blurred/skewed/merged cells and split rows",
     "durable research import and identity/consent policy",
     "existing Phase1 Hosted lifecycle and admissions full rules"
-  ]
+  ],
+  "official_wiki": {
+    "publication_commit": "947e9f39",
+    "official_checkout_checker": "PASS",
+    "current_status_bytes": 11994,
+    "links": 4397,
+    "product_merged": false
+  }
 }
