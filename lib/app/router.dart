@@ -8,6 +8,13 @@ import '../features/study/trends/study_trend_page.dart';
 import '../features/lab/score_summary.dart';
 import '../features/lab/lab_page.dart';
 import '../features/lab/lab_coming_soon_page.dart';
+import '../features/internal_lab/internal_lab.dart';
+import '../features/internal_lab/domain/models.dart';
+import '../features/internal_lab/presentation/internal_lab_home_page.dart';
+import '../features/internal_lab/presentation/grades_page.dart';
+import '../features/internal_lab/presentation/grade_edit_page.dart';
+import '../features/internal_lab/presentation/analysis_page.dart';
+import '../features/internal_lab/presentation/scaffolds.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
 import '../features/essay/essay_pages.dart';
 import '../features/profile/presentation/profile_edit_page.dart';
@@ -220,14 +227,62 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'school-record',
-                    builder: (_, _) => const NestedPage(
+                    builder: (_, _) => NestedPage(
                       title: '내신 LAB',
-                      child: LabComingSoonPage(
-                        title: '내신 LAB',
-                        lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
-                        note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
-                      ),
+                      // Production keeps the 준비 중 detail; only the 검수판
+                      // (INTERNAL_LAB_PREVIEW) reaches the working screens, so no
+                      // fixture grade is ever shown in the shipping product.
+                      child: kInternalLabPreview
+                          ? const InternalLabHomePage()
+                          : const LabComingSoonPage(
+                              title: '내신 LAB',
+                              lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
+                              note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
+                            ),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'grades',
+                        builder: (_, _) => const NestedPage(
+                          title: '학기별 성적 관리',
+                          child: InternalLabGradesPage(),
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            builder: (_, state) => NestedPage(
+                              title: state.extra is Transcript ? '성적 수정' : '성적 입력',
+                              child: GradeEditPage(
+                                initial: state.extra is Transcript
+                                    ? state.extra as Transcript
+                                    : null,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      GoRoute(
+                        path: 'analysis',
+                        builder: (_, _) => const NestedPage(
+                          title: '성적 분석',
+                          child: GradeAnalysisPage(),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'admissions',
+                        builder: (_, _) => const NestedPage(
+                          title: '대학 입시 분석',
+                          child: AdmissionsScaffoldPage(),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'exams',
+                        builder: (_, _) => const NestedPage(
+                          title: '우리 학교 기출',
+                          child: SchoolExamsScaffoldPage(),
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'csat-mock',
