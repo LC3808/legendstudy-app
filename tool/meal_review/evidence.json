@@ -91,5 +91,48 @@
         "path": "/private/tmp/meal-immediate-deno.log"
       }
     }
+  },
+  "consumer_ui_20261212": {
+    "scope": "UI only; backend and operational state unchanged",
+    "width_dp": [
+      360,
+      390
+    ],
+    "screenshots": 20,
+    "flutter_related_pass": 126,
+    "final_photo_ui_pass": 15,
+    "changed_dart_analyze": "PASS (3 files)",
+    "keyboard": "300dp simulated viewInsets; native OS keyboard NOT_TESTED",
+    "photo_origin": "OpenAI built-in image_gen, synthetic food photos; review fixture only, not app assets",
+    "photo_prompts": [
+      "Photorealistic smartphone food photograph for a synthetic Korean school lunch UI test fixture. One stainless steel Korean school cafeteria tray fills a landscape 4:3 frame, photographed from slightly above on a light oak cafeteria table. White rice, golden crispy pork cutlet with brown sauce and shredded cabbage, colorful kimchi, yellow egg roll, a small orange wedge, and clear soup with scallions. Natural soft daylight, appetizing realistic textures, everyday student lunch portion, no fancy restaurant plating, no people, no hands, no text, no logos, no UI, no collage. Entire tray visible close up with minimal table margins.",
+      "Photorealistic synthetic Korean high school cafeteria lunch photograph, a single stainless steel divided tray with white rice, spicy red stir-fried chicken with vegetables, kimchi, sweet corn salad, tangerine pieces, seaweed soup. Everyday appetizing Korean school meal, natural daylight, smartphone photograph from above at a slight angle, tray fills nearly all a landscape 4:3 frame. No people, no hands, no text, no UI, no collage, no logos. This is a synthetic UI test food photo, not an actual school's meal."
+    ],
+    "photo_files": [
+      "test/fixtures/meal_community/lunch-cutlet-synthetic.png",
+      "test/fixtures/meal_community/lunch-chicken-synthetic.png"
+    ],
+    "rendered_images": {
+      "ui-360-comments.png": "700ba00ead0d19bceed0f3337733218fe2c121c367f4687523b60963a1153312",
+      "ui-360-compose.png": "132f82eeccae717c8a320e3176c75730d2a77949e497a47211918956dc0fbe53",
+      "ui-360-detail.png": "b9b1be67c04aff5f23f5c7d62a21dfc8d7b6c6d0d84c84f77e48f208c984c93d",
+      "ui-360-empty.png": "b73f9b84a235594783fffeaf679af83bd4a0a9c7aa0467498350c4560499f230",
+      "ui-360-entry.png": "9727a00f6c2979f332f6974a346ca6f647e83573f32f571f9f410ef66ff86bfa",
+      "ui-360-keyboard.png": "03ade0f6eba203d45270af1ba41769c2e5afe82fe0dac79791c64461133e6bf3",
+      "ui-360-national.png": "21c8a732f4657784b6071ba251ff1642b87e7be18526ed16ac8b8ec09cba8c33",
+      "ui-360-school.png": "a1dc4a1b112374c124c5424dab2d029c83d2dcc7658d250ac9c22eb6d63100a9",
+      "ui-360-swipe.png": "fee799ad921118a8c73a5db4b8675111c8a59d0da712106e9e32c7cae1535079",
+      "ui-360-zoom.png": "1db79d8aabf9d8a79f0533b0c90e5391d9622f89b5f4d3fd843aa7d288ebb5a4",
+      "ui-390-comments.png": "c536ae104b7eb7b06f1a606f62b44febdeff7752f0466dc389595615de0991e9",
+      "ui-390-compose.png": "e76565e38b2f0788a0515b14d784f41b73ec76708973cd1f8cd8f0832990be90",
+      "ui-390-detail.png": "264041c61290248b49179df9ceb4f50a20fdf6f9384a7fc0dd2df12bad7577cf",
+      "ui-390-empty.png": "1d3a3693bead24c969b67629a1a173cb5a5109a2c26e0ccf75045a5dd480ae06",
+      "ui-390-entry.png": "0faf2295094859f4c45f2697d9cde37d0496d5d6c69b3e119efc59f8063c613d",
+      "ui-390-keyboard.png": "9d14a2bc1abfaec2d037eec8cae4c31cdd5e223f7bef7a681ca815aef28f420e",
+      "ui-390-national.png": "d1daf381ee5bc1b2102f9d5d17d7a73896bbf21ee3d9a7542e66207352c320e3",
+      "ui-390-school.png": "aaf8cf4503a711e0587c9776d27a52c3b5f1eabc1c1b4bf4976a62c13506172d",
+      "ui-390-swipe.png": "dccc18cac1da602cd885f0a6911aed30a5e55178fc72bcb21616d6cde8d07a89",
+      "ui-390-zoom.png": "d7da8d3fbc9dd7927a69a57672c80d4f51fe490342d37dae2edf8d32a9423317"
+    }
   }
 }
