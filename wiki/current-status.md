@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** [후속 구현·검수판](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12). 목표성적 SQL저장·복원, 대학/학습그래프·건국GLOCAL교과 규칙, 합성응용문제/분리PDF 구현. Flutter3084·SQL37·Python113·HTTP13·AnalyzePASS, WEB/AndroidQA BUILT. Hosted·완전총점·일반AI/실촬영·프리미엄 미완. 기존 UI/APP91·연구/셀티/결제 HOLD 보존.
 
-**급식 PARTIAL:** [격리구현·검수](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). [자산이식·차단113검증](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 운영미적용·내신병행.
+**급식 PARTIAL:** [15화면·알림·출시준비](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). SQL154+복구7/Flutter120+OFF4·양OS빌드PASS. v39보존 정리패키지. 운영미적용·내신병행.
 
 ## 2026-12-12 오답노트
 

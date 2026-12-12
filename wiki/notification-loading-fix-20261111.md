@@ -959,3 +959,7 @@ DB audit claim11/ACK11·acknowledged11/11·maxattempt1·pending0·소진0·동�
 sink /notification v29 HTTP20011건, Worker dispatch v39 관측1433건모두200·function_logs747건모두level=log/오류level0. cron job2고정창1440/1440succeeded. cron enqueue·claim RPC·function 로그건수는동일계측이아니며1433을1440회실제종료보증으로올리지않음;수집차이한계보존. DB감사/sink/ACK11건은서로일치한다. 최초10건의반복수신없음. 월간비용/장기CPU절감은 NOT_TESTED이며24h요청량만으로외삽하지않는다.
 
 실제운영Worker ACTIVE/v39 다운로드11파일을검증된710f400 manifest after SHA256과대조하여모두일치. 재배포0. DB gateON·job2매분·commandMD5 6be7fb9e0541eea0c0644bffb35a0fbf 유지. token claim/ACK/control/retry 함수MD5 4개는기존activate.sql 기대값일치, service_role/account_lifecycle_worker 및관리자권한/빈search_path계약유지. 기존15분/1시간근거보존. **삭제알림 토큰ACK 전환의24시간관측완료**, 배지ACK/배지24h와별개. 1회예약58851b71-cb00-47a4-8823-c5d88f20f164는완료후삭제. 운영쓰기/스케줄변경/배포/Store0.
+
+### 2026-12-12 급식 알림센터 확장 후보
+
+[급식 출시 준비](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). 운영 user_notifications/consumer hash를 read-only 확인하고 기존 inbox/list/unread를 확장하는 미적용 후보를 작성했다. meal_comment/meal_like/meal_school + meal_post typed UUID 경로, private master/comments/likes/school 설정(학교 defaultOFF), 양방향 차단/본인활동/원본삭제/계정/설정 판정을 생성 및 list/unread 전 적용. 좋아요 하루대상1묶음, 재좋아요로 읽음 초기화 없음. 기존 타 알림·badge·tokenACK·알림sink/cron 변경0. 휴대폰 push 구현 아님. SQL41·Flutter 관련120/flagOFF4 PASS, 로컬 DB→공통 알림센터→상세→읽음 실제 확인. 운영 NOT_TESTED/DEPLOYMENT_PENDING. v39 삭제worker는 runtime11해시 재확인, 후보는 storage.ts만 교체·나머지10파일 byte 동일. 준비 및 복구 절차는 연결 문서 참조.

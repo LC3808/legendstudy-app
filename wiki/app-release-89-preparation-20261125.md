@@ -449,3 +449,9 @@ Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-ap
 급식 작업 branch의 [독립 이식·원본과 차이](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212): SQL113/Flutter65·변경 analyze·Edge typecheck PASS. 최신 코드로 Android debug APK/iOS simulator Runner.app 및 격리 Web 재빌드 BUILT. pubspec1.0.6(88) 컴파일 검증용·기기설치/신규 Store 후보 아님. 브라우저 합성 학생1→학생2 차단→피드 숨김→차단목록→해제→동일 피드 복구 실제 확인. 앱 공개/업로드/제출/승인/출시 없음, APP91 보존. 최종검증2026-12-12. 운영/실기기 미검증과 기능기본OFF 유지.
 
 검증 소스: [`bbb5d3d4`](https://github.com/LC3808/legendstudy-app/commit/bbb5d3d4).
+
+### 2026-12-12 급식 UI·알림·운영 패키지 마무리
+
+[구현/화면/실행/잔여](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). bbb5d3d4 기준 보존 후 공통UI·문의/UGC검수·기존inbox 연동·수신설정·서버중지·v39보존 worker 패키지를 추가했다. SQL154+rollout7/Flutter120+flagOFF4/변경Analyze PASS. 기존Deno26 보존, v39결합 Storage3/typecheck PASS. 실제15PNG·브라우저 댓글→알림→상세→읽음 확인. Android debug APK/iOS simulator Runner.app 및격리Web BUILT. pubspec1.0.6(88)은 기존 컴파일값이며 기기설치/새 Store 후보 아님. 양OS IMPLEMENTED/격리TESTED/BUILT, UPLOADED/SUBMITTED/APPROVED/RELEASED 진행0. 새version/build/source 통합·출시일 미지정. APP91 1.0.9(91) RELEASED 보존. 마지막검증2026-12-12. 운영 승인/적용·Storage/Auth/admin/탈퇴·실기기/UGC운영 확인 잔여, 기능기본OFF. 전체 PARTIAL.
+
+검증 제품 source: [`a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b`](https://github.com/LC3808/legendstudy-app/commit/a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b). 공식 main에는 Wiki·이미지만 선택 게시하며 미출시 제품 merge/배포 없음.

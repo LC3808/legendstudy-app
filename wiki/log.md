@@ -6497,3 +6497,7 @@ Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분
 ## 2026-12-12 — 내신 목표 저장·그래프·응용문제 검수
 
 제품91d07f21/소스611b9651. 목표성적 서버revision 저장·복원, 현재/목표·개선효과·4주/도넛/모의그래프, 건국GLOCAL2028 교과 규칙, 기존Worker 기반 합성생성·분리PDF를 구현. Flutter3084/11SKIP·SQL37·입시Python113·HTTP13·Worker30·AnalyzePASS, WEB/QA APK BUILT. 실제WEB 저장/reload복원·86.50→88.00·원본불변·생성PDF렌더 확인. NULL lifecycle 차단 결함 수정. 운영/유료AI/실학생반입0, 급식별도브랜치 유지. [화면·시험·미완료](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12).
+
+## 2026-12-12 급식 출시 준비 — UI·알림·복구 패키지
+
+bbb5d3d4 보존, [실제15화면·알림·운영절차](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212) 추가. SQL154+rollout7/Flutter120+flagOFF4/Analyze·양OS컴파일/Web PASS. 공통 알림센터·수신설정·서버중지·빈설치복구, 실제 v39와 다른 task worker를 발견해 storage.ts-only 오프라인 패키지/11해시 검증으로 운영ACK 보존; 조합후보Storage3 PASS. 운영쓰기/배포/Store0, APP91·LAB·Muselry 변경0. 공식 main 선택게시·checker로 마무리, 운영/실기기/Store는 잔여.
