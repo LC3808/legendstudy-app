@@ -2,7 +2,7 @@
 begin;
 create schema meal_private;
 revoke all on schema meal_private from public,anon,authenticated;
-create table meal_private.policy(singleton boolean primary key default true check(singleton),max_images int not null default 3 check(max_images between 1 and 10),max_bytes int not null default 5242880 check(max_bytes between 10000 and 10485760));
+create table meal_private.policy(singleton boolean primary key default true check(singleton),enabled boolean not null default false,max_images int not null default 3 check(max_images between 1 and 10),max_bytes int not null default 5242880 check(max_bytes between 10000 and 10485760));
 insert into meal_private.policy default values;
 create table public.meal_posts(id uuid primary key,author_id uuid not null references auth.users on delete cascade,nickname text not null,office_code text not null,school_code text not null,school_name text not null,body text not null default '' check(char_length(body)<=200),state text not null default 'pending' check(state in ('pending','published','hidden')),created_at timestamptz not null default now(),updated_at timestamptz not null default now());
 create index meal_posts_feed on public.meal_posts(state,created_at desc,id);
@@ -44,7 +44,8 @@ begin
  if off<0 or off>10000 or lim<1 or lim>50 then raise exception 'INVALID_PAGE';end if;
  if u is not null and not account_private.allowed(u) then raise exception 'ACCOUNT_UNAVAILABLE';end if;admin=coalesce(public.admin_operator(),false);
  if p_data->>'moderation'='true' and not admin then raise exception 'OPERATOR_REQUIRED';end if;
- if p_action='policy' then return (select jsonb_build_object('max_images',max_images,'max_bytes',max_bytes,'terms','meal-v1','accepted',exists(select 1 from meal_private.acceptance where user_id=u and version='meal-v1')) from meal_private.policy);end if;
+ if p_action='policy' then return (select jsonb_build_object('enabled',enabled,'max_images',max_images,'max_bytes',max_bytes,'terms','meal-v1','accepted',exists(select 1 from meal_private.acceptance where user_id=u and version='meal-v1')) from meal_private.policy);end if;
+ if not (select enabled from meal_private.policy) and p_action not in ('admin_queue','moderate','restrict','resolve_report') then raise exception 'COMMUNITY_PAUSED';end if;
  if p_action='feed' then
  if coalesce(p_data->>'scope','all') not in ('all','school','mine','selected') or coalesce(p_data->>'sort','newest') not in ('newest','popular') then raise exception 'INVALID_FILTER';end if;
  if p_data->>'scope' in ('school','mine') and u is null then raise exception 'SIGN_IN_REQUIRED';end if;select * into profile from public.profiles where id=u;
@@ -121,6 +122,7 @@ grant execute on function public.meal_community(text,jsonb) to anon,authenticate
 create function public.meal_media_register(p_user uuid,p_id uuid,p_bytes int) returns void language plpgsql security definer set search_path='' as $$begin
  perform account_private.lock_subject(p_user);
  if exists(select 1 from public.meal_post_images where id=p_id and (author_id<>p_user or bytes<>p_bytes)) then raise exception 'IDEMPOTENCY_CONFLICT';end if;
+ if not (select enabled from meal_private.policy) then raise exception 'COMMUNITY_PAUSED';end if;
  if not account_private.allowed(p_user) or p_bytes<1 or p_bytes>(select max_bytes from meal_private.policy) or exists(select 1 from meal_private.restrictions where user_id=p_user and until_at>now()) then raise exception 'UPLOAD_DENIED';end if;
  if not exists(select 1 from meal_private.acceptance where user_id=p_user and version='meal-v1') then raise exception 'TERMS_REQUIRED';end if;
  if (select count(*) from public.meal_post_images where author_id=p_user and post_id is null)>=20 then raise exception 'UPLOAD_LIMIT';end if;

@@ -11,6 +11,7 @@ import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
 import 'package:legendstudy_app/features/meal_community/meal_repository.dart';
 import 'package:legendstudy_app/features/meal_community/meal_pages.dart';
+import 'package:legendstudy_app/features/meal_community/meal_notification_settings.dart';
 import 'package:legendstudy_app/features/personal/personal_providers.dart';
 import 'package:legendstudy_app/features/personal/domain/personal_models.dart';
 import 'package:legendstudy_app/features/school/school_providers.dart';
@@ -40,8 +41,19 @@ class FakeMeals implements MealCommunityApi {
   bool fail = false;
   final calls = <String>[];
   final requests = <MealJson>[];
+  final settings = <String, dynamic>{
+    'enabled': true,
+    'comments': true,
+    'likes': true,
+    'school': false,
+  };
   @override
   Future<dynamic> call(String a, [MealJson d = const {}]) async {
+    if (a == 'notification_settings') {
+      if (fail && d.isNotEmpty) throw Exception('offline');
+      settings.addAll(d);
+      return {...settings};
+    }
     calls.add(a);
     requests.add(d);
     if (fail && ['like', 'create'].contains(a)) throw Exception('offline');
@@ -178,7 +190,31 @@ Future<void> mount(
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(scale)),
-          child: RepaintBoundary(key: boundary, child: child!),
+          child: RepaintBoundary(
+            key: boundary,
+            child: Column(
+              children: [
+                if (const bool.fromEnvironment('MEAL_RENDER'))
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFFEFF6FF),
+                    padding: const EdgeInsets.all(4),
+                    child: const Text(
+                      '검수용 합성 자료 · 실제 게시글 아님',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        inherit: false,
+                        fontFamily: 'MealReview',
+                        fontSize: 11,
+                        color: Color(0xFF17233B),
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                Expanded(child: child!),
+              ],
+            ),
+          ),
         ),
         home: page,
       ),
@@ -260,6 +296,7 @@ void main() {
     await capture(t, '06-comments');
     await t.tap(find.byKey(const Key('meal-post-menu')));
     await t.pumpAndSettle();
+    await capture(t, '14-report-block-menu');
     await t.tap(find.text('신고'));
     await t.pumpAndSettle();
     await capture(t, '07-report');
@@ -271,6 +308,9 @@ void main() {
     final api = FakeMeals();
     await mount(t, const MealAdminPage(), api);
     await capture(t, '08-admin');
+    await t.ensureVisible(find.text('신고 종결'));
+    await t.pumpAndSettle();
+    await capture(t, '15-admin-reports');
     await t.ensureVisible(find.text('공개 승인'));
     await t.tap(find.text('공개 승인'));
     await t.pumpAndSettle();
@@ -361,4 +401,20 @@ void main() {
       expect(find.byIcon(Icons.favorite), findsOneWidget);
     },
   );
+  testWidgets('meal preferences opt-in and failed save retain server state', (
+    t,
+  ) async {
+    final api = FakeMeals();
+    await mount(t, const MealNotificationSettingsPage(), api);
+    await capture(t, '13-notification-settings');
+    expect(api.settings['school'], false);
+    await t.tap(find.text('우리 학교 새 글'));
+    await t.pumpAndSettle();
+    expect(api.settings['school'], true);
+    api.fail = true;
+    await t.tap(find.text('우리 학교 새 글'));
+    await t.pumpAndSettle();
+    expect(api.settings['school'], true);
+    expect(find.textContaining('완료하지 못했어요'), findsOneWidget);
+  });
 }

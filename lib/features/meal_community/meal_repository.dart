@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase/supabase_providers.dart';
+import '../notifications/application/notification_center_controller.dart';
 
 typedef MealJson = Map<String, dynamic>;
 const mealCommunityEnabled = bool.fromEnvironment('MEAL_COMMUNITY_ENABLED');
@@ -32,6 +33,14 @@ class SupabaseMealCommunityApi implements MealCommunityApi {
   @override
   Future<dynamic> call(String action, [MealJson data = const {}]) async {
     checkOwner();
+    if (action == 'notification_settings') {
+      final result = await client.rpc<dynamic>(
+        'meal_notification_settings',
+        params: {'p_values': data.isEmpty ? null : data},
+      );
+      checkOwner();
+      return result;
+    }
     final result = await client
         .rpc<dynamic>(
           'meal_community',
@@ -174,6 +183,7 @@ String mealError(Object e) {
     'RESTRICTED': '현재 커뮤니티 이용이 제한되어 있어요. 문의하기에서 도움을 요청해 주세요.',
     'CONTENT_REJECTED': '개인정보, 링크 또는 부적절한 표현을 확인해 주세요.',
     'RATE_LIMIT': '잠시 후 다시 시도해 주세요.',
+    'COMMUNITY_PAUSED': '급식 자랑을 잠시 준비하고 있어요.',
     'NOT_FOUND': '삭제되었거나 볼 수 없는 게시글이에요.',
     'SIGN_IN_REQUIRED': '로그인 후 이용해 주세요.',
   }.entries) {
@@ -198,5 +208,6 @@ Future<void> mealSetBlock(WidgetRef ref, String id, bool value) async {
     throw const SignedOutException();
   }
   ref.invalidate(mealImageProvider);
+  ref.invalidate(notificationCenterProvider);
   ref.read(mealVisibilityRevisionProvider.notifier).changed();
 }

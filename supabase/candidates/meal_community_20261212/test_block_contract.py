@@ -25,6 +25,7 @@ def image(actor=A,ready=True):
 def post(actor=A,images=None,body='맛있어요'):
  return call('create',{'id':str(uuid.uuid4()),'images':images or [image(actor)],'body':body},actor)
 
+sql('update meal_private.policy set enabled=true',role='postgres')
 # Muselry 54e20f0: user_blocks ownership/no-self/cascade, report-self regression,
 # user_activity_likes_test filter-before-page scenarios. Bilateral/race tests are new.
 for u in (A,B,ADMIN):call('accept',actor=u)

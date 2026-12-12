@@ -2,9 +2,9 @@
 
 이 파일은 급식 작업 브랜치의 검수 상태다. 공식 운영/출시·내신 최신 상태는 [origin/main Wiki](https://github.com/LC3808/legendstudy-app/blob/main/wiki/current-status.md)를 따른다. 기존 task snapshot의 과거 APP89 후보/오답 미배포 문구는 이 작업의 출시 판단 근거로 사용하지 않는다. 과거 근거는 Git 이력·기존 release/feature 문서에 보존한다.
 
-**급식 PARTIAL:** [구현·검수·남은 범위](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). APP91 source9d668c2d 기반 독립 branch/worktree. [Muselry 자산 이식·양방향차단](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). Native 피드/작성/수정/댓글/좋아요/MY/신고·차단/관리자, RLS/RPC/private media/탈퇴 cleanup 구현. SQL113/이식6·화면8/급식·탈퇴회귀51/Deno26 PASS, 변경파일 Analyze PASS. Android debug/iOS simulator/격리 Web 검수판 BUILT. 실제 Flutter 개별12스크린샷 확인, 로컬 DB 댓글 저장1 확인.
+**급식 PARTIAL:** [화면·알림·운영 준비](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). bbb5d3d4 보존, SQL154+rollout7/Flutter120+flagOFF4/Analyze PASS. Native 양OS·Web BUILT, 실제15렌더·로컬 알림→상세→읽음 확인. v39 worker10파일보존·Storage만교체 패키지검증3 PASS. 운영미적용·내신병행.
 
-APP91 양OS1.0.9(91) RELEASED는 Owner12/12 확인(공식 main 기준). 내신 LAB 소비자UI 개선은 별도 worktree에서 진행·보존하며 급식 코드와 병합하지 않았다. 운영 DB/Edge/Store 변경0, feature flag 기본OFF. 다음: 실제기기 카메라/HEIC·권한·네트워크 QA, Owner 승인 후 운영 JWT/Storage/탈퇴·cleanup/관리자 E2E 및 적용. 원격 hosted 검수판·새 댓글/좋아요 push는 미구현. 스토어 UPLOADED/SUBMITTED/APPROVED/RELEASED 아님.
+APP91 양OS1.0.9(91) RELEASED는 Owner12/12 확인(공식 main 기준). 내신 LAB 소비자UI 개선은 별도 worktree에서 진행·보존하며 급식 코드와 병합하지 않았다. 운영 DB/Edge/Store 변경0, feature flag 기본OFF. 다음: 실제기기 카메라/HEIC·권한·네트워크 QA, Owner 승인 후 운영 JWT/Storage/탈퇴·cleanup/관리자 E2E 및 적용. 원격 hosted 검수판·OS push는 미구현이며 기존 앱 안 알림센터 연동은 완료했다. 스토어 UPLOADED/SUBMITTED/APPROVED/RELEASED 아님.
 
 공식 main Wiki 선택 게시와 official checker가 인수인계 완료 조건이며 이 task commit만으로 완료를 주장하지 않는다.
 
@@ -52,7 +52,7 @@ APP91 양OS1.0.9(91) RELEASED는 Owner12/12 확인(공식 main 기준). 내신 L
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완",
-    "급식 SQL60/Flutter6+회귀51/Deno26 PASS; Android debug/iOS simulator/Web BUILT"
+    "급식 SQL154+rollout7/Flutter120+flagOFF4 PASS; Android debug/iOS simulator/Web BUILT"
   ],
   "blocked": [
     "현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후",

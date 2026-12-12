@@ -211,7 +211,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                       icon: e.item!.target == NotificationTarget.badge
                           ? Icons.workspace_premium_outlined
                           : Icons.notifications_none,
-                      navigable: e.item!.target.canNavigate,
+                      navigable: e.item!.route != null,
                       onTap: () async {
                         final owner = data.owner;
                         await ref
@@ -222,9 +222,10 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                                 owner) {
                           return;
                         }
-                        final route = e.item!.target.route;
+                        final route = e.item!.route;
                         if (route != null) {
-                          if (e.item!.target == NotificationTarget.badge) {
+                          if (e.item!.target == NotificationTarget.badge ||
+                              e.item!.target == NotificationTarget.mealPost) {
                             context.push(route);
                           } else {
                             context.go(route);
@@ -420,6 +421,7 @@ String noticePreview(String content) => content
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();
 String notificationCategory(String type) => switch (type) {
+  'meal_comment' || 'meal_like' || 'meal_school' => '급식 자랑',
   'badge_earned' => '배지 획득',
   'study_achievement' => '학습 성취',
   'material_published' => '신규 학습자료',

@@ -10,8 +10,20 @@ import '../../core/supabase/supabase_providers.dart';
 import '../personal/personal_providers.dart';
 import '../school/school_providers.dart';
 import 'meal_repository.dart';
+import '../notifications/application/notification_center_controller.dart';
+import 'meal_notification_settings.dart';
+import '../../core/theme/app_theme.dart';
 import 'like_controller.dart';
 import 'like_state.dart';
+
+const mealReportReasons = <String, String>{
+  'privacy': '얼굴·개인정보 노출',
+  'abuse': '욕설·괴롭힘',
+  'unrelated': '급식과 무관한 내용',
+  'sexual': '부적절한 사진',
+  'spam': '광고·도배',
+  'other': '기타',
+};
 
 const mealGuidelines =
     '급식 사진과 이야기를 나눠요. 다른 학생의 얼굴·이름·연락처, 욕설·괴롭힘, 광고·성적인 내용은 올릴 수 없어요. 신고된 내용은 검토 후 숨기거나 삭제하며 반복 위반 시 이용이 제한돼요.';
@@ -199,74 +211,89 @@ class MealPostCard extends ConsumerWidget {
   final bool moderation;
   final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text('${post['nickname']}'),
-        subtitle: Text(
-          '${post['school_name']} · ${mealTime(post['created_at'])}',
-        ),
-        trailing: post['state'] == 'pending' ? const Text('검토 중') : null,
-        onTap: onTap,
-      ),
-      if ((post['images'] as List).isNotEmpty)
-        GestureDetector(
-          onTap: onTap,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: MealPhoto(
-              '${post['images'][0]['id']}',
-              feed: !detail,
-              moderation: moderation,
-            ),
-          ),
-        ),
-      if (detail)
-        for (final image in (post['images'] as List).skip(1))
-          Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: MealPhoto(
-              '${image['id']}',
-              feed: false,
-              moderation: moderation,
-            ),
-          ),
-      if ('${post['body']}'.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: Text(
-            '${post['body']}',
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-        ),
-      Wrap(
-        spacing: 12,
-        crossAxisAlignment: WrapCrossAlignment.center,
+  Widget build(BuildContext context, WidgetRef ref) => Container(
+    padding: const EdgeInsets.all(AppTokens.space16),
+    decoration: BoxDecoration(
+      color: AppTokens.surface,
+      borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+      border: Border.all(color: AppTokens.groupBorder),
+      boxShadow: AppTokens.shadowSm,
+    ),
+    child: Material(
+      color: Colors.transparent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MealLike(
-            userId: ref.watch(authStateProvider).value?.userId,
-            key: ValueKey(
-              'post-${post['id']}-${ref.watch(authStateProvider).value?.userId}',
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              '${post['nickname']}',
+              style: AppTokens.cardTitle.copyWith(fontSize: 17),
             ),
-            liked: post['liked'] == true,
-            count: (post['likes'] as num).toInt(),
-            change: (value) => ref.read(mealCommunityApiProvider).call('like', {
-              'id': post['id'],
-              'value': value,
-            }),
+            subtitle: Text(
+              '${post['school_name']} · ${mealTime(post['created_at'])}',
+            ),
+            trailing: post['state'] == 'pending' ? const Text('검토 중') : null,
+            onTap: onTap,
           ),
-          TextButton.icon(
-            onPressed: onTap,
-            icon: const Icon(Icons.chat_bubble_outline),
-            label: Text('${post['comments']}'),
+          if ((post['images'] as List).isNotEmpty)
+            GestureDetector(
+              onTap: onTap,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: MealPhoto(
+                  '${post['images'][0]['id']}',
+                  feed: !detail,
+                  moderation: moderation,
+                ),
+              ),
+            ),
+          if (detail)
+            for (final image in (post['images'] as List).skip(1))
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: MealPhoto(
+                  '${image['id']}',
+                  feed: false,
+                  moderation: moderation,
+                ),
+              ),
+          if ('${post['body']}'.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Text(
+                '${post['body']}',
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+          Wrap(
+            spacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              MealLike(
+                userId: ref.watch(authStateProvider).value?.userId,
+                key: ValueKey(
+                  'post-${post['id']}-${ref.watch(authStateProvider).value?.userId}',
+                ),
+                liked: post['liked'] == true,
+                count: (post['likes'] as num).toInt(),
+                change: (value) => ref.read(mealCommunityApiProvider).call(
+                  'like',
+                  {'id': post['id'], 'value': value},
+                ),
+              ),
+              TextButton.icon(
+                onPressed: onTap,
+                icon: const Icon(Icons.chat_bubble_outline),
+                label: Text('${post['comments']}'),
+              ),
+              if (!detail && (post['images'] as List).length > 1)
+                Text('사진 ${(post['images'] as List).length}장'),
+            ],
           ),
-          if (!detail && (post['images'] as List).length > 1)
-            Text('사진 ${(post['images'] as List).length}장'),
         ],
       ),
-    ],
+    ),
   );
 }
 
@@ -350,8 +377,57 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
     });
     return Scaffold(
       appBar: AppBar(
+        titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppTokens.textPrimary,
+        ),
         title: Text(scope == 'mine' ? '내 급식 자랑' : '급식 자랑'),
         actions: [
+          IconButton(
+            tooltip: '급식 알림 설정',
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const MealNotificationSettingsPage(),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: '이용 기준·문의',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              builder: (c) => SafeArea(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        '함께 지키는 급식 자랑',
+                        style: AppTokens.sectionTitle.copyWith(fontSize: 20),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(mealGuidelines),
+                      const SizedBox(height: 16),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(c);
+                          context.push('/my/feedback');
+                        },
+                        child: const Text('운영자에게 문의'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           IconButton(
             tooltip: '차단 관리',
             icon: const Icon(Icons.person_off_outlined),
@@ -591,6 +667,11 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
       canPop: !busy,
       child: Scaffold(
         appBar: AppBar(
+          titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+            fontSize: 24,
+            fontWeight: FontWeight.w700,
+            color: AppTokens.textPrimary,
+          ),
           title: Text(widget.post == null ? '급식 사진 자랑하기' : '게시글 수정'),
         ),
         body: SafeArea(
@@ -601,7 +682,7 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                 '${profile?.displayName ?? ''} · ${widget.post?['school_name'] ?? school?.name ?? ''}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
               for (final image in existing)
                 Column(
                   children: [
@@ -666,7 +747,7 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                     ),
                   ],
                 ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
               TextField(
                 controller: text,
                 enabled: !busy,
@@ -679,7 +760,7 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
               ),
               const SizedBox(height: 16),
               const Text('급식 사진만 올려 주세요. 얼굴과 개인정보가 보이지 않는지 확인해 주세요.'),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
               FilledButton(
                 onPressed: busy || existing.isEmpty && photos.isEmpty
                     ? null
@@ -687,7 +768,7 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                 child: Text(busy ? '등록 중…' : '등록하기'),
               ),
               TextButton(
-                onPressed: () => context.push('/feedback'),
+                onPressed: () => context.push('/my/feedback'),
                 child: const Text('문의하기'),
               ),
             ],
@@ -715,14 +796,7 @@ Future<void> mealReport(
               padding: EdgeInsets.all(20),
               child: Text('어떤 문제가 있나요?'),
             ),
-            for (final e in {
-              'privacy': '얼굴·개인정보 노출',
-              'abuse': '욕설·괴롭힘',
-              'unrelated': '급식과 무관한 내용',
-              'sexual': '부적절한 사진',
-              'spam': '광고·도배',
-              'other': '기타',
-            }.entries)
+            for (final e in mealReportReasons.entries)
               ListTile(
                 title: Text(e.value),
                 onTap: () => Navigator.pop(c, e.key),
@@ -806,6 +880,7 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
     setState(() => busy = true);
     try {
       await fn();
+      if (mounted) ref.invalidate(notificationCenterProvider);
     } catch (e) {
       if (mounted) mealSnack(context, e);
     } finally {
@@ -916,6 +991,11 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
     });
     return Scaffold(
       appBar: AppBar(
+        titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppTokens.textPrimary,
+        ),
         title: const Text('급식 자랑'),
         actions: [
           if (post != null)
@@ -958,7 +1038,7 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                         detail: true,
                         moderation: widget.moderation,
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 32),
                       Text(
                         '댓글',
                         style: Theme.of(context).textTheme.titleMedium,
@@ -1113,7 +1193,14 @@ class _MealBlocksState extends ConsumerState<MealBlocksPage> {
       setState(() => data = ref.read(mealCommunityApiProvider).call('blocks'));
     });
     return Scaffold(
-      appBar: AppBar(title: const Text('차단한 사용자')),
+      appBar: AppBar(
+        titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppTokens.textPrimary,
+        ),
+        title: const Text('차단한 사용자'),
+      ),
       body: FutureBuilder(
         future: data,
         builder: (c, s) {
@@ -1214,7 +1301,14 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('급식 자랑 관리')),
+    appBar: AppBar(
+      titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: AppTokens.textPrimary,
+      ),
+      title: const Text('급식 자랑 관리'),
+    ),
     body: FutureBuilder(
       future: data,
       builder: (context, s) {
@@ -1236,6 +1330,7 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
                     detail: true,
                     moderation: true,
                   ),
+                  const SizedBox(height: 16),
                   Wrap(
                     spacing: 12,
                     runSpacing: 12,
@@ -1271,7 +1366,9 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${r['reason']} · ${mealTime(r['created_at'])}'),
+                    Text(
+                      '${mealReportReasons[r['reason']] ?? '기타'} · ${mealTime(r['created_at'])}',
+                    ),
                     Text('${r['body']}'),
                     if (r['post_id'] != null)
                       TextButton(

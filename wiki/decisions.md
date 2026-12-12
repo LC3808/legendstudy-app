@@ -1203,3 +1203,7 @@ Owner는 [기존 무료 참여 커뮤니티 결정](#2026-09-19--community-is-a-
 ## 2026-12-12 — Muselry 커뮤니티 자산 독립 이식
 
 Owner는 [급식 구현 승인](#2026-12-12--급식-자랑-무료-커뮤니티-격리-구현-승인)을 계승해 Muselry의 확인된 소스·패턴·테스트·결함 수정 경험을 우선 재사용하도록 결정했다. Muselry repository는 읽기 전용, 운영 DB/사용자/Storage/키/Secret/인증토큰/서비스계정 공유 금지. LegendStudy Auth·학교·브랜드에 맞춰 독립 이식하고 테스트를 다시 실행한다. 원본에 없는 검증은 PASS로 추정하지 않으며 UI 숨김만으로 차단을 끝내지 않는다. 별도 장기조사/중간승인 없이 기존 격리 브랜치에서 구현하고 내신·APP91·Muselry 운영 보존. [원본·차이·실행 결과](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212).
+
+## 2026-12-12 — 급식 자랑 출시 준비와 기존 알림센터 연동
+
+Owner는 [독립 자산 이식](#2026-12-12--muselry-커뮤니티-자산-독립-이식)의 bbb5d3d4/SQL113/Flutter65를 보존하고 실제 렌더·공통 LAB 여백/타이포·출시 필수 누락만 보완하도록 승인했다. 기존 알림센터에 댓글·과다하지 않은 묶음 좋아요·학교 opt-in을 연결하고 자기활동/차단 사용자 및 수신설정을 서버에서 적용한다. 무료·사용자확보/재방문 목적, 후속 커뮤니티 확장을 초기 출시 조건으로 추가하지 않는다. 운영 적용은 Owner 절차, APP91·내신 LAB·Muselry 보존. [검증·출시 잔여](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212).

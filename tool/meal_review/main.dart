@@ -1,4 +1,10 @@
 import 'dart:convert';
+
+import 'package:legendstudy_app/features/notices/notices.dart';
+import 'package:legendstudy_app/features/notifications/data/notification_repository.dart';
+import 'package:legendstudy_app/features/notifications/domain/notification_models.dart';
+import 'package:legendstudy_app/features/notifications/presentation/notifications_page.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -65,6 +71,53 @@ class LocalMealApi implements MealCommunityApi {
   })).bodyBytes;
 }
 
+class LocalInbox implements NotificationApi {
+  LocalInbox(this.api);
+  final LocalMealApi api;
+  Future<dynamic> request(
+    String action, [
+    Map<String, dynamic> data = const {},
+  ]) async => jsonDecode(
+    (await api.request('/notifications', {
+      'action': action,
+      'data': data,
+    })).body,
+  );
+  @override
+  Future<NotificationFeed> list({
+    int limit = 50,
+    int offset = 0,
+    bool unreadOnly = false,
+  }) async => NotificationFeed.fromJson(
+    Map<String, dynamic>.from(
+      await request('list', {
+        'limit': limit,
+        'offset': offset,
+        'unread': unreadOnly,
+      }) as Map,
+    ),
+  );
+  @override
+  Future<int> unreadCount() async => (await request('count') as num).toInt();
+  @override
+  Future<bool> markRead(String id) async =>
+      await request('read', {'id': id}) == true;
+  @override
+  Future<void> markAllRead() async {
+    await request('all');
+  }
+}
+
+class ReviewNotices implements NoticeApi {
+  @override
+  Future<NoticeFeed> list(int offset) async =>
+      NoticeFeed.fromJson({'items': <dynamic>[], 'unread': 0, 'total': 0});
+  @override
+  Future<Notice?> detail(String id) async => null;
+  @override
+  Future<bool> markRead(Notice notice) async => false;
+}
+
 class ReviewSchool extends SchoolSelection {
   @override
   Future<School?> build() async => const School(
@@ -102,6 +155,7 @@ class _ReviewAppState extends State<ReviewApp> {
                 '/mine': '내 게시글',
                 '/write': '사진 작성',
                 '/admin': '관리자 검수',
+                '/notifications': '알림센터',
               }.entries)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -144,10 +198,18 @@ class _ReviewAppState extends State<ReviewApp> {
         path: '/mine',
         builder: (_, _) => const MealFeedPage(initialScope: 'mine'),
       ),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsPage(),
+      ),
+      GoRoute(
+        path: '/meals/community/:postId',
+        builder: (_, s) => MealDetailPage(id: s.pathParameters['postId']!),
+      ),
       GoRoute(path: '/write', builder: (_, _) => const MealComposePage()),
       GoRoute(path: '/admin', builder: (_, _) => const MealAdminPage()),
       GoRoute(
-        path: '/feedback',
+        path: '/my/feedback',
         builder: (_, _) => Scaffold(
           appBar: AppBar(title: const Text('문의하기')),
           body: const Center(child: Text('검수판에서는 운영 문의를 전송하지 않습니다.')),
@@ -159,6 +221,10 @@ class _ReviewAppState extends State<ReviewApp> {
   Widget build(BuildContext context) => ProviderScope(
     key: ValueKey(user),
     overrides: [
+      notificationRepositoryProvider.overrideWithValue(
+        LocalInbox(LocalMealApi(user)),
+      ),
+      noticeApiProvider.overrideWithValue(ReviewNotices()),
       authStateProvider.overrideWith((ref) => Stream.value(AuthStatus(user))),
       currentProfileProvider.overrideWith(
         (ref) async => UserProfile(
@@ -175,6 +241,23 @@ class _ReviewAppState extends State<ReviewApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: router,
+      builder: (context, child) => Material(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: AppTokens.primarySoft,
+              padding: const EdgeInsets.all(4),
+              child: Text(
+                '검수용 합성 자료 · 실제 게시글 아님',
+                textAlign: TextAlign.center,
+                style: AppTokens.caption,
+              ),
+            ),
+            Expanded(child: child!),
+          ],
+        ),
+      ),
     ),
   );
 }

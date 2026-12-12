@@ -711,3 +711,7 @@ validation limits and post-review Owner verification/rollback are canonical in
 ## 2026-12-12 Meal blocking reuse
 
 [원본 계약·113 SQL 결과](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 미적용 candidate의 양방향 helper·역방향 index·block/쓰기 transaction lock·본인신고 금지·명시적 관리자 검토읽기 추가. 일반사회적 쓰기/비관리자 flag 우회 불가. 원본 Muselry DB/RLS 운영검증은 재사용 주장하지 않음; LegendStudy local fixture 실행. 공개 guest 정책 및 production 미적용 유지.
+
+### 2026-12-12 급식 알림·운영 제어 후보
+
+[검증/적용/복구](roadmap-monetization-and-in-app-learning.md#owner-운영-적용중지복구). 기존 미적용 meal candidate에 server enabled=false와 notifications_enabled=false 추가. canonical user_notifications allowlist3종·meal_post 확장, private notification_settings/events(RLS/직접grant없음·auth/UGC FK cascade), authenticated owner-only settingsRPC, 좁은 inbox 소비자2개에 노출 필터 추가. 기존 함수/제약 hash 불일치 시 설치중지. 생존 UGC/알림설정/동의·차단·감사 기록이 있으면 제거금지, disable은 보존형. SQL154 + rollout7 PASS(localhost synthetic), 운영 적용0. account/admin/profile/school 구조·학생학업이력·APP91 DB 변경0.

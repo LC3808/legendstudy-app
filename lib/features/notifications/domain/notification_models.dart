@@ -15,10 +15,13 @@ enum NotificationTarget {
   creditHistory,
   essayLab,
   badge,
+  mealPost,
   unknown;
 
   static NotificationTarget fromServer(String? raw) {
     switch (raw) {
+      case 'meal_post':
+        return NotificationTarget.mealPost;
       case 'badge':
         return NotificationTarget.badge;
       case 'inquiry':
@@ -45,6 +48,10 @@ enum NotificationTarget {
   /// server-provided target id.
   String? get route {
     switch (this) {
+      case NotificationTarget.mealPost:
+        return const bool.fromEnvironment('MEAL_COMMUNITY_ENABLED')
+            ? '/meals/community'
+            : null;
       case NotificationTarget.badge:
         return '/badges';
       case NotificationTarget.inquiry:
@@ -100,6 +107,19 @@ class UserNotification {
       // Trust the server read state; is_read OR a present read_at means read.
       isRead: json['is_read'] == true || readAt != null,
     );
+  }
+
+  String? get route {
+    if (target != NotificationTarget.mealPost) return target.route;
+    final id = targetId;
+    if (target.route == null ||
+        id == null ||
+        !RegExp(
+          r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+        ).hasMatch(id)) {
+      return null;
+    }
+    return '/meals/community/$id';
   }
 
   UserNotification copyWith({bool? isRead}) => UserNotification(

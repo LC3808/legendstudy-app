@@ -131,6 +131,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       if (mealCommunityEnabled) ...[
         GoRoute(
+          path: '/meals/community/:postId',
+          builder: (_, state) =>
+              MealDetailPage(id: state.pathParameters['postId']!),
+        ),
+        GoRoute(
           path: '/meals/community',
           builder: (_, _) => const MealFeedPage(),
         ),

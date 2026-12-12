@@ -24,6 +24,7 @@ def image(actor=A,ready=True):
  return i
 def post(actor=A,images=None,body='맛있어요'):
  return call('create',{'id':str(uuid.uuid4()),'images':images or [image(actor)],'body':body},actor)
+sql('update meal_private.policy set enabled=true',role='postgres')
 check(call('feed',actor=None)==[],'guest empty feed')
 check('SIGN_IN_REQUIRED' in call('accept',actor=None,ok=False),'guest cannot accept/write')
 check('permission denied' in sql('select * from public.meal_posts',ok=False),'direct table access denied')

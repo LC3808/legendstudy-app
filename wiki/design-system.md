@@ -384,3 +384,7 @@ Owner 통합 지시에 따라 일반 정보/목록은 `LsSurfaceLevel.flat`(투�
 ## 2026-12-08 C안 기반 네온 튜브 후보
 
 Owner C선택은직전B검수기본을대체. 공통tube표현으로심볼/숫자/링의색상주변광과백색core를분리,미획득기존표현유지. MY주변광0.3·dark1.0,단위문자glow없음. [104dp 비교·검증·최종시각승인대기](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수).
+
+### 2026-12-12 급식 자랑 공통 규격 적용
+
+[실제 개별15렌더](roadmap-monetization-and-in-app-learning.md#실제-flutter-검수-이미지). 내신 LAB에서 확정한 AppTokens/페이지20·섹션32/버튼12·제목24·작성자17·radius20, 은은한 groupBorder/shadowSm를 급식 화면에 적용했다. 신규 전역 테마나 Muselry 디자인 복제 없음. 관리자 raw reason을 한국어로 변경, 문의/기준/알림설정을 명확히 노출. 합성 fixture를 상단에 표시하고390dp/320dp·글자2배 검수. 사진 촬영/실기기/Owner 시각 승인과 별개.

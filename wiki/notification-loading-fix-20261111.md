@@ -946,3 +946,7 @@ Owner 승인할 범위: **기존job2 일시정지 + 검증된 tokenV2 DB OFF 설
 Postgres로그268건중23514=0. function_edge_logs의해당Worker v39관측59건모두HTTP200, function_logs30건level=log/오류level0. 01:07:41 KST DB실조회pending0,claim10/ACK10/acknowledged10,maxattempt1,exhausted0,gateON·기존job2매분/hash동일. 최초10건후중복처리0. 재배포/강제ACK0. 로그수집지연가능성과HTTP200만으로내부동작을보증할수없는한계는DB감사와함께대조했다.
 
 **24시간관측12/9 00:06:52 KST는미도래·NOT_TESTED**. 운영전환구현DONE/15분·1시간PASS,장기관측까지CLOSED로확대하지않음. 자동감시/예약실행을설치한것은아니다.
+
+### 2026-12-12 급식 알림센터 확장 후보
+
+[급식 출시 준비](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). 운영 user_notifications/consumer hash를 read-only 확인하고 기존 inbox/list/unread를 확장하는 미적용 후보를 작성했다. meal_comment/meal_like/meal_school + meal_post typed UUID 경로, private master/comments/likes/school 설정(학교 defaultOFF), 양방향 차단/본인활동/원본삭제/계정/설정 판정을 생성 및 list/unread 전 적용. 좋아요 하루대상1묶음, 재좋아요로 읽음 초기화 없음. 기존 타 알림·badge·tokenACK·알림sink/cron 변경0. 휴대폰 push 구현 아님. SQL41·Flutter 관련120/flagOFF4 PASS, 로컬 DB→공통 알림센터→상세→읽음 실제 확인. 운영 NOT_TESTED/DEPLOYMENT_PENDING. v39 삭제worker는 runtime11해시 재확인, 후보는 storage.ts만 교체·나머지10파일 byte 동일. 준비 및 복구 절차는 연결 문서 참조.

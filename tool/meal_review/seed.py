@@ -10,6 +10,9 @@ P=base+['-d','meal_review']
 fixture=(repo/'supabase/candidates/meal_community_20261212/fixture.sql').read_text().replace('create role anon;create role authenticated;create role service_role;','')
 subprocess.run(P,input=fixture,text=True,check=True,stdout=subprocess.DEVNULL)
 subprocess.run(P+['-f',str(repo/'supabase/candidates/meal_community_20261212/apply.sql')],check=True,stdout=subprocess.DEVNULL)
+for file in ['supabase/candidates/notification_consumer_recovery/20261130113342_personal_notification_consumer.sql', 'supabase/candidates/study_badges_v1/notification-extension.sql', 'supabase/candidates/meal_community_20261212/notifications.sql']:
+ subprocess.run(P+['-f',str(repo/file)],check=True,stdout=subprocess.DEVNULL)
+subprocess.run(P+['-c','update meal_private.policy set enabled=true, notifications_enabled=true'],check=True)
 A='00000000-0000-4000-8000-000000000001';B=A[:-1]+'2';ADMIN=A[:-1]+'3'
 def sql(q,actor=A,role='authenticated'):
  return subprocess.check_output(P+['-c',f"set test.uid='{actor}';set role {role};"+q],text=True).strip()

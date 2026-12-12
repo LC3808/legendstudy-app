@@ -1,5 +1,7 @@
 import '../../home/customization/home_editor.dart';
 import 'learning_info_row.dart';
+import '../../meal_community/meal_repository.dart';
+import '../../meal_community/meal_notification_settings.dart';
 import '../../study/study_providers.dart';
 
 import 'package:flutter/material.dart';
@@ -58,6 +60,23 @@ class SettingsPage extends ConsumerWidget {
                   title: '닉네임·사진 수정',
                   icon: Icons.person_outline,
                   onTap: () => context.push('/my/edit'),
+                ),
+              ],
+            ),
+          if (isAuthenticated && mealCommunityEnabled)
+            SettingsGroup(
+              framed: false,
+              title: '알림',
+              children: [
+                LsListRow(
+                  title: '급식 자랑 알림',
+                  icon: Icons.notifications_outlined,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MealNotificationSettingsPage(),
+                    ),
+                  ),
                 ),
               ],
             ),

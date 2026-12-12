@@ -38,7 +38,19 @@ class Handler(BaseHTTPRequestHandler):
    if self.path=='/image':
     path=rpc('image',data,actor)['path'];return self.send((ROOT/path).read_bytes(),mime='image/png')
    if self.path=='/prepare':return self.send({'ready':True})
-   if self.path=='/rpc':return self.send(rpc(data['action'],data.get('data',{}),actor))
+   if self.path=='/rpc':
+    if data['action']=='notification_settings':
+     values=data.get('data',{});payload='null' if not values else "'%s'::jsonb"%json.dumps(values).replace("'","''")
+     return self.send(json.loads(sql('select public.meal_notification_settings('+payload+')',actor)))
+    return self.send(rpc(data['action'],data.get('data',{}),actor))
+   if self.path=='/notifications':
+    action=data.get('action');args=data.get('data',{})
+    if action=='list':q='select public.user_notifications_list(%s,%s,%s)'%(int(args.get('limit',50)),int(args.get('offset',0)),'true' if args.get('unread') else 'false')
+    elif action=='count':q='select public.user_notifications_unread_count()'
+    elif action=='read':q="select public.user_notification_mark_read('%s')"%str(uuid.UUID(args['id']))
+    elif action=='all':q='select public.user_notifications_mark_all_read()'
+    else:raise ValueError('NOT_FOUND')
+    value=sql(q,actor);return self.send(True if value=='t' else False if value=='f' else json.loads(value))
    self.send({'error':'NOT_FOUND'},404)
   except Exception as e:self.send({'error':str(e)},400)
 ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
