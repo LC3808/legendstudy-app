@@ -108,7 +108,7 @@ Future<void> mount(
   double width = 390,
   Set<int> years = const {},
   DateTime? clock,
-  MemoryCalendarStore? store,
+  CalendarPreferenceStore? store,
   String reviewLabel = '공식 공개 일정 · 계정 연결은 검수용',
 }) async {
   t.view.physicalSize = Size(width, 844);

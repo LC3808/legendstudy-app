@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests": 1,
+  "production_writes": 0,
+  "scope": "delta-only isolated PG17; synthetic accounts; deployed-equivalent Home and admission RPCs",
+  "sha256": {
+    "calendar-sync-rollback.sql": "913f731082716d2759fc5bc9de825fc41ec8331fed60fd4423713713cbcb69f5",
+    "calendar-sync-install.sql": "6c15a8c62ad2b5cef2dabc7fcce347f4ef2f592c7a96e73c20abf9b435e17a55",
+    "calendar-sync-preflight.sql": "a80ee41b5d19a435c956327016327a6fad7b98a41c5cb8090033e386ff267fd2"
+  }
+}
