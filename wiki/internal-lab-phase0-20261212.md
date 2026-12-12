@@ -418,3 +418,5 @@ Android **BUILT**, 검수 APK `build/internal-lab-review/internal-lab-transcript
 APP90 AAB/IPA SHA256는 기존37a42be7…/85041469…와 동일, 기존890a clean 확인. SQL/운영DB는 이번 변경 대상이 아니며 앞선 격리 성적37/기출25 결과를 이번에 재실행했다고 표시하지 않는다. 상세 실행 증거는 전용 개발 브랜치 `data/internal_lab_phase1/transcript-verification.json`에 보존한다.
 
 iOS **BUILT (Simulator DEBUG)**, 최종 소스 `Runner.app` compile PASS. 실기기 설치/서명IPA/Store UPLOADED·SUBMITTED·APPROVED·RELEASED는 이번에 수행하지 않았다. 기존 flutter_tts SwiftPM 미지원 향후경고는 유지한다. Android/iOS 모두 앱 실제기기 TESTED나 RELEASED로 올리지 않는다.
+
+공식 게시: main `947e9f39`에 Wiki7파일만 선택 push 후 공식 main checkout에서 `python3 tool/check_wiki_handoff.py --official` 전체 PASS(11,994 bytes/4,397 links). 제품 e4e9c417은 main 미병합, 개발 브랜치135e5499 push 확인. 이 게시 증거 추가도 문서만 변경한다.
