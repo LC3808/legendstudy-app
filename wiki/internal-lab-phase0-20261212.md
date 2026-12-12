@@ -686,3 +686,10 @@ Flutter Material 위계 때문에 성취도 분포 펼치기 assertion이 발생
 Backend 계약·SQL·Rule Engine·학습 집계 원본 로직·repository·기존 인증/탈퇴 정책 변경0. 실제 학생 반입·유료AI·운영 Migration·콘텐츠 공개·결제 활성화·Store 업로드0. APP91과 이전 M1–2/A/B/C 산출물은 보존했다. 합성 검수 엔트리와 테스트 fixture는 일반 제품의 데이터 기본값이 아니다.
 
 기능 잔여는 [기존 A/B/C 미완료 범위](#미완료-범위와-다음-개발)를 유지한다: Hosted 인증/계정삭제/부하, 완전한 대학별 총점·9등급 바인딩 확대, 목표성적 영구 저장, WEB 스캔 OCR, 실제 학교 콘텐츠 확보·공개, 비교 정책/유료 기능. 이번에 새 제품 기능으로 가장하지 않았다. UI 자동 검수와 별개로 Owner 최종 시각 확인·물리 기기/파일 picker·실촬영은 미완료이며, 이를 완료 또는 출시로 간주하지 않는다. 다음은 이 검수판의 실제 화면 확인과 승인된 Hosted/규칙 증분 개발이다.
+
+
+## Banner emphasis — 2026-12-12
+
+Owner 요청에 따라 홈 내신 요약/대학 환산점수 두 배너에 진한 테두리와 부드러운 그림자를 추가했다. 제품 `9b6f889f`, 기존 토큰 `cardBorder`1.4dp·`shadowMd` 재사용. 계산·Backend·배치 변경0. 기존 렌더12PASS(360/390dp·200%), 변경 파일 Analyze PASS. WEB 검수판을 갱신하며 이전 APK는 UI 품질 개선본 그대로다. 운영 배포0.
+
+[홈](assets/internal-lab-ui-quality/banner-emphasis/integrated-home-390.png) · [대학 분석](assets/internal-lab-ui-quality/banner-emphasis/admissions-analysis-390.png) · [홈200%](assets/internal-lab-ui-quality/banner-emphasis/integrated-home-200.png) · [대학200%](assets/internal-lab-ui-quality/banner-emphasis/admissions-analysis-200.png). 기존 전후 PNG·해시 기록은 그대로 보존한다.

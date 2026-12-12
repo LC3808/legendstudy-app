@@ -6475,3 +6475,8 @@ NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·R
 ## 2026-12-12 — 내신 통합 M1–2·실제 Android OCR 검수
 
 [통합 구현·실측](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex 단독 책임 전환, Claude c211e9a0 UI패턴/출시APP91 제품코드 선택통합. atomic8RPC·typed서버draft·촬영/PDF표 preview·다중행입력·기존study연결 구현. SQL215/HTTP10/FlutterSQL3/전체Flutter2999PASS·11SKIP 및 최종UI23PASS, Analyze/OpenAPI PASS. Android실제OCR 합성27칸중25칸 인식·누락2칸 저장차단 및 수정후1.90 확인; 일반정확도인증아님. NativeQA/WEB검수판 BUILT·운영/유료AI/학생자료/결제변경0. M3–7와Hosted/물리촬영/iOS/WEB사진Worker 남음, 별도인수문서0.
+
+
+## 2026-12-12 — 내신 홈·대학 배너 경계 보강
+
+Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적용. 렌더12/AnalyzePASS·WEB갱신, Backend/APP91/운영변경0. [개별 화면](internal-lab-phase0-20261212.md#banner-emphasis--2026-12-12).
