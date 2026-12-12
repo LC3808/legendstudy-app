@@ -6400,3 +6400,4 @@ Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재�
 - 코드 및 운영 information_schema/subjects SELECT 확인: 내신 준비화면, 과목v1 23개/curriculum NULL, 대학학과는 text 참조, 실제 수능 snapshot·Credit 재사용점 확인. APP90 전달 AAB/IPA hash 기존기록 일치.
 - 셀티 초기 검색 후 Owner 결정으로 조사/복구만 HOLD; 개발 선행조건 해제, AWS 실행0. 기존 오답 Claude 후속은 독립 유지.
 - Wiki만 변경, 제품/DB쓰기/배포/결제/AI실행0. 신규 서비스 E2E/실원가 NOT_TESTED. 다음 Owner 범위 검토→공식자료·격리 Pilot.
+- 공식 게시: `8ad9b30e` 문서9파일 origin/main push 후 공식 main checker `--official` 전체 PASS(11,983 bytes/4,380 links). 제품 코드 병합0.

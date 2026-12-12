@@ -293,3 +293,7 @@ WEB은 표 다중 입력·원본/추출 병렬 검수에 적합한 표현, APP�
 검증 범위: 원격 main fresh PASS; 출시/후보 ancestry 확인; APP90 산출물 hash PASS; 코드·운영 schema/subjects 집계 확인 PASS(메타데이터 한정); 공식 가격·교육부 근거 확인; 논리 모델·A–O·13화면 매핑 검토. 신규 OCR/생성/입시 계산/권한/결제 E2E 및 성능·실원가 NOT_TESTED. 셀티 HOLD. 관련 문서의 과거 설계 상태를 현재 runtime로 오인하지 않도록 현재 관측을 명시했다.
 
 다음: Owner Phase 0 범위 검토 → 선정된 성적/교육과정·학교기출 Pilot fixture와 공식 대학 자료 확보 → 세부 SQL/RLS/API/삭제 계약·UI 검토 → 격리 구현/테스트. 운영 Migration은 그때 exact SQL·검증/rollback을 제공하고 Owner 실행·결과 검증 원칙을 따른다. 이번에는 설치 가능한 Migration 파일을 만들지 않는다.
+
+### 공식 게시 및 검사 증거
+
+전용 브랜치 최초 문서 commit `8ad9b30e`를 origin/main에 문서9파일만 fast-forward/push했다. 공식 main checkout에서 push 후 `python3 tool/check_wiki_handoff.py --official` 실행: Task Routing10·WIKI_STRUCTURE·RELEASE_CONSISTENCY·GIT_BASELINE·OFFICIAL_WIKI·HANDOFF_READINESS 모두 PASS. current-status 11,983 bytes, 내부 링크4,380개. `git diff --check` PASS, A–O 제목15개 확인. 검사기는 문서/Git 일치만 보증하며 신규 기능 E2E를 대체하지 않는다. 이 증거 추가도 Wiki만 변경한다.
