@@ -1,0 +1,820 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../core/supabase/supabase_providers.dart';
+import 'device_transcript_ocr.dart';
+import 'transcript_table.dart';
+
+/// Private, ephemeral review session. No repository or network write exists here.
+class TranscriptCapturePage extends ConsumerStatefulWidget {
+  const TranscriptCapturePage({
+    super.key,
+    required this.owner,
+    required this.onApply,
+    this.enforceAuth = true,
+    this.initialPages = const [],
+    this.reader,
+  });
+  final String owner;
+  final bool enforceAuth;
+  final List<Uint8List> initialPages;
+  final DeviceTranscriptGeometryReader? reader;
+  final Future<bool> Function(BuildContext, Map<String, dynamic>) onApply;
+  @override
+  ConsumerState<TranscriptCapturePage> createState() =>
+      _TranscriptCaptureState();
+}
+
+class _TranscriptCaptureState extends ConsumerState<TranscriptCapturePage> {
+  late List<Uint8List> pages;
+  List<TranscriptGeometryPage> recognized = [];
+  ParsedTranscriptTable? table;
+  List<TranscriptTableRow> rows = [];
+  final reviewed = <int>{}, saved = <int>{};
+  bool busy = false,
+      sameTerm = false,
+      basisConfirmed = false,
+      differencesReviewed = false;
+  String scheme = 'rank5';
+  String? error, sourceHash;
+  int generation = 0;
+  bool sessionExpired = false;
+  void evictImages(Iterable<Uint8List> images) {
+    for (final p in images) {
+      unawaited(MemoryImage(p).evict());
+      unawaited(ResizeImage(MemoryImage(p), width: 500).evict());
+    }
+  }
+
+  bool get active =>
+      mounted &&
+      !sessionExpired &&
+      (!widget.enforceAuth ||
+          ref.read(authStateProvider).value?.userId == widget.owner);
+  @override
+  void initState() {
+    super.initState();
+    pages = List.of(widget.initialPages);
+  }
+
+  @override
+  void dispose() {
+    generation++;
+    evictImages(pages);
+    pages.clear();
+    recognized = [];
+    rows = [];
+    super.dispose();
+  }
+
+  void invalidate() {
+    generation++;
+    table = null;
+    rows = [];
+    recognized = [];
+    reviewed.clear();
+    saved.clear();
+    sourceHash = null;
+    basisConfirmed = false;
+    differencesReviewed = false;
+    sameTerm = false;
+  }
+
+  Future<void> add({ImageSource? source, bool pdf = false}) async {
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      final incoming = <Uint8List>[];
+      if (pdf) {
+        final f = await openFile(
+          acceptedTypeGroups: const [
+            XTypeGroup(
+              label: 'PDF',
+              extensions: ['pdf'],
+              uniformTypeIdentifiers: ['com.adobe.pdf'],
+            ),
+          ],
+        );
+        if (f == null || !active) return;
+        if (await f.length() > DeviceTranscriptGeometryReader.maxPageBytes) {
+          throw const FormatException('FILE_LIMIT');
+        }
+        incoming.addAll(await renderTranscriptPdf(await f.readAsBytes()));
+      } else {
+        final picker = ImagePicker();
+        final files = source == ImageSource.camera
+            ? [
+                if (await picker.pickImage(
+                      source: ImageSource.camera,
+                      maxWidth: 4000,
+                      maxHeight: 4000,
+                    )
+                    case final f?)
+                  f,
+              ]
+            : await picker.pickMultiImage(maxWidth: 4000, maxHeight: 4000);
+        if (files.length + pages.length >
+            DeviceTranscriptGeometryReader.maxPages) {
+          throw const FormatException('PAGE_LIMIT');
+        }
+        for (final f in files) {
+          if (!active) return;
+          if (await f.length() > DeviceTranscriptGeometryReader.maxPageBytes) {
+            throw const FormatException('FILE_LIMIT');
+          }
+          incoming.add(
+            (await normalizeTranscriptImage(await f.readAsBytes())).bytes,
+          );
+        }
+      }
+      if (!active || incoming.isEmpty) return;
+      if (incoming.length + pages.length >
+              DeviceTranscriptGeometryReader.maxPages ||
+          [...pages, ...incoming].fold<int>(0, (n, p) => n + p.length) >
+              DeviceTranscriptGeometryReader.maxTotalBytes) {
+        throw const FormatException('BATCH_LIMIT');
+      }
+      setState(() {
+        invalidate();
+        pages.addAll(incoming);
+      });
+    } catch (_) {
+      if (active) {
+        setState(
+          () => error = '파일을 열지 못했어요. 사진·PDF당 20MB, 전체 80MB·20페이지까지 등록할 수 있어요. 암호 PDF는 지원하지 않아요.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> rotate(int index) async {
+    setState(() => busy = true);
+    try {
+      final image = await normalizeTranscriptImage(
+        pages[index],
+        quarterTurns: 1,
+      );
+      if (!active) return;
+      setState(() {
+        invalidate();
+        evictImages([pages[index]]);
+        pages[index] = image.bytes;
+      });
+    } catch (_) {
+      if (active) setState(() => error = '사진을 회전하지 못했어요.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> recognize() async {
+    setState(() {
+      invalidate();
+      busy = true;
+      error = null;
+    });
+    final ticket = generation;
+    try {
+      final result = await (widget.reader ?? DeviceTranscriptGeometryReader())
+          .readPages(List.of(pages));
+      if (!active || ticket != generation) return;
+      final parsed = const TranscriptTableParser().parse(
+        result.expand((p) => p.cells).toList(),
+        scheme: scheme,
+      );
+      setState(() {
+        recognized = result;
+        pages = result.map((p) => p.uprightBytes).toList();
+        sourceHash = sha256
+            .convert(pages.expand((p) => sha256.convert(p).bytes).toList())
+            .toString();
+        table = parsed;
+        rows = List.of(parsed.rows);
+        if (rows.isEmpty) error = '표의 과목 행을 찾지 못했어요. 머리글과 전체 표가 선명하게 보이도록 촬영해 주세요. 직접 입력도 사용할 수 있어요.';
+      });
+    } catch (_) {
+      if (active && ticket == generation) {
+        setState(
+          () => error = '표를 인식하지 못했어요. 사진 순서·방향과 글자 선명도를 확인한 뒤 다시 시도해 주세요.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> review(int index) async {
+    final ticket = generation;
+    final row = await Navigator.of(context).push<TranscriptTableRow>(
+      MaterialPageRoute(
+        builder: (_) => TranscriptRowReviewPage(
+          owner: widget.owner,
+          enforceAuth: widget.enforceAuth,
+          row: rows[index],
+          pages: pages,
+          pageRatios: recognized.map((p) => p.width / p.height).toList(),
+        ),
+      ),
+    );
+    if (!active || ticket != generation || row == null) return;
+    setState(() {
+      rows[index] = row;
+      reviewed.add(index);
+      differencesReviewed = false;
+    });
+  }
+
+  List<ReportedTranscriptMean> get means => (table?.reportedMeans ?? [])
+      .map(
+        (m) => ReportedTranscriptMean(
+          label: m.label,
+          scheme: m.scheme,
+          subjectGroups: m.subjectGroups,
+          average: m.average,
+          source: m.source,
+          method: basisConfirmed ? 'weighted_rank_v1' : m.method,
+          scope: basisConfirmed
+              ? (m.subjectGroups.isEmpty && RegExp('전체|전과목').hasMatch(m.label)
+                    ? 'all_selected_rows'
+                    : 'selected_rows')
+              : m.scope,
+        ),
+      )
+      .toList();
+
+  Future<void> apply(int i) async {
+    if (!active ||
+        busy ||
+        !sameTerm ||
+        !reviewed.contains(i) ||
+        saved.contains(i)) {
+      return;
+    }
+    setState(() => busy = true);
+    try {
+      final values = rows[i].toGradeValues(confirmed: true);
+      if (await widget.onApply(context, values) && active) {
+        setState(() => saved.add(i));
+      }
+    } catch (_) {
+      if (active) setState(() => error = '확인하지 못한 항목이 있어요. 원본과 다시 대조해 주세요.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.enforceAuth) {
+      final auth = ref.watch(authStateProvider);
+      ref.listen(authStateProvider, (_, next) {
+        if (!next.isLoading && next.value?.userId != widget.owner) {
+          sessionExpired = true;
+          generation++;
+          evictImages(pages);
+          pages.clear();
+          recognized = [];
+          rows = [];
+          table = null;
+          sourceHash = null;
+          reviewed.clear();
+          saved.clear();
+        }
+      });
+      if (sessionExpired ||
+          auth.isLoading ||
+          auth.value?.userId != widget.owner) {
+        return const Scaffold(
+          body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')),
+        );
+      }
+    }
+    final comparisons = compareTranscriptMeans(rows, means, scheme: scheme);
+    final calculatedMeans =
+        <String, Set<String>?>{
+          '전체': null,
+          '국영수': {'국어', '영어', '수학'},
+          '국영수사': {'국어', '영어', '수학', '사회'},
+          '국영수과': {'국어', '영어', '수학', '과학'},
+        }.map(
+          (label, groups) => MapEntry(
+            label,
+            calculateTranscriptMean(
+              rows,
+              scheme: scheme,
+              subjectGroups: groups,
+            ),
+          ),
+        );
+    final meanNeedsReview = comparisons.any((c) => c.status != 'match');
+    return Scaffold(
+      appBar: AppBar(title: const Text('성적표 사진 · PDF 입력')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text(
+            '같은 학생·같은 학기의 표를 순서대로 등록하세요. 사진은 기기에서 인식하며, 확인 전에는 성적을 저장하지 않아요. 이 화면을 닫으면 입력 초안이 사라져요. 선택한 원본과 카메라 앱의 임시 파일은 기기 정책을 따라요.',
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: busy ? null : () => add(source: ImageSource.camera),
+                icon: const Icon(Icons.camera_alt_outlined),
+                label: const Text('촬영'),
+              ),
+              OutlinedButton.icon(
+                onPressed: busy ? null : () => add(source: ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('사진 선택'),
+              ),
+              OutlinedButton.icon(
+                onPressed: busy ? null : () => add(pdf: true),
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: const Text('PDF 선택'),
+              ),
+            ],
+          ),
+          for (var i = 0; i < pages.length; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${i + 1}페이지'),
+                  Image.memory(
+                    pages[i],
+                    height: 150,
+                    fit: BoxFit.contain,
+                    cacheWidth: 500,
+                  ),
+                  Wrap(
+                    children: [
+                      IconButton(
+                        tooltip: '앞으로 이동',
+                        onPressed: busy || i == 0
+                            ? null
+                            : () => setState(() {
+                                invalidate();
+                                final p = pages.removeAt(i);
+                                pages.insert(i - 1, p);
+                              }),
+                        icon: const Icon(Icons.arrow_upward),
+                      ),
+                      IconButton(
+                        tooltip: '뒤로 이동',
+                        onPressed: busy || i == pages.length - 1
+                            ? null
+                            : () => setState(() {
+                                invalidate();
+                                final p = pages.removeAt(i);
+                                pages.insert(i + 1, p);
+                              }),
+                        icon: const Icon(Icons.arrow_downward),
+                      ),
+                      IconButton(
+                        tooltip: '90도 회전',
+                        onPressed: busy ? null : () => rotate(i),
+                        icon: const Icon(Icons.rotate_right),
+                      ),
+                      IconButton(
+                        tooltip: '페이지 삭제',
+                        onPressed: busy
+                            ? null
+                            : () => setState(() {
+                                invalidate();
+                                evictImages([pages[i]]);
+                                pages.removeAt(i);
+                              }),
+                        icon: const Icon(Icons.delete_outline),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          DropdownButtonFormField<String>(
+            initialValue: scheme,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: '성적표 기본 평가체계'),
+            items: const [
+              DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
+              DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
+              DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
+            ],
+            onChanged: busy
+                ? null
+                : (v) => setState(() {
+                    invalidate();
+                    scheme = v!;
+                  }),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: busy || pages.isEmpty ? null : recognize,
+            child: const Text('표 인식하기'),
+          ),
+          if (busy) const LinearProgressIndicator(),
+          if (error != null)
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          if (table != null) ...[
+            const Divider(height: 32),
+            Text(
+              '인식한 ${rows.length}개 행',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const Text(
+              '각 행을 열어 원본 영역과 모든 셀을 대조해 주세요. 빈 값은 0으로 바꾸지 않으며, 미이수 행은 저장에서 제외해요.',
+            ),
+            if (table!.issues.isNotEmpty)
+              Text(
+                '표 확인 필요: ${table!.issues.join(', ')}\n인식되지 않은 행이 없는지 원본의 전체 과목 수와 대조하세요.',
+              ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: sameTerm,
+              onChanged: busy ? null : (v) => setState(() => sameTerm = v!),
+              title: const Text('모든 페이지가 같은 학생·학기이며, 빠지거나 중복된 행이 없는지 확인했어요.'),
+            ),
+            for (var i = 0; i < rows.length; i++) ...[
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  '${i + 1}. ${rows[i].fields['subject_name']?.value ?? '과목명 확인 필요'}',
+                ),
+                subtitle: Text(
+                  rows[i].notTaken
+                      ? '미이수 · 저장 제외'
+                      : saved.contains(i)
+                      ? '성적 저장 완료'
+                      : reviewed.contains(i)
+                      ? '원본 대조 완료'
+                      : '원본 대조 필요',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: busy || saved.contains(i) ? null : () => review(i),
+              ),
+              if (reviewed.contains(i) &&
+                  !rows[i].notTaken &&
+                  !saved.contains(i))
+                OutlinedButton(
+                  onPressed:
+                      busy ||
+                          !sameTerm ||
+                          (meanNeedsReview && !differencesReviewed)
+                      ? null
+                      : () => apply(i),
+                  child: const Text('확인한 과목 입력 · 학기 선택'),
+                ),
+            ],
+            const Divider(height: 32),
+            Text(
+              '교과 조합 가중평균 검산',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const Text(
+              '등급 × 학점(또는 이수단위)의 합 ÷ 가중치 합. 소수 둘째 자리 반올림. 누락·미이수·성취도 전용은 별도로 표시하며, 대학별 환산값이 아니에요.',
+            ),
+            for (final e in calculatedMeans.entries)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  '${e.key}: ${e.value.average ?? '계산 불가'} · 대상 ${e.value.eligibleCount} · 누락 ${e.value.missingCount}',
+                ),
+              ),
+            if (means.isEmpty)
+              const Text('원본에서 비교할 평균을 찾지 못했어요. 계산 결과만으로 인식 정확성을 보증하지 않아요.'),
+            if (means.isNotEmpty)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: basisConfirmed,
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        basisConfirmed = v!;
+                        differencesReviewed = false;
+                      }),
+                title: const Text(
+                  '원본의 평균이 현재 표 전체 행에 대한 학점·이수단위 가중평균인지 확인했어요.',
+                ),
+              ),
+            for (final c in comparisons)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  '${c.reported.label}: 원본 ${c.reported.average} / 재계산 ${c.recalculated ?? '계산 불가'}\n대상 ${c.eligibleCount} · 누락 ${c.missingCount} · ${_comparisonLabel(c.status)}',
+                ),
+              ),
+            if (meanNeedsReview)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: differencesReviewed,
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() => differencesReviewed = v!),
+                title: const Text(
+                  '평균 불일치·계산 근거 미확인 항목을 원본과 검토했어요. 평균을 근거로 과목 값을 임의 수정하지 않아요.',
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+String _comparisonLabel(String status) => switch (status) {
+  'match' => '일치',
+  'different' => '불일치 · 원본 확인 필요',
+  'unresolved_basis' => '평균 산출 기준 확인 필요',
+  _ => '누락 또는 평가체계 확인 필요',
+};
+
+class TranscriptRowReviewPage extends ConsumerStatefulWidget {
+  const TranscriptRowReviewPage({
+    super.key,
+    required this.owner,
+    required this.enforceAuth,
+    required this.row,
+    required this.pages,
+    this.pageRatios = const [],
+  });
+  final String owner;
+  final bool enforceAuth;
+  final TranscriptTableRow row;
+  final List<Uint8List> pages;
+  final List<double> pageRatios;
+  @override
+  ConsumerState<TranscriptRowReviewPage> createState() =>
+      _TranscriptRowReviewState();
+}
+
+class _TranscriptRowReviewState extends ConsumerState<TranscriptRowReviewPage> {
+  static const labels = <String, String>{
+    'subject_name': '과목명',
+    'subject_group': '교과',
+    'credits': '학점',
+    'units': '이수단위',
+    'raw_score': '원점수',
+    'rank_grade': '석차등급',
+    'achievement': '성취도',
+    'mean': '과목 평균',
+    'stddev': '표준편차',
+    'enrollment_count': '수강자 수',
+  };
+  final fields = <String, TextEditingController>{};
+  bool confirmed = false, notTaken = false;
+  bool _sessionInvalidated = false;
+  final _sourceImages = <MemoryImage>{};
+
+  void _evictSources() {
+    for (final provider in _sourceImages) {
+      provider.evict();
+    }
+    _sourceImages.clear();
+  }
+
+  void _invalidateSession() {
+    if (_sessionInvalidated) return;
+    _sessionInvalidated = true;
+    confirmed = false;
+    for (final field in fields.values) {
+      field.clear();
+    }
+    _evictSources();
+  }
+
+  bool get _sourceAvailable =>
+      widget.row.source.isNotEmpty &&
+      widget.row.source.every(
+        (cell) =>
+            cell.region.page >= 0 &&
+            cell.region.page < widget.pages.length &&
+            widget.pages[cell.region.page].isNotEmpty,
+      );
+
+  Widget _privateImage(Uint8List bytes) {
+    final provider = MemoryImage(bytes);
+    _sourceImages.add(provider);
+    return Image(image: provider, fit: BoxFit.fill);
+  }
+
+  late String rowScheme;
+  final excludedColumns = <String>{};
+  String? error;
+  @override
+  void initState() {
+    super.initState();
+    notTaken = widget.row.notTaken;
+    rowScheme = widget.row.scheme;
+    for (final k in labels.keys) {
+      fields[k] = TextEditingController(text: widget.row.fields[k]?.raw ?? '');
+    }
+  }
+
+  @override
+  void dispose() {
+    _evictSources();
+    for (final c in fields.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void complete() {
+    if (!confirmed ||
+        _sessionInvalidated ||
+        !_sourceAvailable ||
+        (widget.enforceAuth &&
+            ref.read(authStateProvider).value?.userId != widget.owner)) {
+      return;
+    }
+    final row = widget.row
+        .withScheme(rowScheme)
+        .withEdits(
+          {for (final e in fields.entries) e.key: e.value.text},
+          notTaken: notTaken,
+          sourceConfirmed: true,
+          excludedColumns: excludedColumns,
+        );
+    if (row.unresolved.isNotEmpty && !notTaken) {
+      setState(() => error = '값을 다시 확인해 주세요: ${row.unresolved.join(', ')}');
+      return;
+    }
+    Navigator.pop(context, row);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.enforceAuth) {
+      final auth = ref.watch(authStateProvider);
+      ref.listen(authStateProvider, (_, next) {
+        if (!next.isLoading && next.value?.userId != widget.owner) {
+          _invalidateSession();
+        }
+      });
+      if (!auth.isLoading && auth.value?.userId != widget.owner) {
+        _invalidateSession();
+      }
+      if (_sessionInvalidated ||
+          auth.isLoading ||
+          auth.value?.userId != widget.owner) {
+        return const Scaffold(
+          body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')),
+        );
+      }
+    }
+    if (!_sourceAvailable) {
+      return const Scaffold(
+        body: Center(child: Text('원본 페이지를 다시 불러온 뒤 대조해 주세요.')),
+      );
+    }
+    final source = widget.row.source;
+    return Scaffold(
+      appBar: AppBar(title: const Text('원본과 셀 대조')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          for (final page in source.map((c) => c.region.page).toSet()) ...[
+            Text('원본 ${page + 1}페이지 · 색 표시 영역'),
+            AspectRatio(
+              aspectRatio: widget.pageRatios.length > page
+                  ? widget.pageRatios[page]
+                  : .8,
+              child: InteractiveViewer(
+                maxScale: 6,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _privateImage(widget.pages[page]),
+                    CustomPaint(
+                      painter: _SourcePainter(
+                        source.where((c) => c.region.page == page).toList(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const Text('확대하여 빈 셀과 숫자까지 확인하세요. 단위·학점 중 원본에 있는 항목만 입력하세요.'),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            value: notTaken,
+            title: const Text('미이수 과목 · 성적 저장 제외'),
+            onChanged: (v) => setState(() {
+              notTaken = v!;
+              confirmed = false;
+            }),
+          ),
+          DropdownButtonFormField<String>(
+            initialValue: rowScheme,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: '이 과목 평가체계'),
+            items: const [
+              DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
+              DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
+              DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
+            ],
+            onChanged: (v) => setState(() {
+              rowScheme = v!;
+              confirmed = false;
+            }),
+          ),
+          const SizedBox(height: 12),
+          for (final e in labels.entries)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: TextField(
+                key: ValueKey('transcript-${e.key}'),
+                controller: fields[e.key],
+                onChanged: (_) => setState(() => confirmed = false),
+                decoration: InputDecoration(
+                  labelText: e.value,
+                  helperText: '원본이 비어 있으면 비워 두세요',
+                ),
+              ),
+            ),
+          for (final e in widget.row.fields.entries.where(
+            (e) => e.key.startsWith('unmapped:'),
+          ))
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: excludedColumns.contains(e.key),
+              title: Text('추가 열: ${e.value.raw}'),
+              subtitle: const Text(
+                '원본을 확인해 필요한 값은 위 항목으로 옮겼거나 성적과 무관한 열임을 확인했어요.',
+              ),
+              onChanged: (v) => setState(() {
+                if (v!) {
+                  excludedColumns.add(e.key);
+                } else {
+                  excludedColumns.remove(e.key);
+                }
+                confirmed = false;
+              }),
+            ),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            value: confirmed,
+            title: const Text('원본과 모든 셀을 대조했고 누락·오인식을 수정했어요.'),
+            onChanged: (v) => setState(() => confirmed = v!),
+          ),
+          if (error != null)
+            Text(
+              error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          FilledButton(
+            onPressed: confirmed ? complete : null,
+            child: const Text('대조 완료'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SourcePainter extends CustomPainter {
+  _SourcePainter(this.cells);
+  final List<TranscriptCell> cells;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = const Color(0xFF1463D6)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    for (final c in cells) {
+      final r = c.region;
+      canvas.drawRect(
+        Rect.fromLTRB(
+          r.left * size.width,
+          r.top * size.height,
+          r.right * size.width,
+          r.bottom * size.height,
+        ),
+        p,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SourcePainter oldDelegate) => oldDelegate.cells != cells;
+}

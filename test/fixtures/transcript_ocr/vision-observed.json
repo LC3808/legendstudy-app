@@ -1,0 +1,398 @@
+{
+  "actual_ocr" : true,
+  "cells" : [
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.015988371732623081,
+      "right" : 0.047500000360400182,
+      "text" : "합성",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.050625000000000003,
+      "right" : 0.10375,
+      "text" : "성적표",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.106875,
+      "right" : 0.12562499999999999,
+      "text" : "-",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.12875,
+      "right" : 0.16625000000000001,
+      "text" : "실제",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.169375,
+      "right" : 0.206875,
+      "text" : "학생",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.20999999999999999,
+      "right" : 0.24437500000000001,
+      "text" : "자료",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.099999999999999978,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.24749999954924476,
+      "right" : 0.29215115978941808,
+      "text" : "아님",
+      "top" : 0.060000000000000053
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.017441861153353708,
+      "right" : 0.055232557774294866,
+      "text" : "교과",
+      "top" : 0.20199999999999996
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 0.30000001192092896,
+      "confidenceScope" : "line",
+      "left" : 0.12209302370502559,
+      "right" : 0.16133720819904415,
+      "text" : "과목",
+      "top" : 0.20199999999999996
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.22965116321933357,
+      "right" : 0.26598837196719738,
+      "text" : "학점",
+      "top" : 0.20199999999999996
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 0.30000001192092896,
+      "confidenceScope" : "line",
+      "left" : 0.33430232641199686,
+      "right" : 0.39098837015131571,
+      "text" : "원점수",
+      "top" : 0.20199999999999996
+    },
+    {
+      "bottom" : 0.37906976690335614,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.017441860577178055,
+      "right" : 0.053779069325041826,
+      "text" : "국어",
+      "top" : 0.34186046590848307
+    },
+    {
+      "bottom" : 0.37906976667683856,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.12354651242457926,
+      "right" : 0.16133720904552043,
+      "text" : "국어",
+      "top" : 0.34186046568196549
+    },
+    {
+      "bottom" : 0.37441860465116283,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.22965116299418603,
+      "right" : 0.24273255808139535,
+      "text" : "3",
+      "top" : 0.34651162846511618
+    },
+    {
+      "bottom" : 0.37906976704228701,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.33430232568863899,
+      "right" : 0.36191860481385263,
+      "text" : "85",
+      "top" : 0.34186046604741405
+    },
+    {
+      "bottom" : 0.51900000000000002,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.017441861180808482,
+      "right" : 0.055232557801749647,
+      "text" : "수학",
+      "top" : 0.48099999999999998
+    },
+    {
+      "bottom" : 0.51900000000000002,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.12209302370502559,
+      "right" : 0.16133720819904415,
+      "text" : "수학",
+      "top" : 0.48099999999999998
+    },
+    {
+      "bottom" : 0.51627906976744187,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.22965116297757476,
+      "right" : 0.24563953484219264,
+      "text" : "4",
+      "top" : 0.48372093069767441
+    },
+    {
+      "bottom" : 0.51900000000000002,
+      "confidence" : 0.30000001192092896,
+      "confidenceScope" : "line",
+      "left" : 0.33284883695144357,
+      "right" : 0.36046511607665721,
+      "text" : "91",
+      "top" : 0.48099999999999998
+    },
+    {
+      "bottom" : 0.65813953401164837,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.017441860766571993,
+      "right" : 0.053779069514435757,
+      "text" : "영어",
+      "top" : 0.6209302330167753
+    },
+    {
+      "bottom" : 0.65813953433464578,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.12354651172345182,
+      "right" : 0.1598837204713156,
+      "text" : "영어",
+      "top" : 0.62093023333977271
+    },
+    {
+      "bottom" : 0.65348837133720938,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.2296511628997093,
+      "right" : 0.24273255792151166,
+      "text" : "3",
+      "top" : 0.62325581395348839
+    },
+    {
+      "bottom" : 0.65600000000000003,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.33430232517335051,
+      "right" : 0.36046511642548673,
+      "text" : "78",
+      "top" : 0.623
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.44186046581479377,
+      "right" : 0.47965116243573491,
+      "text" : "평균",
+      "top" : 0.20199999999999996
+    },
+    {
+      "bottom" : 0.38604651211583341,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.4389534889829132,
+      "right" : 0.48546511522650448,
+      "text" : "70.2",
+      "top" : 0.3369999995120736
+    },
+    {
+      "bottom" : 0.52600000017140935,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.44040697789995592,
+      "right" : 0.48691860414354721,
+      "text" : "68.4",
+      "top" : 0.47674418657277662
+    },
+    {
+      "bottom" : 0.66300000000000003,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.44040697657908395,
+      "right" : 0.48401162707652046,
+      "text" : "65.7",
+      "top" : 0.61599999999999999
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 0.30000001192092896,
+      "confidenceScope" : "line",
+      "left" : 0.54583333922341026,
+      "right" : 0.61171874953224814,
+      "text" : "표준편차",
+      "top" : 0.19300000000000006
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 0.30000001192092896,
+      "confidenceScope" : "line",
+      "left" : 0.64109374972222222,
+      "right" : 0.71249999972222222,
+      "text" : "성취도",
+      "top" : 0.19300000000000006
+    },
+    {
+      "bottom" : 0.38400000000000001,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.54360464998153102,
+      "right" : 0.58866279073623073,
+      "text" : "10.5",
+      "top" : 0.33699999999999997
+    },
+    {
+      "bottom" : 0.37441860410852712,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.64825581412306188,
+      "right" : 0.67151162768895345,
+      "text" : "B",
+      "top" : 0.3418604651162791
+    },
+    {
+      "bottom" : 0.52325581377606067,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.54505813967292704,
+      "right" : 0.58575581442420888,
+      "text" : "15.2",
+      "top" : 0.47900000017742783
+    },
+    {
+      "bottom" : 0.51860465116279075,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.64825581426841083,
+      "right" : 0.67732558122577513,
+      "text" : "A",
+      "top" : 0.4813953494573644
+    },
+    {
+      "bottom" : 0.66300000000000003,
+      "confidence" : 0.30000001192092896,
+      "confidenceScope" : "line",
+      "left" : 0.54505814006862374,
+      "right" : 0.58139534881648747,
+      "text" : "11.1",
+      "top" : 0.61599999999999999
+    },
+    {
+      "bottom" : 0.65348837166666673,
+      "confidence" : 0.5,
+      "confidenceScope" : "line",
+      "left" : 0.6555232561531007,
+      "right" : 0.67587209302325579,
+      "text" : "C",
+      "top" : 0.62325581403100772
+    },
+    {
+      "bottom" : 0.23999999999999999,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.76162790885390974,
+      "right" : 0.83284883609237415,
+      "text" : "수강자수",
+      "top" : 0.20199999999999996
+    },
+    {
+      "bottom" : 0.37906976609490173,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.75726744197500606,
+      "right" : 0.7936046507228699,
+      "text" : "120",
+      "top" : 0.33953488450310487
+    },
+    {
+      "bottom" : 0.52100000000000002,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.75581395397890516,
+      "right" : 0.79360465059984631,
+      "text" : "120",
+      "top" : 0.47899999999999998
+    },
+    {
+      "bottom" : 0.65813953433464589,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.7558139533224284,
+      "right" : 0.79069767419721471,
+      "text" : "118",
+      "top" : 0.62093023333977282
+    },
+    {
+      "bottom" : 0.23970733874626493,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.86624539769198183,
+      "right" : 0.94044064677263972,
+      "text" : "석차등급",
+      "top" : 0.2021531261760745
+    },
+    {
+      "bottom" : 0.37441860465116283,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.86773255834302321,
+      "right" : 0.8808139534302325,
+      "text" : "2",
+      "top" : 0.34651162846511618
+    },
+    {
+      "bottom" : 0.51395348790697681,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.8662790700944768,
+      "right" : 0.87936046511627908,
+      "text" : "1",
+      "top" : 0.48372093052325571
+    },
+    {
+      "bottom" : 0.65348837153488371,
+      "confidence" : 1,
+      "confidenceScope" : "line",
+      "left" : 0.86773255819767448,
+      "right" : 0.88081395328488388,
+      "text" : "3",
+      "top" : 0.62558139534883717
+    }
+  ],
+  "coordinateSpace" : "upright-png-top-left",
+  "engine" : "macos-vision-token-boxes-v1",
+  "height" : 1000,
+  "limitation" : "Synthetic print only; real student handwriting\/photo, iOS and Android OCR not tested",
+  "synthetic" : true,
+  "width" : 1600
+}

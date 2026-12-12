@@ -6,6 +6,7 @@ import '../../core/supabase/supabase_providers.dart';
 import '../school/presentation/school_search_picker.dart';
 import '../school_exams/school_exams_page.dart';
 import 'internal_grades.dart';
+import 'transcript_capture_page.dart';
 
 const internalLabEnabled = bool.fromEnvironment('INTERNAL_LAB_ENABLED');
 
@@ -105,6 +106,33 @@ class _GradeHomeState extends State<GradeHome> {
         icon: const Icon(Icons.add),
         label: const Text('성적 입력'),
       ),
+      OutlinedButton.icon(
+        onPressed: busy
+            ? null
+            : () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => TranscriptCapturePage(
+                      owner: widget.repository.owner!,
+                      enforceAuth: widget.repository is SupabaseGradeRepository,
+                      onApply: (context, values) async =>
+                          await Navigator.of(context).push<bool>(
+                            MaterialPageRoute<bool>(
+                              builder: (_) => GradeEditor(
+                                repository: widget.repository,
+                                initialValues: values,
+                              ),
+                            ),
+                          ) ??
+                          false,
+                    ),
+                  ),
+                );
+                if (mounted) await refresh();
+              },
+        icon: const Icon(Icons.document_scanner_outlined),
+        label: const Text('성적표 사진 · PDF 입력'),
+      ),
       OutlinedButton(
         onPressed: busy
             ? null
@@ -159,9 +187,17 @@ class _GradeHomeState extends State<GradeHome> {
 }
 
 class GradeEditor extends ConsumerStatefulWidget {
-  const GradeEditor({super.key, required this.repository, this.course});
+  const GradeEditor({
+    super.key,
+    required this.repository,
+    this.course,
+    this.initialValues,
+  });
   final GradeRepository repository;
   final GradeCourse? course;
+
+  /// Only explicitly reviewed typed values; never raw OCR or image bytes.
+  final Map<String, dynamic>? initialValues;
   @override
   ConsumerState<GradeEditor> createState() => _GradeEditorState();
 }
@@ -200,21 +236,22 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
   void initState() {
     super.initState();
     final c = widget.course;
+    final initial = c?.values ?? widget.initialValues ?? <String, dynamic>{};
     id = c?.id ?? const Uuid().v4();
     for (final key in labels.keys) {
       fields[key] = TextEditingController(
         text:
             (key.startsWith('distribution_')
-                    ? ((c?.values['achievement_distribution'] as Map?)?[key
+                    ? ((initial['achievement_distribution'] as Map?)?[key
                               .substring(13)] ??
                           '')
-                    : (c?.context[key] ?? c?.values[key] ?? ''))
+                    : (c?.context[key] ?? initial[key] ?? ''))
                 .toString(),
       );
     }
-    scheme = c?.values['scheme'] as String? ?? 'rank5';
-    group = c?.values['subject_group'] as String? ?? '국어';
-    category = c?.values['category'] as String? ?? 'general';
+    scheme = initial['scheme'] as String? ?? 'rank5';
+    group = initial['subject_group'] as String? ?? '국어';
+    category = initial['category'] as String? ?? 'general';
     office = c?.context['school_office'] as String?;
     school = c?.context['school_code'] as String?;
   }
@@ -339,7 +376,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
           context,
         ).showSnackBar(const SnackBar(content: Text('저장했어요. 다음 과목을 입력해 주세요.')));
       } else {
-        Navigator.pop(context);
+        Navigator.pop(context, true);
       }
     } catch (_) {
       if (mounted) {
@@ -445,7 +482,15 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                   isExpanded: true,
                   decoration: const InputDecoration(labelText: '교과'),
                   items: [
-                    for (final g in ['국어', '영어', '수학', '사회', '과학', '기타'])
+                    for (final g in <String>{
+                      '국어',
+                      '영어',
+                      '수학',
+                      '사회',
+                      '과학',
+                      '기타',
+                      group,
+                    })
                       DropdownMenuItem(value: g, child: Text(g)),
                   ],
                   onChanged: busy ? null : (v) => setState(() => group = v!),
