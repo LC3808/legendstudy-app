@@ -6528,3 +6528,5 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 ## 2026-12-12 — 급식 소비자 UI/UX 보완
 
 사진 중심 피드·간결한 탭/정렬·아바타·확대·작성/댓글·빈 화면·스크롤 복귀 보완. 제품cb0d634a/후보03246144 push, [실제 Flutter20화면·검증](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212): 관련126/최종15/Analyze PASS. 합성 사진/학교 명시, backend·운영·APP91·내신 변경0.
+
+- 2026-12-12 — 급식 누락 프로필 Bottom Sheet 완료: integration d94b0dc2/feature eb0c4dd5, Flutter29·SQL175·Analyze PASS, 실제 모달4장·패키지 SHA 갱신. 공통 금칙어 필터 부재 GAP 명시. 운영/main 제품 미적용. [근거](roadmap-monetization-and-in-app-learning.md#inline-account-profile--20261212).

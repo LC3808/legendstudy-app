@@ -813,3 +813,23 @@ Owner 추가 지시를 적용해 UI/UX에 집중했다. 브랜드 blue 유지, �
 | 댓글 | [화면](assets/meal-community-20261212/ui-360-comments.png) | [화면](assets/meal-community-20261212/ui-390-comments.png) |
 | 키보드 인셋 | [화면](assets/meal-community-20261212/ui-360-keyboard.png) | [화면](assets/meal-community-20261212/ui-390-keyboard.png) |
 | 빈 게시판 | [화면](assets/meal-community-20261212/ui-360-empty.png) | [화면](assets/meal-community-20261212/ui-390-empty.png) |
+
+
+### Inline account profile — 20261212
+
+Owner 결정: 급식 전용 프로필 없이 기존 계정 닉네임·학교를 재사용한다. 게시글/댓글 작성 때만 누락된 항목을 하나의 Bottom Sheet에서 설정하고 원래 작업을 이어간다. 열람·좋아요 및 기존 로그인 정책은 유지한다. 이메일/이메일 아이디/실명/UUID를 닉네임 대체값으로 사용하지 않는다. 현재 닉네임을 기존 게시글·댓글에 표시하되 작성 당시 학교는 보존한다.
+
+IMPLEMENTED/TESTED: integration [`d94b0dc2`](https://github.com/LC3808/legendstudy-app/commit/d94b0dc2), feature `eb0c4dd5`; [draft PR #12](https://github.com/LC3808/legendstudy-app/pull/12). `meal_profile_sheet.dart`는 기존 `ProfileRepository`, `SchoolSearchPicker`, `nicknameValidationError`를 재사용한다. 사진·본문/댓글 입력을 보존하며 저장 실패 시 모달에서 재시도한다. 이미 설정된 항목은 요구하지 않고, 저장 직전 계정 정보를 재조회해 다른 설정 화면의 변경을 덮어쓰지 않는다. 계정 변경 시 작성 재개를 중단한다. 현재 프로필 변경은 열린 피드·상세 재조회와 연결한다.
+
+공개 DTO는 profiles.display_name을 읽으며 없으면 중립적인 `사용자`만 표시한다. 비로그인 글/댓글 응답의 author_id는 null, 인증된 응답은 차단·관리자 처리에 필요한 ID만 유지한다. 이메일·실명 필드 추가 없음. 원본 nickname/school 스냅샷의 대량 UPDATE나 신규 프로필 테이블 없음. 보존 검토7항목: 작성 사실·시각 유지 / 기존 출처·ID 유지 / 스냅샷 손실 없음 / 기존 계정 FK 재사용 / 학습·성과 데이터 변경 없음 / 신규 개인정보 수집 없음 / 현재 닉네임은 표시용 파생 조회로 구분.
+
+[공통 닉네임 정책](nickname-grapheme-phase3-20261114.md)을 그대로 사용: 신규·변경 1~20 grapheme, 변경 없는 과거 값 보존, 중복 허용. 12/12 운영 메타데이터 읽기에서 `nickname_private.validate_profile_name`의 길이·공백·제어문자 검증을 확인했다. 해당 트리거와 공통 클라이언트 검증에는 금칙어 필터가 없어 기존 필터가 있다고 주장하지 않는다. 별도 금칙어/중복 정책을 신설하지 않았으며 공통 금칙어 필터 부재는 GAP로 남긴다.
+
+검증: Flutter **29 PASS**(새 모달6 + 기존 급식UI15 + 공통 닉네임8), 변경4파일 Dart analyze PASS, diff check PASS. SQL **175 PASS**(83 core +48 block +44 notification), 이번 추가5건은 글/댓글 현재 닉네임·학교 보존 및 비로그인 작성자 UUID/개인정보 필드 검증이다. 이전 전체/양OS 빌드 결과는 역사적 근거로 보존하며 이번 변경의 실행 결과로 대체하지 않는다. 실제 Flutter 360/390dp 및 300dp 키보드 inset 확인; 네이티브 OS 키보드/실제 Auth 저장은 NOT_TESTED. 검수 합성 사진·학교이며 실제 사용자 데이터가 아니다.
+
+| 화면 | 360dp | 390dp |
+|---|---|---|
+| 닉네임+학교 모달 | [화면](assets/meal-community-20261212/profile-360-combined.png) | [화면](assets/meal-community-20261212/profile-390-combined.png) |
+| 학교 선택·키보드 여유 공간 | [화면](assets/meal-community-20261212/profile-360-keyboard.png) | [화면](assets/meal-community-20261212/profile-390-keyboard.png) |
+
+기존 운영 실행 순서·OFF/복구·P0/P2 보호는 유지한다. 갱신 manifest31 SHA256 `20a714ffb5f59346f0bca0605e973adfc9aab54a47db74a7ab67e861d600243a`, verify_package PASS. 최신 ZIP `/Users/woojinchang/.codex/worktrees/meal-release-integration/레전드스터디 앱/build/meal-release/LegendStudy_meal_d94b0dc2.zip`, 71,170 bytes, SHA256 `7fd4a6076a3befebd4f0c214f3d47d03ec23bd37538a268b15dc1652661a0aed`; CRC/31파일 SHA 검사 PASS. 이전23de56ca ZIP을 대체하며 prepared-worker는 기존 검증본을 유지한다. 운영 DB/배포 **DEPLOYMENT_PENDING**, 제품 main 통합 **APPROVAL_PENDING**, hosted Auth/Storage·실기기 QA **NOT_TESTED**. APP91·내신 LAB·뮤즐리 변경 없음. 다음 단계는 이 후보/패키지 승인 후 기존 전용 계정 QA 실행이다.

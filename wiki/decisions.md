@@ -1313,3 +1313,5 @@ Owner는 공공 교육기관의 종합자료를 우선 확보하고 실제 구�
 ## 2026-12-12 — 급식 즉시 공개 및 공통 단순성 원칙
 
 Owner 최신 통합 지시가 기존 급식 사전승인 결정을 대체한다. 업로드 완료·서버 검증·원자적 등록 후 정상 글/수정은 즉시 공개, 숨김 글은 작성자 수정으로 복원 금지; 관리자는 사후 신고/숨김/삭제/복구/제한을 수행한다. 학교 알림은 최초 등록만. 모든 LAB에도 Backend 정교·Frontend 단순·운영 효율, 검증된 구현 재사용/불필요 수동 절차·반복 리뷰 금지를 적용한다. [상세·보존 검토](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 운영/main/Store Owner 승인 게이트 유지.
+
+- 2026-12-12 Owner — 급식 글/댓글 작성에만 기존 계정의 누락 닉네임·학교를 한 모달에서 설정하고 초안 보존/작성 재개. 별도 프로필·개인정보 닉네임 fallback 금지. 과거 글/댓글에는 현재 닉네임, 작성 당시 학교는 보존. [구현·정책 범위](roadmap-monetization-and-in-app-learning.md#inline-account-profile--20261212).
