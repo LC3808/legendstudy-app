@@ -1,0 +1,61 @@
+{
+  "scope": "isolated HTTP; synthetic grade/student only",
+  "product": "e782a722",
+  "results": [
+    {
+      "university": "가천대학교",
+      "track": "학생부우수자",
+      "components": {
+        "curricular": {
+          "status": "calculated",
+          "value": "99",
+          "reasons": [],
+          "missing_fields": [],
+          "label": "교과 환산 성분",
+          "unit": "점",
+          "max_value": "100",
+          "rounding": "display_half_up_4_not_official_final"
+        }
+      },
+      "history_schema": 3,
+      "history_rows": 0
+    },
+    {
+      "university": "연세대학교",
+      "track": "교과우수자(일반형)",
+      "components": {
+        "curricular": {
+          "status": "calculated",
+          "value": "93.75",
+          "reasons": [],
+          "missing_fields": [],
+          "label": "교과 환산 성분",
+          "unit": "점",
+          "max_value": "100",
+          "rounding": "display_half_up_4_not_official_final"
+        }
+      },
+      "history_schema": 3,
+      "history_rows": 1246
+    },
+    {
+      "university": "가천대학교",
+      "track": "농어촌(교과)",
+      "components": {
+        "curricular": {
+          "status": "calculated",
+          "value": "99",
+          "reasons": [],
+          "missing_fields": [],
+          "label": "교과 환산 성분",
+          "unit": "점",
+          "max_value": "100",
+          "rounding": "display_half_up_4_not_official_final"
+        }
+      },
+      "history_schema": 3,
+      "history_rows": 0
+    }
+  ],
+  "production_writes": 0
+}

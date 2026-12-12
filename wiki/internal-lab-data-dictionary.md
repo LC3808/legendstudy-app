@@ -1350,3 +1350,8 @@ erDiagram
 [실제 구축 결과](internal-lab-phase0-20261212.md#official-public-data--2026-12-12)의 public_data_mapping.json은 기존 master대학ID·캠퍼스·전형/공식통계 논리 계약과 구조화 artifact를 연결한다. 원문 파일은 기존 외부 SHA archive, 서비스의 공개 입결은 versioned JSON으로 읽으며 중복 운영 table을 신설하지 않았다. 원본/파생/운영 반입을 구분한다. 원문 대학·캠퍼스·모집단위·전형·입학연도와 공시 페이지연도/발표/개정/수집시점을 따로 보존한다.
 
 `official_outcomes`는 공개집계지표9435개(개인 합격자 레코드 아님), 숫자8448/null987이다. 누락 사유 not_disclosed/unparsed를 유지하고 최초합격/최종등록자, 모집인원/충원순위/평균/50·70·90cut/환산점수·등급을 혼합하지 않는다. 수시·정시가 원문에서 확정되지 않은 행과 가천의 캠퍼스는 unknown. 2028모집1070건은 기관 제출 계획 집계이며 입결이 아니다. 대학 원문 대조 전 rule catalog로 승격하지 않는다. 원문 locator는 sourceSHA+PDF쪽/HTML표·행·열로 재현된다. 기존 개인/연구DB·학생ID는 전혀 반입하거나 변경하지 않았다.
+
+
+## 2026-12-12 입시 확대 연결
+
+원본공개입결과개인성적은분리유지,comparison_contract의population/grade_regime/rule_revision과PDFpage를DTO에보존한다. 캠퍼스null은확정identity가아니다. 일정은기존event/revision/preferences/day_targets를재사용한다. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).

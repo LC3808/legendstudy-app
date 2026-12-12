@@ -6532,3 +6532,8 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 - 2026-12-12 — 급식 누락 프로필 Bottom Sheet 완료: integration d94b0dc2/feature eb0c4dd5, Flutter29·SQL175·Analyze PASS, 실제 모달4장·패키지 SHA 갱신. 공통 금칙어 필터 부재 GAP 명시. 운영/main 제품 미적용. [근거](roadmap-monetization-and-in-app-learning.md#inline-account-profile--20261212).
 
 - 2026-12-12 — 급식 학교 미설정 UX 완료: integration52cab1b9/featureca037153, 선택형 계정1회 안내·학교 탭·홈 즉시갱신. Flutter80/OFF41·SQL181·Analyze PASS, 실제화면11장·패키지 갱신. 운영/제품main 미적용. [근거](roadmap-monetization-and-in-app-learning.md#optional-school-welcome--20261212).
+
+
+## 2026-12-12 내신 공식 데이터·환산·일정 확대
+
+제품 `e782a722`: 모집10대학4204값·입결13551·신규가천2/단국1scope,비교그래프·공식일정6건·관심OFF연결. Flutter88/입시Python149/SQL62/달력20/AnalyzePASS. 승인AI첫1회401중단·품질미검증. 운영0. [근거·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).

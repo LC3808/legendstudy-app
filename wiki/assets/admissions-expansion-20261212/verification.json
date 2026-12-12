@@ -1,0 +1,337 @@
+{
+  "product_commit": "e782a722966388252601c0d722852ee0c072a6ca",
+  "flutter_focused_pass": 88,
+  "analyze": "PASS",
+  "admissions_python_pass": 149,
+  "admissions_sql_pass": 37,
+  "free_release_sql_pass": 62,
+  "calendar_tests_pass": 20,
+  "ai_python_pass": 57,
+  "http_review_pass": 14,
+  "live_auth_negative_pass": 2,
+  "live_auth_positive": "NOT_TESTED",
+  "paid_ai": {
+    "verified_on": "2026-12-12",
+    "status": "BLOCKED_AUTHENTICATION",
+    "plan_sha256": "a06b616a0066de828ba0112297d72ec219e4b8fc75b4d80d5e067c9ff2d02f0f",
+    "attempted_requests": 1,
+    "completed_generation_requests": 0,
+    "blind_requests": 0,
+    "full_review_requests": 0,
+    "http_status": 401,
+    "error_code": "PROVIDER_REJECTED",
+    "provider_reported_usage": null,
+    "actual_billed_cost_usd": null,
+    "retained_local_reservation_usd": 0.063278,
+    "quality_evaluation": "NOT_RUN; no successful generated content",
+    "pdf_generated": 0,
+    "automatic_retries": 0,
+    "production_writes": 0,
+    "publication": false,
+    "events": [
+      {
+        "calls": 0,
+        "job": "bdf0fe63-7a85-47ba-92af-3e582060b2e0",
+        "reserved_usd": 0,
+        "stage": "before_job",
+        "subject": "korean"
+      },
+      {
+        "calls": 1,
+        "component": "before_provider_call",
+        "model": "gpt-6.2-sol",
+        "reservation_usd": 0.063278,
+        "reserved_usd": 0.063278
+      },
+      {
+        "job": "bdf0fe63-7a85-47ba-92af-3e582060b2e0",
+        "receipt": {
+          "code": "PROVIDER_REJECTED",
+          "component": "execution_failure",
+          "http_status": 401,
+          "provider_call": "possible",
+          "stage": "provider"
+        }
+      }
+    ],
+    "evidence_hashes": {
+      "report.json": "8c1e3af7eb63935a920a3d3882325da1239fc03a4615b410139bdfcb64bb84d5",
+      "audit.jsonl": "f0b615ac908e08011bdcd5528b3a55afc534fc270b137c9d986f5e601d9604a3",
+      "plan.json": "a06b616a0066de828ba0112297d72ec219e4b8fc75b4d80d5e067c9ff2d02f0f"
+    },
+    "remaining": "This one-time run stopped after authentication rejection. No retry or credential replacement performed. New execution approval is needed only to resume this consumed run."
+  },
+  "public_counts": {
+    "schema_version": 2,
+    "checked_on": "2026-12-12",
+    "outcomes": {
+      "university_count": 4,
+      "known_campus_identities": 4,
+      "unresolved_campus_identity_buckets": 1,
+      "metric_count": 13551,
+      "numeric_metric_count": 12138,
+      "null_metric_count": 1413,
+      "null_status_counts": {
+        "unparsed": 96,
+        "not_disclosed": 1317
+      },
+      "route_count": 2668,
+      "rural_metric_count": 1741,
+      "rural_route_count": 369,
+      "identities": [
+        {
+          "university": "가천대학교",
+          "campus": null,
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "unit_count": 73,
+          "track_name_count": 16,
+          "route_count": 969,
+          "metric_count": 4401,
+          "numeric_count": 4298
+        },
+        {
+          "university": "건국대학교",
+          "campus": "GLOCAL",
+          "years": [
+            2024,
+            2025,
+            2026
+          ],
+          "unit_count": 33,
+          "track_name_count": 2,
+          "route_count": 99,
+          "metric_count": 594,
+          "numeric_count": 562
+        },
+        {
+          "university": "단국대학교",
+          "campus": "죽전",
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "unit_count": 52,
+          "track_name_count": 23,
+          "route_count": 648,
+          "metric_count": 3522,
+          "numeric_count": 3128
+        },
+        {
+          "university": "연세대학교",
+          "campus": "미래",
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "unit_count": 16,
+          "track_name_count": 21,
+          "route_count": 227,
+          "metric_count": 1246,
+          "numeric_count": 1170
+        },
+        {
+          "university": "연세대학교",
+          "campus": "서울",
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "unit_count": 141,
+          "track_name_count": 13,
+          "route_count": 725,
+          "metric_count": 3788,
+          "numeric_count": 2980
+        }
+      ],
+      "selection_phase_verified": false,
+      "comparison_enabled": false
+    },
+    "plan_2028": {
+      "university_count": 10,
+      "quota_records": 4204,
+      "rural_quota_records": 695,
+      "route_keys": 4144,
+      "source_pages": [
+        7,
+        26,
+        40,
+        41,
+        56,
+        57,
+        116,
+        117,
+        118,
+        119,
+        169,
+        170,
+        234,
+        278,
+        279,
+        295,
+        310,
+        311
+      ],
+      "university_original_crosscheck": "PENDING",
+      "outcome_records": 0
+    },
+    "service_bindings": {
+      "scope_count": 7,
+      "university_count": 5,
+      "numeric_university_count": 4,
+      "numeric_scope_count": 6,
+      "csat_only_scopes": 1,
+      "admission_years": {
+        "2028": 6,
+        "2027": 1
+      },
+      "new_universities_this_change": 2,
+      "new_scopes_this_change": 3,
+      "full_totals": 0
+    },
+    "source_acquisition": {
+      "adiga_pdf_count": 4,
+      "adiga_pdf_pages": 4075,
+      "outcome_html_count": 15,
+      "outcome_html_with_extracted_data": 12,
+      "outcome_pdf_count": 1
+    },
+    "history_transport": {
+      "schema_version": 3,
+      "identities": [
+        {
+          "university_id": "a9e38cdc-9593-4c60-b8a6-698133f48518",
+          "campus": null,
+          "utf8_bytes": 723948,
+          "metric_rows": 4401,
+          "calculator_served": false
+        },
+        {
+          "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+          "campus": "서울",
+          "utf8_bytes": 581691,
+          "metric_rows": 3788,
+          "calculator_served": true
+        },
+        {
+          "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+          "campus": "죽전",
+          "utf8_bytes": 544774,
+          "metric_rows": 3522,
+          "calculator_served": true
+        },
+        {
+          "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+          "campus": "미래",
+          "utf8_bytes": 188215,
+          "metric_rows": 1246,
+          "calculator_served": true
+        },
+        {
+          "university_id": "77fe30b2-f693-4612-a6d3-50e8be5c8f6c",
+          "campus": "GLOCAL",
+          "utf8_bytes": 91805,
+          "metric_rows": 594,
+          "calculator_served": true
+        }
+      ],
+      "null_campus_delivery": "NOT_SERVED_FROM_CALCULATOR; archive bucket size only"
+    }
+  },
+  "archive": {
+    "scope": "Expansion referenced public originals, excluding hashes in prior snapshot; no student data or redistribution permission",
+    "entries": [
+      {
+        "sha256": "4161400373b34e636d015deb2a3a1d585c23c9034771d5da156562b0e6dd0aa4",
+        "archive_relative": "yonsei-mirae-2028/4161400373b34e636d015deb2a3a1d585c23c9034771d5da156562b0e6dd0aa4.pdf",
+        "bytes": 480251
+      },
+      {
+        "sha256": "35c125a6889ae50b1a9f87cef50b7e08b3618f2e7e4457fa41e2e58d934bc452",
+        "archive_relative": "cau-2028-current-plan/35c125a6889ae50b1a9f87cef50b7e08b3618f2e7e4457fa41e2e58d934bc452.pdf",
+        "bytes": 2304578
+      },
+      {
+        "sha256": "2ed4ad70108073a0c1c8b5f06e22e8c1d22fd661dcb7f49978d0b4e968883328",
+        "archive_relative": "konkuk-glocal-2024-2026-outcomes/2ed4ad70108073a0c1c8b5f06e22e8c1d22fd661dcb7f49978d0b4e968883328.pdf",
+        "bytes": 92903
+      },
+      {
+        "sha256": "3e048f9946abf4080bac0658460e5e28d136fb09d1faee069fb84d285bb792c3",
+        "archive_relative": "dankook-2027-current-notice/3e048f9946abf4080bac0658460e5e28d136fb09d1faee069fb84d285bb792c3.html",
+        "bytes": 27647
+      },
+      {
+        "sha256": "c8dc1b91a2419ae05d55af4e2e7dc1719bf7ac7eefef38c90ac4be1384ac46e0",
+        "archive_relative": "adiga-dankook-jukjeon-2025/c8dc1b91a2419ae05d55af4e2e7dc1719bf7ac7eefef38c90ac4be1384ac46e0.html",
+        "bytes": 1905572
+      },
+      {
+        "sha256": "8005f3d8f309edd01843777c75622d2cbb26a25ddc285e9bffac84a4048c4c80",
+        "archive_relative": "adiga-dankook-jukjeon-2024/8005f3d8f309edd01843777c75622d2cbb26a25ddc285e9bffac84a4048c4c80.html",
+        "bytes": 2386231
+      },
+      {
+        "sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+        "archive_relative": "gachon-2028-university-plan-adiga/a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea.pdf",
+        "bytes": 306627
+      },
+      {
+        "sha256": "a3bf68fb8f7cd6503c4b69f6c5b8ff0ac92585a6966658ab23d7c31a99719c3e",
+        "archive_relative": "adiga-dankook-jukjeon-2026/a3bf68fb8f7cd6503c4b69f6c5b8ff0ac92585a6966658ab23d7c31a99719c3e.html",
+        "bytes": 2158502
+      },
+      {
+        "sha256": "b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5",
+        "archive_relative": "legendstudy-admissions-followup/konkuk-glocal-2028.pdf",
+        "bytes": 1364590
+      },
+      {
+        "sha256": "f087a9648a960d98ed1acfee5869a21a26d50e794931765a8eb8166ecefb9331",
+        "archive_relative": "legendstudy-calendar-20261212/f087a9648a960d98ed1acfee5869a21a26d50e794931765a8eb8166ecefb9331.html",
+        "bytes": 29455
+      },
+      {
+        "sha256": "d1d4c2846256f040790524935785fe518af3f21d58875590a3c14a00fef7018a",
+        "archive_relative": "legendstudy-calendar-20261212/d1d4c2846256f040790524935785fe518af3f21d58875590a3c14a00fef7018a.html",
+        "bytes": 36897
+      },
+      {
+        "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+        "archive_relative": "legendstudy-calendar-20261212/a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b.pdf",
+        "bytes": 1924182
+      }
+    ],
+    "missing_required_hashes": [],
+    "bytes": 5221981,
+    "sha256": "a122ce4f5520e6ca9428df40a1576bd23f36fefc038d7efe65782dbec3024833",
+    "path": "/Users/woojinchang/Downloads/LegendStudy_OfficialAdmissions_20261212/official-source-expansion-20261212.tar.gz"
+  },
+  "builds": {
+    "web": {
+      "state": "BUILT",
+      "url": "http://127.0.0.1:9082/",
+      "mode": "debug JavaScript; WASM dry-run flutter_tts warning remains"
+    },
+    "android": {
+      "state": "BUILT",
+      "installed": "NOT_TESTED",
+      "path": "/Users/woojinchang/Downloads/LegendStudy_OfficialAdmissions_20261212/internal-lab-expanded-admissions-emulator-qa.apk",
+      "manifest": "package: name='com.legendstudy.app.internallabqa' versionCode='91' versionName='1.0.9-internal-lab-qa' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+      "sha256": "869ce1a3cc7206b4a1c589660a7682ac81e53b9a90fed732d093ec41cd352176",
+      "bytes": 273746398,
+      "backend": "http://10.0.2.2:8770"
+    }
+  },
+  "browser_check": "Gachon curriculum component99.00 and +0.33 improvement observed with synthetic grade input; not full admission total. Tab closed before screenshot persistence; Flutter render artifacts retained.",
+  "production_writes": 0,
+  "production_deployments": 0,
+  "student_research_imports": 0,
+  "test_count_note": "Suites overlap; do not sum. Prior full3091/11SKIP is historical, not rerun."
+}

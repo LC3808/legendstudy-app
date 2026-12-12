@@ -820,3 +820,45 @@ Android APK: `Downloads/LegendStudy_InternalLAB_Followup_20261212/internal-lab-f
 보존 검토7항: 원 발표/개정/입학연도/관측시점 분리, 원본 SHA·locator 유지, append revision과 conflict 보존, 기존 대학/사용자 식별체계 재사용, 개인 Learning/Decision과 공개 Outcome 분리, 공개 사실/원문권리·개인삭제 목적범위 분리, 파생 환산/입결 비교/예측의 기준·재계산·5/9체계 분리. 실제 학생의 자료 수집을 승인하거나 추가하지 않았다.
 
 최종 제품 소스 `d1887f22`의 WEB debug JavaScript 및 Android 격리 검수 APK **BUILT**. APK `com.legendstudy.app.internallabqa`, 1.0.9-internal-lab-qa(91), emulator 로컬 Backend 전용이며 실제 기기 설치/배포는 NOT_TESTED다. WEB WASM 사전 검사와 Android AGP/Kotlin 향후 지원 경고는 남아 있으나 해당 빌드는 성공했다. 실제 브라우저에서 [공개 입결](assets/official-data-20261212/admissions-history-live.jpg) → [농어촌 필터](assets/official-data-20261212/admissions-rural-live.jpg) → 원문 SHA/셀 위치를 확인했다. 합성 학생 성적과 공개 기관 입결을 구분하며 환산 입력이 불충분할 때 수치를 만들지 않는 상태도 확인했다. 검수 URL `http://127.0.0.1:9081/`, 재시작 계약은 제품 소스의 `tool/internal_lab_review/README.md`를 따른다.
+
+
+## Admissions expansion — 2026-12-12
+
+제품 `e782a722`. 기존 d1887f22/cc792748/fdf6046d와 APP91을 보존하고 원문 대조·실제 데이터·Native 화면·일정 연결을 확장했다. 운영 적용/배포0. [정량·빌드·검증](assets/admissions-expansion-20261212/verification.json), [원문·산식 근거](https://github.com/LC3808/legendstudy-app/blob/e782a722966388252601c0d722852ee0c072a6ca/data/internal_admissions/verified_expansion_evidence.json), [재현 방법](https://github.com/LC3808/legendstudy-app/blob/e782a722966388252601c0d722852ee0c072a6ca/tool/internal_admissions/README.md).
+
+| 범위 | 이전 → 현재 | 의미와 한계 |
+|---|---|---|
+| 2028 모집 | 4대학 1,070 → **10대학 4,204개 공개값** | 기존 종합PDF18쪽, route key4,144; 대학 원문 전수대조 PENDING |
+| 농어촌 모집 | 141 → **695개** | 농어촌만 해당; 혼합자격1개는 별도 |
+| 공개 입결 | 2대학 9,435 → **4대학 13,551지표** | numeric12,138/null1,413(비공개1,317/미해석96), 2,668routes |
+| 농어촌 입결 | 1,381 → **1,741지표 /369routes** | 일반/혼합 기회균형과 분리 |
+| 환산 | 수치2대학3scope → **4대학6scope** | 중앙 수능최저1scope 포함 전체5대학7scope; 전체총점/확률0 |
+| 공식 일정 | **2대학6건** | 2027 특정 전형·학과의 최초발표·문서등록 시작/마감, 운영 반입0 |
+
+모집 범위는 가천·건국·경북·경희·단국·부산·연세·전남·중앙·충남. 신규 다운로드 없이 이미 확보한 종합표에서 검증된 추출 유형을 확대했다. 입결은 기존 연세 서울/미래·가천을 보존하고 단국 죽전2023–2025 **3,522지표**, 건국 GLOCAL2024–2026 **594지표**를 추가했다. 알려진 캠퍼스4개와 가천 미확인1bucket을 구분한다. 건국의 수능 백분위/의예 표준점수를 내신 등급으로 취급하지 않으며 충원순위를 충원인원·충원율로 만들지 않는다. 부산 입결 페이지는 발견했으나 이번 구조화 완료 건수에는 포함하지 않는다. 2028 실제 입결0.
+
+신규 주요 원본은 가천 대학작성 시행계획PDF(어디가 공식 배포), 건국 GLOCAL 입결PDF, 단국 어디가3개년HTML 및 최신 모집요강 메뉴HTML이다. 단국 최종요강은 기존 원본을 재사용했다. 일정은 연세 모집요강·공식 캘린더와 단국 최종요강을 대조했다. source SHA/발표일/확인일/revision/page·table·row·column을 유지한다. 신규 확보와 기존 원본 재확인을 혼동하지 않으며 XLSX/CSV/API의 신규 확보를 주장하지 않는다. 원문은 기존 Downloads 경로의 **official-source-expansion-20261212.tar.gz**에 이전 snapshot과 SHA중복 없이12개를 추가 보존(이번 다운로드 수와 다름), 참조원본 누락0; 공개 재배포 허가로 해석하지 않는다.
+
+### 실제 계산과 비교 범위
+
+가천2028 한의예과 **학생부우수자·농어촌(교과)** 2scope: 원문 국수영과와 기관 종합표 국수영사과가 달라 원문을 적용하고 충돌을 보존했다. 대학 공통 scope이며 campus는null, UI는캠퍼스미확인. 한의예의 전형별 수능 반영 영역을 분리하고 개인 농어촌 자격은 확정하지 않는다. 단국2027 죽전 국어국문 **지역균형선발**은2024입학/2015교육과정/9등급 재학생의 교과95% 성분, 출결5%·학교폭력 감점/전형총점 제외. 단국 다음학기 입력은미지원 표시, 기존 과목 한등급 개선은지원. 기존5등급 SQL시나리오 제약을 우회하지 않는다.
+
+실제 합성HTTP/브라우저에서 가천 교과99.00·한등급 개선+0.33을 확인했다(실제학생 결과 아님). null캠퍼스끼리 과거입결이 자동연결되는 결함을 수정하여 가천 환산은유지하고 history는CAMPUS_NOT_VERIFIED로비움. 공통Rule Engine/기존catalog·목표저장RPC 재사용; 신규분석RPC0. 원문 근거의 부분성분 VERIFIED와 전형전체/입결비교가능 상태는 구분한다.
+
+[실제 비교 화면](assets/admissions-expansion-20261212/admissions-history-390-1x.png) · [연도별 추이](assets/admissions-expansion-20261212/admissions-history-trend-390-1x.png). 동일학년도/원문표/지표의 모집·경쟁률은학과/전형 가로막대, 정확한동일명칭의 연도별 공개값은선그래프. 누락·중복관측은공백이며 임의보간0; 연도별전형조건이같다는의미아님. 성적/환산점수/충원율의근거부족비교는OFF. schema3에population/척도/환산revision/비교계약/PDF쪽수를보존하고 대학PDF출처를어디가자료로잘못표시하지않는다. 실제Flutter360/390/글자200% 6렌더확인. 한글칩/지표변경후선택창소실/nullcampus파싱결함수정.
+
+### 일정·무료 기능 운영 준비
+
+[기존 D-Day 연계](https://github.com/LC3808/legendstudy-app/blob/e782a722966388252601c0d722852ee0c072a6ca/supabase/candidates/internal_admissions_calendar_20261212/README.md)는신규테이블/publicRPC0. 기존admin save의eventID/CAS/멱등요청·revision을재사용하고 실제6건을반입계획으로준비했다. 관심일정은별도기본OFF후보, 명시학년도와확인된scope만연결하며 관심/application/both를구분한다. 날짜정정·목표삭제재추가뒤에도숨김기억유지,복원은최신일정. 목표를실제지원·합격으로추정하지않는다. 동시출판/관심추가는기존화면진입sync로정합화하는 eventual범위,알림보장0. 예정/충돌/PENDING은공개하지않고 전국공통일정을대학확정일정으로만들지않는다. 현재수시계약이며정시자동연결미지원.
+
+[무료LAB 패키지](https://github.com/LC3808/legendstudy-app/blob/e782a722966388252601c0d722852ee0c072a6ca/supabase/candidates/internal_lab_release_20261212/README.md)는7catalog 반영후SQL62PASS,install SHA c2551d80b42e9fc399bae00795461da745dbd5274f93f296bc3db0c2fb91933a. 별도관심달력20testsPASS/기본OFF. 실제Auth토큰없음401/잘못된토큰403만PASS; 유효JWT·Storage·실제탈퇴worker·APP/WEB실계정은NOT_TESTED. 운영import/install/enable/deploy0. 실제검증후Owner운영절차,전체대학구축완료를기본무료출시조건으로추가하지않는다.
+
+### 승인된 AI 실행과 미완료
+
+Owner가5과목10문항/최대15호출/예상$2.72/로컬상한$5를승인했다. 기존Worker에정답비공개독립풀이→8항목검수→일치검증을연결,코드/원본/계획해시고정·자동재시도0. **첫국어생성1회가HTTP401로거부되어즉시중단**, 생성성공0/실제품질검증NOT_RUN/신규PDF0. 반환사용량없음으로실제청구비용은UNKNOWN,0달러라주장하지않는다. [비밀제거실행증거](assets/admissions-expansion-20261212/ai-attempt.json). 기존fixture10문항/PDF는보존하며AI품질성공으로보고하지않는다. 유효한자격증명준비와이중실행을막는재개절차가남는다. 운영논술키교체/자동재시도/공개/신규결제0.
+
+### 최종 검증·다음 범위
+
+변경분Flutter **88PASS**, 최종전체AnalyzePASS, 입시Python149PASS, 기존입시SQL37PASS, 무료releaseSQL62PASS, 달력20PASS, AI준비Python57PASS, 합성HTTP14PASS. 중복suite를합산하지않으며 이전전체Flutter3091/11SKIP은이번재실행값아님. 제품e782a722 WEB/Android격리QA **BUILT**,실기기/Store미실행. 새검수URL http://127.0.0.1:9082/ (로컬8770필요);APK/원문해시는통합evidence참조. WASM예비검사의flutter_tts경고및Android도구향후지원경고는잔여,JS/Android빌드는성공.
+
+남은것: 전대학·전학과확대/원문대조미완모집표/입결미해석96/정성평가·전형전체총점/정시·더넓은일정/실제AI품질/정상Auth·Storage·탈퇴·APPWEB·물리기기/운영출시. 급식/학교닉네임모달/수능콘텐츠는공식main의별도작업을보존하고이커밋에제품병합하지않았다. 보존검토7항: 발표·사실·확인시각분리;SHA/locator재현;원문정정revision보존;기존학생ID유지;관심/지원/Outcome분리;공개사실/개인권한삭제분리;그래프·매칭·D-n은재계산되는파생값. 연구학생수집0.
