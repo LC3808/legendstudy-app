@@ -24,7 +24,27 @@ class DayTargetCard extends ConsumerStatefulWidget {
   ConsumerState<DayTargetCard> createState() => _DayTargetCardState();
 }
 
-class _DayTargetCardState extends ConsumerState<DayTargetCard> {
+class _DayTargetCardState extends ConsumerState<DayTargetCard>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.invalidate(calendarPreferencesProvider);
+    }
+  }
+
   bool expanded = false;
   Future<void> pinSchedule(SchoolScheduleEvent event) => ref
       .read(calendarPreferencesProvider.notifier)
@@ -122,7 +142,10 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard> {
           IconButton(
             key: const Key('day-school-expand'),
             tooltip: expanded ? '일정 접기' : '일정 펼치기',
-            onPressed: () => setState(() => expanded = !expanded),
+            onPressed: () {
+              if (!expanded) ref.invalidate(calendarPreferencesProvider);
+              setState(() => expanded = !expanded);
+            },
             icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
           ),
         ],
