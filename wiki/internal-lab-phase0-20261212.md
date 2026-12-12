@@ -700,3 +700,49 @@ Owner 요청에 따라 홈 내신 요약/대학 환산점수 두 배너에 진�
 제품 `8a1ede52`: Owner 요청으로 홈 하단 메뉴 카드/보조 버튼에 기존 토큰 기반1.2dp 테두리를 보강했다. 학기별 성적 관리도 동일 메뉴 형태로 통일했다. 상단 배너/다른 화면의 버튼 테마/계산·Backend는 유지한다. 최종 기존 렌더12PASS(360/390dp·200%), 변경 파일 Analyze PASS, WEB검수판 갱신. 운영/APP91변경0, 이전APK보존.
 
 [홈](assets/internal-lab-ui-quality/menu-outline/integrated-home-390.png) · [하단 메뉴 전체](assets/internal-lab-ui-quality/menu-outline/integrated-home-lower-390.png) · [200%](assets/internal-lab-ui-quality/menu-outline/integrated-home-200.png). 과거 PNG·검증 자료는 보존했다.
+
+## Follow-up runtime — 2026-12-12
+
+**증분 구현·격리 검증, 제품 전체 PARTIAL / DEPLOYMENT_PENDING.** 기존 소비자 UI와 홈/대학 배너1.4dp·shadowMd, 홈 메뉴1.2dp 경계를 보존했다. 전체 UI/DB 재설계를 반복하지 않았다. 상세 실행 계약은 [API](internal-lab-api-spec.md#follow-up-executable-contracts--2026-12-12)와 [데이터 사전](internal-lab-data-dictionary.md#follow-up-scenario-storage--2026-12-12)에 증분 기록한다.
+
+### 실제 신규 기능
+
+1. **목표 성적 영구 저장:** 기존 대학 목표 저장을 유지하고 catalog별 목표 성적/수능 가정을 서버 SQL에 저장·복원·수정·삭제한다. 기존 비활성 scenario head를 재사용하고 revision/CAS/멱등 요청·원본 성적 revision·catalog snapshot을 보존한다. 다시 화면에 진입해 저장된 목표를 복원하고, 실제 성적이 달라졌으면 재계산을 안내한다. 실제 성적 DB는 변경하지 않는다. 격리 서버를 유지하면 APP/WEB에서 같은 데이터 계약을 사용한다. Hosted cross-client/JWT 검증은 별도다.
+2. **그래프:** 기존 학기별 내신 선/교과별 가로 막대에 현재·목표 대학 교과 성분 비교와 과목별 개선 효과 그래프를 추가했다. 공부 시간은 요일별/최근4주 막대, 과목 비중은 도넛, 모의고사는 동일 학년도·학년·과목·공식 평가 기준·척도·시험형식별 선 그래프로 분리한다. 누락은 선을 끊고 0으로 대체하지 않는다. 등급은 작아지는 쪽이 개선이며 재응시·추정/충돌·불완전 목록을 정상 추이로 혼합하지 않는다. 기존 study_sessions·mock snapshots·오답 review 상태를 읽으며 새 DB나 추적 수집은 없다. peer 비교 OFF, 인과관계 메시지0.
+3. **2028 공식 규칙 확대:** [건국대 GLOCAL 공식 시행계획](https://enter.kku.ac.kr/upload_data/mojib/20260429144549_68.pdf)의 경영학과 교과우수를 추가했다. 공식 대학 ID와 캠퍼스 구분을 재사용하며 5등급 석차+성취 표준점수의 학점가중, ×70+300 및70학점 이하 감산을 계산한다. 출결 가산점/최종 총점은 미지원이므로 total=null. 연세 서울·미래의 기존 교과 성분과 중앙 지역균형의 수능최저 조건을 유지하여 catalog4개, 수치 계산 가능한 교과 규칙3개다. 모든 모집단위/전형으로 확대 적용하지 않는다. 최종 요강 재확인·완전 총점·9등급 대학 바인딩은 남아 있고 실제2028 입결/확률은 만들지 않는다. 원문 URL/hash/페이지는 `data/internal_admissions/konkuk_glocal_2028_evidence.json`에 보존했다.
+4. **응용문제 수직 흐름:** 명시적 합성 원본2개에서 선택→범위/난도/문항수→기존 LAB Worker→독립 정답/풀이 검증→문제지 PDF와 정답·해설 PDF→미리보기/저장/공유를 연결했다. 원본/content/rights revision과 owner/lease/멱등성·불명결과 재호출 차단을 유지한다. 기존 Worker에는 호환 훅만 추가했다. **현재 실행은 합성 일차방정식 검수 한정**이며 production queue/RPC·권한·실제 AI provider·일반 교과 의미검증·한글 PDF 조판이 완료된 제품이 아니다. 검수 PDF 본문은 영어 ASCII, UI는 한국어다. 별도 중복 운영 Queue를 만들거나 유료 AI를 호출하지 않았고 일반 제품은 기본 OFF다.
+5. **운영 연결 준비:** APP/WEB 공통 환산 HTTP listener의 정확 HTTPS Origin allowlist·preflight·bearer/Host/JSON/100KB 경계·no-store를 구현했다. 기존 본인 Supabase client 계약과 인증을 재사용한다. 운영 metadata를 읽기 전용 확인했으며 기존 university/interest/study 및 lifecycle/mock/wrong-note RPC는 있으나 내신/입시 신규 RPC는 아직 없다. 학생 행 조회0·DDL0. `deployment-preflight.sql`과 `followup-readiness.json`은 확인 범위를 명시한다. 운영 TLS/proxy·실제 Auth·계정 삭제·부하는 NOT_TESTED다.
+
+### 실제 코드 결함 수정
+
+기존 목표 대학 RPC와 새 scenario RPC에서 `NOT account_service_allowed()`가 NULL lifecycle을 거부하지 못할 수 있었다. `IS NOT TRUE`로 수정하고7개 RPC가 NULL에서 AUTH_REQUIRED를 반환하는 SQL 회귀를 추가했다. 저장 응답이 불명인 상태에서는 동일 요청 재시도만 제공하며 조건 변경으로 중복 저장/생성을 유발하지 않는다. 전체 분석에서 발견한 Dart 타입 추론/중괄호6항목도 수정했다.
+
+### 범위·보존
+
+합성 검수 엔트리만 고정 날짜의 명시적 학습 fixture를 주입한다. 일반 제품은 해당 helper를 import하지 않고 실제 provider/RPC만 읽는다. OCR은 이전 자동 검증 범위를 보존하며 이번에 새 정확도를 주장하지 않는다. 물리 촬영/OS 공유·파일선택은 Owner의 자동 검증 한정에 따라 NOT_TESTED다. APP91 소스·출시 파일·기존 M1–2/A/B/C 검수 산출물과 이전 UI 증거는 유지했다.
+
+급식 자랑은 별도 `codex/meal-community-20261212` worktree에서 병행 개발한다. [공식 급식 범위·독립 자산 재사용](roadmap-monetization-and-in-app-learning.md)을 따르며 내신 브랜치에 병합하지 않았다. 기존 피드/작성/차단·신고 등 구현 상태와 추가 변경은 해당 브랜치/공식 문서에서 별도로 추적한다. Muselry의 운영 데이터·서비스·인증을 연결하지 않는다.
+
+다음은 승인된 무료 기능의 격리 clone/실제 Auth·계정 삭제 검증과 Hosted 배포 패키지 검토, 대학별 최종요강의 미확정 성분 보완, 실제 원본 권리·추출·운영 Worker/공유 연결이다. 운영 적용·유료 실행·출시는 Owner 별도 절차를 따른다. 연구 학생 반입·진접고 OCR·셀티 복구·신규 결제 및 단독 프리미엄 HOLD를 유지한다.
+
+### 최종 검증·검수판
+
+제품 구현 `91d07f21`, PDF binary 보존 포함 소스 `611b9651`. 전용 개발 브랜치에 보존하며 main에 제품 코드를 병합하지 않는다.
+
+| 검증 | 실행 결과 |
+|---|---|
+| 전체 Flutter | **3,084 PASS / 11 SKIP / 0 FAIL**; 마지막200% 그래프 선택라벨 표현 수정 후 해당 UI6 PASS 추가 |
+| 정적 분석 | 최종 `dart analyze lib test` No issues found; diff-check PASS. `flutter analyze`의 한글경로 LSP JSON 오류는 도구 오류로 구분 |
+| 신규 입시 SQL | **37 PASS**; 목표 성적 revision/CAS/삭제·본인RLS·NULL lifecycle 포함. 합성 PostgreSQL17 |
+| 입시 Rule/HTTP 서비스 | **113 PASS**, 그중 gateway10; 공식 건국 규칙 경계와 기존 환산 회귀 포함 |
+| HTTP→실제 SQL/생성 | **13 PASS**; 별도 Dart→실제 SQL transport **2 PASS** |
+| 생성 Worker / Flutter | Python30, 학교 Flutter36(신규13+기존23), 실제 PDF/font 렌더6 PASS |
+| 입시/인사이트 화면 | 입시 집중25·렌더13, 인사이트 집중39·최종 큰글씨 UI6 PASS |
+| 이전 계약 | 성적215·학교37·집계41 SQL의 기존 근거 보존. 변경하지 않은 세 SQL 묶음을 이번 신규 실행 수치에 합산하지 않음 |
+| WEB / Android | Flutter JS WEB, 별도 QA ID DEBUG APK **BUILT**; 운영/Store 업로드0 |
+
+실제 WEB 조작: `http://127.0.0.1:9080/`→합성 SQL 서버8768. 목표 성적 저장revision1→브라우저 reload→과목/학기 복원, 현재86.50→예상88.00, 원본3과목 평균1.90 유지 확인. 기출 연계→합성원본 선택→3문항 생성→정답/해설 독립 검증→분리된 두PDF 결과→실제 문제지 본문 렌더 확인. 로컬 서버를 종료하면 이 검수용 DB는 지워진다. 영구 저장 구현은 SQL repository이며, Hosted 운영 설치 완료를 뜻하지 않는다.
+
+Android APK: `Downloads/LegendStudy_InternalLAB_Followup_20261212/internal-lab-followup-synthetic-emulator-qa.apk`, 270039711bytes, SHA256 `68f148cf5dfe5d90f20952d9dd54f2754cb8e0ec58e13b21691240f783f958f0`. `com.legendstudy.app.internallabqa`, 1.0.9-internal-lab-qa/91, emulator10.0.2.2:8768. 물리 설치·공유 OS sheet·Store 제출0. 기존 flutter_tts WASM dry-run/폰트 및 Android AGP/Kotlin 향후 지원 경고는 남아 있으나 JS/DEBUG 빌드는 통과했다.
+
+개별 화면: [현재·목표 비교](assets/internal-lab-followup/admissions-comparison-390-normal.png), [저장 복원](assets/internal-lab-followup/admissions-restored-390-normal.png), [개선 우선순위](assets/internal-lab-followup/admissions-improvements-390.png), [주간·도넛](assets/internal-lab-followup/insights-weekly-390.png), [모의고사 추이](assets/internal-lab-followup/insights-mock-390.png), [원본 선택](assets/internal-lab-followup/generation-select-360.png), [PDF 결과](assets/internal-lab-followup/generation-result-360.png). 모두 명시적 합성 검수이며 제품 기본 수치가 아니다. [실제 문제지 PDF](assets/internal-lab-followup/generation-question.pdf) · [실제 정답·해설 PDF](assets/internal-lab-followup/generation-answer_explanation.pdf). 기계 증거 `data/internal_lab_phase1/followup-verification.json`은45 PNG·2 PDF 해시와 APK·검증 범위를 기록한다.

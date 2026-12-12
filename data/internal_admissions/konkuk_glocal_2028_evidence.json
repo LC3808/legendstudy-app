@@ -1,0 +1,61 @@
+{
+  "source": {
+    "url": "https://enter.kku.ac.kr/upload_data/mojib/20260429144549_68.pdf",
+    "title": "2028학년도 건국대학교 GLOCAL캠퍼스 대학입학전형 시행계획",
+    "published_on": "2026-04",
+    "revision": "202604-plan-rechecked-20261212",
+    "sha256": "b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5",
+    "asset_id": "ec7e5480-f9db-52c4-b06a-1602720514aa",
+    "stage": "plan",
+    "checked_on": "2026-12-12",
+    "pdf_pages": [
+      2,
+      4,
+      5,
+      40,
+      41
+    ],
+    "final_guideline": false,
+    "archived_relative": "konkuk-glocal-2028/b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5.pdf"
+  },
+  "bytes": 1364590,
+  "visual_checked_pdf_pages": [
+    40
+  ],
+  "unit_evidence": "PDF4 management humanities; PDF5 교과우수 모집단위; PDF2/41 CSAT only designated medicine/nursing scopes",
+  "supported": {
+    "rank_points": {
+      "1": "5",
+      "2": "4",
+      "3": "3",
+      "4": "1.5",
+      "5": "0"
+    },
+    "achievement_points": {
+      "A": "5",
+      "B": "4.5",
+      "C": "4",
+      "D": "2.5",
+      "E": "0"
+    },
+    "groups": [
+      "국어",
+      "영어",
+      "수학",
+      "사회(역사/도덕 포함)"
+    ],
+    "categories": "common/general/career; convergence excluded",
+    "weight": "credits",
+    "base": "weighted_mean(rank_points+achievement_points)*70+300",
+    "low_credit": "if credits<=70: base*(0.96-(70-credits)*0.002)",
+    "through": "grade3 semester1",
+    "csat": "not_required_for_management"
+  },
+  "gaps": [
+    "Attendance 10 per full-attendance year1/year2 up to20 and cap1000 not calculated: no verified attendance input",
+    "2028 plan table marked 안, final guideline must be rechecked",
+    "Prior-curriculum rank9 table exists but separate calculator binding not implemented",
+    "No comparison/outcome/probability",
+    "Display half-up4 is not official final rounding"
+  ]
+}

@@ -1332,3 +1332,14 @@ erDiagram
 ## 2028 중심 추가 계약
 
 [2028 독립 설계](internal-lab-2028-design.md)의 프로필·공식 근거·조건 분기를 따른다. 모든 추가 컬럼은 각 표의 기존 RLS/revision/삭제 계약을 상속한다. recording_context/credit_policy/applicant_scope/coverage/comparison_contract는 API JSON Schema 및 2028 명세의 semantic invariant를 적용한다. replaces_course_key는 과거 snapshot의 stable key이므로 단일 row FK가 아니라 같은 owner/dataset 이력 그래프를 command에서 검증한다. 참조한 입력 revision은 evaluation manifest로 고정한다.
+
+## Follow-up scenario storage — 2026-12-12
+
+실행 SQL `supabase/candidates/internal_admissions_phase1/scenario.sql`은 기존 비활성 `public.internal_grade_scenarios` head를 재사용한다. 새로운 중복 scenario head DB는 만들지 않는다. 예상 밖 기존 행이 있으면 `SCENARIO_LEGACY_ROWS_REQUIRE_MAPPING`으로 중단하여 임의 재해석·삭제를 막는다.
+
+- head: 기존 UUID PK/user FK/created_at/revision을 유지하고 `catalog_id UUID NOT NULL`(rule catalog FK), `deleted boolean NOT NULL DEFAULT false`를 추가한다. 활성 `(user_id,catalog_id)` partial UNIQUE와 catalog 인덱스. 기존 `assumptions` placeholder는 `{}`로 고정하며 계획 본문을 중복 저장하지 않는다.
+- `internal_admissions_scenario_revisions`: `(id,revision)` PK, scenario/auth user CASCADE FK, `catalog_snapshot`, typed `payload`, `baseline_revisions` JSONB NOT NULL, 서버 `recorded_at timestamptz NOT NULL`. owner/id 인덱스. 수정은 새 revision INSERT이며 실제 성적 행/점수를 복제하거나 덮어쓰지 않는다.
+- `internal_admissions_scenario_requests`: `(user_id,request_id)` PK, scenario/auth user CASCADE FK, SHA256 signature·operation save/remove·result_revision. 같은 요청의 결과를 고정하며 삭제 후 과거 payload를 복원하지 않는다.
+- 모든 본인 조회는 RLS+계정 lifecycle, 클라이언트 직접 DML은 없음. SECURITY DEFINER RPC는 빈 search_path·명시 grant·서버 owner·CAS·동일 owner transaction 잠금을 사용한다. explicit 삭제/목표 대학 삭제는 계획 본문 이력을 지우고 tombstone을 남긴다. 탈퇴는 기존 auth cascade를 계승하며 Hosted deletion worker 검증은 미완료다.
+
+장기 보존 검토7항목: 생성/정정 시각 분리, catalog·기준 성적 revision 유지, 확정 이력 append 및 명시 삭제, 기존 auth UUID 재사용, Decision과 Learning/실제 Outcome 분리, 본인 RLS·탈퇴·raw 개인정보 배제, 파생 환산 재계산. 연구 데이터 반입·새 수집 범위는 추가하지 않는다.

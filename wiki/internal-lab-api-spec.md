@@ -143,3 +143,21 @@ v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 
 ## 특별전형 조건 결과의 해석
 
 [2028 자격 clause 상세](internal-lab-2028-design.md#농어촌특별전형-조건-분기)를 기존 조건 평가와 input manifest 계약에 적용한다. 조건별 3값(true/false/unknown), 증거 신뢰도(verified/self_reported/unknown), 평가기간/기준일·미래 유지 의무를 구별한다. 경로 OR와 공통/제외조건 AND, 세칙 미공개는 지원조건 결과에 드러나야 하며 환산점수에 섞지 않는다. 이번 보완은 HTTP operation/물리 Schema 변경이나 런타임 구현을 뜻하지 않는다. source revision 불명확·신뢰도 소실은 X05 교차검증 차단 항목이다.
+
+## Follow-up executable contracts — 2026-12-12
+
+이번 증분의 실행 기준은 `supabase/candidates/internal_admissions_phase1/scenario.sql`과 실제 Dart repository다. 과거 설계용 OpenAPI 전체가 운영에 설치되었다는 뜻이 아니다.
+
+| RPC | 정확 요청 | 응답 |
+|---|---|---|
+| `internal_admissions_scenario_list` | `p_catalog_id:uuid` | 본인 계획 DTO 배열 |
+| `internal_admissions_scenario_save` | `p_id:uuid, p_expected:int, p_request:uuid, p_catalog_id:uuid, p_payload:object` | 저장 revision DTO |
+| `internal_admissions_scenario_remove` | `p_id:uuid, p_expected:int, p_request:uuid` | void |
+
+`p_payload`의 정확한 키는 `title`(trim 후1–60자), `scenario`, `csat`다. 뒤의 두 값 중 적어도 하나는 있어야 하며 기존 typed 시뮬레이션 입력을 재사용한다. 사진·raw OCR·임의 metadata를 넣지 않는다. DTO는 `id, revision, catalog_id, catalog, payload, baseline_revisions, created_at, recorded_at`이고 기준 실제 성적은 서버가 읽은 `{id,revision}` 목록만 참조한다. 실제 성적 수정 RPC를 호출하지 않는다. catalog별 본인 활성 계획은 하나이며 수정은 CAS, 네트워크 결과 불명은 같은 request/payload 재시도, 충돌은 재조회 후 사용자 수정이다. 삭제된 계획의 이전 저장 응답은 부활하지 않는다. Catalog/규칙 변경·기준 성적 변경은 복원 후 재계산·확인 대상으로 표시한다.
+
+권한은 기존 JWT 사용자·`account_service_allowed() IS TRUE`와 본인 RLS다. NULL lifecycle은 거부한다. catalog/goal 기존 RPC도 동일한 NULL 경계를 보강했다. 알려진 오류는 `REVISION_CONFLICT`, `REQUEST_REUSED`, `RECORD_DELETED`, `CATALOG_NOT_FOUND`, `SCENARIO_ALREADY_EXISTS`, typed payload 오류이며 다른 사용자 행을 반환하지 않는다.
+
+기존 Python 환산 service의 HTTPS proxy 뒤 loopback listener는 APP bearer와 WEB bearer에 동일 dispatch를 사용한다. `--web-origin`으로 승인된 정확 HTTPS Origin만 허용하며 기본은 WEB 허용0이다. OPTIONS는 Auth/DB를 읽지 않고 POST만 허용한다. Host·JSON·100KB·bearer·중복헤더/JSON키를 검사하며 응답은 no-store다. 로컬 검증은 실제 운영 TLS/proxy/Auth/탈퇴 검증을 대체하지 않는다.
+
+학교 응용문제의 `/school-generation/catalog`, `/jobs`, `/jobs/{id}/{status|run|result|retry}`는 **격리 합성 검수 어댑터의 POST 경로**다. 실제 서비스 API 공개·프리미엄 권한 활성화가 아니다. 기존 LAB Worker를 재사용하고 결과 manifest에 원본/content/rights revision, 검증기 버전, 각 PDF role/hash/page/size를 고정한다. `question`과 `answer_explanation`은 별도 PDF이며 공유 직전에 최신 원본 권리를 다시 확인한다. production queue/RPC·승인된 provider 연결은 별도 미완료 범위다.
