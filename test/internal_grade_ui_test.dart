@@ -100,7 +100,13 @@ void main() {
           ),
           home: RepaintBoundary(
             key: boundary,
-            child: Scaffold(body: child),
+            child: Scaffold(
+              appBar: AppBar(
+                toolbarHeight: 32,
+                title: const Text('합성 검수 · 실제 학생 아님', style: AppTokens.caption),
+              ),
+              body: child,
+            ),
           ),
         ),
       ),
@@ -117,7 +123,7 @@ void main() {
                   as RenderRepaintBoundary)
               .toImage(pixelRatio: 2);
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      final d = Directory('wiki/assets/internal-lab-phase1');
+      final d = Directory('wiki/assets/internal-lab-ui-quality/after');
       d.createSync(recursive: true);
       File('${d.path}/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
       image.dispose();
@@ -138,11 +144,11 @@ void main() {
     (t) async {
       await mount(t, GradeAnalysis(repository: await repo()), scale: 2);
       await t.scrollUntilVisible(
-        find.text('전체 · 5등급제'),
+        find.text('전체 평균등급'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('평균 2.0등급'), findsWidgets);
+      expect(find.text('2.00등급'), findsWidgets);
       expect(t.takeException(), isNull);
       await capture(t, 'analysis-200');
     },

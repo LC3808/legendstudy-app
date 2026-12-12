@@ -8,6 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/features/internal_grades/grade_batch_page.dart';
+import 'package:legendstudy_app/features/internal_grades/grade_registration_page.dart';
+import 'package:legendstudy_app/features/internal_grades/learning_overview_card.dart';
+import 'package:legendstudy_app/features/internal_grades/learning_insights_page.dart';
 import 'package:legendstudy_app/features/internal_grades/grade_home_page.dart';
 import 'package:legendstudy_app/features/internal_grades/grade_pages.dart'
     show GradeAnalysis;
@@ -93,7 +96,13 @@ void main() {
               home: RepaintBoundary(
                 key: boundary,
                 child: Scaffold(
-                  appBar: AppBar(title: const Text('합성 검수 · 실제 학생 아님')),
+                  appBar: AppBar(
+                    toolbarHeight: 32,
+                    title: const Text(
+                      '합성 검수 · 실제 학생 아님',
+                      style: AppTokens.caption,
+                    ),
+                  ),
                   body: child,
                 ),
               ),
@@ -115,14 +124,36 @@ void main() {
                       as RenderRepaintBoundary)
                   .toImage(pixelRatio: 2);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('wiki/assets/internal-lab-phase1/integrated-$name.png')
+          File('wiki/assets/internal-lab-ui-quality/after/integrated-$name.png')
               .writeAsBytesSync(bytes!.buffer.asUint8List());
           image.dispose();
         });
       }
 
-      await mount(GradeHome(repository: repo));
+      await mount(
+        GradeHome(
+          repository: repo,
+          targetPage: const Scaffold(),
+          targetSummary: '연세대학교 · 국어국문학과',
+          learningSummary: LearningOverviewCard(
+            repository: repo,
+            preview: true,
+            compact: true,
+          ),
+          studyInsights: LearningInsightsPage(repository: repo, preview: true),
+        ),
+      );
       await shot('home');
+      t.view.physicalSize = const Size(390, 900);
+      await t.pumpAndSettle();
+      await shot('home-390');
+      await mount(const GradeRegistrationPage());
+      await shot('registration-390');
+      t.view.physicalSize = const Size(360, 900);
+      await t.pumpAndSettle();
+      await shot('registration-360');
+      await mount(const GradeRegistrationPage(), scale: 2);
+      await shot('registration-200');
       await mount(
         GradeBatchPage(
           repository: repo,
@@ -144,8 +175,19 @@ void main() {
         ),
       );
       await shot('batch');
+      await t.ensureVisible(find.byKey(const ValueKey('batch-subject-0')));
+      await t.tap(find.byKey(const ValueKey('batch-subject-0')));
+      t.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await t.pumpAndSettle();
+      await shot('batch-keyboard');
+      expect(find.byKey(const ValueKey('batch-subject-0')), findsOneWidget);
+      t.view.resetViewInsets();
+      FocusManager.instance.primaryFocus?.unfocus();
       await mount(GradeAnalysis(repository: repo));
       await shot('analysis');
+      await t.tap(find.text('교과별'));
+      await t.pumpAndSettle();
+      await shot('subjects');
       await t.tap(find.text('학기 추이'));
       await t.pumpAndSettle();
       await shot('trend');

@@ -393,12 +393,12 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('문제지'), findsOneWidget);
       expect(find.text('정답·해설'), findsOneWidget);
-      await t.tap(find.text('무료 다운로드').first);
+      await t.tap(find.text('다운로드').first);
       await t.pumpAndSettle();
       expect(find.text('저장을 취소했어요.'), findsOneWidget);
       result = SchoolExamSaveResult.saved;
       await t.pump(const Duration(seconds: 5));
-      await t.tap(find.text('무료 다운로드').first);
+      await t.tap(find.text('다운로드').first);
       await t.pumpAndSettle();
       expect(find.text('PDF를 저장했어요.'), findsOneWidget);
     },

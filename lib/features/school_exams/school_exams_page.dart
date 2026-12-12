@@ -5,11 +5,86 @@ import 'package:image_picker/image_picker.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/supabase/supabase_providers.dart';
+import '../../core/theme/app_theme.dart';
+import '../internal_grades/lab_presentation.dart';
 import 'school_exams.dart';
 import 'school_exam_download.dart';
 import '../school/domain/school.dart';
 import '../school/presentation/school_search_picker.dart';
 import '../school/school_providers.dart';
+
+Widget _schoolPage({
+  required PreferredSizeWidget appBar,
+  required Widget body,
+}) => LabPageTheme(
+  child: Scaffold(
+    appBar: appBar,
+    body: SafeArea(top: false, child: body),
+  ),
+);
+
+class _SchoolFieldPair extends StatelessWidget {
+  const _SchoolFieldPair(this.first, this.second);
+  final Widget first, second;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, size) {
+      if (size.maxWidth < 280 ||
+          MediaQuery.textScalerOf(context).scale(16) > 23) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            first,
+            const SizedBox(height: LabSpace.field),
+            second,
+          ],
+        );
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: first),
+          const SizedBox(width: LabSpace.button),
+          Expanded(child: second),
+        ],
+      );
+    },
+  );
+}
+
+class _SchoolBadge extends StatelessWidget {
+  const _SchoolBadge(this.label, {this.highlight = false});
+  final String label;
+  final bool highlight;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    decoration: BoxDecoration(
+      color: highlight ? AppTokens.primarySoft : AppTokens.background,
+      borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+    ),
+    child: Text(
+      label,
+      style: AppTokens.caption.copyWith(
+        color: highlight ? AppTokens.primaryInk : AppTokens.textSecondary,
+      ),
+    ),
+  );
+}
+
+const _schoolFixture = Padding(
+  padding: EdgeInsets.only(bottom: LabSpace.gap),
+  child: Text('합성 검수자료 · 실제 기출 아님', style: AppTokens.caption),
+);
+
+String _schoolTitle(SchoolExamRecord row) =>
+    row.synthetic ? row.title.replaceFirst(' — 실제 기출 아님', '') : row.title;
+
+String _schoolTerm(SchoolExamRecord row) => [
+  if (row.data['academic_year'] != null) '${row.data['academic_year']}학년도',
+  if (row.data['grade'] != null) '${row.data['grade']}학년',
+  if (row.data['semester'] != null) '${row.data['semester']}학기',
+].join(' · ');
 
 class SchoolExamsPage extends ConsumerStatefulWidget {
   const SchoolExamsPage({
@@ -133,29 +208,52 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
         load();
       }
     });
-    return Scaffold(
+    Widget filter<T>(
+      String label,
+      T? value,
+      Map<T, String> choices,
+      ValueChanged<T?> change,
+    ) => DropdownButtonFormField<T>(
+      key: ValueKey('school-filter-$label-$value'),
+      initialValue: value,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: label),
+      items: [
+        DropdownMenuItem<T>(value: null, child: const Text('전체')),
+        for (final e in choices.entries)
+          DropdownMenuItem(value: e.key, child: Text(e.value)),
+      ],
+      onChanged: change,
+    );
+    return _schoolPage(
       appBar: AppBar(
-        title: Text(widget.uploadsOnly ? '업로드 및 검수 상태' : '우리 학교 기출문제'),
+        title: Text(
+          widget.uploadsOnly ? '내 업로드' : '우리 학교 기출문제',
+          maxLines: 2,
+          softWrap: true,
+        ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(LabSpace.page),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: [
-          if (widget.repository?.synthetic == true)
-            const Text('격리 검수 · 합성 자료이며 실제 학교 기출문제가 아닙니다.'),
-          const Text('공개 검수와 이용권한 확인을 마친 기출문제는 무료예요.'),
+          if (widget.repository?.synthetic == true) _schoolFixture,
           if (!widget.uploadsOnly) ...[
             TextField(
               controller: school,
+              textInputAction: TextInputAction.next,
               onChanged: (_) => selectedSchool = null,
               decoration: const InputDecoration(
-                labelText: '학교 검색 · 없으면 다른 학교도 찾아보세요',
+                labelText: '학교',
+                hintText: '학교 이름으로 검색',
+                prefixIcon: Icon(Icons.school_outlined),
               ),
             ),
-            if (selectedSchool != null)
-              Text('선택한 학교 · ${selectedSchool!.name}'),
-            if (widget.repository?.synthetic != true)
+            if (widget.repository?.synthetic != true) ...[
+              const SizedBox(height: LabSpace.caption),
               ExpansionTile(
-                title: const Text('학교 코드로 정확히 찾기'),
+                tilePadding: EdgeInsets.zero,
+                title: const Text('학교 찾아서 선택', style: AppTokens.secondary),
                 children: [
                   SchoolSearchPicker(
                     inlineSearch: true,
@@ -168,57 +266,140 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                   ),
                 ],
               ),
+            ],
+            const SizedBox(height: LabSpace.field),
+            _SchoolFieldPair(
+              TextField(
+                controller: year,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(
+                  labelText: '학년도',
+                  hintText: '전체',
+                ),
+              ),
+              filter<int>('학년', grade, const {
+                1: '1학년',
+                2: '2학년',
+                3: '3학년',
+              }, (v) => setState(() => grade = v)),
+            ),
+            const SizedBox(height: LabSpace.field),
+            _SchoolFieldPair(
+              filter<int>('학기', semester, const {
+                1: '1학기',
+                2: '2학기',
+              }, (v) => setState(() => semester = v)),
+              filter<String>('시험 유형', examType, const {
+                'midterm': '중간고사',
+                'final': '기말고사',
+                'performance': '수행평가',
+                'other': '기타',
+              }, (v) => setState(() => examType = v)),
+            ),
+            const SizedBox(height: LabSpace.field),
             TextField(
               controller: subject,
-              decoration: const InputDecoration(labelText: '과목'),
+              textInputAction: TextInputAction.search,
+              decoration: const InputDecoration(
+                labelText: '과목',
+                hintText: '예: 국어, 수학',
+              ),
+              onSubmitted: (_) {
+                FocusManager.instance.primaryFocus?.unfocus();
+                load();
+              },
             ),
-            TextField(
-              controller: year,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: '학년도'),
+            const SizedBox(height: LabSpace.field),
+            FilledButton.icon(
+              onPressed: loading
+                  ? null
+                  : () {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      load();
+                    },
+              icon: const Icon(Icons.search),
+              label: const Text('검색'),
             ),
-            Wrap(
-              spacing: 12,
-              children: [
-                DropdownButton<int>(
-                  value: grade,
-                  hint: const Text('모든 학년'),
-                  items: [
-                    const DropdownMenuItem(value: null, child: Text('모든 학년')),
-                    for (final v in [1, 2, 3])
-                      DropdownMenuItem(value: v, child: Text('$v학년')),
-                  ],
-                  onChanged: (v) => setState(() => grade = v),
-                ),
-                DropdownButton<int>(
-                  value: semester,
-                  hint: const Text('모든 학기'),
-                  items: [
-                    const DropdownMenuItem(value: null, child: Text('모든 학기')),
-                    for (final v in [1, 2])
-                      DropdownMenuItem(value: v, child: Text('$v학기')),
-                  ],
-                  onChanged: (v) => setState(() => semester = v),
-                ),
-                DropdownButton<String>(
-                  value: examType,
-                  hint: const Text('모든 시험'),
-                  items: const [
-                    DropdownMenuItem(value: null, child: Text('모든 시험')),
-                    DropdownMenuItem(value: 'midterm', child: Text('중간')),
-                    DropdownMenuItem(value: 'final', child: Text('기말')),
-                    DropdownMenuItem(value: 'performance', child: Text('수행평가')),
-                    DropdownMenuItem(value: 'other', child: Text('기타')),
-                  ],
-                  onChanged: (v) => setState(() => examType = v),
-                ),
-              ],
+            const SizedBox(height: LabSpace.section),
+            LabSectionHeader(
+              '기출 자료',
+              action: const _SchoolBadge('무료', highlight: true),
             ),
-            FilledButton(
-              onPressed: loading ? null : load,
-              child: const Text('검색'),
-            ),
+          ] else ...[
+            const LabSectionHeader('검수 현황'),
           ],
+          if (loading) const LinearProgressIndicator(),
+          if (error != null) ...[
+            Text(error!, style: AppTokens.secondary),
+            const SizedBox(height: LabSpace.button),
+            OutlinedButton(onPressed: load, child: const Text('다시 시도')),
+          ],
+          if (!loading && error == null && rows.isEmpty)
+            LabSurface(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.uploadsOnly ? '아직 올린 자료가 없어요' : '자료가 아직 없어요',
+                    style: LabText.card,
+                  ),
+                  const SizedBox(height: LabSpace.caption),
+                  Text(
+                    widget.uploadsOnly
+                        ? '시험지를 올리면 여기에서 검수 상태를 볼 수 있어요.'
+                        : '학교나 시험 조건을 바꿔 찾아보세요.',
+                    style: AppTokens.secondary,
+                  ),
+                ],
+              ),
+            ),
+          for (final row in rows)
+            Padding(
+              padding: const EdgeInsets.only(bottom: LabSpace.gap),
+              child: LabSurface(
+                padding: EdgeInsets.zero,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+                  onTap: () => open(row),
+                  child: Padding(
+                    padding: const EdgeInsets.all(LabSpace.card),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(row.school, style: AppTokens.caption),
+                        const SizedBox(height: LabSpace.caption),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                _schoolTitle(row),
+                                style: LabText.card,
+                              ),
+                            ),
+                            const SizedBox(width: LabSpace.caption),
+                            const Icon(Icons.chevron_right, size: 20),
+                          ],
+                        ),
+                        const SizedBox(height: LabSpace.caption),
+                        Text(
+                          '${row.subject} · ${_schoolTerm(row)}',
+                          style: AppTokens.secondary,
+                        ),
+                        if (widget.uploadsOnly) ...[
+                          const SizedBox(height: LabSpace.button),
+                          _SchoolBadge(
+                            row.statusLabel,
+                            highlight: row.status == 'approved',
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          const SizedBox(height: LabSpace.section),
           OutlinedButton.icon(
             onPressed: repo?.owner == null
                 ? null
@@ -230,10 +411,11 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                     );
                     load();
                   },
-            icon: const Icon(Icons.upload_file),
-            label: const Text('시험지 업로드'),
+            icon: const Icon(Icons.upload_file_outlined),
+            label: const Text('시험지 업로드', maxLines: 2, softWrap: true),
           ),
-          if (!widget.uploadsOnly && repo?.owner != null)
+          if (!widget.uploadsOnly && repo?.owner != null) ...[
+            const SizedBox(height: LabSpace.button),
             TextButton(
               onPressed: () async {
                 await Navigator.push(
@@ -250,55 +432,39 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
               },
               child: const Text('내 업로드 · 검수 상태'),
             ),
-          if (repo?.owner == null) const Text('업로드와 내 자료 확인은 로그인이 필요해요.'),
-          if (loading) const LinearProgressIndicator(),
-          if (error != null) ...[
-            Text(error!),
-            TextButton(onPressed: load, child: const Text('다시 시도')),
           ],
-          if (!loading && error == null && rows.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(24),
-              child: Text('자료가 아직 없어요. 학교 조건을 지우면 다른 학교 자료를 찾을 수 있어요.'),
-            ),
-          for (final row in rows)
-            Card(
-              child: ListTile(
-                isThreeLine: true,
-                title: Text(row.title),
-                subtitle: Text(
-                  '${row.school} · ${row.subject} · ${row.data['academic_year']}학년도\n${row.data['grade']}학년 ${row.data['semester']}학기 · ${row.roleLabel} · ${row.statusLabel}${row.synthetic ? ' · 합성 검수자료' : ''}',
-                ),
-                onTap: () async {
-                  try {
-                    final capturedRepo = repo!;
-                    final files = await capturedRepo.read(row);
-                    if (repo != capturedRepo) return;
-                    if (!context.mounted) return;
-                    await Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => SchoolExamReadPage(
-                          record: row,
-                          files: files,
-                          repository: capturedRepo,
-                          downloadService: widget.downloadService,
-                        ),
-                      ),
-                    );
-                    load();
-                  } catch (_) {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('접근 권한이 없거나 철회된 자료예요.')),
-                      );
-                    }
-                  }
-                },
-              ),
-            ),
+          if (repo?.owner == null) ...[
+            const SizedBox(height: LabSpace.caption),
+            const Text('자료 업로드는 로그인 후 이용할 수 있어요.', style: AppTokens.caption),
+          ],
         ],
       ),
     );
+  }
+
+  Future<void> open(SchoolExamRecord row) async {
+    try {
+      final capturedRepo = repo!;
+      final files = await capturedRepo.read(row);
+      if (repo != capturedRepo || !mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SchoolExamReadPage(
+            record: row,
+            files: files,
+            repository: capturedRepo,
+            downloadService: widget.downloadService,
+          ),
+        ),
+      );
+      load();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('접근 권한이 없거나 철회된 자료예요.')));
+      }
+    }
   }
 }
 
@@ -477,16 +643,41 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     if (locked) {
       return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
     }
-    return Scaffold(
-      appBar: AppBar(title: const Text('시험지 업로드')),
+    Widget field(String key, String label, {bool required = true}) =>
+        TextFormField(
+          controller: fields[key],
+          enabled: !busy,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => pending = null,
+          decoration: InputDecoration(labelText: label),
+          validator: (v) =>
+              required && (v?.trim().isEmpty ?? true) ? '입력해 주세요.' : null,
+        );
+    Widget choice<T>(
+      String label,
+      T value,
+      Map<T, String> values,
+      ValueChanged<T?> change,
+    ) => DropdownButtonFormField<T>(
+      initialValue: value,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: label),
+      items: [
+        for (final e in values.entries)
+          DropdownMenuItem(value: e.key, child: Text(e.value)),
+      ],
+      onChanged: busy ? null : change,
+    );
+    return _schoolPage(
+      appBar: AppBar(title: const Text('시험지 업로드', maxLines: 2, softWrap: true)),
       body: Form(
         key: form,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(LabSpace.page),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
-            const Text(
-              '원본은 비공개로 보관해요. 이름·학번·답안 흔적은 검수하며, 업로드만으로 공개되지 않아요. 자료 전체 40쪽·80MB, 파일당 20MB까지 지원해요.',
-            ),
+            if (widget.repository.synthetic) _schoolFixture,
+            const LabSectionHeader('시험 정보'),
             if (widget.repository.synthetic)
               OutlinedButton(
                 onPressed: busy
@@ -510,188 +701,217 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                   pending = null;
                 }),
               ),
-            if (fields['school_name']!.text.isNotEmpty)
-              Text('선택한 학교: ${fields['school_name']!.text}'),
-            for (final entry in {
-              'exam_name': '실제 시험 명칭',
-              'subject': '과목',
-              'curriculum': '교육과정',
-              'publisher': '출판사 (선택)',
-              'textbook': '교과서 (선택)',
-              'scope': '시험 범위 (선택)',
-              'exam_date': '시행일 YYYY-MM-DD (선택)',
-            }.entries)
+            if (fields['school_name']!.text.isNotEmpty) ...[
+              const SizedBox(height: LabSpace.caption),
+              Text(fields['school_name']!.text, style: AppTokens.secondary),
+            ],
+            const SizedBox(height: LabSpace.field),
+            field('exam_name', '시험명'),
+            const SizedBox(height: LabSpace.field),
+            _SchoolFieldPair(
+              field('subject', '과목'),
+              field('curriculum', '교육과정'),
+            ),
+            const SizedBox(height: LabSpace.field),
+            _SchoolFieldPair(
               TextFormField(
-                controller: fields[entry.key],
+                controller: year,
                 enabled: !busy,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.next,
                 onChanged: (_) => pending = null,
-                decoration: InputDecoration(labelText: entry.value),
-                validator: (v) =>
-                    ![
-                          'publisher',
-                          'textbook',
-                          'scope',
-                          'exam_date',
-                        ].contains(entry.key) &&
-                        (v?.trim().isEmpty ?? true)
-                    ? '입력해 주세요.'
-                    : null,
+                decoration: const InputDecoration(labelText: '학년도'),
+                validator: (s) =>
+                    int.tryParse(s ?? '') == null ? '학년도를 확인해 주세요.' : null,
               ),
-            TextFormField(
-              controller: year,
-              enabled: !busy,
-              keyboardType: TextInputType.number,
-              onChanged: (_) => pending = null,
-              decoration: const InputDecoration(labelText: '학년도'),
-              validator: (s) =>
-                  int.tryParse(s ?? '') == null ? '학년도를 확인해 주세요.' : null,
+              choice<int>(
+                '학년',
+                grade,
+                const {1: '1학년', 2: '2학년', 3: '3학년'},
+                (v) => setState(() {
+                  grade = v!;
+                  pending = null;
+                }),
+              ),
             ),
-            Wrap(
-              spacing: 16,
+            const SizedBox(height: LabSpace.field),
+            _SchoolFieldPair(
+              choice<int>(
+                '학기',
+                semester,
+                const {1: '1학기', 2: '2학기'},
+                (v) => setState(() {
+                  semester = v!;
+                  pending = null;
+                }),
+              ),
+              choice<String>(
+                '시험 유형',
+                type,
+                const {
+                  'midterm': '중간고사',
+                  'final': '기말고사',
+                  'performance': '수행평가',
+                  'other': '기타',
+                },
+                (v) {
+                  type = v!;
+                  pending = null;
+                },
+              ),
+            ),
+            const SizedBox(height: LabSpace.field),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('교과서 · 범위 등 추가 정보', style: AppTokens.secondary),
               children: [
-                DropdownButton<int>(
-                  value: grade,
-                  items: [
-                    for (final n in [1, 2, 3])
-                      DropdownMenuItem(value: n, child: Text('$n학년')),
-                  ],
-                  onChanged: busy
-                      ? null
-                      : (v) => setState(() {
-                          grade = v!;
-                          pending = null;
-                        }),
-                ),
-                DropdownButton<int>(
-                  value: semester,
-                  items: [
-                    for (final n in [1, 2])
-                      DropdownMenuItem(value: n, child: Text('$n학기')),
-                  ],
-                  onChanged: busy
-                      ? null
-                      : (v) => setState(() {
-                          semester = v!;
-                          pending = null;
-                        }),
-                ),
-              ],
-            ),
-            DropdownButtonFormField<String>(
-              initialValue: type,
-              decoration: const InputDecoration(labelText: '표준 시험 유형'),
-              items: const [
-                DropdownMenuItem(value: 'midterm', child: Text('중간고사')),
-                DropdownMenuItem(value: 'final', child: Text('기말고사')),
-                DropdownMenuItem(value: 'performance', child: Text('수행평가')),
-                DropdownMenuItem(value: 'other', child: Text('기타')),
-              ],
-              onChanged: busy
-                  ? null
-                  : (v) {
-                      type = v!;
-                      pending = null;
-                    },
-            ),
-            DropdownButtonFormField<String>(
-              initialValue: role,
-              decoration: const InputDecoration(labelText: '자료 유형'),
-              items: const [
-                DropdownMenuItem(value: 'question', child: Text('문제지')),
-                DropdownMenuItem(value: 'answer', child: Text('정답표')),
-                DropdownMenuItem(value: 'explanation', child: Text('해설')),
-              ],
-              onChanged: busy
-                  ? null
-                  : (v) {
-                      role = v!;
-                      pending = null;
-                    },
-            ),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final e in {
-                  'camera': '카메라 촬영',
-                  'photos': '여러 사진',
-                  'pdf': 'PDF 선택',
+                for (final entry in {
+                  'publisher': '출판사',
+                  'textbook': '교과서',
+                  'scope': '시험 범위',
+                  'exam_date': '시행일 YYYY-MM-DD',
                 }.entries)
-                  OutlinedButton(
-                    onPressed: busy ? null : () => pick(e.key),
-                    child: Text(e.value),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: LabSpace.field),
+                    child: field(entry.key, entry.value, required: false),
                   ),
               ],
             ),
+            const SizedBox(height: LabSpace.section),
+            const LabSectionHeader('자료 선택'),
+            choice<String>(
+              '자료 유형',
+              role,
+              const {'question': '문제지', 'answer': '정답표', 'explanation': '해설'},
+              (v) {
+                role = v!;
+                pending = null;
+              },
+            ),
+            const SizedBox(height: LabSpace.field),
+            _SchoolFieldPair(
+              OutlinedButton.icon(
+                onPressed: busy ? null : () => pick('camera'),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: const Text('카메라 촬영'),
+              ),
+              OutlinedButton.icon(
+                onPressed: busy ? null : () => pick('photos'),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('여러 사진'),
+              ),
+            ),
+            const SizedBox(height: LabSpace.button),
+            OutlinedButton.icon(
+              onPressed: busy ? null : () => pick('pdf'),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: const Text('PDF 선택'),
+            ),
+            const SizedBox(height: LabSpace.caption),
+            const Text('파일당 20MB · 총 40쪽 / 80MB', style: AppTokens.caption),
+            const SizedBox(height: LabSpace.gap),
             for (var i = 0; i < files.length; i++)
-              Card(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TextButton(
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => SchoolExamFilePreview(
-                            file: files[i],
-                            repository: widget.repository,
+              Padding(
+                padding: const EdgeInsets.only(bottom: LabSpace.gap),
+                child: LabSurface(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text('${i + 1}. ${files[i].name}', style: LabText.card),
+                      const SizedBox(height: LabSpace.caption),
+                      Text('${files[i].pageCount}쪽', style: AppTokens.caption),
+                      const SizedBox(height: LabSpace.button),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => SchoolExamFilePreview(
+                              file: files[i],
+                              repository: widget.repository,
+                            ),
                           ),
                         ),
+                        icon: const Icon(Icons.visibility_outlined),
+                        label: const Text('미리보기'),
                       ),
-                      child: Text(
-                        '${i + 1}. ${files[i].name} · ${files[i].pageCount}쪽',
+                      const SizedBox(height: LabSpace.button),
+                      Wrap(
+                        spacing: LabSpace.button,
+                        runSpacing: LabSpace.button,
+                        children: [
+                          IconButton(
+                            tooltip: '앞으로',
+                            onPressed: busy || i == 0
+                                ? null
+                                : () => setState(() {
+                                    final f = files.removeAt(i);
+                                    files.insert(i - 1, f);
+                                    pending = null;
+                                  }),
+                            icon: const Icon(Icons.arrow_upward),
+                          ),
+                          IconButton(
+                            tooltip: '뒤로',
+                            onPressed: busy || i == files.length - 1
+                                ? null
+                                : () => setState(() {
+                                    final f = files.removeAt(i);
+                                    files.insert(i + 1, f);
+                                    pending = null;
+                                  }),
+                            icon: const Icon(Icons.arrow_downward),
+                          ),
+                          IconButton(
+                            tooltip: '페이지 삭제',
+                            onPressed: busy
+                                ? null
+                                : () => setState(() {
+                                    files.removeAt(i);
+                                    pending = null;
+                                  }),
+                            icon: const Icon(Icons.delete_outline),
+                          ),
+                        ],
                       ),
-                    ),
-                    Wrap(
-                      children: [
-                        IconButton(
-                          tooltip: '앞으로',
-                          onPressed: busy || i == 0
-                              ? null
-                              : () => setState(() {
-                                  final f = files.removeAt(i);
-                                  files.insert(i - 1, f);
-                                  pending = null;
-                                }),
-                          icon: const Icon(Icons.arrow_upward),
-                        ),
-                        IconButton(
-                          tooltip: '뒤로',
-                          onPressed: busy || i == files.length - 1
-                              ? null
-                              : () => setState(() {
-                                  final f = files.removeAt(i);
-                                  files.insert(i + 1, f);
-                                  pending = null;
-                                }),
-                          icon: const Icon(Icons.arrow_downward),
-                        ),
-                        IconButton(
-                          tooltip: '페이지 삭제',
-                          onPressed: busy
-                              ? null
-                              : () => setState(() {
-                                  files.removeAt(i);
-                                  pending = null;
-                                }),
-                          icon: const Icon(Icons.delete_outline),
-                        ),
-                      ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
+            const SizedBox(height: LabSpace.section),
+            LabSurface(
+              color: AppTokens.primarySoft,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('공개 전 검수해요', style: LabText.card),
+                  const SizedBox(height: LabSpace.caption),
+                  const Text(
+                    '원본은 비공개로 보관해요. 이름·학번·답안 흔적과 이용권한을 확인한 뒤 공개 여부를 검수해요.',
+                    style: AppTokens.secondary,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: LabSpace.gap),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
               value: confirmed,
               onChanged: busy ? null : (v) => setState(() => confirmed = v!),
-              title: const Text('시험 정보와 파일 순서를 확인했어요. 공개 전 별도 검수가 필요함을 이해했어요.'),
-            ),
-            if (error != null)
-              Text(
-                error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              title: const Text(
+                '시험 정보와 파일 순서를 확인했어요. 공개 전 별도 검수가 필요함을 이해했어요.',
+                style: AppTokens.body,
               ),
-            if (busy) const LinearProgressIndicator(),
+            ),
+            const SizedBox(height: LabSpace.gap),
+            if (error != null) ...[
+              Text(error!, style: const TextStyle(color: AppTokens.dangerInk)),
+              const SizedBox(height: LabSpace.button),
+            ],
+            if (busy) ...[
+              const LinearProgressIndicator(),
+              const SizedBox(height: LabSpace.button),
+            ],
             FilledButton(
               onPressed: busy || !confirmed || files.isEmpty ? null : save,
               child: const Text('비공개 업로드'),
@@ -729,8 +949,8 @@ class _SchoolExamFilePreviewState extends ConsumerState<SchoolExamFilePreview> {
       return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
     }
     final file = widget.file;
-    return Scaffold(
-      appBar: AppBar(title: Text(file.name)),
+    return _schoolPage(
+      appBar: AppBar(title: Text(file.name, maxLines: 2, softWrap: true)),
       body: file.isPdf
           ? PdfViewer.data(
               file.bytes,
@@ -832,53 +1052,111 @@ class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
       return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
     }
     final record = widget.record;
-    return Scaffold(
-      appBar: AppBar(title: Text(record.title)),
+    return _schoolPage(
+      appBar: AppBar(title: const Text('기출 자료', maxLines: 2, softWrap: true)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(LabSpace.page),
         children: [
-          Text('${record.school} · ${record.subject}'),
-          Text(record.statusLabel),
-          if (record.status == 'approved')
-            const Text('검수된 공개 자료 · 무료 열람 및 PDF 다운로드'),
-          if (record.synthetic) const Text('합성 검수자료 · 실제 기출 아님'),
+          if (record.synthetic) _schoolFixture,
+          Text(record.school, style: AppTokens.secondary),
+          const SizedBox(height: LabSpace.caption),
+          Text(_schoolTitle(record), style: LabText.title),
+          const SizedBox(height: LabSpace.caption),
+          Text(
+            '${record.subject} · ${_schoolTerm(record)}',
+            style: AppTokens.secondary,
+          ),
+          const SizedBox(height: LabSpace.gap),
+          Wrap(
+            spacing: LabSpace.caption,
+            runSpacing: LabSpace.caption,
+            children: [
+              if (record.status == 'approved')
+                const _SchoolBadge('무료', highlight: true),
+              _SchoolBadge(
+                record.status == 'approved' ? '검수 완료' : record.statusLabel,
+              ),
+            ],
+          ),
+          const SizedBox(height: LabSpace.section),
           if (widget.files.isEmpty)
-            const Text('열람할 파일이 없어요. 파일 검증 또는 검수 완료가 필요해요.'),
-          if (busy) const LinearProgressIndicator(),
+            const Text(
+              '열람할 파일이 없어요. 검수 상태를 확인해 주세요.',
+              style: AppTokens.secondary,
+            ),
+          if (busy) ...[
+            const LinearProgressIndicator(),
+            const SizedBox(height: LabSpace.gap),
+          ],
           for (final file in widget.files)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+            Padding(
+              padding: const EdgeInsets.only(bottom: LabSpace.gap),
+              child: LabSurface(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      file.roleLabel,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    Text('${file.name} · ${file.pageCount}쪽'),
-                    Wrap(
-                      spacing: 8,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TextButton.icon(
-                          onPressed: busy ? null : () => preview(file),
-                          icon: const Icon(Icons.visibility_outlined),
-                          label: const Text('미리보기'),
-                        ),
-                        if (file.isPdf)
-                          TextButton.icon(
-                            onPressed: busy ? null : () => download(file),
-                            icon: const Icon(Icons.download_outlined),
-                            label: const Text('무료 다운로드'),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppTokens.primarySoft,
+                            borderRadius: BorderRadius.circular(
+                              AppTokens.radiusMd,
+                            ),
                           ),
+                          child: Icon(
+                            file.isPdf
+                                ? Icons.picture_as_pdf_outlined
+                                : Icons.image_outlined,
+                            color: AppTokens.primary,
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(width: LabSpace.button),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(file.roleLabel, style: LabText.card),
+                              const SizedBox(height: LabSpace.caption),
+                              Text(
+                                '${file.name} · ${file.pageCount}쪽',
+                                style: AppTokens.caption,
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
+                    const SizedBox(height: LabSpace.gap),
+                    if (file.isPdf)
+                      _SchoolFieldPair(
+                        OutlinedButton.icon(
+                          onPressed: busy ? null : () => preview(file),
+                          icon: const Icon(Icons.visibility_outlined, size: 20),
+                          label: const Text('미리보기'),
+                        ),
+                        FilledButton.icon(
+                          onPressed: busy ? null : () => download(file),
+                          icon: const Icon(Icons.download_outlined, size: 20),
+                          label: const Text('다운로드'),
+                        ),
+                      )
+                    else
+                      OutlinedButton.icon(
+                        onPressed: busy ? null : () => preview(file),
+                        icon: const Icon(Icons.visibility_outlined),
+                        label: const Text('미리보기'),
+                      ),
                   ],
                 ),
               ),
             ),
           if ((record.canWithdraw || record.status != 'approved') &&
-              record.status != 'withdrawn')
+              record.status != 'withdrawn') ...[
+            const SizedBox(height: LabSpace.gap),
             OutlinedButton(
               onPressed: busy
                   ? null
@@ -892,6 +1170,7 @@ class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
                     },
               child: const Text('내 업로드 철회'),
             ),
+          ],
         ],
       ),
     );

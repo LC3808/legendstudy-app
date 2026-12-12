@@ -1,3 +1,6 @@
+import 'lab_presentation.dart';
+import '../../core/theme/app_theme.dart';
+
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -585,182 +588,281 @@ class _TranscriptCaptureState extends ConsumerState<TranscriptCapturePage> {
           ),
         ),
     ];
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(batchMode && table != null ? '성적표 확인' : '성적표 사진 · PDF 입력'),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text(
-            '같은 학기의 성적표를 함께 올려 주세요. 원본은 저장하지 않으며, 화면을 닫으면 인식 초안이 사라져요.',
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            children: [
-              OutlinedButton.icon(
-                onPressed: busy ? null : () => add(source: ImageSource.camera),
-                icon: const Icon(Icons.camera_alt_outlined),
-                label: const Text('촬영'),
-              ),
-              OutlinedButton.icon(
-                onPressed: busy ? null : () => add(source: ImageSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined),
-                label: const Text('사진 선택'),
-              ),
-              OutlinedButton.icon(
-                onPressed: busy ? null : () => add(pdf: true),
-                icon: const Icon(Icons.picture_as_pdf_outlined),
-                label: const Text('PDF 선택'),
-              ),
-            ],
-          ),
-          TextButton.icon(
-            onPressed: busy
-                ? null
-                : (widget.onManualEntry ?? () => Navigator.of(context).pop()),
-            icon: const Icon(Icons.edit_outlined),
-            label: const Text('직접 입력으로 전환'),
-          ),
-          if (batchMode && table != null)
-            ExpansionTile(
-              title: Text('원본 ${pages.length}페이지 보기'),
-              children: pageWidgets,
-            )
-          else
-            ...pageWidgets,
-          DropdownButtonFormField<String>(
-            initialValue: scheme,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: '성적표 기본 평가체계'),
-            items: const [
-              DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
-              DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
-              DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
-            ],
-            onChanged: busy
-                ? null
-                : (v) => setState(() {
-                    invalidate();
-                    scheme = v!;
-                  }),
-          ),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: busy || pages.isEmpty || saved.isNotEmpty
-                ? null
-                : recognize,
-            child: const Text('표 인식하기'),
-          ),
-          if (busy) const LinearProgressIndicator(),
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(
-                error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ),
-          if (table != null) ...[
-            const Divider(height: 32),
+    return LabPageTheme(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(batchMode && table != null ? '성적표 인식 결과' : '성적표 등록'),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(LabSpace.page),
+          children: [
             Text(
-              '인식한 ${rows.length}개 행',
-              style: Theme.of(context).textTheme.titleLarge,
+              table == null ? '성적표를 선택해 주세요' : '${rows.length}과목을 인식했어요',
+              style: LabText.title,
             ),
+            const SizedBox(height: 8),
             Text(
-              batchMode ? '전체 성적을 확인하고, 강조된 항목만 수정해 주세요. 미이수 행은 저장에서 제외해요.' : '각 행을 열어 원본 영역과 모든 셀을 대조해 주세요. 빈 값은 0으로 바꾸지 않으며, 미이수 행은 저장에서 제외해요.',
+              table == null
+                  ? '같은 학기 자료를 함께 올릴 수 있어요.'
+                  : '원본과 비교하고 필요한 항목만 수정해요.',
+              style: AppTokens.secondary,
             ),
-            if (table!.issues.isNotEmpty)
-              Text(
-                '표 확인 필요: ${table!.issues.join(', ')}\n인식되지 않은 행이 없는지 원본의 전체 과목 수와 대조하세요.',
+            const SizedBox(height: 24),
+            if (table == null) ...[
+              Wrap(
+                spacing: LabSpace.button,
+                runSpacing: LabSpace.button,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => add(source: ImageSource.camera),
+                    icon: const Icon(Icons.camera_alt_outlined),
+                    label: const Text('촬영'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => add(source: ImageSource.gallery),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: const Text('사진 선택'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: busy ? null : () => add(pdf: true),
+                    icon: const Icon(Icons.picture_as_pdf_outlined),
+                    label: const Text('PDF 선택'),
+                  ),
+                ],
               ),
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              value: sameTerm,
-              onChanged: busy ? null : (v) => setState(() => sameTerm = v!),
-              title: Text(
-                batchMode
-                    ? '원본과 전체 성적을 확인했어요. 같은 학생·학기이며 빠지거나 중복된 과목이 없어요.'
-                    : '모든 페이지가 같은 학생·학기이며, 빠지거나 중복된 행이 없는지 확인했어요.',
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: busy
+                    ? null
+                    : (widget.onManualEntry ??
+                          () => Navigator.of(context).pop()),
+                icon: const Icon(Icons.edit_outlined),
+                label: const Text('직접 입력으로 전환'),
               ),
-            ),
-            for (var i = 0; i < rows.length; i++) ...[
-              ListTile(
+            ] else
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: const Text('사진 · PDF 다시 선택'),
+                children: [
+                  Wrap(
+                    spacing: LabSpace.button,
+                    runSpacing: LabSpace.button,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: busy
+                            ? null
+                            : () => add(source: ImageSource.camera),
+                        icon: const Icon(Icons.camera_alt_outlined),
+                        label: const Text('촬영'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: busy
+                            ? null
+                            : () => add(source: ImageSource.gallery),
+                        icon: const Icon(Icons.photo_library_outlined),
+                        label: const Text('사진 선택'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: busy ? null : () => add(pdf: true),
+                        icon: const Icon(Icons.picture_as_pdf_outlined),
+                        label: const Text('PDF 선택'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  TextButton.icon(
+                    onPressed: busy
+                        ? null
+                        : (widget.onManualEntry ??
+                              () => Navigator.of(context).pop()),
+                    icon: const Icon(Icons.edit_outlined),
+                    label: const Text('직접 입력으로 전환'),
+                  ),
+                ],
+              ),
+            const SizedBox(height: 16),
+            if (batchMode && table != null)
+              ExpansionTile(
+                title: Text('원본 ${pages.length}페이지 보기'),
+                children: pageWidgets,
+              )
+            else
+              ...pageWidgets,
+            const SizedBox(height: 24),
+            if (table == null) ...[
+              DropdownButtonFormField<String>(
+                initialValue: scheme,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: '성적표 평가체계'),
+                items: const [
+                  DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
+                  DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
+                  DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        invalidate();
+                        scheme = v!;
+                      }),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: busy || pages.isEmpty || saved.isNotEmpty
+                    ? null
+                    : recognize,
+                child: const Text('표 인식하기'),
+              ),
+            ] else
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: const Text('인식 설정'),
+                children: [
+                  DropdownButtonFormField<String>(
+                    initialValue: scheme,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: '성적표 평가체계'),
+                    items: const [
+                      DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
+                      DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
+                      DropdownMenuItem(
+                        value: 'achievement',
+                        child: Text('성취도 전용'),
+                      ),
+                    ],
+                    onChanged: busy
+                        ? null
+                        : (v) => setState(() {
+                            invalidate();
+                            scheme = v!;
+                          }),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: busy || pages.isEmpty || saved.isNotEmpty
+                        ? null
+                        : recognize,
+                    child: const Text('표 인식하기'),
+                  ),
+                ],
+              ),
+            const SizedBox(height: 24),
+            if (busy) const LinearProgressIndicator(),
+            if (error != null)
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            if (table != null) ...[
+              const Divider(height: 32),
+              Text('과목별 성적', style: LabText.section),
+              const SizedBox(height: 16),
+              const Text('확인이 필요한 과목을 눌러 수정해 주세요.', style: AppTokens.secondary),
+              const SizedBox(height: 16),
+              if (table!.issues.isNotEmpty)
+                TextButton.icon(
+                  onPressed: () => showLabDetails(
+                    context,
+                    '인식 결과 확인',
+                    Text('${table!.issues.join(', ')}\n원본의 전체 과목 수와 대조해 주세요.'),
+                  ),
+                  icon: const Icon(Icons.info_outline),
+                  label: const Text('원본 확인이 필요해요'),
+                ),
+              CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
+                value: sameTerm,
+                onChanged: busy ? null : (v) => setState(() => sameTerm = v!),
                 title: Text(
-                  '${i + 1}. ${rows[i].fields['subject_name']?.value ?? '과목명 확인 필요'}',
+                  batchMode
+                      ? '같은 학생·학기이며, 빠지거나 중복된 과목이 없어요.'
+                      : '모든 페이지가 같은 학생·학기이며, 빠지거나 중복된 행이 없는지 확인했어요.',
                 ),
-                leading: batchMode && rows[i].unresolved.isNotEmpty
-                    ? Icon(
-                        Icons.warning_amber_rounded,
-                        color: Theme.of(context).colorScheme.error,
-                      )
-                    : null,
-                subtitle: Text(
-                  rows[i].notTaken
-                      ? '미이수 · 저장 제외'
-                      : saved.contains(i)
-                      ? '성적 저장 완료'
-                      : batchMode
-                      ? '${rows[i].fields['rank_grade']?.value != null
-                            ? '${rows[i].fields['rank_grade']!.value}등급'
-                            : rows[i].fields['achievement']?.value != null
-                            ? '성취도 ${rows[i].fields['achievement']!.value}'
-                            : '성적 없음'} · ${rows[i].fields['credits']?.value != null
-                            ? '${rows[i].fields['credits']!.value}학점'
-                            : rows[i].fields['units']?.value != null
-                            ? '${rows[i].fields['units']!.value}단위'
-                            : '학점 없음'}${rows[i].unresolved.isEmpty ? '' : ' · 수정 필요'}'
-                      : reviewed.contains(i)
-                      ? '원본 대조 완료'
-                      : '원본 대조 필요',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: busy || saved.contains(i) ? null : () => review(i),
               ),
-              if (!batchMode &&
-                  reviewed.contains(i) &&
-                  !rows[i].notTaken &&
-                  !saved.contains(i))
-                OutlinedButton(
+              for (var i = 0; i < rows.length; i++) ...[
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '${i + 1}. ${rows[i].fields['subject_name']?.value ?? '과목명 확인 필요'}',
+                  ),
+                  leading: batchMode && rows[i].unresolved.isNotEmpty
+                      ? Icon(
+                          Icons.warning_amber_rounded,
+                          color: Theme.of(context).colorScheme.error,
+                        )
+                      : null,
+                  subtitle: Text(
+                    rows[i].notTaken
+                        ? '미이수 · 저장 제외'
+                        : saved.contains(i)
+                        ? '성적 저장 완료'
+                        : batchMode
+                        ? '${rows[i].fields['rank_grade']?.value != null
+                              ? '${rows[i].fields['rank_grade']!.value}등급'
+                              : rows[i].fields['achievement']?.value != null
+                              ? '성취도 ${rows[i].fields['achievement']!.value}'
+                              : '성적 없음'} · ${rows[i].fields['credits']?.value != null
+                              ? '${rows[i].fields['credits']!.value}학점'
+                              : rows[i].fields['units']?.value != null
+                              ? '${rows[i].fields['units']!.value}단위'
+                              : '학점 없음'}${rows[i].unresolved.isEmpty ? '' : ' · 수정 필요'}'
+                        : reviewed.contains(i)
+                        ? '원본 대조 완료'
+                        : '원본 대조 필요',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: busy || saved.contains(i) ? null : () => review(i),
+                ),
+                if (!batchMode &&
+                    reviewed.contains(i) &&
+                    !rows[i].notTaken &&
+                    !saved.contains(i))
+                  OutlinedButton(
+                    onPressed:
+                        busy ||
+                            !sameTerm ||
+                            (meanNeedsReview && !differencesReviewed)
+                        ? null
+                        : () => apply(i),
+                    child: const Text('확인한 과목 입력 · 학기 선택'),
+                  ),
+              ],
+              if (batchMode)
+                ExpansionTile(
+                  title: const Text('원본 평균과 검산 결과'),
+                  initiallyExpanded: meanNeedsReview,
+                  children: meanWidgets,
+                )
+              else
+                ...meanWidgets,
+              if (batchMode) ...[
+                const SizedBox(height: 16),
+                FilledButton.icon(
                   onPressed:
                       busy ||
                           !sameTerm ||
+                          hasUnresolved ||
+                          rows.every((r) => r.notTaken) ||
+                          saved.isNotEmpty ||
                           (meanNeedsReview && !differencesReviewed)
                       ? null
-                      : () => apply(i),
-                  child: const Text('확인한 과목 입력 · 학기 선택'),
+                      : applyBatch,
+                  icon: const Icon(Icons.done_all),
+                  label: Text(
+                    saved.isNotEmpty ? '전체 성적 저장 완료' : '전체 성적 입력 · 학기 확인',
+                  ),
                 ),
-            ],
-            if (batchMode)
-              ExpansionTile(
-                title: const Text('원본 평균과 검산 결과'),
-                initiallyExpanded: meanNeedsReview,
-                children: meanWidgets,
-              )
-            else
-              ...meanWidgets,
-            if (batchMode) ...[
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed:
-                    busy ||
-                        !sameTerm ||
-                        hasUnresolved ||
-                        rows.every((r) => r.notTaken) ||
-                        saved.isNotEmpty ||
-                        (meanNeedsReview && !differencesReviewed)
-                    ? null
-                    : applyBatch,
-                icon: const Icon(Icons.done_all),
-                label: Text(
-                  saved.isNotEmpty ? '전체 성적 저장 완료' : '전체 성적 입력 · 학기 확인',
-                ),
-              ),
+              ],
             ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -914,106 +1016,111 @@ class _TranscriptRowReviewState extends ConsumerState<TranscriptRowReviewPage> {
       );
     }
     final source = widget.row.source;
-    return Scaffold(
-      appBar: AppBar(title: const Text('원본과 셀 대조')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          for (final page in source.map((c) => c.region.page).toSet()) ...[
-            Text('원본 ${page + 1}페이지 · 색 표시 영역'),
-            AspectRatio(
-              aspectRatio: widget.pageRatios.length > page
-                  ? widget.pageRatios[page]
-                  : .8,
-              child: InteractiveViewer(
-                maxScale: 6,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    _privateImage(widget.pages[page]),
-                    CustomPaint(
-                      painter: _SourcePainter(
-                        source.where((c) => c.region.page == page).toList(),
+    return LabPageTheme(
+      child: Scaffold(
+        appBar: AppBar(title: const Text('인식한 과목 수정')),
+        body: ListView(
+          padding: const EdgeInsets.all(LabSpace.page),
+          children: [
+            for (final page in source.map((c) => c.region.page).toSet()) ...[
+              Text('원본 ${page + 1}페이지 · 색 표시 영역'),
+              AspectRatio(
+                aspectRatio: widget.pageRatios.length > page
+                    ? widget.pageRatios[page]
+                    : .8,
+                child: InteractiveViewer(
+                  maxScale: 6,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _privateImage(widget.pages[page]),
+                      CustomPaint(
+                        painter: _SourcePainter(
+                          source.where((c) => c.region.page == page).toList(),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-          const Text('확대하여 빈 셀과 숫자까지 확인하세요. 단위·학점 중 원본에 있는 항목만 입력하세요.'),
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            value: notTaken,
-            title: const Text('미이수 과목 · 성적 저장 제외'),
-            onChanged: (v) => setState(() {
-              notTaken = v!;
-              confirmed = false;
-            }),
-          ),
-          DropdownButtonFormField<String>(
-            initialValue: rowScheme,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: '이 과목 평가체계'),
-            items: const [
-              DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
-              DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
-              DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
             ],
-            onChanged: (v) => setState(() {
-              rowScheme = v!;
-              confirmed = false;
-            }),
-          ),
-          const SizedBox(height: 12),
-          for (final e in labels.entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: TextField(
-                key: ValueKey('transcript-${e.key}'),
-                controller: fields[e.key],
-                onChanged: (_) => setState(() => confirmed = false),
-                decoration: InputDecoration(
-                  labelText: e.value,
-                  helperText: '원본이 비어 있으면 비워 두세요',
-                ),
-              ),
+            const SizedBox(height: 24),
+            const Text(
+              '원본에 있는 값만 입력해 주세요. 빈칸은 비워 두세요.',
+              style: AppTokens.secondary,
             ),
-          for (final e in widget.row.fields.entries.where(
-            (e) => e.key.startsWith('unmapped:'),
-          ))
+            const SizedBox(height: 16),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
-              value: excludedColumns.contains(e.key),
-              title: Text('추가 열: ${e.value.raw}'),
-              subtitle: const Text(
-                '원본을 확인해 필요한 값은 위 항목으로 옮겼거나 성적과 무관한 열임을 확인했어요.',
-              ),
+              value: notTaken,
+              title: const Text('미이수 과목 · 성적 저장 제외'),
               onChanged: (v) => setState(() {
-                if (v!) {
-                  excludedColumns.add(e.key);
-                } else {
-                  excludedColumns.remove(e.key);
-                }
+                notTaken = v!;
                 confirmed = false;
               }),
             ),
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            value: confirmed,
-            title: const Text('원본과 모든 셀을 대조했고 누락·오인식을 수정했어요.'),
-            onChanged: (v) => setState(() => confirmed = v!),
-          ),
-          if (error != null)
-            Text(
-              error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            DropdownButtonFormField<String>(
+              initialValue: rowScheme,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: '이 과목 평가체계'),
+              items: const [
+                DropdownMenuItem(value: 'rank5', child: Text('5등급제')),
+                DropdownMenuItem(value: 'rank9', child: Text('9등급제')),
+                DropdownMenuItem(value: 'achievement', child: Text('성취도 전용')),
+              ],
+              onChanged: (v) => setState(() {
+                rowScheme = v!;
+                confirmed = false;
+              }),
             ),
-          FilledButton(
-            onPressed: confirmed ? complete : null,
-            child: const Text('대조 완료'),
-          ),
-        ],
+            const SizedBox(height: 12),
+            for (final e in labels.entries)
+              Padding(
+                padding: const EdgeInsets.only(bottom: LabSpace.field),
+                child: TextField(
+                  key: ValueKey('transcript-${e.key}'),
+                  controller: fields[e.key],
+                  onChanged: (_) => setState(() => confirmed = false),
+                  decoration: InputDecoration(labelText: e.value),
+                ),
+              ),
+            for (final e in widget.row.fields.entries.where(
+              (e) => e.key.startsWith('unmapped:'),
+            ))
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: excludedColumns.contains(e.key),
+                title: Text('추가 열: ${e.value.raw}'),
+                subtitle: const Text(
+                  '원본을 확인해 필요한 값은 위 항목으로 옮겼거나 성적과 무관한 열임을 확인했어요.',
+                ),
+                onChanged: (v) => setState(() {
+                  if (v!) {
+                    excludedColumns.add(e.key);
+                  } else {
+                    excludedColumns.remove(e.key);
+                  }
+                  confirmed = false;
+                }),
+              ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: confirmed,
+              title: const Text('원본과 모든 셀을 대조했고 누락·오인식을 수정했어요.'),
+              onChanged: (v) => setState(() => confirmed = v!),
+            ),
+            if (error != null)
+              Text(
+                error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: confirmed ? complete : null,
+              child: const Text('대조 완료'),
+            ),
+          ],
+        ),
       ),
     );
   }

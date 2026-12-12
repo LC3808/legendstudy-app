@@ -138,17 +138,19 @@ void main() {
       await seed(repo, '이전학기', year: 2025);
       await seed(repo, '구척도', nine: true);
       await mount(t, GradeAnalysis(repository: repo));
-      expect(find.text('평균 2.0등급'), findsWidgets);
-      expect(find.text('평균 7.0등급'), findsNothing);
+      expect(find.text('2.00등급'), findsWidgets);
+      expect(find.text('7.00등급'), findsNothing);
       await t.tap(find.text('학기 추이'));
       await t.pumpAndSettle();
-      expect(find.text('2025학년도 2학년 1학기 · 5등급제'), findsOneWidget);
+      expect(find.text('2학년 1학기'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('analysis-scheme-rank5')));
       await t.pumpAndSettle();
       await t.tap(find.text('9등급제').last);
       await t.pumpAndSettle();
-      expect(find.text('평균 7.0등급'), findsOneWidget);
-      expect(find.text('평균 2.0등급'), findsNothing);
+      await t.tap(find.text('전체 · 학년'));
+      await t.pumpAndSettle();
+      expect(find.text('7.00등급'), findsWidgets);
+      expect(find.text('2.00등급'), findsNothing);
     },
   );
   testWidgets('editing preserves additive context and recording fields', (

@@ -44,7 +44,7 @@ void main() {
       }
       final image = await object.toImage(pixelRatio: 2);
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      final dir = Directory('wiki/assets/internal-lab-phase1');
+      final dir = Directory('wiki/assets/internal-lab-ui-quality/after');
       await dir.create(recursive: true);
       await File('${dir.path}/$name.png')
           .writeAsBytes(bytes!.buffer.asUint8List());
@@ -95,7 +95,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await capture(tester, find.byKey(const Key('capture')), 'school-trackb-search');
+    await capture(
+      tester,
+      find.byKey(const Key('capture')),
+      'school-trackb-search',
+    );
     await tester.ensureVisible(find.textContaining('합성 중간고사'));
     await tester.tap(find.textContaining('합성 중간고사'));
     await tester.pumpAndSettle();
@@ -108,6 +112,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('시험지 업로드'));
     await tester.tap(find.text('시험지 업로드'));
     await tester.pumpAndSettle();
     await capture(tester, find.byType(Scaffold).last, 'school-trackb-upload');
@@ -138,6 +143,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await capture(tester, find.byKey(const Key('status')), 'school-trackb-status');
+    await capture(
+      tester,
+      find.byKey(const Key('status')),
+      'school-trackb-status',
+    );
   });
 }

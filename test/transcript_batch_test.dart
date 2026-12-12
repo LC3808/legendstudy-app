@@ -62,9 +62,16 @@ Future<void> reveal(WidgetTester t, Finder f) async {
   await t.pumpAndSettle();
 }
 
-const confirm = '원본과 전체 성적을 확인했어요. 같은 학생·학기이며 빠지거나 중복된 과목이 없어요.';
+const confirm = '같은 학생·학기이며, 빠지거나 중복된 과목이 없어요.';
 const save = '전체 성적 입력 · 학기 확인';
 Future<void> recognize(WidgetTester t) async {
+  if (find.text('인식 설정').evaluate().isNotEmpty) {
+    t.state<ScrollableState>(find.byType(Scrollable).first).position.jumpTo(0);
+    await t.pumpAndSettle();
+    await reveal(t, find.text('인식 설정'));
+    await t.tap(find.text('인식 설정'));
+    await t.pumpAndSettle();
+  }
   await reveal(t, find.text('표 인식하기'));
   await t.tap(find.text('표 인식하기'));
   await t.pumpAndSettle();

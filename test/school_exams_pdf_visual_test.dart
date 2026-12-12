@@ -86,8 +86,9 @@ void main() {
         }
         final image = await boundary.toImage(pixelRatio: 2);
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        await File('wiki/assets/internal-lab-phase1/school-trackb-$name.png')
-            .writeAsBytes(data!.buffer.asUint8List());
+        await File(
+          'wiki/assets/internal-lab-ui-quality/after/school-trackb-$name.png',
+        ).writeAsBytes(data!.buffer.asUint8List());
         image.dispose();
       });
     }

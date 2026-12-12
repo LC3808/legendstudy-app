@@ -29,13 +29,16 @@ void main() {
         supportedLocales: const [Locale('ko')],
         home: Scaffold(
           appBar: AppBar(
+            toolbarHeight: 32,
             title: Text(
-              server.isEmpty ? '합성 검수 · 재시작 시 입력 초기화' : '합성 검수 · 격리 SQL 서버 연결',
+              server.isEmpty ? '합성 검수 · 임시 데이터' : '합성 검수 · 테스트 데이터',
+              style: AppTokens.caption,
             ),
           ),
           body: GradeHome(
             repository: repository,
             learningSummary: LearningOverviewCard(
+              compact: true,
               repository: repository,
               preview: true,
             ),

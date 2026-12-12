@@ -92,7 +92,16 @@ void main() {
                 .copyWith(textScaler: TextScaler.linear(scale)),
             child: w!,
           ),
-          home: RepaintBoundary(key: boundary, child: child),
+          home: RepaintBoundary(
+            key: boundary,
+            child: Scaffold(
+              appBar: AppBar(
+                toolbarHeight: 32,
+                title: const Text('합성 검수 · 실제 학생 아님', style: AppTokens.caption),
+              ),
+              body: child,
+            ),
+          ),
         ),
       ),
     );
@@ -127,11 +136,46 @@ void main() {
           boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final img = await render.toImage(pixelRatio: 2);
       final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-      await File('wiki/assets/internal-lab-phase1/$name.png')
+      await File('wiki/assets/internal-lab-ui-quality/after/$name.png')
           .writeAsBytes(bytes!.buffer.asUint8List());
       img.dispose();
     });
   }
+
+  testWidgets(
+    'batch recognition result has compact original and guarded apply',
+    (t) async {
+      var applies = 0;
+      await mount(
+        t,
+        TranscriptCapturePage(
+          owner: 'synthetic',
+          enforceAuth: false,
+          initialPages: [image],
+          reader: FixtureReader(),
+          onApplyBatch: (_, values) async {
+            applies++;
+            return true;
+          },
+        ),
+      );
+      await reveal(t, find.text('표 인식하기'));
+      await t.tap(find.text('표 인식하기'));
+      await t.pumpAndSettle();
+      t
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .jumpTo(0);
+      await t.pumpAndSettle();
+      expect(applies, 0);
+      expect(find.text('3과목을 인식했어요'), findsOneWidget);
+      await capture(t, 'transcript-result-batch');
+      t.view.physicalSize = const Size(390, 900);
+      await t.pumpAndSettle();
+      await capture(t, 'transcript-result-390');
+      expect(t.takeException(), isNull);
+    },
+  );
 
   testWidgets('capture no automatic apply, same-term and original gates', (
     t,
@@ -155,6 +199,9 @@ void main() {
     await t.tap(find.text('표 인식하기'));
     await t.pumpAndSettle();
     expect(applies, 0);
+    t.state<ScrollableState>(find.byType(Scrollable).first).position.jumpTo(0);
+    await t.pumpAndSettle();
+    await capture(t, 'transcript-recognized');
     await reveal(t, find.text('1. 국어'));
     await t.tap(find.text('1. 국어'));
     await t.pumpAndSettle();

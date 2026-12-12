@@ -11,6 +11,7 @@ import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../school/presentation/school_search_picker.dart';
 import 'internal_grades.dart';
+import 'lab_presentation.dart';
 import 'grade_pages.dart' show gradeSaveError;
 
 /// Shared-context, multi-course form adapted from Claude c211e9a0 GradeEditPage.
@@ -530,7 +531,7 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
   }
 
   Widget contextInput(String key, String label) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.only(bottom: LabSpace.field),
     child: TextFormField(
       key: ValueKey('batch-$key'),
       controller: contextFields[key],
@@ -563,7 +564,7 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
     ValueChanged<String?> change, {
     String? key,
   }) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.only(bottom: LabSpace.field),
     child: DropdownButtonFormField<String>(
       key: ValueKey(key ?? '$label-$selected'),
       initialValue: selected,
@@ -579,12 +580,14 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
     ),
   );
   Widget numberField(_CourseInput row, String key, String label) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.only(bottom: LabSpace.field),
     child: TextFormField(
       key: ValueKey('${row.id}-$key'),
       controller: row.fields[key],
       enabled: !editingLocked,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      textInputAction: TextInputAction.next,
+      scrollPadding: const EdgeInsets.only(bottom: 120),
       decoration: InputDecoration(labelText: label),
       onChanged: (_) => changed(),
       validator: (v) => (v ?? '').isNotEmpty && num.tryParse(v!) == null
@@ -602,8 +605,13 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
         .where((s) => s.isNotEmpty)
         .toSet();
     return Card(
+      margin: const EdgeInsets.only(bottom: LabSpace.gap),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(AppTokens.space16),
+        padding: const EdgeInsets.all(LabSpace.card),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -642,7 +650,7 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
                     enabled: !editingLocked,
                     decoration: const InputDecoration(
                       labelText: '과목명',
-                      hintText: '과목 입력 또는 최근 과목 검색',
+                      hintText: '예: 국어',
                     ),
                     validator: (v) =>
                         (v ?? '').trim().isEmpty ? '과목명을 입력해 주세요.' : null,
@@ -747,24 +755,10 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
                 );
               },
             ),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final n in [1, 2, 3, 4])
-                  ActionChip(
-                    label: Text('$n'),
-                    onPressed: editingLocked
-                        ? null
-                        : () {
-                            row.fields[weightKey]!.text = '$n';
-                            changed();
-                          },
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
             ExpansionTile(
               key: PageStorageKey('details-${row.id}'),
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(top: 16),
               title: const Text('교과 · 상세 항목'),
               onExpansionChanged: (v) => row.detailed = v,
               children: [
@@ -969,171 +963,190 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
         body: Center(child: Text('계정이 변경되었어요. 다시 진입해 주세요.')),
       );
     }
-    return PopScope<bool>(
-      canPop: !editingLocked && !dirty,
-      onPopInvokedWithResult: (didPop, result) => leave(didPop),
-      child: Scaffold(
-        appBar: AppBar(title: const Text('성적 등록')),
-        body: loading
-            ? choosingDraft
-                  ? const Center(child: Text('작성 기록을 확인하고 있어요.'))
-                  : const Center(child: CircularProgressIndicator())
-            : Form(
-                key: form,
-                child: ListView(
-                  padding: const EdgeInsets.all(AppTokens.pagePadding),
-                  children: [
-                    Text('이번 학기 성적을 한 번에', style: AppTokens.pageTitle),
-                    const SizedBox(height: 8),
-                    const Text('아는 과목부터 입력해 주세요.'),
-                    const SizedBox(height: 16),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    contextExpanded
-                                        ? '학기 정보'
-                                        : '${contextFields['academic_year']!.text}학년도 · ${contextFields['grade']!.text}학년 ${contextFields['semester']!.text}학기',
-                                    style: AppTokens.cardTitle,
-                                  ),
-                                ),
-                                TextButton(
-                                  onPressed: editingLocked
-                                      ? null
-                                      : () => setState(
-                                          () => contextExpanded =
-                                              !contextExpanded,
-                                        ),
-                                  child: Text(contextExpanded ? '접기' : '변경'),
-                                ),
-                              ],
-                            ),
-                            if (contextExpanded) ...[
-                              contextInput('entry_year', '입학 연도'),
-                              contextInput('academic_year', '학년도'),
-                              for (final k in ['grade', 'semester'])
-                                dropdown(
-                                  k == 'grade' ? '학년' : '학기',
-                                  contextFields[k]!.text.isEmpty
-                                      ? null
-                                      : contextFields[k]!.text,
-                                  {
-                                    for (
-                                      var n = 1;
-                                      n <= (k == 'grade' ? 3 : 2);
-                                      n++
-                                    )
-                                      '$n': '$n${k == 'grade' ? '학년' : '학기'}',
-                                  },
-                                  (v) {
-                                    contextFields[k]!.text = v ?? '';
-                                    changed();
-                                  },
-                                  key: 'batch-$k',
-                                ),
-                              if (school != null)
-                                const Text('이전 기록의 학교가 선택되어 있어요.'),
-                              SchoolSearchPicker(
-                                enabled: !editingLocked,
-                                onChanged: (value) {
-                                  if (!active) return;
-                                  office = value?.officeCode;
-                                  school = value?.schoolCode;
-                                  changed();
-                                },
-                              ),
-                              ExpansionTile(
-                                title: const Text('교육과정 확인 · 예외 변경'),
+    return LabPageTheme(
+      child: PopScope<bool>(
+        canPop: !editingLocked && !dirty,
+        onPopInvokedWithResult: (didPop, result) => leave(didPop),
+        child: Scaffold(
+          appBar: AppBar(title: const Text('성적 등록')),
+          body: loading
+              ? choosingDraft
+                    ? const Center(child: Text('작성 기록을 확인하고 있어요.'))
+                    : const Center(child: CircularProgressIndicator())
+              : Form(
+                  key: form,
+                  child: ListView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: const EdgeInsets.all(AppTokens.pagePadding),
+                    children: [
+                      Text('이번 학기 성적', style: LabText.title),
+                      const SizedBox(height: 8),
+                      const Text(
+                        '과목과 등급을 입력해 주세요.',
+                        style: AppTokens.secondary,
+                      ),
+                      const SizedBox(height: 32),
+                      Card(
+                        margin: const EdgeInsets.only(bottom: LabSpace.section),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.radiusLg,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(LabSpace.card),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
                                 children: [
-                                  dropdown(
-                                    '교육과정',
-                                    contextFields['curriculum']!.text.isEmpty
+                                  Expanded(
+                                    child: Text(
+                                      contextExpanded
+                                          ? '학기 정보'
+                                          : '${contextFields['academic_year']!.text}학년도 · ${contextFields['grade']!.text}학년 ${contextFields['semester']!.text}학기',
+                                      style: AppTokens.cardTitle,
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: editingLocked
                                         ? null
-                                        : contextFields['curriculum']!.text,
-                                    const {
-                                      '2022': '2022 교육과정 · 5등급',
-                                      '2015': '2015 교육과정 · 9등급',
-                                    },
-                                    (v) {
-                                      contextFields['curriculum']!.text = v!;
-                                      defaultScheme = v == '2015'
-                                          ? 'rank9'
-                                          : 'rank5';
-                                      changed();
-                                    },
+                                        : () => setState(
+                                            () => contextExpanded =
+                                                !contextExpanded,
+                                          ),
+                                    child: Text(contextExpanded ? '접기' : '변경'),
                                   ),
                                 ],
                               ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (recent.isNotEmpty)
-                      TextButton.icon(
-                        onPressed: editingLocked ? null : importPrevious,
-                        icon: const Icon(Icons.history),
-                        label: const Text('이전 학기 과목명 불러오기'),
-                      ),
-                    for (var index = 0; index < rows.length; index++)
-                      courseCard(rows[index], index),
-                    OutlinedButton.icon(
-                      onPressed: editingLocked || rows.length >= 100
-                          ? null
-                          : () {
-                              setState(
-                                () => rows.add(
-                                  _CourseInput(scheme: defaultScheme),
+                              if (contextExpanded) ...[
+                                contextInput('entry_year', '입학 연도'),
+                                contextInput('academic_year', '학년도'),
+                                for (final k in ['grade', 'semester'])
+                                  dropdown(
+                                    k == 'grade' ? '학년' : '학기',
+                                    contextFields[k]!.text.isEmpty
+                                        ? null
+                                        : contextFields[k]!.text,
+                                    {
+                                      for (
+                                        var n = 1;
+                                        n <= (k == 'grade' ? 3 : 2);
+                                        n++
+                                      )
+                                        '$n': '$n${k == 'grade' ? '학년' : '학기'}',
+                                    },
+                                    (v) {
+                                      contextFields[k]!.text = v ?? '';
+                                      changed();
+                                    },
+                                    key: 'batch-$k',
+                                  ),
+                                if (school != null)
+                                  const Text('이전 기록의 학교가 선택되어 있어요.'),
+                                SchoolSearchPicker(
+                                  enabled: !editingLocked,
+                                  onChanged: (value) {
+                                    if (!active) return;
+                                    office = value?.officeCode;
+                                    school = value?.schoolCode;
+                                    changed();
+                                  },
                                 ),
-                              );
-                              changed();
-                            },
-                      icon: const Icon(Icons.add),
-                      label: const Text('과목 추가'),
-                    ),
-                    if (rows.isEmpty && error != null)
-                      TextButton(onPressed: load, child: const Text('다시 불러오기')),
-                    if (error != null)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Text(
-                          error!,
-                          style: const TextStyle(color: AppTokens.dangerInk),
+                                ExpansionTile(
+                                  title: const Text('교육과정 확인 · 예외 변경'),
+                                  children: [
+                                    dropdown(
+                                      '교육과정',
+                                      contextFields['curriculum']!.text.isEmpty
+                                          ? null
+                                          : contextFields['curriculum']!.text,
+                                      const {
+                                        '2022': '2022 교육과정 · 5등급',
+                                        '2015': '2015 교육과정 · 9등급',
+                                      },
+                                      (v) {
+                                        contextFields['curriculum']!.text = v!;
+                                        defaultScheme = v == '2015'
+                                            ? 'rank9'
+                                            : 'rank5';
+                                        changed();
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
                       ),
-                    if (draftError != null)
-                      TextButton(
-                        onPressed: saving ? null : persistDraft,
-                        child: Text('$draftError 다시 시도'),
-                      )
-                    else
-                      Text(
-                        dirty
-                            ? '작성 중 · 잠시 후 임시저장'
-                            : lastSavedAt ?? '작성한 내용은 임시저장돼요.',
-                        style: AppTokens.caption,
+                      if (recent.isNotEmpty)
+                        TextButton.icon(
+                          onPressed: editingLocked ? null : importPrevious,
+                          icon: const Icon(Icons.history),
+                          label: const Text('이전 학기 과목명 불러오기'),
+                        ),
+                      const SizedBox(height: 16),
+                      for (var index = 0; index < rows.length; index++)
+                        courseCard(rows[index], index),
+                      OutlinedButton.icon(
+                        onPressed: editingLocked || rows.length >= 100
+                            ? null
+                            : () {
+                                setState(
+                                  () => rows.add(
+                                    _CourseInput(scheme: defaultScheme),
+                                  ),
+                                );
+                                changed();
+                              },
+                        icon: const Icon(Icons.add),
+                        label: const Text('과목 추가'),
                       ),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: saving || rows.isEmpty ? null : saveAll,
-                      child: Text(
-                        saving
-                            ? '저장 중…'
-                            : pendingBatch != null
-                            ? '저장 결과 다시 확인'
-                            : '${rows.length}과목 저장하고 분석 보기',
+                      const SizedBox(height: 16),
+                      if (rows.isEmpty && error != null)
+                        TextButton(
+                          onPressed: load,
+                          child: const Text('다시 불러오기'),
+                        ),
+                      if (error != null)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            error!,
+                            style: const TextStyle(color: AppTokens.dangerInk),
+                          ),
+                        ),
+                      if (draftError != null)
+                        TextButton(
+                          onPressed: saving ? null : persistDraft,
+                          child: Text('$draftError 다시 시도'),
+                        )
+                      else
+                        Text(
+                          dirty
+                              ? '작성 중 · 잠시 후 임시저장'
+                              : lastSavedAt ?? '작성한 내용은 임시저장돼요.',
+                          style: AppTokens.caption,
+                        ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: saving || rows.isEmpty ? null : saveAll,
+                        child: Text(
+                          saving
+                              ? '저장 중…'
+                              : pendingBatch != null
+                              ? '저장 결과 다시 확인'
+                              : '${rows.length}과목 저장하고 분석 보기',
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
+                      const SizedBox(height: 24),
+                    ],
+                  ),
                 ),
-              ),
+        ),
       ),
     );
   }

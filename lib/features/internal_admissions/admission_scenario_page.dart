@@ -4,8 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../internal_grades/internal_grades.dart';
+import '../internal_grades/lab_presentation.dart';
 import 'admission_pages.dart'
-    show admissionCard, admissionScore, admissionError, primaryComponent;
+    show
+        admissionCard,
+        admissionScore,
+        admissionError,
+        primaryComponent,
+        admissionHeading,
+        admissionDetails;
 import 'admission_repository.dart';
 
 /// A hypothesis editor. The only write-capable repository exposed here is the
@@ -55,6 +62,7 @@ class _CoursePlan {
 
 class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
   final form = GlobalKey<FormState>();
+  final scroll = ScrollController();
   final year = TextEditingController();
   final plans = <_CoursePlan>[];
   final csatGrades = <String, int?>{
@@ -183,7 +191,18 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
               }
             : null,
       );
-      if (active && token == generation) setState(() => result = next);
+      if (active && token == generation) {
+        setState(() => result = next);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (active && token == generation && scroll.hasClients) {
+            scroll.animateTo(
+              0,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut,
+            );
+          }
+        });
+      }
     } catch (e) {
       if (active && token == generation) {
         setState(() => error = admissionError(e));
@@ -195,6 +214,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
 
   @override
   void dispose() {
+    scroll.dispose();
     year.dispose();
     for (final p in plans) {
       p.dispose();
@@ -228,12 +248,16 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
       MediaQuery.textScalerOf(context).scale(14) > 20
       ? Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [first, const SizedBox(height: 12), second],
+          children: [
+            first,
+            const SizedBox(height: LabSpace.field),
+            second,
+          ],
         )
       : Row(
           children: [
             Expanded(child: first),
-            const SizedBox(width: 12),
+            const SizedBox(width: LabSpace.field),
             Expanded(child: second),
           ],
         );
@@ -253,6 +277,189 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
         : null;
   }
 
+  Widget planCard(int index, _CoursePlan p) => admissionCard(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text('목표 과목 ${index + 1}', style: LabText.card)),
+            if (plans.length > 1)
+              IconButton(
+                tooltip: '목표 과목 삭제',
+                onPressed: busy
+                    ? null
+                    : () {
+                        setState(() {
+                          plans.remove(p);
+                          result = null;
+                          generation++;
+                        });
+                        p.dispose();
+                      },
+                icon: const Icon(Icons.close),
+              ),
+          ],
+        ),
+        const SizedBox(height: LabSpace.field),
+        TextFormField(
+          controller: p.name,
+          enabled: !busy,
+          decoration: const InputDecoration(
+            labelText: '과목명',
+            hintText: '예: 수학',
+          ),
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => changed(),
+          validator: (v) =>
+              v == null || v.trim().isEmpty ? '과목명을 입력해 주세요.' : null,
+        ),
+        const SizedBox(height: LabSpace.field),
+        responsivePair(
+          choice(
+            '목표 등급',
+            p.rank,
+            List.generate(widget.catalog.rankScale, (i) => i + 1),
+            (v) => '$v등급',
+            (v) => p.rank = v,
+          ),
+          TextFormField(
+            controller: p.credits,
+            enabled: !busy,
+            decoration: const InputDecoration(labelText: '학점'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.done,
+            onChanged: (_) => changed(),
+            validator: positive,
+          ),
+        ),
+        const SizedBox(height: LabSpace.field),
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(top: LabSpace.field),
+          title: const Text('과목 상세', style: AppTokens.cardTitle),
+          subtitle: Text(
+            '${p.group} · ${{'common': '공통', 'general': '일반선택', 'career': '진로선택', 'convergence': '융합선택', 'physical_education': '체육', 'arts': '예술'}[p.category]} · 성취도 ${p.achievement}',
+            style: AppTokens.caption,
+          ),
+          children: [
+            choice(
+              '교과',
+              p.group,
+              ['국어', '수학', '영어', '사회', '과학', '한국사', '기타'],
+              (v) => v,
+              (v) => p.group = v,
+            ),
+            const SizedBox(height: LabSpace.field),
+            choice(
+              '과목 유형',
+              p.category,
+              [
+                'common',
+                'general',
+                'career',
+                'convergence',
+                'physical_education',
+                'arts',
+              ],
+              (v) => {
+                'common': '공통',
+                'general': '일반선택',
+                'career': '진로선택',
+                'convergence': '융합선택',
+                'physical_education': '체육',
+                'arts': '예술',
+              }[v]!,
+              (v) => p.category = v,
+            ),
+            const SizedBox(height: LabSpace.field),
+            choice(
+              '목표 성취도',
+              p.achievement,
+              ['A', 'B', 'C', 'D', 'E'],
+              (v) => v,
+              (v) => p.achievement = v,
+            ),
+            const SizedBox(height: LabSpace.field),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(top: LabSpace.field),
+              title: const Text('성취도 분포 가정 (선택)', style: AppTokens.cardTitle),
+              children: [
+                const Text('모르는 비율은 비워 두세요.', style: AppTokens.secondary),
+                const SizedBox(height: LabSpace.field),
+                TextFormField(
+                  controller: p.a,
+                  enabled: !busy,
+                  decoration: const InputDecoration(labelText: 'A 비율 (%)'),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  textInputAction: TextInputAction.next,
+                  onChanged: (_) => changed(),
+                  validator: percent,
+                ),
+                const SizedBox(height: LabSpace.field),
+                TextFormField(
+                  controller: p.b,
+                  enabled: !busy,
+                  decoration: const InputDecoration(labelText: 'B 비율 (%)'),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  textInputAction: TextInputAction.done,
+                  onChanged: (_) => changed(),
+                  validator: percent,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget resultCard(
+    Map<String, dynamic>? actual,
+    Map<String, dynamic>? forecast,
+  ) => admissionCard(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text('목표를 이루면', style: LabText.card)),
+            IconButton(
+              onPressed: () => admissionDetails(context, widget.catalog),
+              tooltip: '시뮬레이션 점수 안내',
+              icon: const Icon(Icons.info_outline),
+            ),
+          ],
+        ),
+        const SizedBox(height: LabSpace.gap),
+        Text(
+          forecast?['value'] == null
+              ? '확인 필요'
+              : '${admissionScore(forecast!['value'])}점',
+          style: forecast?['value'] == null
+              ? LabText.section
+              : LabText.score.copyWith(color: AppTokens.primaryInk),
+        ),
+        const SizedBox(height: LabSpace.gap),
+        Text(
+          '현재 ${admissionScore(actual?['value'])}점',
+          style: AppTokens.secondary,
+        ),
+        const SizedBox(height: LabSpace.caption),
+        const Text('교과 환산점수 · 전형 총점은 아니에요', style: AppTokens.caption),
+        if (forecast?['value'] == null) ...[
+          const SizedBox(height: LabSpace.gap),
+          const Text('반영 기간·과목 유형·성취도를 확인해 주세요.', style: AppTokens.secondary),
+        ],
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final actual = result == null ? null : primaryComponent(result!.actual);
@@ -260,353 +467,193 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
         ? null
         : primaryComponent(result!.scenario!);
     final csat = result?.csat ?? {};
-    return Scaffold(
-      appBar: AppBar(title: const Text('목표 성적 시뮬레이션')),
-      body: expired
-          ? const Center(child: Text('계정이 변경됐어요. 다시 진입해 주세요.'))
-          : loading
-          ? const Center(child: CircularProgressIndicator())
-          : Form(
-              key: form,
-              child: ListView(
-                padding: const EdgeInsets.all(20),
-                children: [
-                  Text(widget.catalog.title, style: AppTokens.sectionTitle),
-                  Text(widget.catalog.subtitle, style: AppTokens.secondary),
-                  const SizedBox(height: 16),
-                  const Text(
-                    '다음 학기의 목표를 직접 정해 보세요. 실제 성적은 그대로 유지돼요.',
-                    style: AppTokens.cardTitle,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    '이 화면의 목표는 계산용 가정이며, 화면을 닫으면 초기화돼요.',
-                    style: AppTokens.caption,
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('다음 학기 성적 가정'),
-                    value: futureEnabled,
-                    onChanged: busy
-                        ? null
-                        : (v) {
-                            futureEnabled = v;
-                            changed();
-                          },
-                  ),
-                  if (futureEnabled) ...[
-                    TextFormField(
-                      controller: year,
-                      enabled: !busy,
-                      decoration: const InputDecoration(labelText: '다음 학년도'),
-                      keyboardType: TextInputType.number,
-                      onChanged: (_) => changed(),
-                      validator: (v) => int.tryParse(v ?? '') == null
-                          ? '학년도를 입력해 주세요.'
-                          : null,
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: choice(
-                            '학년',
-                            grade,
-                            [1, 2, 3],
-                            (v) => '$v학년',
-                            (v) => grade = v,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: choice(
-                            '학기',
-                            semester,
-                            [1, 2],
-                            (v) => '$v학기',
-                            (v) => semester = v,
-                          ),
-                        ),
-                      ],
-                    ),
-                    for (final (index, p) in plans.indexed)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: admissionCard(
+    return LabPageTheme(
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('성적 시뮬레이션', maxLines: 2, softWrap: true),
+        ),
+        body: expired
+            ? const Center(child: Text('계정이 변경됐어요. 다시 진입해 주세요.'))
+            : loading
+            ? const Center(child: CircularProgressIndicator())
+            : Form(
+                key: form,
+                child: ListView(
+                  controller: scroll,
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.all(LabSpace.page),
+                  children: [
+                    admissionHeading(widget.catalog),
+                    const SizedBox(height: LabSpace.section),
+                    if (result != null) ...[
+                      if (futureEnabled) resultCard(actual, forecast),
+                      if (csatEnabled) ...[
+                        if (futureEnabled) const SizedBox(height: LabSpace.gap),
+                        admissionCard(
                           Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      '목표 과목 ${index + 1}',
-                                      style: AppTokens.cardTitle,
-                                    ),
-                                  ),
-                                  if (plans.length > 1)
-                                    IconButton(
-                                      tooltip: '목표 과목 삭제',
-                                      onPressed: busy
-                                          ? null
-                                          : () {
-                                              setState(() {
-                                                plans.remove(p);
-                                                result = null;
-                                                generation++;
-                                              });
-                                              p.dispose();
-                                            },
-                                      icon: const Icon(Icons.close),
-                                    ),
-                                ],
-                              ),
-                              TextFormField(
-                                controller: p.name,
-                                enabled: !busy,
-                                decoration: const InputDecoration(
-                                  labelText: '과목명',
-                                ),
-                                onChanged: (_) => changed(),
-                                validator: (v) => v == null || v.trim().isEmpty
-                                    ? '과목명을 입력해 주세요.'
-                                    : null,
-                              ),
-                              const SizedBox(height: 12),
-                              choice(
-                                '교과',
-                                p.group,
-                                ['국어', '수학', '영어', '사회', '과학', '한국사', '기타'],
-                                (v) => v,
-                                (v) => p.group = v,
-                              ),
-                              const SizedBox(height: 12),
-                              choice(
-                                '과목 유형',
-                                p.category,
-                                [
-                                  'common',
-                                  'general',
-                                  'career',
-                                  'convergence',
-                                  'physical_education',
-                                  'arts',
-                                ],
-                                (v) => {
-                                  'common': '공통',
-                                  'general': '일반선택',
-                                  'career': '진로선택',
-                                  'convergence': '융합선택',
-                                  'physical_education': '체육',
-                                  'arts': '예술',
-                                }[v]!,
-                                (v) => p.category = v,
-                              ),
-                              const SizedBox(height: 12),
-                              TextFormField(
-                                controller: p.credits,
-                                enabled: !busy,
-                                decoration: const InputDecoration(
-                                  labelText: '학점',
-                                ),
-                                keyboardType:
-                                    const TextInputType.numberWithOptions(
-                                      decimal: true,
-                                    ),
-                                onChanged: (_) => changed(),
-                                validator: positive,
-                              ),
-                              const SizedBox(height: 12),
-                              responsivePair(
-                                choice(
-                                  '목표 등급',
-                                  p.rank,
-                                  List.generate(
-                                    widget.catalog.rankScale,
-                                    (i) => i + 1,
-                                  ),
-                                  (v) => '$v등급',
-                                  (v) => p.rank = v,
-                                ),
-                                choice(
-                                  '목표 성취도',
-                                  p.achievement,
-                                  ['A', 'B', 'C', 'D', 'E'],
-                                  (v) => v,
-                                  (v) => p.achievement = v,
-                                ),
-                              ),
-                              ExpansionTile(
-                                tilePadding: EdgeInsets.zero,
-                                title: const Text('성취도 분포 가정 (선택)'),
-                                children: [
-                                  const Text(
-                                    '대학 산식에 필요한 경우에만 입력하세요. 모르는 비율은 비워 두세요.',
-                                  ),
-                                  TextFormField(
-                                    controller: p.a,
-                                    enabled: !busy,
-                                    decoration: const InputDecoration(
-                                      labelText: 'A 비율 (%)',
-                                    ),
-                                    keyboardType:
-                                        const TextInputType.numberWithOptions(
-                                          decimal: true,
-                                        ),
-                                    onChanged: (_) => changed(),
-                                    validator: percent,
-                                  ),
-                                  TextFormField(
-                                    controller: p.b,
-                                    enabled: !busy,
-                                    decoration: const InputDecoration(
-                                      labelText: 'B 비율 (%)',
-                                    ),
-                                    keyboardType:
-                                        const TextInputType.numberWithOptions(
-                                          decimal: true,
-                                        ),
-                                    onChanged: (_) => changed(),
-                                    validator: percent,
-                                  ),
-                                ],
+                              Text('수능 최저 목표', style: LabText.card),
+                              const SizedBox(height: LabSpace.gap),
+                              Text(switch (csat['status']) {
+                                'met' => '목표 등급은 기준을 충족해요',
+                                'not_met' => '목표 등급을 조정해 보세요',
+                                _ => '확인할 정보가 더 필요해요',
+                              }, style: LabText.section),
+                              const SizedBox(height: LabSpace.gap),
+                              const Text(
+                                '실제 수능 성적이 아닌 가정 결과예요.',
+                                style: AppTokens.secondary,
                               ),
                             ],
                           ),
                         ),
+                      ],
+                      const SizedBox(height: LabSpace.section),
+                    ],
+                    Text('다음 학기 목표를 정해 보세요', style: LabText.section),
+                    const SizedBox(height: LabSpace.caption),
+                    const Text(
+                      '실제 성적은 유지돼요. 입력한 가정은 이 화면에서만 사용해요.',
+                      style: AppTokens.secondary,
+                    ),
+                    const SizedBox(height: LabSpace.gap),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text(
+                        '다음 학기 성적 가정',
+                        style: AppTokens.cardTitle,
                       ),
-                    TextButton.icon(
-                      onPressed: busy || plans.length >= 30
+                      value: futureEnabled,
+                      onChanged: busy
                           ? null
-                          : () {
-                              plans.add(_CoursePlan());
+                          : (v) {
+                              futureEnabled = v;
                               changed();
                             },
-                      icon: const Icon(Icons.add),
-                      label: const Text('목표 과목 추가'),
                     ),
-                  ],
-                  const SizedBox(height: 16),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('수능 최저 목표 확인'),
-                    subtitle: const Text('실제 수능 결과가 아닌 목표 등급으로 확인해요.'),
-                    value: csatEnabled,
-                    onChanged: busy
-                        ? null
-                        : (v) {
-                            csatEnabled = v;
-                            changed();
-                          },
-                  ),
-                  if (csatEnabled) ...[
-                    for (final e in csatGrades.entries)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: DropdownButtonFormField<int>(
-                          initialValue: e.value,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: {
-                              'korean': '국어',
-                              'math': '수학',
-                              'english': '영어',
-                              'social': '사회탐구',
-                              'science': '과학탐구',
-                              'history': '한국사',
-                            }[e.key],
-                          ),
-                          items: [
-                            const DropdownMenuItem<int>(
-                              value: null,
-                              child: Text('미입력'),
-                            ),
-                            for (var i = 1; i <= 9; i++)
-                              DropdownMenuItem(value: i, child: Text('$i등급')),
-                          ],
-                          onChanged: busy
-                              ? null
-                              : (v) {
-                                  csatGrades[e.key] = v;
-                                  changed();
-                                },
+                    if (futureEnabled) ...[
+                      const SizedBox(height: LabSpace.field),
+                      TextFormField(
+                        controller: year,
+                        enabled: !busy,
+                        decoration: const InputDecoration(labelText: '다음 학년도'),
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (_) => changed(),
+                        validator: (v) => int.tryParse(v ?? '') == null
+                            ? '학년도를 입력해 주세요.'
+                            : null,
+                      ),
+                      const SizedBox(height: LabSpace.field),
+                      responsivePair(
+                        choice(
+                          '학년',
+                          grade,
+                          [1, 2, 3],
+                          (v) => '$v학년',
+                          (v) => grade = v,
+                        ),
+                        choice(
+                          '학기',
+                          semester,
+                          [1, 2],
+                          (v) => '$v학기',
+                          (v) => semester = v,
                         ),
                       ),
-                  ],
-                  if (error != null)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
-                        error!,
-                        style: const TextStyle(color: AppTokens.danger),
-                      ),
-                    ),
-                  FilledButton(
-                    onPressed: busy ? null : calculate,
-                    child: Text(busy ? '계산하고 있어요' : '시뮬레이션 실행'),
-                  ),
-                  if (result != null) ...[
-                    const SizedBox(height: 24),
-                    admissionCard(
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text('시뮬레이션 결과', style: AppTokens.sectionTitle),
-                          const SizedBox(height: 12),
-                          Text(
-                            forecast?['value'] == null
-                                ? '추가 확인이 필요해요'
-                                : '${admissionScore(forecast!['value'])}점',
-                            style: AppTokens.hero,
-                          ),
-                          if (forecast?['value'] != null)
-                            Text(
-                              forecast?['label']?.toString() ?? '공식 교과 환산점수',
-                            ),
-                          Text(
-                            '현재 ${admissionScore(actual?['value'])}점',
-                            style: AppTokens.secondary,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            forecast?['value'] == null
-                                ? '반영 기간·과목 유형·성취도와 분포를 확인해 주세요.'
-                                : '미래 성적을 가정한 결과예요. 합격선이나 합격 확률이 아니에요.',
-                            style: AppTokens.caption,
-                          ),
-                        ],
-                      ),
-                      color: AppTokens.primarySoft,
-                    ),
-                    if (csatEnabled) ...[
-                      const SizedBox(height: 16),
-                      admissionCard(
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '수능 최저 목표',
-                              style: AppTokens.sectionTitle,
-                            ),
-                            Text(switch (csat['status']) {
-                              'met' => '입력한 목표는 기준을 충족해요',
-                              'not_met' => '목표 등급을 조금 더 높여 보세요',
-                              _ => '기준을 확인할 정보가 더 필요해요',
-                            }, style: AppTokens.cardTitle),
-                            if (csat['summary'] is String)
-                              Text(csat['summary'] as String),
-                            const Text(
-                              '지원 자격·탐구 조합과 최종 모집요강도 함께 확인하세요.',
-                              style: AppTokens.caption,
-                            ),
-                          ],
+                      const SizedBox(height: LabSpace.section),
+                      for (final (index, p) in plans.indexed)
+                        Padding(
+                          key: ObjectKey(p),
+                          padding: const EdgeInsets.only(bottom: LabSpace.gap),
+                          child: planCard(index, p),
                         ),
+                      OutlinedButton.icon(
+                        onPressed: busy || plans.length >= 30
+                            ? null
+                            : () {
+                                plans.add(_CoursePlan());
+                                changed();
+                              },
+                        icon: const Icon(Icons.add),
+                        label: const Text('목표 과목 추가'),
                       ),
                     ],
+                    const SizedBox(height: LabSpace.section),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('수능 목표 입력', style: AppTokens.cardTitle),
+                      subtitle: const Text('목표 등급으로 기준을 확인해요.'),
+                      value: csatEnabled,
+                      onChanged: busy
+                          ? null
+                          : (v) {
+                              csatEnabled = v;
+                              changed();
+                            },
+                    ),
+                    if (csatEnabled) ...[
+                      const SizedBox(height: LabSpace.field),
+                      for (final e in csatGrades.entries)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: LabSpace.field,
+                          ),
+                          child: DropdownButtonFormField<int>(
+                            initialValue: e.value,
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              labelText: {
+                                'korean': '국어',
+                                'math': '수학',
+                                'english': '영어',
+                                'social': '사회탐구',
+                                'science': '과학탐구',
+                                'history': '한국사',
+                              }[e.key],
+                            ),
+                            items: [
+                              const DropdownMenuItem<int>(
+                                value: null,
+                                child: Text('미입력'),
+                              ),
+                              for (var i = 1; i <= 9; i++)
+                                DropdownMenuItem(value: i, child: Text('$i등급')),
+                            ],
+                            onChanged: busy
+                                ? null
+                                : (v) {
+                                    csatGrades[e.key] = v;
+                                    changed();
+                                  },
+                          ),
+                        ),
+                    ],
+                    const SizedBox(height: LabSpace.section),
+                    if (error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: LabSpace.gap),
+                        child: Text(
+                          error!,
+                          style: const TextStyle(color: AppTokens.dangerInk),
+                        ),
+                      ),
+                    FilledButton(
+                      onPressed: busy
+                          ? null
+                          : () {
+                              FocusManager.instance.primaryFocus?.unfocus();
+                              calculate();
+                            },
+                      child: Text(busy ? '계산하고 있어요' : '시뮬레이션 실행'),
+                    ),
+                    const SizedBox(height: LabSpace.gap),
                   ],
-                ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }

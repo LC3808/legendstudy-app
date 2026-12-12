@@ -178,8 +178,13 @@ void main() {
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
-  Future<void> mount(WidgetTester t, Widget page, {double scale = 1}) async {
-    t.view.physicalSize = const Size(360, 900);
+  Future<void> mount(
+    WidgetTester t,
+    Widget page, {
+    double scale = 1,
+    double width = 360,
+  }) async {
+    t.view.physicalSize = Size(width, 900);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
@@ -188,6 +193,11 @@ void main() {
         child: MaterialApp(
           key: UniqueKey(),
           theme: AppTheme.light.copyWith(
+            chipTheme: AppTheme.light.chipTheme.copyWith(
+              labelStyle: AppTheme.light.chipTheme.labelStyle?.copyWith(
+                fontFamily: render ? 'PreviewKorean' : null,
+              ),
+            ),
             textTheme: AppTheme.light.textTheme.apply(
               fontFamily: render ? 'PreviewKorean' : null,
             ),
@@ -203,7 +213,13 @@ void main() {
           ),
           home: RepaintBoundary(
             child: Scaffold(
-              appBar: AppBar(title: const Text('합성 검수 · 실제 학생 아님')),
+              appBar: AppBar(
+                toolbarHeight: 32,
+                title: const Text(
+                  '합성 검수 · 실제 학생 아님',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ),
               body: page,
             ),
           ),
@@ -257,8 +273,11 @@ void main() {
       }
       final image = await boundary.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await File('wiki/assets/internal-lab-phase1/admissions-$name.png')
-          .writeAsBytes(data!.buffer.asUint8List());
+      await Directory('wiki/assets/internal-lab-ui-quality/after')
+          .create(recursive: true);
+      await File(
+        'wiki/assets/internal-lab-ui-quality/after/admissions-$name.png',
+      ).writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
   }
@@ -277,21 +296,23 @@ void main() {
       t,
       AdmissionCatalogPage(catalog: catalogFixtures(), preview: true),
     );
+    await t.tap(find.text('상세 조건'));
+    await t.pumpAndSettle();
     await choose(t, '대학', '연세대학교');
     await choose(t, '캠퍼스', '서울');
     await choose(t, '학과 · 모집단위', '국어국문학과');
-    await reach(t, find.text('이 전형을 목표로 선택'));
-    expect(find.text('이 전형을 목표로 선택'), findsOneWidget);
+    await reach(t, find.text('이 전형 선택'));
+    expect(find.text('이 전형 선택'), findsOneWidget);
     await reach(t, find.text('9등급제'), delta: -300);
     await t.tap(find.text('9등급제'));
     await t.pumpAndSettle();
-    expect(find.textContaining('공식 환산 규칙을 아직 준비하지 못했어요'), findsOneWidget);
+    expect(find.textContaining('이 조건의 전형은 아직 없어요'), findsOneWidget);
     await t.tap(find.text('5등급제'));
     await t.pumpAndSettle();
     await reach(t, find.byType(TextField), delta: -300);
     await t.enterText(find.byType(TextField), '없는 전형');
     await t.pumpAndSettle();
-    expect(find.text('이 전형을 목표로 선택'), findsNothing);
+    expect(find.text('이 전형 선택'), findsNothing);
     expect(t.takeException(), isNull);
   });
   testWidgets(
@@ -305,8 +326,8 @@ void main() {
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '국어국문');
       await t.pumpAndSettle();
-      await reach(t, find.text('이 전형을 목표로 선택'));
-      await t.tap(find.text('이 전형을 목표로 선택'));
+      await reach(t, find.text('이 전형 선택'));
+      await t.tap(find.text('이 전형 선택'));
       await t.pumpAndSettle();
       expect(find.text('목표 저장 확인'), findsOneWidget);
       await t.tap(find.text('다시 시도'));
@@ -344,7 +365,7 @@ void main() {
         ),
       );
       expect(find.text('86.50점'), findsOneWidget);
-      expect(find.text('전형 총점·합격 가능성과는 달라요.'), findsOneWidget);
+      expect(find.text('전형 총점은 아니에요'), findsOneWidget);
       await reach(t, find.text('+5.40점'));
       expect(find.text('합성 과목 3'), findsOneWidget);
       expect(repo.analyses.single['scenario'], isNull);
@@ -371,8 +392,8 @@ void main() {
       );
       expect(t.widget<TextFormField>(input('다음 학년도')).controller!.text, '2026');
       await fillPlan(t);
-      await reach(t, find.text('수능 최저 목표 확인'));
-      await t.tap(find.text('수능 최저 목표 확인'));
+      await reach(t, find.text('수능 목표 입력'));
+      await t.tap(find.text('수능 목표 입력'));
       await t.pumpAndSettle();
       await choose(t, '국어', '2등급');
       await reach(t, find.text('시뮬레이션 실행'));
@@ -382,7 +403,7 @@ void main() {
       await reach(t, find.text('시뮬레이션 실행'));
       await t.tap(find.text('시뮬레이션 실행'));
       await t.pumpAndSettle();
-      await reach(t, find.text('91.90점'));
+      await reach(t, find.text('91.90점'), delta: -350);
       expect(find.text('현재 86.50점'), findsOneWidget);
       final call = repo.analyses.last;
       expect(call['scenario']['next_semester']['context'], {
@@ -408,7 +429,7 @@ void main() {
         }),
         before,
       );
-      await reach(t, input('학점'), delta: -400);
+      await reach(t, input('학점'), delta: 350);
       await t.enterText(input('학점'), '4');
       await t.pumpAndSettle();
       expect(find.text('91.90점'), findsNothing);
@@ -447,7 +468,7 @@ void main() {
       AdmissionCatalogPage(catalog: repo.catalogRows, preview: true),
       scale: 2,
     );
-    await reach(t, find.text('이 전형을 목표로 선택').last);
+    await reach(t, find.text('이 전형 선택').last);
     expect(t.takeException(), isNull);
     await mount(
       t,
@@ -473,7 +494,7 @@ void main() {
     await reach(t, find.text('시뮬레이션 실행'));
     await t.tap(find.text('시뮬레이션 실행'));
     await t.pumpAndSettle();
-    await reach(t, find.text('91.90점'));
+    await reach(t, find.text('91.90점'), delta: -350);
     expect(t.takeException(), isNull);
     expect(grades.unexpectedCalls, 0);
   });
@@ -488,7 +509,11 @@ void main() {
         requestId: 'synthetic-request',
         catalogId: repo.catalogRows.first.id,
       );
-      await mount(t, AdmissionGoalsPage(repository: repo, grades: grades));
+      await mount(
+        t,
+        AdmissionGoalsPage(repository: repo, grades: grades),
+        width: 390,
+      );
       await shot(t, 'goals');
       await mount(
         t,
@@ -516,7 +541,7 @@ void main() {
       await reach(t, find.text('시뮬레이션 실행'));
       await t.tap(find.text('시뮬레이션 실행'));
       await t.pumpAndSettle();
-      await reach(t, find.text('91.90점'));
+      await reach(t, find.text('91.90점'), delta: -350);
       await shot(t, 'scenario');
       await mount(
         t,
@@ -532,4 +557,176 @@ void main() {
       await shot(t, 'scenario-200');
     },
   );
+  testWidgets(
+    'score hierarchy uses shared 38sp and keeps technical source detail behind info',
+    (t) async {
+      final repo = FakeAdmissionRepository();
+      await mount(
+        t,
+        AdmissionAnalysisPage(
+          repository: repo,
+          grades: ReadOnlyGradeProbe(),
+          catalog: repo.catalogRows.first,
+        ),
+      );
+      expect(t.widget<Text>(find.text('86.50점')).style!.fontSize, 38);
+      expect(find.text('교과 환산점수'), findsOneWidget);
+      expect(find.textContaining('교과 A'), findsNothing);
+      expect(find.text('2028학년도 · 서울캠퍼스'), findsOneWidget);
+      expect(find.textContaining('공식 기준이 확인되지 않은'), findsNothing);
+      await t.tap(find.byTooltip('환산점수 안내'));
+      await t.pumpAndSettle();
+      expect(find.text('공식 자료 열기'), findsOneWidget);
+      expect(find.textContaining('공식 기준이 확인되지 않은'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    '360 and390 result screenshots with readable ranked rows and 200pct',
+    (t) async {
+      final repo = FakeAdmissionRepository();
+      for (final width in [360.0, 390.0]) {
+        await mount(
+          t,
+          AdmissionAnalysisPage(
+            repository: repo,
+            grades: ReadOnlyGradeProbe(),
+            catalog: repo.catalogRows.first,
+          ),
+          width: width,
+        );
+        await shot(t, 'analysis-${width.toInt()}');
+        await reach(t, find.text('+5.40점'));
+        await shot(t, 'improvements-${width.toInt()}');
+        if (width == 390) {
+          await Scrollable.ensureVisible(
+            t.element(find.text('개선 우선순위')),
+            alignment: 0,
+          );
+          await t.pumpAndSettle();
+          await shot(t, 'priorities-390');
+        }
+      }
+      await mount(
+        t,
+        AdmissionAnalysisPage(
+          repository: repo,
+          grades: ReadOnlyGradeProbe(),
+          catalog: repo.catalogRows.first,
+        ),
+        scale: 2,
+      );
+      await reach(t, find.text('86.50점'));
+      await shot(t, 'analysis-200');
+      await reach(t, find.text('+5.40점'));
+      await shot(t, 'improvements-200');
+    },
+  );
+
+  testWidgets(
+    'scenario keyboard and advanced inputs keep spacing and actual grade read only',
+    (t) async {
+      final repo = FakeAdmissionRepository();
+      final grades = ReadOnlyGradeProbe();
+      await mount(
+        t,
+        AdmissionScenarioPage(
+          repository: repo,
+          grades: grades,
+          catalog: repo.catalogRows.first,
+        ),
+        width: 390,
+      );
+      await fillPlan(t);
+      await reach(t, find.text('과목 상세'));
+      await t.tap(find.text('과목 상세'));
+      await t.pumpAndSettle();
+      await reach(t, find.text('성취도 분포 가정 (선택)'));
+      await t.tap(find.text('성취도 분포 가정 (선택)'));
+      await t.pumpAndSettle();
+      await reach(t, input('A 비율 (%)'));
+      await t.enterText(input('A 비율 (%)'), '20');
+      await reach(t, input('B 비율 (%)'));
+      await t.enterText(input('B 비율 (%)'), '30');
+      final a = t.getRect(input('A 비율 (%)'));
+      final b = t.getRect(input('B 비율 (%)'));
+      expect(b.top - a.bottom, greaterThanOrEqualTo(16));
+      t.view.viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(t.view.resetViewInsets);
+      await t.pumpAndSettle();
+      await t.ensureVisible(input('B 비율 (%)'));
+      await t.pumpAndSettle();
+      await shot(t, 'scenario-keyboard');
+      expect(t.takeException(), isNull);
+      t.view.resetViewInsets();
+      await reach(t, find.text('시뮬레이션 실행'));
+      expect(
+        t.getSize(find.widgetWithText(FilledButton, '시뮬레이션 실행')).height,
+        greaterThanOrEqualTo(54),
+      );
+      await t.tap(find.text('시뮬레이션 실행'));
+      await t.pumpAndSettle();
+      final course =
+          repo.analyses.last['scenario']['next_semester']['courses'][0];
+      expect(course['achievement_distribution'], {'A': '20', 'B': '30'});
+      expect(grades.unexpectedCalls, 0);
+    },
+  );
+  testWidgets('normal and compact admissions screens render separately', (
+    t,
+  ) async {
+    final repo = FakeAdmissionRepository();
+    final grades = ReadOnlyGradeProbe();
+    await repo.saveGoal(
+      id: 'synthetic-goal',
+      expectedRevision: 0,
+      requestId: 'synthetic-request',
+      catalogId: repo.catalogRows.first.id,
+    );
+    for (final width in [360.0, 390.0]) {
+      await mount(
+        t,
+        AdmissionGoalsPage(repository: repo, grades: grades),
+        width: width,
+      );
+      await shot(t, 'goals-${width.toInt()}');
+      await mount(
+        t,
+        AdmissionCatalogPage(catalog: repo.catalogRows, preview: true),
+        width: width,
+      );
+      await shot(t, 'catalog-${width.toInt()}');
+      await mount(
+        t,
+        AdmissionScenarioPage(
+          repository: repo,
+          grades: grades,
+          catalog: repo.catalogRows.first,
+        ),
+        width: width,
+      );
+      await fillPlan(t);
+      await reach(t, find.text('목표 과목 1'), delta: -250);
+      await shot(t, 'scenario-input-${width.toInt()}');
+      await reach(t, find.text('시뮬레이션 실행'));
+      await t.tap(find.text('시뮬레이션 실행'));
+      await t.pumpAndSettle();
+      await shot(t, 'scenario-result-${width.toInt()}');
+    }
+    await mount(
+      t,
+      AdmissionGoalsPage(repository: repo, grades: grades),
+      scale: 2,
+    );
+    await reach(t, find.text('환산점수 보기'));
+    await shot(t, 'goals-200');
+    await mount(
+      t,
+      AdmissionCatalogPage(catalog: repo.catalogRows, preview: true),
+      scale: 2,
+    );
+    await reach(t, find.text('이 전형 선택').first);
+    await shot(t, 'catalog-200');
+  });
 }

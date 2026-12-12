@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 
 import 'package:legendstudy_app/features/internal_grades/learning_insight_summary.dart';
+import 'package:legendstudy_app/features/internal_grades/learning_insight_presentation.dart';
+import 'package:legendstudy_app/features/internal_grades/lab_presentation.dart';
+import 'package:legendstudy_app/features/study/domain/study_models.dart';
 
 import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
 import 'package:legendstudy_app/features/study/trends/study_trends.dart';
@@ -30,12 +33,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     if (const bool.fromEnvironment('UI_RENDER')) {
-      await (FontLoader('Roboto')..addFont(
-            File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
-                .readAsBytes()
-                .then(ByteData.sublistView),
-          ))
-          .load();
+      for (final family in ['Roboto', 'Ahem']) {
+        await (FontLoader(family)..addFont(
+              File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
+                  .readAsBytes()
+                  .then(ByteData.sublistView),
+            ))
+            .load();
+      }
       await (FontLoader(
         'MaterialIcons',
       )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
@@ -78,50 +83,94 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
-  for (final scale in [1.0, 2.0]) {
-    testWidgets('populated overview at 360px scale $scale', (tester) async {
-      tester.view.physicalSize = const Size(360, 900);
+  final now = DateTime.utc(2026, 12, 12, 3).millisecondsSinceEpoch;
+  StudyRecord row(String id, int day, int minutes) {
+    final begin = DateTime.utc(2026, 12, day).millisecondsSinceEpoch;
+    return StudyRecord(
+      id: id,
+      startedMs: begin,
+      endedMs: begin + minutes * 60000,
+      segments: [ActiveSegment(0, minutes * 60000)],
+      subject: '국어',
+    );
+  }
+
+  final records = [
+    row('mon', 7, 60),
+    row('wed', 9, 90),
+    row('thu', 10, 40),
+    row('fri', 11, 60),
+    row('sat', 12, 90),
+    row('last', 1, 120),
+  ];
+  final sample = buildLearningOverview(
+    records,
+    now,
+    goal: {'daily_minutes': 60, 'weekly_minutes': 600},
+    gradeMetrics: [
+      {
+        'group': 'overall',
+        'scheme': 'rank5',
+        'change': -.6,
+        'latest_term': {
+          'average': 2.5,
+          'missing_count': 0,
+          'academic_year': 2026,
+          'grade': 2,
+          'semester': 2,
+        },
+        'prior_term': {
+          'average': 3.1,
+          'missing_count': 0,
+          'academic_year': 2026,
+          'grade': 2,
+          'semester': 1,
+        },
+      },
+      {
+        'group': 'subject:수학',
+        'scheme': 'rank5',
+        'average': 3.5,
+        'eligible_count': 1,
+        'missing_count': 0,
+      },
+    ],
+  );
+  for (final spec in [
+    (360.0, 1.0, '360'),
+    (390.0, 1.0, '390'),
+    (360.0, 2.0, '200pct'),
+  ]) {
+    testWidgets('real study hierarchy ${spec.$3}', (tester) async {
+      tester.view.physicalSize = Size(spec.$1, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
+      var starts = 0;
       await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(scale)),
-              child: child!,
-            ),
-            home: Scaffold(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(spec.$2)),
+            child: child!,
+          ),
+          home: LabPageTheme(
+            child: Scaffold(
+              appBar: AppBar(
+                title: const Text('학습 인사이트', maxLines: 2, softWrap: true),
+                bottom: const PreferredSize(
+                  preferredSize: Size.fromHeight(24),
+                  child: Text('합성 검수 자료', style: AppTokens.caption),
+                ),
+              ),
               body: SingleChildScrollView(
-                child: LearningOverviewCard(
-                  repository: MemoryGradeRepository('synthetic'),
-                  preview: true,
-                  summaryOverride: const LearningOverviewSummary(
-                    asOfMs: 0,
-                    todayMs: 5400000,
-                    weekMs: 14400000,
-                    priorComparableMs: 10800000,
-                    streakDays: 4,
-                    streakCapped: false,
-                    dailyGoalPercent: 150,
-                    weeklyGoalPercent: 80,
-                    gradeChanges: [
-                      AcademicInsightChange(
-                        label: '입력한 최근 두 학기 평균 차이',
-                        current: 2.5,
-                        previous: 3.1,
-                        basis: '5등급제 · 입력 내신 기록',
-                        sourceIds: [],
-                      ),
-                    ],
-                    mockChanges: [],
-                    recommendations: [
-                      LearningRecommendation('수학', 'rank5', 3.5, null),
-                    ],
-                  ),
+                padding: const EdgeInsets.all(LabSpace.page),
+                child: LearningInsightPresentation(
+                  summary: sample,
+                  records: records,
+                  onStart: () => starts++,
                 ),
               ),
             ),
@@ -129,21 +178,62 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('오늘 기록 1시간 30분'), findsOneWidget);
-      expect(find.text('오늘 목표 150%'), findsOneWidget);
+      expect(find.text('1시간'), findsOneWidget);
+      expect(find.text('30분'), findsOneWidget);
+      expect(find.text('오늘 목표 달성!'), findsOneWidget);
       if (const bool.fromEnvironment('UI_RENDER')) {
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile(
-            'goldens/internal_lab/learning-overview-${scale == 1 ? '360' : '200pct'}.png',
+            'goldens/internal_lab/insight-after-${spec.$3}.png',
           ),
         );
       }
-      await tester.scrollUntilVisible(find.textContaining('수학 학습 계획'), 200);
-      expect(find.textContaining('과목 기록 없음'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('지금 공부 시작하기'), 150);
+      await tester.tap(find.text('지금 공부 시작하기'));
+      expect(starts, 1);
+      await tester.scrollUntilVisible(find.byType(LearningWeekBars), 150);
+      final semantics = tester.ensureSemantics();
+      expect(find.bySemanticsLabel('화요일 기록 없음'), findsOneWidget);
+      expect(find.bySemanticsLabel('토요일 1시간 30분'), findsOneWidget);
+      semantics.dispose();
+      await tester.scrollUntilVisible(find.text('성적의 변화'), 150);
+      await tester.ensureVisible(find.text('등급이 좋아졌어요'));
+      await tester.pumpAndSettle();
+      if (const bool.fromEnvironment('UI_RENDER') && spec.$3 == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/internal_lab/insight-grade-after-390.png'),
+        );
+      }
+      expect(find.text('등급이 좋아졌어요'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('공부하러 가기'), 150);
+      await tester.tap(find.text('공부하러 가기'));
+      expect(starts, 2);
       expect(tester.takeException(), isNull);
     });
   }
+  testWidgets('compact home shows only useful study summary', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LearningInsightPresentation(
+            summary: sample,
+            records: records,
+            compact: true,
+            onStart: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.text('1시간'), findsOneWidget);
+    expect(find.text('30분'), findsOneWidget);
+    expect(find.text('이번 주 5시간 40분'), findsOneWidget);
+    expect(find.byType(LearningWeekBars), findsNothing);
+    expect(find.text('성적의 변화'), findsNothing);
+    expect(find.text('다음 공부는 이렇게'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
   for (final scale in [1.0, 2.0]) {
     testWidgets('insights empty honest and accessible at 360px scale $scale', (
       tester,

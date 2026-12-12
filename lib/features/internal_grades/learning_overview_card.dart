@@ -3,15 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/supabase/supabase_providers.dart';
-import '../../core/theme/app_theme.dart';
 import '../lab/mock_results_panel.dart';
 import '../study/domain/study_models.dart';
 import '../study/scoring/mock_result_history.dart';
 import '../study/study_providers.dart';
 import '../study/trends/study_trends.dart';
 import 'internal_grades.dart';
-import 'learning_insights.dart';
 import 'learning_insight_summary.dart';
+import 'learning_insight_presentation.dart';
 
 /// Shared native summary for the LAB home and insight page. Preview uses no
 /// production provider; source overrides are reserved for synthetic UI tests.
@@ -41,9 +40,10 @@ class LearningOverviewCard extends ConsumerStatefulWidget {
     this.summaryOverride,
     this.gradeMetrics,
     this.loadGrades = true,
+    this.compact = false,
   });
   final GradeRepository repository;
-  final bool preview, loadGrades;
+  final bool preview, loadGrades, compact;
   final List<Map<String, dynamic>>? gradeMetrics;
   final int? nowMs;
   final LearningOverviewSummary? summaryOverride;
@@ -211,123 +211,34 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
               mockResults: mocks,
               mockHistoryComplete: historyComplete,
             );
-        return Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: AppTokens.surface,
-            borderRadius: BorderRadius.circular(AppTokens.radiusLg),
-            border: Border.all(color: AppTokens.groupBorder),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('나의 학습 흐름', style: AppTokens.sectionTitle),
-              if (!widget.preview && widget.nowMs == null)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: IconButton(
-                    tooltip: '학습 요약 새로고침',
-                    onPressed: () {
-                      if (!valid) return;
-                      setState(() {
-                        nowMs = DateTime.now().millisecondsSinceEpoch;
-                        loading = true;
-                      });
-                      load();
-                    },
-                    icon: const Icon(Icons.refresh),
-                  ),
-                ),
-              const SizedBox(height: 12),
-              Text(
-                '오늘 기록 ${summary.todayMs == null ? '아직 없음' : recordedStudyDuration(summary.todayMs!)}',
-                style: AppTokens.cardTitle,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '이번 주 기록 ${summary.weekMs == null ? '아직 없음' : recordedStudyDuration(summary.weekMs!)}',
-              ),
-              if (summary.weeklyChangeMs case final int difference)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    difference == 0
-                        ? '지난주 같은 기간과 기록 시간이 같아요.'
-                        : '지난주 같은 기간보다 ${recordedStudyDuration(difference.abs())} ${difference > 0 ? '더' : '덜'} 기록했어요.',
-                  ),
-                ),
-              if (summary.streakDays case final int days)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    '최근 30일 기준 $days일${summary.streakCapped ? ' 이상' : ''} 연속 공부를 기록했어요.',
-                  ),
-                ),
-              for (final goal in [
-                ('오늘 목표', summary.dailyGoalPercent),
-                ('이번 주 목표', summary.weeklyGoalPercent),
-              ])
-                if (goal.$2 case final double percent)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('${goal.$1} ${percent.floor()}%'),
-                        const SizedBox(height: 6),
-                        LinearProgressIndicator(
-                          value: (percent / 100).clamp(0, 1),
-                        ),
-                      ],
-                    ),
-                  ),
-              if (summary.dailyGoalPercent == null &&
-                  summary.weeklyGoalPercent == null)
-                const Padding(
-                  padding: EdgeInsets.only(top: 8),
-                  child: Text('공부시간 목표는 학습 현황에서 설정할 수 있어요.'),
-                ),
-              if (loading && widget.summaryOverride == null)
-                const Padding(
-                  padding: EdgeInsets.only(top: 12),
-                  child: LinearProgressIndicator(),
-                ),
-              for (final change in [
-                ...summary.gradeChanges,
-                ...summary.mockChanges,
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(
-                    '${change.label} · ${change.previous} → ${change.current}등급\n${change.basis}',
-                  ),
-                ),
-              for (final suggestion in summary.recommendations)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(
-                    '${suggestion.message}\n${suggestion.scheme == 'rank5' ? '5' : '9'}등급제 입력 교과 중 높은 평균등급 ${suggestion.average.toStringAsFixed(2)} · 이번 주 ${suggestion.recordedMs == null ? '과목 기록 없음' : recordedStudyDuration(suggestion.recordedMs!)}',
-                  ),
-                ),
-              if (academicError)
-                const Padding(
-                  padding: EdgeInsets.only(top: 8),
-                  child: Text('일부 성적 기록을 불러오지 못해 비교를 생략했어요.'),
-                ),
-              const SizedBox(height: 12),
-              const Text(
-                '기록한 시간만 비교해요. 공부시간만으로 성적 향상을 단정하지 않아요.',
-                style: AppTokens.caption,
-              ),
-              const SizedBox(height: 8),
-              TextButton(
-                onPressed: widget.preview ? null : () => context.go('/study'),
-                child: const Text('공부 기록 이어가기'),
-              ),
-            ],
-          ),
+        return LearningInsightPresentation(
+          summary: summary,
+          records: [...rows, ...local],
+          compact: widget.compact,
+          loading: loading && widget.summaryOverride == null,
+          academicError: academicError,
+          onStart: () => _go('/study'),
+          onRefresh: widget.nowMs != null
+              ? null
+              : () {
+                  if (!valid) return;
+                  setState(() {
+                    nowMs = DateTime.now().millisecondsSinceEpoch;
+                    loading = true;
+                  });
+                  load();
+                },
         );
       },
     );
+  }
+
+  void _go(String route) {
+    if (widget.preview) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('앱에서는 기존 학습 화면으로 연결돼요.')));
+    } else {
+      context.go(route);
+    }
   }
 }

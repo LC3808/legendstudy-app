@@ -161,14 +161,26 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.textContaining('합성 자료이며'), findsOneWidget);
+      expect(find.text('합성 검수자료 · 실제 기출 아님'), findsOneWidget);
       await tester.enterText(find.byType(TextField).first, '존재하지 않는 학교');
-      await tester.ensureVisible(find.text('검색'));
+      await tester.scrollUntilVisible(
+        find.text('검색'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('검색'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.textContaining('자료가 아직 없어요'));
+      await tester.scrollUntilVisible(
+        find.textContaining('자료가 아직 없어요'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.textContaining('자료가 아직 없어요'), findsOneWidget);
-      await tester.ensureVisible(find.text('시험지 업로드'));
+      await tester.scrollUntilVisible(
+        find.text('시험지 업로드'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('시험지 업로드'));
       await tester.pumpAndSettle();
       expect(find.text('합성 학교 선택'), findsOneWidget);
