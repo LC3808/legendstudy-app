@@ -587,3 +587,61 @@ Android ML Kit 실제 채널은 **합성 PNG 한 장의 목표27칸 중25칸(92.
 **남은 제품 범위:** M3 대학·캠퍼스·모집단위·전형별 목표의 상세 연결, 공식 규칙 catalog/HTTP 운영 연계·지원조건/수능최저·시뮬레이션; M4 검수 공개 기출의 문항·공통지문/다운로드 전체 운영 흐름; M5 실제 mock/grade/time 결합과 서버 최소 표본을 갖춘 peer 비교; M6 응용·개인 맞춤 생성/검증/인쇄 PDF 및 WEB 제품 통합; M7 공통 entitlement/체험/포인트·구독 통합. 기존 Rule v2/학교기출 후보를 재사용해 순차 구현하며 무료 기능부터 검수한다. 이번 작은 QA 앱을 전체 제품/프리미엄 완성으로 처리하지 않는다.
 
 운영 적용 전 남은 검증: 공식 catalog의 source revision·학교/과목 입력 재사용 확장, Hosted 계정/탈퇴·RLS, 성능 및 접근성 실기기, iOS 빌드/실기기 OCR. 운영 Migration/배포와 유료 AI는 구체적 SQL·검증·영향/모델·비용·범위를 준비한 뒤 Owner 결정 대상이다. 진접고 연구 OCR/실학생 연구 반입·셀티/AWS·상품등록/결제 HOLD는 유지하되 일반 사용자 성적표 기능 개발은 계속한다.
+
+## Track ABC runtime — 2026-12-12
+
+**IMPLEMENTED · TESTED_SCOPED · REVIEW_BUILT / 운영 DEPLOYMENT_PENDING, 전체 제품 PARTIAL.** [M1–2](#integrated-milestone-12--2026-12-12)의 제품 b0d84733·공식 Wiki ab980371을 보존한 후속 구현이다. [제품 소스 04b98ff1](https://github.com/LC3808/legendstudy-app/commit/04b98ff124a6d3276b50ef11182e6ef77219038b)을 전용 브랜치에 commit/push했다. 공식 main에는 문서·증거만 선택 게시한다. 전면 설계·반복 리뷰를 재개하지 않았으며 실제 구현에서 발견된 결함만 수정했다.
+
+### 구현된 동작과 공통 계약
+
+| 범위 | 실제 코드·동작 | 명시적 한계 |
+|---|---|---|
+| A 목표 관리 | `internal_admissions/admission_repository.dart`·`admission_pages.dart`, `internal_admissions_phase1/candidate.sql`. 기존 universities 및 interested 상태의 student_target_universities 재사용, 대학/캠퍼스/모집단위/전형 검색·선택·여러 목표·삭제. 별도 목표 revision에 공식 catalog snapshot 보존, CAS/멱등/owner RLS·account_service_allowed·탈퇴 cascade. 기존 최대5 관심대학, 실제 지원 행 보존 | 모든 대학에 계산 가능한 산식이 있는 것으로 표시하지 않음. 관심 대학 전체 선택은 기존 화면 재사용 |
+| A 공식 계산 | 기존 `rule_v2.py`의 27연산을 그대로 사용하고 `adapter.py`·`rules_2028.py`·`service.py`를 연결. 서버가 본인 성적 RPC를 직접 조회하고 전후 revision snapshot을 확인. 정수/소수 문자열 및 유리수 중간 계산, source PDF hash·학년도·campus/unit/track·rule revision 결합 | 교과의 부분 점수이며 전형 총점·지원자격 확정·입결·예측과 분리. 9등급 기록을 5등급 산식에 투입하면 unknown |
+| A 시뮬레이션 | 다음 학기·과목·학점·목표등급·성취도·선택 분포 입력, 실제 기록+가정 기록의 교과 점수. 기존 과목을 한 등급 개선한 가정의 대학 반영비중/학점/과목별 변화량 순위. 수능 영역별 목표의 최저 조건 검토, 기출/수능/오답/타이머 연결 | 목표 가정은 화면 세션 한정이며 닫으면 초기화, 영구 성적목표 CRUD 미구현. 실제 성적 쓰기0. 개선은 현실적 학습능력 예측이 아닌 명시적 한등급 가정. 수능 입력은 mock/scenario만 허용 |
+| B 학교 시험 | 기존 NEIS office/code의 비동기 기본학교, 학교/학년도/학년/학기/과목/시험유형 검색. 실제 문제지 PDF와 정답·해설 PDF 분리, pdfrx 미리보기, native export bridge·WEB 다운로드, 사진/PDF 기여·검수목록·본인 공개기여 철회 | 격리 preview는 명시적 합성 PDF. 실제 시험지 대량 확보·공개0, 물리 파일 picker/save 미검증 |
+| B 생성 연결 | `school_exam_generation.dart`: 원본 occurrence/revision, 콘텐츠 revision, 문제지/정답해설 분리 manifest, hash/MIME/page 검증 | 실제 AI 생성·프리미엄 활성화 없음 |
+| C 개인 인사이트 | `learning_insight_summary.dart`·`learning_overview_card.dart`, 기존 study_sessions/로컬 완료기록·studyGoal·공식 기준 mock snapshot·내신 metrics 재사용. 오늘/이번주/지난주 동일경과기간, 연속 기록, 목표 달성, 내신/모의고사 변화, 교과 학습 제안. 중복 구간 합집합·미기록/0·자료부족 구분, rule_version/asof/expiry | 공부시간과 성적의 인과/합격확률 생성0. 단순 메시지 LLM 호출0 |
+| C 비교 기반 | `internal_insights_phase1/candidate.sql`: 비공개 policy/publication/cohort/membership, 자기 집단만 무인자 RPC 조회. 종료된 고정28일·학년·5/9·내신구간·공식9등급 모의구간 분리, 출판값 동결, 원본/계정 삭제 시 집단 수치 철회 | 기본 OFF. 표본30·기록충분성은 실험적 기술 하한이며 승인된 제품 정책 아님. 기존 상위 전략의 최소 N 미확정 유지. 부족·억제는 수치NULL, 원시 학생·실제 모집단 반입0 |
+
+APP/WEB는 동일한 성적8RPC와 목표4RPC(`internal_admissions_catalog/goal_list/goal_save/goal_remove`), 인증된 `POST /rpc/internal_admissions_analyze`를 사용한다. 분석 요청은 catalog ID·미래학기 가정·CSAT 영역 등급뿐이며 실제 성적을 클라이언트 payload로 받지 않는다. production adapter는 HTTPS·사용자 bearer/Auth 확인·SQL owner scope·redirect 금지, service-role 거부. 실제 Hosted endpoint 배포/인증 검증은 미완료다. 비교 RPC `internal_learning_peer_summary()`는 정책 OFF 기본값과 별도 게이트를 유지한다. 실행 계약과 설치·검증 명령은 해당 후보 README에 있고, 공식 지식 기준은 이 Wiki다.
+
+### 대표 공식 2028 규칙 적용
+
+2026-12-12 공식 PDF bytes와 정정 공지를 다시 확인하고 `data/internal_admissions/track_a_catalog.json`에 URL/hash/page/revision을 보존했다. 이는 전수 데이터 구축이 아니다.
+
+- **연세 서울 국어국문학과 추천형:** [공식 시행계획](https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf) 교과A(석차70·성취30) 성분 계산. B감점·정성평가·최종 반올림을 포함한 전체 전형점수는 null.
+- **연세 미래 자율융합계열(인문) 교과우수자(일반형):** [공식 시행계획](https://admission.yonsei.ac.kr/mirae/admission/data/2028_M_Plan.pdf) 석차75·성취25 및 상수 조정·분포 조건. 반영 과목16개 이내의 명확한 조건에서 계산. 16개 초과 선정 상세·성취도 중첩 조정은 추정하지 않고 unknown.
+- **중앙 서울 국어국문학과 지역균형:** 7/13 정정·8/18 파일의 공식 시행계획을 적용. 환산표·출결점수가 최종요강 예정이어서 점수를 생성하지 않고 수능 최저 조건만 제공. 영어2등급의 전국누적비율 조건은 현재 입력만으로 알 수 없으므로 unknown. 정확 URL/hash/페이지는 catalog source에 보존.
+
+모든 결과는 시행계획 기반이며 최종 모집요강 완성 계산기로 표시하지 않는다. 화면2자리·응답4자리 표시는 UI용 반올림이며 대학의 공식 최종 반올림 규칙으로 간주하지 않는다. 실제2028 입결·합격선·확률은 생성하지 않았다. 기존5/9 일반 내신 관리·분석은 유지하며 이번 대학별 바인딩3개는5등급 전용이다.
+
+### 실행 검증과 검수판
+
+| 검증 | 실제 결과 |
+|---|---|
+| Flutter 전체 | **3036 PASS / 11 SKIP / 0 FAIL**. 후속 큰글씨 입력 배치 수정 후 입시 집중14·폰트UI7 재검증 PASS |
+| PostgreSQL17 | 성적 **215**, 목표 **25**, 학교시험 **37**, 인사이트 **41 PASS**. 합계318개 격리 합성 검증. Hosted 인증/부하 결과 아님 |
+| Python Rule/서비스 | **98 PASS**. 기존61+신규37, 실제 SQL 성적→engine, 평가체계/원본revision/권한·정정 검증 |
+| HTTP→실제 SQL | **11 PASS**. 목표 CRUD와 성적 조회→교과90→다음학기95 시뮬레이션, 원본 성적 불변 포함 |
+| 화면·transport 집중 | 입시14, 학교19, 개인인사이트20 PASS. 폰트 렌더 입시7·인사이트5 및 실제 PDF 렌더 PASS. 360px/글씨200% |
+| 정적 검사 | Flutter3.47 SDK의 `dart analyze lib test`: **No issues found**, `git diff --check` PASS |
+| 실제 WEB 조작 | 목표검색→연세서울 선택→SQL저장→86.50 표시→다음학기 목표 추가→88.00 확인. 합성3과목·실제학생아님. 무료 PDF 본문 렌더·다운로드 PASS(752bytes, SHA256 `918591af6d0cf0a3125cb0fe896f582d4b05d3dd2b2538e5f674c05fe211fdfb`) |
+| iOS native OCR 자동 | iOS26.5 iPhone17Pro Simulator에서 실제 Vision 채널 **1 PASS**, 동일합성표27/27칸·43token·3행, 원본확인 여전히 필수 |
+| build | 최종 소스의 Flutter JS WEB 및 별도ID Android DEBUG APK **BUILT**. 운영APP/Store 업로드·배포0 |
+
+기계판독 증거: `data/internal_lab_phase1/track-abc-verification.json`, 각 후보 `test-result.json`, `tool/internal_admissions/track_a_validation.json`, `test/fixtures/transcript_ocr/ios-vision-automatic-result.json`. 과거 Android25/27는 해당 합성표 측정으로 보존한다. 이번 iOS27/27도 같은 한 장에 한정하며 실제 촬영/학교 전체양식의 정확도가 아니다. 기존 5/9·복합표·디지털 다중페이지·스캔 fixture 회귀는 전체 Flutter에 포함한다. Owner는 이번에 **자동 검증까지만** 진행하도록 결정했으므로 물리 촬영·기기 picker/save는 NOT_TESTED다.
+
+작동 검수판: `http://127.0.0.1:9080/` → 격리 PostgreSQL/Rule 서비스 `127.0.0.1:8767`. 합성 세션만 있으며 서버 종료 시 지워진다. APK는 `Downloads/LegendStudy_InternalLAB_ABC_20261212/internal-lab-abc-synthetic-emulator-qa.apk`, 별도ID `com.legendstudy.app.internallabqa`, Android emulator의 `10.0.2.2:8767`에 연결한다. 실제 휴대폰 단독 동작/Hosted 연결을 주장하지 않는다. M1–2 APK 및 APP91 출시 산출물은 별도로 보존했다.
+
+검수 이미지: [목표 목록](assets/internal-lab-phase1/admissions-goals.png), [대학·학과 선택](assets/internal-lab-phase1/admissions-catalog.png), [환산·개선순위](assets/internal-lab-phase1/admissions-analysis.png), [시뮬레이션](assets/internal-lab-phase1/admissions-scenario.png), [200% 입력](assets/internal-lab-phase1/admissions-scenario-200.png), [학교 검색](assets/internal-lab-phase1/school-trackb-search.png), [PDF 분리](assets/internal-lab-phase1/school-trackb-pdf-files.png), [문제지](assets/internal-lab-phase1/school-trackb-pdf-preview.png), [정답·해설](assets/internal-lab-phase1/school-trackb-answers-preview.png), [공유](assets/internal-lab-phase1/school-trackb-upload.png), [검수상태](assets/internal-lab-phase1/school-trackb-status.png), [개인 인사이트](assets/internal-lab-phase1/learning-overview-360.png), [200% 인사이트](assets/internal-lab-phase1/learning-overview-200pct.png). 모두 테스트 fixture 또는 명시적 검수 화면이며 제품 예시 데이터가 아니다.
+
+### 발견한 실제 결함과 보존 검토
+
+Flutter Material 위계 때문에 성취도 분포 펼치기 assertion이 발생하던 부분을 수정했다. 글씨200%에서 목표 성취도 라벨이 축약되던 입력란을 세로로 배치했다. PostgreSQL JSON의2.0 등급이 개선 후보에서 누락되던 문제를 정확한 정수 정규화로 수정했다. 학습 집계 최초 출판과 원본 삭제가 겹치면 삭제가 집계 철회를 놓칠 수 있던 경쟁 상태는 공통 잠금과 실제 동시 트랜잭션 회귀로 해결했다.
+
+상위 전략7항목 계승: ①목표Decision 시점·학기fact 시점 분리 ②목표/source/input revision 보존 ③현재head만 UPDATE·확정이력 append, 일시 가정은 미보관 ④기존auth/학교/대학ID 재사용·연구ID 분리 ⑤학습/목표/실제지원/결과 분리 ⑥본인RLS·탈퇴cascade·원본삭제 집계철회·표본억제 ⑦출력 asof/expiry·rule/source 표시·근거없는값 미생성. 운영 source metadata·공개 university ID만 확인했으며 실제 학생 행은 조회/반입하지 않았다.
+
+### 미완료 범위와 다음 개발
+
+영구 목표성적 계획 저장, 대학별 최종요강/완전한 총점·9등급 대학 바인딩 확대, 목표 시나리오의 다학기 저장, 실제 학교 콘텐츠 확보·공개, peer 정책 승인/활성화, WEB 사진·스캔 OCR Worker, 실제 양식·물리 촬영/파일선택, Hosted JWT·탈퇴Worker·운영 부하, 유료AI·응용/맞춤 생성·프리미엄은 남아 있다. 다음은 승인된 무료 기능의 Hosted 연결에 필요한 정확한 후보 SQL/보안·계정검증과 미확정 규칙 세부 보완이다. 운영 적용/배포는 별도 Owner 결정 후이며 현재 작업의 완료를 배포로 오인하지 않는다. 진접고 연구 OCR/실학생 연구반입·셀티/AWS·신규상품/결제 HOLD, APP91 운영 및 기존무료 정책은 그대로다.
