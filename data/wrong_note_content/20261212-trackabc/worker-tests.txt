@@ -61,4 +61,3 @@ unexpected marker exception also continues erasure ... ok (52µs)
 cancelled unbound intent is checkpointed without an erasure claim ... ok (49µs)
 
 ok | 53 passed | 0 failed (215ms)
-

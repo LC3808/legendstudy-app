@@ -1,0 +1,18 @@
+[
+  {
+    "store": "20261212-audit90/cache/review.sqlite",
+    "approved_events": 90
+  },
+  {
+    "store": "20261211-math/cache-final/review.sqlite",
+    "approved_events": 30
+  },
+  {
+    "store": "20261211-expansion/history/cache-approved/review.sqlite",
+    "approved_events": 20
+  },
+  {
+    "store": "20261212-trackabc/history/cache/review.sqlite",
+    "approved_events": 20
+  }
+]
