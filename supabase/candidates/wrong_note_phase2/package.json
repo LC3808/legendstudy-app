@@ -1,14 +1,13 @@
 {
-  "status": "APPROVAL_PENDING_NOT_DEPLOYED",
-  "production_writes": 0,
+  "status": "APPLIED_PRODUCTION_POSTFLIGHT_PASS_SCOPED",
+  "production_writes": 1,
   "owner_deletion_contract": "APPROVED",
   "full_production_schema_clone": "NOT_TESTED",
   "steps": [
-    "preflight.sql fail-fast snapshot columns/PK/FK/RLS/ACL/lifecycle gate; dry_run.sql; require reviewed deployed dependency evidence",
-    "Owner approval for production migration and historical visibility",
-    "candidate.sql transaction",
-    "verify.sql + dry_run.sql; compare fingerprints",
-    "isolated authorized actor QA before feature flag rollout"
+    "preflight.sql + dry_run.sql: latest live read-only PASS 2026-12-12 13:53 KST; verify same six hashes immediately before Owner execution",
+    "COMPLETED: Owner delegated direct execution; candidate.sql transaction applied once 20261212050511",
+    "COMPLETED: verify + dry-run; three source fingerprints unchanged; admin/review RLS/RPC read checks passed",
+    "COMPLETED build: 1.0.9(91) signed AAB/IPA WRONG_NOTE_ENABLED=true; Owner uploads after reviewed scoped postflight PASS"
   ],
   "stop": "stop.sql; preserve archive trigger and records; feature flag OFF",
   "resume": "resume.sql only after cause/hash/approval recheck",
@@ -49,5 +48,15 @@
       "Full platform clone NOT_TESTED"
     ],
     "migration_replay": "safe transaction refusal; not a successful idempotent migration"
+  },
+  "owner_release_decision": "2026-12-12 launch priority; Owner explicitly delegated direct SQL application to Codex; external E2E deferred post-deployment",
+  "external_e2e_phase": "POST_DEPLOYMENT_NOT_TESTED; dedicated test accounts only; no real user deletion",
+  "production_writes_scope": "One approved schema migration; existing scoring/answers unchanged; no backfill INSERT or review/delete test writes",
+  "deployment": {
+    "version": "20261212050511",
+    "name": "free_wrong_note_phase2_launch",
+    "applied_at_kst": "2026-12-12T14:05:11+09:00",
+    "executor": "Codex Supabase apply_migration after explicit Owner exception",
+    "evidence": "data/wrong_note_content/20261212-free-release/production-deployment.json"
   }
 }

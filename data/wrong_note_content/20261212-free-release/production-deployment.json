@@ -1,0 +1,166 @@
+{
+  "owner_authorization": "2026-12-12 Owner explicitly instructed Codex to apply SQL directly; overrides Owner execution default for this package",
+  "project": "stlhijzpjfgwwdgunlsd",
+  "migration": [
+    {
+      "observed_at": "2026-12-12 05:06:28.377415+00",
+      "version": "20261212050511",
+      "name": "free_wrong_note_phase2_launch"
+    }
+  ],
+  "preflight_and_before": [
+    {
+      "observed_at": "2026-12-12 05:00:43.607797+00",
+      "attempts": 38,
+      "owners": 7,
+      "answer_rows": 1130,
+      "complete_attempts": 38,
+      "answered_wrong_occurrences": 215,
+      "unanswered_wrong_occurrences": 246,
+      "unique_wrong_revision_items": 339,
+      "unique_wrong_question_ids": 339,
+      "missing_wrong_evidence": 0,
+      "missing_metadata_snapshots": 30,
+      "attempts_sha256": "8b92cdb4eda7ebad52990a7e21a59b314a23d6eb855d1118da3425557c30d99e",
+      "answers_sha256": "4c03282f3656ead30f41768716378f8e46bdd8620b33b8f1c7f3617073afa324",
+      "snapshots_sha256": "6da1b845181be0690ed6362bbdad147936079b5d5422393f7d01e1177fb251c1",
+      "candidate_installed": null
+    }
+  ],
+  "after": [
+    {
+      "observed_at": "2026-12-12 05:05:22.854562+00",
+      "attempts": 38,
+      "owners": 7,
+      "answer_rows": 1130,
+      "complete_attempts": 38,
+      "answered_wrong_occurrences": 215,
+      "unanswered_wrong_occurrences": 246,
+      "unique_wrong_revision_items": 339,
+      "unique_wrong_question_ids": 339,
+      "missing_wrong_evidence": 0,
+      "missing_metadata_snapshots": 30,
+      "attempts_sha256": "8b92cdb4eda7ebad52990a7e21a59b314a23d6eb855d1118da3425557c30d99e",
+      "answers_sha256": "4c03282f3656ead30f41768716378f8e46bdd8620b33b8f1c7f3617073afa324",
+      "snapshots_sha256": "6da1b845181be0690ed6362bbdad147936079b5d5422393f7d01e1177fb251c1",
+      "candidate_installed": "wrong_note_review_events"
+    }
+  ],
+  "trigger": [
+    {
+      "tgname": "wrong_note_preserve",
+      "tgenabled": "O"
+    }
+  ],
+  "acl": [
+    {
+      "postflight": {
+        "tables": [
+          {
+            "rls": true,
+            "name": "wrong_note_deletions",
+            "anon_select": false,
+            "auth_delete": false,
+            "auth_insert": false,
+            "auth_select": true,
+            "auth_update": false
+          },
+          {
+            "rls": true,
+            "name": "wrong_note_preserved_answers",
+            "anon_select": false,
+            "auth_delete": false,
+            "auth_insert": false,
+            "auth_select": true,
+            "auth_update": false
+          },
+          {
+            "rls": true,
+            "name": "wrong_note_review_events",
+            "anon_select": false,
+            "auth_delete": false,
+            "auth_insert": false,
+            "auth_select": true,
+            "auth_update": false
+          }
+        ],
+        "deletions": 0,
+        "functions": [
+          {
+            "name": "list_own_wrong_notes",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "anon_execute": false,
+            "auth_execute": true
+          },
+          {
+            "name": "set_wrong_note_review_state",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": true,
+            "anon_execute": false,
+            "auth_execute": true
+          },
+          {
+            "name": "wrong_note_filter_options",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": false,
+            "anon_execute": false,
+            "auth_execute": true
+          },
+          {
+            "name": "wrong_note_preserve_deleted_attempt",
+            "config": [
+              "search_path=\"\""
+            ],
+            "definer": true,
+            "anon_execute": false,
+            "auth_execute": false
+          }
+        ],
+        "unique_items": 339,
+        "review_events": 0,
+        "preserved_answers": 0,
+        "source_occurrences": 461,
+        "source_view_options": [
+          "security_invoker=true"
+        ]
+      }
+    }
+  ],
+  "actor_read_checks": [
+    {
+      "actor_check": {
+        "actor": "admin",
+        "rpc_items": 61,
+        "unique_items": 61,
+        "account_allowed": true,
+        "filters_are_object": true,
+        "source_occurrences": 62,
+        "foreign_source_rows": 0,
+        "foreign_attempt_items": 0
+      }
+    },
+    {
+      "actor_check": {
+        "actor": "review",
+        "rpc_items": 100,
+        "unique_items": 132,
+        "account_allowed": true,
+        "filters_are_object": true,
+        "source_occurrences": 201,
+        "foreign_source_rows": 0,
+        "foreign_attempt_items": 0
+      }
+    }
+  ],
+  "hosted_auth_e2e": "NOT_TESTED; SQL SET LOCAL ROLE authenticated only; post-deployment",
+  "score_mutations": 0,
+  "historical_backfill_inserts": 0,
+  "user_review_or_delete_writes": 0
+}

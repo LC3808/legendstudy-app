@@ -1,0 +1,19 @@
+{
+  "findings": [
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+      "detail": "Function `public.set_wrong_note_review_state(p_key uuid, p_number integer, p_event uuid, p_expected_revision integer, p_state text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/set_wrong_note_review_state`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+      "metadata": {
+        "name": "set_wrong_note_review_state",
+        "schema": "public",
+        "language": "plpgsql",
+        "arguments": "p_key uuid, p_number integer, p_event uuid, p_expected_revision integer, p_state text",
+        "security_definer": true
+      },
+      "observed_at": "2026-12-12T05:07:16.670Z"
+    }
+  ],
+  "assessment": "Intentional authenticated SECURITY DEFINER for append-only review mutations; explicit auth.uid/account_service_allowed, own-source check, fixed search_path, anon EXECUTE denied; existing 98 SQL tests retained. Not project-wide security clearance."
+}

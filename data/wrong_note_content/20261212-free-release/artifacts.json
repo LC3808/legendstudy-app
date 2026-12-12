@@ -1,0 +1,45 @@
+{
+  "product_source": "9d668c2d96519557ddcdd44b52c1f12d69a75b27",
+  "version": "1.0.9",
+  "build": 91,
+  "package_bundle_id": "com.legendstudy.app",
+  "android": "SIGNED_AAB_BUILT",
+  "ios": "APP_STORE_IPA_BUILT",
+  "upload": "NOT_UPLOADED",
+  "submission": "NOT_SUBMITTED",
+  "release": "UNRELEASED",
+  "artifacts": [
+    {
+      "path": "/Users/woojinchang/Downloads/LegendStudy_APP91_1.0.9_91_9d668c2d/app91.aab",
+      "bytes": 102959504,
+      "sha256": "fe60f36a41a1044c55011519af8af259b7e91a35ee263fdd1d97e884ad23a603"
+    },
+    {
+      "path": "/Users/woojinchang/Downloads/LegendStudy_APP91_1.0.9_91_9d668c2d/legendstudy_app.ipa",
+      "bytes": 34703804,
+      "sha256": "dbe1d13603064e3641a47c3b85c15fa1fc350903b458a083b5afa326b8d87b93"
+    }
+  ],
+  "archive": "/Users/woojinchang/Downloads/LegendStudy_APP91_1.0.9_91_9d668c2d/Runner.xcarchive",
+  "ios_codesign": "PASS deep strict",
+  "ios_authorities": [
+    "Authority=Apple Distribution: Copacabana Co. (VUKFS69GB4)",
+    "Authority=Apple Worldwide Developer Relations Certification Authority",
+    "Authority=Apple Root CA",
+    "TeamIdentifier=VUKFS69GB4"
+  ],
+  "android_upload_certificate_sha256": "c00f4260d5b95a084335576c03bf36b8914a2f33cb3da701403e0adbacfb8ef1",
+  "android_jarsigner": "jar verified; inherited self-signed/timestamp/ZIP-order warnings retained",
+  "flags": {
+    "APP_ENV": "production",
+    "WRONG_NOTE_ENABLED": true,
+    "BADGES_RELEASE_ENABLED": true,
+    "MOCK_DECIMAL_SCORING": true,
+    "ACCOUNT_DELETION_ENABLED": true,
+    "ESSAY_LIVE_WRITES_ENABLED": true,
+    "ESSAY_EVALUATION_REQUESTS_ENABLED": true
+  },
+  "sdk": "3.47.6 stable",
+  "owner_store_confirmation": "Both OS APP90 1.0.8/90 RELEASED; no later uploads",
+  "basic_ui_execution": "34 scoped Flutter tests PASS, includes flow rendering; production device launch NOT_TESTED deferred to post-release"
+}

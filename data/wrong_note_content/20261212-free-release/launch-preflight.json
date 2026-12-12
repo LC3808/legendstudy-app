@@ -1,0 +1,89 @@
+{
+  "source": "9d668c2d",
+  "canonical_main": "9f207a7b",
+  "preflight": [
+    {
+      "proname": "allowed",
+      "owner": "postgres",
+      "prosecdef": true,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "function_md5": "5bb28e0026f17746239e4369a772a5ce"
+    },
+    {
+      "proname": "account_service_allowed",
+      "owner": "postgres",
+      "prosecdef": true,
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "function_md5": "4bc4e4ef8067186bbfb20e6460070cd7"
+    }
+  ],
+  "dry_run": [
+    {
+      "observed_at": "2026-12-12 04:53:08.868162+00",
+      "attempts": 38,
+      "owners": 7,
+      "answer_rows": 1130,
+      "complete_attempts": 38,
+      "answered_wrong_occurrences": 215,
+      "unanswered_wrong_occurrences": 246,
+      "unique_wrong_revision_items": 339,
+      "unique_wrong_question_ids": 339,
+      "missing_wrong_evidence": 0,
+      "missing_metadata_snapshots": 30,
+      "attempts_sha256": "8b92cdb4eda7ebad52990a7e21a59b314a23d6eb855d1118da3425557c30d99e",
+      "answers_sha256": "4c03282f3656ead30f41768716378f8e46bdd8620b33b8f1c7f3617073afa324",
+      "snapshots_sha256": "6da1b845181be0690ed6362bbdad147936079b5d5422393f7d01e1177fb251c1",
+      "candidate_installed": null
+    }
+  ],
+  "minimal_tests": {
+    "commands": [
+      "flutter test test/wrong_notes_phase2_test.dart test/wrong_note_flow_render_test.dart --reporter json"
+    ],
+    "sdk": "3.47.7",
+    "pass": 34,
+    "skip": 0,
+    "duration_seconds": 11.807
+  },
+  "release_plan": {
+    "version": "1.0.9",
+    "build": 91,
+    "version_basis": "Public iOS APP90 1.0.8(90), Android 1.0.8; private uploaded builds awaiting Owner confirmation",
+    "database": "OWNER_EXECUTION_PENDING",
+    "flag": "WRONG_NOTE_ENABLED true only in new local production build; not deployed",
+    "production_agent_writes": 0
+  },
+  "preserved_results": {
+    "full_flutter": {
+      "pass": 2876,
+      "skip": 9,
+      "product_source": "0d50ecb824fa9a787d59c0c808f5874022f57b6a",
+      "rerun": false
+    },
+    "claude_scoped_flutter": 47,
+    "sql_harness": 98,
+    "production_graph": 28,
+    "worker_isolated": 53,
+    "external_e2e": "NOT_TESTED; Owner deferred to after deployment"
+  },
+  "store_observations": {
+    "ios": {
+      "source": "https://itunes.apple.com/lookup?id=6820826957&country=kr",
+      "bundle_id": "com.legendstudy.app",
+      "version": "1.0.8(90)",
+      "released_at": "2026-12-09T04:13:04Z",
+      "status": "PUBLIC_RELEASE_OBSERVED",
+      "private_uploads": "NOT_TESTED"
+    },
+    "android": {
+      "source": "https://play.google.com/store/apps/details?id=com.legendstudy.app&hl=ko&gl=KR",
+      "version": "1.0.8",
+      "status": "PUBLIC_RELEASE_OBSERVED",
+      "private_uploads": "NOT_TESTED"
+    }
+  }
+}

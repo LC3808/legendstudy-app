@@ -1,0 +1,5 @@
+{
+  "status": 401,
+  "code": "42501",
+  "message": "permission denied for function list_own_wrong_notes"
+}
