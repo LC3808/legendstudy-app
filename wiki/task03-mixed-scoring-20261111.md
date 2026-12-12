@@ -815,3 +815,34 @@ Claude가 독립 Reviewer로 Codex 구현을 재신뢰 없이 검증했다. 격�
 5. **`WRONG_NOTE_ENABLED` ≠ 프리미엄 권한 검증.** 기능 노출(dark launch) 컴파일 플래그이며, 향후 프리미엄의 서버측 권한 검증(SECURITY DEFINER RPC/RLS)을 **대체하지 않는다**. 프리미엄 권한은 서버에서 별도 검증 설계가 필요하다.
 
 본 기록은 리뷰 브랜치 `claude/legendstudy-wrong-note-review-7f2377`에 commit/push하며, main 직접 병합·운영 변경·콘텐츠 공개·구독 활성화는 하지 않는다.
+
+## 2026-12-12 — Claude 2차 독립 코드 리뷰 (변경분 d4a63d3d..0d50ecb8)
+
+1차 리뷰(`7d462268`) 후속. **변경분만** 독립 검토. 기준: 수정 HEAD `0d50ecb8`, 1차 기준 `d4a63d3d`, 공식 main `22f2d9a9`. 단일 수정 commit `0d50ecb8`. 제품 코드·운영 DB 변경0.
+
+**독립 재실행(Claude 직접).**
+- `data/wrong_note_content/20261212-review-followup/verify_actual_schema.py` 재실행 — 라이브 캡처 **20테이블/38함수 그래프** 복원 후 실제 `submit_mock_attempt`(decimal 1.5/2.5), preflight 게이트, candidate/verify/dry_run, fingerprint 불변, 소유자 격리, stop/resume, candidate 재실행 안전 거절, 성적 삭제 후 보존, 회원 탈퇴 lifecycle(DELETION_PENDING→AUTH_REQUIRED, ERASING→archive 재생성 0, auth cascade→0): **28/28 PASS**.
+- `tool/test_wrong_note_phase2_sql.py` 재실행 **98/98 PASS**(1차 76→98): preflight 음성 경로(테이블 부재·컬럼 개명/타입·RLS off·불안전 ACL→정확한 `WRONG_NOTE_PREREQUISITE` 예외) + WN-4 중복 정규화 포함.
+- Flutter(fvm 3.47.7): `analyze` 이슈0, 타깃 테스트 **47/47 PASS**(1차 41→47, parsePoints·상세 busy·계정전환 추가).
+- `refine.py`/`test_review.py`는 pymupdf+원본 PDF 부재로 실행 **NOT_TESTED**(로직만 검토).
+
+**WN 판정.**
+- **WN-1 FIXED/VERIFIED** — preflight에 snapshots 테이블·컬럼명/타입/NOT NULL·PK·attempt/user CASCADE·owner/lifecycle SELECT RLS·client ACL·boolean SECURITY DEFINER 하드 fail-fast 게이트. 음성 경로 독립 재현. 운영 라이브(12/12 12:20 KST) 실제 배포 migration `20261206104542`·snapshots 8행 확인 → 파일 상태≠DB 적용 구분 해소.
+- **WN-2 PARTIAL(개선)** — 실제 캡처 20/38 그래프 + 실제 채점 체인 28검증 PASS. 잔여 NOT_TESTED: 호스티드 Auth/JWT·Worker HTTP E2E, study-event 배지 큐 연동, 전체 플랫폼 clone. 운영 활성화 전 수행 권장(코드 결함 아님).
+- **WN-3 FIXED/VERIFIED(분류)** — 구290: answer MATCH186/**MISMATCH0**/NOT_EXTRACTED104, points MATCH149/MISMATCH1/NOT_EXTRACTED140. `refine.py`가 `NOT_EXTRACTED`≠`MISMATCH` 분리, 다중 `[점]` 마커→`NOT_VERIFIED`. 기존 points MISMATCH 1건=통합사회 고2 22번 embedded `[1점]` 오탐(원본 `[2점]`=DB 일치) 확인·해소. **실제 내용 불일치≈0**, 공백은 미추출. 전체 정확도는 `whole_pilot_accuracy NOT_VERIFIED`·`publication_allowed:false` 유지. 시각 정확도는 원본 부재로 **NOT_TESTED** 유지.
+- **WN-4 FIXED/VERIFIED** — `blocked_attempts` DISTINCT+정렬. replay·재삭제·동시·신규응시·탈퇴 포함 98 PASS.
+- **WN-5 FIXED/VERIFIED** — `parsePoints` null/음수/비유한→`배점 확인 필요`; "null"문자·가짜0 없음, 0·소수 보존.
+- **WN-6 FIXED/VERIFIED** — 상세 저장중 진행 표시·버튼 비활성·중복 방지·실패 재시도·계정전환 중 타계정 화면 미닫힘 가드.
+- **WN-7 PARTIAL** — embedded 배점 오탐을 일반 규칙/테스트로 처리(시험 ID 예외 0). 검증 유형 구축 가능, 비정형 전체 레이아웃·국어/영어 공통 지문 전수 검수 미완→미검수 대량 확대 BLOCKED.
+
+**§9 문항 계보 — NOT_VERIFIED(설계상, 기록됨).** `validation.json`: 서로 다른 key(answer_key_version) 동일 번호는 **별도 오답/복습 상태 유지, 물리 동일성 미추론**; `physical_unique_questions NOT_VERIFIED`. CAS 이벤트 동시성(검증됨)과 문항 계보는 별개 축. 답지 revision 변경·문제 본문 revision 간 동일 물리 문항 연결은 미확정이나 현재 결함 아님. 향후 프리미엄 문제·해설 연결 시 "revision 교차 동일 문항" 매핑 + 서버측 entitlement 검증은 **별도 설계 항목**이며, 현재 아키텍처에 구조적 차단 요소는 없음.
+
+**신규 결함:** 없음(P0/P1/P2/P3 추가 0). 잔여 위험은 위 NOT_TESTED 범위.
+
+**영역별 진행 판정.**
+- **A. 무료 오답노트 운영 적용 = PASS WITH FIXES(코드 결함 해소 완료).** WN-1/4/5/6 FIXED·독립 검증. 운영 활성화 전 선행: WN-2 잔여 외부 E2E(호스티드 Auth/Worker HTTP·study 배지 큐) 실행, Owner 승인·feature flag. 코드 추가 수정 불요.
+- **B. 검증 유형(수학120·한국사20) 콘텐츠 구축 확대 = PASS(조건부).** 미검수 유형 번들 금지, 배치별 시각 검수 필요.
+- **C. 미검수 유형 대량 구축 = BLOCKED.** `whole_pilot_accuracy NOT_VERIFIED`·공개 false. 올바르게 유지.
+- **D. 프리미엄 착수 = PASS.** 플래그≠entitlement, 계보 매핑은 설계 항목. 구조적 차단 없음.
+
+한 영역(C) 미완료가 A/B/D를 일괄 차단하지 않는다. 근거: 변경분 diff 및 `data/wrong_note_content/20261212-review-followup/`. Claude 2차 검토는 제품 코드·운영 변경을 포함하지 않는다.

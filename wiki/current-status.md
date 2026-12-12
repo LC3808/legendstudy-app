@@ -6,7 +6,7 @@
 
 ## 2026-12-12 오답노트
 
-[PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--세션-통합과-수학-90문항-기술-검수): `codex/wrong-note-phase2-quality`/1b7476b9. 수학90검수·누적140, 공개0·Python45PASS·READY685/765. [Claude리뷰](task03-mixed-scoring-20261111.md#2026-12-12--claude-독립-코드-리뷰-오답노트-phase2): P0/P1없음·독립PASS; 무료=PASS/FIXES·구축=BLOCKED·프리미엄=PASS.
+[PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--세션-통합과-수학-90문항-기술-검수): `codex/wrong-note-phase2-quality`/1b7476b9. 수학90검수·누적140, 공개0·Python45PASS·READY685/765. [Claude리뷰](task03-mixed-scoring-20261111.md#2026-12-12--claude-독립-코드-리뷰-오답노트-phase2): 2차 WN1~7 FIXED·독립PASS; 무료=PASS/FIXES·구축=BLOCKED·프리미엄=PASS.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 

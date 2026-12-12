@@ -6389,3 +6389,7 @@ Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재�
 ## 2026-12-12 — Claude 독립 코드 리뷰 (오답 Phase2·콘텐츠)
 
 Claude가 `4aa2e0fc..d4a63d3d`(종료 HEAD `d4a63d3d`) 독립 검토. SQL 후보를 운영 컬럼 타입으로 직접 설치·76 assert 재현, Flutter 41 테스트·analyze·Python refinement4 독립 PASS. P0/P1 0건, P2 3건(WN-1 snapshots 선행 의존성 미게이트·WN-2 전체스키마클론 미검증·WN-3 콘텐츠 정확도 NOT_VERIFIED). 콘텐츠 시각 검수는 원본/크롭 부재로 NOT_TESTED. 판정: 무료=PASS WITH FIXES, 대량구축=BLOCKED, 프리미엄=PASS. 제품 코드·운영 DB 변경0. [근거](task03-mixed-scoring-20261111.md#2026-12-12--claude-독립-코드-리뷰-오답노트-phase2).
+
+## 2026-12-12 — Claude 2차 독립 코드 리뷰 (변경분)
+
+변경분 `d4a63d3d..0d50ecb8`(단일 수정 `0d50ecb8`) 독립 검토. 실제 캡처 20테이블/38함수 그래프 복원 후 verify_actual_schema 28/28 PASS(실제 submit_mock_attempt 채점·candidate·stop/resume·탈퇴 lifecycle), SQL 하니스 98/98(preflight 음성 경로+WN-4), Flutter analyze 0·47/47 독립 PASS. WN-1/3/4/5/6 FIXED/VERIFIED, WN-2 PARTIAL(잔여 호스티드 Auth/Worker·badge 큐·전체 clone NOT_TESTED), WN-7 PARTIAL(검증 유형 OK·미검수 대량 BLOCKED). 문항 계보 physical_unique_questions NOT_VERIFIED(설계상). 신규 결함 0. 판정: 무료=PASS WITH FIXES·검증유형 구축=PASS(조건부)·미검수 대량=BLOCKED·프리미엄=PASS. 제품 코드·운영 DB 변경0. [근거](task03-mixed-scoring-20261111.md#2026-12-12--claude-2차-독립-코드-리뷰-변경분-d4a63d3d0d50ecb8).
