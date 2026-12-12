@@ -1,0 +1,58 @@
+{
+  "verified_on": "2026-12-12",
+  "implementation_commit": "e4e9c417e9d84bc31af6c10413429e12f73019d5",
+  "phase0_authority": "42ef2ae5",
+  "prior_phase1_source": "8e19da86",
+  "flutter": {
+    "passed": 2909,
+    "skipped": 9,
+    "failed": 0,
+    "command": "flutter test --reporter expanded"
+  },
+  "transcript_focused": {
+    "geometry_pdf": 8,
+    "parser": 19,
+    "research": 14,
+    "privacy": 5,
+    "ui": 2,
+    "passed": 48,
+    "failed": 0
+  },
+  "analyze": "PASS: dart analyze; No issues found",
+  "actual_ocr": {
+    "engine": "macOS Vision, offline synthetic printed tables",
+    "simple_tokens": 43,
+    "composite_tokens": 31,
+    "courses_per_table": 3,
+    "verified_fields_per_course": 8,
+    "weighted_average": 1.9,
+    "real_student_or_native_device_accuracy": "NOT_TESTED"
+  },
+  "android": {
+    "status": "BUILT",
+    "type": "DEBUG_SYNTHETIC_PREVIEW",
+    "path": "build/internal-lab-review/internal-lab-transcript-qa.apk",
+    "sha256": "bfd66d6d172b09311f1e96fb1250b27d3a55bd48ab2f6978bb29c5cfc28f6822",
+    "package": "com.legendstudy.app.internallabqa",
+    "version": "1.0.6-internal-lab-qa",
+    "build": 88,
+    "installed": false
+  },
+  "ios": {
+    "status": "BUILT",
+    "type": "SIMULATOR_DEBUG",
+    "path": "build/ios/iphonesimulator/Runner.app",
+    "installed": false,
+    "command": "flutter build ios --simulator --debug --target lib/internal_lab_preview.dart"
+  },
+  "production_db_changes": 0,
+  "paid_ai_calls": 0,
+  "deployments": 0,
+  "research_persistence": "in-memory staging only; no production import or persistent tombstones",
+  "remaining": [
+    "native camera/picker/EXIF and cache lifecycle E2E",
+    "real layout diversity, blurred/skewed/merged cells and split rows",
+    "durable research import and identity/consent policy",
+    "existing Phase1 Hosted lifecycle and admissions full rules"
+  ]
+}

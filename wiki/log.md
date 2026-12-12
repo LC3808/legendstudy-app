@@ -6412,3 +6412,10 @@ Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→�
 - 성적37·학교25 격리 SQL 검증, 입시22+필드provenance34 검증. 검수APK는 com.legendstudy.app.internallabqa, 실제 출시/설치 아님. 화면·정확 미완료·후속은 feature 본문 단일 참조.
 - 독립 리뷰의 public whitelist/NULL CAS/분포/계정전환 P1 보완. 셀티/HOLD·오답브랜치·APP90 파일해시 보존. 본 작업은 전체 서비스 DONE이 아닌 PARTIAL, 운영/실원본/전체 대학 환산 별도.
 - 구현 소스8e19da86; 최종 Flutter2861PASS/9SKIP·AnalyzePASS·Android 별도QA APK BUILT. 공식 main에는 Wiki/검수PNG만 게시하며 제품 미병합.
+
+
+## 2026-12-12 — 내신 성적표 표 OCR·연구 Import 후속
+
+- Owner의 완료된Phase0 `42ef2ae5` 기준을 유지하고 [표·셀 인식 후속](internal-lab-phase0-20261212.md#phase-1-transcript-tables--2026-12-12)을 실제 구현. source e4e9c417, 별도 내신 worktree/branch 유지.
+- Native 좌표·PDF·복합셀/빈칸/미이수/다중페이지·원본 대조·가중평균 검산·확인 후 기존 입력, dataset별 다학기 연구 staging. 합성 actual Vision43/31tokens·3과목8필드·평균1.90 확인.
+- 전체Flutter2909PASS/9SKIP·집중48PASS·전체Analyze clean. 실기기/다양한 실제양식·영속연구Import/Hosted lifecycle은 미검증/잔여. 운영DB/배포/유료AI0, APP90 hash·890a clean, 오답/셀티/AWS HOLD 보존.
