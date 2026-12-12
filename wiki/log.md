@@ -6412,3 +6412,34 @@ Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→�
 - 성적37·학교25 격리 SQL 검증, 입시22+필드provenance34 검증. 검수APK는 com.legendstudy.app.internallabqa, 실제 출시/설치 아님. 화면·정확 미완료·후속은 feature 본문 단일 참조.
 - 독립 리뷰의 public whitelist/NULL CAS/분포/계정전환 P1 보완. 셀티/HOLD·오답브랜치·APP90 파일해시 보존. 본 작업은 전체 서비스 DONE이 아닌 PARTIAL, 운영/실원본/전체 대학 환산 별도.
 - 구현 소스8e19da86; 최종 Flutter2861PASS/9SKIP·AnalyzePASS·Android 별도QA APK BUILT. 공식 main에는 Wiki/검수PNG만 게시하며 제품 미병합.
+
+
+## 2026-12-12 — 내신 성적표 표 OCR·연구 Import 후속
+
+- Owner의 완료된Phase0 `42ef2ae5` 기준을 유지하고 [표·셀 인식 후속](internal-lab-phase0-20261212.md#phase-1-transcript-tables--2026-12-12)을 실제 구현. source e4e9c417, 별도 내신 worktree/branch 유지.
+- Native 좌표·PDF·복합셀/빈칸/미이수/다중페이지·원본 대조·가중평균 검산·확인 후 기존 입력, dataset별 다학기 연구 staging. 합성 actual Vision43/31tokens·3과목8필드·평균1.90 확인.
+- 전체Flutter2909PASS/9SKIP·집중48PASS·전체Analyze clean. 실기기/다양한 실제양식·영속연구Import/Hosted lifecycle은 미검증/잔여. 운영DB/배포/유료AI0, APP90 hash·890a clean, 오답/셀티/AWS HOLD 보존.
+
+## 2026-12-12 무료 오답노트 운영 적용 및 APP91 준비
+
+Owner직접실행위임후Migration20261212050511적용,38응시/461발생/339고유및성적3해시불변. RLS/RPC admin/review·anon거부PASS_SCOPED,핵심Flutter34PASS. 양OS1.0.9(91)정식서명BUILT/미업로드,제품9d668c2d/증거919fe8a5. APP90양OS출시Owner확인. 외부E2E배포후·콘텐츠비차단·운영사용자삭제0. [근거](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보).
+
+
+## 2026-12-12 — 내신 Phase1A–C 상세 아키텍처·데이터 계약
+
+- Owner 순서 변경을 [상세 명세](internal-lab-system-spec.md)에 반영. Phase0 조사 반복0·추가 제품구현0, 진접고4학기/고1-1미확보·원본보존/OCR·Import HOLD 명시.
+- 5시스템/7Domain, 50테이블476컬럼·ERD/DDL·권한/생명주기, 42API/RPC116Schema, Rule AST, Worker·포인트/권한, 13화면A–F, 구현의존/검증/Owner정책 작성.
+- LegendStudy 운영metadata SELECT만: 기존키/RLS/컬럼·계정gate 확인, 학생행조회0·DB쓰기0. 정적SQL/OpenAPI/FK/소량합성계약 검사; runtime/전체UI완성으로표시하지않음. 기존e4e9c417/APP90·오답·Taxonomy/셀티 보존.
+
+- 최종 정적 검사: SQL314문장·105FK·50표RLS, OpenAPI42/116, 합성Schema11·Rule5 PASS. 런타임/DB 적용0. 재현 스크립트와검증결과는기존Wiki/design아래에보존.
+- 공식 게시22b98714 push 후 official checker 전체PASS(current-status11,905bytes/links4,446). 설계소스d59e199b, Wiki만선택게시·APP90hash보존·기존e4e9c417제품미병합.
+
+## 2026-12-12 사용자 확보 우선 사업 전략 확정
+
+Owner결정을제품전략/수익화/장기데이터/수능오답/내신문서에연결. 무료단계출시·통합프리미엄공동출시/상품·구독HOLD·기존무료/논술/광고보존,공통서버entitlement 및KPI정의v1반영. 실제KPI수집/수치산출·제품코드/DB/빌드/배포변경0,진행개발중단0. [단일전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄).
+
+
+## 2026-12-12 — 내신 2028 대입 Codex 독립 설계 보완
+
+[공식근거·독립안](internal-lab-2028-design.md): 교육부훈령555/2026기재요령·평가원·대교협·연세서울/미래·한양 현행시행계획 대조. 기재프로필/이수연도·P/미이수·분포반올림 수정,50표494컬럼/42API125Schema·Rulev2·13화면 네분석영역. 정적기존16+추가31PASS, 실제학생/DB쓰기/제품변경0. Claude실행경로없음·결과PENDING/교차검증미착수; 진접고2027·셀티/TaxonomyHOLD 유지.
+- 2028독립안 공식게시34df79ee 후 official checker PASS(11,931bytes/4,495links), 소스273e67eb. 최신사업전략d7016593 보존·Wiki만반영·제품/운영변경0.

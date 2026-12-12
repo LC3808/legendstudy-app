@@ -1,0 +1,481 @@
+{
+  "synthetic": true,
+  "scope": "schema-only, not runtime acceptance",
+  "cases": [
+    {
+      "name": "valid_manual_zero",
+      "schema": "transcript_saveRequest",
+      "valid": true,
+      "payload": {
+        "request_id": "00000000-0000-4000-8000-000000000001",
+        "transcript_id": "00000000-0000-4000-8000-000000000002",
+        "expected_revision": 0,
+        "context": {
+          "context_key": "00000000-0000-4000-8000-000000000020",
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "office_code": "SYNTHETIC",
+          "school_code": "SYNTHETIC",
+          "school_name_snapshot": "합성 검증 학교",
+          "curriculum_id": "00000000-0000-4000-8000-000000000021",
+          "exception_basis": null
+        },
+        "courses": [
+          {
+            "course_key": "00000000-0000-4000-8000-000000000010",
+            "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+            "subject_label": "합성 국어",
+            "subject_group_label": "국어",
+            "category_label": "일반",
+            "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+            "weight_kind": "credits",
+            "weight": 3.5,
+            "raw_score": 0,
+            "maximum_score": 100,
+            "rank_grade": 2,
+            "achievement": "B",
+            "course_mean": 70.2,
+            "standard_deviation": null,
+            "enrollment_count": 120,
+            "achievement_distribution": null,
+            "completion": "completed",
+            "field_states": {
+              "raw_score": "present"
+            },
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
+          }
+        ],
+        "source_asset_id": null,
+        "source_kind": "manual",
+        "confirmation": {
+          "all_cells_compared": false,
+          "same_student_term": true,
+          "comparison_issues_acknowledged": false
+        }
+      }
+    },
+    {
+      "name": "missing_expected_revision",
+      "schema": "transcript_saveRequest",
+      "valid": false,
+      "payload": {
+        "request_id": "00000000-0000-4000-8000-000000000001",
+        "transcript_id": "00000000-0000-4000-8000-000000000002",
+        "context": {
+          "context_key": "00000000-0000-4000-8000-000000000020",
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "office_code": "SYNTHETIC",
+          "school_code": "SYNTHETIC",
+          "school_name_snapshot": "합성 검증 학교",
+          "curriculum_id": "00000000-0000-4000-8000-000000000021",
+          "exception_basis": null
+        },
+        "courses": [
+          {
+            "course_key": "00000000-0000-4000-8000-000000000010",
+            "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+            "subject_label": "합성 국어",
+            "subject_group_label": "국어",
+            "category_label": "일반",
+            "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+            "weight_kind": "credits",
+            "weight": 3.5,
+            "raw_score": 0,
+            "maximum_score": 100,
+            "rank_grade": 2,
+            "achievement": "B",
+            "course_mean": 70.2,
+            "standard_deviation": null,
+            "enrollment_count": 120,
+            "achievement_distribution": null,
+            "completion": "completed",
+            "field_states": {
+              "raw_score": "present"
+            },
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
+          }
+        ],
+        "source_asset_id": null,
+        "source_kind": "manual",
+        "confirmation": {
+          "all_cells_compared": false,
+          "same_student_term": true,
+          "comparison_issues_acknowledged": false
+        }
+      }
+    },
+    {
+      "name": "forged_user_owner",
+      "schema": "transcript_saveRequest",
+      "valid": false,
+      "payload": {
+        "request_id": "00000000-0000-4000-8000-000000000001",
+        "transcript_id": "00000000-0000-4000-8000-000000000002",
+        "expected_revision": 0,
+        "context": {
+          "context_key": "00000000-0000-4000-8000-000000000020",
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "office_code": "SYNTHETIC",
+          "school_code": "SYNTHETIC",
+          "school_name_snapshot": "합성 검증 학교",
+          "curriculum_id": "00000000-0000-4000-8000-000000000021",
+          "exception_basis": null
+        },
+        "courses": [
+          {
+            "course_key": "00000000-0000-4000-8000-000000000010",
+            "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+            "subject_label": "합성 국어",
+            "subject_group_label": "국어",
+            "category_label": "일반",
+            "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+            "weight_kind": "credits",
+            "weight": 3.5,
+            "raw_score": 0,
+            "maximum_score": 100,
+            "rank_grade": 2,
+            "achievement": "B",
+            "course_mean": 70.2,
+            "standard_deviation": null,
+            "enrollment_count": 120,
+            "achievement_distribution": null,
+            "completion": "completed",
+            "field_states": {
+              "raw_score": "present"
+            },
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
+          }
+        ],
+        "source_asset_id": null,
+        "source_kind": "manual",
+        "confirmation": {
+          "all_cells_compared": false,
+          "same_student_term": true,
+          "comparison_issues_acknowledged": false
+        },
+        "user_id": "00000000-0000-4000-8000-000000000999"
+      }
+    },
+    {
+      "name": "null_expected_revision",
+      "schema": "transcript_saveRequest",
+      "valid": false,
+      "payload": {
+        "request_id": "00000000-0000-4000-8000-000000000001",
+        "transcript_id": "00000000-0000-4000-8000-000000000002",
+        "expected_revision": null,
+        "context": {
+          "context_key": "00000000-0000-4000-8000-000000000020",
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "office_code": "SYNTHETIC",
+          "school_code": "SYNTHETIC",
+          "school_name_snapshot": "합성 검증 학교",
+          "curriculum_id": "00000000-0000-4000-8000-000000000021",
+          "exception_basis": null
+        },
+        "courses": [
+          {
+            "course_key": "00000000-0000-4000-8000-000000000010",
+            "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+            "subject_label": "합성 국어",
+            "subject_group_label": "국어",
+            "category_label": "일반",
+            "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+            "weight_kind": "credits",
+            "weight": 3.5,
+            "raw_score": 0,
+            "maximum_score": 100,
+            "rank_grade": 2,
+            "achievement": "B",
+            "course_mean": 70.2,
+            "standard_deviation": null,
+            "enrollment_count": 120,
+            "achievement_distribution": null,
+            "completion": "completed",
+            "field_states": {
+              "raw_score": "present"
+            },
+            "source_regions": [],
+            "recording_context": {
+              "academic_year": 2026,
+              "category": "general",
+              "delivery": "regular",
+              "document_kind": "manual",
+              "remarks": null
+            },
+            "completion_mark": null,
+            "earned_credits": 3.5,
+            "replaces_course_key": null
+          }
+        ],
+        "source_asset_id": null,
+        "source_kind": "manual",
+        "confirmation": {
+          "all_cells_compared": false,
+          "same_student_term": true,
+          "comparison_issues_acknowledged": false
+        }
+      }
+    },
+    {
+      "name": "raw_ocr_forbidden",
+      "schema": "CourseFacts",
+      "valid": false,
+      "payload": {
+        "course_key": "00000000-0000-4000-8000-000000000010",
+        "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+        "subject_label": "합성 국어",
+        "subject_group_label": "국어",
+        "category_label": "일반",
+        "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+        "weight_kind": "credits",
+        "weight": 3.5,
+        "raw_score": 0,
+        "maximum_score": 100,
+        "rank_grade": 2,
+        "achievement": "B",
+        "course_mean": 70.2,
+        "standard_deviation": null,
+        "enrollment_count": 120,
+        "achievement_distribution": null,
+        "completion": "completed",
+        "field_states": {
+          "raw_score": "present"
+        },
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null,
+        "raw_ocr_text": "synthetic-only"
+      }
+    },
+    {
+      "name": "missing_not_zero",
+      "schema": "CourseFacts",
+      "valid": true,
+      "payload": {
+        "course_key": "00000000-0000-4000-8000-000000000010",
+        "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+        "subject_label": "합성 국어",
+        "subject_group_label": "국어",
+        "category_label": "일반",
+        "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+        "weight_kind": "credits",
+        "weight": 3.5,
+        "raw_score": null,
+        "maximum_score": 100,
+        "rank_grade": 2,
+        "achievement": "B",
+        "course_mean": 70.2,
+        "standard_deviation": null,
+        "enrollment_count": 120,
+        "achievement_distribution": null,
+        "completion": "completed",
+        "field_states": {
+          "raw_score": "blank"
+        },
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
+      }
+    },
+    {
+      "name": "unknown_completion",
+      "schema": "CourseFacts",
+      "valid": false,
+      "payload": {
+        "course_key": "00000000-0000-4000-8000-000000000010",
+        "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+        "subject_label": "합성 국어",
+        "subject_group_label": "국어",
+        "category_label": "일반",
+        "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+        "weight_kind": "credits",
+        "weight": 3.5,
+        "raw_score": 0,
+        "maximum_score": 100,
+        "rank_grade": 2,
+        "achievement": "B",
+        "course_mean": 70.2,
+        "standard_deviation": null,
+        "enrollment_count": 120,
+        "achievement_distribution": null,
+        "completion": "guessed",
+        "field_states": {
+          "raw_score": "present"
+        },
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
+      }
+    },
+    {
+      "name": "guest_page_limit_over",
+      "schema": "exam_searchRequest",
+      "valid": false,
+      "payload": {
+        "office_code": null,
+        "school_code": null,
+        "academic_year": null,
+        "grade": null,
+        "semester": null,
+        "exam_type": null,
+        "subject_revision_id": null,
+        "cursor": null,
+        "limit": 101
+      }
+    },
+    {
+      "name": "zero_weight_rejected",
+      "schema": "CourseFacts",
+      "valid": false,
+      "payload": {
+        "course_key": "00000000-0000-4000-8000-000000000010",
+        "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+        "subject_label": "합성 국어",
+        "subject_group_label": "국어",
+        "category_label": "일반",
+        "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+        "weight_kind": "credits",
+        "weight": 0,
+        "raw_score": 0,
+        "maximum_score": 100,
+        "rank_grade": 2,
+        "achievement": "B",
+        "course_mean": 70.2,
+        "standard_deviation": null,
+        "enrollment_count": 120,
+        "achievement_distribution": null,
+        "completion": "completed",
+        "field_states": {
+          "raw_score": "present"
+        },
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
+      }
+    },
+    {
+      "name": "not_taken_score_rejected",
+      "schema": "CourseFacts",
+      "valid": false,
+      "payload": {
+        "course_key": "00000000-0000-4000-8000-000000000010",
+        "subject_revision_id": "00000000-0000-4000-8000-000000000011",
+        "subject_label": "합성 국어",
+        "subject_group_label": "국어",
+        "category_label": "일반",
+        "scheme_revision_id": "00000000-0000-4000-8000-000000000012",
+        "weight_kind": "credits",
+        "weight": 3.5,
+        "raw_score": 0,
+        "maximum_score": 100,
+        "rank_grade": 2,
+        "achievement": "B",
+        "course_mean": 70.2,
+        "standard_deviation": null,
+        "enrollment_count": 120,
+        "achievement_distribution": null,
+        "completion": "not_taken",
+        "field_states": {
+          "raw_score": "present"
+        },
+        "source_regions": [],
+        "recording_context": {
+          "academic_year": 2026,
+          "category": "general",
+          "delivery": "regular",
+          "document_kind": "manual",
+          "remarks": null
+        },
+        "completion_mark": null,
+        "earned_credits": 3.5,
+        "replaces_course_key": null
+      }
+    },
+    {
+      "name": "region_out_of_page",
+      "schema": "SourceRegion",
+      "valid": false,
+      "payload": {
+        "page_id": "00000000-0000-4000-8000-000000000050",
+        "left": 0,
+        "top": 0,
+        "right": 1.2,
+        "bottom": 1
+      }
+    }
+  ]
+}

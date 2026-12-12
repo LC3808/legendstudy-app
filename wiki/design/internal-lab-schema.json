@@ -1,0 +1,3360 @@
+{
+  "status": "DESIGN_ONLY_OWNER_REVIEW_REQUIRED",
+  "schema": "lab_private",
+  "tables": [
+    {
+      "name": "policy_revisions",
+      "domain": "COMMON",
+      "purpose": "보상/가격/체험/권한/보관 정책의 승인된 버전",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null",
+          "meaning": "reward,price,trial,entitlement,retention"
+        },
+        {
+          "name": "policy_key",
+          "sql": "text not null",
+          "meaning": "정책 논리 키"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "definition",
+          "sql": "jsonb not null",
+          "meaning": "종류별 JSON Schema, 미확정 숫자를 임의 입력하지 않음"
+        },
+        {
+          "name": "approval_state",
+          "sql": "text not null default 'draft'",
+          "meaning": "draft,approved,retired"
+        },
+        {
+          "name": "effective_from",
+          "sql": "timestamptz",
+          "meaning": "적용 시작; draft는 NULL"
+        },
+        {
+          "name": "effective_until",
+          "sql": "timestamptz",
+          "meaning": "종료 exclusive; 무기한 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(kind,policy_key,revision)",
+        "check(kind in ('reward','price','trial','entitlement','retention'))",
+        "check(approval_state in ('draft','approved','retired'))",
+        "check(approval_state <> 'approved' or effective_from is not null)",
+        "check(effective_until is null or effective_until > effective_from)"
+      ],
+      "indexes": [
+        "kind,policy_key,effective_from"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "access_grants",
+      "domain": "COMMON",
+      "purpose": "역할·dataset/검수 범위의 최소권한; 기존 admin 자동승격 금지",
+      "profile": "OPS",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "role",
+          "sql": "text not null",
+          "meaning": "research_reader,research_importer,technical_reviewer,rights_reviewer,publisher,worker"
+        },
+        {
+          "name": "scope_id",
+          "sql": "uuid",
+          "meaning": "dataset/source scope; NULL은 별도 승인된 전역 범위"
+        },
+        {
+          "name": "expires_at",
+          "sql": "timestamptz not null",
+          "meaning": "권한 종료"
+        },
+        {
+          "name": "revoked_at",
+          "sql": "timestamptz",
+          "meaning": "회수 시각"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "check(role in ('research_reader','research_importer','technical_reviewer','rights_reviewer','publisher','worker'))"
+      ],
+      "indexes": [
+        "user_id,role,scope_id,expires_at"
+      ],
+      "revision": "grant/revoke events; 기존행 revoked_at CAS만 허용",
+      "deletion": "OPS"
+    },
+    {
+      "name": "assets",
+      "domain": "COMMON",
+      "purpose": "공식 근거·private 개인/연구 원본·공개 파생 파일의 불변 버전",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "owner_id",
+          "sql": "uuid references auth.users(id) on delete cascade",
+          "meaning": "개인 파일이면 필수"
+        },
+        {
+          "name": "research_dataset_id",
+          "sql": "uuid",
+          "meaning": "연구 소유권; FK는 후행 선언"
+        },
+        {
+          "name": "scope",
+          "sql": "text not null",
+          "meaning": "official,personal,research,public_derivative"
+        },
+        {
+          "name": "parent_asset_id",
+          "sql": "uuid references lab_private.assets(id) on delete restrict",
+          "meaning": "파생 원본"
+        },
+        {
+          "name": "sha256",
+          "sql": "text not null check(sha256 ~ '^[0-9a-f]{64}$')",
+          "meaning": "파일 무결성; 다른 owner dedup 권한 아님"
+        },
+        {
+          "name": "storage_key",
+          "sql": "text unique",
+          "meaning": "immutable private object key; 공식 URL만이면 NULL"
+        },
+        {
+          "name": "source_url",
+          "sql": "text",
+          "meaning": "공식 근거 URL; SSRF allowlist 서버검증"
+        },
+        {
+          "name": "mime",
+          "sql": "text not null",
+          "meaning": "실제 검증된 MIME"
+        },
+        {
+          "name": "byte_size",
+          "sql": "bigint not null check(byte_size > 0)",
+          "meaning": "인코딩 파일 크기"
+        },
+        {
+          "name": "rights",
+          "sql": "jsonb not null",
+          "meaning": "basis, permitted_actions, expires_at, evidence_asset_id"
+        },
+        {
+          "name": "state",
+          "sql": "text not null default 'quarantined'",
+          "meaning": "quarantined,verified,revoked,erase_pending"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "check(scope in ('official','personal','research','public_derivative'))",
+        "check(state in ('quarantined','verified','revoked','erase_pending'))",
+        "check((scope='personal' and owner_id is not null and research_dataset_id is null) or (scope='research' and owner_id is null and research_dataset_id is not null) or (scope in ('official','public_derivative') and owner_id is null and research_dataset_id is null))",
+        "check(storage_key is not null or source_url is not null)"
+      ],
+      "indexes": [
+        "owner_id,created_at,id",
+        "research_dataset_id,created_at,id",
+        "parent_asset_id"
+      ],
+      "revision": "immutable bytes; state/revocation CAS",
+      "deletion": "원본 삭제는 파생·job·캐시·권리 연결을 따라 outbox 전파; 연구별 retention, public 권리철회 즉시 read 차단"
+    },
+    {
+      "name": "asset_pages",
+      "domain": "COMMON",
+      "purpose": "원본 페이지 순서·좌표계 및 렌더 변환",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete cascade",
+          "meaning": "원본 파일"
+        },
+        {
+          "name": "ordinal",
+          "sql": "integer not null check(ordinal >= 1)",
+          "meaning": "문서 1-based 페이지"
+        },
+        {
+          "name": "width",
+          "sql": "integer not null check(width > 0)",
+          "meaning": "정상 방향 픽셀 폭"
+        },
+        {
+          "name": "height",
+          "sql": "integer not null check(height > 0)",
+          "meaning": "정상 방향 픽셀 높이"
+        },
+        {
+          "name": "transform",
+          "sql": "jsonb not null",
+          "meaning": "original_to_upright 3x3, unit normalized_top_left, transform_revision"
+        },
+        {
+          "name": "render_asset_id",
+          "sql": "uuid references lab_private.assets(id) on delete restrict",
+          "meaning": "페이지 렌더 이미지"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(asset_id,ordinal)"
+      ],
+      "indexes": [
+        "asset_id,ordinal",
+        "render_asset_id"
+      ],
+      "revision": "append",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "curriculum_revisions",
+      "domain": "D1",
+      "purpose": "2015/2022/미래 교육과정의 공식 적용 조건",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "code",
+          "sql": "text not null",
+          "meaning": "교육과정 코드; 미래 문자열 허용"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "applicability",
+          "sql": "jsonb not null",
+          "meaning": "cohort/year/subject exceptions; 모르면 unknown"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "공식 고시 근거"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('draft','verified','retired'))",
+          "meaning": "검수 상태"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(code,revision)"
+      ],
+      "indexes": [
+        "code,state,revision",
+        "source_asset_id"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "subject_revisions",
+      "domain": "D1",
+      "purpose": "교육과정별 공식 과목·교과군; 기존 taxonomy와 별도 bridge",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "curriculum_id",
+          "sql": "uuid not null references lab_private.curriculum_revisions(id) on delete restrict",
+          "meaning": "교육과정 정확 버전"
+        },
+        {
+          "name": "subject_key",
+          "sql": "text not null",
+          "meaning": "발급기관 official code 또는 수동 검수 stable code"
+        },
+        {
+          "name": "name",
+          "sql": "text not null",
+          "meaning": "표시명; identity 아님"
+        },
+        {
+          "name": "group_code",
+          "sql": "text not null",
+          "meaning": "국어/수학 등 공식 교과군 코드"
+        },
+        {
+          "name": "category",
+          "sql": "text not null",
+          "meaning": "common,general,career,convergence,other"
+        },
+        {
+          "name": "legacy_subject_id",
+          "sql": "uuid references public.subjects(id) on delete restrict",
+          "meaning": "확인된 기존 subject bridge; 미확정 NULL"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('draft','verified','retired'))",
+          "meaning": "활성 매핑 검수"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(curriculum_id,subject_key,revision)",
+        "check(category in ('common','general','career','convergence','other'))"
+      ],
+      "indexes": [
+        "curriculum_id,group_code,state",
+        "legacy_subject_id"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "subject_aliases",
+      "domain": "D1",
+      "purpose": "별칭을 단일 과목으로 성급히 병합하지 않는 scoped 후보",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "subject_revision_id",
+          "sql": "uuid not null references lab_private.subject_revisions(id) on delete restrict",
+          "meaning": "공식 과목 정확 버전"
+        },
+        {
+          "name": "alias_normalized",
+          "sql": "text not null",
+          "meaning": "공백/유니코드 정규화 별칭"
+        },
+        {
+          "name": "scope_key",
+          "sql": "text not null",
+          "meaning": "교육과정/학교/기간에 대한 명시 scope"
+        },
+        {
+          "name": "verified",
+          "sql": "boolean not null default false",
+          "meaning": "사람이 확인한 mapping만 자동 추천"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(subject_revision_id,alias_normalized,scope_key)"
+      ],
+      "indexes": [
+        "alias_normalized,scope_key"
+      ],
+      "revision": "append; 여러 후보면 ambiguous, 최초1행 선택 금지",
+      "deletion": "CAT"
+    },
+    {
+      "name": "assessment_scheme_revisions",
+      "domain": "D2",
+      "purpose": "평가체계의 허용필드·적용 조건·근거",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "curriculum_id",
+          "sql": "uuid not null references lab_private.curriculum_revisions(id) on delete restrict",
+          "meaning": "교육과정 버전"
+        },
+        {
+          "name": "scheme",
+          "sql": "text not null check(scheme in ('rank9','rank5','achievement','pass','ungraded'))",
+          "meaning": "원척도"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "definition",
+          "sql": "jsonb not null",
+          "meaning": "allowed_fields,achievement_labels,category applicability,missing codes"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "공식 근거"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('draft','verified','retired'))",
+          "meaning": "검수 상태"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        },
+        {
+          "name": "scheme_key",
+          "sql": "text not null",
+          "meaning": "issuer-scoped 과목 기재 프로필 key; 같은 척도 내 과목 유형 구별"
+        },
+        {
+          "name": "effective_from",
+          "sql": "date not null",
+          "meaning": "기록 대상 학기의 적용 규정 시작"
+        },
+        {
+          "name": "effective_until",
+          "sql": "date",
+          "meaning": "규정 끝 exclusive; 과거 snapshot 소급 변경 금지"
+        },
+        {
+          "name": "credit_policy",
+          "sql": "jsonb not null",
+          "meaning": "공통/선택 및 학년도별 이수기준·source locator; 자동 학점취득 판정 아님"
+        }
+      ],
+      "constraints": [
+        "unique(curriculum_id,scheme_key,revision)",
+        "check(effective_until is null or effective_until > effective_from)"
+      ],
+      "indexes": [
+        "curriculum_id,scheme,state",
+        "source_asset_id"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "academic_context_revisions",
+      "domain": "D2",
+      "purpose": "학생의 당시 학교·입학 cohort·학기 맥락",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "context_key",
+          "sql": "uuid not null",
+          "meaning": "같은 학적 사실의 stable key"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "office_code",
+          "sql": "text not null",
+          "meaning": "NEIS 교육청 코드"
+        },
+        {
+          "name": "school_code",
+          "sql": "text not null",
+          "meaning": "NEIS 학교 코드"
+        },
+        {
+          "name": "school_name_snapshot",
+          "sql": "text not null",
+          "meaning": "당시 표시명; 식별은 code pair"
+        },
+        {
+          "name": "entry_year",
+          "sql": "smallint not null check(entry_year between 1900 and 2200)",
+          "meaning": "입학연도"
+        },
+        {
+          "name": "academic_year",
+          "sql": "smallint not null check(academic_year between 1900 and 2200)",
+          "meaning": "성적 발생 학년도"
+        },
+        {
+          "name": "grade",
+          "sql": "smallint not null check(grade between 1 and 3)",
+          "meaning": "학년"
+        },
+        {
+          "name": "semester",
+          "sql": "smallint not null check(semester in (1,2))",
+          "meaning": "학기"
+        },
+        {
+          "name": "curriculum_id",
+          "sql": "uuid not null references lab_private.curriculum_revisions(id) on delete restrict",
+          "meaning": "당시 교육과정"
+        },
+        {
+          "name": "exception_basis",
+          "sql": "jsonb",
+          "meaning": "전학/유급/편입 등 검수 근거; 없으면 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(user_id,context_key,revision)",
+        "unique(id,user_id)"
+      ],
+      "indexes": [
+        "user_id,academic_year,semester,created_at,id",
+        "curriculum_id"
+      ],
+      "revision": "append",
+      "deletion": "OWN"
+    },
+    {
+      "name": "transcripts",
+      "domain": "D2",
+      "purpose": "한 학생의 학기 성적표 stable container; source가 여러 장이어도 하나",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "head_revision",
+          "sql": "integer not null default 0 check(head_revision >= 0)",
+          "meaning": "현재 projection; append transaction에서만 증가"
+        },
+        {
+          "name": "deleted_at",
+          "sql": "timestamptz",
+          "meaning": "명시 삭제 suppression; 과목내용은 삭제"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(id,user_id)"
+      ],
+      "indexes": [
+        "user_id,created_at,id"
+      ],
+      "revision": "CAS head projection; 값 이력은 하위 revision",
+      "deletion": "개인 삭제 시 revisions/courses 제거, 최소 tombstone만 승인된 기간; 탈퇴 시 cascade"
+    },
+    {
+      "name": "transcript_revisions",
+      "domain": "D2",
+      "purpose": "사용자 확인 성적표 snapshot; OCR draft와 분리",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "transcript_id",
+          "sql": "uuid not null",
+          "meaning": "stable 성적표"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "context_id",
+          "sql": "uuid not null",
+          "meaning": "같은 user의 학적 snapshot"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid references lab_private.assets(id) on delete restrict",
+          "meaning": "보관 동의한 사진/PDF; 직접입력 NULL"
+        },
+        {
+          "name": "source_kind",
+          "sql": "text not null check(source_kind in ('manual','photo','pdf'))",
+          "meaning": "입력 경로"
+        },
+        {
+          "name": "verification",
+          "sql": "text not null check(verification in ('self_reported','user_compared','externally_verified'))",
+          "meaning": "사용자 대조는 진위 인증 아님"
+        },
+        {
+          "name": "confirmed_at",
+          "sql": "timestamptz not null",
+          "meaning": "확정 시각"
+        },
+        {
+          "name": "published_on",
+          "sql": "date",
+          "meaning": "성적 발표일, 모르면 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(transcript_id,revision)",
+        "unique(id,user_id)",
+        "foreign key(transcript_id,user_id) references lab_private.transcripts(id,user_id) on delete cascade",
+        "foreign key(context_id,user_id) references lab_private.academic_context_revisions(id,user_id) on delete restrict"
+      ],
+      "indexes": [
+        "user_id,created_at,id",
+        "source_asset_id",
+        "context_id"
+      ],
+      "revision": "append",
+      "deletion": "OWN"
+    },
+    {
+      "name": "course_results",
+      "domain": "D2",
+      "purpose": "확정 성적표 안의 불변 과목 사실",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "transcript_revision_id",
+          "sql": "uuid not null references lab_private.transcript_revisions(id) on delete cascade",
+          "meaning": "학기 snapshot"
+        },
+        {
+          "name": "course_key",
+          "sql": "uuid not null",
+          "meaning": "같은 학기의 과목 occurrence key; 이름으로 합치지 않음"
+        },
+        {
+          "name": "subject_revision_id",
+          "sql": "uuid references lab_private.subject_revisions(id) on delete restrict",
+          "meaning": "매핑 미확정이면 NULL"
+        },
+        {
+          "name": "subject_label",
+          "sql": "text not null",
+          "meaning": "원문 과목명 보존"
+        },
+        {
+          "name": "subject_group_label",
+          "sql": "text",
+          "meaning": "원문 교과군; 공식 매핑 미확정에도 보존, 미상 NULL"
+        },
+        {
+          "name": "category_label",
+          "sql": "text",
+          "meaning": "원문 일반/진로/융합 구분; 검증된 category와 별도, 미상 NULL"
+        },
+        {
+          "name": "scheme_revision_id",
+          "sql": "uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict",
+          "meaning": "원 평가척도 정확 버전"
+        },
+        {
+          "name": "weight_kind",
+          "sql": "text check(weight_kind in ('credits','units'))",
+          "meaning": "학점/이수단위, 결측 NULL"
+        },
+        {
+          "name": "weight",
+          "sql": "numeric(9,2) check(weight > 0)",
+          "meaning": "분석용 원문 학점/단위 가중치; 실제 취득학점과 별도"
+        },
+        {
+          "name": "raw_score",
+          "sql": "numeric(9,2) check(raw_score >= 0)",
+          "meaning": "0은 실제점수, 결측 NULL"
+        },
+        {
+          "name": "maximum_score",
+          "sql": "numeric(9,2) check(maximum_score > 0)",
+          "meaning": "원점수 만점, 모르면 NULL"
+        },
+        {
+          "name": "rank_grade",
+          "sql": "smallint check(rank_grade between 1 and 9)",
+          "meaning": "scheme별 max는 확정 RPC 추가검증"
+        },
+        {
+          "name": "achievement",
+          "sql": "text",
+          "meaning": "정의된 성취도, rank 임의생성 금지"
+        },
+        {
+          "name": "course_mean",
+          "sql": "numeric(9,2)",
+          "meaning": "원문 과목 평균"
+        },
+        {
+          "name": "standard_deviation",
+          "sql": "numeric(9,2) check(standard_deviation >= 0)",
+          "meaning": "scheme 허용 여부 추가 검증"
+        },
+        {
+          "name": "enrollment_count",
+          "sql": "integer check(enrollment_count > 0)",
+          "meaning": "수강자수"
+        },
+        {
+          "name": "achievement_distribution",
+          "sql": "jsonb",
+          "meaning": "보고된 분포 원값; profile의 반올림 오차 허용, 합100 강제 재정규화 금지"
+        },
+        {
+          "name": "completion",
+          "sql": "text not null check(completion in ('completed','not_taken','not_completed','retaken','substituted','unknown'))",
+          "meaning": "미수강과 수강 후 미이수·재/대체이수 구분; 원문 확인 필요"
+        },
+        {
+          "name": "field_states",
+          "sql": "jsonb not null",
+          "meaning": "present/blank/not_applicable/not_recorded/unreadable/unknown; raw OCR 없음"
+        },
+        {
+          "name": "source_regions",
+          "sql": "jsonb",
+          "meaning": "asset_page_id와 normalized box, 확인 근거; manual NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        },
+        {
+          "name": "recording_context",
+          "sql": "jsonb not null",
+          "meaning": "RecordingContext: 편제·개설방식·기록연도·원문비고·문서유형"
+        },
+        {
+          "name": "completion_mark",
+          "sql": "text check(completion_mark in ('P','F','I'))",
+          "meaning": "원문 이수 표식만; 미확보 NULL, 해당 규정에서 허용 여부 추가 검증"
+        },
+        {
+          "name": "earned_credits",
+          "sql": "numeric(9,2) check(earned_credits >= 0)",
+          "meaning": "실제 취득 학점,0 유효; 미상 NULL"
+        },
+        {
+          "name": "replaces_course_key",
+          "sql": "uuid",
+          "meaning": "재/대체이수의 이전 course_key; 범위/cycle command 검사, 이름 자동매칭 금지"
+        }
+      ],
+      "constraints": [
+        "unique(transcript_revision_id,course_key)",
+        "check((weight is null) = (weight_kind is null))",
+        "check(maximum_score is null or raw_score is null or raw_score <= maximum_score)",
+        "check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))",
+        "check(completion <> 'not_taken' or (earned_credits is null and completion_mark is null))"
+      ],
+      "indexes": [
+        "transcript_revision_id,subject_revision_id",
+        "subject_revision_id",
+        "scheme_revision_id"
+      ],
+      "revision": "부모 revision 새로 append; 같은 학기 과목만 수정해도 새 snapshot",
+      "deletion": "OWN"
+    },
+    {
+      "name": "grade_scenarios",
+      "domain": "D2",
+      "purpose": "목표/가정값 별도 저장; actual 평균에서 제외",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "base_transcript_revision_id",
+          "sql": "uuid not null references lab_private.transcript_revisions(id) on delete cascade",
+          "meaning": "원본 불변 snapshot"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "assumptions",
+          "sql": "jsonb not null",
+          "meaning": "typed course override; actual 변경 아님"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        "user_id,created_at,id",
+        "base_transcript_revision_id"
+      ],
+      "revision": "새 시뮬레이션 revision append",
+      "deletion": "OWN"
+    },
+    {
+      "name": "admission_units",
+      "domain": "D1",
+      "purpose": "대학·캠퍼스·연도별 모집단위 snapshot",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "university_id",
+          "sql": "uuid not null references public.universities(id) on delete restrict",
+          "meaning": "기존 대학 master"
+        },
+        {
+          "name": "campus_code",
+          "sql": "text not null",
+          "meaning": "공식 캠퍼스 code; unknown은 승인 불가"
+        },
+        {
+          "name": "admission_year",
+          "sql": "smallint not null check(admission_year between 2000 and 2200)",
+          "meaning": "입학 학년도"
+        },
+        {
+          "name": "unit_code",
+          "sql": "text not null",
+          "meaning": "공식 모집단위 code 또는 source-scoped 검수 key"
+        },
+        {
+          "name": "name",
+          "sql": "text not null",
+          "meaning": "당시 표시명"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "공식 모집요강"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(university_id,campus_code,admission_year,unit_code,revision)"
+      ],
+      "indexes": [
+        "university_id,admission_year,campus_code",
+        "source_asset_id"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "admission_routes",
+      "domain": "D3",
+      "purpose": "모집단위별 전형 occurrence; 일반/농어촌/기회균형 분리",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "unit_id",
+          "sql": "uuid not null references lab_private.admission_units(id) on delete restrict",
+          "meaning": "대학/캠퍼스/입학연도 포함"
+        },
+        {
+          "name": "route_code",
+          "sql": "text not null",
+          "meaning": "공식 전형 code"
+        },
+        {
+          "name": "route_name",
+          "sql": "text not null",
+          "meaning": "당시 명칭"
+        },
+        {
+          "name": "track",
+          "sql": "text not null check(track in ('general','rural','opportunity','other'))",
+          "meaning": "대상집단 분리"
+        },
+        {
+          "name": "round",
+          "sql": "text not null",
+          "meaning": "수시/정시/추가모집"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(unit_id,route_code,round)"
+      ],
+      "indexes": [
+        "unit_id,track"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "admission_rule_revisions",
+      "domain": "D3",
+      "purpose": "공식 환산·자격·수능최저의 검증된 DSL",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "route_id",
+          "sql": "uuid not null references lab_private.admission_routes(id) on delete restrict",
+          "meaning": "정확 전형"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "공식 PDF/정정공고 hash"
+        },
+        {
+          "name": "source_kind",
+          "sql": "text not null check(source_kind in ('advance_notice','plan','final','correction'))",
+          "meaning": "시행계획과 최종 분리"
+        },
+        {
+          "name": "source_locator",
+          "sql": "jsonb not null",
+          "meaning": "page/section/cell별 근거"
+        },
+        {
+          "name": "valid_from",
+          "sql": "date not null",
+          "meaning": "문서 적용 시작"
+        },
+        {
+          "name": "valid_until",
+          "sql": "date",
+          "meaning": "끝 exclusive"
+        },
+        {
+          "name": "scheme_revision_id",
+          "sql": "uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict",
+          "meaning": "대표 척도 anchor; accepted_profile_revisions의 성취/P 과목을 배제하는 단일필터 아님"
+        },
+        {
+          "name": "rule_ast",
+          "sql": "jsonb not null",
+          "meaning": "dsl_version의 allowlist schema; v1 또는 행별변환 v2"
+        },
+        {
+          "name": "verification",
+          "sql": "text not null check(verification in ('draft','verified','superseded','withdrawn'))",
+          "meaning": "공식 예제 검증 완료 여부"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        },
+        {
+          "name": "applicant_scope",
+          "sql": "jsonb not null",
+          "meaning": "공식 지원자 분기·교육과정·accepted_profile_revisions·적용 조건"
+        },
+        {
+          "name": "dsl_version",
+          "sql": "text not null check(dsl_version in ('1','2'))",
+          "meaning": "AST 버전; 조용한 재해석 금지"
+        },
+        {
+          "name": "coverage",
+          "sql": "jsonb not null",
+          "meaning": "component/stage별 source·입력·정량/정성·미확정·검증 상태"
+        },
+        {
+          "name": "supersedes_id",
+          "sql": "uuid references lab_private.admission_rule_revisions(id) on delete restrict",
+          "meaning": "같은 전형 revision의 정정 관계; cycle 금지"
+        },
+        {
+          "name": "published_on",
+          "sql": "date not null",
+          "meaning": "원문 발표일, valid_from/취득일과 별도"
+        }
+      ],
+      "constraints": [
+        "unique(route_id,revision)",
+        "check(valid_until is null or valid_until > valid_from)",
+        "check(supersedes_id is null or supersedes_id <> id)"
+      ],
+      "indexes": [
+        "route_id,verification,valid_from",
+        "source_asset_id",
+        "scheme_revision_id",
+        "supersedes_id"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "official_outcome_statistics",
+      "domain": "D3",
+      "purpose": "공식 입결 집계; 연구 개인 outcome과 별개",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "route_id",
+          "sql": "uuid not null references lab_private.admission_routes(id) on delete restrict",
+          "meaning": "동일 전형 occurrence"
+        },
+        {
+          "name": "rule_revision_id",
+          "sql": "uuid references lab_private.admission_rule_revisions(id) on delete restrict",
+          "meaning": "공식 수치의 산식 대응, 모르면 NULL"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "공식 발표"
+        },
+        {
+          "name": "metric_key",
+          "sql": "text not null",
+          "meaning": "등록자70cut/평균/충원 등 분모 포함 key"
+        },
+        {
+          "name": "value",
+          "sql": "numeric(18,6)",
+          "meaning": "미발표/비공개 NULL"
+        },
+        {
+          "name": "unit",
+          "sql": "text not null",
+          "meaning": "등급,점수,명,% 등"
+        },
+        {
+          "name": "population",
+          "sql": "jsonb not null",
+          "meaning": "합격자/등록자/최초·최종, N, 누락/범위"
+        },
+        {
+          "name": "scheme_revision_id",
+          "sql": "uuid references lab_private.assessment_scheme_revisions(id) on delete restrict",
+          "meaning": "불명 척도 NULL, 비교 차단"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        },
+        {
+          "name": "comparison_contract",
+          "sql": "jsonb not null",
+          "meaning": "학년도/척도/지원자/전형/모집단/metric/분모/산식revision/공개상태; 비교 gate"
+        }
+      ],
+      "constraints": [
+        "unique(route_id,metric_key,revision)"
+      ],
+      "indexes": [
+        "route_id,metric_key",
+        "rule_revision_id",
+        "source_asset_id",
+        "scheme_revision_id"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "prediction_model_revisions",
+      "domain": "D3",
+      "purpose": "예측 모델 검증과 적용범위; 미승인 모델 서비스 OFF",
+      "profile": "CAT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "model_key",
+          "sql": "text not null",
+          "meaning": "모델 논리 키"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "training_manifest_hash",
+          "sql": "text not null",
+          "meaning": "deidentified training source revision manifest hash"
+        },
+        {
+          "name": "feature_contract",
+          "sql": "jsonb not null",
+          "meaning": "시점/척도/누락/전형 eligibility 포함"
+        },
+        {
+          "name": "validation_report",
+          "sql": "jsonb not null",
+          "meaning": "학교/연도 holdout, leakage, calibration, 불확실성, bias"
+        },
+        {
+          "name": "allowed_population",
+          "sql": "jsonb not null",
+          "meaning": "cohort/scheme/track/기간 allowlist"
+        },
+        {
+          "name": "approval",
+          "sql": "text not null check(approval in ('draft','validated','approved','retired'))",
+          "meaning": "통계+privacy+Owner gate"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(model_key,revision)"
+      ],
+      "indexes": [
+        "model_key,approval"
+      ],
+      "revision": "append",
+      "deletion": "CAT"
+    },
+    {
+      "name": "admission_evaluations",
+      "domain": "D3",
+      "purpose": "환산 또는 예측의 불변 파생 결과, 입력 revision 고정",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "rule_revision_id",
+          "sql": "uuid not null references lab_private.admission_rule_revisions(id) on delete restrict",
+          "meaning": "공식 전형 버전"
+        },
+        {
+          "name": "model_revision_id",
+          "sql": "uuid references lab_private.prediction_model_revisions(id) on delete restrict",
+          "meaning": "예측만 필수"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null check(kind in ('conversion','conditions','comparison','prediction'))",
+          "meaning": "계산과 예측 구분"
+        },
+        {
+          "name": "input_manifest",
+          "sql": "jsonb not null",
+          "meaning": "own transcript/scenario/mock revisions+hash, as_of"
+        },
+        {
+          "name": "result",
+          "sql": "jsonb not null",
+          "meaning": "score or probability interval, eligibility/CSAT tri-state, trace, missing"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "check((kind='prediction') = (model_revision_id is not null))"
+      ],
+      "indexes": [
+        "user_id,created_at,id",
+        "rule_revision_id",
+        "model_revision_id"
+      ],
+      "revision": "append; 원본 삭제 시 결과 삭제/재현불가 표시 정책; raw 개인정보 로그 금지",
+      "deletion": "OWN"
+    },
+    {
+      "name": "research_datasets",
+      "domain": "D4",
+      "purpose": "연구 목적·출처·허용범위·retention 계약",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "name",
+          "sql": "text not null",
+          "meaning": "dataset 표시명; 학생 이름 금지"
+        },
+        {
+          "name": "purpose",
+          "sql": "text not null",
+          "meaning": "승인된 연구 목적"
+        },
+        {
+          "name": "provenance",
+          "sql": "jsonb not null",
+          "meaning": "제공기관/취득근거/동의/비식별 절차/담당/제한"
+        },
+        {
+          "name": "retention_policy_id",
+          "sql": "uuid not null references lab_private.policy_revisions(id) on delete restrict",
+          "meaning": "retention-kind 승인 정책"
+        },
+        {
+          "name": "status",
+          "sql": "text not null check(status in ('hold','approved_for_import','withdrawn','erased'))",
+          "meaning": "지금 진접고 후보 HOLD"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        "status,created_at,id",
+        "retention_policy_id"
+      ],
+      "revision": "governance 상태 CAS",
+      "deletion": "withdrawn 즉시 query/학습차단; expiry 원본/과목/outcome/model재검토 전파"
+    },
+    {
+      "name": "research_subjects",
+      "domain": "D4",
+      "purpose": "dataset 범위 안정적인 연구 ID; auth.users 연결 없음",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "dataset_id",
+          "sql": "uuid not null references lab_private.research_datasets(id) on delete cascade",
+          "meaning": "연구 범위"
+        },
+        {
+          "name": "participant_key",
+          "sql": "uuid not null",
+          "meaning": "외부 보호된 crosswalk가 제공하는 opaque key"
+        },
+        {
+          "name": "cohort",
+          "sql": "smallint not null",
+          "meaning": "입학/대입 cohort 의미는 metadata로 고정"
+        },
+        {
+          "name": "office_code",
+          "sql": "text not null",
+          "meaning": "당시 후보 학교 NEIS pair"
+        },
+        {
+          "name": "school_code",
+          "sql": "text not null",
+          "meaning": "학교명 매칭 금지"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(dataset_id,participant_key)",
+        "unique(id,dataset_id)"
+      ],
+      "indexes": [
+        "dataset_id,cohort,id"
+      ],
+      "revision": "append",
+      "deletion": "RES"
+    },
+    {
+      "name": "research_import_batches",
+      "domain": "D4",
+      "purpose": "합법성 승인 후 staging/검수/원자 promote; 현재 실행 금지",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "dataset_id",
+          "sql": "uuid not null references lab_private.research_datasets(id) on delete cascade",
+          "meaning": "승인된 dataset"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "권한 있는 원본"
+        },
+        {
+          "name": "manifest_hash",
+          "sql": "text not null",
+          "meaning": "정렬된 source+participant+term+schema manifest"
+        },
+        {
+          "name": "schema_version",
+          "sql": "text not null",
+          "meaning": "공통 CourseFacts schema revision"
+        },
+        {
+          "name": "status",
+          "sql": "text not null check(status in ('staged','validated','reviewed','promoted','rejected','erased'))",
+          "meaning": "전이마다 expected revision"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "validation_report",
+          "sql": "jsonb not null",
+          "meaning": "missing terms/identity conflict/cell checks; 원문PII 금지"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(dataset_id,manifest_hash)"
+      ],
+      "indexes": [
+        "dataset_id,status,created_at,id",
+        "source_asset_id"
+      ],
+      "revision": "CAS 상태; promoted 재적용 멱등",
+      "deletion": "RES"
+    },
+    {
+      "name": "research_transcript_revisions",
+      "domain": "D4",
+      "purpose": "연구 학생의 학기별 불변 성적; 개인 성적과 분리",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "dataset_id",
+          "sql": "uuid not null",
+          "meaning": "dataset ownership 복합 FK"
+        },
+        {
+          "name": "subject_id",
+          "sql": "uuid not null",
+          "meaning": "연구용 학생; 앱 계정 아님"
+        },
+        {
+          "name": "batch_id",
+          "sql": "uuid not null references lab_private.research_import_batches(id) on delete restrict",
+          "meaning": "검수 배치"
+        },
+        {
+          "name": "entry_year",
+          "sql": "smallint check(entry_year between 1900 and 2200)",
+          "meaning": "입학연도; 미확보 NULL, 대입cohort에서 임의 역산하지 않음"
+        },
+        {
+          "name": "academic_year",
+          "sql": "smallint not null check(academic_year between 1900 and 2200)",
+          "meaning": "발생연도"
+        },
+        {
+          "name": "grade",
+          "sql": "smallint not null check(grade between 1 and 3)",
+          "meaning": "당시 학년"
+        },
+        {
+          "name": "semester",
+          "sql": "smallint not null check(semester in (1,2))",
+          "meaning": "학기"
+        },
+        {
+          "name": "office_code",
+          "sql": "text not null",
+          "meaning": "당시 학교"
+        },
+        {
+          "name": "school_code",
+          "sql": "text not null",
+          "meaning": "당시 학교"
+        },
+        {
+          "name": "curriculum_id",
+          "sql": "uuid not null references lab_private.curriculum_revisions(id) on delete restrict",
+          "meaning": "공통 표준 재사용"
+        },
+        {
+          "name": "coverage",
+          "sql": "text not null check(coverage in ('complete','partial','missing'))",
+          "meaning": "미확보 학기는 missing; 0점 생성 금지"
+        },
+        {
+          "name": "confirmed_at",
+          "sql": "timestamptz not null",
+          "meaning": "검수 시각"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "foreign key(subject_id,dataset_id) references lab_private.research_subjects(id,dataset_id) on delete cascade",
+        "unique(subject_id,academic_year,grade,semester,revision)"
+      ],
+      "indexes": [
+        "dataset_id,academic_year,semester,id",
+        "batch_id",
+        "curriculum_id"
+      ],
+      "revision": "append",
+      "deletion": "RES"
+    },
+    {
+      "name": "research_course_results",
+      "domain": "D4",
+      "purpose": "공통 CourseFacts 구조 재사용, own DB와 물리 분리",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "transcript_revision_id",
+          "sql": "uuid not null references lab_private.research_transcript_revisions(id) on delete cascade",
+          "meaning": "연구 학기 snapshot"
+        },
+        {
+          "name": "course_key",
+          "sql": "uuid not null",
+          "meaning": "같은 학기의 과목 occurrence key; 이름으로 합치지 않음"
+        },
+        {
+          "name": "subject_revision_id",
+          "sql": "uuid references lab_private.subject_revisions(id) on delete restrict",
+          "meaning": "매핑 미확정이면 NULL"
+        },
+        {
+          "name": "subject_label",
+          "sql": "text not null",
+          "meaning": "원문 과목명 보존"
+        },
+        {
+          "name": "subject_group_label",
+          "sql": "text",
+          "meaning": "원문 교과군; 공식 매핑 미확정에도 보존, 미상 NULL"
+        },
+        {
+          "name": "category_label",
+          "sql": "text",
+          "meaning": "원문 일반/진로/융합 구분; 검증된 category와 별도, 미상 NULL"
+        },
+        {
+          "name": "scheme_revision_id",
+          "sql": "uuid not null references lab_private.assessment_scheme_revisions(id) on delete restrict",
+          "meaning": "원 평가척도 정확 버전"
+        },
+        {
+          "name": "weight_kind",
+          "sql": "text check(weight_kind in ('credits','units'))",
+          "meaning": "학점/이수단위, 결측 NULL"
+        },
+        {
+          "name": "weight",
+          "sql": "numeric(9,2) check(weight > 0)",
+          "meaning": "분석용 원문 학점/단위 가중치; 실제 취득학점과 별도"
+        },
+        {
+          "name": "raw_score",
+          "sql": "numeric(9,2) check(raw_score >= 0)",
+          "meaning": "0은 실제점수, 결측 NULL"
+        },
+        {
+          "name": "maximum_score",
+          "sql": "numeric(9,2) check(maximum_score > 0)",
+          "meaning": "원점수 만점, 모르면 NULL"
+        },
+        {
+          "name": "rank_grade",
+          "sql": "smallint check(rank_grade between 1 and 9)",
+          "meaning": "scheme별 max는 확정 RPC 추가검증"
+        },
+        {
+          "name": "achievement",
+          "sql": "text",
+          "meaning": "정의된 성취도, rank 임의생성 금지"
+        },
+        {
+          "name": "course_mean",
+          "sql": "numeric(9,2)",
+          "meaning": "원문 과목 평균"
+        },
+        {
+          "name": "standard_deviation",
+          "sql": "numeric(9,2) check(standard_deviation >= 0)",
+          "meaning": "scheme 허용 여부 추가 검증"
+        },
+        {
+          "name": "enrollment_count",
+          "sql": "integer check(enrollment_count > 0)",
+          "meaning": "수강자수"
+        },
+        {
+          "name": "achievement_distribution",
+          "sql": "jsonb",
+          "meaning": "보고된 분포 원값; profile의 반올림 오차 허용, 합100 강제 재정규화 금지"
+        },
+        {
+          "name": "completion",
+          "sql": "text not null check(completion in ('completed','not_taken','not_completed','retaken','substituted','unknown'))",
+          "meaning": "미수강과 수강 후 미이수·재/대체이수 구분; 원문 확인 필요"
+        },
+        {
+          "name": "field_states",
+          "sql": "jsonb not null",
+          "meaning": "present/blank/not_applicable/not_recorded/unreadable/unknown; raw OCR 없음"
+        },
+        {
+          "name": "source_regions",
+          "sql": "jsonb",
+          "meaning": "asset_page_id와 normalized box, 확인 근거; manual NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        },
+        {
+          "name": "recording_context",
+          "sql": "jsonb not null",
+          "meaning": "RecordingContext: 편제·개설방식·기록연도·원문비고·문서유형"
+        },
+        {
+          "name": "completion_mark",
+          "sql": "text check(completion_mark in ('P','F','I'))",
+          "meaning": "원문 이수 표식만; 미확보 NULL, 해당 규정에서 허용 여부 추가 검증"
+        },
+        {
+          "name": "earned_credits",
+          "sql": "numeric(9,2) check(earned_credits >= 0)",
+          "meaning": "실제 취득 학점,0 유효; 미상 NULL"
+        },
+        {
+          "name": "replaces_course_key",
+          "sql": "uuid",
+          "meaning": "재/대체이수의 이전 course_key; 범위/cycle command 검사, 이름 자동매칭 금지"
+        }
+      ],
+      "constraints": [
+        "unique(transcript_revision_id,course_key)",
+        "check((weight is null) = (weight_kind is null))",
+        "check(maximum_score is null or raw_score is null or raw_score <= maximum_score)",
+        "check(completion <> 'not_taken' or (rank_grade is null and raw_score is null and achievement is null))",
+        "check(completion <> 'not_taken' or (earned_credits is null and completion_mark is null))"
+      ],
+      "indexes": [
+        "transcript_revision_id,subject_revision_id",
+        "subject_revision_id",
+        "scheme_revision_id"
+      ],
+      "revision": "append",
+      "deletion": "RES"
+    },
+    {
+      "name": "research_applications",
+      "domain": "D4",
+      "purpose": "연구 지원 occurrence; 실제 지원과 가상 희망 분리",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "subject_id",
+          "sql": "uuid not null references lab_private.research_subjects(id) on delete cascade",
+          "meaning": "연구 주체"
+        },
+        {
+          "name": "route_id",
+          "sql": "uuid references lab_private.admission_routes(id) on delete restrict",
+          "meaning": "공식매핑미확정 NULL"
+        },
+        {
+          "name": "route_snapshot",
+          "sql": "jsonb not null",
+          "meaning": "대학/캠퍼스/학년도/전형/track 원문 최소확인값"
+        },
+        {
+          "name": "application_key",
+          "sql": "text not null",
+          "meaning": "dataset 범위 외부 opaque occurrence"
+        },
+        {
+          "name": "eligibility",
+          "sql": "text not null check(eligibility in ('eligible','ineligible','unknown'))",
+          "meaning": "농어촌 등 자격 증명은 별도 제한자료"
+        },
+        {
+          "name": "applied_on",
+          "sql": "date",
+          "meaning": "모르면 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(subject_id,application_key)"
+      ],
+      "indexes": [
+        "subject_id,created_at,id",
+        "route_id"
+      ],
+      "revision": "append",
+      "deletion": "RES"
+    },
+    {
+      "name": "research_outcome_events",
+      "domain": "D4",
+      "purpose": "최초합/추가합/불합/등록·철회의 시간순 사실과 정정",
+      "profile": "RES",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "application_id",
+          "sql": "uuid not null references lab_private.research_applications(id) on delete cascade",
+          "meaning": "지원 occurrence"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null check(kind in ('first_admit','waitlisted','additional_admit','rejected','registered','withdrawn','correction'))",
+          "meaning": "Outcome 사건"
+        },
+        {
+          "name": "occurred_at",
+          "sql": "timestamptz",
+          "meaning": "실제 발표/등록 시각 미상 NULL"
+        },
+        {
+          "name": "supersedes_id",
+          "sql": "uuid references lab_private.research_outcome_events(id) on delete restrict",
+          "meaning": "정정 대상; 동일application 검증"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "합법적 확인근거"
+        },
+        {
+          "name": "payload",
+          "sql": "jsonb not null",
+          "meaning": "대기번호/확인수준 등 최소 타입값; 실제합불과추정구별"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        "application_id,created_at,id",
+        "supersedes_id",
+        "source_asset_id"
+      ],
+      "revision": "append",
+      "deletion": "RES"
+    },
+    {
+      "name": "school_exam_occurrences",
+      "domain": "D5",
+      "purpose": "학교/학기/과목/회차별 시험 ID; 수능 ID와 별개",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "office_code",
+          "sql": "text not null",
+          "meaning": "NEIS pair"
+        },
+        {
+          "name": "school_code",
+          "sql": "text not null",
+          "meaning": "NEIS pair"
+        },
+        {
+          "name": "academic_year",
+          "sql": "smallint not null check(academic_year between 2000 and 2200)",
+          "meaning": "시행 학년도"
+        },
+        {
+          "name": "grade",
+          "sql": "smallint not null check(grade between 1 and 3)",
+          "meaning": "학년"
+        },
+        {
+          "name": "semester",
+          "sql": "smallint not null check(semester in (1,2))",
+          "meaning": "학기"
+        },
+        {
+          "name": "exam_type",
+          "sql": "text not null check(exam_type in ('midterm','final','performance','other'))",
+          "meaning": "표준 유형"
+        },
+        {
+          "name": "exam_name",
+          "sql": "text not null",
+          "meaning": "학교 실제 명칭"
+        },
+        {
+          "name": "subject_revision_id",
+          "sql": "uuid not null references lab_private.subject_revisions(id) on delete restrict",
+          "meaning": "공식 매핑 확인 전 upload staging만 허용"
+        },
+        {
+          "name": "round",
+          "sql": "text not null",
+          "meaning": "학교 내 회차/분반시험 구별자"
+        },
+        {
+          "name": "exam_date",
+          "sql": "date",
+          "meaning": "모르면 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(office_code,school_code,academic_year,grade,semester,exam_type,subject_revision_id,round)"
+      ],
+      "indexes": [
+        "office_code,school_code,academic_year,grade,semester,id",
+        "subject_revision_id,academic_year,id"
+      ],
+      "revision": "append",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "exam_source_revisions",
+      "domain": "D5",
+      "purpose": "시험별 문제지/정답/해설 묶음 revision",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "exam_id",
+          "sql": "uuid not null references lab_private.school_exam_occurrences(id) on delete restrict",
+          "meaning": "학교 시험"
+        },
+        {
+          "name": "contributor_id",
+          "sql": "uuid references auth.users(id) on delete set null",
+          "meaning": "공개권리승인 뒤 삭제시 개인기여자 분리"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('uploading','quarantined','review_pending','approved','rejected','withdrawn'))",
+          "meaning": "기술/권리/공개 상태와 구분"
+        },
+        {
+          "name": "metadata",
+          "sql": "jsonb not null",
+          "meaning": "교재/출판사/범위/검증된 원문메타"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(exam_id,revision)"
+      ],
+      "indexes": [
+        "contributor_id,created_at,id",
+        "exam_id,state,revision"
+      ],
+      "revision": "append; transient status CAS",
+      "deletion": "private 미승인원본은 소유자 삭제, 공개 승인 파생은 권리근거별 철회; 익명화만으로 권리 생기지 않음"
+    },
+    {
+      "name": "exam_source_assets",
+      "domain": "D5",
+      "purpose": "문제지·정답표·해설·페이지 구성의 연결",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "source_revision_id",
+          "sql": "uuid not null references lab_private.exam_source_revisions(id) on delete cascade",
+          "meaning": "원본 묶음"
+        },
+        {
+          "name": "asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "각 파일 불변 버전"
+        },
+        {
+          "name": "role",
+          "sql": "text not null check(role in ('question','answer','explanation'))",
+          "meaning": "자료 종류"
+        },
+        {
+          "name": "ordinal",
+          "sql": "integer not null check(ordinal >= 1)",
+          "meaning": "파일 순서"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(source_revision_id,role,ordinal)"
+      ],
+      "indexes": [
+        "asset_id"
+      ],
+      "revision": "append",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "content_revisions",
+      "domain": "D5/D6",
+      "purpose": "문항·지문·정답·해설 block manifest 공통계층",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "content_key",
+          "sql": "uuid not null",
+          "meaning": "stable 콘텐츠 identity; 원본문항occurrence와 별개"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "owner_id",
+          "sql": "uuid references auth.users(id) on delete cascade",
+          "meaning": "private 맞춤/개인자료 결과"
+        },
+        {
+          "name": "scope",
+          "sql": "text not null check(scope in ('public_pool','private'))",
+          "meaning": "공용 검수 pool/private"
+        },
+        {
+          "name": "access_class",
+          "sql": "text not null check(access_class in ('free_original','premium_generated','private_owner'))",
+          "meaning": "원본 무료/응용 premium/개인 전용 접근 분류; scope와 별도"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null check(kind in ('question','passage','answer','explanation','material'))",
+          "meaning": "콘텐츠 종류"
+        },
+        {
+          "name": "manifest",
+          "sql": "jsonb not null",
+          "meaning": "Block AST v1 text/latex/table/image/graph, resources와 regions"
+        },
+        {
+          "name": "source_asset_id",
+          "sql": "uuid references lab_private.assets(id) on delete restrict",
+          "meaning": "추출 원본"
+        },
+        {
+          "name": "job_id",
+          "sql": "uuid",
+          "meaning": "생성 job FK 후행"
+        },
+        {
+          "name": "quality_state",
+          "sql": "text not null check(quality_state in ('draft','checking','verified','rejected','revoked'))",
+          "meaning": "공개 승인과 별개"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(content_key,revision)",
+        "check((scope='private') = (owner_id is not null))",
+        "check((scope='private') = (access_class='private_owner'))"
+      ],
+      "indexes": [
+        "owner_id,created_at,id",
+        "content_key,revision",
+        "source_asset_id",
+        "job_id"
+      ],
+      "revision": "append; 불변manifest 교체는 새revision",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "content_links",
+      "domain": "D5/D6",
+      "purpose": "문항-공통지문-정답-해설 revision 그래프",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "from_revision_id",
+          "sql": "uuid not null references lab_private.content_revisions(id) on delete cascade",
+          "meaning": "문항/부모"
+        },
+        {
+          "name": "relation",
+          "sql": "text not null check(relation in ('passage','answer','explanation','asset_dependency','derived_from'))",
+          "meaning": "의미 관계"
+        },
+        {
+          "name": "to_revision_id",
+          "sql": "uuid not null references lab_private.content_revisions(id) on delete restrict",
+          "meaning": "정확 버전 의존"
+        },
+        {
+          "name": "ordinal",
+          "sql": "integer not null check(ordinal >= 0)",
+          "meaning": "표시 순서"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(from_revision_id,relation,ordinal)",
+        "check(from_revision_id <> to_revision_id)"
+      ],
+      "indexes": [
+        "to_revision_id"
+      ],
+      "revision": "append; 순환/owner 불일치 검증 RPC",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "exam_question_occurrences",
+      "domain": "D5",
+      "purpose": "원본 시험 문항번호와 콘텐츠를 묶는 occurrence",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "source_revision_id",
+          "sql": "uuid not null references lab_private.exam_source_revisions(id) on delete restrict",
+          "meaning": "원본 revision"
+        },
+        {
+          "name": "local_number",
+          "sql": "text not null",
+          "meaning": "7,7-1 등 표기 보존; 숫자만 식별금지"
+        },
+        {
+          "name": "variant",
+          "sql": "text not null default ''",
+          "meaning": "선택지형/분반/소문항 구별"
+        },
+        {
+          "name": "question_revision_id",
+          "sql": "uuid not null references lab_private.content_revisions(id) on delete restrict",
+          "meaning": "문항 콘텐츠 revision"
+        },
+        {
+          "name": "regions",
+          "sql": "jsonb not null",
+          "meaning": "asset_page_id + boxes, 여러 페이지 가능"
+        },
+        {
+          "name": "points",
+          "sql": "numeric(9,2) check(points >= 0)",
+          "meaning": "배점 모르면 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(source_revision_id,local_number,variant)"
+      ],
+      "indexes": [
+        "question_revision_id"
+      ],
+      "revision": "append",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "review_events",
+      "domain": "D5/D6",
+      "purpose": "기술/정답/개인정보/권리의 독립 검수 기록",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "source_revision_id",
+          "sql": "uuid references lab_private.exam_source_revisions(id) on delete cascade",
+          "meaning": "시험 묶음 검수"
+        },
+        {
+          "name": "content_revision_id",
+          "sql": "uuid references lab_private.content_revisions(id) on delete cascade",
+          "meaning": "문항/생성물 검수"
+        },
+        {
+          "name": "reviewer_id",
+          "sql": "uuid references auth.users(id) on delete set null",
+          "meaning": "검수자; 자기기여 승인금지 서버검증"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null check(kind in ('technical','answer','privacy','rights','publication'))",
+          "meaning": "검수 차원"
+        },
+        {
+          "name": "verdict",
+          "sql": "text not null check(verdict in ('approved','rejected','needs_fix','revoked'))",
+          "meaning": "차원별 결론"
+        },
+        {
+          "name": "evidence",
+          "sql": "jsonb not null",
+          "meaning": "근거/항목/검사기version; 개인원문 복사금지"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "check(num_nonnulls(source_revision_id,content_revision_id)=1)"
+      ],
+      "indexes": [
+        "source_revision_id,kind,created_at,id",
+        "content_revision_id,kind,created_at,id",
+        "reviewer_id"
+      ],
+      "revision": "append",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "publication_revisions",
+      "domain": "D5",
+      "purpose": "무료 공개 가능한 redacted revision pointer; 권리검수 후만",
+      "profile": "CONTENT",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "source_revision_id",
+          "sql": "uuid not null references lab_private.exam_source_revisions(id) on delete restrict",
+          "meaning": "원본 묶음"
+        },
+        {
+          "name": "public_asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "public_derivative 파일"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('draft','published','withdrawn'))",
+          "meaning": "공개 별도 승인"
+        },
+        {
+          "name": "rights_review_id",
+          "sql": "uuid not null references lab_private.review_events(id) on delete restrict",
+          "meaning": "동일 source rights 승인 검증"
+        },
+        {
+          "name": "privacy_review_id",
+          "sql": "uuid not null references lab_private.review_events(id) on delete restrict",
+          "meaning": "동일 source privacy 승인 검증"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(source_revision_id,revision)"
+      ],
+      "indexes": [
+        "state,created_at,id",
+        "public_asset_id",
+        "rights_review_id",
+        "privacy_review_id"
+      ],
+      "revision": "append",
+      "deletion": "CONTENT"
+    },
+    {
+      "name": "jobs",
+      "domain": "D6",
+      "purpose": "작업 queue 단일 권위; 추출/생성/검산 종류별 handler",
+      "profile": "JOB",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "owner_id",
+          "sql": "uuid references auth.users(id) on delete cascade",
+          "meaning": "private 작업 소유자"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null check(kind in ('transcript_ocr','exam_extract','generate_public','generate_private','validate','erase'))",
+          "meaning": "논술 payload와 분리"
+        },
+        {
+          "name": "scope",
+          "sql": "text not null check(scope in ('private','public_pool','research'))",
+          "meaning": "권한 범위"
+        },
+        {
+          "name": "research_dataset_id",
+          "sql": "uuid references lab_private.research_datasets(id) on delete cascade",
+          "meaning": "연구 범위"
+        },
+        {
+          "name": "request_key",
+          "sql": "uuid not null",
+          "meaning": "논리 작업 키"
+        },
+        {
+          "name": "input_hash",
+          "sql": "text not null",
+          "meaning": "권한 scope+canonical inputs+version hash"
+        },
+        {
+          "name": "spec",
+          "sql": "jsonb not null",
+          "meaning": "typed job spec; source raw text 대신 참조"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('queued','leased','running','retry_wait','provider_unknown','review_pending','succeeded','failed','cancelled'))",
+          "meaning": "명시 상태"
+        },
+        {
+          "name": "version",
+          "sql": "integer not null default 1",
+          "meaning": "작업 CAS"
+        },
+        {
+          "name": "lease_token",
+          "sql": "uuid",
+          "meaning": "worker fencing token"
+        },
+        {
+          "name": "lease_until",
+          "sql": "timestamptz",
+          "meaning": "서버 lease 만료"
+        },
+        {
+          "name": "attempt_count",
+          "sql": "integer not null default 0 check(attempt_count >= 0)",
+          "meaning": "시도 횟수"
+        },
+        {
+          "name": "next_attempt_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "재시도 시각"
+        },
+        {
+          "name": "budget_micro_usd",
+          "sql": "bigint not null check(budget_micro_usd >= 0)",
+          "meaning": "예약 최대비용; 현재 paid cap0"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(request_key)",
+        "check((scope='private' and owner_id is not null and research_dataset_id is null) or (scope='research' and owner_id is null and research_dataset_id is not null) or (scope='public_pool' and owner_id is null and research_dataset_id is null))"
+      ],
+      "indexes": [
+        "state,next_attempt_at,id",
+        "owner_id,created_at,id",
+        "research_dataset_id"
+      ],
+      "revision": "CAS state + lease fencing",
+      "deletion": "삭제대기 취소→provider결과 차단→입력/산출 삭제; 비용사실만 별도 최소retention"
+    },
+    {
+      "name": "job_inputs",
+      "domain": "D6",
+      "purpose": "job 입력 exact source/content revision 연결",
+      "profile": "JOB",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "job_id",
+          "sql": "uuid not null references lab_private.jobs(id) on delete cascade",
+          "meaning": "작업"
+        },
+        {
+          "name": "asset_id",
+          "sql": "uuid references lab_private.assets(id) on delete restrict",
+          "meaning": "문서 입력"
+        },
+        {
+          "name": "content_revision_id",
+          "sql": "uuid references lab_private.content_revisions(id) on delete restrict",
+          "meaning": "콘텐츠 입력"
+        },
+        {
+          "name": "ordinal",
+          "sql": "integer not null check(ordinal >= 0)",
+          "meaning": "정렬 순서"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "check(num_nonnulls(asset_id,content_revision_id)=1)",
+        "unique(job_id,ordinal)"
+      ],
+      "indexes": [
+        "asset_id",
+        "content_revision_id"
+      ],
+      "revision": "append",
+      "deletion": "JOB"
+    },
+    {
+      "name": "job_attempts",
+      "domain": "D6",
+      "purpose": "provider request와 실제 사용량/불명 결제/실패 이력",
+      "profile": "JOB",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "job_id",
+          "sql": "uuid not null references lab_private.jobs(id) on delete cascade",
+          "meaning": "작업"
+        },
+        {
+          "name": "attempt",
+          "sql": "integer not null check(attempt > 0)",
+          "meaning": "시도 번호"
+        },
+        {
+          "name": "lease_token",
+          "sql": "uuid not null",
+          "meaning": "결과 finalize fencing"
+        },
+        {
+          "name": "provider_request_id",
+          "sql": "text",
+          "meaning": "불명 시 NULL; plaintext API key/receipt 아님"
+        },
+        {
+          "name": "model_revision",
+          "sql": "text not null",
+          "meaning": "provider/model version"
+        },
+        {
+          "name": "prompt_revision",
+          "sql": "text not null",
+          "meaning": "prompt/version"
+        },
+        {
+          "name": "checker_revision",
+          "sql": "text not null",
+          "meaning": "출력검사 version"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('started','known_success','known_failure','unknown'))",
+          "meaning": "timeout은 unknown"
+        },
+        {
+          "name": "input_tokens",
+          "sql": "bigint check(input_tokens >= 0)",
+          "meaning": "미상 NULL"
+        },
+        {
+          "name": "output_tokens",
+          "sql": "bigint check(output_tokens >= 0)",
+          "meaning": "미상 NULL"
+        },
+        {
+          "name": "cost_micro_usd",
+          "sql": "bigint check(cost_micro_usd >= 0)",
+          "meaning": "실측/추정 구분; 미상 NULL"
+        },
+        {
+          "name": "cost_basis",
+          "sql": "text check(cost_basis in ('provider_reported','estimated'))",
+          "meaning": "미상 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(job_id,attempt)"
+      ],
+      "indexes": [
+        "job_id,created_at,id",
+        "state,created_at,id"
+      ],
+      "revision": "append",
+      "deletion": "JOB"
+    },
+    {
+      "name": "practice_attempts",
+      "domain": "D6",
+      "purpose": "내신 콘텐츠 학습 occurrence; 기존 수능 점수 불변",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "question_revision_id",
+          "sql": "uuid not null references lab_private.content_revisions(id) on delete restrict",
+          "meaning": "시작 때 고정"
+        },
+        {
+          "name": "answer_revision_id",
+          "sql": "uuid not null references lab_private.content_revisions(id) on delete restrict",
+          "meaning": "서버만 조회; 시작응답 미포함"
+        },
+        {
+          "name": "request_key",
+          "sql": "uuid not null",
+          "meaning": "중복 시작 방지"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('started','submitted','cancelled'))",
+          "meaning": "내신 학습 상태"
+        },
+        {
+          "name": "response",
+          "sql": "jsonb",
+          "meaning": "제출 전 NULL; 입력형식별 JSON Schema"
+        },
+        {
+          "name": "result",
+          "sql": "jsonb",
+          "meaning": "결정론적 정오/점수; 서술형은 검수수준 표시"
+        },
+        {
+          "name": "submitted_at",
+          "sql": "timestamptz",
+          "meaning": "미제출 NULL"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(user_id,request_key)"
+      ],
+      "indexes": [
+        "user_id,created_at,id",
+        "question_revision_id",
+        "answer_revision_id"
+      ],
+      "revision": "응답 1회 CAS; 재학습은 새attempt",
+      "deletion": "개인 학습 삭제대상; 원본 콘텐츠 공개권리와 별도"
+    },
+    {
+      "name": "point_accounts",
+      "domain": "D7",
+      "purpose": "기여포인트 projection; 논술 Credit와 완전 분리",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid unique references auth.users(id) on delete set null",
+          "meaning": "탈퇴시 finance 정책에 따라 detach"
+        },
+        {
+          "name": "balance",
+          "sql": "bigint not null default 0 check(balance >= 0)",
+          "meaning": "총 미사용 포인트"
+        },
+        {
+          "name": "reserved",
+          "sql": "bigint not null default 0 check(reserved >= 0)",
+          "meaning": "예약액"
+        },
+        {
+          "name": "version",
+          "sql": "integer not null default 1",
+          "meaning": "row lock+CAS projection"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "check(reserved <= balance)"
+      ],
+      "indexes": [],
+      "revision": "ledger transaction에서만 변경",
+      "deletion": "개인 식별자 detach/거래 최소보관은 미확정 policy 승인 전 활성화 금지"
+    },
+    {
+      "name": "point_ledger",
+      "domain": "D7",
+      "purpose": "append-only 적립/예약/사용/해제/반대거래",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "account_id",
+          "sql": "uuid not null references lab_private.point_accounts(id) on delete restrict",
+          "meaning": "포인트 계정"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null check(kind in ('earn','reserve','commit','release','reverse','expire'))",
+          "meaning": "거래 종류"
+        },
+        {
+          "name": "balance_delta",
+          "sql": "bigint not null",
+          "meaning": "총액 증감"
+        },
+        {
+          "name": "reserved_delta",
+          "sql": "bigint not null",
+          "meaning": "예약 증감"
+        },
+        {
+          "name": "idempotency_key",
+          "sql": "text not null",
+          "meaning": "business event identity"
+        },
+        {
+          "name": "reversal_of",
+          "sql": "uuid references lab_private.point_ledger(id) on delete restrict",
+          "meaning": "원 거래; 재수정 금지"
+        },
+        {
+          "name": "policy_id",
+          "sql": "uuid not null references lab_private.policy_revisions(id) on delete restrict",
+          "meaning": "승인 정책 고정"
+        },
+        {
+          "name": "expires_at",
+          "sql": "timestamptz",
+          "meaning": "earn lot 만료; 미정정책 활성화 금지"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(account_id,idempotency_key)",
+        "check(balance_delta <> 0 or reserved_delta <> 0)"
+      ],
+      "indexes": [
+        "account_id,created_at,id",
+        "reversal_of",
+        "policy_id"
+      ],
+      "revision": "append only; 잘못된 거래는 반대 거래",
+      "deletion": "policy별 최소보관; 법정기간 수치 임의확정 금지"
+    },
+    {
+      "name": "point_allocations",
+      "domain": "D7",
+      "purpose": "사용·예약·회수를 earn lot에 배분; 만료 이중사용 방지",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "debit_entry_id",
+          "sql": "uuid not null references lab_private.point_ledger(id) on delete restrict",
+          "meaning": "예약/사용 거래"
+        },
+        {
+          "name": "credit_entry_id",
+          "sql": "uuid not null references lab_private.point_ledger(id) on delete restrict",
+          "meaning": "earn lot"
+        },
+        {
+          "name": "amount",
+          "sql": "bigint not null check(amount > 0)",
+          "meaning": "해당 lot 사용액"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(debit_entry_id,credit_entry_id)",
+        "check(debit_entry_id <> credit_entry_id)"
+      ],
+      "indexes": [
+        "credit_entry_id"
+      ],
+      "revision": "동일account/earn종류/잔량/기간을 잠금 transaction에서 검증",
+      "deletion": "FIN"
+    },
+    {
+      "name": "contribution_awards",
+      "domain": "D7",
+      "purpose": "유효한 자료 기여의 가치delta와 보상 중복방지",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "source_revision_id",
+          "sql": "uuid not null references lab_private.exam_source_revisions(id) on delete restrict",
+          "meaning": "자료기여"
+        },
+        {
+          "name": "account_id",
+          "sql": "uuid not null references lab_private.point_accounts(id) on delete restrict",
+          "meaning": "수령 계정"
+        },
+        {
+          "name": "value_delta_key",
+          "sql": "text not null",
+          "meaning": "같은자료 재촬영/재승인에도 보상 동일키"
+        },
+        {
+          "name": "policy_id",
+          "sql": "uuid not null references lab_private.policy_revisions(id) on delete restrict",
+          "meaning": "reward 정책"
+        },
+        {
+          "name": "earn_entry_id",
+          "sql": "uuid unique references lab_private.point_ledger(id) on delete restrict",
+          "meaning": "실제 지급 없으면 NULL"
+        },
+        {
+          "name": "status",
+          "sql": "text not null check(status in ('eligible','awarded','reversed','disputed'))",
+          "meaning": "지급/회수 상태"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(value_delta_key)"
+      ],
+      "indexes": [
+        "account_id,created_at,id",
+        "source_revision_id",
+        "policy_id"
+      ],
+      "revision": "상태 CAS; policy변경으로 기존delta 재지급 금지",
+      "deletion": "FIN"
+    },
+    {
+      "name": "entitlement_grants",
+      "domain": "D7",
+      "purpose": "수능/내신 공통 서버권한; 첨삭 Credit 차감과 별개",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "feature",
+          "sql": "text not null",
+          "meaning": "school.generated.read/custom.generate/wrong_note.content/practice 등"
+        },
+        {
+          "name": "subject_scope",
+          "sql": "uuid",
+          "meaning": "policy definition 안의 opaque scope UUID; 서버 resolver가 검증, 직접 subject FK 아님; NULL 전체범위는 정책 명시"
+        },
+        {
+          "name": "starts_at",
+          "sql": "timestamptz not null",
+          "meaning": "포함 시작"
+        },
+        {
+          "name": "ends_at",
+          "sql": "timestamptz not null",
+          "meaning": "미포함 종료"
+        },
+        {
+          "name": "source_kind",
+          "sql": "text not null check(source_kind in ('subscription','point_pass','admin_adjustment'))",
+          "meaning": "발생 근거"
+        },
+        {
+          "name": "source_reference",
+          "sql": "text not null",
+          "meaning": "검증된 외부/내부 event key; rawreceipt 금지"
+        },
+        {
+          "name": "policy_id",
+          "sql": "uuid not null references lab_private.policy_revisions(id) on delete restrict",
+          "meaning": "권리 정책"
+        },
+        {
+          "name": "revoked_at",
+          "sql": "timestamptz",
+          "meaning": "취소/환불"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(source_kind,source_reference,feature)",
+        "check(ends_at > starts_at)"
+      ],
+      "indexes": [
+        "user_id,feature,starts_at,ends_at",
+        "policy_id"
+      ],
+      "revision": "기존기간 변조대신 새grant/회수; refund webhook 멱등",
+      "deletion": "FIN"
+    },
+    {
+      "name": "trial_claims",
+      "domain": "D7",
+      "purpose": "APP/WEB 과목별 생애1회 체험; policy버전으로 초기화 금지",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "trial_subject_key",
+          "sql": "text not null",
+          "meaning": "Owner가 확정할 과목 단위; 공통 resolver"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('available','reserved','consumed'))",
+          "meaning": "실패 해제는 available"
+        },
+        {
+          "name": "request_key",
+          "sql": "uuid",
+          "meaning": "현재 예약 요청"
+        },
+        {
+          "name": "lease_until",
+          "sql": "timestamptz",
+          "meaning": "예약 종료"
+        },
+        {
+          "name": "policy_id",
+          "sql": "uuid not null references lab_private.policy_revisions(id) on delete restrict",
+          "meaning": "체험 문항수/조건"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(user_id,trial_subject_key)"
+      ],
+      "indexes": [
+        "user_id,state",
+        "policy_id"
+      ],
+      "revision": "row lock CAS; 완료 consume once",
+      "deletion": "탈퇴/rejoin 억제 보관정책 미정; 이메일hash 영구보관 금지"
+    },
+    {
+      "name": "usage_reservations",
+      "domain": "D7",
+      "purpose": "명시적 견적동의·권한예약·작업 결산의 원자 경계",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "request_key",
+          "sql": "uuid not null",
+          "meaning": "예약 멱등키"
+        },
+        {
+          "name": "job_id",
+          "sql": "uuid unique references lab_private.jobs(id) on delete restrict",
+          "meaning": "생성 작업"
+        },
+        {
+          "name": "feature",
+          "sql": "text not null",
+          "meaning": "사용 feature"
+        },
+        {
+          "name": "funding",
+          "sql": "text not null check(funding in ('free','trial','subscription','points'))",
+          "meaning": "자동 포인트 대체 금지"
+        },
+        {
+          "name": "trial_claim_id",
+          "sql": "uuid references lab_private.trial_claims(id) on delete restrict",
+          "meaning": "trial만"
+        },
+        {
+          "name": "entitlement_id",
+          "sql": "uuid references lab_private.entitlement_grants(id) on delete restrict",
+          "meaning": "subscription만"
+        },
+        {
+          "name": "point_reserve_id",
+          "sql": "uuid references lab_private.point_ledger(id) on delete restrict",
+          "meaning": "points만"
+        },
+        {
+          "name": "policy_id",
+          "sql": "uuid not null references lab_private.policy_revisions(id) on delete restrict",
+          "meaning": "견적 정책"
+        },
+        {
+          "name": "quote_hash",
+          "sql": "text not null",
+          "meaning": "입력/금액/기간/범위/policy hash"
+        },
+        {
+          "name": "expires_at",
+          "sql": "timestamptz not null",
+          "meaning": "예약 만료"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('reserved','committed','released','expired'))",
+          "meaning": "fenced 결산"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(user_id,request_key)",
+        "check((funding='free' and num_nonnulls(trial_claim_id,entitlement_id,point_reserve_id)=0) or (funding='trial' and trial_claim_id is not null and num_nonnulls(trial_claim_id,entitlement_id,point_reserve_id)=1) or (funding='subscription' and entitlement_id is not null and num_nonnulls(trial_claim_id,entitlement_id,point_reserve_id)=1) or (funding='points' and point_reserve_id is not null and num_nonnulls(trial_claim_id,entitlement_id,point_reserve_id)=1))"
+      ],
+      "indexes": [
+        "user_id,state,created_at,id",
+        "trial_claim_id",
+        "entitlement_id",
+        "point_reserve_id",
+        "policy_id"
+      ],
+      "revision": "권한·예약·queue INSERT 한 transaction; 완료도 ledger+result 한 transaction",
+      "deletion": "FIN"
+    },
+    {
+      "name": "subscription_events",
+      "domain": "D7",
+      "purpose": "검증된 스토어 구독 사건; 기존 첨삭권 orders에 억지기록 금지",
+      "profile": "FIN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid references auth.users(id) on delete set null",
+          "meaning": "계정연결 확인된 주체"
+        },
+        {
+          "name": "provider",
+          "sql": "text not null",
+          "meaning": "apple/google 등"
+        },
+        {
+          "name": "provider_event_key",
+          "sql": "text not null",
+          "meaning": "검증된 provider event id"
+        },
+        {
+          "name": "original_transaction_key",
+          "sql": "text not null",
+          "meaning": "구독 family identity, rawreceipt/secret 아님"
+        },
+        {
+          "name": "event_type",
+          "sql": "text not null",
+          "meaning": "renewal/refund/revoke/expire/restore"
+        },
+        {
+          "name": "occurred_at",
+          "sql": "timestamptz not null",
+          "meaning": "provider 시각"
+        },
+        {
+          "name": "verified_payload",
+          "sql": "jsonb not null",
+          "meaning": "검증된 SKU/기간/상태 allowlist만"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(provider,provider_event_key)"
+      ],
+      "indexes": [
+        "provider,original_transaction_key,occurred_at",
+        "user_id"
+      ],
+      "revision": "append; 늦게 도착한 webhook도 effective time reducer로 재계산",
+      "deletion": "FIN"
+    },
+    {
+      "name": "request_receipts",
+      "domain": "COMMON",
+      "purpose": "mutation별 멱등성/삭제재시도 억제; 원문 payload 저장금지",
+      "profile": "OPS",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "actor_key",
+          "sql": "text not null",
+          "meaning": "user/dataset worker scope; 서버 파생"
+        },
+        {
+          "name": "operation",
+          "sql": "text not null",
+          "meaning": "버전있는 command 이름"
+        },
+        {
+          "name": "request_key",
+          "sql": "uuid not null",
+          "meaning": "클라이언트 UUID"
+        },
+        {
+          "name": "input_hash",
+          "sql": "text not null",
+          "meaning": "정규화 입력 hash"
+        },
+        {
+          "name": "result_ref",
+          "sql": "jsonb not null",
+          "meaning": "result id/revision만"
+        },
+        {
+          "name": "expires_at",
+          "sql": "timestamptz not null",
+          "meaning": "operation별 승인 retention"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(actor_key,operation,request_key)"
+      ],
+      "indexes": [
+        "expires_at"
+      ],
+      "revision": "append; tombstone 포함 원문 학생값/이름 금지",
+      "deletion": "TTL 정책 승인 전 운영금지; 개인삭제 시 최소 suppression 의 근거 별도"
+    },
+    {
+      "name": "outbox_events",
+      "domain": "COMMON",
+      "purpose": "DB commit 이후 파일삭제·알림·보상 전달; 중복 소비 허용",
+      "profile": "OPS",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "event_key",
+          "sql": "text not null unique",
+          "meaning": "aggregate/version/event kind"
+        },
+        {
+          "name": "kind",
+          "sql": "text not null",
+          "meaning": "publication_changed/reward_due/erase/learning_event 등"
+        },
+        {
+          "name": "aggregate_ref",
+          "sql": "jsonb not null",
+          "meaning": "불변 id/revision; 학생 원문 복사금지"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('pending','leased','delivered','dead'))",
+          "meaning": "전달상태"
+        },
+        {
+          "name": "lease_token",
+          "sql": "uuid",
+          "meaning": "fencing"
+        },
+        {
+          "name": "lease_until",
+          "sql": "timestamptz",
+          "meaning": "lease expiry"
+        },
+        {
+          "name": "attempts",
+          "sql": "integer not null default 0 check(attempts >= 0)",
+          "meaning": "재시도"
+        },
+        {
+          "name": "available_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "다음시도"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        "state,available_at,id"
+      ],
+      "revision": "CAS lease; consumer event_key unique inbox 또는 idempotent command",
+      "deletion": "OPS"
+    },
+    {
+      "name": "upload_sessions",
+      "domain": "D5",
+      "purpose": "미확정 학교/과목도 담는 private 업로드 staging; occurrence 생성과 분리",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "user_id",
+          "sql": "uuid not null references auth.users(id) on delete cascade",
+          "meaning": "앱 계정 소유자"
+        },
+        {
+          "name": "request_key",
+          "sql": "uuid not null",
+          "meaning": "begin 요청 멱등키"
+        },
+        {
+          "name": "metadata",
+          "sql": "jsonb not null",
+          "meaning": "학교/학기/원문과목/시험유형/회차; 미매핑 표시"
+        },
+        {
+          "name": "state",
+          "sql": "text not null check(state in ('receiving','quarantined','mapped','rejected','withdrawn','expired'))",
+          "meaning": "파일완료와 공식매핑 분리"
+        },
+        {
+          "name": "source_revision_id",
+          "sql": "uuid references lab_private.exam_source_revisions(id) on delete restrict",
+          "meaning": "검수후 occurrence에 결합, 전에는 NULL"
+        },
+        {
+          "name": "expires_at",
+          "sql": "timestamptz not null",
+          "meaning": "임시객체 정리 기한"
+        },
+        {
+          "name": "revision",
+          "sql": "integer not null check(revision > 0)",
+          "meaning": "1부터 증가하는 CAS revision"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(user_id,request_key)"
+      ],
+      "indexes": [
+        "user_id,created_at,id",
+        "state,expires_at",
+        "source_revision_id"
+      ],
+      "revision": "CAS; immutable source 연결은 검수 command",
+      "deletion": "미완료/철회/계정삭제 시 assets outbox 정리; 원문 자동공개0"
+    },
+    {
+      "name": "upload_items",
+      "domain": "D5",
+      "purpose": "파일순서/자료역할/원본 asset FK; JSON만으로 고아원본 생성 방지",
+      "profile": "OWN",
+      "columns": [
+        {
+          "name": "id",
+          "sql": "uuid primary key default gen_random_uuid()",
+          "meaning": "불변 식별자"
+        },
+        {
+          "name": "session_id",
+          "sql": "uuid not null references lab_private.upload_sessions(id) on delete cascade",
+          "meaning": "업로드 세션"
+        },
+        {
+          "name": "asset_id",
+          "sql": "uuid not null references lab_private.assets(id) on delete restrict",
+          "meaning": "같은 owner의 private asset"
+        },
+        {
+          "name": "role",
+          "sql": "text not null check(role in ('question','answer','explanation','personal_material','transcript'))",
+          "meaning": "파일 용도"
+        },
+        {
+          "name": "ordinal",
+          "sql": "integer not null check(ordinal >= 1)",
+          "meaning": "등록 순서"
+        },
+        {
+          "name": "page_selection",
+          "sql": "jsonb not null",
+          "meaning": "선택된 원본 page ordinal과 transform; JSON Schema 검증"
+        },
+        {
+          "name": "created_at",
+          "sql": "timestamptz not null default now()",
+          "meaning": "서버 기록 시각"
+        }
+      ],
+      "constraints": [
+        "unique(session_id,ordinal)",
+        "unique(session_id,asset_id)"
+      ],
+      "indexes": [
+        "asset_id"
+      ],
+      "revision": "세션 receiving 중 CAS 재정렬; finish 이후 immutable",
+      "deletion": "OWN"
+    }
+  ]
+}
