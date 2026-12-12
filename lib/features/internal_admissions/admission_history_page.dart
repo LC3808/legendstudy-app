@@ -58,7 +58,45 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
     widget.history,
   );
   int? year;
-  bool rural = false;
+  String? phase;
+  String? selectionType;
+  String? track;
+
+  String phaseLabel(Map<dynamic, dynamic> route) => switch (route['phase']) {
+    '수시' => '수시',
+    '정시' => '정시',
+    _ => '모집시기 미확인',
+  };
+  String typeLabel(Map<dynamic, dynamic> route) =>
+      switch (route['selection_type']) {
+        '종합' || '학생부종합' => '학생부종합',
+        '교과' || '학생부교과' => '학생부교과',
+        '논술' => '논술',
+        '실기·실적' => '실기·실적',
+        '수능' => '수능',
+        _ => '유형 미확인',
+      };
+
+  Widget filter(
+    String label,
+    String? value,
+    List<String> options,
+    ValueChanged<String?> onChanged,
+  ) => DropdownButtonFormField<String>(
+    key: ValueKey('$label-$value-${options.join("|")}'),
+    initialValue: value ?? '',
+    isExpanded: true,
+    decoration: InputDecoration(labelText: label),
+    items: [
+      const DropdownMenuItem(value: '', child: Text('전체')),
+      for (final option in options)
+        DropdownMenuItem(
+          value: option,
+          child: Text(option, maxLines: 2, overflow: TextOverflow.ellipsis),
+        ),
+    ],
+    onChanged: (v) => onChanged(v == '' ? null : v),
+  );
   String? unit;
   List<Map<String, dynamic>> get records => [
     for (final r in history['records'] as List? ?? [])
@@ -91,11 +129,29 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
             .toList()
           ..sort((a, b) => b.compareTo(a));
     final selectedYear = year ?? (years.isEmpty ? null : years.first);
-    final matching = rows.where((r) {
-      final route = r['route'] as Map;
-      return route['admission_year'] == selectedYear &&
-          (!rural || route['applicant_scope'] == 'rural');
-    }).toList();
+    final annual = rows
+        .where((r) => (r['route'] as Map)['admission_year'] == selectedYear)
+        .toList();
+    List<String> options(
+      List<Map<String, dynamic>> data,
+      String Function(Map<dynamic, dynamic>) label,
+    ) => (data.map((r) => label(r['route'] as Map)).toSet().toList()..sort());
+    final phases = options(annual, phaseLabel);
+    final byPhase = annual
+        .where((r) => phase == null || phaseLabel(r['route'] as Map) == phase)
+        .toList();
+    final types = options(byPhase, typeLabel);
+    final byType = byPhase
+        .where(
+          (r) =>
+              selectionType == null ||
+              typeLabel(r['route'] as Map) == selectionType,
+        )
+        .toList();
+    final tracks = options(byType, (r) => r['track'] as String);
+    final matching = byType
+        .where((r) => track == null || (r['route'] as Map)['track'] == track)
+        .toList();
     final units =
         matching
             .map((r) => (r['route'] as Map)['unit'] as String)
@@ -153,7 +209,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                     context,
                     '입결 안내',
                     const Text(
-                      '발표 당시의 전형·모집단위와 지표 기준입니다. 현재 성적과의 직접 비교나 합격 확률을 의미하지 않습니다. 농어촌 지원자격은 대학별 요강을 확인하세요. 충원합격 순위는 충원 인원이 아닙니다.',
+                      '발표 당시의 전형·모집단위와 지표 기준입니다. 현재 성적과의 직접 비교나 합격 확률을 의미하지 않습니다. 특별전형 지원자격은 대학별 요강을 확인하세요. 충원합격 순위는 충원 인원이 아닙니다.',
                     ),
                   ),
                 ),
@@ -164,30 +220,64 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
             if (years.isNotEmpty) ...[
               DropdownButtonFormField<int>(
                 initialValue: selectedYear,
-                decoration: const InputDecoration(labelText: '입학 연도'),
+                decoration: const InputDecoration(labelText: '입학 학년도'),
                 items: [
                   for (final y in years)
                     DropdownMenuItem(value: y, child: Text('$y학년도')),
                 ],
                 onChanged: (v) => setState(() {
                   year = v;
-                  unit = null;
+                  phase = selectionType = track = unit = null;
                 }),
               ),
               const SizedBox(height: LabSpace.field),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('농어촌'),
-                value: rural,
-                onChanged: (v) => setState(() {
-                  rural = v;
-                  unit = null;
-                }),
+              ExpansionTile(
+                key: const ValueKey('admission-route-filters'),
+                tilePadding: EdgeInsets.zero,
+                title: Text(
+                  track ?? selectionType ?? phase ?? '전체 전형',
+                  style: LabText.card,
+                ),
+                subtitle: const Text('모집시기 · 전형 유형 · 세부 전형'),
+                children: [
+                  filter(
+                    '모집시기',
+                    phase,
+                    phases,
+                    (v) => setState(() {
+                      phase = v;
+                      selectionType = track = unit = null;
+                    }),
+                  ),
+                  const SizedBox(height: LabSpace.field),
+                  filter(
+                    '전형 유형',
+                    selectionType,
+                    types,
+                    (v) => setState(() {
+                      selectionType = v;
+                      track = unit = null;
+                    }),
+                  ),
+                  const SizedBox(height: LabSpace.field),
+                  filter(
+                    '세부 전형',
+                    track,
+                    tracks,
+                    (v) => setState(() {
+                      track = v;
+                      unit = null;
+                    }),
+                  ),
+                  const SizedBox(height: LabSpace.field),
+                ],
               ),
               const SizedBox(height: LabSpace.field),
               if (units.isNotEmpty)
                 DropdownButtonFormField<String>(
-                  key: ValueKey('$selectedYear-$rural-$selectedUnit'),
+                  key: ValueKey(
+                    '$selectedYear-$phase-$selectionType-$track-$selectedUnit',
+                  ),
                   initialValue: selectedUnit,
                   isExpanded: true,
                   decoration: const InputDecoration(labelText: '모집단위'),
@@ -213,20 +303,26 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text('$selectedUnit', style: LabText.section),
+                      const SizedBox(height: 4),
                       Text(
                         (group.first['route'] as Map)['track'] as String,
                         style: LabText.card,
                       ),
-                      if (group.any(
-                        (r) =>
-                            (r['comparison_contract']
-                                as Map?)?['grade_regime'] ==
-                            'rank9',
-                      ))
-                        const Padding(
-                          padding: EdgeInsets.only(top: 8),
-                          child: Text('9등급제', style: AppTokens.caption),
-                        ),
+                      for (final regime in ['rank5', 'rank9'])
+                        if (group.any(
+                          (r) =>
+                              (r['comparison_contract']
+                                  as Map?)?['grade_regime'] ==
+                              regime,
+                        ))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              regime == 'rank5' ? '5등급제' : '9등급제',
+                              style: AppTokens.caption,
+                            ),
+                          ),
                       const SizedBox(height: LabSpace.gap),
                       LayoutBuilder(
                         builder: (context, bounds) => Wrap(
@@ -283,6 +379,9 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                             children: [
                               const Text(
                                 '공식 자료의 공개 집계값이에요. 지표마다 모집·지원·등록자 등 대상이 다르며, 비공개·해석 불가인 값은 숫자 0으로 바꾸지 않았어요. 정확한 비교 기준이 모두 확인되지 않아 현재 성적과 직접 비교하지 않아요.',
+                              ),
+                              Text(
+                                '모집시기: ${(group.first['route'] as Map)['phase']} · 전형 유형: ${(group.first['route'] as Map)['selection_type']}',
                               ),
                               const SizedBox(height: LabSpace.gap),
                               Text(

@@ -135,9 +135,9 @@ void main() {
       }
       final image = await b.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await Directory('wiki/assets/lab-result-first-20261212')
+      await Directory('wiki/assets/lab-general-admissions-20261212')
           .create(recursive: true);
-      await File('wiki/assets/lab-result-first-20261212/$name.png')
+      await File('wiki/assets/lab-general-admissions-20261212/$name.png')
           .writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
@@ -149,14 +149,48 @@ void main() {
       await mount(t);
       expect(find.text('공식 입결'), findsOneWidget);
       expect(find.textContaining('합격 가능성을 계산하지'), findsNothing);
-      await t.tap(find.byType(Switch));
+      expect(find.byType(Switch), findsNothing);
+      expect(find.text('전체 전형'), findsOneWidget);
+      await t.tap(find.text('전체 전형'));
+      await t.pumpAndSettle();
+      await t.ensureVisible(
+        find.widgetWithText(DropdownButtonFormField<String>, '세부 전형'),
+      );
+      await t.tap(
+        find.widgetWithText(DropdownButtonFormField<String>, '세부 전형'),
+      );
+      await t.pumpAndSettle();
+      await t.tap(find.text('농어촌학생전형').last);
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text('모집시기 · 전형 유형 · 세부 전형'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('모집시기 · 전형 유형 · 세부 전형'));
       await t.pumpAndSettle();
       await t.scrollUntilVisible(
-        find.text('농어촌학생전형'),
+        find.text('농어촌학생전형').last,
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('농어촌학생전형'), findsOneWidget);
+      expect(find.text('농어촌학생전형'), findsWidgets);
+      expect(find.text('학교생활우수자전형'), findsNothing);
+      await t.scrollUntilVisible(
+        find.text('모집시기 · 전형 유형 · 세부 전형'),
+        -300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      await t.tap(find.text('모집시기 · 전형 유형 · 세부 전형'));
+      await t.pumpAndSettle();
+      final detail = find.widgetWithText(
+        DropdownButtonFormField<String>,
+        '세부 전형',
+      );
+      await t.ensureVisible(detail);
+      await t.tap(detail);
+      await t.pumpAndSettle();
+      await t.tap(find.text('전체').last);
+      await t.pumpAndSettle();
+      expect(find.text('전체 전형'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );
@@ -208,8 +242,7 @@ void main() {
   for (final size in [(360.0, 1.0), (390.0, 1.0), (360.0, 2.0)]) {
     testWidgets('public outcomes layout ${size.$1} ${size.$2}', (t) async {
       await mount(t, width: size.$1, scale: size.$2);
-      await t.tap(find.byType(Switch));
-      await t.pumpAndSettle();
+      expect(find.byType(Switch), findsNothing);
       expect(t.takeException(), isNull);
       if (render) {
         await capture(t, 'results-${size.$1.toInt()}-${size.$2.toInt()}x');
