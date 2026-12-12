@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../shared/widgets/shell_widgets.dart';
 
 /// Shared "서비스 준비 중" detail for a LAB that is not live yet (내신분석 LAB,
 /// 수능·수능 LAB). The card on the LAB home is clickable and lands here so the
@@ -24,23 +25,26 @@ class LabComingSoonPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppTokens.space20),
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.space12,
-            vertical: 6,
-          ),
-          decoration: BoxDecoration(
-            color: AppTokens.primarySoft,
-            borderRadius: BorderRadius.circular(AppTokens.radiusPill),
-          ),
-          constraints: const BoxConstraints(maxWidth: 110),
-          child: const Text(
-            '서비스 준비 중',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: AppTokens.primaryInk,
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTokens.space12,
+              vertical: 6,
+            ),
+            decoration: BoxDecoration(
+              color: AppTokens.primarySoft,
+              borderRadius: BorderRadius.circular(AppTokens.radiusPill),
+            ),
+            constraints: const BoxConstraints(maxWidth: 110),
+            child: const Text(
+              '서비스 준비 중',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: AppTokens.primaryInk,
+              ),
             ),
           ),
         ),
@@ -51,21 +55,15 @@ class LabComingSoonPage extends StatelessWidget {
         const SizedBox(height: AppTokens.space12),
         Text(note, style: AppTokens.secondary),
         const SizedBox(height: AppTokens.space16),
-        Container(
-          padding: const EdgeInsets.all(AppTokens.space16),
-          decoration: BoxDecoration(
-            color: AppTokens.surface,
-            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-            border: Border.all(color: AppTokens.cardBorder),
-          ),
+        LsCard(
           child: Text(
             '첫 실행에서 설정한 학교·학년·관심 대학·희망 전공을 바탕으로 준비하고 있어요. 설정은 MY에서 언제든 바꿀 수 있어요.',
             style: AppTokens.secondary.copyWith(height: 1.6),
           ),
         ),
         const SizedBox(height: AppTokens.space24),
-        SizedBox(
-          height: 52,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 52),
           child: FilledButton(
             // Intentionally disabled — the service is not available yet.
             onPressed: null,

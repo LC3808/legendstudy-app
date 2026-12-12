@@ -1,0 +1,1242 @@
+{
+  "status": "EXPLICIT_E_RAW_SCORE_ONLY",
+  "owner_policy": "A/B/C/D in order; E allowed only with documented insufficient evidence. Raw score stored, grade unavailable; no fabricated numerical boundaries.",
+  "rows": [
+    {
+      "key_id": "7df5ae00-78ad-52e1-9203-02c94bb96e52",
+      "canonical_identity": "202411152:24375026",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202411152:24375026",
+        "ebs_exam_id": "202411152",
+        "ebs_subject_id": "24375026",
+        "year": 2024,
+        "month": 10,
+        "grade": 2,
+        "exam_type": "national_mock",
+        "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+        "subject": "수산·해운 산업 기초",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202411152&arOrd=7",
+          "file": "2143c3c5d921a989f6.json",
+          "sha256": "2a95779e40258ac6dd06fed2f9045f2f852d71590e979f39e44cbb9ec8496334"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXACT_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202411152",
+            "subject": "수산·해운 산업 기초",
+            "area_label": "수산·해운 산업 기초",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "17049,17054,17078,50620,50622,140110",
+                "ord": "4",
+                "irecord": "202411152"
+              },
+              "file": "/private/tmp/ebs-exact-grades/d67f02acd4b97e272dd6.html",
+              "sha256": "f43e2ca588422ac69a8f5be06598f856f201fa5efdf9a0fa19a4d8454522f0a8"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "23",
+              "19",
+              "16",
+              "13",
+              "10",
+              "7",
+              "-",
+              "4"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "cd5c359f-66c7-59d8-9b05-bc8524958bc2",
+      "canonical_identity": "202410153:24374964",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202410153:24374964",
+        "ebs_exam_id": "202410153",
+        "ebs_subject_id": "24374964",
+        "year": 2024,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "subject": "수산·해운 산업 기초",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202410153&arOrd=7",
+          "file": "c348024bb055f5a3a2.json",
+          "sha256": "480f57db45b62da791ce0f11aba155e075e98d77d027d9a67a65625399fa1441"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXACT_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202410153",
+            "subject": "수산·해운 산업 기초",
+            "area_label": "수산·해운 산업 기초",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202410153"
+              },
+              "file": "/private/tmp/ebs-exact-grades/f004ed3cd4361aa1ba76.html",
+              "sha256": "4deb6f2ec008e7c0ce6850a30171c65e5117acbd39d84eaf7f92e595d6b3e4b1"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "37",
+              "30",
+              "24",
+              "12",
+              "10",
+              "9",
+              "-",
+              "6"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "d22c57fe-e488-57d3-bdca-ffaf23bdc842",
+      "canonical_identity": "202409043:24271048",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202409043:24271048",
+        "ebs_exam_id": "202409043",
+        "ebs_subject_id": "24271048",
+        "year": 2024,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+        "subject": "공업 일반",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202409043&arOrd=7",
+          "file": "bc3ed5e9505c6ca3b6.json",
+          "sha256": "c4e12cf641de88c562096cb47a1011a0edfc2e67558bf5a33dab94b776360d49"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXACT_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202409043",
+            "subject": "공업 일반",
+            "area_label": "공업 일반",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202409043"
+              },
+              "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+              "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "45",
+              "40",
+              "34",
+              "25",
+              "16",
+              "11",
+              "6",
+              "-"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "f6380fc5-a54f-50cd-9891-be922ec87d3d",
+      "canonical_identity": "202409043:24271050",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202409043:24271050",
+        "ebs_exam_id": "202409043",
+        "ebs_subject_id": "24271050",
+        "year": 2024,
+        "month": 9,
+        "grade": 3,
+        "exam_type": "evaluation_mock",
+        "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+        "subject": "수산·해운 산업 기초",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202409043&arOrd=7",
+          "file": "bc3ed5e9505c6ca3b6.json",
+          "sha256": "c4e12cf641de88c562096cb47a1011a0edfc2e67558bf5a33dab94b776360d49"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXACT_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202409043",
+            "subject": "수산·해운 산업 기초",
+            "area_label": "수산·해운 산업 기초",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202409043"
+              },
+              "file": "/private/tmp/ebs-exact-grades/9d99a77fc7a11e0c0513.html",
+              "sha256": "53c2baa08df24c3f2055aeaf361ad5ed17b057d122ff781d6dba69ae3b60d0c3"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "41",
+              "30",
+              "20",
+              "18",
+              "-",
+              "12",
+              "6",
+              "3"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "1e33d52c-0eb9-5d99-b8fc-81f5cb13ad74",
+      "canonical_identity": "202511133:26111875",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202511133:26111875",
+        "ebs_exam_id": "202511133",
+        "ebs_subject_id": "26111875",
+        "year": 2025,
+        "month": 11,
+        "grade": 3,
+        "exam_type": "csat",
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "subject": "수산·해운 산업 기초",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D300&irecord=202511133&arOrd=7",
+          "file": "ca8b416befa55c1a9d.json",
+          "sha256": "044b587ed803a7d40d0c94bbf0d490f72e712b640d214a07878c9e14497f3eaf"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXACT_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202511133",
+            "subject": "수산·해운 산업 기초",
+            "area_label": "수산·해운 산업 기초",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202511133"
+              },
+              "file": "/private/tmp/ebs-exact-grades/fb62e317fa62b14d2a2c.html",
+              "sha256": "913260fed47a36e23c9dd02aa2a39fd8e1cea97d103c7b237a8b72f2199eeeaf"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "50",
+              "-",
+              "46",
+              "29",
+              "24",
+              "20",
+              "0",
+              "-"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "706fe217-b71d-5d10-9dfe-24210b2a694b",
+      "canonical_identity": "202610203:27682646",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682646",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682646",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "세계사",
+        "area": "사탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=5",
+          "file": "cca03bc28dbfe49bda.json",
+          "sha256": "2cf1230624dd22a8919f659cdd84834881dda7c1edef2f32a1e8a318b67425ea"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "세계사",
+            "area_label": "세계사",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+                "ord": "2",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/b2361c7be059e92a9eab.html",
+              "sha256": "e84b5f63efc5e77d3bbdf591d5b5222a46d10850edcf10b85078baed81ef0d0c"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "50",
+              "-",
+              "45",
+              "31",
+              "17",
+              "12",
+              "9",
+              "6"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "2a942dcb-9623-508a-9f8a-24867bfab755",
+      "canonical_identity": "202610203:27682647",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682647",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682647",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "정치와 법",
+        "area": "사탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=5",
+          "file": "cca03bc28dbfe49bda.json",
+          "sha256": "2cf1230624dd22a8919f659cdd84834881dda7c1edef2f32a1e8a318b67425ea"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "정치와 법",
+            "area_label": "정치와 법",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "141,142,146,63001,63002,63003,66001,66002,140112",
+                "ord": "2",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/b2361c7be059e92a9eab.html",
+              "sha256": "e84b5f63efc5e77d3bbdf591d5b5222a46d10850edcf10b85078baed81ef0d0c"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "50",
+              "47",
+              "44",
+              "33",
+              "19",
+              "10",
+              "-",
+              "7"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "f25d84df-669e-5785-9865-5f2fcf6f9e1b",
+      "canonical_identity": "202610203:27682651",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682651",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682651",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "물리학Ⅱ",
+        "area": "과탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=6",
+          "file": "e623cd05003e05a871.json",
+          "sha256": "9ebcc3fea7dc5e401bc011c7b82f4be59db225c8dd797eb489df648d49514c33"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "물리학Ⅱ",
+            "area_label": "물리학Ⅱ",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "154,155,156,157,158,159,140115,140116",
+                "ord": "3",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/0aff8f8c04a8fd79a3e2.html",
+              "sha256": "5ca5a4129c0666c96503459432bca419e7c8ea421b1ad8fe98c0343b88eba4fe"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "43",
+              "33",
+              "18",
+              "12",
+              "10",
+              "7",
+              "-",
+              "4"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "2bd218c3-99f8-5462-bca0-51b87e6c7d76",
+      "canonical_identity": "202610203:27682657",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682657",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682657",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "지구과학Ⅱ",
+        "area": "과탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=6",
+          "file": "e623cd05003e05a871.json",
+          "sha256": "9ebcc3fea7dc5e401bc011c7b82f4be59db225c8dd797eb489df648d49514c33"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "지구과학Ⅱ",
+            "area_label": "지구과학Ⅱ",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "154,155,156,157,158,159,140115,140116",
+                "ord": "3",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/0aff8f8c04a8fd79a3e2.html",
+              "sha256": "5ca5a4129c0666c96503459432bca419e7c8ea421b1ad8fe98c0343b88eba4fe"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "47",
+              "31",
+              "17",
+              "13",
+              "8",
+              "6",
+              "-",
+              "4"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "e89a3adc-9022-5171-a943-2f489f5cfd2f",
+      "canonical_identity": "202610203:27682658",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682658",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682658",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "농업 기초 기술",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=7",
+          "file": "e1126810c5322e8910.json",
+          "sha256": "e534cef7fb2ff47ba0de0c3a1d60b476872bc0acc11fe4695c8b2b89d89b7152"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "농업 기초 기술",
+            "area_label": "농업 기초 기술",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/03856bd390b7fe315a77.html",
+              "sha256": "98c61a943b46c57eb79f1d97d43f0c8149ca50a407bc62c5e44f0c202833669a"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "40",
+              "28",
+              "18",
+              "13",
+              "10",
+              "7",
+              "-",
+              "5"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "c409b28f-b6d6-5383-a455-a338ba6c134d",
+      "canonical_identity": "202610203:27682659",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682659",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682659",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "공업 일반",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=7",
+          "file": "e1126810c5322e8910.json",
+          "sha256": "e534cef7fb2ff47ba0de0c3a1d60b476872bc0acc11fe4695c8b2b89d89b7152"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "공업 일반",
+            "area_label": "공업 일반",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/03856bd390b7fe315a77.html",
+              "sha256": "98c61a943b46c57eb79f1d97d43f0c8149ca50a407bc62c5e44f0c202833669a"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "50",
+              "-",
+              "47",
+              "44",
+              "34",
+              "14",
+              "9",
+              "6"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "8b5c834b-55d1-5cba-bf6f-bba8c95ef16e",
+      "canonical_identity": "202610203:27682660",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202610203:27682660",
+        "ebs_exam_id": "202610203",
+        "ebs_subject_id": "27682660",
+        "year": 2026,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": null,
+        "subject": "상업 경제",
+        "area": "직탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2026&targetCd=D300&irecord=202610203&arOrd=7",
+          "file": "e1126810c5322e8910.json",
+          "sha256": "e534cef7fb2ff47ba0de0c3a1d60b476872bc0acc11fe4695c8b2b89d89b7152"
+        },
+        "registry_ids": [],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "EXAM_AND_SUBJECT_REGISTRY_PENDING"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202610203",
+            "subject": "상업 경제",
+            "area_label": "상업 경제",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "174,182,187,60005,60007,140122",
+                "ord": "4",
+                "irecord": "202610203"
+              },
+              "file": "/private/tmp/ebs-exact-grades/03856bd390b7fe315a77.html",
+              "sha256": "98c61a943b46c57eb79f1d97d43f0c8149ca50a407bc62c5e44f0c202833669a"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "50",
+              "-",
+              "45",
+              "34",
+              "20",
+              "12",
+              "8",
+              "6"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "9b3048ce-5216-5af1-8b3d-f736b11fd176",
+      "canonical_identity": "202510143:25927551",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202510143:25927551",
+        "ebs_exam_id": "202510143",
+        "ebs_subject_id": "25927551",
+        "year": 2025,
+        "month": 10,
+        "grade": 3,
+        "exam_type": "national_mock",
+        "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+        "subject": "지구과학Ⅱ",
+        "area": "과탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D300&irecord=202510143&arOrd=6",
+          "file": "9a9ac7e228b91fbaca.json",
+          "sha256": "fa128e850fe0bdb4efe3aaeb8733bfa901796888c70f4a1840c492654f3dd515"
+        },
+        "registry_ids": [
+          "774feea3-93d2-596f-990d-43a58168f497"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "INCOMPLETE_RAW_GRADE_BOUNDARIES"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202510143",
+            "subject": "지구과학Ⅱ",
+            "area_label": "지구과학Ⅱ",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "154,155,156,157,158,159,140115,140116",
+                "ord": "3",
+                "irecord": "202510143"
+              },
+              "file": "/private/tmp/ebs-exact-grades/2b8843bb001f49ffa316.html",
+              "sha256": "01f2d904fb8765d630aa5dd49e8928ba619a1b97eda61c34a2e37476172c3e4f"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "44",
+              "29",
+              "17",
+              "13",
+              "9",
+              "6",
+              "-",
+              "4"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "71c6a144-7ec4-5777-bfb4-2e117b9ab3b2",
+      "canonical_identity": "202411152:24375013",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202411152:24375013",
+        "ebs_exam_id": "202411152",
+        "ebs_subject_id": "24375013",
+        "year": 2024,
+        "month": 10,
+        "grade": 2,
+        "exam_type": "national_mock",
+        "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+        "subject": "세계지리",
+        "area": "사탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202411152&arOrd=5",
+          "file": "852ec4e241c22f97db.json",
+          "sha256": "ae6f0c01b1a0649abb7f42c52f1a3f5b9ce9222d5db518e208755f463c744410"
+        },
+        "registry_ids": [
+          "fd249f23-ac0c-5bbf-9e00-f83daf57845f"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "INCOMPLETE_RAW_GRADE_BOUNDARIES"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202411152",
+            "subject": "세계지리",
+            "area_label": "세계지리",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "17029,17037,17038,50613,50615,50616,50617,50618,140109",
+                "ord": "2",
+                "irecord": "202411152"
+              },
+              "file": "/private/tmp/ebs-exact-grades/9bdaf295e92954989087.html",
+              "sha256": "374669e191905b6e0a83db2ba55f5e0bf2d229efdd82f849727e55e273bd41b3"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "45",
+              "39",
+              "32",
+              "25",
+              "19",
+              "13",
+              "9",
+              "-"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    },
+    {
+      "key_id": "99cba3ee-5562-5ec0-b8ba-6d0aacc6dd2b",
+      "canonical_identity": "202511142:25927599",
+      "grade_status": "unavailable",
+      "evidence_tier": "E",
+      "reason": "Exact current raw table lacks one or more numeric grade boundaries; no qualified same-cohort D model. Do not interpolate or treat standard scores as raw scores.",
+      "raw_table_evidence": {
+        "identity": "202511142:25927599",
+        "ebs_exam_id": "202511142",
+        "ebs_subject_id": "25927599",
+        "year": 2025,
+        "month": 10,
+        "grade": 2,
+        "exam_type": "national_mock",
+        "exam_id": "33d5f604-9da9-5ed6-b535-42d422001aed",
+        "subject": "물리학Ⅰ",
+        "area": "과탐",
+        "source": {
+          "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D200&irecord=202511142&arOrd=6",
+          "file": "78412a7620ee331791.json",
+          "sha256": "194933ef7268dbb2e2fb3f4b7f974f8c0f48081e66f557bd9665b9dae3199723"
+        },
+        "registry_ids": [
+          "fd93adc8-a62b-50d2-833f-71d5ba7a7a82"
+        ],
+        "published_ready_key_ids": [],
+        "new_verified_candidate": false,
+        "candidate_evidence_tier": "E",
+        "operational_ready": false,
+        "operational_key_ids": [],
+        "operational_registry_ids": [],
+        "remaining_reasons": [
+          "INCOMPLETE_RAW_GRADE_BOUNDARIES"
+        ],
+        "raw_table_status": "BLOCKED",
+        "raw_tables": [
+          {
+            "ebs_exam_id": "202511142",
+            "subject": "물리학Ⅰ",
+            "area_label": "물리학Ⅰ",
+            "source": {
+              "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveGrdCutList.ajax",
+              "method": "POST",
+              "parameters": {
+                "subjectId": "17041,17042,17043,140113",
+                "ord": "3",
+                "irecord": "202511142"
+              },
+              "file": "/private/tmp/ebs-exact-grades/9c4724c728fb6b5dd80e.html",
+              "sha256": "c3db348eeea8ff11c7157b942c40b1bbd49af88a46caf0693ca9eb9b73f4c11e"
+            },
+            "source_confirmed": true,
+            "raw_values": [
+              "44",
+              "40",
+              "34",
+              "27",
+              "20",
+              "13",
+              "7",
+              "-"
+            ],
+            "raw_grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "lower_bounds": null,
+            "status": "RAW_INCOMPLETE_OR_NONNUMERIC",
+            "never_used": [
+              "last_year",
+              "standard_score",
+              "percentile"
+            ]
+          }
+        ]
+      },
+      "resolution": "Complete same-exam verified raw boundaries or independently validated compatible D model; retain raw score until available."
+    }
+  ]
+}

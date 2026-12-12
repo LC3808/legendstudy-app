@@ -18,3 +18,34 @@ String scoringResultTitle(String title, String? subject) => [
   scoringDisplayTitle(title),
   if (subject?.trim().isNotEmpty == true) subject!.trim(),
 ].join(' · ');
+
+/// Verified metadata only; do not fabricate a missing date or repeat the title.
+String scoringExamContext(
+  String title, {
+  String? examDate,
+  int? gradeLevel,
+  int? academicYear,
+}) {
+  final displayed = scoringDisplayTitle(title);
+  final date = examDate?.trim();
+  final hasGrade =
+      gradeLevel != null &&
+      RegExp(
+        r'(?:고(?:등학교)?\s*'
+        '$gradeLevel'
+        r'(?!\d)|'
+        '$gradeLevel'
+        r'\s*학년)',
+      ).hasMatch(displayed);
+  final hasYear =
+      academicYear != null &&
+      RegExp(
+        '$academicYear'
+        r'\s*학년도',
+      ).hasMatch(displayed);
+  return [
+    if (date != null && date.isNotEmpty && !displayed.contains(date)) date,
+    if (gradeLevel != null && !hasGrade) '고$gradeLevel',
+    if (academicYear != null && !hasYear) '$academicYear학년도',
+  ].join(' · ');
+}

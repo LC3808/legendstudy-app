@@ -134,6 +134,12 @@ class _MockExamPanelState extends State<MockExamPanel> {
           selectedPaper = value;
           title.text = papers[value].title;
           subject.text = papers[value].subjectLabel ?? '과목 정보 없음';
+          preset = MockSetup.presets.containsKey(papers[value].group)
+              ? papers[value].group
+              : '사용자 지정';
+          if (MockSetup.presets.containsKey(preset)) {
+            minutes.text = '${MockSetup.presets[preset]}';
+          }
         });
         refreshSetup();
       }
@@ -302,18 +308,6 @@ class _MockExamPanelState extends State<MockExamPanel> {
                 ),
             ],
           ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('공부시간에 포함'),
-            subtitle: const Text('이번 시험에만 적용해요'),
-            value: includeInStudyTotal,
-            onChanged: starting
-                ? null
-                : (value) {
-                    setState(() => includeInStudyTotal = value);
-                    refreshSetup();
-                  },
-          ),
           if (official && papersLoading)
             const LinearProgressIndicator(semanticsLabel: '시험 불러오는 중'),
           if (official && papersFailed) ...[
@@ -324,15 +318,6 @@ class _MockExamPanelState extends State<MockExamPanel> {
             ),
           ] else if (official && !papersLoading && papers.isEmpty)
             const Text('정답 데이터 없음 · 타이머만 사용할 수 있어요.'),
-          if (official)
-            Card(
-              child: ExpansionTile(
-                title: const Text('등급컷 확인'),
-                leading: const Icon(Icons.table_chart_outlined),
-                childrenPadding: const EdgeInsets.all(12),
-                children: const [GradeCutoffPicker()],
-              ),
-            ),
           if (official && papers.isNotEmpty) ...[
             const SizedBox(height: 12),
             OfficialMockSelector(
@@ -385,7 +370,7 @@ class _MockExamPanelState extends State<MockExamPanel> {
           ],
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            key: const Key('mock-duration'),
+            key: ValueKey('mock-duration-$preset'),
             initialValue: preset,
             isExpanded: true,
             isDense: true,
@@ -431,6 +416,27 @@ class _MockExamPanelState extends State<MockExamPanel> {
               onChanged: (_) => refreshSetup(),
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(labelText: '시험 시간 (1~720분)'),
+            ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('공부시간에 포함'),
+            subtitle: const Text('이번 시험에만 적용해요'),
+            value: includeInStudyTotal,
+            onChanged: starting
+                ? null
+                : (value) {
+                    setState(() => includeInStudyTotal = value);
+                    refreshSetup();
+                  },
+          ),
+          if (official)
+            Card(
+              child: ExpansionTile(
+                title: const Text('등급컷 확인'),
+                leading: const Icon(Icons.table_chart_outlined),
+                childrenPadding: const EdgeInsets.all(12),
+                children: const [GradeCutoffPicker()],
+              ),
             ),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
@@ -505,22 +511,53 @@ class _MockExamPanelState extends State<MockExamPanel> {
             d.mock!.subject!,
             style: const TextStyle(color: AppTokens.textSecondary),
           ),
-        LayoutBuilder(
-          builder: (context, box) => Semantics(
-            label: '남은 시간 ${remaining ~/ 60000}분',
-            child: ExcludeSemantics(
-              child: Text(
-                timerDigits(((remaining + 999) ~/ 1000) * 1000),
-                key: const Key('mock-clock'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize:
-                      (box.maxWidth /
-                              (4.9 * MediaQuery.textScalerOf(context).scale(1)))
-                          .clamp(24.0, 48.0),
-                  fontWeight: FontWeight.w700,
-                  color: AppTokens.textPrimary,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: Center(
+            child: Semantics(
+              label: '남은 시험 시간',
+              value: '${(remaining / 60000).ceil()}분',
+              liveRegion: false,
+              child: ExcludeSemantics(
+                child: SizedBox.square(
+                  dimension: 240,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox.expand(
+                        child: CircularProgressIndicator(
+                          value: (remaining / (d.mock!.plannedSeconds * 1000))
+                              .clamp(0.0, 1.0),
+                          strokeWidth: 7,
+                          strokeCap: StrokeCap.round,
+                          backgroundColor: AppTokens.primarySoft,
+                          semanticsLabel: '남은 시험 시간',
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text('남은 시간', style: AppTokens.secondary),
+                            const SizedBox(height: 8),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                timerDigits(((remaining + 999) ~/ 1000) * 1000),
+                                key: const Key('mock-clock'),
+                                style: const TextStyle(
+                                  fontSize: 44,
+                                  fontWeight: FontWeight.w700,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -536,7 +573,7 @@ class _MockExamPanelState extends State<MockExamPanel> {
           style: const TextStyle(color: AppTokens.textSecondary),
         ),
         if (d.answers != null)
-          OutlinedButton(
+          FilledButton(
             onPressed: () => Navigator.of(context, rootNavigator: true).push(
               MaterialPageRoute<void>(
                 builder: (_) => AnswerEntryPage(study: study),
@@ -547,30 +584,40 @@ class _MockExamPanelState extends State<MockExamPanel> {
             ),
           ),
         const SizedBox(height: 12),
-        if (!d.frozen)
-          PauseResumeButton(
-            running: d.phase == TimerPhase.running,
-            onPressed: study.busy
-                ? null
-                : d.phase == TimerPhase.running
-                ? study.pause
-                : study.canResume
-                ? study.resume
-                : null,
-          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (!d.frozen) ...[
+              Expanded(
+                child: PauseResumeButton(
+                  running: d.phase == TimerPhase.running,
+                  onPressed: study.busy
+                      ? null
+                      : d.phase == TimerPhase.running
+                      ? study.pause
+                      : study.canResume
+                      ? study.resume
+                      : null,
+                ),
+              ),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
+              child: OutlinedButton(
+                onPressed: study.busy ? null : () => confirm(),
+                child: Text(
+                  study.busy
+                      ? '기록 종료 중'
+                      : d.frozen
+                      ? '시험 종료'
+                      : '제출',
+                ),
+              ),
+            ),
+          ],
+        ),
         if (!d.frozen && !study.canResume && d.phase == TimerPhase.paused)
           const Text('구간 한도에 도달했어요. 이번 시험을 종료해 주세요.'),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: study.busy ? null : () => confirm(),
-          child: Text(
-            study.busy
-                ? '기록 종료 중'
-                : d.frozen
-                ? '시험 종료'
-                : '제출',
-          ),
-        ),
         TextButton(
           onPressed: study.busy ? null : () => confirm(discard: true),
           child: const Text('기록 취소'),

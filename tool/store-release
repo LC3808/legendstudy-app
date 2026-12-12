@@ -12,6 +12,8 @@ REQUIRED = {
     'ACCOUNT_DELETION_ENABLED': True,
     'ESSAY_LIVE_WRITES_ENABLED': True,
     'ESSAY_EVALUATION_REQUESTS_ENABLED': True,
+    'MOCK_DECIMAL_SCORING': True,
+    'BADGES_RELEASE_ENABLED': True,
 }
 
 
@@ -44,7 +46,7 @@ def main():
         parser.error('Existing public Supabase publishable key is required; secrets are forbidden.')
     config.update(REQUIRED)  # Preserve every other existing production define.
     if args.check:
-        print('PRODUCTION_CONFIG_PASS: existing defines preserved; all three release flags true.')
+        print('PRODUCTION_CONFIG_PASS: existing defines preserved; required release flags true; MOCK_DECIMAL_SCORING=true; BADGES_RELEASE_ENABLED=true.')
         return 0
     if args.platform == 'android' and not (ROOT / 'android/key.properties').is_file():
         parser.error('Android upload signing required: configure ignored android/key.properties first.')

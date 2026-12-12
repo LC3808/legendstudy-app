@@ -1,5 +1,7 @@
 import '../../home/customization/home_editor.dart';
 import 'learning_info_row.dart';
+import '../../meal_community/meal_repository.dart';
+import '../../meal_community/meal_notification_settings.dart';
 import '../../study/study_providers.dart';
 
 import 'package:flutter/material.dart';
@@ -30,6 +32,7 @@ class SettingsPage extends ConsumerWidget {
       child: ShellPage(
         children: [
           SettingsGroup(
+            framed: false,
             title: '계정',
             children: [
               if (auth.isLoading)
@@ -50,22 +53,51 @@ class SettingsPage extends ConsumerWidget {
           ),
           if (isAuthenticated)
             SettingsGroup(
+              framed: false,
               title: '프로필',
               children: [
                 LsListRow(
                   title: '닉네임·사진 수정',
+                  icon: Icons.person_outline,
                   onTap: () => context.push('/my/edit'),
                 ),
               ],
             ),
-          const SettingsGroup(title: '기본 정보', children: [LearningInfoRow()]),
+          if (isAuthenticated && mealCommunityEnabled)
+            SettingsGroup(
+              framed: false,
+              title: '알림',
+              children: [
+                LsListRow(
+                  title: '급식 자랑 알림',
+                  icon: Icons.notifications_outlined,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MealNotificationSettingsPage(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          const SettingsGroup(
+            framed: false,
+            title: '기본 정보',
+            children: [LearningInfoRow()],
+          ),
           SettingsGroup(
+            framed: false,
             title: '홈',
             children: [
-              LsListRow(title: '홈 화면 설정', onTap: () => openHomeEditor(context)),
+              LsListRow(
+                title: '홈 화면 설정',
+                icon: Icons.dashboard_customize_outlined,
+                onTap: () => openHomeEditor(context),
+              ),
             ],
           ),
           SettingsGroup(
+            framed: false,
             title: '학습 설정',
             children: [
               Consumer(
@@ -95,15 +127,18 @@ class SettingsPage extends ConsumerWidget {
             ],
           ),
           SettingsGroup(
+            framed: false,
             title: '서비스 정보',
             children: [
               LsListRow(
                 title: '문의·건의사항',
+                icon: Icons.chat_bubble_outline,
                 onTap: () => context.push('/my/feedback'),
               ),
             ],
           ),
           SettingsGroup(
+            framed: false,
             title: '약관 및 개인정보',
             children: [
               for (final policy in [
@@ -122,6 +157,7 @@ class SettingsPage extends ConsumerWidget {
                       ),
               LsListRow(
                 title: '앱 정보',
+                icon: Icons.info_outline,
                 onTap: () => showAboutDialog(
                   context: context,
                   applicationName: '레전드스터디+',

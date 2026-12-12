@@ -1,0 +1,1001 @@
+{
+  "results": [
+    {
+      "summary": {
+        "year": 2024,
+        "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+        "exam_date": null,
+        "max_score": 50,
+        "raw_score": 23,
+        "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+        "exam_title": "2024년 10월 고2 모의고사 기출 - 문제, 답, 해설, 등급컷, 영어듣기 - 국어/영어/수학/한국사/사탐/과탐",
+        "grade_best": 6,
+        "grade_kind": "estimated",
+        "subject_id": "71d132fb-238f-5296-af51-869f69e57f4d",
+        "captured_at": "2026-12-06T22:14:37.833346+09:00",
+        "grade_basis": {
+          "scope": {
+            "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+            "exam_date": null,
+            "max_score": 50,
+            "curriculum": null,
+            "subject_id": "71d132fb-238f-5296-af51-869f69e57f4d",
+            "grade_level": 2,
+            "paper_variant": "공통",
+            "execution_year": 2024,
+            "exam_subject_id": "b017e886-1c31-5441-a5d2-954bbaff8938"
+          },
+          "method": "external_estimate",
+          "source": {
+            "url": "https://blog.kakaocdn.net/dna/cBjZIJ/btsKxIuCayl/AAAAAAAAAAAAAAAAAAAAADkwlmRMZK09h6vRUdqYzo5RIPPJ3NNHMf4hHFxUKeic/img.png",
+            "file": "1647_3.png",
+            "name": "LegendStudy 동일 시험 원점수 참고",
+            "sha256": "107e461fc18f7a4e1e4148c6dcc291baf8ab61e0174c0962a23d1c1de8567cc0",
+            "post_url": "https://legendstudy.com/1647",
+            "score_kind": "raw_estimate",
+            "reviewed_on": "2026-12-06",
+            "collection_path": "existing post → exact subject image → visually reviewed raw column",
+            "ignored_columns": [
+              "표준점수",
+              "작년컷",
+              "백분위"
+            ],
+            "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE"
+          },
+          "confidence": null,
+          "grade_count": 9,
+          "verified_at": "2026-12-06T09:00:00+09:00",
+          "lower_bounds": [
+            47,
+            42,
+            37,
+            31,
+            24,
+            13,
+            10,
+            8
+          ],
+          "upper_bounds": [
+            47,
+            42,
+            37,
+            31,
+            24,
+            13,
+            10,
+            8
+          ],
+          "evidence_tier": "C",
+          "model_version": null,
+          "cutoff_version": 1,
+          "method_version": "legendstudy-exact-reviewed-raw-v1",
+          "assessment_method": "relative"
+        },
+        "grade_count": 9,
+        "grade_level": 2,
+        "grade_worst": 6,
+        "actual_grade": null,
+        "input_method": "automatic",
+        "submitted_at": "2026-12-06T22:14:37.833346+09:00",
+        "academic_year": null,
+        "paper_variant": "공통",
+        "subject_label": "생활과윤리",
+        "attempt_number": 5,
+        "cutoff_revision": "3e2771f6-8c5a-5f82-8e5f-2708ed505a2b",
+        "exam_subject_id": "b017e886-1c31-5441-a5d2-954bbaff8938",
+        "metadata_origin": "submission",
+        "grade_calculated_at": "2026-12-06T22:14:37.833346+09:00",
+        "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+        "grade_derivation_version": 1
+      },
+      "detail": {
+        "id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+        "grade": null,
+        "answers": [
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "c99709f4-2964-57ca-9025-7986bba56a5f",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 1,
+            "submitted_answer": 5,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "ade955f7-242d-5a5c-9a91-130f29e84203",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 2,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "a8372285-10cb-5bfe-b14c-952bbae2a88c",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 3,
+            "submitted_answer": 5,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "8e1393a3-6cf2-5ef9-b870-44b3db1f2a03",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 4,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "3f7008b4-bb22-5f55-a2cf-15251e443c16",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 5,
+            "submitted_answer": 5,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "5b125a0d-7b3f-55e2-951f-3bc00604ee65",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 6,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "42328306-2446-5831-b884-ba3271a4eff2",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 7,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "f158a3c3-9b84-5298-bd79-c2bb8fdf430b",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 8,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "344eca8f-e1a9-5f2f-ae3a-b8bae72b668a",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 9,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "f1fec3ac-0a1d-5aee-8a08-ca69d61ae499",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 10,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "5c309869-a8a5-5a30-ac7b-3ddb8a88e2c3",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 11,
+            "submitted_answer": 1,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 1,
+            "accepted_answers_snapshot": [
+              1
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "2e11c9f6-59ba-5a20-a05e-beb4ee5912d0",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 12,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "885f1566-6c88-5c4b-a14d-2cde4b10e86e",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 13,
+            "submitted_answer": 2,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "d7379b3d-b0c5-5315-9157-3033fc1cce49",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 14,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "75827dd1-2f93-5345-89a0-a07b8f1a4d1c",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 15,
+            "submitted_answer": 1,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 1,
+            "accepted_answers_snapshot": [
+              1
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "ff79e85b-85eb-5b07-8b4f-1b2f57793060",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 16,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "e929129e-97aa-59d9-b450-26da1897182a",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 17,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "83091838-cf22-5fbf-8826-9b43d2de500a",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 18,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "0e425dc7-9c03-58bd-b980-338a806c1823",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 19,
+            "submitted_answer": 1,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 1,
+            "accepted_answers_snapshot": [
+              1
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "a66fea30-c2a5-5983-8b33-aaa54e3fb61e",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "18ae3d2e-3f0c-56fb-9d2d-0600a532d442",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 20,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          }
+        ],
+        "user_id": "18881c99-b918-55ed-b1ae-4277a3227bda",
+        "max_score": 50,
+        "raw_score": 23,
+        "created_at": "2026-12-06T22:14:37.833346+09:00",
+        "key_source": {
+          "status": "published",
+          "version": 1,
+          "source_url": "https://blog.kakaocdn.net/dna/T2UIS/btsKaxZ6JNP/AAAAAAAAAAAAAAAAAAAAAFwid6V7Wp1gvyIUKf4MM_oQDpNQz6C3AUECOmqL1amf/2024%EB%85%84%2010%EC%9B%94%20%EC%82%AC%ED%83%90_%EC%83%9D%ED%99%9C%EA%B3%BC%EC%9C%A4%EB%A6%AC%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+          "source_name": "공식 시행기관 정답·해설 · APP90 검수",
+          "verified_at": "2026-12-06T22:14:18.843+09:00"
+        },
+        "grade_status": "unavailable",
+        "submitted_at": "2026-12-06T22:14:37.833346+09:00",
+        "correct_count": 10,
+        "cutoff_source": null,
+        "paper_variant": "공통",
+        "question_count": 20,
+        "exam_subject_id": "b017e886-1c31-5441-a5d2-954bbaff8938",
+        "scoring_version": "mixed-v2",
+        "study_session_id": null,
+        "unanswered_count": 10,
+        "answer_key_version_id": "1946b300-1d25-584f-bbf2-2756b4773542",
+        "grade_cutoff_version_id": null
+      }
+    },
+    {
+      "summary": {
+        "year": 2024,
+        "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+        "exam_date": null,
+        "max_score": 50,
+        "raw_score": 26,
+        "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+        "exam_title": "2024년 10월 고2 모의고사 기출 - 문제, 답, 해설, 등급컷, 영어듣기 - 국어/영어/수학/한국사/사탐/과탐",
+        "grade_best": 3,
+        "grade_kind": "estimated",
+        "subject_id": "5597fd61-904e-5fd0-8426-a901f31e8009",
+        "captured_at": "2026-12-06T22:14:37.987003+09:00",
+        "grade_basis": {
+          "scope": {
+            "exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+            "exam_date": null,
+            "max_score": 50,
+            "curriculum": null,
+            "subject_id": "5597fd61-904e-5fd0-8426-a901f31e8009",
+            "grade_level": 2,
+            "paper_variant": "공통",
+            "execution_year": 2024,
+            "exam_subject_id": "933dca99-a62b-548f-af90-196e8f2f348c"
+          },
+          "method": "external_estimate",
+          "source": {
+            "url": "https://blog.kakaocdn.net/dna/s2l62/btsKymLKsJ2/AAAAAAAAAAAAAAAAAAAAAFqD4eGzmEsfbUYajITqfhqkAyiqn9xI4MZDmdqxU8cy/img.png",
+            "file": "1647_4.png",
+            "name": "LegendStudy 동일 시험 원점수 참고",
+            "sha256": "577897800b17eaff3b388df516b420fbcb50cbb4525c55f571c3ba8c2b3ae832",
+            "post_url": "https://legendstudy.com/1647",
+            "score_kind": "raw_estimate",
+            "reviewed_on": "2026-12-06",
+            "collection_path": "existing post → exact subject image → visually reviewed raw column",
+            "ignored_columns": [
+              "표준점수",
+              "작년컷",
+              "백분위"
+            ],
+            "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE"
+          },
+          "confidence": null,
+          "grade_count": 9,
+          "verified_at": "2026-12-06T09:00:00+09:00",
+          "lower_bounds": [
+            39,
+            33,
+            26,
+            20,
+            15,
+            11,
+            9,
+            7
+          ],
+          "upper_bounds": [
+            39,
+            33,
+            26,
+            20,
+            15,
+            11,
+            9,
+            7
+          ],
+          "evidence_tier": "C",
+          "model_version": null,
+          "cutoff_version": 1,
+          "method_version": "legendstudy-exact-reviewed-raw-v1",
+          "assessment_method": "relative"
+        },
+        "grade_count": 9,
+        "grade_level": 2,
+        "grade_worst": 3,
+        "actual_grade": null,
+        "input_method": "automatic",
+        "submitted_at": "2026-12-06T22:14:37.987003+09:00",
+        "academic_year": null,
+        "paper_variant": "공통",
+        "subject_label": "윤리와사상",
+        "attempt_number": 5,
+        "cutoff_revision": "8a32a9c4-c90a-5e9f-b3f2-0ed6ac50fbeb",
+        "exam_subject_id": "933dca99-a62b-548f-af90-196e8f2f348c",
+        "metadata_origin": "submission",
+        "grade_calculated_at": "2026-12-06T22:14:37.987003+09:00",
+        "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+        "grade_derivation_version": 1
+      },
+      "detail": {
+        "id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+        "grade": null,
+        "answers": [
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "8529c899-d22a-5037-8887-ccfcc168ba6f",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 1,
+            "submitted_answer": 3,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "d994fa68-5771-5718-b55a-6fdd1a174997",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 2,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "480e73c1-0c62-5dcd-b377-be5c873f5824",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 3,
+            "submitted_answer": 5,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "055c5814-6f31-588b-90df-13f02baf1215",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 4,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "e59bc15e-bae9-57c9-8577-9b21cc37e861",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 5,
+            "submitted_answer": 1,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 1,
+            "accepted_answers_snapshot": [
+              1
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "ecda8275-3da7-5b08-b3f9-2f3767f5c61d",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 6,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "8c5f3529-45c2-5cbd-ac79-25ecb2ea3f10",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 7,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "8984dd46-c30f-5524-86e1-6af6a2cfc103",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 8,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 3,
+            "accepted_answers_snapshot": [
+              3
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "cc681e3c-f6df-5f55-93aa-0b89208e4354",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 9,
+            "submitted_answer": 2,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "9f5c0cb7-8e6a-59ca-a2e0-86d08a2e55b8",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 10,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "6ddc818d-80db-56aa-933a-7a48208faa18",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 11,
+            "submitted_answer": 1,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 1,
+            "accepted_answers_snapshot": [
+              1
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "f839e9a4-93e0-53af-9808-f2a3662c09bd",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 12,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "70f88c7f-2fb3-574c-a372-86d04d7dae44",
+            "awarded_points": 2,
+            "points_snapshot": 2,
+            "question_number": 13,
+            "submitted_answer": 2,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "b7e6c697-59e9-55e5-9605-74b86416a2e5",
+            "awarded_points": 0,
+            "points_snapshot": 3,
+            "question_number": 14,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 2,
+            "accepted_answers_snapshot": [
+              2
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "a7a58f0c-7760-5d22-90e2-1c06fcc9758c",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 15,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "3b1edaf4-041b-5afd-b195-59b421c6ac7c",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 16,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 1,
+            "accepted_answers_snapshot": [
+              1
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "2010bea2-a509-5047-8cec-ce5ccbeefa94",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 17,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "7955462c-a5cd-5a28-8a4b-7849ff4d0c71",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 18,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": true,
+            "answer_type": "multiple_choice",
+            "question_id": "2a467c3d-8d26-54c1-afc9-99f44c619ca6",
+            "awarded_points": 3,
+            "points_snapshot": 3,
+            "question_number": 19,
+            "submitted_answer": 4,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 4,
+            "accepted_answers_snapshot": [
+              4
+            ]
+          },
+          {
+            "unit": null,
+            "domain": null,
+            "item_type": null,
+            "attempt_id": "0b61d7dd-cbf0-5f33-91ab-9e083f1398da",
+            "is_correct": false,
+            "answer_type": "multiple_choice",
+            "question_id": "a756aee1-5a6f-54e3-ba1a-7ebf45241d44",
+            "awarded_points": 0,
+            "points_snapshot": 2,
+            "question_number": 20,
+            "submitted_answer": null,
+            "all_credit_snapshot": false,
+            "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+            "correct_answer_snapshot": 5,
+            "accepted_answers_snapshot": [
+              5
+            ]
+          }
+        ],
+        "user_id": "18881c99-b918-55ed-b1ae-4277a3227bda",
+        "max_score": 50,
+        "raw_score": 26,
+        "created_at": "2026-12-06T22:14:37.987003+09:00",
+        "key_source": {
+          "status": "published",
+          "version": 1,
+          "source_url": "https://blog.kakaocdn.net/dna/c29lSR/btsKbgi2dF1/AAAAAAAAAAAAAAAAAAAAAN5mT7PXPRsJHzy3y6eQl2Vr7QMvlyTVFy5_kVqE5HHk/2024%EB%85%84%2010%EC%9B%94%20%EC%82%AC%ED%83%90_%EC%9C%A4%EB%A6%AC%EC%99%80%EC%82%AC%EC%83%81%20%EC%A0%95%EB%8B%B5,%ED%95%B4%EC%84%A4.pdf",
+          "source_name": "공식 시행기관 정답·해설 · APP90 검수",
+          "verified_at": "2026-12-06T22:14:18.843+09:00"
+        },
+        "grade_status": "unavailable",
+        "submitted_at": "2026-12-06T22:14:37.987003+09:00",
+        "correct_count": 10,
+        "cutoff_source": null,
+        "paper_variant": "공통",
+        "question_count": 20,
+        "exam_subject_id": "933dca99-a62b-548f-af90-196e8f2f348c",
+        "scoring_version": "mixed-v2",
+        "study_session_id": null,
+        "unanswered_count": 10,
+        "answer_key_version_id": "93f2a595-7a00-5acd-8d42-21bdfd77c8e1",
+        "grade_cutoff_version_id": null
+      }
+    }
+  ],
+  "environment": "isolated synthetic accounts, exact reviewed candidate keys"
+}

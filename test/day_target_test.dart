@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -113,9 +114,9 @@ void main() {
         expect(find.text('오늘의 공부'), findsNothing);
         if (state == 'none') {
           final sectionLabels = [
-            'D-DAY',
+            'D-Day · 학교 일정',
             '나의 공부 시간',
-            '우리 학교 · 오늘 급식',
+            '우리 학교 오늘 급식',
             '자료 검색',
             '최근 본 자료',
             '최근 업데이트',
@@ -129,7 +130,7 @@ void main() {
             lessThan(tester.getTopLeft(find.text('최근 업데이트')).dy),
           );
         }
-        expect(find.text('D-DAY'), findsOneWidget);
+        expect(find.text('D-Day · 학교 일정'), findsOneWidget);
         expect(find.textContaining('NEIS'), findsNothing);
         final study = find.widgetWithText(TextButton, '학습으로 이동');
         expect(tester.getSize(study).height, greaterThanOrEqualTo(48));
@@ -144,6 +145,7 @@ void main() {
           'Home $state ${scale}x study bottom: ${tester.getBottomLeft(find.text("오늘 공부 기록이 아직 없어요.")).dy}',
         );
         // Multi D-Day UX: 설정 opens the manage sheet; add an event via the form.
+        await tester.ensureVisible(find.widgetWithText(TextButton, '설정'));
         await tester.tap(find.widgetWithText(TextButton, '설정'));
         await tester.pumpAndSettle();
         expect(find.text('D-Day 관리'), findsOneWidget);

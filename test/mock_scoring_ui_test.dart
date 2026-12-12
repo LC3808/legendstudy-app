@@ -59,26 +59,21 @@ void main() {
         await t.tap(choice);
         await t.pumpAndSettle();
         expect(c.draft!.answers!.answered, 1);
-        final selectedStyle = t.widget<TextButton>(choice).style!;
-        expect(
-          selectedStyle.backgroundColor!.resolve({}),
-          const Color(0xFF161616),
-        );
-        expect(selectedStyle.foregroundColor!.resolve({}), Colors.white);
+        BoxDecoration mark() =>
+            t
+                    .widget<Container>(
+                      find.byKey(const ValueKey('answer-mark-1-1')),
+                    )
+                    .decoration!
+                as BoxDecoration;
+        expect(mark().color, AppTokens.primary);
+        expect(mark().shape, BoxShape.circle);
         await t.tap(find.text('일시정지'));
         await t.pumpAndSettle();
         await t.tap(choice);
         await t.pumpAndSettle();
         expect(c.draft!.answers!.answered, 1);
-        final pausedStyle = t.widget<TextButton>(choice).style!;
-        expect(
-          pausedStyle.foregroundColor!.resolve({WidgetState.disabled}),
-          Colors.white,
-        );
-        expect(
-          pausedStyle.backgroundColor!.resolve({WidgetState.disabled}),
-          const Color(0xFF161616),
-        );
+        expect(mark().color, AppTokens.primary);
         await t.tap(find.text('계속하기'));
         await t.pumpAndSettle();
         clock.advance(61000);

@@ -95,7 +95,9 @@ class SectionHeader extends StatelessWidget {
   );
 }
 
-enum LsSurfaceLevel { major, nested }
+/// major: actionable/important panel; nested: outlined subgroup;
+/// flat: ordinary information grouped by spacing rather than another frame.
+enum LsSurfaceLevel { major, nested, flat, group }
 
 class LsCard extends StatelessWidget {
   const LsCard({
@@ -115,16 +117,28 @@ class LsCard extends StatelessWidget {
         context.findAncestorWidgetOfExactType<LsCard>() == null;
     return Container(
       decoration: BoxDecoration(
-        color: AppTokens.surface,
-        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-        border: Border.all(
-          color: major ? AppTokens.majorSurfaceBorder : AppTokens.cardBorder,
+        color: level == LsSurfaceLevel.flat
+            ? Colors.transparent
+            : AppTokens.surface,
+        borderRadius: BorderRadius.circular(
+          level == LsSurfaceLevel.flat ? 0 : AppTokens.radiusMd,
         ),
+        border: level == LsSurfaceLevel.flat
+            ? null
+            : Border.all(
+                color: major
+                    ? AppTokens.majorSurfaceBorder
+                    : level == LsSurfaceLevel.group
+                    ? AppTokens.groupBorder
+                    : AppTokens.cardBorder,
+              ),
         boxShadow: major ? AppTokens.majorSurfaceShadow : null,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+        borderRadius: BorderRadius.circular(
+          level == LsSurfaceLevel.flat ? 0 : AppTokens.radiusMd,
+        ),
         child: Padding(padding: padding, child: child),
       ),
     );
@@ -155,9 +169,15 @@ class LsListRow extends StatelessWidget {
 }
 
 class SettingsGroup extends StatelessWidget {
-  const SettingsGroup({required this.title, required this.children, super.key});
+  const SettingsGroup({
+    required this.title,
+    required this.children,
+    this.framed = true,
+    super.key,
+  });
   final String title;
   final List<Widget> children;
+  final bool framed;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppTokens.space20),
@@ -171,12 +191,24 @@ class SettingsGroup extends StatelessWidget {
             child: Text(title, style: AppTokens.caption),
           ),
         ),
-        LsCard(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.space16,
-            vertical: AppTokens.space8,
-          ),
-          child: Column(
+        if (framed)
+          LsCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTokens.space16,
+              vertical: AppTokens.space8,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < children.length; i++) ...[
+                  if (i > 0) const Divider(),
+                  children[i],
+                ],
+              ],
+            ),
+          )
+        else
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = 0; i < children.length; i++) ...[
@@ -185,7 +217,6 @@ class SettingsGroup extends StatelessWidget {
               ],
             ],
           ),
-        ),
       ],
     ),
   );

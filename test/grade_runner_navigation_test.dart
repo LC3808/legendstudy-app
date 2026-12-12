@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legendstudy_app/app/router.dart';
+import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
+import 'package:legendstudy_app/features/personal/personal_providers.dart';
+import 'package:legendstudy_app/features/personal/domain/personal_models.dart';
 import 'package:legendstudy_app/features/study/application/study_controller.dart';
 import 'package:legendstudy_app/features/study/domain/study_models.dart';
 import 'package:legendstudy_app/features/study/study_providers.dart';
@@ -37,6 +40,13 @@ void main() {
       c!.selectMock(true);
       container = ProviderContainer(
         overrides: [
+          authStateProvider.overrideWith(
+            (ref) => Stream.value(const AuthStatus('A')),
+          ),
+          currentProfileProvider.overrideWith(
+            (_) async =>
+                UserProfile(id: 'A', onboardingCompletedAt: DateTime(2026)),
+          ),
           studyControllerProvider.overrideWith((ref) {
             ref.keepAlive();
             return c!;
@@ -97,9 +107,12 @@ void main() {
     expect(find.text('2 / 6점'), findsOneWidget);
     await t.pageBack();
     await t.pumpAndSettle();
-    await tap(
+    // Home loads independent authenticated cards; this test verifies navigation,
+    // not their network completion.
+    await t.tap(
       find.descendant(of: find.byType(NavigationBar), matching: find.text('홈')),
     );
+    await t.pump(const Duration(milliseconds: 400));
     expect(
       container!.read(routerProvider).routeInformationProvider.value.uri.path,
       '/home',
