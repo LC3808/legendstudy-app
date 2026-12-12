@@ -6401,3 +6401,7 @@ Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재�
 - 셀티 초기 검색 후 Owner 결정으로 조사/복구만 HOLD; 개발 선행조건 해제, AWS 실행0. 기존 오답 Claude 후속은 독립 유지.
 - Wiki만 변경, 제품/DB쓰기/배포/결제/AI실행0. 신규 서비스 E2E/실원가 NOT_TESTED. 다음 Owner 범위 검토→공식자료·격리 Pilot.
 - 공식 게시: `8ad9b30e` 문서9파일 origin/main push 후 공식 main checker `--official` 전체 PASS(11,983 bytes/4,380 links). 제품 코드 병합0.
+
+## 2026-12-12 — 오답 A/B/C 진행
+
+Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→누적160, 기존685매핑유지. 운영read-only38응시/461발생/339고유, Worker격리53PASS. 외부E2E실행안·프리미엄Native/계보/entitlement계약초안, 운영미변경. [근거e0190f99·트랙별한계](task03-mixed-scoring-20261111.md#2026-12-12--리뷰-종료와-track-a-b-c-전환).

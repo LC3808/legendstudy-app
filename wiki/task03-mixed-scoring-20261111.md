@@ -862,3 +862,91 @@ Claude가 독립 Reviewer로 Codex 구현을 재신뢰 없이 검증했다. 격�
 정확한 제품·테스트·근거 재검토 범위 **`d4a63d3d..0d50ecb8`**. `git diff d4a63d3d 0d50ecb8 -- lib/features/wrong_notes/ test/wrong_notes_phase2_test.dart supabase/candidates/wrong_note_phase2/ tool/test_wrong_note_phase2_sql.py tool/wrong_note_content/ data/wrong_note_content/20261212-review-followup/`로 확인한다. 이번 작업은 Wiki만 변경하므로 최신 구현 소스는 `0d50ecb8` 유지. 승인 SQL 해시 전부 일치 확인, 재빌드/전체 회귀 반복 없음. 기존 Flutter2876/9SKIP·Analyze·Python46·SQL98·실제 의존 그래프28PASS 유지.
 
 WN-1/4/5/6 수정·검증 완료. WN-2 핵심20테이블/38함수 격리검증 PASS이나 Hosted Auth/Worker HTTP·외부 배지 큐 전체 연동 **NOT_TESTED**. WN-3/7 전체 콘텐츠 정확도 및 미검수 유형 확대 **BLOCKED**(기술검수 부족); 검증된 유형의 격리 증분 검수는 허용 범위 유지. 권리/공개/구독 승인과 별개다. 운영 전체 호환성 완료 또는 전체 WN 해결 완료로 보고하지 않는다. 운영 DB 적용·소급·콘텐츠 공개·결제·APP90/기존 운영 변경0.
+
+## 2026-12-12 — Claude 2차 독립 코드 리뷰 (변경분 d4a63d3d..0d50ecb8)
+
+1차 리뷰(`7d462268`) 후속. **변경분만** 독립 검토. 기준: 수정 HEAD `0d50ecb8`, 1차 기준 `d4a63d3d`, 공식 main `22f2d9a9`. 단일 수정 commit `0d50ecb8`. 제품 코드·운영 DB 변경0.
+
+**독립 재실행(Claude 직접).**
+- `data/wrong_note_content/20261212-review-followup/verify_actual_schema.py` 재실행 — 라이브 캡처 **20테이블/38함수 그래프** 복원 후 실제 `submit_mock_attempt`(decimal 1.5/2.5), preflight 게이트, candidate/verify/dry_run, fingerprint 불변, 소유자 격리, stop/resume, candidate 재실행 안전 거절, 성적 삭제 후 보존, 회원 탈퇴 lifecycle(DELETION_PENDING→AUTH_REQUIRED, ERASING→archive 재생성 0, auth cascade→0): **28/28 PASS**.
+- `tool/test_wrong_note_phase2_sql.py` 재실행 **98/98 PASS**(1차 76→98): preflight 음성 경로(테이블 부재·컬럼 개명/타입·RLS off·불안전 ACL→정확한 `WRONG_NOTE_PREREQUISITE` 예외) + WN-4 중복 정규화 포함.
+- Flutter(fvm 3.47.7): `analyze` 이슈0, 타깃 테스트 **47/47 PASS**(1차 41→47, parsePoints·상세 busy·계정전환 추가).
+- `refine.py`/`test_review.py`는 pymupdf+원본 PDF 부재로 실행 **NOT_TESTED**(로직만 검토).
+
+**WN 판정.**
+- **WN-1 FIXED/VERIFIED** — preflight에 snapshots 테이블·컬럼명/타입/NOT NULL·PK·attempt/user CASCADE·owner/lifecycle SELECT RLS·client ACL·boolean SECURITY DEFINER 하드 fail-fast 게이트. 음성 경로 독립 재현. 운영 라이브(12/12 12:20 KST) 실제 배포 migration `20261206104542`·snapshots 8행 확인 → 파일 상태≠DB 적용 구분 해소.
+- **WN-2 PARTIAL(개선)** — 실제 캡처 20/38 그래프 + 실제 채점 체인 28검증 PASS. 잔여 NOT_TESTED: 호스티드 Auth/JWT·Worker HTTP E2E, study-event 배지 큐 연동, 전체 플랫폼 clone. 운영 활성화 전 수행 권장(코드 결함 아님).
+- **WN-3 FIXED/VERIFIED(분류)** — 구290: answer MATCH186/**MISMATCH0**/NOT_EXTRACTED104, points MATCH149/MISMATCH1/NOT_EXTRACTED140. `refine.py`가 `NOT_EXTRACTED`≠`MISMATCH` 분리, 다중 `[점]` 마커→`NOT_VERIFIED`. 기존 points MISMATCH 1건=통합사회 고2 22번 embedded `[1점]` 오탐(원본 `[2점]`=DB 일치) 확인·해소. **실제 내용 불일치≈0**, 공백은 미추출. 전체 정확도는 `whole_pilot_accuracy NOT_VERIFIED`·`publication_allowed:false` 유지. 시각 정확도는 원본 부재로 **NOT_TESTED** 유지.
+- **WN-4 FIXED/VERIFIED** — `blocked_attempts` DISTINCT+정렬. replay·재삭제·동시·신규응시·탈퇴 포함 98 PASS.
+- **WN-5 FIXED/VERIFIED** — `parsePoints` null/음수/비유한→`배점 확인 필요`; "null"문자·가짜0 없음, 0·소수 보존.
+- **WN-6 FIXED/VERIFIED** — 상세 저장중 진행 표시·버튼 비활성·중복 방지·실패 재시도·계정전환 중 타계정 화면 미닫힘 가드.
+- **WN-7 PARTIAL** — embedded 배점 오탐을 일반 규칙/테스트로 처리(시험 ID 예외 0). 검증 유형 구축 가능, 비정형 전체 레이아웃·국어/영어 공통 지문 전수 검수 미완→미검수 대량 확대 BLOCKED.
+
+**§9 문항 계보 — NOT_VERIFIED(설계상, 기록됨).** `validation.json`: 서로 다른 key(answer_key_version) 동일 번호는 **별도 오답/복습 상태 유지, 물리 동일성 미추론**; `physical_unique_questions NOT_VERIFIED`. CAS 이벤트 동시성(검증됨)과 문항 계보는 별개 축. 답지 revision 변경·문제 본문 revision 간 동일 물리 문항 연결은 미확정이나 현재 결함 아님. 향후 프리미엄 문제·해설 연결 시 "revision 교차 동일 문항" 매핑 + 서버측 entitlement 검증은 **별도 설계 항목**이며, 현재 아키텍처에 구조적 차단 요소는 없음.
+
+**신규 결함:** 없음(P0/P1/P2/P3 추가 0). 잔여 위험은 위 NOT_TESTED 범위.
+
+**영역별 진행 판정.**
+- **A. 무료 오답노트 운영 적용 = PASS WITH FIXES(코드 결함 해소 완료).** WN-1/4/5/6 FIXED·독립 검증. 운영 활성화 전 선행: WN-2 잔여 외부 E2E(호스티드 Auth/Worker HTTP·study 배지 큐) 실행, Owner 승인·feature flag. 코드 추가 수정 불요.
+- **B. 검증 유형(수학120·한국사20) 콘텐츠 구축 확대 = PASS(조건부).** 미검수 유형 번들 금지, 배치별 시각 검수 필요.
+- **C. 미검수 유형 대량 구축 = BLOCKED.** `whole_pilot_accuracy NOT_VERIFIED`·공개 false. 올바르게 유지.
+- **D. 프리미엄 착수 = PASS.** 플래그≠entitlement, 계보 매핑은 설계 항목. 구조적 차단 없음.
+
+한 영역(C) 미완료가 A/B/D를 일괄 차단하지 않는다. 근거: 변경분 diff 및 `data/wrong_note_content/20261212-review-followup/`. Claude 2차 검토는 제품 코드·운영 변경을 포함하지 않는다.
+
+## 2026-12-12 — 리뷰 종료와 Track A B C 전환
+
+Owner 새 지시서를 적용. 공식 main `42ef2ae5`의 내신 Phase0를 보존하고 Claude2차 `879ef5f8` Wiki 변경만 통합했다. 추가 P0/P1/P2/P3=0, 독립28/98/47 및 대상Analyze PASS. 전체3차 리뷰·무료제품 리팩터링 없음. 제품 소스 `0d50ecb8` 보존; 새 검증/콘텐츠 근거 `e0190f99`, 누적 ReviewStore160 및 해시 대조 `9d668c2d`(현재 개발 브랜치 HEAD), `data/wrong_note_content/20261212-trackabc/`. 기술승인과 운영공개를 구분한다.
+
+### Track A — 출시 준비 PARTIAL
+
+**최신 읽기 전용 dry-run 12/12 13:06:42 KST:** 38응시/7사용자/답안1130행, 완전성38/38. 응답오답215+미응답246=발생461건, `(user,key,question_number)` 고유339건(기존question_id 기준도339). 오답 근거누락0. 메타데이터snapshot부재30응시는 별도 표시하며 원본 답안 부재로 오인하지 않는다. 현재 snapshot8행이고 wrong-note candidate 미설치. 운영 원천을 갱신하거나 소급하지 않았다.
+
+원천 SHA256: attempts `8b92cdb4eda7ebad52990a7e21a59b314a23d6eb855d1118da3425557c30d99e`; answers `4c03282f3656ead30f41768716378f8e46bdd8620b33b8f1c7f3617073afa324`; snapshots `6da1b845181be0690ed6362bbdad147936079b5d5422393f7d01e1177fb251c1`. 실제 적용 직전 재조회하여 변하면 예상치를 재산출한다. 예상339는 최초 노출 후보이며 실제 운영 생성/소급 성공 수치가 아니다.
+
+| 검증 대상 | 실제 근거와 상태 |
+|---|---|
+| Hosted Auth/JWT | 실제 호스티드 인증→candidate 연동 NOT_TESTED. 기존 로컬 JWT shim/계정전환 Flutter PASS와 구분 |
+| 회원 탈퇴 Worker HTTP | 이번 기존 Deno 테스트 **53 PASS/0FAIL**: HTTP dispatcher 권한 거절, 개인/저장소/Auth 순서, timeout reconciliation, retry/erase gate. 합성 ports이며 실제 Worker HTTP→호스티드 Auth 삭제 E2E NOT_TESTED |
+| 학습 기록/배지 큐 | 기존 운영 ON 상태 보존. wrong-note candidate 포함 외부 학습 trigger/queue E2E NOT_TESTED. 강제 학습/지급 없음 |
+| APP90 서버 채점·저장·삭제 | 실제 캡처20테이블/38함수의28 PASS 및 Claude독립28PASS 재사용. 운영 스키마 전체/기기 업데이트 PASS로 확대하지 않음 |
+| 사용자 격리/계정 전환 | 기존SQL98/Flutter 전체2876·대상독립47 PASS 보존. 기존 사용자 라이브새기기검수 NOT_TESTED |
+| feature flag | `wrong_note_host.dart`의 WRONG_NOTE_ENABLED 기본false; 기존 전용 렌더 테스트override와 구분. 운영 ON/구독권한 아님 |
+
+제품·SQL 변경이 없어 **동일 제품 소스의 기존 Flutter2876PASS/9SKIP·Analyze·SQL98/graph28** 증거를 재사용했다. 이번 HEAD에서 전체를 재실행한 수치로 보고하지 않는다. 9SKIP는 기존 live public search(1), local Auth JWT fixture(1), live grading(1), 운영API응답 fixture(1), 추가유료결과 fixture(1), native 저장결과 비교 2조건×2글자크기(4). 필요한환경/fixture 부재이며 새skip0. 신규 검증은 Deno53 및 운영 read-only dry-run이다.
+
+승인 패키지는 기존 `supabase/candidates/wrong_note_phase2/{preflight,candidate,verify,dry_run,stop,resume}.sql`와 `package.json`의6개SHA를 재사용하며 일치 확인. 실제 snapshots 선행배포/PK/FK/RLS/ACL/lifecycle 게이트 보존. 적용 절차: (1) 계정·배포대상·소스/함수/6SQL해시 확인 (2) 최신 preflight+dry-run+fingerprint 검토 (3) 별도 Owner 승인 (4) candidate 단일transaction (5) verify+원천fingerprint/개인별분리/339후보와 발생461대조 (6) snapshot부재30의 fallback 표기·성적삭제 시보존 별도검증 (7) QA rollout flag만 승인범위 내 단계 적용. 실패 시 stop으로 신규 진입/쓰기를 멈추고 archive·정상기록 보존, 원인수정 후 resume; 테이블drop/기존성적원복/소급반복 금지. 재실행은 안전거절이며 성공적 migration멱등으로 오인하지 않는다.
+
+**외부 E2E 실행안 — 미실행/별도 승인 필요:** 현재 운영 candidate 미설치여서 실제 계정에 오답RPC를 검증할 수 없다. 우선 별도 hosted QA 환경에 검증된20/38+실제 Auth+배지queue 의존 및 동일 Worker 소스를 설치하고 합성계정A/B만 사용한다. Auth로그인→A decimal응시1건 저장→B조회격리→A점수삭제/오답보존→실제5분 QA 학습→queue 1회처리/재시도중복0→A탈퇴요청→동일유예정책 이후 Worker HTTP→Auth/Storage/학습/오답제거·B보존을 확인한다. 유예기간을 운영에서 단축하거나 실제학생 삭제를 시험하지 않는다. hosted QA credentials/프로젝트가 확보되지 않아 현재 NOT_TESTED. 운영에서만 가능하다면 이 단계의 운영 candidate 설치, 전용 QA계정·기록 생성/삭제, 정상 발생 배지·알림까지 영향 범위를 별도 승인받은 뒤 실행한다. 현재 승인요청에 자동 운영 적용은 포함하지 않는다.
+
+### Track B — 실제 증분 콘텐츠
+
+신규 **2026년9월 고1 한국사 20/20 기술검수**. 문제4쪽/해설1쪽을 실제 열람하고20개문제·42개분할crop을 모두 대조: 사료·지도·이미지·선택지·정답표/DB·인쇄3점 및2점기본항목. 7/14해설은3단 사이를 이어읽어 완전성확인. 독립문항이며 별도공통지문없음. 일부해설에쪽번호/단구분선/여백 잔존, 내용누락/번호혼입없음. 자동정답미추출20은 실제오류가 아니고 실제정답표20/20 DB일치. 배점자동MATCH10/NOT_EXTRACTED10. 해설sourceSHA와기존key source_digest불일치 자체로본문revision동일성을주장하지않고 제공원본·실제정답표·문항의미를직접대조했다.
+
+기술승인 누적 **수학120/한국사40=160**, 공개0·rights NOT_VERIFIED. 최초표본완전성20/20,수동좌표수정0,자동추출3.171초·렌더0.938초·42PNG **3,228,778 bytes**. 실제시각검수시간은별도계측하지못해NOT_MEASURED; 전체과목시간/저장량에선형확대하지않음. 원본hash/문항revision/검수판hash와ReviewStore 이벤트보존. 새파일은기존원본과분리된 `.../legendstudy-content-work/20261212-trackabc/history/`.
+
+매핑 최신 **685/765·잔여80** 보존(지시서665/잔여100은과거값),이번신규READY0. 전체19,535문항행의고유물리문항수NOT_VERIFIED; 이번20은서로다른key의신규검수문항이며cross-key병합0. 미검수19,375행을고유문항수로단정하지않음. 잔여80목록은기존 `20261212-audit90/remaining-mapping.json` 유지; 자체확보불가까지판정된Owner요청목록은미완료. 국어/영어/탐구/통합/수능제2외국어·한문 대표시험전체검수와 추가수학확대는진행잔여. 직업탐구및비수능제2외국어제외유지.
+
+### Track C — 프리미엄 오답 학습 계약 초안
+
+**DESIGNED / NOT_IMPLEMENTED.** 기존 Phase1 C안(PDF+좌표+캐시), 무료Phase2 삭제계약 및 [내신Phase0 공통권한 설계](internal-lab-phase0-20261212.md#j-기여-포인트체험구독-권한)를 재사용한다. 내신구현·가격·상품·포인트정책을 이번트랙에서 확정하지 않는다.
+
+보존검토7항: (1) 재풀이 시작/제출/기록시각을 분리 (2) 원본PDF SHA와문제/정답revision 불변참조 (3) 재풀이시도append-only, 복습상태는별도projection (4) auth.users 동일사용자ID·클라이언트user_id불신 (5) 재풀이는Learning이며공식시험Outcome아님 (6) ownRLS·삭제대기차단·명시삭제/회원탈퇴전파, 불필요한개인정보수집없음 (7) 반복오답집계는이력에서파생, 추정정답/자동성장등급없음.
+
+**사용자 흐름:** 기존4진입→무료오답상세(내답/정답/배점/복습/원본)→콘텐츠가준비된권한보유회원만 `문제 다시 풀기`→공통지문/문제확대/답입력→제출→결과+공식해설→다음오답/복습관리. 정답확인과다시풀기는모드분리하여답안입력전에정답을노출하지않음. 무료사용자는기존기록/원본열람그대로, 콘텐츠미구축시 `원본 시험지에서 보기` 유지. 반복구독팝업없음. 구독만료시재풀이신규세션/유료본문조회만차단하며기존오답·복습·재풀이이력은삭제하지않고무료요약/원본접근유지.
+
+**Native UI:** 기존하단5탭/Light&Refined유지. 상세상단시험·과목·문항번호, 본문공통지문접기(필요시기본펼침)/문제이미지확대, 하단답안입력/제출. 제출중중복버튼비활성·실패재시도·계정전환캐시정리. 결과는내답/정답/근거해설/기존시험점수변경없음명시. 재풀이이력은날짜·시도정오·복습상태를구분, 단순해설열람을정답시도로만들지않음. 200%글자·작은화면에서세로흐름, 고정높이문제이미지잘림금지, PDF원본fallback. 이초안은새UI개발/시각승인완료가아님.
+
+**문항 계보와 콘텐츠 논리 모델(신규DDL아님):**
+- `source_document_revision`: 기존resource ID + SHA256 + rights/출처/원본쪽수. 원본revision은문제본문revision과별개.
+- `content_item_revision`: 기존exam/subject/key/question refs + question-body hash/검수revision; question/shared/explanation 영역을순서있는segment로연결. 좌표는page+정규화rect+회전/크롭좌표계버전. shared block은별도ID/revision을참조하며같은번호만으로공유하지않음.
+- `verified_question_lineage`: from/to key/question/body revision, relation(same_body/answer_corrected/changed_body), 검수자·증거·승인시각. answer수정과body수정을분리. same_body만검증된공통콘텐츠재사용에사용하며기존무료노트ID/복습상태를합치지않음. relation미확정은별도item유지.
+- `practice_attempt`: user, note key, immutable content+answer revision, client_request_id, started/submitted/recorded_at, status. `practice_response`에원본입력/정규화답/정오/채점근거버전. 공식mock_attempt에INSERT/UPDATE없음. 동일요청재전송은같은결과,실제새시도는새id. 이미제출된답안정정은새시도로기록. 다음출제순서는반복오답/미복습파생조회이며새공식성적/배지지급원천으로자동연결하지않음.
+
+**제안 Backend 계약:** `get_wrong_note_content(note_key,mode)`는auth+activeaccount+note ownership+server entitlement+검수/권리/공개상태를서버에서검증하여불변manifest/단기URL/지원입력형식을반환. `start_practice(note_key,request_id)`가content/answer revision을서버고정, `submit_practice(attempt_id,request_id,response)`는동일계정·허용상태·서버정답으로채점후원자저장, `list_practice_history(note_key,cursor)`는own소유권만으로기존이력조회. `mark_reviewed`는기존review CAS계약을별도명시액션으로사용하며정답한번으로복습완료를자동덮어쓰지않음. 다른사용자요청/변조manifest/이미삭제된note/삭제대기/만료권한/미승인콘텐츠를각각검증한다. 답안객관식/복수정답/단답·decimal/all-credit는기존결정론적채점규칙재사용,원래시험점수/등급불변.
+
+**서버 entitlement:** 공통논리 `entitlement_grant(user,feature_scope,starts_at,ends_at,source,status,revision)`를내신Phase0와공동확정후한서비스로구현할후보. 논술credit/무료체험/내신point원장과별개. `wrong_note.content`/`wrong_note.practice` 등scope후보만제안하며통합상품범위미확정. 서버시각으로유효기간/회수/삭제대기/검수권리/지역·콘텐츠범위판정;clientflag/JWT내캐시권한만으로허용하지않음. 영수증검증·webhook event멱등·환불/만료/restore는추후공통인프라, 가격/자동갱신/무료체험/내신번들확정없음.
+
+**캐시·보안·예외:** 기존무료PDF는접근유지하고프리미엄캐시는private storage/key+revision별로분리. 본문다운로드권한은서버검증후짧은TTL URL, 사용자/세션전환시로컬private cache제거. 서버프록시또는서명URL만료후재검증;다운로드된내용의완전회수는보장하지않음. 네트워크단절시정답확정성공을연출하지않고같은request_id로제출재시도. 오프라인유료본문허용/세션중만료유예는Owner정책미확정이므로기본fail-closed를제안. 콘텐츠revision교체시기존practice는원본참조유지,철회권리본문은노출중단하되이력의최소정오사실은보존. 명시적오답삭제시연결practice이력도삭제대상으로설계하되개인학습삭제와최소replay suppression을분리하고기존mock성적은보존;회원탈퇴때개인cache/attempt/response모두삭제전파.
+
+**다음 구현 전 Owner 결정:** 수능/내신공통상품feature범위·기간/환불/만료중세션정책·오프라인허용·소유자가삭제한노트의재풀이이력삭제범위확정·콘텐츠별이용권리. 가격및결제활성화는미정. 완료된무료기능이나전체콘텐츠생산을이결정의선행조건으로묶지않는다. 설계검증예정:권한없음/만료/회수/다른계정/직접URL/누락공통지문/새본문revision/동일요청재전송/성적불변/명시삭제replay·탈퇴·small/200% 및계정전환.
