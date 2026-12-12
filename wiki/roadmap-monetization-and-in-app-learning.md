@@ -833,3 +833,28 @@ IMPLEMENTED/TESTED: integration [`d94b0dc2`](https://github.com/LC3808/legendstu
 | 학교 선택·키보드 여유 공간 | [화면](assets/meal-community-20261212/profile-360-keyboard.png) | [화면](assets/meal-community-20261212/profile-390-keyboard.png) |
 
 기존 운영 실행 순서·OFF/복구·P0/P2 보호는 유지한다. 갱신 manifest31 SHA256 `20a714ffb5f59346f0bca0605e973adfc9aab54a47db74a7ab67e861d600243a`, verify_package PASS. 최신 ZIP `/Users/woojinchang/.codex/worktrees/meal-release-integration/레전드스터디 앱/build/meal-release/LegendStudy_meal_d94b0dc2.zip`, 71,170 bytes, SHA256 `7fd4a6076a3befebd4f0c214f3d47d03ec23bd37538a268b15dc1652661a0aed`; CRC/31파일 SHA 검사 PASS. 이전23de56ca ZIP을 대체하며 prepared-worker는 기존 검증본을 유지한다. 운영 DB/배포 **DEPLOYMENT_PENDING**, 제품 main 통합 **APPROVAL_PENDING**, hosted Auth/Storage·실기기 QA **NOT_TESTED**. APP91·내신 LAB·뮤즐리 변경 없음. 다음 단계는 이 후보/패키지 승인 후 기존 전용 계정 QA 실행이다.
+
+
+### Optional school welcome — 20261212
+
+Owner 최신 지시 반영 IMPLEMENTED/TESTED: integration [`52cab1b9`](https://github.com/LC3808/legendstudy-app/commit/52cab1b9), feature `ca037153`, [draft PR12](https://github.com/LC3808/legendstudy-app/pull/12). 기존 홈 급식 조회·날짜 전환 유지, 제목 → 카메라 급식 자랑 → 학교 설정/학교명 순서로 배치하고 작은 화면·큰 글자는 줄바꿈한다. 홈 학교 선택의 기존 기능은 유지한다.
+
+학교 없는 로그인 계정의 최초 급식 자랑 진입에 ‘우리 학교를 등록해 보세요!’ Bottom Sheet를 표시한다. 학교 설정하기는 기존 검색 모달을 열고 닉네임 없이 학교만 저장한 뒤 피드로 돌아온다. 나중에 하기/닫기는 전국 피드 열람을 유지한다. 우리 학교 탭에는 ‘우리 학교 급식 사진을 모아보세요.’와 설정 버튼을 표시하며 완료 후 학교 피드를 조회한다. 학교 저장은 기존 계정 정보와 연결되고 뒤에 열린 홈에도 즉시 반영된다. 글/댓글은 기존 결합 프로필 모달로 필요한 항목만 확인하며 초안을 보존한다. 로그인 없는 사용자는 자동 계정 안내를 받지 않고 열람 가능; 계정 학교 저장은 기존 로그인 정책을 따른다.
+
+계정 최초1회는 기기 로컬 플래그가 아니다. 기존 `meal_private.notification_settings`에 비공개 단방향 `school_prompt_seen` bool을 추가하고 기존 설정 RPC의 `claim_school_prompt`가 원자적으로 최초 한 요청만 true를 반환한다. false 요청으로 재설정 불가, 호출자 계정만 처리, 기존 알림 ON/OFF 값 보존, 탈퇴 FK cascade 유지. 별도 테이블/API/프로필 인프라 없음. 선택형 안내 조회 실패는 전국 게시판 열람을 막지 않는다. 이는 미배포 candidate `notifications.sql` 변경이며 운영 적용 완료가 아니다.
+
+보존 검토7항목: 안내 소비 여부는 현재 UX 설정 / 계정 FK·기존 updated_at 맥락 사용 / false→true 단방향이며 원본 학습·UGC 변경 없음 / 기존 사용자 identity 재사용 / Learning·Decision·Outcome 수집 아님 / 본인 전용 private 설정·탈퇴 삭제 / 분석·학습 원본으로 사용하지 않는 표시 설정. 과거 학교 스냅샷·현재 닉네임 정책과 금칙어 필터 GAP는 앞 절 유지.
+
+검증: 관련 Flutter **80 PASS**, 기능 OFF 기존 급식 경로 **41 PASS**, 변경7파일 Dart analyze PASS, diff check PASS. SQL **181 PASS**(core83/block48/notification50): 이번6건은 최초/반복·동시 요청1회·다른 계정·재설정 금지·기존 알림값 보존이며 기존 탈퇴/차단 검증 포함. 실제 Flutter 360/390dp 화면10장 + 닉네임 단독 모달1장. 학교 설정 후 뒤에 열린 홈 갱신·나중에 하기 후 재진입·학교 탭 복귀 자동검증 PASS. 네이티브 OS 및 hosted Auth/Storage는 NOT_TESTED.
+
+| 실제 Flutter 검수(합성 데이터) | 360dp | 390dp |
+|---|---|---|
+| 홈 학교 미설정 | [화면](assets/meal-community-20261212/school-360-home-missing.png) | [화면](assets/meal-community-20261212/school-390-home-missing.png) |
+| 홈 학교 설정 완료 | [화면](assets/meal-community-20261212/school-360-home-set.png) | [화면](assets/meal-community-20261212/school-390-home-set.png) |
+| 최초 학교 안내 | [화면](assets/meal-community-20261212/school-360-welcome.png) | [화면](assets/meal-community-20261212/school-390-welcome.png) |
+| 우리 학교 미설정 | [화면](assets/meal-community-20261212/school-360-missing.png) | [화면](assets/meal-community-20261212/school-390-missing.png) |
+| 학교 검색·선택 | [화면](assets/meal-community-20261212/school-360-search.png) | [화면](assets/meal-community-20261212/school-390-search.png) |
+
+[닉네임 단독 설정 실제 화면](assets/meal-community-20261212/school-nickname-only.png). 신규 화면은 `tool/meal_review/evidence.json`에 SHA로 기록했다.
+
+최신 배포 manifest31 SHA256 `b13980a951c53f300bb7e484bc67f94ba032ec9ccfb9f5050ad85879ce097f03`, verify_package PASS. ZIP `/Users/woojinchang/.codex/worktrees/meal-release-integration/레전드스터디 앱/build/meal-release/LegendStudy_meal_52cab1b9.zip`, 71,448 bytes, SHA256 `2128bde76a062d68e67614aeff9edeb4c8b4bfffb76b9347e58d09bdfd3eb31e`, CRC/31파일 SHA PASS. 이전d94b0dc2 ZIP을 대체하고 기존 실행 순서·prepared-worker·P0/P2·OFF/복구 절차 유지. 다음 단계는 이 후보/패키지 Owner 승인 후 기존 hosted QA. 제품 main 통합 APPROVAL_PENDING, 운영 적용·배포 DEPLOYMENT_PENDING. APP91·내신 LAB·뮤즐리 운영 변경 없음.
