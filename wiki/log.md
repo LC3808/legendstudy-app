@@ -6547,3 +6547,8 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 ## 2026-12-12 일반 입결 조회 UX
 
 제품 `b887aed3`: 농어촌 독립 필터 제거, 전체 전형 기본값 및 접힌 계층형 선택. 기존 공식 데이터·Backend 보존. Flutter11/Analyze PASS, 실제 렌더9개. [범위·분류 미확인](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회).
+
+
+## 2026-12-12 D-Day 탁상달력 수정
+
+통합후보c542d464/기능fa86f2b0. 7열·날짜상단방점·선택일조회·학교고정·관심/지원/수능/모의고사 정책 반영. 기존LAB 입시후보 재사용, Flutter73/NEIS13/입시20/AnalyzePASS·실제렌더6. 운영변경0, neis/관심OFF/실기기·표시설정동기화 잔여. [상세](home-personalization-and-events.md#monthly-integrated-calendar--2026-12-12).
