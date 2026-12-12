@@ -48,6 +48,25 @@ class ReviewTests(unittest.TestCase):
   d=fitz.open();p=d.new_page();p.insert_text((40,100),'1. first');p.insert_text((40,300),'2. equation');p.insert_text((150,293),'x-3',fontsize=8)
   ns,_=extract(d,'question','common','math',2);q1=next(n for n in ns if n.get('number')==1);q2=next(n for n in ns if n.get('number')==2)
   self.assertLess(q2['segments'][0]['rect'][1]*p.rect.height,285);self.assertEqual(q1['segments'][-1]['rect'][3],q2['segments'][0]['rect'][1]);d.close()
+ def test_solution_heading_without_period(self):
+  d=fitz.open();p=d.new_page()
+  p.insert_text((40,100),'1. [출제의도] 첫 해설',fontname='korea')
+  p.insert_text((40,220),'2 [출제의도] 다음 해설',fontname='korea')
+  ns,_=extract(d,'explanation','common','geography',2)
+  self.assertEqual([n['number'] for n in ns],[1,2])
+  d.close()
+
+ def test_solution_heading_does_not_steal_previous_fraction(self):
+  d=fitz.open();p=d.new_page()
+  p.insert_text((40,100),'1. First solution')
+  p.insert_text((160,293),'5',fontsize=8)
+  p.insert_text((160,304),'6',fontsize=8)
+  p.insert_text((40,320),'2. [출제의도] 다음 해설',fontname='korea')
+  ns,_=extract(d,'explanation','common','math',2)
+  first,second=ns
+  self.assertGreater(first['segments'][-1]['rect'][3]*p.rect.height,304)
+  self.assertGreater(second['segments'][0]['rect'][1]*p.rect.height,304)
+  d.close()
  def test_last_question_retains_following_pages(self):
   d=fitz.open();p=d.new_page();p.insert_text((40,100),'1. Final explanation');p=d.new_page();p.insert_text((40,100),'continued proof and final answer')
   ns,_=extract(d,'explanation','common','science',1)

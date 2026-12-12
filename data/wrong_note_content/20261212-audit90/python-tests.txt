@@ -1,0 +1,4 @@
+2026-12-12 KST
+/private/tmp/ls-content-venv/bin/python -m unittest discover -s tool/wrong_note_content -p test*.py
+Ran 45 tests in 0.322s
+OK

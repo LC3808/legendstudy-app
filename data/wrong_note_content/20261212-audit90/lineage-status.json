@@ -1,0 +1,11 @@
+{
+  "answer_key_rows": 19535,
+  "reviewed_physical_items": 140,
+  "remaining_rows_not_physically_verified": 19395,
+  "verified_cross_key_merges": 0,
+  "total_unique_physical_items": null,
+  "status": "NOT_VERIFIED",
+  "mapping_ready": 685,
+  "mapping_residual": 80,
+  "publication_count": 0
+}

@@ -1,0 +1,15 @@
+{
+  "sql_hashes": {
+    "candidate.sql": true,
+    "dry_run.sql": true,
+    "preflight.sql": true,
+    "resume.sql": true,
+    "stop.sql": true,
+    "verify.sql": true
+  },
+  "production_applied": false,
+  "full_production_schema_clone": "NOT_TESTED",
+  "app90_server_e2e": "NOT_TESTED",
+  "read_only_snapshot_date": "2026-12-11; not refreshed in this batch",
+  "ready_for_production_approval": false
+}

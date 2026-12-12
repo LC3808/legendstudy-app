@@ -1,0 +1,2412 @@
+{
+  "date_kst": "2026-12-12",
+  "baseline_code": "e7a686aa",
+  "visual_reviewed": 90,
+  "technically_approved": 90,
+  "cumulative_approved": 140,
+  "baseline_content_errors": [
+    {
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "numbers": [
+        6,
+        7,
+        15,
+        16
+      ],
+      "type": "explanation_heading_steals_preceding_formula"
+    }
+  ],
+  "coordinate_changed_numbers": {
+    "019b817b-ad66-50b8-990f-6bb79228a136": [
+      6,
+      7,
+      8,
+      15,
+      16
+    ]
+  },
+  "baseline_accuracy_by_key": {
+    "019b817b-ad66-50b8-990f-6bb79228a136": {
+      "correct": 26,
+      "total": 30
+    },
+    "04bcf781-2309-5f11-9d69-c7b64330a1c8": {
+      "correct": 30,
+      "total": 30
+    },
+    "a5842a1b-06ca-55f9-806a-29d1c733f8a8": {
+      "correct": 30,
+      "total": 30
+    }
+  },
+  "final_accuracy": {
+    "correct": 90,
+    "total": 90,
+    "scope": "reviewed three mathematics exams only; content completeness, not publication approval"
+  },
+  "manual_coordinate_edits": 0,
+  "automatic_extract_seconds": 9.73314712499996,
+  "visual_review_seconds": null,
+  "timing_limit": "Per-item visual review and correction time were not separately instrumented; no whole-corpus ETA inferred.",
+  "approved50_impact": {
+    "math30_changed": 0,
+    "history20_changed": 0
+  },
+  "limitations": [
+    "some folios, column lines and large inter-column whitespace remain",
+    "rights NOT_VERIFIED; publication false",
+    "full 19535-row physical identity count unresolved"
+  ],
+  "artifacts": "/Users/woojinchang/development/legendstudy-content-work/20261212-audit90",
+  "items": [
+    {
+      "id": "6dc70e87-6152-55d0-bd55-fb2a91b05a17",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 1,
+      "content_revision": "bdabf4dcd2996d2ab00362c95981f992907de2dcdd8bc66057a4ee378bbcf224",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "c049d3b23a28019f0be2fc14e0bb118f8f2ba44f47b250f8a129deb93160f93a"
+    },
+    {
+      "id": "c2385c5b-e0c1-5439-9913-14de3911d3d9",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 2,
+      "content_revision": "cd993a55e03be4393a0402f26abc7a22170bd1be2f0bb654e36afee0fc1cf874",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "695ce5d164a75422c64002177cd864b6db3aff5d89e2b48be21822ad8de5eef7"
+    },
+    {
+      "id": "4992ab32-e000-5911-98d4-e37ec5047f1d",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 3,
+      "content_revision": "55d406a1f76ffb4893f07e8bfbef7c7f1f9c5cebd9502553bef52894595c3709",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "746b9e94219860d4feec9be96ab306e877b9be361d896efb0ffdb63266673a10"
+    },
+    {
+      "id": "0b31b73e-0c61-5e39-a4a9-e3d0df93a7f2",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 4,
+      "content_revision": "619937fc15da4f5062c02119041c648d95f50b3131bf7a1a16f6ced2371deea1",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "4bb1a7249b38f873b01c96856f8b4b6092e36001ac95534e72950e13aae04b03"
+    },
+    {
+      "id": "f7d36f49-6238-58e9-8743-663ff4f4897a",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 5,
+      "content_revision": "0f8524af939f99a125443c5ce66b364c2c2efd42bddc357cc6ccb3a66ee6231a",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "f91008fcca1d4a81e009a51e1e2c5911ed9bb4e27b59c88b0b2c023760912148"
+    },
+    {
+      "id": "5d42945d-5719-55df-b860-7d0369b100b0",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 6,
+      "content_revision": "2a948a71b2b065aedf8e321f37d252836ea4d0dbda410e9b735f59a53e0d8782",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "7a834c30d1006e8731926cb71fd1fc12fcd62921a4d5fe790651aa605a4c1d71"
+    },
+    {
+      "id": "9a246a12-308f-5c0e-9394-6f1339a2b13e",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 7,
+      "content_revision": "cd8777444365cc063cbc85e2d544e066ebb42182936120e32ed7dee71213f5ad",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "338438658b8bed82f5745b79e1163d890da3af6856790c46231114adb1742fb6"
+    },
+    {
+      "id": "1ac3fee0-74cb-58e3-b95a-9161599937e9",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 8,
+      "content_revision": "6eaec146ca387d7a3bc05b7d7ac624cccbaf0ae5889a173f4638d7f954b4f45b",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "ff436e178b155f135894b12559c729ce20788b5d132621cb736fdbb2022ef856"
+    },
+    {
+      "id": "e4addca7-7caa-575b-81b9-662aa509d905",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 9,
+      "content_revision": "5486ce909f702bb4cd262a7002fc8eb0689409f5d34783ff1bd30d76d134733b",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "3180cb673299cdd4c7592e8d709d051b59814f0fef01639d056836a74784192c"
+    },
+    {
+      "id": "2638d779-6beb-50e2-8d39-48d21f024d9a",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 10,
+      "content_revision": "60d1e35cf2cd863f45ad4fd47186c2038e149757365ff7a82ffe050e9e676907",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "083de52e85a245c763417447485d7f0e52da77d0435c39a9b593743c1c6d4fa1"
+    },
+    {
+      "id": "7d3d1b38-d685-59ad-8f2c-566c8d2156d3",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 11,
+      "content_revision": "6c3f39322b6d700bb5e1e90d0e8419ffd77505a3510d344576f67bac5e3e466d",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "36170ef006b9b1c60946fbaaf0819b00c7928df76382f076e298018a7f6ffc6c"
+    },
+    {
+      "id": "5b6910e5-2509-5bbe-afc1-8699a19c068b",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 12,
+      "content_revision": "83248c9412be327882bdb0f9edb266ba6f40d7ff27996f9bb334a0ad2db06637",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "889699df5d22ca94292dcd7dfe31b7e7f1b818ce217b038f97563e16d1a35133"
+    },
+    {
+      "id": "28782d37-8475-5c34-b775-7108b80ab78f",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 13,
+      "content_revision": "94e7d04b3daf88a0daaca7531c9f1b06dffb3cf6ce668f5b1447206b48fa02d7",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "7c7e916f00d7472f9224aa8ea2acc0851c49df62fbb5b06e69facf0efbe70b0e"
+    },
+    {
+      "id": "b798ff42-563a-5879-bad0-78101c00a80f",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 14,
+      "content_revision": "543359e1c1f1b9cd1099836b8c89f1e92fe51d8c1f127f1d9774d5143702397d",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "3382c344cd34eab47ff4ba4fc9ef38094c0fd038cb29ae89d841815d04d8f44b"
+    },
+    {
+      "id": "3f29d75e-a77c-5f5e-b27f-088cd638ac1c",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 15,
+      "content_revision": "be45779ecb63ae15debcddb21ad1d6682281c1fd232dbd9a765c5bd7e8a8b717",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "f33d0d44e9ec9c18866e2fb746aa1b1d90b5e8478d6b9d562ba9b90b384139fe"
+    },
+    {
+      "id": "9ef706c4-ef1c-5b0c-b6bb-e887eded04d4",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 16,
+      "content_revision": "52a9224ae26b31567a46dc15d314e3a07a3813a940d6b52b6a48384b153f7b42",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "aa1cb7d21c1efc6da93fe57caf344f78a72fa847108fa3128e78236633f458be"
+    },
+    {
+      "id": "b7333e4d-548e-5d09-a200-db586187bad7",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 17,
+      "content_revision": "6c8a825c87b81a19205075c61e2b60e667b14c9f4707733d929f18dd05d7d4f2",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "62f1033291ef68c679dbdadffcb3ee48b77d146583e34d7af153ff81be0989f1"
+    },
+    {
+      "id": "3baf2f34-6c4a-5b28-b6e5-925afc375bfd",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 18,
+      "content_revision": "91b2f65c0456e83543d676c50d19ec181d83ff2b84f3bab75d7d4b6fdd67b6bc",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "1dfdda07aba2d26562c23fb1ee520606b44976dfcf174f1590ab76fc2300e273"
+    },
+    {
+      "id": "c1bc96ce-54a3-57dc-bf1d-bdc51d3c813c",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 19,
+      "content_revision": "32e0e74117142c30eca3846eec085e6c4334f2ef0ad3e72d319a726404c02e74",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "dd83293b1b7f0c5cc9e5cdd83b30fee90717cb7ca0dc4b6b79a41d05ff4dd519"
+    },
+    {
+      "id": "4d588c4c-2e41-5bd8-9734-e73b9abe5975",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 20,
+      "content_revision": "816b980174f0c4d64a947d4ba2f174a12342ca17ef3934ffe14ab5e8011e8bb6",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "40a8bb6f9402bac620978c4b0622560bcbb10a21ff33577362b3221c24f67926"
+    },
+    {
+      "id": "ff6f423d-88a3-50e1-8033-13d86cd58cc9",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 21,
+      "content_revision": "516ec6b9decf0b936035843ea2408b48ab8d3182a48f77729e7d5a5a50760e3f",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "fef52bb3ceca9730048b91eb716ef554dd47fd6422d3ba9b86bff04edb792166"
+    },
+    {
+      "id": "b3be0680-2e53-55a6-be0f-6cffc746bc26",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 22,
+      "content_revision": "677f55af0cb492f6aa767f6aa4266c845f4e16548d1903095b5baefdce4d9bac",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "de442b0dcd95fd2d22139fdec15ffe7006562c39c4fb2e36fdf3287b25ca583a"
+    },
+    {
+      "id": "f926515f-6b60-5dc8-9c47-827f119e89ab",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 23,
+      "content_revision": "b00737070b3271eb5cda422069a91cc54be6c20a396aa5f67d6e4be99f2db26c",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 55,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "5f9782ad7e6bdeb85a53bc1f6ce9b76c3278c3728ada4b75d2d3726bf3cbf3b7"
+    },
+    {
+      "id": "668935fa-b8b0-5ecd-aded-a076121ea6d5",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 24,
+      "content_revision": "0cf8c942e0386fe123f3898de7504f04ca920e882d76b06564ba0652a5623009",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "83b22ee8d853eca9feed24b5530eb895f9b182a806c3a61678788d646fcb6f62"
+    },
+    {
+      "id": "79a3fb9a-066f-556b-9c17-fef2e7621042",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 25,
+      "content_revision": "0e8eb6d78f48e05ecb5817bba36a25cf802a611ec77cbe06fc72a691d12c62cb",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 16,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a5ac4b01310c4fcce25df9077223139b23303667715ddd704d11398adfecdfe8"
+    },
+    {
+      "id": "072898c9-31a9-5adb-af72-660a29bc23b1",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 26,
+      "content_revision": "4c28ed14e381b6bcb25ca11057a8d7da6b85369c6bb7133db314ac66f910a1e2",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 432,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "d9babf3084b8ef416a2a1302d23b7a1fe7c9caa8d50385afbb590ca8f329b6cd"
+    },
+    {
+      "id": "e6f45292-ccca-5da4-967d-04bef1eec83d",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 27,
+      "content_revision": "df82d723371704232b89a39ac73b111609d99106a2d2ae64093d57cf188cc4de",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 10,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a796e02865d24dae33ab4d6f990c3ffed49cf80c100e2a11dfdc189dc0d2ddc7"
+    },
+    {
+      "id": "61500c59-b69d-5439-b1d7-002051d10a54",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 28,
+      "content_revision": "52d5f01185269fe19efc23e66744fa257c042e0ace6499e8428f956b2b214ca1",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 98,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "e1f8515cc6060c917e099ac4b835dacc7befcc5a909ba12b06ab18a075f323fa"
+    },
+    {
+      "id": "3e941b88-405f-5483-a434-28b51efbf662",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 29,
+      "content_revision": "f64f8c3ec125147fdf45813faeb31f5fb55e4b1d7784f2de8675993713aefc2b",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 133,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "337799cba88466827f139e89ac6d57703321937a77dbf80a70ad4497379fcbc0"
+    },
+    {
+      "id": "9f67c653-da02-511a-8c17-943a725261a8",
+      "key_id": "019b817b-ad66-50b8-990f-6bb79228a136",
+      "number": 30,
+      "content_revision": "7d8d42d5023a869bd9a703286dd8cb14999a87ca48afcc6708dc58d5bd75f521",
+      "sources": {
+        "question": "eef8d620b83460cabcffdf976f7d0941a284bb7dc9b054a93ecab2a191196de0",
+        "explanation": "7680f790faa60985a0eeab7563bb947f8a7aa369af4f316a7f2b22f77ee8f1be"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 25,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "40f4c9f6ff8cf8282aaf332405c2b6d64a321f692a8848b730c24093c92189f0"
+    },
+    {
+      "id": "24097636-02af-53b7-98c9-781a1f982fa8",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 1,
+      "content_revision": "4f852c454052cffa1fb14384220f341d93b71dac49824fc2f204f4272aeef7bc",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "06fe8f1cc0e8e3ce0c2ef2cd5370ad79dc0bdd613f6c84c98b4709cc93e5662b"
+    },
+    {
+      "id": "1dc7f36a-75fd-55f9-971b-a49f4882a25d",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 2,
+      "content_revision": "091ea2ddc0527b5bfaaee4a9f43b777898056e56ef8534e1dcdcece3811c0685",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "ca04d2cc5a66fa50b83fd42cb4c237f2d720da124e2622e6b7a3626177a07fc9"
+    },
+    {
+      "id": "c23c95a3-b4f9-5aa5-8b71-a212f76a24e6",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 3,
+      "content_revision": "84abf272dd9c6533091bec4d30eed924d62c9c90970399ed68bf350d8b299e79",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "57cfcadcce360ee615cad2e34645097fe4ed3bc40e9319ff0ccb7c9ae7ba28bd"
+    },
+    {
+      "id": "61297a40-9184-50ae-ab5b-7627587b4081",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 4,
+      "content_revision": "49ff1e0ebbea3c1718eb346e92b09058790c9a9635abdcb9d7f8770876da800e",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "30c3fa0ab786b44f818a824582b651a851849ba9a2f64a3e07acfe64116ebb20"
+    },
+    {
+      "id": "96376538-632f-5fa1-9764-37219a64464b",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 5,
+      "content_revision": "b35e9a899e8cfc624b4919a20803b8ed604bc528c913076efdbf581982339dfb",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "75612b96908c80691dfa89a8c817425a7d220f7254cd47092a2247673701b86b"
+    },
+    {
+      "id": "6682f206-ca4e-5595-bb11-7c667cb26e1f",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 6,
+      "content_revision": "92db6f06fca49f609fcf6131cd8924215888f21b06cd4950d5058b7a29adbb2b",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "1e503fbf382c1b2f73e8efd7f2a036f26beb05f60b26a67e122bf4c9479ef9e3"
+    },
+    {
+      "id": "babeed4c-81ff-5477-b379-c249921c2c19",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 7,
+      "content_revision": "046a557018fe84c50ff5c791500a53b871d9f3275facc307b08ee03027a7fbee",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "04a28384755e89f97546946ddf48ef13f5dd5e85b5b235100b0aecced31a3ff6"
+    },
+    {
+      "id": "214b54f2-8de4-52b8-b668-22aadd870a51",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 8,
+      "content_revision": "b6d7c2b9f67337bd34c3c4ff9f12eb1501181112caeca3d083aa9359cedcf393",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "0297dba9bc01574e21dba150c28731b83b26c6e15a1e9c96865457a216b0363a"
+    },
+    {
+      "id": "bad2d906-233d-5e07-b49a-420789904ff7",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 9,
+      "content_revision": "9468c6256dca76d55298db468674798c3fcbcd73006ccd97aa8e7b56c32f87ca",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "1c9365c603561dc8ed2d71755a949e9d68feacdea6280a5e1086db3a7642e8a1"
+    },
+    {
+      "id": "966a643a-c216-5cca-af58-43e5f89b831d",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 10,
+      "content_revision": "ddc342a7ea26e542fb92feed35a24b45fa79cb55db846bcd4d36dd2385236896",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "6bab4c2577ce662c360978bcccd87a30a5bfc09f2be8f7c303ec2eb1a939dbf2"
+    },
+    {
+      "id": "3c7a190f-5eb7-5238-a0a7-c69c6dda8efd",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 11,
+      "content_revision": "309f937c5fb0050aa308a4210d4f92f68f8c33ef900f2cbc423b503f4f3b170e",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "83d0720492d2a529127d3a51678abd78aee8a547e2271557bb40394d1aab5859"
+    },
+    {
+      "id": "50794354-4467-5335-bbbf-d2d756738474",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 12,
+      "content_revision": "99228700b0441b8b0f6af6920675d4c4fe5698d7580cc28aed6a9f5547e68916",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "2001e202998af29ea4d494ec27a3660cf90541d2d3ec6f0507313b5cceb6d698"
+    },
+    {
+      "id": "51536e59-9191-5e4d-be75-c0d64b50d361",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 13,
+      "content_revision": "0e0f7d39071ef0a41b9a84093193c52d8206bf9e16928810e4891dddd208f3f7",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "201582135df5e423813c0290e6b4acadad96547babacf5b862eb7c63ca64b58d"
+    },
+    {
+      "id": "78e6d525-4ba6-5a06-b393-9e37b2fdf550",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 14,
+      "content_revision": "fe0524d58acf0fc661799f8943ac059629dbf11b8bbcb4f634a87ee8a0d12de0",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "f0ab1a6a5f3462a7ff9c13c45ca197f1df824b807c528e3fea3f5941e2d89c66"
+    },
+    {
+      "id": "1b66157e-4c0d-5eb2-822e-3d1f71934ebe",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 15,
+      "content_revision": "5e11b01af07fa509de2e3af6204182c2e85ba8c020022b01d73adeb037247451",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "5ae9aea96c40903677d7720a5c05873402fe7d2751954e8c69b21f539141c3d2"
+    },
+    {
+      "id": "7205910b-58e7-5861-9cca-63d8cd22b35a",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 16,
+      "content_revision": "443c98522af6c4f32a255425ca1eb9c3d5f86b71a657a7b012533c68abea84ec",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 6,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "67c0c0a4d86aa2f5b9593c9d05eb4b16929fb295c6380b7a36c70ea1aba08d2d"
+    },
+    {
+      "id": "4da8206c-694d-5ddf-b73a-d76e9dd2809c",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 17,
+      "content_revision": "6df0d9a85713b18c42e6174ff2776415b658f55e6a39cf84bdbc8be9f6defe44",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "8825c3e6bfc032c828f60b2bf7c3b45a6264fa29fe5c2b45e8592e874c3986ee"
+    },
+    {
+      "id": "9fc6501e-e55f-589a-900b-4d0035fbb425",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 18,
+      "content_revision": "f700b247c784b74bb42323c4011c59b711a10c30ca56e4e8b58875cb3051438c",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 12,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "0b3776db7d80c53fb8b8c96e74a08755594ab5b0c5d2686474eac1739acb9868"
+    },
+    {
+      "id": "9b48b66b-a7a1-5f65-bca9-8da57e93938d",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 19,
+      "content_revision": "ffd4c6f52ee939284b37780771ef37d9d007c5eaec17cd0c8bd0ca50df603904",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 32,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "e80fe3267c9860e2485bfd3f20d0d8e9134e5fda0970de5dd598bb609e80d2f8"
+    },
+    {
+      "id": "3a97a14f-c4b0-521f-a78f-80d607706da2",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 20,
+      "content_revision": "d3c8f48647c400a1a538072dab4b60fa82dcba246b907bb76495e370608bf5fd",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 71,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "f18d83080703fd1b4e31ea2325c401adbc71b370fbd4472cefad90a889741155"
+    },
+    {
+      "id": "7db6131a-b831-51be-85b8-be414b294041",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 21,
+      "content_revision": "e2213fb3c11a256b6f8dde79b0007f62cd9b7cc78c7826d480bc9cfa446be8be",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 381,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "f1ae10c0c5c51dba1fb91cc10bf0d9992b1d8dfbe3366add129f579dc5382502"
+    },
+    {
+      "id": "205f29a4-a130-5eb2-b09e-e23821e801fc",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 22,
+      "content_revision": "2f2bd0b92446e1107eb9e1e270774e7dfc05a623516924263f2ce99441a445db",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 154,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "48dfb91c6b237a30d59fd08d24a46a7772a9edb0607d37906bd85bfc392cfc3b"
+    },
+    {
+      "id": "3616cdf0-24c6-5b18-b437-08228d0bf607",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 23,
+      "content_revision": "0fe433b40ff933e7432b76201e82193019faee3ea0963506bc7e7d196f79a434",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "b9459dac2113954d91ddeeedb216f8df06f95cd16fbe4ea6abbc350386533cde"
+    },
+    {
+      "id": "12260bf3-dcee-5dac-8263-dd592f9ac828",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 24,
+      "content_revision": "bbb65c985e21a8ad7b103c7e3845f0b839b552b56ef8ab0a759c075728a3ce71",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "64faa95b7c85fa5e700c2458a1536631f1beda2d5bf4378c22f8531affdeb7fd"
+    },
+    {
+      "id": "efe8c4e7-4537-5c7e-849b-bc231b231939",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 25,
+      "content_revision": "31f5a91a9a6a18aedc8364efbbb87474c1db3552e5a412a1b4d59bed84625741",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a95b0e685b3c85d8c554245af56067e7af2776a38acb2c1ef75e8db8fc07e1d4"
+    },
+    {
+      "id": "e4a7bb37-ae65-51be-ba6f-13918dd5a32b",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 26,
+      "content_revision": "4f36147f6164e7af576f766a5cf594080926e8a0f93734b5c07b5dc5df4301b7",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "1bf1341476694bba00d8a309a6e3b50c091f4af4683a8bb6633917e03fd80a8c"
+    },
+    {
+      "id": "db988cd6-e805-5596-bc3f-546383c83331",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 27,
+      "content_revision": "cd24df228729e4615ac0a77dd96c1b589c9b692ceb5e2697673ea061bb799dfb",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "0b0c06d3ff81e6af35838c3361265daa823f4ff591d7e01bd3ec5edb3dd8ac51"
+    },
+    {
+      "id": "06788b3d-0a11-5359-8832-cd4f8a5fc764",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 28,
+      "content_revision": "2572da69d9aaafb0a3f17765dfab74009545d6408b18f52cd86168a49f390c52",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "b7657381f0832f26078a2e7040023451efc0728a5c9a52df75959dd196355ee6"
+    },
+    {
+      "id": "68dd0c87-7016-5270-98ff-185a18c3cc72",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 29,
+      "content_revision": "db65e3818f8024a64c812464e4a6ad8fbd3ac945948d2cba3e5c93f9febb0b19",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 363,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "7a18dfe8154cdd5fbcbcec3b41609f32e73ca797347ae154e458312fb9ba0a75"
+    },
+    {
+      "id": "5c442e22-77bd-58ea-99e8-e46d01eafb7b",
+      "key_id": "04bcf781-2309-5f11-9d69-c7b64330a1c8",
+      "number": 30,
+      "content_revision": "770886f914617ed77ccd22956b568f4c209c96e34679e3638f68346b23896263",
+      "sources": {
+        "question": "cbfc533246c4585e762cdea454c9a8acc0306d98c53145edca6eda3c200570e0",
+        "explanation": "96b528cb96700d52a3531c292ba3f8a0d57fad1eaacce28cd78be2d8e9573e48"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 330,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a6d18fb98324061e8d8df82245561b7f99e2e60c802926070fb33943a4f65aa0"
+    },
+    {
+      "id": "34419852-75f5-5969-ae46-dc121f60b7c7",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 1,
+      "content_revision": "80ddbdd34344f313883e931051c56a3f5894131c84e0311858eff06098a249a5",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "ebec6b7b8c28fa65727ff6b8a6394625245f9fbb135fbd7aed7a62fe90723af6"
+    },
+    {
+      "id": "011a1d8f-ebed-5661-bc11-0082347060f5",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 2,
+      "content_revision": "3786db66c8b9fbd1783454569e3dd624cb66ccfa617309e985d6589f0b50ad1f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "b3dafa0fd12cd7d9d0909c230f2b71b0182cfeeac41d398f5ac8c18c558c8967"
+    },
+    {
+      "id": "4c3a4cdd-3c62-5f15-8a8a-1cda41515ae3",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 3,
+      "content_revision": "a677a6bf21183ca89e399033d774940e13ee23b35fcc7326b0d12a809dd7ef3a",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 2,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "3099d3bf83f2f90c7365d42073118df0bc7477189db0b410b24eeb43556e3678"
+    },
+    {
+      "id": "8804f8d0-b273-5a2c-8dc6-ce3a5dc234b1",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 4,
+      "content_revision": "fa8e7edb7aa9c6c9f0fc4392b9f072bef01fdb5f71095af66943d571c96f4f63",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "36000206634ccf5abbea921e4912d35406c14c6512610d645a829a2e8a449bc5"
+    },
+    {
+      "id": "be5596e3-4650-587e-889e-2172ded34dd6",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 5,
+      "content_revision": "47a39395f434e05d4d7baec9e8dcffc07d1704596f17af9001531367dad6e212",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "c5b977937b437a2688dbf8287ac60ec29e646a5b4c25165d6dcd25ff36558ecd"
+    },
+    {
+      "id": "78ba1987-daed-5e31-b822-dc39c32fdb25",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 6,
+      "content_revision": "d88da06584936cd3e68ba63cba9d77ff8c72333de0251421b36cfa92267f3625",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "ab248ee320bd85ad77f30b95400ba9efea3a532b5953924f8d7967ce7319a33d"
+    },
+    {
+      "id": "9e91264a-5a1b-5af1-91b7-79cdaaef2801",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 7,
+      "content_revision": "0a5a6970773a9d9459b3b4b54824231cc772aead6532a3fb06c64fceae331819",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "47f9701883a2de70a1cc8d972f4294d9e692d838110399608b544790b5e3d04d"
+    },
+    {
+      "id": "e5719063-d1aa-54c5-98ae-ff3503432cd5",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 8,
+      "content_revision": "964658cbd8bd157df58bd2a6b291a52eed79695ec37ea1f276811fad49ec6a68",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "31e3fe3e980e62c2ae806be00051f57e6aa16910978013cb7728eb880693a872"
+    },
+    {
+      "id": "00a9992b-c7f4-59fb-9808-865551b71188",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 9,
+      "content_revision": "cea2960d762b97d1eea24ff867c76c3f5539fd3525082fe5980da4f8225ae22c",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "c9f5669e922ce008c311605fd19be3ebccfae6b590b5357e0f16532b144ed914"
+    },
+    {
+      "id": "781c4da8-0473-542a-8f15-410937ef0960",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 10,
+      "content_revision": "c83d1064352c9144e7b94f3f18b797bb2f21d801a362a1048bfb944fa1274939",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a00a245b2e84b52e60121d9d4a61623dcaa85bd295f1264f881d4afecf4500f2"
+    },
+    {
+      "id": "adecd27c-6713-50c7-bcf2-07a083ee7349",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 11,
+      "content_revision": "4bdd5ed5f7c59bf94460264049231f395544ed17e81f08b03462622705de338d",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "968b7b25df5c9a1d28434c7eef6df93ff00e5d8c7f1d5113fc9e56d783f3d762"
+    },
+    {
+      "id": "0683feae-15f0-566d-a240-822a1833d5f9",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 12,
+      "content_revision": "03884c0791c995c672217caa084859eaa73d89963324fcf2b57c210d56e10180",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "20ec4903616c05d0fff4134c4b743b0b9f809df0864508978b4b81d412a5c96b"
+    },
+    {
+      "id": "2ee8ac18-e724-5c5f-99b7-3680e295cd36",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 13,
+      "content_revision": "05b0bdf927d091f042b1c98e9950c725ec0b07ed8992f12369925f182559140a",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "5dc2b4983cc1d1947d245923bb221bc0094723f44c379ece284523af69a0511c"
+    },
+    {
+      "id": "87f02ea7-f509-512f-8cbe-bf5cde0164c7",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 14,
+      "content_revision": "14c615c6b5ff1c6d612386777f3e967483f6f203f3b706019d067ffd4c5a1e53",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a6a5c4dfa8e478fd1f786befe57849faf8c8701d098026afdf5df130279e22f2"
+    },
+    {
+      "id": "d6130034-1324-5e84-87c8-70903f526aa0",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 15,
+      "content_revision": "32b57ea189a6a82ca620a88d92a24a131afbb1340bd5f2952b47856a829da347",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "0c140c157fd84d8c3871845badc1069c53d031f69163cd7f49e91a379e68942d"
+    },
+    {
+      "id": "087def93-8104-5c33-a434-7c6501b9cd35",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 16,
+      "content_revision": "f3f4df702fafd835362b855887ad62d82543f2e9cdba53af4163cfbf1dbd6ad4",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "dcb1f4f6d121270b2ce67c90746bbdb775e1085dacccac830a01c018c2cdb67d"
+    },
+    {
+      "id": "16a01667-59e3-56d1-917c-d07d4374d8f2",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 17,
+      "content_revision": "c2d17d92fce0acb810c51055e9f36e2a3faddbe7edcd4cfa1946ab5497be9cf0",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 4,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "8b0dc1af4e1100ef875633667949b58b4c181e4b44a554651c1bf1500cb06207"
+    },
+    {
+      "id": "d78bcd7d-277b-57b5-a52f-d0aa89b99ad8",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 18,
+      "content_revision": "3b0ffa453260d4e2d5f6ba6b72a7b5c73e8e60b1b938bf39832ce8fa38aaf3f6",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "91281d2e98e46bd75181e26543dc3962c0ced971c7a1f7d7d215fac0f5b0335f"
+    },
+    {
+      "id": "672cb50f-85c2-5e9d-a96b-128217ec2aae",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 19,
+      "content_revision": "8531f9c469a5ddc27850140aba8eb1836cc1cc5a7680edf3b61cdd22a15b7ebb",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 5,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "d918a1e9f1e872f3e431383d502a4d0fd53276783d08bd817bc1c8ec9dffefbe"
+    },
+    {
+      "id": "82847dbd-f4f3-544a-beac-0384c24fcc4f",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 20,
+      "content_revision": "22ee145e6954d95016bca2d080b09135a6c627605203893dc415863b5fb41573",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 3,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "4c3b779c17cf6dd601ba5f68722fd319a3e22c0bd6dded667842b45609230046"
+    },
+    {
+      "id": "213e9259-d703-5e7b-bfdd-df2881851203",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 21,
+      "content_revision": "63118937f4f7334ff62c7afccd3c32518e965e7d48ad7b218bbe7b0b49ee37aa",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 1,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "6c45807c9ddf977d6962e6327b0aaaae3d5658ec35e288a530cc123406c0bd39"
+    },
+    {
+      "id": "15d67b94-9b35-58be-a34f-6c87362a58be",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 22,
+      "content_revision": "6e0db443aa5656fdbec53d7c0a10addc80d6555dc86f5b9622b2c178d044b26f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 2,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "ed3fddde38d44a71316159d83798a94848856d71d08141865ff4bd5f815fd5d3"
+    },
+    {
+      "id": "f21585a2-9f09-5ece-9c85-fadc3dd8f911",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 23,
+      "content_revision": "a504fa9c0ff28284e6fececa78b5adbe85af3b5bec3a5137cee1a47ba784b722",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 13,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "0a0b74be3fcf75fe424a1fe70942cf0c0a4e70fb098c78f3c1b4c1fcee07f1d4"
+    },
+    {
+      "id": "6abf07af-c26e-5f56-9394-967b0092988d",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 24,
+      "content_revision": "20ff526f0a59a938dbc29ff632f5438b66a22feebad4276b98448f668983e99f",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 6,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "a1a6712801357c5ac8d9e670899c21950541f791e77cbebcc66709ba1faa5c3a"
+    },
+    {
+      "id": "923512cc-aafd-57a0-8a27-e00ec1c8c866",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 25,
+      "content_revision": "2591621c6aa8d6b8b0b9d58463f3baad77cd20fdf21a28157b1dc2631a5a09ad",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 144,
+      "points_from_visual_source": 3,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "f1b1e2284fc8bffe97c6e350a007a9af43aa22144dfe55eab4f573894a2df609"
+    },
+    {
+      "id": "ad631c92-ba00-5c5f-9bb5-62b371f9692b",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 26,
+      "content_revision": "225b00f9b377532e873560109bee8a2942f798d10cde319ac78974dfcce0c8d4",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 18,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "66b12054c3ee623362a575e9a472d65fa2e79885a7090849c892ddfa639d090f"
+    },
+    {
+      "id": "e4d18819-469e-5fce-9a91-4e61b3410df5",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 27,
+      "content_revision": "e990112c447ad304fef1491da4e1fac8bec4fe3494da03264cbbd964d6a80281",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 20,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "71efb1e27f3361033fcafed62aae43dbe81f8961b41202f90d655cc5f31edc6c"
+    },
+    {
+      "id": "4a33be9c-0d03-54e7-8bde-362223c352f8",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 28,
+      "content_revision": "74a1fc5e92efd0d85dc6a4be46734ed7e059c2eb0e1736809ae44c8b7b6d8963",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 40,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "598127f5df6c7175b6126cc638f5ed7221870bf5cacab3f8e3e5704d4f541091"
+    },
+    {
+      "id": "edbb0676-0ad7-5801-a19b-f453ad2e8f31",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 29,
+      "content_revision": "5cb6ccb88c383b88784e1e0a6f33001442d82c80daff95655a83ac6efa6b48c5",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 133,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "936f19864951ca1d427ce656d4d03714a702a457d9cc2b857b462ed4ce5374b5"
+    },
+    {
+      "id": "6af311fa-3faf-5e5c-b3f0-271303066677",
+      "key_id": "a5842a1b-06ca-55f9-806a-29d1c733f8a8",
+      "number": 30,
+      "content_revision": "697f935dd5fabd6799049306995791e7f0d7795dd928d90101333249b0d5fda0",
+      "sources": {
+        "question": "f0a9e73d49df0a77ce5c1aad3fd768c29af4595a0796f83321af74e1b67f962c",
+        "explanation": "9ee7567a735a4d1b56a3d7fde198f0e6cc421c83c92f955c0b91760fbb1b2b09"
+      },
+      "status": "TECHNICALLY_REVIEWED",
+      "answer_from_visual_source": 16,
+      "points_from_visual_source": 4,
+      "checks": {
+        "identity": true,
+        "question_complete": true,
+        "shared_complete": true,
+        "explanation_match": true,
+        "answer_points": true,
+        "variant": true,
+        "audio_or_not_applicable": true
+      },
+      "review_seconds": null,
+      "publication_allowed": false,
+      "rights": "NOT_VERIFIED",
+      "crop_sha256": "cf32d32faaba093787586dd31a2b22ed326dc75057744fd00eb3d6fcfb756e68"
+    }
+  ],
+  "cache": {
+    "files": 211,
+    "bytes": 6982228
+  },
+  "cache_png_count": 211,
+  "cache_png_bytes": 6982228,
+  "prior_cache_png_bytes": 7000722,
+  "extractor_sha256": "f7fb47467937ab653fb254bedcd7fb7a095b8b9783b16d685d7f558492c780ad",
+  "subsequent_periodless_heading_fix": "Rebuilt all approved140; region/shared changes0; no copied approvals for changed content"
+}

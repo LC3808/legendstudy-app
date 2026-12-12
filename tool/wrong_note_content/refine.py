@@ -90,6 +90,10 @@ def extract(doc,role,variant,subject,count):
   raw=[]
   for l in ll:
    m=re.match(r'^([1-9]\d?)\.(?!\d)\s*(.*)$',l['text'])
+   if not m and role=='explanation':
+    # Some official solutions omit the period, e.g. '13 [출제의도]'.
+    # Require this explicit heading so answer grids/prose are not promoted.
+    m=re.match(r'^([1-9]\d?)\s+(\[출제의도\].*)$',l['text'])
    g=re.search(r'\[(\d{1,2})\s*[~～∼－-]\s*(\d{1,2})\]',l['text'])
    if m and int(m[1])<=count:
     # Leading-zero answer tables are excluded. Inline rows with multiple answers too.
@@ -132,6 +136,9 @@ def extract(doc,role,variant,subject,count):
   # Superscripts/fraction numerators may rise above the number's baseline.
   left=n['cols'][n['col']]-5;right=n['cols'][n['col']+1]-5 if n['col']+1<len(centres) else n['width']-20
   inline=[l['y'] for l in lines(doc[n['page']]) if left<=l['x']<right and n['y']-20<=l['y']<n['y'] and l['end']>=n['y']-5]
+  # A prose solution heading has no raised equation. Nearby numerators belong
+  # to the preceding explanation, not this heading.
+  if role=='explanation' and '[출제의도]' in n['text']:inline=[]
   n['y']=min([n['y']]+inline)
  nodes.sort(key=lambda a:(a['page'],a['col'],a['y']))
  # Repeated shared headings on same line are one block.
