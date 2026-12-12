@@ -1,0 +1,4279 @@
+[
+  {
+    "nspname": "auth",
+    "relname": "users",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{supabase_auth_admin=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin,postgres=ar*wdDxtm/supabase_auth_admin}",
+    "columns": [
+      {
+        "name": "instance_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "aud",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "role",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "email",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "encrypted_password",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "email_confirmed_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "invited_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "confirmation_token",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "confirmation_sent_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "recovery_token",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "recovery_sent_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "email_change_token_new",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "email_change",
+        "type": "character varying(255)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "email_change_sent_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "last_sign_in_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_app_meta_data",
+        "type": "jsonb",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_user_meta_data",
+        "type": "jsonb",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "is_super_admin",
+        "type": "boolean",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "phone",
+        "type": "text",
+        "default": "NULL::character varying",
+        "notnull": false
+      },
+      {
+        "name": "phone_confirmed_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "phone_change",
+        "type": "text",
+        "default": "''::character varying",
+        "notnull": false
+      },
+      {
+        "name": "phone_change_token",
+        "type": "character varying(255)",
+        "default": "''::character varying",
+        "notnull": false
+      },
+      {
+        "name": "phone_change_sent_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "confirmed_at",
+        "type": "timestamp with time zone",
+        "default": "LEAST(email_confirmed_at, phone_confirmed_at)",
+        "notnull": false
+      },
+      {
+        "name": "email_change_token_current",
+        "type": "character varying(255)",
+        "default": "''::character varying",
+        "notnull": false
+      },
+      {
+        "name": "email_change_confirm_status",
+        "type": "smallint",
+        "default": "0",
+        "notnull": false
+      },
+      {
+        "name": "banned_until",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "reauthentication_token",
+        "type": "character varying(255)",
+        "default": "''::character varying",
+        "notnull": false
+      },
+      {
+        "name": "reauthentication_sent_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "is_sso_user",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "is_anonymous",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "users_email_change_confirm_status_check",
+        "type": "c",
+        "definition": "CHECK (((email_change_confirm_status >= 0) AND (email_change_confirm_status <= 2)))"
+      },
+      {
+        "name": "users_phone_key",
+        "type": "u",
+        "definition": "UNIQUE (phone)"
+      },
+      {
+        "name": "users_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "policies": null,
+    "triggers": null,
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "account_deletion_requests",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "requested_at",
+        "type": "timestamp with time zone",
+        "default": "clock_timestamp()",
+        "notnull": true
+      },
+      {
+        "name": "scheduled_deletion_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "default": "'DELETION_PENDING'::text",
+        "notnull": true
+      },
+      {
+        "name": "cancelled_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "completed_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "phase",
+        "type": "text",
+        "default": "'PERSONAL'::text",
+        "notnull": true
+      },
+      {
+        "name": "lease_token",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "lease_until",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "retry_count",
+        "type": "integer",
+        "default": "0",
+        "notnull": true
+      },
+      {
+        "name": "next_attempt_at",
+        "type": "timestamp with time zone",
+        "default": "clock_timestamp()",
+        "notnull": true
+      },
+      {
+        "name": "error_code",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "notification_pending",
+        "type": "boolean",
+        "default": "true",
+        "notnull": true
+      },
+      {
+        "name": "provider_verified",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "benefit_capture_state",
+        "type": "text",
+        "default": "'NOT_AVAILABLE'::text",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "account_deletion_requests_benefit_capture_state_check",
+        "type": "c",
+        "definition": "CHECK ((benefit_capture_state = ANY (ARRAY['CAPTURED'::text, 'NOT_AVAILABLE'::text, 'FAILED_SAFE'::text])))"
+      },
+      {
+        "name": "account_deletion_requests_check",
+        "type": "c",
+        "definition": "CHECK ((scheduled_deletion_at = (requested_at + '336:00:00'::interval)))"
+      },
+      {
+        "name": "account_deletion_requests_check1",
+        "type": "c",
+        "definition": "CHECK (((state = 'ERASED'::text) = (completed_at IS NOT NULL)))"
+      },
+      {
+        "name": "account_deletion_requests_check2",
+        "type": "c",
+        "definition": "CHECK (((state <> 'ERASED'::text) OR ((subject_id IS NULL) AND (phase = 'DONE'::text) AND (expires_at = (completed_at + '720:00:00'::interval)))))"
+      },
+      {
+        "name": "account_deletion_requests_check3",
+        "type": "c",
+        "definition": "CHECK (((state = 'CANCELLED'::text) = (cancelled_at IS NOT NULL)))"
+      },
+      {
+        "name": "account_deletion_requests_check4",
+        "type": "c",
+        "definition": "CHECK (((lease_token IS NULL) = (lease_until IS NULL)))"
+      },
+      {
+        "name": "account_deletion_requests_error_code_check",
+        "type": "c",
+        "definition": "CHECK ((error_code = ANY (ARRAY['STORAGE_UNAVAILABLE'::text, 'PROVIDER_EXTERNAL_GATE'::text, 'FINANCE_EXTERNAL_GATE'::text, 'AUTH_UNAVAILABLE'::text, 'POSTCONDITION_FAILED'::text, 'TRANSPORT_UNAVAILABLE'::text, 'RESTORE_CHECKPOINT_UNAVAILABLE'::text])))"
+      },
+      {
+        "name": "account_deletion_requests_phase_check",
+        "type": "c",
+        "definition": "CHECK ((phase = ANY (ARRAY['PERSONAL'::text, 'STORAGE'::text, 'PROVIDER'::text, 'FINANCE'::text, 'AUTH'::text, 'VERIFY'::text, 'DONE'::text])))"
+      },
+      {
+        "name": "account_deletion_requests_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "account_deletion_requests_retry_count_check",
+        "type": "c",
+        "definition": "CHECK ((retry_count >= 0))"
+      },
+      {
+        "name": "account_deletion_requests_state_check",
+        "type": "c",
+        "definition": "CHECK ((state = ANY (ARRAY['DELETION_PENDING'::text, 'ERASING'::text, 'ERASED'::text, 'CANCELLED'::text])))"
+      },
+      {
+        "name": "account_deletion_requests_subject_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (subject_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+      }
+    ],
+    "policies": null,
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "account_private.guard_request()",
+        "definition": "CREATE TRIGGER account_deletion_immutable BEFORE UPDATE ON public.account_deletion_requests FOR EACH ROW EXECUTE FUNCTION account_private.guard_request()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "answer_key_versions",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "exam_subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "content_item_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "paper_variant",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "default": "'draft'::text",
+        "notnull": true
+      },
+      {
+        "name": "is_current",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "question_count",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "max_score",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_name",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_url",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_digest",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "points_source_name",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "points_source_url",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "points_source_digest",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "content_digest",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "fetched_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "corrected_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "correction_note",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "draft_revision",
+        "type": "bigint",
+        "default": "0",
+        "notnull": true
+      },
+      {
+        "name": "scoring_version",
+        "type": "text",
+        "default": "'mcq5-v1'::text",
+        "notnull": true
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "default": "'NOT_READY'::text",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "answer_key_versions_content_digest_check",
+        "type": "c",
+        "definition": "CHECK ((content_digest ~ '^[0-9a-f]{64}$'::text))"
+      },
+      {
+        "name": "answer_key_versions_corrected_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(corrected_at))"
+      },
+      {
+        "name": "answer_key_versions_correction",
+        "type": "c",
+        "definition": "CHECK ((((corrected_at IS NULL) AND (correction_note IS NULL)) OR ((corrected_at IS NOT NULL) AND (correction_note IS NOT NULL) AND scoring_text(correction_note, 1000))))"
+      },
+      {
+        "name": "answer_key_versions_created_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(created_at))"
+      },
+      {
+        "name": "answer_key_versions_current",
+        "type": "c",
+        "definition": "CHECK (((NOT is_current) OR (status = 'published'::text)))"
+      },
+      {
+        "name": "answer_key_versions_draft_revision_check",
+        "type": "c",
+        "definition": "CHECK ((draft_revision >= 0))"
+      },
+      {
+        "name": "answer_key_versions_family",
+        "type": "u",
+        "definition": "UNIQUE (exam_subject_id, paper_variant, version)"
+      },
+      {
+        "name": "answer_key_versions_fetched_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(fetched_at))"
+      },
+      {
+        "name": "answer_key_versions_max_score_check",
+        "type": "c",
+        "definition": "CHECK (((max_score >= 1) AND (max_score <= 1000)))"
+      },
+      {
+        "name": "answer_key_versions_paper_variant_check",
+        "type": "c",
+        "definition": "CHECK (scoring_text(paper_variant, 80))"
+      },
+      {
+        "name": "answer_key_versions_parent",
+        "type": "f",
+        "definition": "FOREIGN KEY (exam_subject_id, content_item_id) REFERENCES exam_subjects(id, content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "answer_key_versions_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "answer_key_versions_points_source",
+        "type": "c",
+        "definition": "CHECK ((((points_source_name IS NULL) AND (points_source_url IS NULL) AND (points_source_digest IS NULL)) OR ((points_source_name IS NOT NULL) AND (points_source_url IS NOT NULL) AND (points_source_digest IS NOT NULL) AND scoring_text(points_source_name, 200) AND scoring_source_url(points_source_url) AND (points_source_digest ~ '^[0-9a-f]{64}$'::text))))"
+      },
+      {
+        "name": "answer_key_versions_publication",
+        "type": "c",
+        "definition": "CHECK ((((status = 'draft'::text) AND (published_at IS NULL) AND (content_digest IS NULL)) OR ((status = ANY (ARRAY['published'::text, 'withdrawn'::text])) AND (verified_at IS NOT NULL) AND (published_at IS NOT NULL) AND (content_digest IS NOT NULL) AND (fetched_at <= verified_at) AND (verified_at <= published_at))))"
+      },
+      {
+        "name": "answer_key_versions_published_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(published_at))"
+      },
+      {
+        "name": "answer_key_versions_question_count_check",
+        "type": "c",
+        "definition": "CHECK (((question_count >= 1) AND (question_count <= 100)))"
+      },
+      {
+        "name": "answer_key_versions_scope",
+        "type": "u",
+        "definition": "UNIQUE (id, exam_subject_id, paper_variant, max_score)"
+      },
+      {
+        "name": "answer_key_versions_scoring_version_check",
+        "type": "c",
+        "definition": "CHECK ((scoring_version = ANY (ARRAY['mcq5-v1'::text, 'mixed-v2'::text, 'mixed-v3-decimal'::text])))"
+      },
+      {
+        "name": "answer_key_versions_source_digest_check",
+        "type": "c",
+        "definition": "CHECK ((source_digest ~ '^[0-9a-f]{64}$'::text))"
+      },
+      {
+        "name": "answer_key_versions_source_name_check",
+        "type": "c",
+        "definition": "CHECK (scoring_text(source_name, 200))"
+      },
+      {
+        "name": "answer_key_versions_source_url_check",
+        "type": "c",
+        "definition": "CHECK (scoring_source_url(source_url))"
+      },
+      {
+        "name": "answer_key_versions_status_check",
+        "type": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))"
+      },
+      {
+        "name": "answer_key_versions_verification_status_check",
+        "type": "c",
+        "definition": "CHECK ((verification_status = ANY (ARRAY['READY'::text, 'PARTIAL'::text, 'NOT_READY'::text])))"
+      },
+      {
+        "name": "answer_key_versions_verified_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(verified_at))"
+      },
+      {
+        "name": "answer_key_versions_version_check",
+        "type": "c",
+        "definition": "CHECK ((version > 0))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "((status = 'published'::text) AND (EXISTS ( SELECT 1\n   FROM (exam_subjects es\n     JOIN content_items c ON ((c.id = es.content_item_id)))\n  WHERE ((es.id = answer_key_versions.exam_subject_id) AND (es.content_item_id = answer_key_versions.content_item_id) AND es.is_active AND c.is_active))))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "answer_key_versions",
+        "permissive": "PERMISSIVE",
+        "policyname": "answer_key_versions_public_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "scoring_publication_guard()",
+        "definition": "CREATE TRIGGER scoring_key_publication BEFORE INSERT OR DELETE OR UPDATE ON public.answer_key_versions FOR EACH ROW EXECUTE FUNCTION scoring_publication_guard()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "exam_subject_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_item_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "paper_variant"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "version"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "status"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "is_current"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "question_count"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "max_score"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_name"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_url"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_digest"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "points_source_name"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "points_source_url"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "points_source_digest"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_digest"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "fetched_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "verified_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "published_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "scoring_version"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "verification_status"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "content_items",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "source_post_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_content_key",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "content_type",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source_url",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source_updated_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "feed_updated_at",
+        "type": "timestamp with time zone",
+        "default": "GREATEST(published_at, source_updated_at)",
+        "notnull": false
+      },
+      {
+        "name": "thumbnail_url",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "merged_into_content_item_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "content_items_content_type_check",
+        "type": "c",
+        "definition": "CHECK ((content_type = ANY (ARRAY['exam'::text, 'study_material'::text, 'education_column'::text, 'university_essay'::text, 'admissions_info'::text, 'other'::text])))"
+      },
+      {
+        "name": "content_items_id_type",
+        "type": "u",
+        "definition": "UNIQUE (id, content_type)"
+      },
+      {
+        "name": "content_items_merge_state",
+        "type": "c",
+        "definition": "CHECK (((merged_into_content_item_id IS NULL) OR ((merged_into_content_item_id <> id) AND (NOT is_active))))"
+      },
+      {
+        "name": "content_items_merged_into_content_item_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (merged_into_content_item_id) REFERENCES content_items(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "content_items_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "content_items_slug_check",
+        "type": "c",
+        "definition": "CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))"
+      },
+      {
+        "name": "content_items_slug_key",
+        "type": "u",
+        "definition": "UNIQUE (slug)"
+      },
+      {
+        "name": "content_items_source_content_key_check",
+        "type": "c",
+        "definition": "CHECK ((source_content_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))"
+      },
+      {
+        "name": "content_items_source_identity",
+        "type": "u",
+        "definition": "UNIQUE (source_post_id, source_content_key)"
+      },
+      {
+        "name": "content_items_source_post_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (source_post_id) REFERENCES source_posts(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "content_items_source_url_check",
+        "type": "c",
+        "definition": "CHECK ((source_url ~* '^https?://[^/[:space:]]+'::text))"
+      },
+      {
+        "name": "content_items_thumbnail_url_check",
+        "type": "c",
+        "definition": "CHECK (((thumbnail_url IS NULL) OR (thumbnail_url ~* '^https?://[^/[:space:]]+'::text)))"
+      },
+      {
+        "name": "content_items_title_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(title) <> ''::text))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "is_active",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "content_items",
+        "permissive": "PERMISSIVE",
+        "policyname": "content_items_public_active_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "legendstudy_material_sync"
+        ],
+        "tablename": "content_items",
+        "permissive": "PERMISSIVE",
+        "policyname": "material_sync_worker",
+        "schemaname": "public",
+        "with_check": "true"
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "set_updated_at()",
+        "definition": "CREATE TRIGGER content_items_updated_at BEFORE UPDATE ON public.content_items FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "slug"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_type"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres,legendstudy_material_sync=w/postgres}",
+        "column": "title"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "summary"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_url"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres,legendstudy_material_sync=w/postgres}",
+        "column": "published_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres,legendstudy_material_sync=w/postgres}",
+        "column": "source_updated_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "feed_updated_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "thumbnail_url"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "is_active"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "exam_questions",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=arwd/postgres}",
+    "columns": [
+      {
+        "name": "answer_key_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "question_number",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "answer_type",
+        "type": "text",
+        "default": "'multiple_choice'::text",
+        "notnull": true
+      },
+      {
+        "name": "correct_answer",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "points",
+        "type": "numeric",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "accepted_answers",
+        "type": "smallint[]",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "all_credit",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "question_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "domain",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "item_type",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      }
+    ],
+    "constraints": [
+      {
+        "name": "exam_questions_answer_key_version_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "exam_questions_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (answer_key_version_id, question_number)"
+      },
+      {
+        "name": "exam_questions_points_check",
+        "type": "c",
+        "definition": "CHECK (((points > (0)::numeric) AND (points <= (100)::numeric) AND (scale(points) <= 3)))"
+      },
+      {
+        "name": "exam_questions_question_number_check",
+        "type": "c",
+        "definition": "CHECK (((question_number >= 1) AND (question_number <= 100)))"
+      },
+      {
+        "name": "typed_question_valid",
+        "type": "c",
+        "definition": "CHECK ((((accepted_answers IS NULL) AND (answer_type = 'multiple_choice'::text) AND ((correct_answer >= 1) AND (correct_answer <= 5)) AND (correct_answer IS NOT NULL) AND (NOT all_credit) AND (question_id IS NULL)) OR ((accepted_answers IS NOT NULL) AND (correct_answer IS NULL) AND (question_id IS NOT NULL) AND scoring_typed_question_valid(answer_type, accepted_answers, all_credit))))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM answer_key_versions k\n  WHERE (k.id = exam_questions.answer_key_version_id)))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "exam_questions",
+        "permissive": "PERMISSIVE",
+        "policyname": "exam_questions_public_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "scoring_question_guard()",
+        "definition": "CREATE TRIGGER scoring_question_guard BEFORE INSERT OR DELETE OR UPDATE ON public.exam_questions FOR EACH ROW EXECUTE FUNCTION scoring_question_guard()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "exam_subjects",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "content_item_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_subject_key",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_subject_label",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "taxonomy_version",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "mapping_status",
+        "type": "text",
+        "default": "'unmapped'::text",
+        "notnull": true
+      },
+      {
+        "name": "mapping_confidence",
+        "type": "numeric(4,3)",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "mapping_note",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "mapping_rule_version",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "display_order",
+        "type": "integer",
+        "default": "0",
+        "notnull": true
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "exam_subjects_content_item_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (content_item_id) REFERENCES exams(content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "exam_subjects_display_order_check",
+        "type": "c",
+        "definition": "CHECK ((display_order >= 0))"
+      },
+      {
+        "name": "exam_subjects_id_content",
+        "type": "u",
+        "definition": "UNIQUE (id, content_item_id)"
+      },
+      {
+        "name": "exam_subjects_mapping_confidence_check",
+        "type": "c",
+        "definition": "CHECK (((mapping_confidence >= (0)::numeric) AND (mapping_confidence <= (1)::numeric)))"
+      },
+      {
+        "name": "exam_subjects_mapping_state",
+        "type": "c",
+        "definition": "CHECK ((((mapping_status = ANY (ARRAY['unmapped'::text, 'unmappable'::text])) AND (subject_id IS NULL) AND (taxonomy_version IS NULL) AND (mapping_confidence IS NULL) AND (verified_at IS NULL)) OR ((mapping_status = 'provisional'::text) AND (subject_id IS NOT NULL) AND (taxonomy_version IS NOT NULL) AND (mapping_confidence IS NOT NULL) AND (verified_at IS NULL)) OR ((mapping_status = 'verified'::text) AND (subject_id IS NOT NULL) AND (taxonomy_version IS NOT NULL) AND (verified_at IS NOT NULL))))"
+      },
+      {
+        "name": "exam_subjects_mapping_status_check",
+        "type": "c",
+        "definition": "CHECK ((mapping_status = ANY (ARRAY['unmapped'::text, 'unmappable'::text, 'provisional'::text, 'verified'::text])))"
+      },
+      {
+        "name": "exam_subjects_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "exam_subjects_source_identity",
+        "type": "u",
+        "definition": "UNIQUE (content_item_id, source_subject_key)"
+      },
+      {
+        "name": "exam_subjects_source_subject_key_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(source_subject_key) <> ''::text))"
+      },
+      {
+        "name": "exam_subjects_versioned_mapping",
+        "type": "f",
+        "definition": "FOREIGN KEY (subject_id, taxonomy_version) REFERENCES subjects(id, taxonomy_version) MATCH FULL ON DELETE RESTRICT"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "(is_active AND (EXISTS ( SELECT 1\n   FROM content_items c\n  WHERE ((c.id = exam_subjects.content_item_id) AND c.is_active))))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "exam_subjects",
+        "permissive": "PERMISSIVE",
+        "policyname": "exam_subjects_public_active_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "legendstudy_material_sync"
+        ],
+        "tablename": "exam_subjects",
+        "permissive": "PERMISSIVE",
+        "policyname": "material_sync_worker",
+        "schemaname": "public",
+        "with_check": "true"
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "set_updated_at()",
+        "definition": "CREATE TRIGGER exam_subjects_updated_at BEFORE UPDATE ON public.exam_subjects FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_item_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "subject_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "raw_subject_label"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "taxonomy_version"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "mapping_status"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "display_order"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "is_active"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "exams",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+    "columns": [
+      {
+        "name": "content_item_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "content_type",
+        "type": "text",
+        "default": "'exam'::text",
+        "notnull": false
+      },
+      {
+        "name": "year",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "academic_year",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "exam_month",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "exam_date",
+        "type": "date",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "sort_date",
+        "type": "date",
+        "default": "\nCASE\n    WHEN (exam_date IS NOT NULL) THEN exam_date\n    WHEN ((year IS NOT NULL) AND (exam_month IS NOT NULL)) THEN make_date((year)::integer, (exam_month)::integer, 1)\n    WHEN (year IS NOT NULL) THEN make_date((year)::integer, 1, 1)\n    ELSE NULL::date\nEND",
+        "notnull": false
+      },
+      {
+        "name": "grade_level",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_grade_label",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "exam_type",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_exam_type",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "exam_round",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "curriculum_version",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "normalization_note",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "exams_academic_year_check",
+        "type": "c",
+        "definition": "CHECK (((academic_year >= 1900) AND (academic_year <= 2200)))"
+      },
+      {
+        "name": "exams_calendar_year_matches_date",
+        "type": "c",
+        "definition": "CHECK (((exam_date IS NULL) OR (year IS NULL) OR (EXTRACT(year FROM exam_date) = (year)::numeric)))"
+      },
+      {
+        "name": "exams_content_type",
+        "type": "f",
+        "definition": "FOREIGN KEY (content_item_id, content_type) REFERENCES content_items(id, content_type) ON DELETE RESTRICT"
+      },
+      {
+        "name": "exams_exam_month_check",
+        "type": "c",
+        "definition": "CHECK (((exam_month >= 1) AND (exam_month <= 12)))"
+      },
+      {
+        "name": "exams_exam_type_check",
+        "type": "c",
+        "definition": "CHECK ((exam_type = ANY (ARRAY['school_assessment'::text, 'national_mock'::text, 'evaluation_mock'::text, 'csat'::text, 'preliminary'::text, 'other'::text])))"
+      },
+      {
+        "name": "exams_grade_level_check",
+        "type": "c",
+        "definition": "CHECK ((grade_level = ANY (ARRAY[1, 2, 3])))"
+      },
+      {
+        "name": "exams_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (content_item_id)"
+      },
+      {
+        "name": "exams_year_check",
+        "type": "c",
+        "definition": "CHECK (((year >= 1900) AND (year <= 2200)))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM content_items c\n  WHERE ((c.id = exams.content_item_id) AND c.is_active)))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "exams",
+        "permissive": "PERMISSIVE",
+        "policyname": "exams_public_active_select",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "qual": "true",
+        "roles": [
+          "legendstudy_material_sync"
+        ],
+        "tablename": "exams",
+        "permissive": "PERMISSIVE",
+        "policyname": "material_sync_worker",
+        "schemaname": "public",
+        "with_check": "true"
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "set_updated_at()",
+        "definition": "CREATE TRIGGER exams_updated_at BEFORE UPDATE ON public.exams FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_item_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_type"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "year"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "academic_year"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "exam_month"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "exam_date"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "sort_date"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "grade_level"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "exam_type"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "exam_round"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "curriculum_version"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "grade_cutoff_references",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "content_item_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "exam_subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "elective_key",
+        "type": "text",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "name": "elective_label",
+        "type": "text",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "name": "grade",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "revision",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "is_current",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "default": "'draft'::text",
+        "notnull": true
+      },
+      {
+        "name": "raw_score",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_score_min",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_score_max",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "standard_score",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "percentile",
+        "type": "numeric",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "assessment_method",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "raw_certainty",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "standard_certainty",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_url",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "raw_source_url",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "standard_source_url",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source_digest",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_name",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "fetched_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "correction_note",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      }
+    ],
+    "constraints": [
+      {
+        "name": "grade_cutoff_references_assessment_method_check",
+        "type": "c",
+        "definition": "CHECK ((assessment_method = ANY (ARRAY['absolute'::text, 'relative'::text])))"
+      },
+      {
+        "name": "grade_cutoff_references_check",
+        "type": "c",
+        "definition": "CHECK (((raw_score_min IS NULL) = (raw_score_max IS NULL)))"
+      },
+      {
+        "name": "grade_cutoff_references_check1",
+        "type": "c",
+        "definition": "CHECK ((raw_score_min <= raw_score_max))"
+      },
+      {
+        "name": "grade_cutoff_references_check2",
+        "type": "c",
+        "definition": "CHECK (((raw_score IS NULL) OR (raw_score_min IS NULL)))"
+      },
+      {
+        "name": "grade_cutoff_references_check3",
+        "type": "c",
+        "definition": "CHECK (((NOT is_current) OR (status = 'published'::text)))"
+      },
+      {
+        "name": "grade_cutoff_references_check4",
+        "type": "c",
+        "definition": "CHECK (((status <> 'published'::text) OR (verified_at IS NOT NULL)))"
+      },
+      {
+        "name": "grade_cutoff_references_check5",
+        "type": "c",
+        "definition": "CHECK ((((raw_score IS NULL) AND (raw_score_min IS NULL)) OR (raw_source_url IS NOT NULL)))"
+      },
+      {
+        "name": "grade_cutoff_references_check6",
+        "type": "c",
+        "definition": "CHECK (((standard_score IS NULL) OR (standard_source_url IS NOT NULL)))"
+      },
+      {
+        "name": "grade_cutoff_references_content_item_id_exam_subject_id_ele_key",
+        "type": "u",
+        "definition": "UNIQUE (content_item_id, exam_subject_id, elective_key, grade, revision)"
+      },
+      {
+        "name": "grade_cutoff_references_elective_key_check",
+        "type": "c",
+        "definition": "CHECK ((length(elective_key) <= 80))"
+      },
+      {
+        "name": "grade_cutoff_references_elective_label_check",
+        "type": "c",
+        "definition": "CHECK ((length(elective_label) <= 80))"
+      },
+      {
+        "name": "grade_cutoff_references_exam_subject_id_content_item_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (exam_subject_id, content_item_id) REFERENCES exam_subjects(id, content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "grade_cutoff_references_grade_check",
+        "type": "c",
+        "definition": "CHECK (((grade >= 1) AND (grade <= 9)))"
+      },
+      {
+        "name": "grade_cutoff_references_percentile_check",
+        "type": "c",
+        "definition": "CHECK (((percentile >= (0)::numeric) AND (percentile <= (100)::numeric)))"
+      },
+      {
+        "name": "grade_cutoff_references_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "grade_cutoff_references_raw_certainty_check",
+        "type": "c",
+        "definition": "CHECK ((raw_certainty = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unspecified'::text])))"
+      },
+      {
+        "name": "grade_cutoff_references_raw_score_check",
+        "type": "c",
+        "definition": "CHECK (((raw_score >= 0) AND (raw_score <= 100)))"
+      },
+      {
+        "name": "grade_cutoff_references_raw_score_max_check",
+        "type": "c",
+        "definition": "CHECK (((raw_score_max >= 0) AND (raw_score_max <= 100)))"
+      },
+      {
+        "name": "grade_cutoff_references_raw_score_min_check",
+        "type": "c",
+        "definition": "CHECK (((raw_score_min >= 0) AND (raw_score_min <= 100)))"
+      },
+      {
+        "name": "grade_cutoff_references_raw_source_url_check",
+        "type": "c",
+        "definition": "CHECK ((raw_source_url ~~ 'https://%'::text))"
+      },
+      {
+        "name": "grade_cutoff_references_revision_check",
+        "type": "c",
+        "definition": "CHECK ((revision > 0))"
+      },
+      {
+        "name": "grade_cutoff_references_source_digest_check",
+        "type": "c",
+        "definition": "CHECK ((source_digest ~ '^[0-9a-f]{64}$'::text))"
+      },
+      {
+        "name": "grade_cutoff_references_source_url_check",
+        "type": "c",
+        "definition": "CHECK ((source_url ~~ 'https://%'::text))"
+      },
+      {
+        "name": "grade_cutoff_references_standard_certainty_check",
+        "type": "c",
+        "definition": "CHECK ((standard_certainty = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unspecified'::text])))"
+      },
+      {
+        "name": "grade_cutoff_references_standard_score_check",
+        "type": "c",
+        "definition": "CHECK (((standard_score >= 0) AND (standard_score <= 200)))"
+      },
+      {
+        "name": "grade_cutoff_references_standard_source_url_check",
+        "type": "c",
+        "definition": "CHECK ((standard_source_url ~~ 'https://%'::text))"
+      },
+      {
+        "name": "grade_cutoff_references_status_check",
+        "type": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))"
+      }
+    ],
+    "policies": null,
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "guard_grade_cutoff_reference()",
+        "definition": "CREATE TRIGGER grade_cutoff_reference_immutable BEFORE DELETE OR UPDATE ON public.grade_cutoff_references FOR EACH ROW EXECUTE FUNCTION guard_grade_cutoff_reference()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "grade_cutoff_versions",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwd/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "exam_subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "content_item_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "paper_variant",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "default": "'draft'::text",
+        "notnull": true
+      },
+      {
+        "name": "is_current",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "basis",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "certainty",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "max_score",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "minimum_scores",
+        "type": "smallint[]",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_name",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_url",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "source_digest",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "content_digest",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "fetched_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "corrected_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "correction_note",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      }
+    ],
+    "constraints": [
+      {
+        "name": "grade_cutoff_versions_bands",
+        "type": "c",
+        "definition": "CHECK (scoring_cutoffs_valid(minimum_scores, max_score))"
+      },
+      {
+        "name": "grade_cutoff_versions_basis",
+        "type": "c",
+        "definition": "CHECK ((((basis = 'raw_absolute'::text) AND (certainty = 'confirmed'::text)) OR ((basis = 'raw_estimate'::text) AND (certainty = 'estimated'::text))))"
+      },
+      {
+        "name": "grade_cutoff_versions_basis_check",
+        "type": "c",
+        "definition": "CHECK ((basis = ANY (ARRAY['raw_absolute'::text, 'raw_estimate'::text])))"
+      },
+      {
+        "name": "grade_cutoff_versions_certainty_check",
+        "type": "c",
+        "definition": "CHECK ((certainty = ANY (ARRAY['confirmed'::text, 'estimated'::text])))"
+      },
+      {
+        "name": "grade_cutoff_versions_content_digest_check",
+        "type": "c",
+        "definition": "CHECK ((content_digest ~ '^[0-9a-f]{64}$'::text))"
+      },
+      {
+        "name": "grade_cutoff_versions_corrected_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(corrected_at))"
+      },
+      {
+        "name": "grade_cutoff_versions_correction",
+        "type": "c",
+        "definition": "CHECK ((((corrected_at IS NULL) AND (correction_note IS NULL)) OR ((corrected_at IS NOT NULL) AND (correction_note IS NOT NULL) AND scoring_text(correction_note, 1000))))"
+      },
+      {
+        "name": "grade_cutoff_versions_created_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(created_at))"
+      },
+      {
+        "name": "grade_cutoff_versions_current",
+        "type": "c",
+        "definition": "CHECK (((NOT is_current) OR (status = 'published'::text)))"
+      },
+      {
+        "name": "grade_cutoff_versions_family",
+        "type": "u",
+        "definition": "UNIQUE (exam_subject_id, paper_variant, version)"
+      },
+      {
+        "name": "grade_cutoff_versions_fetched_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(fetched_at))"
+      },
+      {
+        "name": "grade_cutoff_versions_max_score_check",
+        "type": "c",
+        "definition": "CHECK (((max_score >= 1) AND (max_score <= 1000)))"
+      },
+      {
+        "name": "grade_cutoff_versions_paper_variant_check",
+        "type": "c",
+        "definition": "CHECK (scoring_text(paper_variant, 80))"
+      },
+      {
+        "name": "grade_cutoff_versions_parent",
+        "type": "f",
+        "definition": "FOREIGN KEY (exam_subject_id, content_item_id) REFERENCES exam_subjects(id, content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "grade_cutoff_versions_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "grade_cutoff_versions_publication",
+        "type": "c",
+        "definition": "CHECK ((((status = 'draft'::text) AND (published_at IS NULL) AND (content_digest IS NULL)) OR ((status = ANY (ARRAY['published'::text, 'withdrawn'::text])) AND (verified_at IS NOT NULL) AND (published_at IS NOT NULL) AND (content_digest IS NOT NULL) AND (fetched_at <= verified_at) AND (verified_at <= published_at))))"
+      },
+      {
+        "name": "grade_cutoff_versions_published_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(published_at))"
+      },
+      {
+        "name": "grade_cutoff_versions_scope",
+        "type": "u",
+        "definition": "UNIQUE (id, exam_subject_id, paper_variant, max_score)"
+      },
+      {
+        "name": "grade_cutoff_versions_source_digest_check",
+        "type": "c",
+        "definition": "CHECK ((source_digest ~ '^[0-9a-f]{64}$'::text))"
+      },
+      {
+        "name": "grade_cutoff_versions_source_name_check",
+        "type": "c",
+        "definition": "CHECK (scoring_text(source_name, 200))"
+      },
+      {
+        "name": "grade_cutoff_versions_source_url_check",
+        "type": "c",
+        "definition": "CHECK (scoring_source_url(source_url))"
+      },
+      {
+        "name": "grade_cutoff_versions_status_check",
+        "type": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))"
+      },
+      {
+        "name": "grade_cutoff_versions_verified_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(verified_at))"
+      },
+      {
+        "name": "grade_cutoff_versions_version_check",
+        "type": "c",
+        "definition": "CHECK ((version > 0))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "((status = 'published'::text) AND (EXISTS ( SELECT 1\n   FROM (exam_subjects es\n     JOIN content_items c ON ((c.id = es.content_item_id)))\n  WHERE ((es.id = grade_cutoff_versions.exam_subject_id) AND (es.content_item_id = grade_cutoff_versions.content_item_id) AND es.is_active AND c.is_active))))",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "grade_cutoff_versions",
+        "permissive": "PERMISSIVE",
+        "policyname": "grade_cutoff_versions_public_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "scoring_publication_guard()",
+        "definition": "CREATE TRIGGER scoring_cutoff_publication BEFORE INSERT OR DELETE OR UPDATE ON public.grade_cutoff_versions FOR EACH ROW EXECUTE FUNCTION scoring_publication_guard()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "exam_subject_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_item_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "paper_variant"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "version"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "status"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "is_current"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "basis"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "certainty"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "max_score"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "minimum_scores"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_name"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_url"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "source_digest"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "content_digest"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "fetched_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "verified_at"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "published_at"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_exam_answers",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=r/postgres}",
+    "columns": [
+      {
+        "name": "attempt_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "question_number",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "answer_key_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "submitted_answer",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "correct_answer_snapshot",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "points_snapshot",
+        "type": "numeric",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "is_correct",
+        "type": "boolean",
+        "default": "(all_credit_snapshot OR COALESCE((submitted_answer = ANY (accepted_answers_snapshot)), (submitted_answer = correct_answer_snapshot), false))",
+        "notnull": false
+      },
+      {
+        "name": "answer_type",
+        "type": "text",
+        "default": "'multiple_choice'::text",
+        "notnull": true
+      },
+      {
+        "name": "accepted_answers_snapshot",
+        "type": "smallint[]",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "all_credit_snapshot",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "question_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "domain",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "item_type",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "awarded_points",
+        "type": "numeric",
+        "default": "\nCASE\n    WHEN (all_credit_snapshot OR COALESCE((submitted_answer = ANY (accepted_answers_snapshot)), (submitted_answer = correct_answer_snapshot), false)) THEN points_snapshot\n    ELSE (0)::numeric\nEND",
+        "notnull": false
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_exam_answers_attempt",
+        "type": "f",
+        "definition": "FOREIGN KEY (attempt_id, answer_key_version_id) REFERENCES mock_exam_attempts(id, answer_key_version_id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_exam_answers_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (attempt_id, question_number)"
+      },
+      {
+        "name": "mock_exam_answers_points_snapshot_check",
+        "type": "c",
+        "definition": "CHECK (((points_snapshot > (0)::numeric) AND (points_snapshot <= (100)::numeric) AND (scale(points_snapshot) <= 3)))"
+      },
+      {
+        "name": "mock_exam_answers_question",
+        "type": "f",
+        "definition": "FOREIGN KEY (answer_key_version_id, question_number) REFERENCES exam_questions(answer_key_version_id, question_number) ON DELETE RESTRICT"
+      },
+      {
+        "name": "scoring_answers_consistency",
+        "type": "t",
+        "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+      },
+      {
+        "name": "typed_snapshot_valid",
+        "type": "c",
+        "definition": "CHECK ((((accepted_answers_snapshot IS NULL) AND (answer_type = 'multiple_choice'::text) AND ((correct_answer_snapshot >= 1) AND (correct_answer_snapshot <= 5)) AND (correct_answer_snapshot IS NOT NULL) AND (NOT all_credit_snapshot) AND (question_id IS NULL) AND ((submitted_answer IS NULL) OR ((submitted_answer >= 1) AND (submitted_answer <= 5)))) OR ((accepted_answers_snapshot IS NOT NULL) AND (question_id IS NOT NULL) AND scoring_typed_question_valid(answer_type, accepted_answers_snapshot, all_credit_snapshot) AND (NOT (correct_answer_snapshot IS DISTINCT FROM\nCASE\n    WHEN (cardinality(accepted_answers_snapshot) = 1) THEN accepted_answers_snapshot[1]\n    ELSE NULL::smallint\nEND)) AND ((submitted_answer IS NULL) OR ((answer_type = 'multiple_choice'::text) AND ((submitted_answer >= 1) AND (submitted_answer <= 5))) OR ((answer_type = 'numeric'::text) AND ((submitted_answer >= 0) AND (submitted_answer <= 999)))))))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "account_service_allowed()",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_answers",
+        "permissive": "RESTRICTIVE",
+        "policyname": "account_lifecycle_restriction",
+        "schemaname": "public",
+        "with_check": "account_service_allowed()"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM mock_exam_attempts a\n  WHERE ((a.id = mock_exam_answers.attempt_id) AND (a.user_id = ( SELECT auth.uid() AS uid)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_answers",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_exam_answers_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "scoring_answer_guard()",
+        "definition": "CREATE TRIGGER scoring_answer_guard BEFORE DELETE OR UPDATE ON public.mock_exam_answers FOR EACH ROW EXECUTE FUNCTION scoring_answer_guard()"
+      },
+      {
+        "enabled": "O",
+        "function": "scoring_attempt_consistency()",
+        "definition": "CREATE CONSTRAINT TRIGGER scoring_answers_consistency AFTER INSERT ON public.mock_exam_answers DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION scoring_attempt_consistency()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "awarded_points"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_exam_attempts",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,authenticated=d/postgres,service_role=rd/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "study_session_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "exam_subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "paper_variant",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "answer_key_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade_cutoff_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "scoring_version",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "submitted_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "raw_score",
+        "type": "numeric",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "max_score",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "question_count",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "correct_count",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "unanswered_count",
+        "type": "smallint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "grade_status",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "request_payload",
+        "type": "jsonb",
+        "default": null,
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_exam_attempts_check",
+        "type": "c",
+        "definition": "CHECK (((raw_score >= (0)::numeric) AND (raw_score <= (max_score)::numeric)))"
+      },
+      {
+        "name": "mock_exam_attempts_correct_count_check",
+        "type": "c",
+        "definition": "CHECK ((correct_count >= 0))"
+      },
+      {
+        "name": "mock_exam_attempts_counts",
+        "type": "c",
+        "definition": "CHECK (((correct_count <= question_count) AND (unanswered_count <= question_count) AND ((scoring_version = ANY (ARRAY['mixed-v2'::text, 'mixed-v3-decimal'::text])) OR ((correct_count + unanswered_count) <= question_count))))"
+      },
+      {
+        "name": "mock_exam_attempts_created_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(created_at))"
+      },
+      {
+        "name": "mock_exam_attempts_cutoff",
+        "type": "f",
+        "definition": "FOREIGN KEY (grade_cutoff_version_id, exam_subject_id, paper_variant, max_score) REFERENCES grade_cutoff_versions(id, exam_subject_id, paper_variant, max_score) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_attempts_grade",
+        "type": "c",
+        "definition": "CHECK ((((grade IS NULL) AND (grade_status = 'unavailable'::text) AND (grade_cutoff_version_id IS NULL)) OR ((grade IS NOT NULL) AND (grade_status = ANY (ARRAY['estimated'::text, 'confirmed'::text])) AND (grade_cutoff_version_id IS NOT NULL))))"
+      },
+      {
+        "name": "mock_exam_attempts_grade_check",
+        "type": "c",
+        "definition": "CHECK (((grade >= 1) AND (grade <= 9)))"
+      },
+      {
+        "name": "mock_exam_attempts_grade_status_check",
+        "type": "c",
+        "definition": "CHECK ((grade_status = ANY (ARRAY['unavailable'::text, 'estimated'::text, 'confirmed'::text])))"
+      },
+      {
+        "name": "mock_exam_attempts_id_key",
+        "type": "u",
+        "definition": "UNIQUE (id, answer_key_version_id)"
+      },
+      {
+        "name": "mock_exam_attempts_key",
+        "type": "f",
+        "definition": "FOREIGN KEY (answer_key_version_id, exam_subject_id, paper_variant, max_score) REFERENCES answer_key_versions(id, exam_subject_id, paper_variant, max_score) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_attempts_max_score_check",
+        "type": "c",
+        "definition": "CHECK (((max_score >= 1) AND (max_score <= 1000)))"
+      },
+      {
+        "name": "mock_exam_attempts_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "mock_exam_attempts_question_count_check",
+        "type": "c",
+        "definition": "CHECK (((question_count >= 1) AND (question_count <= 100)))"
+      },
+      {
+        "name": "mock_exam_attempts_request_payload_check",
+        "type": "c",
+        "definition": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))"
+      },
+      {
+        "name": "mock_exam_attempts_score_precision",
+        "type": "c",
+        "definition": "CHECK ((scale(raw_score) <= 3))"
+      },
+      {
+        "name": "mock_exam_attempts_scoring_version_check",
+        "type": "c",
+        "definition": "CHECK ((scoring_version = ANY (ARRAY['mcq5-v1'::text, 'mixed-v2'::text, 'mixed-v3-decimal'::text])))"
+      },
+      {
+        "name": "mock_exam_attempts_study",
+        "type": "f",
+        "definition": "FOREIGN KEY (study_session_id, user_id) REFERENCES study_sessions(id, user_id) ON DELETE SET NULL (study_session_id)"
+      },
+      {
+        "name": "mock_exam_attempts_study_session_id_key",
+        "type": "u",
+        "definition": "UNIQUE (study_session_id)"
+      },
+      {
+        "name": "mock_exam_attempts_submitted_at_check",
+        "type": "c",
+        "definition": "CHECK (isfinite(submitted_at))"
+      },
+      {
+        "name": "mock_exam_attempts_unanswered_count_check",
+        "type": "c",
+        "definition": "CHECK ((unanswered_count >= 0))"
+      },
+      {
+        "name": "mock_exam_attempts_user_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "scoring_attempt_consistency",
+        "type": "t",
+        "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "account_service_allowed()",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_attempts",
+        "permissive": "RESTRICTIVE",
+        "policyname": "account_lifecycle_restriction",
+        "schemaname": "public",
+        "with_check": "account_service_allowed()"
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_attempts",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_exam_attempts_owner_delete",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_attempts",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_exam_attempts_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "account_private.caller_write_gate()",
+        "definition": "CREATE TRIGGER account_lifecycle_statement BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH STATEMENT EXECUTE FUNCTION account_private.caller_write_gate()"
+      },
+      {
+        "enabled": "O",
+        "function": "account_private.personal_write_gate()",
+        "definition": "CREATE TRIGGER account_lifecycle_write BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION account_private.personal_write_gate()"
+      },
+      {
+        "enabled": "O",
+        "function": "capture_mock_result_trigger()",
+        "definition": "CREATE TRIGGER mock_result_capture AFTER INSERT ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION capture_mock_result_trigger()"
+      },
+      {
+        "enabled": "O",
+        "function": "scoring_attempt_consistency()",
+        "definition": "CREATE CONSTRAINT TRIGGER scoring_attempt_consistency AFTER INSERT ON public.mock_exam_attempts DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION scoring_attempt_consistency()"
+      },
+      {
+        "enabled": "O",
+        "function": "scoring_attempt_guard()",
+        "definition": "CREATE TRIGGER scoring_attempt_guard BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION scoring_attempt_guard()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "user_id"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "study_session_id"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "exam_subject_id"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "paper_variant"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "answer_key_version_id"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "grade_cutoff_version_id"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "scoring_version"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "submitted_at"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "created_at"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "raw_score"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "max_score"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "question_count"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "correct_count"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "unanswered_count"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "grade"
+      },
+      {
+        "acl": "{authenticated=r/postgres}",
+        "column": "grade_status"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_exam_result_snapshots",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "attempt_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "exam_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "exam_subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "answer_key_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "exam_title",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "subject_label",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "year",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "academic_year",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "exam_date",
+        "type": "date",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "grade_level",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "subject_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "paper_variant",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "raw_score",
+        "type": "numeric",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "max_score",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade_best",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "grade_worst",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "actual_grade",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "grade_kind",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade_basis",
+        "type": "jsonb",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "cutoff_revision",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "submitted_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "input_method",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "attempt_number",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "captured_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "metadata_origin",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_exam_result_snapshots_actual_grade_check",
+        "type": "c",
+        "definition": "CHECK (((actual_grade >= 1) AND (actual_grade <= 9)))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_answer_key_version_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_result_snapshots_attempt_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (attempt_id) REFERENCES mock_exam_attempts(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_exam_result_snapshots_attempt_number_check",
+        "type": "c",
+        "definition": "CHECK ((attempt_number > 0))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_check",
+        "type": "c",
+        "definition": "CHECK (((raw_score >= (0)::numeric) AND (raw_score <= (max_score)::numeric)))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_check1",
+        "type": "c",
+        "definition": "CHECK ((((grade_kind = 'unavailable'::text) AND (grade_best IS NULL) AND (grade_worst IS NULL)) OR ((grade_kind <> 'unavailable'::text) AND ((grade_best >= 1) AND (grade_best <= 9)) AND ((grade_worst >= grade_best) AND (grade_worst <= 9)))))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_exam_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (exam_id) REFERENCES exams(content_item_id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_result_snapshots_exam_subject_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (exam_subject_id) REFERENCES exam_subjects(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_exam_result_snapshots_grade_kind_check",
+        "type": "c",
+        "definition": "CHECK ((grade_kind = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unavailable'::text])))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_input_method_check",
+        "type": "c",
+        "definition": "CHECK ((input_method = 'automatic'::text))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_metadata_origin_check",
+        "type": "c",
+        "definition": "CHECK ((metadata_origin = ANY (ARRAY['submission'::text, 'backfill_current_registry'::text])))"
+      },
+      {
+        "name": "mock_exam_result_snapshots_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (attempt_id)"
+      },
+      {
+        "name": "mock_exam_result_snapshots_user_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_result_score_precision",
+        "type": "c",
+        "definition": "CHECK ((scale(raw_score) <= 3))"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT account_service_allowed() AS account_service_allowed))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "mock_exam_result_snapshots",
+        "permissive": "PERMISSIVE",
+        "policyname": "mock_result_owner_read",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "capture_mock_grade_derivation()",
+        "definition": "CREATE TRIGGER mock_grade_capture AFTER INSERT ON public.mock_exam_result_snapshots FOR EACH ROW EXECUTE FUNCTION capture_mock_grade_derivation()"
+      },
+      {
+        "enabled": "O",
+        "function": "mock_result_snapshot_guard()",
+        "definition": "CREATE TRIGGER mock_result_snapshot_immutable BEFORE UPDATE ON public.mock_exam_result_snapshots FOR EACH ROW EXECUTE FUNCTION mock_result_snapshot_guard()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_grade_derivations",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "attempt_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "revision",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "policy_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "evidence_tier",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade_kind",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade_best",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "grade_worst",
+        "type": "smallint",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "grade_count",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "basis",
+        "type": "jsonb",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "input_fingerprint",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "calculated_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "reason",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_grade_derivations_attempt_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (attempt_id) REFERENCES mock_exam_attempts(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "mock_grade_derivations_attempt_id_revision_key",
+        "type": "u",
+        "definition": "UNIQUE (attempt_id, revision)"
+      },
+      {
+        "name": "mock_grade_derivations_check",
+        "type": "c",
+        "definition": "CHECK ((((grade_kind = 'unavailable'::text) AND (grade_best IS NULL) AND (grade_worst IS NULL)) OR ((grade_kind <> 'unavailable'::text) AND ((grade_best >= 1) AND (grade_best <= grade_count)) AND ((grade_worst >= grade_best) AND (grade_worst <= grade_count)))))"
+      },
+      {
+        "name": "mock_grade_derivations_evidence_tier_check",
+        "type": "c",
+        "definition": "CHECK ((evidence_tier = ANY (ARRAY['A'::text, 'B'::text, 'C'::text, 'D'::text, 'E'::text])))"
+      },
+      {
+        "name": "mock_grade_derivations_grade_count_check",
+        "type": "c",
+        "definition": "CHECK (((grade_count >= 2) AND (grade_count <= 9)))"
+      },
+      {
+        "name": "mock_grade_derivations_grade_kind_check",
+        "type": "c",
+        "definition": "CHECK ((grade_kind = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unavailable'::text])))"
+      },
+      {
+        "name": "mock_grade_derivations_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "mock_grade_derivations_policy_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (policy_id) REFERENCES mock_grade_policies(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_grade_derivations_reason_check",
+        "type": "c",
+        "definition": "CHECK ((reason = ANY (ARRAY['initial'::text, 'recalculation'::text, 'backfill'::text])))"
+      },
+      {
+        "name": "mock_grade_derivations_revision_check",
+        "type": "c",
+        "definition": "CHECK ((revision > 0))"
+      }
+    ],
+    "policies": null,
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "guard_mock_grade_derivation()",
+        "definition": "CREATE TRIGGER mock_grade_derivation_immutable BEFORE UPDATE ON public.mock_grade_derivations FOR EACH ROW EXECUTE FUNCTION guard_mock_grade_derivation()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_grade_feature_control",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "singleton",
+        "type": "boolean",
+        "default": "true",
+        "notnull": true
+      },
+      {
+        "name": "policy_enabled",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "decimal_enabled",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_grade_feature_control_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (singleton)"
+      },
+      {
+        "name": "mock_grade_feature_control_singleton_check",
+        "type": "c",
+        "definition": "CHECK (singleton)"
+      }
+    ],
+    "policies": null,
+    "triggers": null,
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_grade_policies",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "answer_key_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "evidence_tier",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "grade_count",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "lower_bounds",
+        "type": "numeric[]",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "upper_bounds",
+        "type": "numeric[]",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "method_version",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "model_version",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "confidence",
+        "type": "jsonb",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source",
+        "type": "jsonb",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "scope",
+        "type": "jsonb",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "verified_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "default": "'draft'::text",
+        "notnull": true
+      },
+      {
+        "name": "is_current",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_grade_policies_answer_key_version_id_evidence_tier_ver_key",
+        "type": "u",
+        "definition": "UNIQUE (answer_key_version_id, evidence_tier, version)"
+      },
+      {
+        "name": "mock_grade_policies_answer_key_version_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_grade_policies_check",
+        "type": "c",
+        "definition": "CHECK (((NOT is_current) OR (status = 'published'::text)))"
+      },
+      {
+        "name": "mock_grade_policies_check1",
+        "type": "c",
+        "definition": "CHECK (((cardinality(lower_bounds) = (grade_count - 1)) AND (cardinality(upper_bounds) = (grade_count - 1))))"
+      },
+      {
+        "name": "mock_grade_policies_check2",
+        "type": "c",
+        "definition": "CHECK (((evidence_tier = 'D'::text) = (model_version IS NOT NULL)))"
+      },
+      {
+        "name": "mock_grade_policies_check3",
+        "type": "c",
+        "definition": "CHECK (((jsonb_typeof(source) = 'object'::text) AND (jsonb_typeof(scope) = 'object'::text)))"
+      },
+      {
+        "name": "mock_grade_policies_evidence_tier_check",
+        "type": "c",
+        "definition": "CHECK ((evidence_tier = ANY (ARRAY['A'::text, 'B'::text, 'C'::text, 'D'::text])))"
+      },
+      {
+        "name": "mock_grade_policies_grade_count_check",
+        "type": "c",
+        "definition": "CHECK (((grade_count >= 2) AND (grade_count <= 9)))"
+      },
+      {
+        "name": "mock_grade_policies_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "mock_grade_policies_status_check",
+        "type": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))"
+      },
+      {
+        "name": "mock_grade_policies_version_check",
+        "type": "c",
+        "definition": "CHECK ((version > 0))"
+      }
+    ],
+    "policies": null,
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "capture_mock_grade_policy_event()",
+        "definition": "CREATE TRIGGER mock_grade_policy_event AFTER INSERT OR UPDATE ON public.mock_grade_policies FOR EACH ROW EXECUTE FUNCTION capture_mock_grade_policy_event()"
+      },
+      {
+        "enabled": "O",
+        "function": "guard_mock_grade_policy()",
+        "definition": "CREATE TRIGGER mock_grade_policy_guard BEFORE INSERT OR DELETE OR UPDATE ON public.mock_grade_policies FOR EACH ROW EXECUTE FUNCTION guard_mock_grade_policy()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_grade_policy_events",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "bigint",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "policy_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "old_status",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "new_status",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "old_current",
+        "type": "boolean",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "new_current",
+        "type": "boolean",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "changed_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "executor",
+        "type": "text",
+        "default": "SESSION_USER",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_grade_policy_events_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "mock_grade_policy_events_policy_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (policy_id) REFERENCES mock_grade_policies(id)"
+      }
+    ],
+    "policies": null,
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "guard_mock_grade_derivation()",
+        "definition": "CREATE TRIGGER mock_grade_policy_event_immutable BEFORE DELETE OR UPDATE ON public.mock_grade_policy_events FOR EACH ROW EXECUTE FUNCTION guard_mock_grade_derivation()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "mock_grade_reference_bindings",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "answer_key_version_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "version",
+        "type": "integer",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "elective_key",
+        "type": "text",
+        "default": "''::text",
+        "notnull": true
+      },
+      {
+        "name": "reference_ids",
+        "type": "uuid[]",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "is_current",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "mock_grade_reference_bindings_answer_key_version_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mock_grade_reference_bindings_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (answer_key_version_id, version)"
+      },
+      {
+        "name": "mock_grade_reference_bindings_reference_ids_check",
+        "type": "c",
+        "definition": "CHECK ((cardinality(reference_ids) = 8))"
+      },
+      {
+        "name": "mock_grade_reference_bindings_version_check",
+        "type": "c",
+        "definition": "CHECK ((version > 0))"
+      }
+    ],
+    "policies": null,
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "mock_grade_binding_guard()",
+        "definition": "CREATE TRIGGER mock_grade_binding_guard BEFORE INSERT OR DELETE OR UPDATE ON public.mock_grade_reference_bindings FOR EACH ROW EXECUTE FUNCTION mock_grade_binding_guard()"
+      }
+    ],
+    "column_acl": null
+  },
+  {
+    "nspname": "public",
+    "relname": "source_posts",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,legendstudy_material_sync=ar/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "external_post_id",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "url",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source_published_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source_updated_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_excerpt",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "raw_metadata",
+        "type": "jsonb",
+        "default": "'{}'::jsonb",
+        "notnull": true
+      },
+      {
+        "name": "content_hash",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "parser_version",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "last_crawled_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "source_status",
+        "type": "text",
+        "default": "'unknown'::text",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "source_posts_content_hash_check",
+        "type": "c",
+        "definition": "CHECK (((content_hash IS NULL) OR (content_hash ~ '^[0-9a-f]{64}$'::text)))"
+      },
+      {
+        "name": "source_posts_external_identity",
+        "type": "u",
+        "definition": "UNIQUE (source, external_post_id)"
+      },
+      {
+        "name": "source_posts_external_post_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(external_post_id) <> ''::text))"
+      },
+      {
+        "name": "source_posts_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "source_posts_raw_metadata_check",
+        "type": "c",
+        "definition": "CHECK ((jsonb_typeof(raw_metadata) = 'object'::text))"
+      },
+      {
+        "name": "source_posts_source_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(source) <> ''::text))"
+      },
+      {
+        "name": "source_posts_source_status_check",
+        "type": "c",
+        "definition": "CHECK ((source_status = ANY (ARRAY['unknown'::text, 'available'::text, 'missing'::text, 'error'::text])))"
+      },
+      {
+        "name": "source_posts_title_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(title) <> ''::text))"
+      },
+      {
+        "name": "source_posts_url_check",
+        "type": "c",
+        "definition": "CHECK ((url ~* '^https?://[^/[:space:]]+'::text))"
+      },
+      {
+        "name": "source_posts_url_key",
+        "type": "u",
+        "definition": "UNIQUE (url)"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "(source = 'legendstudy'::text)",
+        "roles": [
+          "legendstudy_material_sync"
+        ],
+        "tablename": "source_posts",
+        "permissive": "PERMISSIVE",
+        "policyname": "material_sync_worker",
+        "schemaname": "public",
+        "with_check": "(source = 'legendstudy'::text)"
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "set_updated_at()",
+        "definition": "CREATE TRIGGER source_posts_updated_at BEFORE UPDATE ON public.source_posts FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "title"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "category"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "source_published_at"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "source_updated_at"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "content_hash"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "parser_version"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "last_crawled_at"
+      },
+      {
+        "acl": "{legendstudy_material_sync=w/postgres}",
+        "column": "source_status"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "study_sessions",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres,authenticated=rd/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "default": "auth.uid()",
+        "notnull": true
+      },
+      {
+        "name": "mode",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "planned_duration_seconds",
+        "type": "integer",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "started_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "ended_at",
+        "type": "timestamp with time zone",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "active_segments",
+        "type": "jsonb",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "duration_seconds",
+        "type": "integer",
+        "default": "((study_active_milliseconds(active_segments, (EXTRACT(epoch FROM (ended_at - started_at)) * (1000)::numeric)) / 1000))::integer",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "include_in_study_total",
+        "type": "boolean",
+        "default": "true",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "study_sessions_duration",
+        "type": "c",
+        "definition": "CHECK (((duration_seconds >= 1) AND ((mode <> 'mock_exam'::text) OR (study_active_milliseconds(active_segments, (EXTRACT(epoch FROM (ended_at - started_at)) * (1000)::numeric)) <= ((planned_duration_seconds)::bigint * 1000)))))"
+      },
+      {
+        "name": "study_sessions_id_owner",
+        "type": "u",
+        "definition": "UNIQUE (id, user_id)"
+      },
+      {
+        "name": "study_sessions_mode",
+        "type": "c",
+        "definition": "CHECK ((mode = ANY (ARRAY['study'::text, 'mock_exam'::text])))"
+      },
+      {
+        "name": "study_sessions_mode_fields",
+        "type": "c",
+        "definition": "CHECK ((((mode = 'study'::text) AND (planned_duration_seconds IS NULL)) OR ((mode = 'mock_exam'::text) AND (title IS NOT NULL) AND (planned_duration_seconds IS NOT NULL) AND ((planned_duration_seconds >= 60) AND (planned_duration_seconds <= 43200)))))"
+      },
+      {
+        "name": "study_sessions_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "study_sessions_subject",
+        "type": "c",
+        "definition": "CHECK (((subject IS NULL) OR ((subject = btrim(subject, ' \t\n\r\f\u000b'::text)) AND ((char_length(subject) >= 1) AND (char_length(subject) <= 40)))))"
+      },
+      {
+        "name": "study_sessions_time_bounds",
+        "type": "c",
+        "definition": "CHECK ((isfinite(started_at) AND isfinite(ended_at) AND (ended_at >= started_at) AND ((ended_at - started_at) <= '24:00:00'::interval)))"
+      },
+      {
+        "name": "study_sessions_timer_included",
+        "type": "c",
+        "definition": "CHECK (((mode = 'mock_exam'::text) OR include_in_study_total))"
+      },
+      {
+        "name": "study_sessions_title",
+        "type": "c",
+        "definition": "CHECK (((title IS NULL) OR ((title = btrim(title, ' \t\n\r\f\u000b'::text)) AND ((char_length(title) >= 1) AND (char_length(title) <= 80)))))"
+      },
+      {
+        "name": "study_sessions_user_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "ALL",
+        "qual": "account_service_allowed()",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "study_sessions",
+        "permissive": "RESTRICTIVE",
+        "policyname": "account_lifecycle_restriction",
+        "schemaname": "public",
+        "with_check": "account_service_allowed()"
+      },
+      {
+        "cmd": "DELETE",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "study_sessions",
+        "permissive": "PERMISSIVE",
+        "policyname": "study_sessions_owner_delete",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "qual": null,
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "study_sessions",
+        "permissive": "PERMISSIVE",
+        "policyname": "study_sessions_owner_insert",
+        "schemaname": "public",
+        "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "study_sessions",
+        "permissive": "PERMISSIVE",
+        "policyname": "study_sessions_owner_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "account_private.caller_write_gate()",
+        "definition": "CREATE TRIGGER account_lifecycle_statement BEFORE INSERT OR UPDATE ON public.study_sessions FOR EACH STATEMENT EXECUTE FUNCTION account_private.caller_write_gate()"
+      },
+      {
+        "enabled": "O",
+        "function": "account_private.personal_write_gate()",
+        "definition": "CREATE TRIGGER account_lifecycle_write BEFORE INSERT OR UPDATE ON public.study_sessions FOR EACH ROW EXECUTE FUNCTION account_private.personal_write_gate()"
+      },
+      {
+        "enabled": "O",
+        "function": "badge_private.study_event()",
+        "definition": "CREATE TRIGGER badge_study_event AFTER INSERT OR DELETE OR UPDATE ON public.study_sessions FOR EACH ROW EXECUTE FUNCTION badge_private.study_event()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "mode"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "title"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "subject"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "planned_duration_seconds"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "started_at"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "ended_at"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "active_segments"
+      },
+      {
+        "acl": "{authenticated=a/postgres}",
+        "column": "include_in_study_total"
+      }
+    ]
+  },
+  {
+    "nspname": "public",
+    "relname": "subjects",
+    "relkind": "r",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false,
+    "acl": "{postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "notnull": true
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "taxonomy_version",
+        "type": "text",
+        "default": null,
+        "notnull": true
+      },
+      {
+        "name": "curriculum_version",
+        "type": "text",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "parent_id",
+        "type": "uuid",
+        "default": null,
+        "notnull": false
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "default": "false",
+        "notnull": true
+      },
+      {
+        "name": "sort_order",
+        "type": "integer",
+        "default": "0",
+        "notnull": true
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "notnull": true
+      }
+    ],
+    "constraints": [
+      {
+        "name": "subjects_code_check",
+        "type": "c",
+        "definition": "CHECK ((code ~ '^[a-z0-9]+(_[a-z0-9]+)*$'::text))"
+      },
+      {
+        "name": "subjects_id_version",
+        "type": "u",
+        "definition": "UNIQUE (id, taxonomy_version)"
+      },
+      {
+        "name": "subjects_name_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(name) <> ''::text))"
+      },
+      {
+        "name": "subjects_not_own_parent",
+        "type": "c",
+        "definition": "CHECK (((parent_id IS NULL) OR (parent_id <> id)))"
+      },
+      {
+        "name": "subjects_parent_same_version",
+        "type": "f",
+        "definition": "FOREIGN KEY (parent_id, taxonomy_version) REFERENCES subjects(id, taxonomy_version) ON DELETE RESTRICT"
+      },
+      {
+        "name": "subjects_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "subjects_sort_order_check",
+        "type": "c",
+        "definition": "CHECK ((sort_order >= 0))"
+      },
+      {
+        "name": "subjects_taxonomy_version_check",
+        "type": "c",
+        "definition": "CHECK ((btrim(taxonomy_version) <> ''::text))"
+      },
+      {
+        "name": "subjects_versioned_code",
+        "type": "u",
+        "definition": "UNIQUE (taxonomy_version, code)"
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "is_active",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "tablename": "subjects",
+        "permissive": "PERMISSIVE",
+        "policyname": "subjects_public_active_select",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "enabled": "O",
+        "function": "set_updated_at()",
+        "definition": "CREATE TRIGGER subjects_updated_at BEFORE UPDATE ON public.subjects FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+      }
+    ],
+    "column_acl": [
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "code"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "name"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "category"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "taxonomy_version"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "curriculum_version"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "parent_id"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "is_active"
+      },
+      {
+        "acl": "{anon=r/postgres,authenticated=r/postgres}",
+        "column": "sort_order"
+      }
+    ]
+  }
+]

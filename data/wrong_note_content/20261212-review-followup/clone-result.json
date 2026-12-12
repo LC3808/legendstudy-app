@@ -1,0 +1,42 @@
+{
+  "checks": [
+    "restore actual 20-table graph",
+    "preflight",
+    "synthetic catalog publish",
+    "APP90 submit before candidate",
+    "source fingerprint before",
+    "candidate",
+    "verify",
+    "dry-run",
+    "source fingerprint after",
+    "APP90 retry after candidate",
+    "own notes",
+    "other owner",
+    "stop",
+    "stopped access",
+    "APP90 retry while notebook stopped",
+    "resume",
+    "resumed notes",
+    "candidate replay safe refusal",
+    "replay source unchanged",
+    "APP90 delete score",
+    "notes preserved after score deletion",
+    "new attempt before erasure",
+    "lifecycle pending",
+    "pending denied",
+    "erasure personal phase removes attempt",
+    "no archive recreation during ERASING",
+    "auth erasure cascade",
+    "erased notebook count"
+  ],
+  "passed": 28,
+  "tables": 20,
+  "functions": 38,
+  "production_writes": 0,
+  "synthetic_only": true,
+  "external_limits": [
+    "Auth/JWT harness supplied locally; hosted Auth/Worker HTTP E2E NOT_TESTED",
+    "study-event badge queue dependency outside captured graph; no study write exercised",
+    "No live migration; full platform clone not claimed"
+  ]
+}

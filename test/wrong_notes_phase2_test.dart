@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legendstudy_app/features/wrong_notes/wrong_notes.dart';
 
-WrongNote note() => WrongNote.fromJson({
+WrongNote note({bool hidden = false}) => WrongNote.fromJson({
+  'hidden': hidden,
   'key_id': 'key',
   'number': 1,
   'exam_id': 'exam',
@@ -81,6 +82,118 @@ class FakeRepo implements WrongNoteRepository {
 }
 
 void main() {
+  test('points never fabricates missing or invalid numeric evidence', () {
+    for (final value in [
+      null,
+      '',
+      'null',
+      'bad',
+      double.nan,
+      double.infinity,
+      -1,
+      true,
+      <int>[],
+    ]) {
+      expect(WrongNote.parsePoints(value), isNull, reason: '$value');
+    }
+    expect(WrongNote.parsePoints(2), '2');
+    expect(WrongNote.parsePoints(1.5), '1.5');
+    expect(WrongNote.parsePoints('2.125'), '2.125');
+    expect(WrongNote.parsePoints(0), '0');
+  });
+
+  for (final action in ['복습 완료', '오답 숨김', '숨긴 오답 복원', '오답 삭제']) {
+    testWidgets('detail $action shows busy, prevents duplicates and recovers', (
+      t,
+    ) async {
+      final done = Completer<bool>();
+      var calls = 0;
+      Future<bool> save() {
+        calls++;
+        return done.future;
+      }
+
+      await t.pumpWidget(
+        MaterialApp(
+          home: WrongNoteDetail(
+            note: note(hidden: action == '숨긴 오답 복원'),
+            currentOwner: () => 'a',
+            owner: 'a',
+            openOriginal: (_) async {},
+            onReview: save,
+            onHide: save,
+            onRemove: save,
+          ),
+        ),
+      );
+      await t.ensureVisible(
+        find.widgetWithText(TextButton, action).evaluate().isNotEmpty
+            ? find.widgetWithText(TextButton, action)
+            : find.widgetWithText(OutlinedButton, action),
+      );
+      final button = action == '복습 완료'
+          ? find.widgetWithText(OutlinedButton, action)
+          : find.widgetWithText(TextButton, action);
+      await t.tap(button);
+      await t.pump();
+      expect(find.text('저장 중이에요.'), findsOneWidget);
+      expect(
+        t
+            .widget<TextButton>(find.widgetWithText(TextButton, '오답 삭제'))
+            .onPressed,
+        isNull,
+      );
+      expect(
+        t.widget<OutlinedButton>(find.byType(OutlinedButton)).onPressed,
+        isNull,
+      );
+      expect(calls, 1);
+      done.complete(false);
+      await t.pumpAndSettle();
+      expect(find.text('저장 중이에요.'), findsNothing);
+      expect(
+        t
+            .widget<TextButton>(find.widgetWithText(TextButton, '오답 삭제'))
+            .onPressed,
+        isNotNull,
+      );
+    });
+  }
+
+  testWidgets('pending detail save cannot dismiss a changed account route', (
+    t,
+  ) async {
+    var owner = 'a';
+    final session = ValueNotifier(0);
+    final done = Completer<bool>();
+    await t.pumpWidget(
+      MaterialApp(
+        home: WrongNoteDetail(
+          note: note(),
+          owner: 'a',
+          currentOwner: () => owner,
+          sessionChanges: session,
+          openOriginal: (_) async {},
+          onReview: () => done.future,
+          onHide: () async => false,
+          onRemove: () async => false,
+        ),
+      ),
+    );
+    await t.ensureVisible(find.widgetWithText(OutlinedButton, '복습 완료'));
+    await t.tap(find.widgetWithText(OutlinedButton, '복습 완료'));
+    await t.pump();
+    owner = 'b';
+    session.value++;
+    await t.pump();
+    expect(find.text('계정이 변경되었어요.'), findsOneWidget);
+    done.complete(true);
+    await t.pumpAndSettle();
+    expect(find.byType(WrongNoteDetail), findsOneWidget);
+    expect(find.text('계정이 변경되었어요.'), findsOneWidget);
+    session.dispose();
+  });
+
   test(
     'legacy missing answer evidence stays unknown instead of fabricated',
     () {
@@ -173,7 +286,9 @@ void main() {
     await t.pumpAndSettle();
     await t.ensureVisible(find.text('오답 삭제'));
     await t.tap(find.text('오답 삭제'));
-    await t.pumpAndSettle();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byType(AlertDialog), findsOneWidget);
     await t.tap(find.text('취소'));
     await t.pumpAndSettle();
     expect(find.byType(WrongNoteDetail), findsOneWidget);
@@ -250,7 +365,9 @@ void main() {
     await openDetail();
     await t.ensureVisible(find.text('오답 삭제'));
     await t.tap(find.text('오답 삭제'));
-    await t.pumpAndSettle();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.textContaining('원래 성적은 유지돼요'), findsOneWidget);
     expect(r.mutations, ['hide', 'restore']);
     await t.tap(find.text('삭제'));

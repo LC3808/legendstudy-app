@@ -1,0 +1,1430 @@
+{
+  "live": [
+    {
+      "jsonb_build_object": {
+        "columns": [
+          {
+            "name": "attempt_id",
+            "type": "uuid",
+            "notnull": true
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "notnull": true
+          },
+          {
+            "name": "exam_id",
+            "type": "uuid",
+            "notnull": true
+          },
+          {
+            "name": "exam_subject_id",
+            "type": "uuid",
+            "notnull": true
+          },
+          {
+            "name": "answer_key_version_id",
+            "type": "uuid",
+            "notnull": true
+          },
+          {
+            "name": "exam_title",
+            "type": "text",
+            "notnull": true
+          },
+          {
+            "name": "subject_label",
+            "type": "text",
+            "notnull": true
+          },
+          {
+            "name": "year",
+            "type": "smallint",
+            "notnull": false
+          },
+          {
+            "name": "academic_year",
+            "type": "smallint",
+            "notnull": false
+          },
+          {
+            "name": "exam_date",
+            "type": "date",
+            "notnull": false
+          },
+          {
+            "name": "grade_level",
+            "type": "smallint",
+            "notnull": false
+          },
+          {
+            "name": "subject_id",
+            "type": "uuid",
+            "notnull": false
+          },
+          {
+            "name": "paper_variant",
+            "type": "text",
+            "notnull": true
+          },
+          {
+            "name": "raw_score",
+            "type": "numeric",
+            "notnull": true
+          },
+          {
+            "name": "max_score",
+            "type": "integer",
+            "notnull": true
+          },
+          {
+            "name": "grade_best",
+            "type": "smallint",
+            "notnull": false
+          },
+          {
+            "name": "grade_worst",
+            "type": "smallint",
+            "notnull": false
+          },
+          {
+            "name": "actual_grade",
+            "type": "smallint",
+            "notnull": false
+          },
+          {
+            "name": "grade_kind",
+            "type": "text",
+            "notnull": true
+          },
+          {
+            "name": "grade_basis",
+            "type": "jsonb",
+            "notnull": true
+          },
+          {
+            "name": "cutoff_revision",
+            "type": "text",
+            "notnull": false
+          },
+          {
+            "name": "submitted_at",
+            "type": "timestamp with time zone",
+            "notnull": true
+          },
+          {
+            "name": "input_method",
+            "type": "text",
+            "notnull": true
+          },
+          {
+            "name": "attempt_number",
+            "type": "integer",
+            "notnull": true
+          },
+          {
+            "name": "captured_at",
+            "type": "timestamp with time zone",
+            "notnull": true
+          },
+          {
+            "name": "metadata_origin",
+            "type": "text",
+            "notnull": true
+          }
+        ],
+        "policies": [
+          {
+            "cmd": "SELECT",
+            "qual": "((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT account_service_allowed() AS account_service_allowed))",
+            "roles": [
+              "authenticated"
+            ],
+            "tablename": "mock_exam_result_snapshots",
+            "permissive": "PERMISSIVE",
+            "policyname": "mock_result_owner_read",
+            "schemaname": "public",
+            "with_check": null
+          }
+        ],
+        "triggers": [
+          "CREATE TRIGGER account_lifecycle_statement BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH STATEMENT EXECUTE FUNCTION account_private.caller_write_gate()",
+          "CREATE TRIGGER account_lifecycle_write BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION account_private.personal_write_gate()",
+          "CREATE TRIGGER mock_result_capture AFTER INSERT ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION capture_mock_result_trigger()",
+          "CREATE CONSTRAINT TRIGGER scoring_attempt_consistency AFTER INSERT ON public.mock_exam_attempts DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION scoring_attempt_consistency()",
+          "CREATE TRIGGER scoring_attempt_guard BEFORE INSERT OR UPDATE ON public.mock_exam_attempts FOR EACH ROW EXECUTE FUNCTION scoring_attempt_guard()",
+          "CREATE TRIGGER mock_grade_capture AFTER INSERT ON public.mock_exam_result_snapshots FOR EACH ROW EXECUTE FUNCTION capture_mock_grade_derivation()",
+          "CREATE TRIGGER mock_result_snapshot_immutable BEFORE UPDATE ON public.mock_exam_result_snapshots FOR EACH ROW EXECUTE FUNCTION mock_result_snapshot_guard()"
+        ],
+        "functions": [
+          {
+            "signature": "account_private.allowed(uuid)",
+            "definition": "CREATE OR REPLACE FUNCTION account_private.allowed(u uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select u is not null and exists(select 1 from auth.users where id=u) and not exists(select 1 from public.account_deletion_requests where subject_id=u and state in ('DELETION_PENDING','ERASING'))\n$function$\n"
+          },
+          {
+            "signature": "account_service_allowed()",
+            "definition": "CREATE OR REPLACE FUNCTION public.account_service_allowed()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$select account_private.allowed(auth.uid())$function$\n"
+          }
+        ],
+        "column_acl": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "academic_year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "academic_year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "academic_year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "academic_year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "actual_grade",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "actual_grade",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "actual_grade",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "actual_grade",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "answer_key_version_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "answer_key_version_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "answer_key_version_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "answer_key_version_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_number",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_number",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_number",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "attempt_number",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "captured_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "captured_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "captured_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "captured_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "cutoff_revision",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "cutoff_revision",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "cutoff_revision",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "cutoff_revision",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_date",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_date",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_date",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_date",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_title",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_title",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_title",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "exam_title",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_basis",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_basis",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_basis",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_basis",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_best",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_best",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_best",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_best",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_kind",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_kind",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_kind",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_kind",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_level",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_level",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_level",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_level",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_worst",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_worst",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_worst",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "grade_worst",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "input_method",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "input_method",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "input_method",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "input_method",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "max_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "max_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "max_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "max_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "metadata_origin",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "metadata_origin",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "metadata_origin",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "metadata_origin",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "paper_variant",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "paper_variant",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "paper_variant",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "paper_variant",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "raw_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "raw_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "raw_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "raw_score",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_label",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_label",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_label",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "subject_label",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "submitted_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "submitted_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "submitted_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "submitted_at",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "user_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "user_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "user_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "user_id",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "table_name": "mock_exam_result_snapshots",
+            "column_name": "year",
+            "is_grantable": "YES",
+            "table_schema": "public",
+            "table_catalog": "postgres",
+            "privilege_type": "UPDATE"
+          }
+        ],
+        "migrations": [
+          {
+            "name": "app90_mock_result_snapshot_a",
+            "version": "20261206104542"
+          }
+        ],
+        "constraints": [
+          "CHECK (((actual_grade >= 1) AND (actual_grade <= 9)))",
+          "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT",
+          "FOREIGN KEY (attempt_id) REFERENCES mock_exam_attempts(id) ON DELETE CASCADE",
+          "CHECK ((attempt_number > 0))",
+          "CHECK (((raw_score >= (0)::numeric) AND (raw_score <= (max_score)::numeric)))",
+          "CHECK ((((grade_kind = 'unavailable'::text) AND (grade_best IS NULL) AND (grade_worst IS NULL)) OR ((grade_kind <> 'unavailable'::text) AND ((grade_best >= 1) AND (grade_best <= 9)) AND ((grade_worst >= grade_best) AND (grade_worst <= 9)))))",
+          "FOREIGN KEY (exam_id) REFERENCES exams(content_item_id) ON DELETE RESTRICT",
+          "FOREIGN KEY (exam_subject_id) REFERENCES exam_subjects(id) ON DELETE RESTRICT",
+          "CHECK ((grade_kind = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unavailable'::text])))",
+          "CHECK ((input_method = 'automatic'::text))",
+          "CHECK ((metadata_origin = ANY (ARRAY['submission'::text, 'backfill_current_registry'::text])))",
+          "PRIMARY KEY (attempt_id)",
+          "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "CHECK ((scale(raw_score) <= 3))"
+        ],
+        "observed_at": "2026-12-12T03:21:34.683505+00:00",
+        "snapshot_rows": 8
+      }
+    }
+  ],
+  "functions": [
+    {
+      "nspname": "account_private",
+      "proname": "allowed",
+      "signature": "account_private.allowed(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION account_private.allowed(u uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select u is not null and exists(select 1 from auth.users where id=u) and not exists(select 1 from public.account_deletion_requests where subject_id=u and state in ('DELETION_PENDING','ERASING'))\n$function$\n",
+      "acl": "{postgres=X/postgres,essay_executor=X/postgres}"
+    },
+    {
+      "nspname": "account_private",
+      "proname": "caller_write_gate",
+      "signature": "account_private.caller_write_gate()",
+      "definition": "CREATE OR REPLACE FUNCTION account_private.caller_write_gate()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$declare u uuid=auth.uid();begin\n if u is not null then perform account_private.lock_subject(u);if not account_private.allowed(u) then raise insufficient_privilege;end if;end if;return null;\nend$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "account_private",
+      "proname": "personal_write_gate",
+      "signature": "account_private.personal_write_gate()",
+      "definition": "CREATE OR REPLACE FUNCTION account_private.personal_write_gate()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid;rowdata jsonb=to_jsonb(new);begin\n u=case when tg_table_name='profiles' then (rowdata->>'id')::uuid else coalesce(rowdata->>'user_id',rowdata->>'owner_id')::uuid end;\n if u is not null then perform account_private.lock_subject(u);if not account_private.allowed(u) then raise insufficient_privilege using message='ACCOUNT_RESTRICTED';end if;end if;\n return new;\nend$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "account_service_allowed",
+      "signature": "account_service_allowed()",
+      "definition": "CREATE OR REPLACE FUNCTION public.account_service_allowed()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$select account_private.allowed(auth.uid())$function$\n",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "capture_mock_grade_derivation",
+      "signature": "capture_mock_grade_derivation()",
+      "definition": "CREATE OR REPLACE FUNCTION public.capture_mock_grade_derivation()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$begin perform public.recalculate_mock_grade(new.attempt_id,'initial');return null;end$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "capture_mock_grade_policy_event",
+      "signature": "capture_mock_grade_policy_event()",
+      "definition": "CREATE OR REPLACE FUNCTION public.capture_mock_grade_policy_event()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$begin\n if tg_op='INSERT' or (new.status,new.is_current) is distinct from (old.status,old.is_current) then\n insert into public.mock_grade_policy_events(policy_id,old_status,new_status,old_current,new_current) values(new.id,case when tg_op='UPDATE' then old.status end,new.status,case when tg_op='UPDATE' then old.is_current end,new.is_current);end if;return null;end$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "capture_mock_result",
+      "signature": "capture_mock_result(uuid,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.capture_mock_result(p_attempt_id uuid, p_origin text DEFAULT 'submission'::text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a public.mock_exam_attempts;k public.answer_key_versions;e public.exams;s public.exam_subjects;\n g public.grade_cutoff_versions;b public.mock_grade_reference_bindings;r public.grade_cutoff_references;\n title_value text; label_value text; low_grade int:=9;high_grade int:=9;kind text:='unavailable';basis jsonb:='{}';rev text;seq int;\nbegin\n select * into strict a from public.mock_exam_attempts where id=p_attempt_id;\n perform pg_advisory_xact_lock(hashtextextended('mock-result:'||a.user_id::text||':'||a.exam_subject_id::text||':'||a.paper_variant,0));\n if exists(select 1 from public.mock_exam_result_snapshots where attempt_id=a.id) then return;end if;\n select * into strict k from public.answer_key_versions where id=a.answer_key_version_id;\n select * into strict s from public.exam_subjects where id=a.exam_subject_id;\n select * into strict e from public.exams where content_item_id=k.content_item_id;\n select title into strict title_value from public.content_items where id=k.content_item_id;\n select coalesce(s.raw_subject_label,name,'과목 미확인') into label_value from public.subjects where id=s.subject_id;\n label_value:=coalesce(label_value,s.raw_subject_label,'과목 미확인');\n if a.grade_cutoff_version_id is not null then\n  select * into strict g from public.grade_cutoff_versions where id=a.grade_cutoff_version_id;\n  low_grade:=a.grade;high_grade:=a.grade;kind:=a.grade_status;rev:=g.id::text;\n  basis:=jsonb_build_object('method',g.basis,'version',g.version,'source_name',g.source_name,'source_url',g.source_url,'verified_at',g.verified_at,'minimum_scores',g.minimum_scores);\n else\n  select * into b from public.mock_grade_reference_bindings where answer_key_version_id=a.answer_key_version_id and is_current;\n  if found then\n   basis:=jsonb_build_object('method','same-exam-raw-v1','references','[]'::jsonb);\n   for i in 1..8 loop\n    select * into strict r from public.grade_cutoff_references where id=b.reference_ids[i];\n    -- Superseded evidence remains a valid pinned source; explicitly withdrawn evidence does not.\n    if r.status<>'published' then basis:='{}';kind:='unavailable';exit;end if;\n    if low_grade=9 and a.raw_score>=coalesce(r.raw_score,r.raw_score_min) then low_grade:=i;end if;\n    if high_grade=9 and a.raw_score>=coalesce(r.raw_score,r.raw_score_max) then high_grade:=i;end if;\n    kind:=case when r.assessment_method='absolute' and r.raw_certainty='confirmed' then 'confirmed' else 'estimated' end;\n    basis:=jsonb_set(basis,'{references}',(basis->'references')||jsonb_build_array(jsonb_build_object(\n     'id',r.id,'grade',r.grade,'minimum',coalesce(r.raw_score,r.raw_score_min),'maximum',coalesce(r.raw_score,r.raw_score_max),\n     'source_name',r.source_name,'source_url',r.raw_source_url,'source_digest',r.source_digest,'verified_at',r.verified_at,'revision',r.revision)));\n   end loop;\n   if kind<>'unavailable' then rev:=b.answer_key_version_id::text||':'||b.version::text;end if;\n  end if;\n end if;\n if p_origin='backfill_current_registry' then\n  select count(*) into seq from public.mock_exam_attempts x where x.user_id=a.user_id and x.exam_subject_id=a.exam_subject_id and x.paper_variant=a.paper_variant and (x.submitted_at,x.id)<=(a.submitted_at,a.id);\n else\n  select greatest((select count(*) from public.mock_exam_attempts x where x.user_id=a.user_id and x.exam_subject_id=a.exam_subject_id and x.paper_variant=a.paper_variant),coalesce(max(attempt_number),0)+1) into seq\n   from public.mock_exam_result_snapshots where user_id=a.user_id and exam_subject_id=a.exam_subject_id and paper_variant=a.paper_variant;\n end if;\n insert into public.mock_exam_result_snapshots(attempt_id,user_id,exam_id,exam_subject_id,answer_key_version_id,exam_title,subject_label,year,academic_year,exam_date,grade_level,subject_id,paper_variant,raw_score,max_score,grade_best,grade_worst,grade_kind,grade_basis,cutoff_revision,submitted_at,input_method,attempt_number,metadata_origin)\n values(a.id,a.user_id,k.content_item_id,a.exam_subject_id,a.answer_key_version_id,title_value,label_value,e.year,e.academic_year,e.exam_date,e.grade_level,s.subject_id,a.paper_variant,a.raw_score,a.max_score,\n case when kind='unavailable' then null else low_grade end,case when kind='unavailable' then null else high_grade end,kind,basis,rev,a.submitted_at,'automatic',seq,p_origin);\nend $function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "capture_mock_result_trigger",
+      "signature": "capture_mock_result_trigger()",
+      "definition": "CREATE OR REPLACE FUNCTION public.capture_mock_result_trigger()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin perform public.capture_mock_result(new.id,'submission');return null;end $function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "mock_grade_binding_guard",
+      "signature": "mock_grade_binding_guard()",
+      "definition": "CREATE OR REPLACE FUNCTION public.mock_grade_binding_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare k public.answer_key_versions; r public.grade_cutoff_references; previous_low int:=1001; previous_high int:=1001;\n lo int; hi int; first_row public.grade_cutoff_references;\nbegin\n if tg_op='DELETE' then raise exception 'GRADE_BINDING_IMMUTABLE' using errcode='23514'; end if;\n if tg_op='UPDATE' and (to_jsonb(new)-'is_current') is distinct from (to_jsonb(old)-'is_current') then\n  raise exception 'GRADE_BINDING_IMMUTABLE' using errcode='23514'; end if;\n select * into strict k from public.answer_key_versions where id=new.answer_key_version_id;\n -- Explicit reviewed mapping: the common canonical math/korean subject UUID is insufficient.\n if (new.elective_key='미적' and k.paper_variant !~ '^미적분( ·|$)')\n or(new.elective_key='기하' and k.paper_variant !~ '^기하( ·|$)')\n or(new.elective_key='확통' and k.paper_variant !~ '^확률과 통계( ·|$)')\n or(new.elective_key='언매' and k.paper_variant !~ '^언어와 매체( ·|$)')\n or(new.elective_key='화작' and k.paper_variant !~ '^화법과 작문( ·|$)')\n or new.elective_key not in('','미적','기하','확통','언매','화작')\n or(new.elective_key='' and k.paper_variant ~ '^(미적분|기하|확률과 통계|언어와 매체|화법과 작문)( ·|$)') then\n raise exception 'WRONG_ELECTIVE_BINDING' using errcode='23514';end if;\n for i in 1..8 loop\n  select * into r from public.grade_cutoff_references where id=new.reference_ids[i];\n  if not found or r.elective_key<>new.elective_key or r.grade<>i or r.content_item_id<>k.content_item_id or r.status<>'published' or r.verified_at is null\n   or (r.exam_subject_id<>k.exam_subject_id and not exists(select 1 from public.exam_subjects a join public.exam_subjects b on b.subject_id=a.subject_id\n     where a.id=k.exam_subject_id and b.id=r.exam_subject_id and a.subject_id is not null))\n   then raise exception 'INVALID_GRADE_BINDING' using errcode='23514'; end if;\n  lo:=coalesce(r.raw_score,r.raw_score_min); hi:=coalesce(r.raw_score,r.raw_score_max);\n  if lo is null or hi is null or lo>hi or hi>k.max_score or lo>previous_low or hi>previous_high or (r.assessment_method='absolute' and (r.raw_certainty<>'confirmed' or lo<>hi)) then\n   raise exception 'INVALID_GRADE_BOUNDARIES key=% grade=% low=% high=% certainty=%',k.id,i,lo,hi,r.raw_certainty using errcode='23514'; end if;\n  if i=1 then first_row:=r;\n  elsif (r.exam_subject_id,r.elective_key,r.revision,r.source_name,r.raw_source_url,r.assessment_method,r.raw_certainty)\n    is distinct from (first_row.exam_subject_id,first_row.elective_key,first_row.revision,first_row.source_name,first_row.raw_source_url,first_row.assessment_method,first_row.raw_certainty) then\n   raise exception 'MIXED_GRADE_SOURCE' using errcode='23514'; end if;\n  previous_low:=lo; previous_high:=hi;\n end loop;\n return new;\nend $function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "mock_result_snapshot_guard",
+      "signature": "mock_result_snapshot_guard()",
+      "definition": "CREATE OR REPLACE FUNCTION public.mock_result_snapshot_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nbegin raise exception 'RESULT_SNAPSHOT_IMMUTABLE' using errcode='23514'; end $function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_answer_guard",
+      "signature": "scoring_answer_guard()",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_answer_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if TG_OP='UPDATE' then raise exception 'ANSWER_IMMUTABLE' using errcode='23514'; end if;\n  if exists (select 1 from public.mock_exam_attempts where id=old.attempt_id) then\n    raise exception 'DELETE_ATTEMPT_INSTEAD' using errcode='23514'; end if;\n  return old;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_attempt_consistency",
+      "signature": "scoring_attempt_consistency()",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_attempt_consistency()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a public.mock_exam_attempts; k public.answer_key_versions; g public.grade_cutoff_versions;\n  target_id uuid; questions jsonb; answers jsonb; result jsonb; n integer;\nbegin\n  if TG_TABLE_NAME='mock_exam_attempts' then target_id := new.id;\n  else target_id := new.attempt_id; end if;\n  select * into a from public.mock_exam_attempts where id=target_id;\n  if not found then return null; end if;\n  select * into k from public.answer_key_versions where id=a.answer_key_version_id;\n  select count(*),jsonb_agg(jsonb_build_array(q.question_number,q.correct_answer,q.points) order by q.question_number),\n    jsonb_agg(to_jsonb(v.submitted_answer) order by q.question_number)\n    into n,questions,answers from public.exam_questions q\n    join public.mock_exam_answers v on v.answer_key_version_id=q.answer_key_version_id\n      and v.question_number=q.question_number and v.attempt_id=a.id\n    where q.answer_key_version_id=k.id\n      and v.correct_answer_snapshot is not distinct from case when k.scoring_version='mcq5-v1' then q.correct_answer when cardinality(q.accepted_answers)=1 then q.accepted_answers[1] else null end and v.points_snapshot=q.points\n      and v.answer_type=q.answer_type and v.accepted_answers_snapshot is not distinct from q.accepted_answers and v.all_credit_snapshot=q.all_credit and v.question_id is not distinct from q.question_id\n      and v.unit is not distinct from q.unit and v.domain is not distinct from q.domain and v.item_type is not distinct from q.item_type;\n  questions:=public.scoring_key_questions(k.id);\n  if a.scoring_version<>k.scoring_version then raise exception 'ENGINE_MISMATCH' using errcode='23514';end if;\n  if n <> k.question_count then raise exception 'INCONSISTENT_ATTEMPT' using errcode='23514'; end if;\n  if a.grade_cutoff_version_id is not null then select * into g from public.grade_cutoff_versions where id=a.grade_cutoff_version_id; end if;\n  result := public.scoring_dispatch(k.scoring_version,questions,answers,g.minimum_scores,coalesce(g.certainty,'unavailable'));\n  if a.request_payload->'answers' is distinct from answers\n    or a.request_payload->>'key' is distinct from a.answer_key_version_id::text\n    or a.request_payload->>'cutoff' is distinct from a.grade_cutoff_version_id::text\n    or a.request_payload->>'engine' is distinct from a.scoring_version then\n    raise exception 'INCONSISTENT_REQUEST' using errcode='23514'; end if;\n  if a.raw_score <> (result->>'raw_score')::numeric or a.max_score <> (result->>'max_score')::integer\n    or a.correct_count <> (result->>'correct_count')::integer or a.question_count <> n\n    or a.unanswered_count <> (result->>'unanswered_count')::integer\n    or a.grade is distinct from (result->>'grade')::smallint\n    or a.grade_status <> result->>'grade_status' then\n    raise exception 'INCONSISTENT_ATTEMPT' using errcode='23514'; end if;\n  return null;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_attempt_guard",
+      "signature": "scoring_attempt_guard()",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_attempt_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if TG_OP='UPDATE' then\n    -- Only FK-trigger unlink after the linked Study row has actually been deleted.\n    if old.study_session_id is not null and new.study_session_id is null\n       and (to_jsonb(new)-'study_session_id') = (to_jsonb(old)-'study_session_id')\n       and not exists (select 1 from public.study_sessions where id=old.study_session_id) then return new; end if;\n    raise exception 'ATTEMPT_IMMUTABLE' using errcode='23514';\n  end if;\n  perform 1 from public.answer_key_versions k join public.exam_subjects es on es.id=k.exam_subject_id\n    join public.content_items c on c.id=k.content_item_id\n    where k.id=new.answer_key_version_id and k.status='published' and k.is_current and es.is_active and c.is_active\n    for share of k,es,c;\n  if not found then raise exception 'KEY_UNAVAILABLE' using errcode='23514'; end if;\n  if new.grade_cutoff_version_id is not null then\n    perform 1 from public.grade_cutoff_versions where id=new.grade_cutoff_version_id and status='published' and is_current for share;\n    if not found then raise exception 'CUTOFF_UNAVAILABLE' using errcode='23514'; end if;\n  end if;\n  if new.study_session_id is not null then\n    perform 1 from public.study_sessions where id=new.study_session_id and user_id=new.user_id and mode='mock_exam' for share;\n    if not found then raise exception 'INVALID_STUDY_LINK' using errcode='23514'; end if;\n  end if;\n  return new;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_cutoffs_valid",
+      "signature": "scoring_cutoffs_valid(smallint[],integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_cutoffs_valid(p_values smallint[], p_max integer)\n RETURNS boolean\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare i integer;\nbegin\n  if p_values is null or array_ndims(p_values) is distinct from 1\n     or array_lower(p_values,1) is distinct from 1 or cardinality(p_values) <> 9\n     or p_max is null or p_max < 1 then return false; end if;\n  for i in 1..9 loop\n    if p_values[i] is null or p_values[i] < 0 or p_values[i] > p_max\n       or (i > 1 and p_values[i] >= p_values[i-1]) then return false; end if;\n  end loop;\n  return p_values[9] = 0;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_dispatch",
+      "signature": "scoring_dispatch(text,jsonb,jsonb,smallint[],text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_dispatch(engine text, q jsonb, a jsonb, c smallint[], certainty text)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\nbegin\n if engine='mcq5-v1' then return public.scoring_mcq5(q,a,c,certainty);\n elsif engine='mixed-v2' then return public.scoring_mixed_v2(q,a,c,certainty);\n elsif engine='mixed-v3-decimal' then return public.scoring_mixed_v3_decimal(q,a,c,certainty);\n else raise exception 'INVALID_ENGINE' using errcode='22023';end if;\nend $function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_key_questions",
+      "signature": "scoring_key_questions(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_key_questions(p_id uuid)\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n select jsonb_agg(case when k.scoring_version='mcq5-v1' then jsonb_build_array(q.question_number,q.correct_answer,q.points)\n else jsonb_build_object('question_number',q.question_number,'question_id',q.question_id,'answer_type',q.answer_type,'accepted_answers',q.accepted_answers,'all_credit',q.all_credit,'points',q.points,'unit',q.unit,'domain',q.domain,'item_type',q.item_type) end order by q.question_number)\n from public.exam_questions q join public.answer_key_versions k on k.id=q.answer_key_version_id where k.id=p_id;\n$function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_mcq5",
+      "signature": "scoring_mcq5(jsonb,jsonb,smallint[],text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_mcq5(p_questions jsonb, p_answers jsonb, p_cutoffs smallint[], p_certainty text)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare q jsonb; i integer := 0; points integer; correct integer;\n  raw integer := 0; maximum integer := 0; count_correct integer := 0;\n  wrong jsonb := '[]'; blank jsonb := '[]'; grade integer := null;\nbegin\n  if p_questions is null or jsonb_typeof(p_questions) <> 'array'\n    or p_answers is null or jsonb_typeof(p_answers) <> 'array' then\n    raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  if jsonb_array_length(p_questions) not between 1 and 100\n    or jsonb_array_length(p_questions) <> jsonb_array_length(p_answers) then\n    raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  for q in select value from jsonb_array_elements(p_questions) loop\n    i := i+1;\n    if jsonb_typeof(q) <> 'array' then\n      raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n    if jsonb_array_length(q) <> 3 or q->0 <> to_jsonb(i)\n       or jsonb_typeof(q->1) <> 'number' or (q->>1) !~ '^[1-5]$'\n       or jsonb_typeof(q->2) <> 'number' or (q->>2) !~ '^[0-9]{1,3}$' then\n      raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n    correct := (q->>1)::integer; points := (q->>2)::integer;\n    if points not between 1 and 100 then\n      raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n    maximum := maximum+points;\n    if p_answers->(i-1) = 'null'::jsonb then\n      blank := blank || to_jsonb(i);\n    elsif jsonb_typeof(p_answers->(i-1)) <> 'number'\n       or (p_answers->>(i-1)) !~ '^[1-5]$' then\n      raise exception 'INVALID_ENGINE_INPUT' using errcode='22023';\n    elsif (p_answers->>(i-1))::integer = correct then\n      raw := raw+points; count_correct := count_correct+1;\n    else wrong := wrong || to_jsonb(i); end if;\n  end loop;\n  if maximum > 1000 then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  if p_cutoffs is null then\n    if p_certainty is distinct from 'unavailable' then\n      raise exception 'INVALID_GRADE_INPUT' using errcode='22023'; end if;\n  else\n    if not public.scoring_cutoffs_valid(p_cutoffs,maximum)\n       or p_certainty is null or p_certainty not in ('confirmed','estimated') then\n      raise exception 'INVALID_GRADE_INPUT' using errcode='22023'; end if;\n    for i in 1..9 loop if raw >= p_cutoffs[i] then grade := i; exit; end if; end loop;\n  end if;\n  return jsonb_build_object('raw_score',raw,'max_score',maximum,\n    'question_count',jsonb_array_length(p_questions),'correct_count',count_correct,\n    'incorrect_questions',wrong,'unanswered_questions',blank,\n    'unanswered_count',jsonb_array_length(blank),'grade',grade,'grade_status',p_certainty);\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_mixed_v2",
+      "signature": "scoring_mixed_v2(jsonb,jsonb,smallint[],text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_mixed_v2(p_questions jsonb, p_answers jsonb, p_cutoffs smallint[], p_certainty text)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare q jsonb; i int:=0; v int; pts int; accepted smallint[]; ac boolean; ok boolean;\n raw int:=0; maximum int:=0; correct_n int:=0; wrong jsonb:='[]'; blank jsonb:='[]'; grade int; ids text[]:='{}';\nbegin\n if jsonb_typeof(p_questions) is distinct from 'array' or jsonb_typeof(p_answers) is distinct from 'array'\n or jsonb_array_length(p_questions) not between 1 and 100 or jsonb_array_length(p_answers)<>jsonb_array_length(p_questions) then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n for q in select value from jsonb_array_elements(p_questions) loop\n  i:=i+1;\n  if jsonb_typeof(q) is distinct from 'object' or q->>'question_number' is distinct from i::text\n   or jsonb_typeof(q->'points') is distinct from 'number' or q->>'points' !~ '^[0-9]{1,3}$'\n   or jsonb_typeof(q->'accepted_answers') is distinct from 'array' or jsonb_typeof(q->'all_credit') is distinct from 'boolean'\n   or jsonb_typeof(q->'question_id') is distinct from 'string' or length(q->>'question_id')=0 or q->>'question_id'=any(ids)\n   then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  ids:=array_append(ids,q->>'question_id');\n  if exists(select 1 from jsonb_array_elements(q->'accepted_answers') a where jsonb_typeof(a)<>'number' or a::text !~ '^[0-9]{1,3}$') then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  select coalesce(array_agg(a::text::smallint),'{}') into accepted from jsonb_array_elements(q->'accepted_answers') a;\n  ac:=(q->>'all_credit')::boolean; pts:=(q->>'points')::int;\n  if pts not between 1 and 100 or not public.scoring_typed_question_valid(q->>'answer_type',accepted,ac) then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  v:=null;\n  if p_answers->(i-1)='null'::jsonb then blank:=blank||to_jsonb(i);\n  else\n   if jsonb_typeof(p_answers->(i-1))<>'number' or p_answers->>(i-1) !~ '^[0-9]{1,3}$' then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n   v:=(p_answers->>(i-1))::int;\n   if (q->>'answer_type'='multiple_choice' and v not between 1 and 5) or(v not between 0 and 999) then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023'; end if;\n  end if;\n  ok:=ac or coalesce(v=any(accepted),false); maximum:=maximum+pts;\n  if ok then raw:=raw+pts;correct_n:=correct_n+1; elsif v is not null then wrong:=wrong||to_jsonb(i);end if;\n end loop;\n if maximum>1000 then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023';end if;\n if p_cutoffs is null then\n  if p_certainty is distinct from 'unavailable' then raise exception 'INVALID_GRADE_INPUT' using errcode='22023';end if;\n else\n  if not public.scoring_cutoffs_valid(p_cutoffs,maximum) or p_certainty is null or p_certainty not in('confirmed','estimated') then raise exception 'INVALID_GRADE_INPUT' using errcode='22023';end if;\n  for i in 1..9 loop if raw>=p_cutoffs[i] then grade:=i;exit;end if;end loop;\n end if;\n return jsonb_build_object('raw_score',raw,'max_score',maximum,'question_count',jsonb_array_length(p_questions),'correct_count',correct_n,'incorrect_questions',wrong,'unanswered_questions',blank,'unanswered_count',jsonb_array_length(blank),'grade',grade,'grade_status',p_certainty);\nend $function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_mixed_v3_decimal",
+      "signature": "scoring_mixed_v3_decimal(jsonb,jsonb,smallint[],text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_mixed_v3_decimal(p_questions jsonb, p_answers jsonb, p_cutoffs smallint[], p_certainty text)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare q jsonb;unit_questions jsonb:='[]';result jsonb;pts numeric;raw numeric:=0;maximum numeric:=0;i int:=0;grade int;\nbegin\n if jsonb_typeof(p_questions) is distinct from 'array' then raise exception 'INVALID_ENGINE_INPUT' using errcode='22023';end if;\n for q in select value from jsonb_array_elements(p_questions) loop\n  if jsonb_typeof(q->'points') is distinct from 'number' or q->>'points' !~ '^[0-9]+(\\.[0-9]{1,3})?$' then raise exception 'INVALID_DECIMAL_POINTS' using errcode='22023';end if;\n  pts:=(q->>'points')::numeric;\n  if pts<=0 or pts>100 or scale(pts)>3 then raise exception 'INVALID_DECIMAL_POINTS' using errcode='22023';end if;\n  unit_questions:=unit_questions||jsonb_build_array(jsonb_set(q,'{points}','1'::jsonb));\n end loop;\n result:=public.scoring_mixed_v2(unit_questions,p_answers,null,'unavailable');\n for q in select value from jsonb_array_elements(p_questions) loop\n  i:=i+1;pts:=(q->>'points')::numeric;maximum:=maximum+pts;\n  if (q->>'all_credit')::boolean or exists(select 1 from jsonb_array_elements(q->'accepted_answers') ans where ans=p_answers->(i-1)) then raw:=raw+pts;end if;\n end loop;\n if maximum>1000 or maximum<>trunc(maximum) then raise exception 'UNSUPPORTED_MAXIMUM' using errcode='22023';end if;\n if p_cutoffs is null then\n  if p_certainty is distinct from 'unavailable' then raise exception 'INVALID_GRADE_INPUT' using errcode='22023';end if;\n else\n  if not public.scoring_cutoffs_valid(p_cutoffs,maximum::int) or p_certainty is null or p_certainty not in('confirmed','estimated') then raise exception 'INVALID_GRADE_INPUT' using errcode='22023';end if;\n  for i in 1..9 loop if raw>=p_cutoffs[i] then grade:=i;exit;end if;end loop;\n end if;\n return result||jsonb_build_object('raw_score',trim_scale(raw),'max_score',maximum::int,'grade',grade,'grade_status',p_certainty);\nend $function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_normalize_answers",
+      "signature": "scoring_normalize_answers(jsonb,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_normalize_answers(p_answers jsonb, p_count integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare item jsonb; n integer; c integer; seen integer[] := '{}';\n  result jsonb;\nbegin\n  if p_count is null or p_count not between 1 and 100 or p_answers is null\n     or jsonb_typeof(p_answers) <> 'array' then\n    raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n  if jsonb_array_length(p_answers) > p_count then\n    raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n  select jsonb_agg('null'::jsonb) into result from generate_series(1,p_count);\n  for item in select value from jsonb_array_elements(p_answers) loop\n    if jsonb_typeof(item) <> 'object' then\n      raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n    if not (item ? 'question_number' and item ? 'choice')\n       or item - array['question_number','choice'] <> '{}'::jsonb\n       or jsonb_typeof(item->'question_number') <> 'number'\n       or (item->>'question_number') !~ '^[0-9]{1,3}$'\n       or jsonb_typeof(item->'choice') not in ('number','null') then\n      raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n    n := (item->>'question_number')::integer;\n    if n not between 1 and p_count or n = any(seen) then\n      raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n    seen := array_append(seen,n);\n    if item->'choice' <> 'null'::jsonb then\n      if (item->>'choice') !~ '^[1-5]$' then\n        raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n      c := (item->>'choice')::integer;\n      result := jsonb_set(result,array[(n-1)::text],to_jsonb(c));\n    end if;\n  end loop;\n  return result;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_normalize_answers_v2",
+      "signature": "scoring_normalize_answers_v2(jsonb,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_normalize_answers_v2(p_answers jsonb, p_count integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare item jsonb; n integer; c integer; seen integer[] := '{}';\n  result jsonb;\nbegin\n  if p_count is null or p_count not between 1 and 100 or p_answers is null\n     or jsonb_typeof(p_answers) <> 'array' then\n    raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n  if jsonb_array_length(p_answers) > p_count then\n    raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n  select jsonb_agg('null'::jsonb) into result from generate_series(1,p_count);\n  for item in select value from jsonb_array_elements(p_answers) loop\n    if jsonb_typeof(item) <> 'object' then\n      raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n    if not (item ? 'question_number' and item ? 'choice')\n       or item - array['question_number','choice'] <> '{}'::jsonb\n       or jsonb_typeof(item->'question_number') <> 'number'\n       or (item->>'question_number') !~ '^[0-9]{1,3}$'\n       or jsonb_typeof(item->'choice') not in ('number','null') then\n      raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n    n := (item->>'question_number')::integer;\n    if n not between 1 and p_count or n = any(seen) then\n      raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n    seen := array_append(seen,n);\n    if item->'choice' <> 'null'::jsonb then\n      if (item->>'choice') !~ '^[0-9]{1,3}$' then\n        raise exception 'INVALID_ANSWERS' using errcode='22023'; end if;\n      c := (item->>'choice')::integer;\n      result := jsonb_set(result,array[(n-1)::text],to_jsonb(c));\n    end if;\n  end loop;\n  return result;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_publication_guard",
+      "signature": "scoring_publication_guard()",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_publication_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare n integer; max_n integer; total numeric; questions jsonb;\nbegin\n  if TG_OP='DELETE' then\n    if old.published_at is not null then raise exception 'PUBLISHED_IMMUTABLE' using errcode='23514'; end if;\n    return old;\n  end if;\n  if TG_OP='INSERT' then\n    if new.status <> 'draft' or new.published_at is not null or new.is_current\n       or new.content_digest is not null then\n      raise exception 'DRAFT_REQUIRED' using errcode='23514'; end if;\n    return new;\n  end if;\n  if old.published_at is not null then\n    if (to_jsonb(new)-array['status','is_current']) is distinct from\n       (to_jsonb(old)-array['status','is_current']) or new.status='draft' then\n      raise exception 'PUBLISHED_IMMUTABLE' using errcode='23514'; end if;\n    return new;\n  end if;\n  if new.status='withdrawn' then raise exception 'PUBLISH_FIRST' using errcode='23514'; end if;\n  if new.status='published' then\n    if new.verified_at is null or new.verified_at > statement_timestamp() then\n      raise exception 'VERIFICATION_REQUIRED' using errcode='23514'; end if;\n    perform 1 from public.exam_subjects es join public.content_items c on c.id=es.content_item_id\n      where es.id=new.exam_subject_id and es.content_item_id=new.content_item_id\n        and es.is_active and c.is_active for share of es,c;\n    if not found then raise exception 'INACTIVE_EXAM' using errcode='23514'; end if;\n    if TG_TABLE_NAME='answer_key_versions' then\n      select count(*),max(question_number),sum(points),\n        jsonb_agg(jsonb_build_array(question_number,correct_answer,points) order by question_number)\n        into n,max_n,total,questions from public.exam_questions where answer_key_version_id=new.id;\n      if exists(select 1 from public.exam_questions where answer_key_version_id=new.id and\n ((new.scoring_version='mcq5-v1' and accepted_answers is not null) or(new.scoring_version in('mixed-v2','mixed-v3-decimal') and accepted_answers is null)))\n or new.verification_status<>'READY' then raise exception 'KEY_NOT_READY' using errcode='23514';end if;\n      if new.scoring_version is distinct from old.scoring_version then\n        raise exception 'ENGINE_CHANGE_REQUIRES_DRAFT_UPDATE' using errcode='23514'; end if;\n      if new.scoring_version<>'mixed-v3-decimal' and exists(select 1 from public.exam_questions where answer_key_version_id=new.id and points<>trunc(points)) then raise exception 'DECIMAL_REQUIRES_V3' using errcode='23514';end if;\n      questions:=public.scoring_key_questions(new.id);\n      if n <> new.question_count or max_n is distinct from n or total is distinct from new.max_score then\n        raise exception 'INCOMPLETE_KEY' using errcode='23514'; end if;\n    else questions := to_jsonb(new.minimum_scores); end if;\n    new.published_at := statement_timestamp();\n    -- SHA256 in pg_catalog; no extension dependency. Digest describes database JSONB serialization.\n    new.content_digest := encode(sha256(convert_to(jsonb_build_object(\n      'header',to_jsonb(new)-array['content_digest','status','is_current','draft_revision','created_at','published_at'],\n      'data',questions)::text,'UTF8')),'hex');\n  end if;\n  return new;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_question_guard",
+      "signature": "scoring_question_guard()",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_question_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare key_id uuid;\nbegin\n  if TG_OP='UPDATE' and new.answer_key_version_id <> old.answer_key_version_id then\n    raise exception 'IMMUTABLE_QUESTION_IDENTITY' using errcode='23514'; end if;\n  key_id := case when TG_OP='DELETE' then old.answer_key_version_id else new.answer_key_version_id end;\n  update public.answer_key_versions set draft_revision=draft_revision+1\n    where id=key_id and published_at is null;\n  if not found then raise exception 'KEY_IMMUTABLE' using errcode='23514'; end if;\n  if TG_OP='DELETE' then return old; end if;\n  return new;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_source_url",
+      "signature": "scoring_source_url(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_source_url(p_value text)\n RETURNS boolean\n LANGUAGE sql\n IMMUTABLE\n SET search_path TO ''\nAS $function$ select public.scoring_text(p_value,2048)\n  and p_value ~ '^https?://[^/@?#[:space:]]+([/?#][^[:space:]]*)?$' $function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_text",
+      "signature": "scoring_text(text,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_text(p_value text, p_max integer)\n RETURNS boolean\n LANGUAGE sql\n IMMUTABLE\n SET search_path TO ''\nAS $function$ select p_value is not null and p_value = btrim(p_value, E' \\t\\n\\r\\f\\013')\n  and char_length(p_value) between 1 and p_max $function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "scoring_typed_question_valid",
+      "signature": "scoring_typed_question_valid(text,smallint[],boolean)",
+      "definition": "CREATE OR REPLACE FUNCTION public.scoring_typed_question_valid(t text, a smallint[], all_credit boolean)\n RETURNS boolean\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare v smallint;\nbegin\n if t is null or t not in ('multiple_choice','numeric') or a is null or all_credit is null then return false; end if;\n if all_credit then return cardinality(a)=0; end if;\n if cardinality(a) not between 1 and (case when t='multiple_choice' then 5 else 1000 end)\n   or array_ndims(a)<>1 or array_lower(a,1)<>1\n   or cardinality(a)<>(select count(distinct x) from unnest(a) x) then return false; end if;\n foreach v in array a loop\n  if v is null or (t='multiple_choice' and v not between 1 and 5)\n   or(t='numeric' and v not between 0 and 999) then return false; end if;\n end loop;\n return true;\nend $function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "nspname": "public",
+      "proname": "submit_mock_attempt",
+      "signature": "submit_mock_attempt(uuid,uuid,uuid,uuid,text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.submit_mock_attempt(p_attempt_id uuid, p_study_session_id uuid, p_answer_key_version_id uuid, p_grade_cutoff_version_id uuid, p_scoring_version text, p_answers jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare owner_id uuid := auth.uid(); k public.answer_key_versions; g public.grade_cutoff_versions;\n  prior public.mock_exam_attempts; normalized jsonb; request jsonb; questions jsonb; result jsonb;\nbegin\n  perform account_private.lock_subject(owner_id); if not account_private.allowed(owner_id) then raise exception 'LOGIN_REQUIRED' using errcode='42501'; end if;\n  if p_attempt_id is null or p_answer_key_version_id is null or (p_scoring_version is null or p_scoring_version not in ('mcq5-v1','mixed-v2','mixed-v3-decimal')) then\n    raise exception 'INVALID_REQUEST' using errcode='22023'; end if;\n  -- UUID-scoped lock makes identical concurrent retry atomic; collision only serializes.\n  perform pg_advisory_xact_lock(hashtextextended(p_attempt_id::text,0));\n  select * into prior from public.mock_exam_attempts where id=p_attempt_id;\n  if found then\n    if prior.user_id <> owner_id then raise exception 'ATTEMPT_CONFLICT' using errcode='23505'; end if;\n    normalized := case when prior.scoring_version in('mixed-v2','mixed-v3-decimal') then public.scoring_normalize_answers_v2(p_answers,prior.question_count) else public.scoring_normalize_answers(p_answers,prior.question_count) end;\n  else\n    if p_scoring_version='mixed-v3-decimal' and not (select decimal_enabled from public.mock_grade_feature_control where singleton) then raise exception 'DECIMAL_SCORING_DISABLED' using errcode='55000';end if;\n    -- New submissions require the current published key; the lock serializes demotion.\n    select * into k from public.answer_key_versions\n      where id=p_answer_key_version_id and status='published' and is_current for share;\n    if not found then raise exception 'KEY_UNAVAILABLE' using errcode='23514'; end if;\n    if k.scoring_version<>p_scoring_version or(k.scoring_version in('mixed-v2','mixed-v3-decimal') and k.verification_status<>'READY') then raise exception 'KEY_NOT_READY' using errcode='23514';end if;\n    normalized := case when k.scoring_version in('mixed-v2','mixed-v3-decimal') then public.scoring_normalize_answers_v2(p_answers,k.question_count) else public.scoring_normalize_answers(p_answers,k.question_count) end;\n  end if;\n  request := jsonb_build_object('study_session_id',p_study_session_id,'key',p_answer_key_version_id,\n    'cutoff',p_grade_cutoff_version_id,'engine',p_scoring_version,'answers',normalized);\n  -- Existing identical retries keep their original key/cutoff, even after a current switch.\n  if prior.id is not null then\n    if prior.request_payload <> request then raise exception 'ATTEMPT_CONFLICT' using errcode='23505'; end if;\n    return public.fetch_own_mock_attempt(prior.id);\n  end if;\n  if p_grade_cutoff_version_id is not null then\n    select * into g from public.grade_cutoff_versions where id=p_grade_cutoff_version_id and status='published' and is_current\n      and exam_subject_id=k.exam_subject_id and paper_variant=k.paper_variant and max_score=k.max_score for share;\n    if not found then raise exception 'CUTOFF_UNAVAILABLE' using errcode='23514'; end if;\n  end if;\n  select jsonb_agg(jsonb_build_array(question_number,correct_answer,points) order by question_number)\n    into questions from public.exam_questions where answer_key_version_id=k.id;\n  questions:=public.scoring_key_questions(k.id);\n  result := public.scoring_dispatch(k.scoring_version,questions,normalized,g.minimum_scores,coalesce(g.certainty,'unavailable'));\n  insert into public.mock_exam_attempts(id,user_id,study_session_id,exam_subject_id,paper_variant,\n    answer_key_version_id,grade_cutoff_version_id,scoring_version,raw_score,max_score,\n    question_count,correct_count,unanswered_count,grade,grade_status,request_payload)\n  values(p_attempt_id,owner_id,p_study_session_id,k.exam_subject_id,k.paper_variant,k.id,g.id,p_scoring_version,\n    (result->>'raw_score')::numeric,(result->>'max_score')::integer,k.question_count,\n    (result->>'correct_count')::smallint,(result->>'unanswered_count')::smallint,\n    (result->>'grade')::smallint,result->>'grade_status',request);\n  insert into public.mock_exam_answers(attempt_id,question_number,answer_key_version_id,\n    submitted_answer,correct_answer_snapshot,points_snapshot,answer_type,accepted_answers_snapshot,all_credit_snapshot,question_id,unit,domain,item_type)\n  select p_attempt_id,question_number,k.id,(normalized->>(question_number-1))::smallint,case when k.scoring_version='mcq5-v1' then correct_answer when cardinality(accepted_answers)=1 then accepted_answers[1] else null end,points,answer_type,accepted_answers,all_credit,question_id,unit,domain,item_type\n    from public.exam_questions where answer_key_version_id=k.id;\n  return public.fetch_own_mock_attempt(p_attempt_id);\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+    }
+  ]
+}

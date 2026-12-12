@@ -1,0 +1,18 @@
+{
+  "flutter": {
+    "pass": 2876,
+    "skip": 9,
+    "failed": 0,
+    "skip_reason": "Existing optional live API/Auth/operating fixture cases; no new skips"
+  },
+  "analyze": "PASS",
+  "python": 46,
+  "sql_harness_calls": 98,
+  "actual_graph_checks": 28,
+  "production_writes": 0,
+  "source_review_preserved": 140,
+  "mapping_preserved": "685/765",
+  "physical_unique_questions": "NOT_VERIFIED",
+  "key_revision_test": "Different keys with same question number retain distinct notes and review states; physical content identity not inferred",
+  "premium": "feature rollout flag is not entitlement; no premium server access implemented"
+}

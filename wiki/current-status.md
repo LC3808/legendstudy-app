@@ -1,6 +1,6 @@
 # Current Status
 
-[오답 12/12 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--세션-통합과-수학-90문항-기술-검수): 기술140·READY685/765·45PASS. 운영미적용. 공식 최신 상태는 origin/main 참조.
+[오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증): WN보완·Flutter2876/9SKIP·Python46·SQL98·실제스키마28PASS. 기술140/READY685보존. 외부E2E·고유문항 미검증, 운영미적용.
 
 공식 최신 기준은 **origin/main:wiki/**. 이 작업 사본의 과거 상태는 현재 운영 증거가 아니다. [index](index.md).
 

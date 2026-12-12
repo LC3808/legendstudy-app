@@ -1,0 +1,31 @@
+{
+  "old_pilot_items": 290,
+  "old_answer": {
+    "MATCH": 186,
+    "MISMATCH": 0,
+    "NOT_EXTRACTED": 104,
+    "NOT_VERIFIED": 0
+  },
+  "old_points_raw": {
+    "MATCH": 149,
+    "MISMATCH": 1,
+    "NOT_EXTRACTED": 140
+  },
+  "new_multiple_score_markers_policy": "NOT_VERIFIED; requires source inspection",
+  "scoped_visual_check": {
+    "exam": "2026 October G2 integrated social",
+    "question": 22,
+    "db_points": 2,
+    "source_points": 2,
+    "embedded_worksheet_points": 1,
+    "finding": "False mismatch caused by embedded exercise score; source heading and DB agree",
+    "scope": "Source question page only, not full question/explanation approval",
+    "new_technical_approvals": 0
+  },
+  "preserved_technical_approvals": {
+    "math": 120,
+    "history": 20
+  },
+  "whole_pilot_accuracy": "NOT_VERIFIED",
+  "publication_allowed": false
+}

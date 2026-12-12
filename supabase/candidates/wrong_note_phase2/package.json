@@ -4,7 +4,7 @@
   "owner_deletion_contract": "APPROVED",
   "full_production_schema_clone": "NOT_TESTED",
   "steps": [
-    "preflight.sql + dry_run.sql; every gate must be reviewed",
+    "preflight.sql fail-fast snapshot columns/PK/FK/RLS/ACL/lifecycle gate; dry_run.sql; require reviewed deployed dependency evidence",
     "Owner approval for production migration and historical visibility",
     "candidate.sql transaction",
     "verify.sql + dry_run.sql; compare fingerprints",
@@ -13,11 +13,41 @@
   "stop": "stop.sql; preserve archive trigger and records; feature flag OFF",
   "resume": "resume.sql only after cause/hash/approval recheck",
   "hashes": {
+    "candidate.sql": "57cf45419dffaaae72c480e8549cec839955fa43e95de8dbd27e8f915e9b29d3",
+    "dry_run.sql": "387ae5f3c229cf361b3b48918df22d52990a37d5c0b4b3cf0f4f9501847648c9",
+    "preflight.sql": "188b8efd4babd42f4cda2568712fa6f7984e151fc1f440df74fe6092ea14ab1d",
+    "resume.sql": "60361d146342af83cb1b26b15fbc2ba703e29e53f46e009b088b18f9a8ac2baf",
+    "stop.sql": "d442041ba6d43f1aeaa0632c597f91fbf749adb673ee37015ce87d0a24bb9cc2",
+    "verify.sql": "2e2ea5f8154f51be4167e665f26af856401f863eb4425082db0ed08a8fd2f696"
+  },
+  "previous_review_hashes": {
     "candidate.sql": "42eaf4fa0185695575133a11e0d899b1517b29a98090d07a814869b3ac7c062a",
     "dry_run.sql": "387ae5f3c229cf361b3b48918df22d52990a37d5c0b4b3cf0f4f9501847648c9",
     "preflight.sql": "89cf5cf3ea7f5fd89bfca4cc84fd49b7a01baa049de19bc1d92cb6eb92f803d7",
     "resume.sql": "60361d146342af83cb1b26b15fbc2ba703e29e53f46e009b088b18f9a8ac2baf",
     "stop.sql": "d442041ba6d43f1aeaa0632c597f91fbf749adb673ee37015ce87d0a24bb9cc2",
     "verify.sql": "2e2ea5f8154f51be4167e665f26af856401f863eb4425082db0ed08a8fd2f696"
+  },
+  "dependency_verification": {
+    "checked_at": "2026-12-12T12:20:14+09:00",
+    "actual_migration": "20261206104542 app90_mock_result_snapshot_a",
+    "snapshot_rows": 8,
+    "preflight": "PASS read-only live",
+    "required": "mock_exam_result_snapshots schema + own RLS + lifecycle gates; do not reinstall deployed snapshots",
+    "account_private_allowed_md5": "5bb28e0026f17746239e4369a772a5ce",
+    "account_service_allowed_md5": "4bc4e4ef8067186bbfb20e6460070cd7"
+  },
+  "actual_dependency_graph": {
+    "status": "PASS_SCOPED",
+    "tables": 20,
+    "functions": 38,
+    "checks": 28,
+    "evidence": "data/wrong_note_content/20261212-review-followup/clone-result.json",
+    "limits": [
+      "Hosted Auth/Worker HTTP E2E NOT_TESTED",
+      "Study trigger external badge queue dependency NOT_TESTED; no study writes",
+      "Full platform clone NOT_TESTED"
+    ],
+    "migration_replay": "safe transaction refusal; not a successful idempotent migration"
   }
 }

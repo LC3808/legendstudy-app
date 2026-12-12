@@ -127,7 +127,7 @@ begin
   select coalesce(array_agg(distinct attempt_id),'{}'::uuid[]) into blocked from public.wrong_note_source where user_id=uid and answer_key_version_id=p_key and question_number=p_number;
   insert into public.wrong_note_deletions(user_id,answer_key_version_id,question_number,revision,event_id,blocked_attempts)
   values(uid,p_key,p_number,current_revision+1,p_event,blocked)
-  on conflict(user_id,answer_key_version_id,question_number) do update set revision=excluded.revision,event_id=excluded.event_id,deleted_at=clock_timestamp(),blocked_attempts=public.wrong_note_deletions.blocked_attempts||excluded.blocked_attempts;
+  on conflict(user_id,answer_key_version_id,question_number) do update set revision=excluded.revision,event_id=excluded.event_id,deleted_at=clock_timestamp(),blocked_attempts=array(select distinct id from unnest(public.wrong_note_deletions.blocked_attempts||excluded.blocked_attempts) as a(id) order by id);
   delete from public.wrong_note_review_events where user_id=uid and answer_key_version_id=p_key and question_number=p_number;
   delete from public.wrong_note_preserved_answers where user_id=uid and answer_key_version_id=p_key and question_number=p_number;
   return current_revision+1;

@@ -48,6 +48,14 @@ class ReviewTests(unittest.TestCase):
   d=fitz.open();p=d.new_page();p.insert_text((40,100),'1. first');p.insert_text((40,300),'2. equation');p.insert_text((150,293),'x-3',fontsize=8)
   ns,_=extract(d,'question','common','math',2);q1=next(n for n in ns if n.get('number')==1);q2=next(n for n in ns if n.get('number')==2)
   self.assertLess(q2['segments'][0]['rect'][1]*p.rect.height,285);self.assertEqual(q1['segments'][-1]['rect'][3],q2['segments'][0]['rect'][1]);d.close()
+ def test_point_evidence_states_do_not_conflate_embedded_scores(self):
+  from refine import point_evidence_status
+  self.assertEqual(point_evidence_status([],2),'NOT_EXTRACTED')
+  self.assertEqual(point_evidence_status(['2'],None),'NOT_VERIFIED')
+  self.assertEqual(point_evidence_status(['2','1'],2),'NOT_VERIFIED')
+  self.assertEqual(point_evidence_status(['2'],2),'MATCH')
+  self.assertEqual(point_evidence_status(['1.5'],2),'MISMATCH')
+
  def test_solution_heading_without_period(self):
   d=fitz.open();p=d.new_page()
   p.insert_text((40,100),'1. [출제의도] 첫 해설',fontname='korea')

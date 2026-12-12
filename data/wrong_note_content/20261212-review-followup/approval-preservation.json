@@ -1,0 +1,20 @@
+[
+  {
+    "manifest": "20261212-audit90/refined/review-input.json",
+    "events": 90,
+    "matching_approved_revision": 90,
+    "publication_allowed": false
+  },
+  {
+    "manifest": "20261211-math/math-review-input.json",
+    "events": 30,
+    "matching_approved_revision": 30,
+    "publication_allowed": false
+  },
+  {
+    "manifest": "20261211-expansion/history/v36/review-input.json",
+    "events": 20,
+    "matching_approved_revision": 20,
+    "publication_allowed": false
+  }
+]

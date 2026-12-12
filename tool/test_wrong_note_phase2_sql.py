@@ -25,14 +25,28 @@ def main():
    create table exam_questions(answer_key_version_id uuid,question_number smallint,primary key(answer_key_version_id,question_number));
    create table mock_exam_attempts(id uuid primary key,user_id uuid references auth.users on delete cascade,submitted_at timestamptz,exam_subject_id uuid,paper_variant text,raw_score numeric,grade int);
    create table mock_exam_answers(attempt_id uuid references mock_exam_attempts on delete cascade,question_number smallint,answer_key_version_id uuid,submitted_answer int,accepted_answers_snapshot int[],points_snapshot numeric,is_correct bool,primary key(attempt_id,question_number));
-   create table mock_exam_result_snapshots(attempt_id uuid references mock_exam_attempts on delete cascade,user_id uuid,exam_id uuid,exam_title text,subject_label text);
+   create table mock_exam_result_snapshots(attempt_id uuid primary key references mock_exam_attempts on delete cascade,user_id uuid not null references auth.users on delete cascade,exam_id uuid not null,exam_title text not null,subject_label text not null);
    alter table mock_exam_attempts enable row level security;alter table mock_exam_answers enable row level security;alter table mock_exam_result_snapshots enable row level security;
    create policy own_t on mock_exam_attempts to authenticated using(user_id=auth.uid());
    create policy own_a on mock_exam_answers for select to authenticated using(exists(select 1 from mock_exam_attempts t where t.id=attempt_id and t.user_id=auth.uid()));
-   create policy own_s on mock_exam_result_snapshots for select to authenticated using(user_id=auth.uid());
+   create policy own_s on mock_exam_result_snapshots for select to authenticated using(user_id=auth.uid() and public.account_service_allowed());
    grant select on mock_exam_attempts,mock_exam_answers to authenticated;
    grant delete on mock_exam_attempts to authenticated;
    ''')
+   preflight=(R/'supabase/candidates/wrong_note_phase2/preflight.sql').read_text()
+   sql(preflight)
+   sql('alter table mock_exam_result_snapshots rename to snapshot_hold;')
+   sql(preflight,'WRONG_NOTE_PREREQUISITE: mock_exam_result_snapshots missing')
+   sql('alter table snapshot_hold rename to mock_exam_result_snapshots;alter table mock_exam_result_snapshots rename column subject_label to label_hold;')
+   sql(preflight,'WRONG_NOTE_PREREQUISITE: snapshot column subject_label')
+   sql('alter table mock_exam_result_snapshots rename column label_hold to subject_label;alter table mock_exam_result_snapshots alter column exam_title type varchar;')
+   sql(preflight,'WRONG_NOTE_PREREQUISITE: snapshot column exam_title')
+   sql('alter table mock_exam_result_snapshots alter column exam_title type text;alter table mock_exam_result_snapshots disable row level security;')
+   sql(preflight,'WRONG_NOTE_PREREQUISITE: snapshot RLS disabled')
+   sql('alter table mock_exam_result_snapshots enable row level security;grant delete on mock_exam_result_snapshots to authenticated;')
+   sql(preflight,'WRONG_NOTE_PREREQUISITE: snapshot unsafe client ACL')
+   sql('revoke delete on mock_exam_result_snapshots from authenticated;')
+   sql(preflight)
    sql((R/'supabase/candidates/wrong_note_phase2/candidate.sql').read_text())
    uid='11111111-1111-1111-1111-111111111111';other='22222222-2222-2222-2222-222222222222';key='33333333-3333-3333-3333-333333333333';a1='44444444-4444-4444-4444-444444444444';a2='55555555-5555-5555-5555-555555555555';event='66666666-6666-6666-6666-666666666666'
    sql(f"insert into content_items values('{key}','Synthetic exam');insert into exam_subjects values('{key}','{key}','Math');insert into auth.users values('{uid}'),('{other}');insert into exam_questions values('{key}',1),('{key}',2),('{key}',3);insert into mock_exam_attempts values('{a1}','{uid}',now()-interval '1 day','{key}','공통',3.5,8),('{a2}','{uid}',now(),'{key}','공통',5,7);insert into mock_exam_answers values('{a1}',1,'{key}',2,array[3],1.5,false),('{a2}',1,'{key}',null,array[3],1.5,false),('{a1}',2,'{key}',null,array[]::int[],2,true),('{a1}',3,'{key}',null,null,2,false); ")
@@ -97,6 +111,21 @@ def main():
    # A genuinely new wrong attempt creates a fresh occurrence, not old history.
    sql(f"insert into mock_exam_attempts values('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee','{uid}',now()+interval '1 second','{key}','공통',3.5,8);insert into mock_exam_answers values('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',1,'{key}',2,array[3],1.5,false);")
    new=json.loads(sql(ctx+"select list_own_wrong_notes('all');"))[0];assert new['answered_wrong_count']==1 and new['unanswered_count']==0 and new['review_revision']==6
+   # Legacy duplicated suppression IDs are normalized on the next explicit deletion.
+   sql(f"update wrong_note_deletions set blocked_attempts=blocked_attempts||blocked_attempts where user_id='{uid}';")
+   deletion=f"select set_wrong_note_review_state('{key}',1,'12121212-1212-1212-1212-121212121212',6,'deleted');"
+   from concurrent.futures import ThreadPoolExecutor
+   with ThreadPoolExecutor(max_workers=2) as pool:
+    values=list(pool.map(lambda _:sql(ctx+deletion),range(2)))
+   assert values==['7','7']
+   assert sql(f"select cardinality(blocked_attempts)=(select count(distinct x) from unnest(blocked_attempts)x) from wrong_note_deletions where user_id='{uid}';")=='t'
+   # Key revisions and elective keys retain separate source identity and reviews.
+   key2='13131313-1313-1313-1313-131313131313';key3='14141414-1414-1414-1414-141414141414'
+   sql(f"insert into exam_questions values('{key2}',1),('{key3}',1);insert into mock_exam_attempts values('15151515-1515-1515-1515-151515151515','{uid}',now()+interval '5 seconds','{key}','공통',3,8),('16161616-1616-1616-1616-161616161616','{uid}',now()+interval '5 seconds','{key}','기하',3,8);insert into mock_exam_answers values('15151515-1515-1515-1515-151515151515',1,'{key2}',2,array[4],3,false),('16161616-1616-1616-1616-161616161616',1,'{key3}',2,array[5],3,false);")
+   separated=json.loads(sql(ctx+"select list_own_wrong_notes('all');"));bykey={n['key_id']:n for n in separated}
+   assert bykey[key2]['accepted']==[4] and bykey[key3]['accepted']==[5]
+   sql(ctx+f"select set_wrong_note_review_state('{key2}',1,'17171717-1717-1717-1717-171717171717',0,'reviewed');")
+   assert sql(f"select count(*) from wrong_note_review_events where answer_key_version_id='{key3}';")=='0'
    sql(f"insert into exam_questions select '{key}',n from generate_series(4,68)n;insert into mock_exam_attempts values('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','{other}',now(),'{key}','공통',0,9);insert into mock_exam_answers select 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',n,'{key}',2,array[3],2,false from generate_series(4,68)n;")
    page1=json.loads(sql(ctx2+"select list_own_wrong_notes('all');"));page2=json.loads(sql(ctx2+f"select list_own_wrong_notes('all','{key}',{page1[-1]['number']},50);"))
    assert len(page1)==50 and len(page2)==15 and len({x['number'] for x in page1+page2})==65
@@ -106,6 +135,7 @@ def main():
    assert sql(ctx+'select count(*) from wrong_note_preserved_answers;')=='0'
    sql(f"delete from auth.users where id='{uid}';")
    assert sql('select count(*) from wrong_note_preserved_answers;')=='0'
+   assert sql('select count(*) from wrong_note_deletions;')=='0'
    # Exercise the exact packaged non-destructive stop/resume, not a paraphrase.
    package=R/'supabase/candidates/wrong_note_phase2'
    before_stop=sql("select count(*)||','||(select count(*) from wrong_note_deletions) from wrong_note_review_events;")

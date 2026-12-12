@@ -1,0 +1,90 @@
+[
+  {
+    "jsonb_build_object": {
+      "indexes": [
+        "CREATE UNIQUE INDEX users_email_partial_key ON auth.users USING btree (email) WHERE (is_sso_user = false)",
+        "CREATE UNIQUE INDEX confirmation_token_idx ON auth.users USING btree (confirmation_token) WHERE ((confirmation_token)::text !~ '^[0-9 ]*$'::text)",
+        "CREATE INDEX users_instance_id_idx ON auth.users USING btree (instance_id)",
+        "CREATE INDEX users_instance_id_email_idx ON auth.users USING btree (instance_id, lower((email)::text))",
+        "CREATE UNIQUE INDEX recovery_token_idx ON auth.users USING btree (recovery_token) WHERE ((recovery_token)::text !~ '^[0-9 ]*$'::text)",
+        "CREATE UNIQUE INDEX email_change_token_new_idx ON auth.users USING btree (email_change_token_new) WHERE ((email_change_token_new)::text !~ '^[0-9 ]*$'::text)",
+        "CREATE UNIQUE INDEX reauthentication_token_idx ON auth.users USING btree (reauthentication_token) WHERE ((reauthentication_token)::text !~ '^[0-9 ]*$'::text)",
+        "CREATE UNIQUE INDEX email_change_token_current_idx ON auth.users USING btree (email_change_token_current) WHERE ((email_change_token_current)::text !~ '^[0-9 ]*$'::text)",
+        "CREATE INDEX users_is_anonymous_idx ON auth.users USING btree (is_anonymous)",
+        "CREATE INDEX idx_users_email ON auth.users USING btree (email)",
+        "CREATE INDEX idx_users_created_at_desc ON auth.users USING btree (created_at DESC)",
+        "CREATE INDEX idx_users_last_sign_in_at_desc ON auth.users USING btree (last_sign_in_at DESC)",
+        "CREATE INDEX idx_users_name ON auth.users USING btree (((raw_user_meta_data ->> 'name'::text))) WHERE ((raw_user_meta_data ->> 'name'::text) IS NOT NULL)",
+        "CREATE INDEX content_items_active_feed ON public.content_items USING btree (feed_updated_at DESC NULLS LAST, id DESC) WHERE is_active",
+        "CREATE INDEX exams_date_sort ON public.exams USING btree (sort_date DESC NULLS LAST, content_item_id DESC)",
+        "CREATE INDEX subjects_parent ON public.subjects USING btree (parent_id, taxonomy_version)",
+        "CREATE INDEX exam_subjects_mapping ON public.exam_subjects USING btree (subject_id, taxonomy_version)",
+        "CREATE UNIQUE INDEX account_deletion_one_active ON public.account_deletion_requests USING btree (subject_id) WHERE (state = ANY (ARRAY['DELETION_PENDING'::text, 'ERASING'::text]))",
+        "CREATE INDEX account_deletion_due ON public.account_deletion_requests USING btree (next_attempt_at, scheduled_deletion_at) WHERE (state = ANY (ARRAY['DELETION_PENDING'::text, 'ERASING'::text]))",
+        "CREATE INDEX account_deletion_expiry ON public.account_deletion_requests USING btree (expires_at) WHERE (expires_at IS NOT NULL)",
+        "CREATE UNIQUE INDEX answer_key_versions_current_idx ON public.answer_key_versions USING btree (exam_subject_id, paper_variant) WHERE is_current",
+        "CREATE INDEX study_sessions_owner_started_idx ON public.study_sessions USING btree (user_id, started_at DESC, id DESC)",
+        "CREATE UNIQUE INDEX grade_cutoff_versions_current_idx ON public.grade_cutoff_versions USING btree (exam_subject_id, paper_variant) WHERE is_current",
+        "CREATE INDEX account_deletion_lease ON public.account_deletion_requests USING btree (lease_until) WHERE (state = 'ERASING'::text)",
+        "CREATE INDEX account_deletion_subject ON public.account_deletion_requests USING btree (subject_id, requested_at DESC, id)",
+        "CREATE INDEX mock_exam_attempts_owner_history_idx ON public.mock_exam_attempts USING btree (user_id, submitted_at DESC, id DESC)",
+        "CREATE INDEX mock_exam_attempts_key_idx ON public.mock_exam_attempts USING btree (answer_key_version_id)",
+        "CREATE INDEX mock_exam_attempts_cutoff_idx ON public.mock_exam_attempts USING btree (grade_cutoff_version_id) WHERE (grade_cutoff_version_id IS NOT NULL)",
+        "CREATE INDEX mock_result_owner_cursor ON public.mock_exam_result_snapshots USING btree (user_id, submitted_at DESC, attempt_id DESC)",
+        "CREATE INDEX mock_result_owner_filters ON public.mock_exam_result_snapshots USING btree (user_id, year, grade_level, subject_id, submitted_at DESC, attempt_id DESC)",
+        "CREATE UNIQUE INDEX mock_grade_binding_current ON public.mock_grade_reference_bindings USING btree (answer_key_version_id) WHERE is_current",
+        "CREATE UNIQUE INDEX mock_result_attempt_sequence ON public.mock_exam_result_snapshots USING btree (user_id, exam_subject_id, paper_variant, attempt_number)",
+        "CREATE UNIQUE INDEX mock_grade_policy_current ON public.mock_grade_policies USING btree (answer_key_version_id, evidence_tier) WHERE is_current",
+        "CREATE UNIQUE INDEX grade_cutoff_references_current ON public.grade_cutoff_references USING btree (content_item_id, exam_subject_id, elective_key, grade) WHERE is_current",
+        "CREATE INDEX mock_grade_derivation_latest ON public.mock_grade_derivations USING btree (attempt_id, revision DESC)",
+        "CREATE UNIQUE INDEX exam_questions_version_identity ON public.exam_questions USING btree (answer_key_version_id, question_id)"
+      ],
+      "functions": [
+        {
+          "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+          "nspname": "public",
+          "proname": "study_active_milliseconds",
+          "signature": "study_active_milliseconds(jsonb,numeric)",
+          "definition": "CREATE OR REPLACE FUNCTION public.study_active_milliseconds(p_segments jsonb, p_span_ms numeric)\n RETURNS bigint\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare\n  segment jsonb;\n  start_ms numeric;\n  end_ms numeric;\n  previous_end numeric := 0;\n  total_ms bigint := 0;\nbegin\n  if p_span_ms is null or not (p_span_ms between 0 and 86400000)\n     or p_segments is null or jsonb_typeof(p_segments) <> 'array' then\n    raise exception 'Invalid study interval payload' using errcode = '23514';\n  end if;\n\n  if jsonb_array_length(p_segments) > 256 then\n    raise exception 'Too many study intervals' using errcode = '23514';\n  end if;\n\n  for segment in\n    select value\n    from jsonb_array_elements(p_segments)\n  loop\n    if jsonb_typeof(segment) <> 'array' then\n      raise exception 'Invalid study interval shape' using errcode = '23514';\n    end if;\n\n    if jsonb_array_length(segment) <> 2\n       or jsonb_typeof(segment -> 0) <> 'number'\n       or jsonb_typeof(segment -> 1) <> 'number' then\n      raise exception 'Invalid study interval shape' using errcode = '23514';\n    end if;\n\n    start_ms := (segment ->> 0)::numeric;\n    end_ms := (segment ->> 1)::numeric;\n\n    if start_ms <> trunc(start_ms)\n       or end_ms <> trunc(end_ms)\n       or start_ms < previous_end\n       or end_ms <= start_ms\n       or end_ms > p_span_ms then\n      raise exception 'Invalid study interval bounds' using errcode = '23514';\n    end if;\n\n    total_ms := total_ms + (end_ms - start_ms)::bigint;\n    previous_end := end_ms;\n  end loop;\n\n  return total_ms;\nend;\n$function$\n"
+        }
+      ],
+      "generated": [
+        {
+          "table": "study_sessions",
+          "column": "duration_seconds",
+          "generated": "s"
+        },
+        {
+          "table": "mock_exam_answers",
+          "column": "is_correct",
+          "generated": "s"
+        },
+        {
+          "table": "mock_exam_answers",
+          "column": "awarded_points",
+          "generated": "s"
+        },
+        {
+          "table": "exams",
+          "column": "content_type",
+          "generated": "s"
+        },
+        {
+          "table": "exams",
+          "column": "sort_date",
+          "generated": "s"
+        },
+        {
+          "table": "content_items",
+          "column": "feed_updated_at",
+          "generated": "s"
+        },
+        {
+          "table": "auth.users",
+          "column": "confirmed_at",
+          "generated": "s"
+        }
+      ]
+    }
+  }
+]

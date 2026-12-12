@@ -26,14 +26,26 @@ class WrongNote {
           .cast<num>()
           .map((n) => n.toInt())
           .toList(),
-      points = j['points'].toString(),
+      points = parsePoints(j['points']),
       answeredCount = (j['answered_wrong_count'] as num).toInt(),
       unansweredCount = (j['unanswered_count'] as num).toInt(),
       reviewed = j['review_state'] == 'reviewed',
       revision = (j['review_revision'] as num).toInt(),
       scoreDeleted = j['score_deleted'] == true,
       hidden = j['hidden'] == true;
-  final String keyId, examSubjectId, title, subject, points;
+  static String? parsePoints(Object? value) {
+    if (value is! num && value is! String) return null;
+    final text = value.toString().trim();
+    final parsed = num.tryParse(text);
+    return parsed != null && parsed.isFinite && parsed >= 0 ? text : null;
+  }
+
+  String get pointsLabel => points == null
+      ? '배점 확인 필요'
+      : '$points'
+            '점';
+  final String keyId, examSubjectId, title, subject;
+  final String? points;
   final String? examId;
   final int number, answeredCount, unansweredCount, revision;
   final int? submitted;
@@ -498,7 +510,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
                     Text(n.title),
                     const SizedBox(height: 12),
                     Text(
-                      '최근 내 답 ${n.submitted ?? '미응답'} · 정답 ${n.accepted.isEmpty ? '정답 근거 미보존' : n.accepted.join(', ')} · ${n.points}점',
+                      '최근 내 답 ${n.submitted ?? '미응답'} · 정답 ${n.accepted.isEmpty ? '정답 근거 미보존' : n.accepted.join(', ')} · ${n.pointsLabel}',
                     ),
                     Text(
                       '응답 오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회',
@@ -544,7 +556,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
   }
 }
 
-class WrongNoteDetail extends StatelessWidget {
+class WrongNoteDetail extends StatefulWidget {
   const WrongNoteDetail({
     super.key,
     required this.note,
@@ -563,15 +575,49 @@ class WrongNoteDetail extends StatelessWidget {
   final Future<void> Function(WrongNote) openOriginal;
   final Future<bool> Function() onReview, onRemove, onHide;
   @override
-  Widget build(BuildContext c) => sessionChanges == null
+  State<WrongNoteDetail> createState() => _WrongNoteDetailState();
+}
+
+class _WrongNoteDetailState extends State<WrongNoteDetail> {
+  bool saving = false;
+
+  Future<void> save(Future<bool> Function() action) async {
+    if (saving ||
+        widget.owner == null ||
+        widget.currentOwner() != widget.owner) {
+      return;
+    }
+    final owner = widget.owner;
+    setState(() => saving = true);
+    try {
+      final saved = await action();
+      if (mounted &&
+          saved &&
+          owner == widget.owner &&
+          widget.currentOwner() == owner) {
+        Navigator.pop(context);
+      }
+    } catch (_) {
+      if (mounted && widget.currentOwner() == owner) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('저장하지 못했어요. 다시 시도해 주세요.')));
+      }
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext c) => widget.sessionChanges == null
       ? content(c)
       : ListenableBuilder(
-          listenable: sessionChanges!,
+          listenable: widget.sessionChanges!,
           builder: (c, _) => content(c),
         );
   Widget content(BuildContext c) {
-    final n = note;
-    if (owner == null || currentOwner() != owner) {
+    final n = widget.note;
+    if (widget.owner == null || widget.currentOwner() != widget.owner) {
       return const Scaffold(body: Center(child: Text('계정이 변경되었어요.')));
     }
     return Scaffold(
@@ -592,52 +638,42 @@ class WrongNoteDetail extends StatelessWidget {
             '정답  ${n.accepted.isEmpty ? '정답 근거 미보존' : n.accepted.join(', ')}',
           ),
           const Divider(height: 32),
-          Text('배점  ${n.points}점'),
+          Text('배점  ${n.pointsLabel}'),
           Text('응답 오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회'),
           const SizedBox(height: 24),
           if (n.scoreDeleted) const Text('성적 삭제 후 보존된 오답이에요.'),
           Text(n.reviewed ? '복습 완료' : '복습할 문제'),
           const SizedBox(height: 16),
+          if (saving) ...[
+            const LinearProgressIndicator(semanticsLabel: '오답 상태 저장 중'),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 12),
+              child: Text('저장 중이에요.'),
+            ),
+          ],
           FilledButton(
-            onPressed: () async {
-              if (currentOwner() == owner) {
-                await openOriginal(n);
-              }
-            },
+            onPressed: saving
+                ? null
+                : () async {
+                    if (widget.currentOwner() == widget.owner) {
+                      await widget.openOriginal(n);
+                    }
+                  },
             child: const Text('원본 시험지에서 보기'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
-            onPressed: () async {
-              if (currentOwner() == owner) {
-                final saved = await onReview();
-                if (saved && c.mounted) {
-                  Navigator.pop(c);
-                }
-              }
-            },
+            onPressed: saving ? null : () => save(widget.onReview),
             child: Text(n.reviewed ? '다시 복습할 문제로 표시' : '복습 완료'),
           ),
           const SizedBox(height: 20),
           TextButton(
-            onPressed: () async {
-              if (currentOwner() == owner) {
-                final saved = await onHide();
-                if (saved && c.mounted) Navigator.pop(c);
-              }
-            },
+            onPressed: saving ? null : () => save(widget.onHide),
             child: Text(n.hidden ? '숨긴 오답 복원' : '오답 숨김'),
           ),
           const SizedBox(height: 8),
           TextButton(
-            onPressed: () async {
-              if (currentOwner() == owner) {
-                final saved = await onRemove();
-                if (saved && c.mounted) {
-                  Navigator.pop(c);
-                }
-              }
-            },
+            onPressed: saving ? null : () => save(widget.onRemove),
             child: const Text('오답 삭제'),
           ),
         ],

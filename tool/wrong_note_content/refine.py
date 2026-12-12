@@ -7,6 +7,15 @@ import pymupdf as fitz
 from map_catalog import clean
 VERSION='layout-v3.6'
 ELECTIVES=['화법과 작문','언어와 매체','확률과 통계','미적분','기하']
+def point_evidence_status(extracted, expected):
+ if expected is None:return 'NOT_VERIFIED'
+ if not extracted:return 'NOT_EXTRACTED'
+ values={float(x) for x in extracted}
+ # An embedded worksheet can contain its own [1점]. Conflicting markers
+ # require source review; they do not prove that the official DB is wrong.
+ if len(values)!=1:return 'NOT_VERIFIED'
+ return 'MATCH' if next(iter(values))==float(expected) else 'MISMATCH'
+
 def digest(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 HEADING_TRANSLATION=str.maketrans('０１２３４５６７８９．','0123456789.')
 def lines(page):
@@ -223,8 +232,8 @@ def build(work,output):
    et=region_text(docs['explanation'],regions['explanation']);qt=region_text(docs['question'],regions['question'])
    found=re.findall(r'(?:정답|㛫⇋)\s*([①②③④⑤])',et)
    answers=[ord(c)-ord('①')+1 for c in found]
-   answer_check='MATCH' if answers and set(answers)==set(d['accepted_answers']) else 'MISMATCH' if answers else 'NOT_VERIFIED'
-   points=re.findall(r'\[\s*(\d+(?:\.\d+)?)\s*점\s*\]',qt);point_check='MATCH' if points and all(float(x)==float(d['points']) for x in points) else 'MISMATCH' if points else 'NOT_VERIFIED'
+   answer_check='MATCH' if answers and set(answers)==set(d['accepted_answers']) else 'MISMATCH' if answers else 'NOT_EXTRACTED'
+   points=re.findall(r'\[\s*(\d+(?:\.\d+)?)\s*점\s*\]',qt);point_check=point_evidence_status(points,d.get('points'))
    if answer_check!='MATCH':issues.append('ANSWER_'+answer_check)
    if point_check=='MISMATCH':issues.append('POINTS_MISMATCH')
    if r['subject']=='영어' and number<=17:issues.append('AUDIO_SEGMENT_NOT_VERIFIED')
