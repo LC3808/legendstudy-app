@@ -26,77 +26,11 @@ class DayTargetCard extends ConsumerStatefulWidget {
 
 class _DayTargetCardState extends ConsumerState<DayTargetCard> {
   bool expanded = false;
-  final Map<String, String> pendingPins = {};
-  Future<void> pinSchedule(SchoolScheduleEvent event) async {
-    if (event.name.runes.length > dayEventMaxTitle) {
-      await selectSchedule(
-        event,
-        ref.read(dayTargetClockProvider).value ?? DateTime.now(),
-      );
-      return;
-    }
-    await addPinned(event, event.date, event.name);
-  }
+  Future<void> pinSchedule(SchoolScheduleEvent event) => ref
+      .read(calendarPreferencesProvider.notifier)
+      .pin(event.calendarKey, event.raw);
 
-  Future<bool> addPinned(
-    SchoolScheduleEvent source,
-    DateTime date,
-    String label,
-  ) async {
-    final owner = ref.read(authStateProvider).value?.userId;
-    final pinKey =
-        '$owner|${source.raw['ATPT_OFCDC_SC_CODE']}|${source.raw['SD_SCHUL_CODE']}|${source.raw['AA_YMD']}|${source.name}';
-    final before = ref.read(dayEventsProvider).value ?? <DayEvent>[];
-    final preferences = await ref.read(calendarPreferencesProvider.future);
-    if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
-      return false;
-    }
-    final normalized = DateTime.utc(date.year, date.month, date.day);
-    for (final e in before) {
-      final raw = preferences.schoolPins[e.id];
-      if (raw != null &&
-          raw['AA_YMD'] == source.raw['AA_YMD'] &&
-          raw['EVENT_NM'] == source.name &&
-          raw['SD_SCHUL_CODE'] == source.raw['SD_SCHUL_CODE'] &&
-          raw['ATPT_OFCDC_SC_CODE'] == source.raw['ATPT_OFCDC_SC_CODE']) {
-        return true;
-      }
-    }
-    final retryId = pendingPins[pinKey];
-    if (retryId != null && before.any((e) => e.id == retryId)) {
-      await ref
-          .read(calendarPreferencesProvider.notifier)
-          .pin(retryId, source.raw);
-      pendingPins.remove(pinKey);
-      return true;
-    }
-    final ids = before.map((e) => e.id).toSet();
-    final saved = await ref
-        .read(dayEventsProvider.notifier)
-        .addEvent(date, label);
-    if (!mounted ||
-        !saved ||
-        ref.read(authStateProvider).value?.userId != owner) {
-      return false;
-    }
-    final created = ref
-        .read(dayEventsProvider)
-        .value!
-        .firstWhere(
-          (e) =>
-              !ids.contains(e.id) &&
-              e.date == normalized &&
-              e.label == label.trim(),
-        );
-    pendingPins[pinKey] = created.id!;
-    await ref
-        .read(calendarPreferencesProvider.notifier)
-        .pin(created.id!, source.raw);
-    pendingPins.remove(pinKey);
-    return true;
-  }
-
-  Future<void> selectSchedule(SchoolScheduleEvent event, DateTime now) async {
+  Future<void> selectSchedule(SchoolScheduleEvent event) async {
     final owner = ref.read(authStateProvider).value?.userId;
     final add = await showModalBottomSheet<bool>(
       context: context,
@@ -129,7 +63,7 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard> {
               const SizedBox(height: 24),
               FilledButton(
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('나의 D-Day로 설정'),
+                child: const Text('고정'),
               ),
             ],
           ),
@@ -141,22 +75,15 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard> {
         ref.read(authStateProvider).value?.userId != owner) {
       return;
     }
-    await showDialog<(DateTime, String)>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => _EventFormDialog(
-        initial: null,
-        now: now,
-        seedName: event.name,
-        seedDate: event.date,
-        onApply: (date, label) async {
-          if (!mounted || ref.read(authStateProvider).value?.userId != owner) {
-            return false;
-          }
-          return addPinned(event, date, label);
-        },
-      ),
-    );
+    try {
+      await pinSchedule(event);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('저장하지 못했어요. 다시 시도해 주세요.')));
+      }
+    }
   }
 
   @override
@@ -218,7 +145,7 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard> {
           SchoolScheduleSection(
             expanded: expanded,
             now: now,
-            onSelect: (event) => selectSchedule(event, now),
+            onSelect: selectSchedule,
             onPin: pinSchedule,
           ),
         ],
@@ -687,16 +614,7 @@ class _HiddenAdmissionRow extends StatelessWidget {
 
 /// Reused add/edit form: name + date picker. Returns (date, label) or null.
 class _EventFormDialog extends StatefulWidget {
-  const _EventFormDialog({
-    required this.initial,
-    required this.now,
-    this.seedName,
-    this.seedDate,
-    this.onApply,
-  });
-  final String? seedName;
-  final DateTime? seedDate;
-  final Future<bool> Function(DateTime, String)? onApply;
+  const _EventFormDialog({required this.initial, required this.now});
   final DayEvent? initial;
   final DateTime now;
 
@@ -707,12 +625,9 @@ class _EventFormDialog extends StatefulWidget {
 class _EventFormDialogState extends State<_EventFormDialog> {
   final _form = GlobalKey<FormState>();
   late final TextEditingController _label = TextEditingController(
-    text: widget.initial?.label ?? widget.seedName,
+    text: widget.initial?.label,
   );
-  late DateTime _date =
-      widget.initial?.date ?? widget.seedDate ?? koreanCalendarDay(widget.now);
-  bool busy = false;
-  String? saveError;
+  late DateTime _date = widget.initial?.date ?? koreanCalendarDay(widget.now);
 
   @override
   void dispose() {
@@ -732,13 +647,7 @@ class _EventFormDialogState extends State<_EventFormDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (saveError != null)
-                Text(
-                  saveError!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
               TextFormField(
-                enabled: !busy,
                 controller: _label,
                 maxLength: dayEventMaxTitle,
                 decoration: const InputDecoration(
@@ -775,35 +684,12 @@ class _EventFormDialogState extends State<_EventFormDialog> {
           child: const Text('취소'),
         ),
         TextButton(
-          onPressed: busy
-              ? null
-              : () async {
-                  if (!_form.currentState!.validate()) return;
-                  if (widget.onApply == null) {
-                    Navigator.pop(context, (_date, _label.text));
-                    return;
-                  }
-                  setState(() {
-                    busy = true;
-                    saveError = null;
-                  });
-                  try {
-                    final saved = await widget.onApply!(_date, _label.text);
-                    if (!context.mounted) return;
-                    if (saved) {
-                      Navigator.pop(context, (_date, _label.text));
-                    } else {
-                      setState(() => saveError = '로그인 상태가 변경됐어요. 다시 시도해 주세요.');
-                    }
-                  } catch (_) {
-                    if (mounted) {
-                      setState(() => saveError = '저장하지 못했어요. 다시 시도해 주세요.');
-                    }
-                  } finally {
-                    if (mounted) setState(() => busy = false);
-                  }
-                },
-          child: Text(busy ? '저장 중…' : '적용'),
+          onPressed: () {
+            if (_form.currentState!.validate()) {
+              Navigator.pop(context, (_date, _label.text));
+            }
+          },
+          child: const Text('적용'),
         ),
       ],
     );

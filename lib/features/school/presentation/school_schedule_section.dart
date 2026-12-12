@@ -54,6 +54,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
   );
   DateTime? selected;
   bool busy = false;
+  bool showAll = false;
 
   Future<void> action(Future<void> Function() op) async {
     if (busy) return;
@@ -104,9 +105,14 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
   Widget build(BuildContext context) {
     final school = ref.watch(schoolSelectionProvider);
     final profile = ref.watch(currentProfileProvider);
-    final days = ref.watch(dayEventsProvider).value ?? <DayEvent>[];
+    final dayState = ref.watch(dayEventsProvider);
+    final days = dayState.isLoading || dayState.hasError
+        ? <DayEvent>[]
+        : dayState.value ?? <DayEvent>[];
     final prefs = ref.watch(calendarPreferencesProvider);
-    final preferences = prefs.value ?? const CalendarPreferences();
+    final preferences = prefs.isLoading || prefs.hasError
+        ? const CalendarPreferences()
+        : prefs.value ?? const CalendarPreferences();
     final visible =
         days.where((e) => !preferences.hidden.contains(e.id)).toList()
           ..sort(compareEvents);
@@ -117,9 +123,6 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
       years.value ?? {},
       widget.now,
     ).where((e) => !preferences.hidden.contains(e.id)).toList();
-    final majorExams = exams
-        .where((e) => e.automatic || preferences.examPins.contains(e.id))
-        .toList();
     final hiddenAdmissions = ref
         .read(dayEventsProvider.notifier)
         .admissionEvents
@@ -137,16 +140,100 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
     final rows = (schedule.value ?? <SchoolScheduleEvent>[])
         .where((e) => e.appliesTo(profile.value?.gradeLevel))
         .toList();
+    final pins = <String, SchoolScheduleEvent>{
+      for (final entry in preferences.schoolPins.entries)
+        if (entry.key.startsWith('school:') &&
+            !preferences.hidden.contains(entry.key))
+          entry.key: SchoolScheduleEvent(entry.value),
+    };
+    // Prefer the latest fetched NEIS row, preserving the original pin snapshot.
+    for (final row in rows) {
+      if (pins.containsKey(row.calendarKey)) pins[row.calendarKey] = row;
+    }
+    final major =
+        <
+            ({
+              DateTime date,
+              String id,
+              String title,
+              String kind,
+              bool unpin,
+              DayEvent? day,
+              OfficialCalendarEvent? exam,
+            })
+          >[
+            for (final event in visible)
+              (
+                date: event.date,
+                id: event.id ?? 'manual:${event.date}:${event.label}',
+                title:
+                    preferences.schoolPins[event.id]?['EVENT_NM'] as String? ??
+                    event.admission?.displayTitle ??
+                    event.label,
+                kind:
+                    event.admission?.associationLabel ??
+                    (preferences.schoolPins.containsKey(event.id)
+                        ? '학교 일정'
+                        : '개인 D-Day'),
+                unpin: preferences.schoolPins.containsKey(event.id),
+                day: event,
+                exam: null,
+              ),
+            for (final entry in pins.entries)
+              if (!visible.any(
+                (e) =>
+                    preferences.schoolPins[e.id] != null &&
+                    matches(preferences.schoolPins[e.id]!, entry.value),
+              ))
+                (
+                  date: entry.value.date,
+                  id: entry.key,
+                  title: entry.value.name,
+                  kind: '학교 일정',
+                  unpin: true,
+                  day: null,
+                  exam: null,
+                ),
+            for (final event in exams)
+              if (event.automatic || preferences.examPins.contains(event.id))
+                (
+                  date: event.date,
+                  id: event.id,
+                  title: event.title,
+                  kind: event.confirmed ? '확정' : '예정',
+                  unpin: !event.automatic,
+                  day: null,
+                  exam: event,
+                ),
+          ]
+          ..sort((a, b) {
+            final today = koreanCalendarDay(widget.now);
+            final pastA = a.date.isBefore(today),
+                pastB = b.date.isBefore(today);
+            if (pastA != pastB) return pastA ? 1 : -1;
+            final date = pastA
+                ? b.date.compareTo(a.date)
+                : a.date.compareTo(b.date);
+            return date != 0 ? date : a.id.compareTo(b.id);
+          });
     final today = koreanCalendarDay(widget.now);
     final cells = calendarMonthCells(month);
     final dotted = {
       ...rows.map((e) => e.date),
       ...visible.map((e) => e.date),
       ...exams.map((e) => e.date),
+      ...pins.values.map((e) => e.date),
     };
     final selectedRows = selected == null
         ? <SchoolScheduleEvent>[]
-        : rows.where((e) => e.date == selected).toList();
+        : [
+            ...rows.where((e) => e.date == selected),
+            ...pins.values.where(
+              (e) =>
+                  e.date == selected &&
+                  !rows.any((r) => r.calendarKey == e.calendarKey),
+            ),
+          ];
     final selectedPersonal = selected == null
         ? <DayEvent>[]
         : visible
@@ -350,11 +437,13 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
           for (final event in selectedRows)
             Builder(
               builder: (context) {
-                final pinned = days.any(
-                  (d) =>
-                      preferences.schoolPins[d.id] != null &&
-                      matches(preferences.schoolPins[d.id]!, event),
-                );
+                final pinned =
+                    pins.containsKey(event.calendarKey) ||
+                    visible.any(
+                      (d) =>
+                          preferences.schoolPins[d.id] != null &&
+                          matches(preferences.schoolPins[d.id]!, event),
+                    );
                 return Row(
                   children: [
                     Expanded(
@@ -450,14 +539,15 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
             onPressed: () => ref.invalidate(calendarPreferencesProvider),
             child: const Text('표시 설정 다시 불러오기'),
           ),
-        if (visible.isEmpty && majorExams.isEmpty)
+        if (major.isEmpty)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text('고정한 일정이 없어요.', style: AppTokens.secondary),
           ),
-        for (final event in visible)
+        for (final event in showAll ? major : major.take(4))
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            key: ValueKey('major-${event.id}'),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(
               children: [
                 Expanded(
@@ -465,21 +555,16 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        preferences.schoolPins[event.id]?['EVENT_NM']
-                                as String? ??
-                            event.admission?.displayTitle ??
-                            event.label,
+                        event.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTokens.body.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${event.date.month}.${event.date.day} · ${event.admission != null
-                            ? event.admission!.associationLabel
-                            : preferences.schoolPins.containsKey(event.id)
-                            ? '학교 일정'
-                            : '개인 D-Day'}',
+                        '${event.date.year != koreanCalendarDay(widget.now).year ? '${event.date.year}.' : ''}${event.date.month}.${event.date.day} · ${event.kind}',
                         style: AppTokens.caption,
                       ),
                     ],
@@ -492,32 +577,27 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                 ),
                 PopupMenuButton<String>(
                   tooltip: '일정 표시',
+                  enabled: !busy && !prefs.isLoading && !prefs.hasError,
                   onSelected: (value) => action(() async {
-                    if (value == 'unpin') {
-                      final owner = ref.read(authStateProvider).value?.userId;
-                      final deleted = await ref
-                          .read(dayEventsProvider.notifier)
-                          .deleteEvent(event.id!);
-                      if (!deleted ||
-                          !mounted ||
-                          ref.read(authStateProvider).value?.userId != owner) {
-                        return;
-                      }
-                      await ref
-                          .read(calendarPreferencesProvider.notifier)
-                          .pin(event.id!, null);
-                    } else if (event.admission != null) {
+                    final controller = ref.read(
+                      calendarPreferencesProvider.notifier,
+                    );
+                    if (event.exam != null && value == 'unpin') {
+                      await controller.pinExam(event.id, false);
+                    } else if (event.id.startsWith('school:') &&
+                        value == 'unpin') {
+                      await controller.pin(event.id, null);
+                    } else if (event.day?.admission != null) {
                       await ref
                           .read(dayEventsProvider.notifier)
-                          .deleteEvent(event.id!);
+                          .deleteEvent(event.id);
                     } else {
-                      await ref
-                          .read(calendarPreferencesProvider.notifier)
-                          .hide(event.id!, true);
+                      // Preserve any D-Day already created by the earlier candidate.
+                      await controller.hide(event.id, true);
                     }
                   }),
                   itemBuilder: (_) => [
-                    if (preferences.schoolPins.containsKey(event.id))
+                    if (event.unpin)
                       const PopupMenuItem(value: 'unpin', child: Text('고정 해제')),
                     const PopupMenuItem(value: 'hide', child: Text('숨김')),
                   ],
@@ -525,52 +605,10 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
               ],
             ),
           ),
-        for (final event in majorExams)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        event.title,
-                        style: AppTokens.body.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${event.date.month}.${event.date.day} · ${event.confirmed ? '확정' : '예정'}',
-                        style: AppTokens.caption,
-                      ),
-                    ],
-                  ),
-                ),
-                Text(
-                  dLabel(event.date),
-                  style: AppTokens.caption.copyWith(color: AppTokens.primary),
-                ),
-                PopupMenuButton<String>(
-                  tooltip: '일정 표시',
-                  onSelected: (value) => action(
-                    () => value == 'unpin'
-                        ? ref
-                              .read(calendarPreferencesProvider.notifier)
-                              .pinExam(event.id, false)
-                        : ref
-                              .read(calendarPreferencesProvider.notifier)
-                              .hide(event.id, true),
-                  ),
-                  itemBuilder: (_) => [
-                    if (!event.automatic)
-                      const PopupMenuItem(value: 'unpin', child: Text('고정 해제')),
-                    const PopupMenuItem(value: 'hide', child: Text('숨김')),
-                  ],
-                ),
-              ],
-            ),
+        if (major.length > 4)
+          TextButton(
+            onPressed: () => setState(() => showAll = !showAll),
+            child: Text(showAll ? '접기' : '일정 ${major.length - 4}개 더보기'),
           ),
       ],
     );
