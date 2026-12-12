@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**내신 LAB PARTIAL:** [소비자 UI·전후 화면·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12). 핵심 UI·배너 그림자·홈 하단 메뉴 테두리 보강. Flutter3047·AnalyzePASS, WEB/AndroidQA BUILT. [A/B/C](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12) SQL318·Rule98 근거 보존. Hosted·완전대학총점·실촬영·프리미엄 미완. Owner자동검증한정·APP91/연구/셀티/결제/운영배포HOLD.
+**내신 LAB PARTIAL:** [후속 구현·검수판](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12). 목표성적 SQL저장·복원, 대학/학습그래프·건국GLOCAL교과 규칙, 합성응용문제/분리PDF 구현. Flutter3084·SQL37·Python113·HTTP13·AnalyzePASS, WEB/AndroidQA BUILT. Hosted·완전총점·일반AI/실촬영·프리미엄 미완. 기존 UI/APP91·연구/셀티/결제 HOLD 보존.
 
 ## 2026-12-12 오답노트
 
@@ -39,7 +39,7 @@
 
 ## 진행·미완료·승인·다음 작업
 
-**신규개발 최우선:** 내신 소비자 UI 검수판 확인→Hosted 연결·미확정 대학 규칙 보완. 물리 촬영은 이번 범위 제외. 운영 적용은 Owner 결정.
+**신규개발 최우선:** 내신 목표/그래프 검수판 확인→Hosted 계정·삭제검증·최종요강 보완. 물리 촬영은 이번 범위 제외. 운영 적용은 Owner 결정.
 
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
@@ -116,7 +116,7 @@
     "프리미엄 콘텐츠 공개/구독 활성화 별도"
   ],
   "next": [
-    "내신소비자UI검수·Hosted연결준비·대학rule증분;전면설계반복없음",
+    "내신목표/그래프검수·Hosted계정검증·공식rule/AI연결;전면설계반복없음",
     "배포후 dedicated계정 Auth/탈퇴HTTP/학습·배지queue·오답실사용·성능검증",
     "콘텐츠검증유형만확대/권리·운영공개별도"
   ],

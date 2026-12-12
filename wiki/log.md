@@ -6485,3 +6485,8 @@ Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적
 ## 2026-12-12 — 내신 홈 하단 메뉴 테두리 보강
 
 Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분석/학습현황 버튼1.2dp경계. 렌더12/AnalyzePASS·WEB갱신, 운영변경0. [개별 화면](internal-lab-phase0-20261212.md#home-menu-outline--2026-12-12).
+
+
+## 2026-12-12 — 내신 목표 저장·그래프·응용문제 검수
+
+제품91d07f21/소스611b9651. 목표성적 서버revision 저장·복원, 현재/목표·개선효과·4주/도넛/모의그래프, 건국GLOCAL2028 교과 규칙, 기존Worker 기반 합성생성·분리PDF를 구현. Flutter3084/11SKIP·SQL37·입시Python113·HTTP13·Worker30·AnalyzePASS, WEB/QA APK BUILT. 실제WEB 저장/reload복원·86.50→88.00·원본불변·생성PDF렌더 확인. NULL lifecycle 차단 결함 수정. 운영/유료AI/실학생반입0, 급식별도브랜치 유지. [화면·시험·미완료](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12).
