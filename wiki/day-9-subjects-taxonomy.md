@@ -212,3 +212,22 @@ seed.
   touching v1.
 - **Promotion to `verified`.** A reviewed pass can raise the 203 alias rows;
   the ingestion pipeline is already forbidden from touching them afterwards.
+
+
+## 2026-12-11 — 과거 Taxonomy 확장 후보 HOLD
+
+Owner가 과거 자료 서비스 세션 재개임을 확인하여 **HOLD**. 후보 commit
+`15fe19c2`, branch `codex/day-7-school-neis`와 기존 검증 증거를 보존한다.
+기존 v1 방식의 제2외국어8+한문9과목 추가/32행 seed 및1710 dry-run 매핑 후보이며,
+현재 운영 과목 분류체계와의 중복 여부는 향후 필요할 때 다시 확인한다.
+지금 운영에 필요한 변경이라고 확정하지 않는다.
+
+당시 후보 검증: Python232 PASS, 최근조회/검색 Flutter35 PASS, 격리 PostgreSQL
+9행 추가/기존23행 보존/멱등성/충돌 rollback PASS. 추가 repository 검사49 PASS 및
+기존 projection 기대값 실패2건(`day6_repositories_test.dart`의 parent-filter
+`discovery_exam` join 기대값 누락)은 미해결로 보존한다. 운영 seed 미적용.
+
+**운영 SQL 실행·subject seed 적용·게시글 재등록/재공개·후보 main 병합·현재
+오답노트 branch 임의 통합 금지.** 현재 우선순위는 오답노트/프리미엄 콘텐츠다.
+이 문서 기록은 후보 코드 통합이나 운영 실행 승인이 아니다. 별도 인수인계
+문서는 생성하지 않는다.

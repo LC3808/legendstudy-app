@@ -551,3 +551,76 @@ Owner가review 확인/재실행후2개유지·축하재표시없음을보고하�
 ### 2026-12-08 최신 UI 지시 및 운영 보존 확인
 
 Owner 첨부40b09065…는네온/MY시각보완과실행기·cronOFF유지를명시. 앞선활성화승인이력은보존하되이번UI범위에서ON변경0. 20:26:53 KST read-only:30명82개/기간48,조회ON·신규알림전달OFF·H OFF·cron3inactive. review acknowledged_at=NULL 유지(사용자확인/재실행보고와서버불일치미해결). 강제ACK/재지급/중복알림0. [시각후보·검증·다음순서](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보).
+
+
+### 2026-12-08 최종 디자인 확정 후 자동 활성화 패키지 보존
+
+Owner 최신 지시에 따라 실행기/cron OFF 및 별도활성화승인 유지. 21:24:18KST 읽기: recipients30/awards82/periods48, G조회true/G알림false/Hfalse/job3false, review 배지2·알림읽음19:56:20·acknowledged_atNULL. 실제클라이언트 확인 뒤 서버 ACK/재실행 일치가 선행 조건이며 임의RPC ACK 금지.
+
+기존 v3 지급/03 enable/04 disable/08 monitor 패키지를 재사용한다. 최종 승인대상은 **H실행기ON + 기존2분cron3 ON + G 신규획득알림 자동전달ON** 세 항목이며 추가소급/정책변경/스토어제출은 제외. 적용직전 소스·함수해시·cron정의·권한·미처리/오류·원천/지급수와 실제 review ACK를 재확인한다. 승인참조를 기록한 기존03 트랜잭션에 G notifications_enabled=true를 명시해야 한다(03 단독은 알림을 켜지 않음). 적용후 동일정의로 15분·1시간·24시간 queue/outbox/retry/error/중복/부하 관측, 오류 시 04로H/cron중지·G알림OFF·원천/획득/감사보존. **이번 활성화 실행0**, 관측 시작시각 미생성; 삭제ACK24h와 별개다.
+
+### 2026-12-08 실제 ACK 계정 구분 및 자동 활성화 준비
+
+22:29–22:34 KST 읽기: 소급30명82개/기간48 유지, 중복0, job complete30/attempt0/pending0, outbox pending0/exhausted0. G조회ON/G알림OFF/H OFF/job3inactive, `*/2 * * * *`/45초statement timeout/role command 일치·executor execute권한 있음. 기존 전체dry-run 반복0.
+
+Owner “이미 확인했어” 이후 서버와 요청로그를 대조: **admin 계정의 3개 묶음 ACK가21:43:34.262563KST 저장**, 동일사용자 RPC POST21:43:34.243KST HTTP200. 19:45–22:32 조회창에 ACK요청1건. review 계정은2개·ACKNULL·알림읽음19:56:20, admin은ACK저장·알림read_atNULL. 따라서 기존 review ACK불일치는 계정분리로 설명되며 review를강제확인하지 않는다. **실제인증사용자 ACK 저장PASS(admin)**, 읽음과ACK독립성 서버근거PASS. Owner재실행보고는 보존하되 플랫폼/계정이특정되지않은 보고를 review최신iPhone전수PASS로 확대하지 않는다. 추가ACK/축하소진0.
+
+활성화 패키지는 기존03/04/08 재사용, 별도승인대상 H ON+cron3 ON+G신규알림전달ON. 승인전 실제계정/UI 검수 범위와 남은 부분을 Owner에게 명시한다. 2분/틱10사용자+알림10건/45초한도, advisory transaction lock으로 중첩tick은busy 반환, 작업은FOR UPDATE SKIP LOCKED. 지급 unique(user,badge,award_key), 반복기간 primary(user,badge,period_kind,period_start), outbox celebration ID로 중복방지. 기존재시도 최대5회·지수backoff(60초 시작/최대3600초), 소진시자동일괄초기화 금지. 지급과알림전달재시도분리. 기존기간48행보존.
+
+실행직전 소스/정책/함수해시/cron정의/권한/실제ACK/대기열/원천변화 재확인. 현재함수MD5: executor_tick `f805f422c2d12a32bdebac1474b946c0`, process_one `b6353d0c98eb6df54b78c99377cdf192`, process_ready `234b5ea94265a7c9151b87159a23fbaa`, deliver_notifications `b4ddd87d28429c5fdc488b21eecff862`. 현재값을 기록한 것이며 다음 실행 때 동일성을 다시 검증한다.
+
+03은G알림을켜지않으므로 승인참조 포함 트랜잭션에 명시해야함. 중단은04로H/cron정지·권한회수 및 G알림OFF, 기존원천/획득/기간/감사/미전달보존. 재가동은권한상태까지재확인. 적용후15분/1h/24h에처리수·대기시간·오류·재시도소진·중복·알림지연·DB/Worker부하를동일기준관측하고 이상시중단. 현재0대기/기존dry-run은ON운영부하검증을대체하지않는다. **승인대기/OFF 유지**, 관측시작시각미생성.
+
+
+## 2026-12-08 자동 지급 및 신규 알림 운영 활성화
+
+Owner가 최신 UI 검수 기간의 OFF 유지 지시를 해제하고 H 실행기·기존 2분 cron·G 신규 획득 알림 자동 전달 ON을 명시 승인했다. admin 실제 ACK PASS가 근거이며 review ACK NULL은 정상 미확인 상태로 보존한다. 위 과거 승인대기/OFF 기록은 당시 이력이다. 제품59aaab2f와 정책P01~P18은 변경하지 않았다.
+
+### 적용 전후 검증
+
+22:45:48 KST 사전검증: 기존 executor 패키지 SQL 9개 SHA256 일치, 위 4개 운영 함수 MD5 일치, cron 단일 job3/정의/최소권한 일치. executor NOLOGIN·비superuser·비BYPASSRLS, tick만 실행 가능하고 anon/authenticated의 tick 및 직접 지급 권한 없음. 30명82개·반복48, queue complete30/attempt0, pending·failed·미전달·중복0. 승인 패키지와 일치하여 기존03을 재사용하고 G notifications_enabled=true를 동일 트랜잭션에 명시했다. 기존04/08 중단·관측 계약을 유지한다.
+
+**실제 적용 2026-12-08 22:48:13.508754 KST**: H ON, cron3 ON(`*/2 * * * *`), G 신규알림전달 ON. G 학생조회/원천queue ON 유지. 승인 참조 `OWNER_APP90_AUTO_BADGES_20261208_59aaab2f_1a5d0867`. 실행 SQL `/private/tmp/app90-enable-approved-20261208.sql` SHA256 `8e9de9232ed414a483df1b1f43f63681f1dff2853de53bdf476e4f43f54542db`. 함수·정책·권한 변경, 소급 재실행, 강제 ACK, 제품 코드 변경 없음.
+
+실제 cron 첫 실행22:50:00 KST(run209391) succeeded/19.558ms, 두 번째22:52:00(run209396) succeeded/39.651ms. 기존 명령의45초timeout/10사용자·10알림한도 유지, 실제2분 간격 PASS. 22:52:35 조회에서도30명82개/기간48, complete30/attempt0, pending·failed·미전달·중복0, review ACK NULL. executor_runs는 idle tick에서 생성하지 않으므로0이 정상이며 cron 이력과 구분한다. 활성화 후 처리·신규지급·반복추가·신규알림전달은0: 아직 신규 유효조건 발생이 관측되지 않아 실제 신규 지급 E2E는 NOT_TESTED. 임의 원천/지급으로 성공을 만들지 않는다. 첫2회 DB 실행시간은 확인했으나 장기 DB/Worker 부하 PASS로 확대하지 않는다.
+
+### 초기 운영 관측 예약
+
+현재 채팅의 1회 heartbeat 예약 ACTIVE 및 target_thread_id 확인. 실제 관측 전 결과는 NOT_TESTED이며 예정시간은 모두 KST다.
+
+| 관측 | 기준 경과 시각 | 예약 시각 | 예약 ID |
+| --- | --- | --- | --- |
+| 15분 | 12/8 23:03:13 | 12/8 23:04 | 80493d61-5c57-4ba5-879a-20cd32334f33 |
+| 1시간 | 12/8 23:48:13 | 12/8 23:49 | 6cb0598d-b704-4831-9008-cc872d234306 |
+| 24시간 | 12/9 22:48:13 | 12/9 22:49 | 808b9e92-d6e9-43f1-8ef9-a978402d5d4d |
+
+기존08 기준 실행횟수/시간·처리·지급·기간·중복·실패/재시도·queue·outbox·알림생성/전달·부하를 관측한다. 중대한 지급/중복/권한/부하 오류가 검증되면 기존04로H/cron 비파괴 중단 및G알림OFF, 정상 지급/원천/감사/미전달 보존. 관측을 위한 재지급·강제ACK·실패횟수 초기화 금지. 삭제ACK의12/9 00:10 예약은 별개로 유지한다.
+
+
+### 2026-12-08 자동 지급 15분 관측
+
+23:04:54 KST 읽기 관측 완료. 고정창은22:48:13.508754~23:03:13.508754 KST(15분), 현재 snapshot과 구분한다. 고정창 cron3 실행7회(22:50~23:02), succeeded7/failed0, 평균18.478ms/최대39.651ms. 경계 이후23:04 실행1회도 succeeded/11.572ms로 총8회이며15분 집계에는 포함하지 않는다. H/G알림ON·단일cron3/2분 유지.
+
+현재30명82개/기간48 보존, complete30/attempt0/last_errorNULL, 대기·실패·중복·미전달·재시도소진0. 활성화 이후 신규award/period/celebration/전달 모두0, executor_runs0(idle 무감사 계약). 따라서15분 신규증가도0이며 실제 신규 유효조건→지급/알림 E2E는 NOT_TESTED. review ACK NULL 유지, 운영 쓰기/소급/강제ACK0. 현재 DB Lock대기0/active1(관측 쿼리 포함). 고정창 Supabase edge_logs198건·function_edge_logs53건, response.status_code 기준HTTP5xx0. 이는 Supabase 로그 범위이며 별도 Cloudflare Worker CPU/메모리 및 장기부하 검증은 NOT_TESTED; 무부하 tick 성공을 유효이벤트 부하PASS로 확대하지 않는다.
+
+**15분 무처리 운영 안정성 PASS**, 실제 신규지급 E2E NOT_TESTED. 중단 조건 미발견으로ON 유지. 15분1회예약은 관측완료 후 종료하며1h/24h·삭제ACK24h 예약은 유지한다.
+
+
+### 2026-12-08 자동 지급 1시간 관측
+
+23:49:49 KST 읽기 관측 완료. 고정창22:48:13.508754~23:48:13.508754 KST에서 cron3 총30회(22:50~23:48), succeeded30/failed0, 평균17.026ms/최대39.651ms. 조회시점의 경계 이후 실행0으로 고정창과 현재를 구분했다. H/G알림ON·단일cron3/2분 유지.
+
+현재30명82개/기간48 보존, complete30/attempt0/last_errorNULL, 대기·실패·중복·미전달·재시도소진0. 활성화 이후 신규award/period/celebration/전달0, executor_runs0(idle 무감사). 실제 신규조건 처리·지급·반복성취·알림 E2E는 NOT_TESTED이며 임의원천생성/소급/강제ACK0. reviewACKNULL 보존. DB현재Lock대기0/active1(관측포함). 고정창 Supabase edge_logs1010건·function_edge_logs216건, response.status_code 기준HTTP5xx0. 별도Cloudflare Worker CPU/메모리·유효이벤트 처리부하·장기부하는 NOT_TESTED.
+
+**1시간 무처리 운영 안정성 PASS**, 중단 조건 미발견으로ON 유지. 1시간1회예약은 완료 후 삭제, 배지24h12/9 22:49 및 삭제ACK24h12/9 00:10 예약 유지. 제품/서명산출물/운영설정 변경 없음.
+
+
+### 2026-12-10 배지 24시간 고정창 및 지연 관측 완료
+
+예약시각12/9 22:49 KST이나 실제 heartbeat는12/10 17:24:42 KST에 도착했다. 정시실행으로 기록하지 않는다. DB조회17:25:23 KST. **고정24시간창12/8 22:48:13.508754~12/9 22:48:13.508754 KST**를 이력으로집계: cron3 720/720성공·실패0, 평균16.984ms/최대59.439ms. 고정창이후현재까지558회·실패0·최대80.043ms는 별도집계다.
+
+고정창의실제live queue 처리1건:12/9 12:20KST executor processed1/delivered0/errorNULL. 원천학습2세션(1초/14초), job revision2/complete/attempt0·배지0. 경계이후12/10 10:12KST live처리1건추가:학습1세션5초,revision1/complete/attempt0,processed1/delivered0/errorNULL. 두원천모두 첫학습300초정책에못미치는짧은기록이며신규지급조건충족근거없음. 원천→queue→자동처리실행은관측됐으나 **실제신규배지지급/반복성취/신규알림 E2E는 NOT_TESTED**로유지한다. 임의원천생성/강제지급/소급재실행0.
+
+현재30명82개·기간48보존, jobs complete32/attempt0/last_errorNULL, 대기·실패·중복·미전달·소진0. 활성화부터현재신규award/period/celebration/전달0. reviewACKNULL 유지. 현재H/G조회/G알림ON·단일cron3/2분, DB Lock대기0/active1(관측쿼리포함). 현시점queue0을과거모든순간queue0으로확대하지않는다. 고정창Supabase edge19286건/function_edge4746건·HTTP5xx0. 별도Cloudflare Worker CPU/메모리·장기/고부하검증은 NOT_TESTED.
+
+**24시간 cron/실행오류·기록보존 관측PASS**,실제조건충족지급E2E는미검증. 중대한중단조건미발견으로운영ON유지,추가운영쓰기0. 기존15분/1h/삭제ACK24h결과보존. 24h1회예약808b9e92-d6e9-43f1-8ef9-a978402d5d4d는완료후삭제하며자동재예약하지않는다. 제품/빌드/배포/Store변경0.

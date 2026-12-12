@@ -627,57 +627,6 @@ APP89 기존승인기능+학습배지+V3+대학컬렉션+통합알림의 동일 
 
 출시 전 순서: 대표V3/대학원화 검수 → 나머지9개 대학 고유디자인 및 권리 확인 → 대학 정책 최종승인 → 공유 엔진의 대학 규칙/Math·legacy adapter와 서버 payload 구현 → 격리회귀·소급dry-run → Owner DB/활성화 승인 → 신규 통합빌드/실기기 QA. 검수 ACK·알림·기존성취와의 통합은 Native후보 수준이며 대학 지급 엔진 완성 또는 출시 READY로 보고하지 않는다. [엔진 변경 범위·원천 검증](study-badge-system-v1-design.md#2026-12-02-대학-컬렉션-확장-계약과-계정-매핑-수정).
 
-## 2026-12-02 University Evolution 대표 4개 조형 검수
-
-**IMPLEMENTED / TESTED / OWNER_REVIEW_PENDING / NOT_DEPLOYED**. 구현 `f03b199`. 최신 Owner 지시로 사실적인 동물 네온 원화는 최종 레퍼런스에서 제외한다. 기존 Codex 기하학·원형 프레임을 보존하면서 **연세·고려·성균관·경희만** 개선했다. 나머지 대학 확장은 대표안 승인 이후다. 학습 Catalog25/ID/지급 엔진/진화 정책 후보/DB Migration/소급/통합알림/APP89 산출물 변경0. 서울대 샤·LS Monument·Legend Seal은 별도 특별 성취 후보로 유지, 조건 미확정.
-
-### A. 공식 자료 및 식별 특징
-
-12/2 공식 페이지 원문·공식/기존 LAB 로고 이미지 대조. 공식 로고를 새 심볼에 삽입하거나 추적 복제하지 않았다. 아래 사실과 뒤의 독자적인 조형 해석을 구분한다.
-
-| 대학 | 공식 참고 자료·역사/의미 | 색상 근거 | 이번에 추출한 특징 |
-|---|---|---|---|
-| 연세 | [독수리상](https://www.yonsei.ac.kr/sc/235/subview.do), [UI 천지인](https://www.yonsei.ac.kr/sc/236/subview.do), [UI 변천](https://mirae.yonsei.ac.kr/sc/237/subview.do). 실제 동상 날개 폭5.2m/높이2.6m, 진리·자유, ㅇ·ㅡ·ㅅ의 하늘·땅·사람 | [전용색상](https://designcenter.yonsei.ac.kr/designcenter/design_con/signature_color.do), 기존 확인 Blue #003876 | 넓은 양 날개, 중심의 원, 아래로 갈라지는 사람 축, 수평선 |
-| 고려 | [공식 UI](https://www.korea.ac.kr/ko/372/subview.do). 호랑이·교육구국의 방패·Crimson. 실제 공식 마크는 측면 호랑이와 방패이며 이전 정면 고양이 얼굴은 고유성이 부족 | 공식 Crimson. 기존 #862633 임시값을 공식 HEX로 승격하지 않음 | 보호하는 외피, 이마/줄무늬의 반복, 중심축과 음각 간격 |
-| 성균관 | [심볼 설명](https://www.skku.edu/skku/about/symbol/symbol_01.do): 은행잎·인의예지 네 빛·S·1398. [교목/명륜당](https://www.skku.edu/skku/about/symbol/sy_tree_song_02.do): 은행나무와 학문의 전통 | 같은 공식 페이지 RGB: Blue #072A60, Green #8DC63F, Deep Green #124532. 녹색 사용 근거를 이번에 보완 | 갈라진 부채꼴, 네 광로, 곡선 줄기, 여백의 S |
-| 경희 | [공식 캐릭터](https://www.khu.ac.kr/kor/user/contents/view.do?menuNo=200032), [실제 공식 측면 사자 이미지](https://www.khu.ac.kr/upload/cross/images/000001/imgSub0415.jpg). 웃는 사자에 횃불·비둘기, 강인함·관용·평화. 목련도 별도 상징 | [공식 기타 UI/색상](https://www.khu.ac.kr/kor/user/contents/view.do?menuNo=200033), 기존 확인 #A40F16 | 측면의 열린 윤곽, 뒤로 감기는 갈기, 불꽃/날개, 부드러운 열린 아래 곡선 |
-
-사용 범위 확인: 연세 [UI 관리규정](https://designcenter.yonsei.ac.kr/designcenter/UI_mng/ui_mng.do)과 상표 신청 경로, 고려 공식 UI의 임의 변형/무허가 상업 이용 제한, 경희의 프로모션/기념품 용도·10mm 최소 사용 규정을 확인했다. 성균관 공개 페이지는 UI·색상/홍보팀 안내이며 제3자 배지의 이용 허락 근거를 확인한 것은 아니다. 이 규정들은 **공식 자산의 규정**이며 독자적 후보의 운영 권리 승인 완료로 확대하지 않는다. 현재 작업은 검수 자산이며 대학 공식 인증·제휴·합격·서열을 표시하지 않는다. 대학별 이용 범위 확인은 기존 Owner 출시 검토 대상으로 유지한다.
-
-### B–C. 핵심 형태 추출 및 재구성
-
-| 대학·검수용 작품명 | Lv.1 핵심 골격 | Lv.2 구조 발전 | Lv.3 완성 원리 |
-|---|---|---|---|
-| 연세 · 천지의 날개 | 원+좌우 두 날개를 곡선 리본으로 추상화 | 같은 중심축 아래 대칭 날개와 ㅅ형 지지 구조를 결합 | 하늘의 호·땅의 수평선이 날개와 사람을 하나의 공간에 정착시킴 |
-| 고려 · 수호의 결 | 두 반쪽 보호 곡면과 중심 각인 | 호랑이 줄무늬를 교차하지 않는 안쪽 사선 모듈로 전환 | 하부 음각이 맞물리고 바깥 보호 경계가 완결됨. 포효·눈·송곳니 없음 |
-| 성균관 · 네 빛의 행단 | 은행잎의 넓은 두 부채면과 S형 줄기 | 인의예지의 네 광로를 분리된 네 면으로 연결 | 외측 두 지지 곡면이 빛을 줄기로 수렴시킴. 반복 잎맥 수만 늘리지 않음 |
-| 경희 · 평화의 나선 | 측면 상징의 열린 곡선·미소의 여백 | 두 곡면이 횃불/갈기의 흐름을 뒤로 확장 | 아래 열린 날개가 흐름을 되돌려 하나의 나선을 완성. 한양 정면 구조를 재색칠하지 않음 |
-
-위 제목/추상화는 LegendStudy의 디자인 후보이며 대학의 공식 명칭/해석이 아니다. 동일한 기본 Path 모듈을 Lv.1–3에서 보존한다. Lv.0은 Lv.1 골격의 미점등이다. 단계는 시각적 검수 enum이며 첨삭 횟수/지급 임계값을 새로 정하지 않았다.
-
-### D–H. 실제 Flutter 검수 산출물
-
-순서: 공식 자료 → 핵심 형태 → Path 재구성 → 흑백 렌더 검토 → 단계 연속성 → 네온 → Native 페이지 검수. 첫 흑백판에서 성균관 상단을 더 넓은 부채꼴로 다듬고, 고려 상단 접합부 겹침을 정리했다. 아래는 최종 재렌더다.
-
-- **D/E** [흑백 심볼·Lv.1–3](student-activation-ui-20261130/evolution/01-monochrome.png): 색상/프레임/금속/Glow 모두 제외, 면과 여백으로 검수.
-- **E/F** [Precision Neon·Lv.0–3](student-activation-ui-20261130/evolution/02-neon-evolution.png): 동일 Path, 튜브 중심선/절제된 Glow. 기존 frame painter 재사용, 후보에서만 외곽 선 두께/Glow를 낮춰 내부 심볼 우선.
-- **G** [기존↔개선·112dp·56dp](student-activation-ui-20261130/evolution/03-before-after.png): 기존 아트 보존, 같은 렌더에서 비교.
-- **H** [390dp 3열 단계 검수](student-activation-ui-20261130/evolution/04-mobile-stages.png), [기존 Native 대학 컬렉션](student-activation-ui-20261130/evolution/05-native-collection.png). 후자는 기존 1/7 합성 fixture, 미획득은 미점등. 연세는 서비스 준비 중이므로 디자인 검수판에만 포함하고 실제 획득 가능 목록에 추가하지 않음.
-- [기존 HTML 통합 검수판](student-activation-ui-20261130/badge-review-board.html#university-evolution)에서 A–H를 이어서 확인. [렌더 소스/해시](student-activation-ui-20261130/evolution/render-manifest.json).
-
-`UniversityIdentityPreview` 또는 명시적 `reviewStage`를 사용한 검수 환경에만 적용한다. 기존 기본 렌더와 대표 외 대학은 유지. 실제 서비스가 아직 제공하지 않는 진화 상태를 클라이언트에서 추정하거나 저장하지 않는다. 출시 적용과 나머지 대학 확장은 Owner 대표안 검수 이후다.
-
-### 검증 및 미검증
-
-- 관련 Flutter **54 PASS**(신규9 포함), 이후 최종 Path 보완의 신규9 재실행 **PASS**, 최종 전체 analyze **PASS**. 54는 전체 Flutter 테스트 수가 아니다.
-- 범위: 골격 보존/Path의 실제 곡선 프레임 내부 검사, 알 수 없는 대학 차단, 단계 변경 repaint, 미획득 Semantics, 대표 외 대학 기본 렌더 보존, 48·56·112·240dp 모든 단계 렌더, 기존 계정격리/혼합ACK/배지진입/알림부분실패 회귀. 초기 테스트 보조 코드의 사각 경계 오판·Semantics 해제·검수판 높이 오류는 수정 후 통과.
-- Path는 대학·단계별 캐시(4×3), 상시 애니메이션/타이머/새 네트워크 호출0. GPU 성능·저사양 실기기 프레임타임은 **NOT_TESTED**. 새 iOS/Android 빌드/실기기/전체DB·전체Flutter는 이번 시각 변경 범위에서 실행하지 않음.
-- 시각 검토: 네 실루엣의 차이·색상 제거 상태·단계 연속성·소형 렌더 확인. **설명 없는 대학 인지도, 성별과 무관한 선호, 공식 제휴 오인 가능성은 사용자 검증 없이 PASS로 확정하지 않는다.** 특히 고려의 추상 방패/줄무늬가 대학 정체성을 충분히 전달하는지, 성균관의 부채꼴·S 비례와 경희 나선의 식별성을 Owner가 판단해야 한다.
-- 보존 검토7항목: 시점/원본/이력/사용자 identity/학습·결정·결과 구분/권한·보존/파생값 구분 모두 데이터 저장 의미 변경 없음. 합성 디자인 레벨을 실제 학습 사실이나 지급 결과로 취급하지 않는다.
-- 다음: 대표4 조형 검수 → 승인된 조형 언어만 나머지 대학 확장. 지급 엔진·정책·권리·운영 적용·무료첨삭권 정책·실기기 출시 게이트는 기존 잔여 그대로다.
-
-재현: `./tool/flutterw test --no-pub test/university_identity_test.dart --dart-define=IDENTITY_RENDER=true` → `/private/tmp/university-evolution-renders/`. 흑백만은 `IDENTITY_BW=true`. 회귀는 university_identity/university_badge/badge_native/badge_precision_neon/badge_entry_integration/notification_badge_navigation 테스트 파일을 함께 실행.
-
 ## 2026-12-02 Owner 대학 심볼 배지 보류
 
 **HOLD / DESIGN_REJECTED.** Owner가 실제 대표 시안을 확인한 후 “대학 심볼 뱃지는 보류. 지금 시안 나온거 보니까 영 별로다.”라고 결정했다. 이전 대표안 OWNER_REVIEW_PENDING/승인후확장 계획보다 이 결정이 우선한다. 현재 시안은 채택하지 않으며 추가 조형 수정·나머지 대학 확대·신규 릴리스 반영을 중단한다. 재개 조건은 Owner 별도 결정이다.
@@ -1084,3 +1033,38 @@ MY `lightSurface=true`: ambient/halo 강도0.3,코어/메달은유지. 독립dar
 운영DB쓰기/재지급/ACK소진/활성화/스토어제출0. 직전20:26KST읽기근거30명82개/기간48,조회ON·전달/H/cronOFF,reviewACKNULL보존;이번UI턴에서새실시간DB인증을한것은아니다. 새요청도자동활성화별도승인/OFF를명시했다.
 
 최종시각확인후전체Flutter회귀→양OS최신QA빌드/실기기→24개렌더링성능→정식release설정확인. 이번소스의해당항목은 **NOT_TESTED**. 기존배지조회/소수채점ON releasewrapper는보존하되새서명산출물은생성하지않았다. 이전QA/APP89보존,StoreHOLD. 데이터7질문은[직전보존검토](student-activation-ui-20261130.md#2026-12-08-owner-실기기-시각-보완-검수-후보)와동일:새사실/저장/UPDATE/identity/권한/derived원본화변경0.
+
+
+## 2026-12-08 Precision Neon 최종 확정 및 출시 검증
+
+Owner 최종 디자인 승인 후 UI 제품 `4b9bcb9e4530d15e4f0d20ddf671e575da110454`, 렌더링 최적화 포함 최종 제품 `59aaab2f0810bdd531911b5ba59e27695a99383c`. 메달 geometry·미획득 디자인·24활성/25Catalog·조건·데이터 계약 변경0. MY 보조문구 bodySmall/400, 상세 등급색·날짜/보조정보 위계·6dp 둥근 진행막대·다음목표 영역, 묶음 확인 버튼 우측정렬/최소88×48dp·내부간격/하단간격만 정돈. 기존 읽음/ACK 경로·Light & Refined·그룹경계 보존.
+
+보존7문답: 새 historical fact0, 기존 원본/시간복원근거 유지, UPDATE/삭제0, identity/소속 변경0, 기존 Learning 성취의 표시만 변경, 개인정보/권한/동의/retention 변경0, 파생 진행률의 원본 저장0. 운영 효과를 UI/합성시험으로 증명하지 않는다.
+
+### 실제 Flutter 합성 검수
+
+[상세](student-activation-ui-20261130/final-neon-20261208/detail.png) · [묶음 축하](student-activation-ui-20261130/final-neon-20261208/celebration.png) · [MY 밝은 미리보기](student-activation-ui-20261130/final-neon-20261208/my.png) · [컬렉션](student-activation-ui-20261130/final-neon-20261208/collection.png). 14개획득/24분모는 메모리 fixture이며 review계정의 실제2개와 구분한다. 실제 Flutter 렌더링/기기 frame 성능/운영 사용자 E2E를 구분한다.
+
+### 전체 회귀
+
+최종전체 Flutter **2841PASS/9SKIP/0FAIL**, Analyze **PASS**. QA SDK3.47.7와 store wrapper SDK3.47.6 각각 전체2841/9 통과. 배지 계정격리/읽음·ACK독립/실패재시도/작은화면/200%/의미정보/독립dark복원 기존검사를 보존했다. 최초실행9실패는 이전 표면 변경의 stale 기대값(MY group8/공통shadow1); 승인된 groupBorder/majorSurfaceBorder/0x0C·blur5를 정확히 검사하도록 보정, 삭제/skip추가/기능assert약화0. 합성 렌더 포함 badge_native 24PASS(기본23+export1), release config4PASS.
+
+### 운영 경계
+
+21:24:18 KST 읽기:30명82개/기간48, 조회ON,notifications_enabled=false,실행기false,cron3inactive. review 배지2개·알림read_at=19:56:20KST·celebration ACK=NULL. Owner의 과거확인/재실행보고와 서버ACK불일치는 미해결이며 임의ACK/소진/재지급0. 실제계정 ACK E2E는 NOT_TESTED, 자동활성화 APPROVAL_PENDING.
+
+### 실기기 검수 도구의 설치 보존 사고 — 2026-12-08
+
+Flutter `drive --profile`의 기본 종료 정리가 앱을 uninstall하는 동작을 사전에 차단하지 못했다. 첫 Android Profile 빌드 전에 application package가 QA applicationId 대신 namespace `com.legendstudy.app`로 캐시되었고, 빌드 후 QA를 실행했지만 종료 정리는 기존 운영 APP88을 대상으로 수행했다. 이후 QA도 기본 정리로 삭제됐다. 이는 승인된 기존 운영 앱 보존 조건을 위반한 검수 도구 사용 오류다.
+
+21:48:29 KST Google Play 기존 배포본 `com.legendstudy.app` 1.0.6(88) 재설치 및 Activity 실행 확인. **복구는 앱 바이너리 재설치에 한정**하며, 기존 로컬 로그인/학습 기록/저장 자료/설정 보존·복원은 미확인이다. 복원 직후 홈은 D-Day 미설정/학교 미설정 상태로 표시됐다. 기존 개인 설정 복원은 확인되지 않았다. 서버 DB 변경0. 신규 설치를 업데이트 호환성 PASS로 대체하지 않는다. 기존 설치 보존은 FAILED, APP88→APP90 업데이트 호환성은 NOT_TESTED. iPhone 기존 운영 APP88 설치 유지 확인; QA는 동일한 표시명 ‘레전드스터디+’로 설치되어 있어 재실행했고, 후속 QA 표시는 ‘LS APP90 QA’로 구분한다.
+
+재발 방지: Profile 산출물을 먼저 빌드하고 실제 package/bundle ID가 QA ID인지 검증한 뒤 `flutter drive --use-application-binary=<검증된 QA 산출물> --keep-app-running`으로만 실행한다. 테스트 헤더에 이 요구를 명시한다. 운영 앱 삭제·기존 데이터 소진을 수반하는 검수는 금지한다.
+
+### 다층 발광 성능 보완
+
+승인된 painter의 모양·색·레이어는 유지하고, 정지한 획득 메달만 현재 기기 DPR의 bitmap으로 한 번 렌더링해 재사용한다. 화면 이탈/조건/DPR 변경 시 폐기하며 global/user cache가 아니다. 미획득·진행 중 reveal은 기존 vector 경로를 유지한다. 캐시 재사용/DPR invalidation/disposal 회귀 추가. 최신 전체 **2842PASS/9SKIP**, Analyze PASS, 합성 Flutter 렌더24PASS. 앞선 양 SDK2841PASS와 최신 캐시 변경 결과를 구분한다.
+
+Android Galaxy S8 실제 Profile·합성24개 모두 획득 상태 스크롤: 최초 tube raster 평균43.916ms → bitmap11.925ms, p90 17.284ms. 최신 동일 실행의 vivid는 평균17.457ms/p90 34.728ms. tube missed budget71/431으로 0-jank PASS는 아니다. 실제 GPU 전력/장시간 열부하 미측정. iPhone 12 Pro Max 캐시 전 tube198.839ms로 성능 결함 확인 후 최신 bitmap **평균1.492ms/p90 1.712ms/최악5.11ms, missed0/458**. 동일 실행 vivid 평균24.934ms/p90 28.563ms. Profile 스크롤·상세·합성축하ACK·MY밝은복귀 통과. `--keep-app-running` 종료로 앱 유지 확인. [수치 근거](student-activation-ui-20261130/final-neon-20261208/device-performance.json). 실제 운영 계정/ACK 데이터는 사용하지 않았다.
+
+실제 기기 합성 화면: [iOS 컬렉션](student-activation-ui-20261130/final-neon-20261208/ios-collection.png) · [iOS 상세](student-activation-ui-20261130/final-neon-20261208/ios-detail.png) · [iOS MY 복귀](student-activation-ui-20261130/final-neon-20261208/ios-my-light-restored.png) · [Android 컬렉션](student-activation-ui-20261130/final-neon-20261208/android-collection.png) · [Android 상세](student-activation-ui-20261130/final-neon-20261208/android-detail.png) · [Android MY 복귀](student-activation-ui-20261130/final-neon-20261208/android-my-light-restored.png). 테스트 harness SafeArea는 밝은 바깥 여백이며 실제 독립 배지 페이지의 차콜 화면과 구분한다.

@@ -1,7 +1,5 @@
 # 알림 화면 무한 로딩 안정화 — 2026-11-11
 
-최신 상태는 [2026-12-06 운영 재확인 및 APP90 준비](#2026-12-06-운영-재확인-및-app90-준비)를 참조한다. 아래 11/11 개인 알림 RPC 부재는 당시 이력이며, B 소비 계약은 12/1 Owner 적용 후 복구된 상태다.
-
 **코드·자동 테스트·빌드 DONE / 실기기 PARTIAL**. 개인 알림 백엔드 활성화는 이번 범위가 아니다.
 브랜치 `codex/task04-applications-app75`, 수정 전 소스 `efb6b59`; 기존 APP75 자동채점·학습·공지사항을 보존한다.
 [공통 공지사항](notices-system.md), [홈 개인화](home-personalization-and-events.md), [04-C 기기 검수](task04c-device-verification-20261111.md)의 후속이다.
@@ -946,3 +944,18 @@ Owner 승인할 범위: **기존job2 일시정지 + 검증된 tokenV2 DB OFF 설
 Postgres로그268건중23514=0. function_edge_logs의해당Worker v39관측59건모두HTTP200, function_logs30건level=log/오류level0. 01:07:41 KST DB실조회pending0,claim10/ACK10/acknowledged10,maxattempt1,exhausted0,gateON·기존job2매분/hash동일. 최초10건후중복처리0. 재배포/강제ACK0. 로그수집지연가능성과HTTP200만으로내부동작을보증할수없는한계는DB감사와함께대조했다.
 
 **24시간관측12/9 00:06:52 KST는미도래·NOT_TESTED**. 운영전환구현DONE/15분·1시간PASS,장기관측까지CLOSED로확대하지않음. 자동감시/예약실행을설치한것은아니다.
+
+### 2026-12-08 최종 검수 시점의 24시간 관측 예약
+
+기존 15분·1시간 PASS는 보존한다. 24시간 경계는 **2026-12-09 00:06:52 KST**, 실행 예약은 같은 날 **00:10 KST** 1회다. 기존 자동화 `58851b71-cb00-47a4-8823-c5d88f20f164` ACTIVE/COUNT1 및 현재 채팅 대상을 확인했다. 이 예약 확인은 관측 완료가 아니며 24h 결과는 NOT_TESTED. 읽기 전용 관측·공식 Wiki 통합 후 종료하도록 지정되어 있고 추가 DB/Worker/ACK 쓰기 권한은 없다. 과거 “예약 미설치” 기록은 당시 상태다.
+
+
+### 2026-12-09 삭제 ACK 24시간 관측 PASS
+
+고정창12/8 00:06:52.059~12/9 00:06:52.059 KST, DB관측12/9 00:10:46 KST. tokenACK11건 모두204/실패0, claim RPC1437건 모두200, account_ops_record1439건 모두204. edge전체19333건, postgres6557건의23514오류0. edge속성 전체 문자열의23514검색5건은 exams/feedback/support의HTTP200 기록이며 삭제ACK 오류가 아님(비오류식별자 일치와 SQLSTATE를 구분).
+
+DB audit claim11/ACK11·acknowledged11/11·maxattempt1·pending0·소진0·동일request/cycle중복ACK0. 최초10건 이후 **12/8 10:53:03 KST 실제1건 추가**, cycle1/attempt1에서 claim03.056697→ACK03.176582로 정상처리. 기존 DELETION_PENDING2건 중 현재1건ERASED로전환되어 ERASED11/DELETION_PENDING1, 모두notification_pending=false. 고정창 이후감사0으로현재값과고정창결과일치. 강제ACK/재시도초기화0.
+
+sink /notification v29 HTTP20011건, Worker dispatch v39 관측1433건모두200·function_logs747건모두level=log/오류level0. cron job2고정창1440/1440succeeded. cron enqueue·claim RPC·function 로그건수는동일계측이아니며1433을1440회실제종료보증으로올리지않음;수집차이한계보존. DB감사/sink/ACK11건은서로일치한다. 최초10건의반복수신없음. 월간비용/장기CPU절감은 NOT_TESTED이며24h요청량만으로외삽하지않는다.
+
+실제운영Worker ACTIVE/v39 다운로드11파일을검증된710f400 manifest after SHA256과대조하여모두일치. 재배포0. DB gateON·job2매분·commandMD5 6be7fb9e0541eea0c0644bffb35a0fbf 유지. token claim/ACK/control/retry 함수MD5 4개는기존activate.sql 기대값일치, service_role/account_lifecycle_worker 및관리자권한/빈search_path계약유지. 기존15분/1시간근거보존. **삭제알림 토큰ACK 전환의24시간관측완료**, 배지ACK/배지24h와별개. 1회예약58851b71-cb00-47a4-8823-c5d88f20f164는완료후삭제. 운영쓰기/스케줄변경/배포/Store0.

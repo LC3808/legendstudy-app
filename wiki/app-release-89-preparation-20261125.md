@@ -262,3 +262,112 @@ APP88→후보의 동일bundle·서명 업데이트는 NOT_TESTED. QA의별도bu
 기존QA빌드iOS DART_DEFINES에BADGES_RELEASE_ENABLED없음(코드defaultfalse)확인. 운영지급과앱조회gate를구분하고동일제품e403소스의별도QA에BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true로양OS빌드준비. 기존APP89/기존QA산출물보존. APP88동일서명업데이트/Store제출은미실행.
 
 배지ON QA: 양OS build/install PASS(1.0.8/90,별도bundle),source e403f2cd 동일·BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true. Android APK SHA2564e9577a281f97273d2cbeb3320af16664efdb5adf569a2708cb605377785b1bc, iOS Runner SHA256bfb262ed45e8063d57263fd40ef8bdb1743725569982ffb79c5abbb16d521c7e. 별도보존 /private/tmp/app90-badge-liveqa-20261208. Store wrapper변경46bd2d76는Dart QA소스변경아님. 기기설치를실제지급대상UI검증PASS로확대하지않음.
+
+## 2026-12-08 최종 Precision Neon 후보 및 설치 보존 사고
+
+최종 제품 소스 `59aaab2f0810bdd531911b5ba59e27695a99383c`는 `4b9bcb9e` 주변 UI 정돈에 정지 메달 DPR 캐시를 추가한다. 디자인은 Owner 승인한 다층 네온을 그대로 사용한다. 전체2842PASS/9SKIP·AnalyzePASS, 합성 실제기기 양OS Profile·상세/축하/테마복귀 PASS. [시각/성능/설치 사고 근거](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증).
+
+**설치 보존 FAILED:** Flutter drive 기본 종료정리가 Android 기존APP88을 삭제했다. Google Play1.0.6(88) 재설치/실행은 완료했으나 로컬 로그인/학습/저장자료/설정 복원은 확인되지 않았다. 복원 후 D-Day/학교 미설정 표시. 서버데이터변경0. 신규설치를 업데이트PASS로 처리하지 않는다. iPhone 운영APP88 설치는 보존됨. 앞으로 QA ID 사전확인·기빌드산출물·keep-app-running 필수.
+
+정식 bundle `com.legendstudy.app`의 Play서명과 로컬 upload서명이 달라 기존APP88에 로컬AAB/APK로 직접 업데이트하는 검증은 불가하다. 동일Play/TestFlight 경로의 업데이트 호환성은 **NOT_TESTED**, 승인된 업로드 없이 수행하지 않는다. QA 별도bundle `com.legendstudy.app.app90qa` 설치를 운영업데이트로 간주하지 않는다. 기존APP89 및 이전QA/4b9bcb9e 서명산출물은 보존한다.
+
+출시잔여: 실제review 묶음확인 ACK(NULL) 불일치/Owner실검증, 자동실행기·2분cron·신규전달 활성화 별도승인 및 적용후관측, APP88동일앱업데이트 보존, iPhone잔여채점/무료2실로그인안내/WEB·APP실계정연계/VoiceOver·TalkBack 미확인 범위, 삭제ACK24h(12/9 00:06:52 이후 00:10 1회예약), 최종Owner출시승인. 이미통과한 Android계정격리 등은 재검수 요구하지 않는다. E18은 별도 보완이며 다른출시준비를 중단시키지 않는다. Store **HOLD**, 추가운영지급/ACK쓰기/자동활성/업로드/제출0.
+
+### 최신 서명 산출물 — 59aaab2f
+
+2026-12-08 빌드: 양OS **1.0.8(90), BUILT**, UPLOADED/SUBMITTED/APPROVED/RELEASED 아님. wrapper SDK3.47.6, production config 기존 항목 유지, BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true/ACCOUNT_DELETION_ENABLED=true 확인. 성적저장·통합알림·신규배지ACK 기존계약/경로 보존. 최종수신/ACK 실계정완료와 빌드설정 확인은 별개다.
+
+| 산출물 | SHA256 | 근거 |
+|---|---|---|
+| `/private/tmp/app90-59aa-release/app90.aab` (102883708 bytes) | `37a42be7bbb71bfc69cbe5d38f4e4318af1a03defc89d30b89b359cf033a3482` | upload signing, com.legendstudy.app |
+| `/private/tmp/app90-59aa-release/legendstudy_app.ipa` (34667071 bytes) | `85041469df05b11c62c1da6d426e63ac195b595b271e2a7ce2093254015defda` | app-store-connect export, Apple Distribution Copacabana VUKFS69GB4, codesign deep/strict PASS |
+
+QA SDK3.47.7·별도ID·동일버전90 일반앱은 `/private/tmp/app90-59aa-qa/`에 보존. iPhone 정상설치/실행 및 표시명 **LS APP90 QA** 확인. 실기기 합성 Profile 이후 일반 main.dart로 복원했다. 정식release와 QA 서명/ID는 다르며 QA 설치가 운영 배포는 아니다. 이전 `/private/tmp/app90-final-neon-release/` 4b9 후보는 보존하되 최신결과로 사용하지 않는다.
+
+Android 일반 QA APK도 QA ID 사전확인 후 `adb install -r` Success/Activity 실행 완료. 직후 운영 APP88 version88 설치 유지 확인. 양OS 일반 QA 최신설치·실행은 PASS이며 실제 review 로그인/ACK 전과정, 운영 업데이트·장기간 GPU 관측까지 PASS로 확대하지 않는다.
+
+## 2026-12-08 최종 출시 잔여 검증 — 운영 데이터와 기기 복원 구분
+
+기준 제품 `59aaab2f`/공식 직전 `23319b7b`. 이번 제품/Dart/디자인 변경0, 전체2842PASS/9SKIP·Analyze·양OS59aa서명/QA 결과를 보존하며 재빌드/전체검사 반복0. 도구 보호 커밋 `a6055534`: `tool/qa-profile-safe`는 검증된 두 기기와 QA ID `com.legendstudy.app.app90qa`만 허용, 사전 빌드 산출물 신원검사 후 keep-app-running을 강제한다. 임의 추가 명령/운영 ID/알 수 없는 기기를 차단한다. unittest3PASS, 양OS 실산출물 check PASS, uninstall/clear-data/no-keep-app-running 옵션 모두 실행 전 거부 확인. 이 보호는 해당 검수 실행기 범위이며 OS 전체의 raw adb를 봉쇄했다고 주장하지 않는다. 이후 자동 Profile은 이 경로만 사용한다.
+
+### Android APP88 복원 관측
+
+SM-G950N `ce021712a597b93505`, package `com.legendstudy.app` **1.0.6(88)**, 재설치시간12/8 21:48:29 유지 확인. iPhone12ProMax `00008101-001C39E02E61001E` 운영동일bundle1.0.6(88) 유지 확인. 이번 설치/삭제/초기화0. Owner가 삭제 전 계정으로 **admin 계정**을 지정했다. 22:30–22:31 운영MY 실화면은 로그인 버튼이며 로그인 세션 복원 안 됨. 계정명 확인을 로그인 성공으로 오인하지 않는다. 직접로그인 요청을 남겼으며 비밀번호/세션 우회 없이 기다린다.
+
+22:30–22:34 KST 서버 읽기와 기기 복원은 다음처럼 구분한다. 서버 존재만으로 사고 전후 완전 동일/기기복원 완료를 보증하지 않는다.
+
+| 항목 | admin 서버 현재값 | 재설치 APP88 기기 복원 |
+|---|---|---|
+| 사용자 계정 | 계정 존재, 마지막 로그인21:43:28(삭제 전) | 로그인 화면, 세션 미복원 |
+| 학습 기록 | 6건/합계1414초 | 로그인 후 대조 대기 |
+| 성적 | 4건 | 로그인 후 대조 대기 |
+| 이용권 | spendable92, paid0/signup_free0/other92 | 로그인 후 대조 대기 |
+| 배지 | 3개, 묶음ACK21:43:34 | APP88의 APP90 배지UI 없음; 최신QA 실제검수와 구분 |
+| 저장 자료 | bookmarks0 | 원래0/삭제 영향 판단 불가, 로그인 대조 대기 |
+| 홈 설정 | 서버 revision2, 이력2개 | 로그인 대조 대기, guest 기본화면 |
+| D-Day | day_targets0, profile target_date/label NULL | 미설정 표시; 복원 완료 아님 |
+| 최근 본 자료 | 2건 | 로그인 대조 대기 |
+| 기타 로컬 데이터 | 로컬 draft/outbox/집중설정/다운로드 등은 서버수량으로 입증 불가 | 삭제 전 snapshot 없음, NOT_TESTED/복구 미입증 |
+
+홈설정은 서버 revision+사용자별 SharedPreferences 캐시, 학습은 원자적 로컬 파일+서버동기화, 저장/최근자료는 bookmarks/recent_views로 구분. 기존 backup rules는 focus prefs·essay drafts를 제외한다. 임의 데이터 생성/서버수정/강제동기화/로컬자료 꾸며넣기0.
+
+### 동일 앱 업데이트 검수 준비
+
+삭제 전 원본상태 기준 업데이트는 **수행 불가**, PASS 금지. 재설치APP88에 Owner로그인 후 기존 기록/설정의 기준값과 화면을 먼저 고정하고, 필요한 저장자료/D-Day 검수상태는 Owner가 지정한 값으로만 구성한다. 임의 운영데이터 생성 없음. 이후 동일Package/Bundle·유효서명·88→90 증가·세션/학습/성적/저장/설정/D-Day/잔액 비교를 각각 기록한다. 설치 전 별도확인 필요, 앱삭제로 서명오류를 우회하지 않는다.
+
+Android Play인증서 SHA256 `4d9694e8525102cf3f65193bbc8c4061212a43b63d2c15061614a976df6371ac`와 AAB upload인증서 `c00f4260d5b95a084335576c03bf36b8914a2f33cb3da701403e0adbacfb8ef1`는 다르다. 로컬 직접업데이트 미실행. [공식 Play 내부 테스트](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en-en)의 같은 앱 트랙을 검토했고 업로드/테스터배포 별도승인 전 미실행. iOS 최종IPA 동일bundle/AppleDistribution VUKFS69GB4·AppStore export는 확인했으나 설치된AppStore앱과 실제업데이트 성공은 미검증. [TestFlight 내부검수](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers) 및 [빌드업로드](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds)를 검토했으며 업로드/기기교체설치 미실행. 문서확인일12/8.
+
+### 정식 산출물 재확인 및 남은 범위
+
+위59aa AAB/IPA의 byte수·SHA256 모두 재계산 일치. IPA com.legendstudy.app/1.0.8/90, AAB upload서명 SHA 확인. 정식 iOS compile defines production/BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true 유지; Android는 기존 store wrapper의 필수ON 설정 및 동일서명산출물 근거 보존. QA 설정으로 대체하지 않는다. 성적저장·알림센터·ACK는 별도 신규flag가 아닌 기존경로/계약이며 실제기기E2E 미실행을 설정PASS로 확대하지 않는다.
+
+iPhone 잔여채점/소수배점/저장복원/실계정격리, 양OS 실제배지 흐름 전수, 무료2 실제로그인안내, WEB·APP 실제계정 연계, 동일앱업데이트는 **NOT_TESTED**인 범위만 유지. 과거PASS/Owner중복생략은 보존. 삭제ACK24h는00:06:52 경계 미도래,00:10 기존1회예약 ACTIVE 확인; 관측완료 아님. 실행기/cron OFF·추가지급0·Store HOLD.
+
+
+### 2026-12-08 자동 지급 활성화 후 출시 잔여
+
+22:48:13KST H·2분cron·G알림전달 활성화 DONE. [첫2회 성공/기존기록보존/관측예약](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화). 기존 승인 패키지 대기 항목은 해소됐고 15분/1h/24h 및 실제 신규조건 자동지급 E2E는 아직 NOT_TESTED. Owner 디자인/실제adminACK PASS 보존,reviewACKNULL 정상미확인.
+
+제품59aaab2f·기존 정식 AAB/IPA/해시/필수ON 설정·APP89/QA 산출물 유지, 재빌드0. Android 운영APP88 로그인 후 실제표시/서버 대조는 대기 중이며 서버수량으로 복원PASS 처리하지 않는다. 삭제 전 원본로컬 상태 복원 불입증은 유지. 동일앱 업데이트는 Android Play서명 호환 경로 및 iOS 실제 업데이트 미실행, 내부테스트 업로드/기존운영앱 변경은 별도 Owner 확인 필요. 미완료 iPhone채점/소수배점/저장복원·실계정흐름/무료2/WEBAPP 범위는 위 기록대로 NOT_TESTED, 이미 완료된 디자인/QA/계정격리 검증은 반복하지 않는다. 삭제ACK24h12/9 00:10 예약 유지. 출시 차단 해소 전 Store제출 승인 요청/제출 없음.
+
+
+### 2026-12-08 현재 후보 메타데이터 구분
+
+현재 제품 소스59aaab2f의 pubspec은1.0.6+88이며 정식 빌드 override 산출물은1.0.8(90)이다. 제품코드/버전파일을 재작성하거나 재빌드하지 않는다. current-status JSON의 candidate.version/build는 기존검사기의 소스 pubspec 대조값(1.0.6/88), artifact_version/artifact_build는 실제 정식산출물(1.0.8/90)로 명시한다. 현재후보 source/branch는59aaab2f/codex/app90-data-release-20261206, BUILT/UNRELEASED. 이는 운영APP88이나 보존APP89를 현재후보로 지정한 것이 아니다. 기존 정식 필수ON 설정·서명·SHA256 근거 보존.
+
+기기 보호check 통과 후 Android 운영 com.legendstudy.app1.0.6(88)/Play설치를 읽기로 확인했다. 현재시스템UI만 노출되어 로그인 후 서버/표시 대조는 NOT_TESTED, Owner에게 잠금해제/운영앱MY 요청. 실제 업데이트 설치/내부테스트 업로드 승인과 잔여실기기검증은 미완료다. 운영앱삭제/초기화/강제ACK/재빌드0. 배지1h12/8 23:49·삭제ACK24h12/9 00:10·배지24h12/9 22:49 기존예약ACTIVE 확인, 중복생성0.
+
+
+### 2026-12-08 Owner 직접 업로드용 최종 산출물 전달
+
+Owner가 직접 스토어 업로드/심사 제출 진행을 결정했다. 에이전트 개발작업 종료, 실제 업로드/제출 결과는 미수신이며 **RELEASE_CONFIRMATION_PENDING**. BUILT를 UPLOADED/SUBMITTED/RELEASED로 올리지 않는다. 기존 미검증 QA/업데이트/복원 기록은 유지한다. 배지ON·기존3관측예약 유지, 추가운영변경0.
+
+Finder 전달 폴더 `/Users/woojinchang/Downloads/LegendStudy_APP90_1.0.8_90_59aaab2f`를 열었다. 원본 `/private/tmp/app90-59aa-release` AAB/IPA 및 build/ios/archive/Runner.xcarchive 보존. 다운로드폴더는 QA가 아닌 정식 제품59aaab2f의1.0.8(90)/com.legendstudy.app 산출물만 포함한다. 재빌드0, 복사한 AAB/IPA 해시원본일치.
+
+| 파일(위 폴더 기준) | 크기 bytes | SHA256 |
+| --- | ---: | --- |
+| app90.aab | 102883708 | 37a42be7bbb71bfc69cbe5d38f4e4318af1a03defc89d30b89b359cf033a3482 |
+| legendstudy_app.ipa | 34667071 | 85041469df05b11c62c1da6d426e63ac195b595b271e2a7ce2093254015defda |
+| Runner.xcarchive.zip | 64015282 | d5629f1e867dfbc560c06f8afcd12569936988912d18d34b349638c18dc733d9 |
+
+Runner.xcarchive는 디렉터리248파일/217986783bytes(내용합계); 단일파일SHA 대신 위운반ZIP SHA 및 archive-files.sha256 manifest SHA `ccca0fc62653e4716fa854e90ddff49271b413dd19239ff1c226fd09253504d0`로 식별한다. Archive 자체 Apple Development:woojin chang(7P4MAL37T7), export IPA Apple Distribution:Copacabana Co.(VUKFS69GB4). 양쪽 codesign deep/strict 검증PASS(키체인접근 허용상태). IPA AppStoreConnect export, Archive버전1.0.8/90. AAB jarsigner jar verified, 기존upload인증서C00F4260…CFB8EF1 일치. JDK의 self-signed/타임스탬프 부재 및 JarInputStream ZIP순서 경고는 보존하며 Play 업로드검증PASS로 확대하지 않는다. 파일 변경/재서명0.
+
+production/BADGES_RELEASE_ENABLED=true/MOCK_DECIMAL_SCORING=true/ACCOUNT_DELETION_ENABLED=true 재확인. 성적저장·통합알림센터·신규배지ACK 기존경로 보존. QA별도ID com.legendstudy.app.app90qa 및 기존QA파일은 제출대상이 아니다.
+
+Google Play 업데이트 설명:
+
+- 더 깔끔해진 화면과 명확한 구분으로 학습 정보를 편하게 확인하세요.
+- 최근 3개년 모의고사 자동 채점과 소수 배점 지원으로 성적을 관리하세요.
+- 수능 LAB에서 저장한 성적을 모아보세요.
+- 학습 성취 배지와 알림으로 쌓여가는 성장을 확인하세요.
+- 수능 D-Day와 학습 통계, 자료 열람 화면을 개선했어요.
+
+App Store 업데이트 설명:
+
+공부의 기록과 성장을 더 편하게 확인하세요.
+
+• 앱 전반의 화면과 글자, 정보 구분을 개선했어요.
+• 최근 3개년 모의고사 자동 채점과 소수 배점을 지원해요.
+• 수능 LAB에서 저장한 성적을 모아볼 수 있어요.
+• 학습 성취 배지와 신규 획득 알림을 만나보세요.
+• 수능 D-Day, 학습 통계와 자료 열람의 사용성을 개선했어요.

@@ -30,9 +30,11 @@ Owner 실기기 피드백에 따라 fe1f22f4로 테두리·구분선·약한 그
 
 19:45:42 KST Migration20261206104542. 2테이블/조회RPC2/357기존참조·captureON. 기존347함수·권한/RLS·성적30/답안보존,authenticated 계약10PASS(테스트rollback). iPhone동일계정 재실행까지 Owner확인. 고1/2 Registry는존재하나 채점공개0,후보20/31과목 운영미적용 확인. B/C/D·과거소급·배지·ACK·배포0. [검증·원복·다음일](task03-result-ux-20261111.md#2026-12-06-성적-db-a-운영-적용).
 
+
 ## 2026-12-06 — APP90 자료86·수능 LAB 연결·기기 검증
 
 구현 `c8987580`. 45시험932선택단위 재정의, 신규86/2210·A18C68 후보, 기존30 dry-run A1C29. Flutter2761/9SKIP·DB1322/경계3362·G51/H26·Android서명AAB/iOSunsignedcompile PASS. LAB준비중route수정·iPhone별도QA. Owner필터실패→운영A RPC부재확인,적용승인대기. Emulator게스트채점/성적복원PASS. 기존APP89/사용자기록보존,운영0. [통합 결과·SQL·남은일](task03-result-ux-20261111.md#2026-12-06-app90-자료-확대-및-통합-검증).
+
 
 ## 2026-12-06 — 절대평가·자체 추정·소수 배점 구현
 
@@ -6188,10 +6190,6 @@ Owner최신방향·역할정정반영. 별도개발브랜치에Catalog25동일�
 
 - 2026-12-02 V3/대학컬렉션: a87a8bc Native후보(대표6·상징8·2탭·혼합축하)·관련Flutter70/analyzePASS. 로그인LAB UI16서비스확인, 원문API/일반학생제출NT. Credit계정≠학생UUID 결함 미배포후보수정, DB51+queue6PASS; 운영변경0. 대학서버지급/나머지9원화/권리·정책·운영승인잔여. [기존UI문서](student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보).
 
-## 2026-12-02 University Evolution 대표 조형
-
-구현 f03b199: 공식4대학 근거에서 독립 Path/흑백/진화/네온/기존비교/Native 실제렌더5장. Flutter54 PASS, 최종Path9 재검증/analyze PASS. Owner 검수대기, 다른대학 확장0, 지급/DB/APP89/배포0. [기존 UI 문서에 통합](student-activation-ui-20261130.md#2026-12-02-university-evolution-대표-4개-조형-검수).
-
 ## 2026-12-02 대학 심볼 배지 Owner HOLD
 
 대표 시안 불만족으로 대학 심볼 배지 보류. 추가 개선/확대/출시 반영 중단, 개발 후보 이력 보존. 신규 시안 공식 게시는 자동 승인 검토 거절로 미실행; 보류 결정만 공식 상태에 통합. 학습 배지·알림센터 보존, 운영 변경0. [결정](student-activation-ui-20261130.md#2026-12-02-owner-대학-심볼-배지-보류).
@@ -6293,3 +6291,124 @@ Owner H/cron/자동알림ON승인확인. review기기보고와서버ACK NULL불�
 ## 2026-12-08 — C안 기반 다층 네온
 
 제품4c15d0c7,기존심볼Path/숫자/링네온·MY주변광분리. [104dp비교/24개/상세/축하](student-activation-ui-20261130.md#2026-12-08-c안-기반-다층-네온-튜브-검수). 회귀54/렌더2PASS·AnalyzePASS·미획득7PNG동일. 최종시각확인/전체회귀/새양OS빌드/실기기성능미완료. 운영쓰기/ACK소진/Store0.
+
+## 2026-12-08 Precision Neon 최종 UI 및 성능 보완
+
+Owner 최종 디자인을 확정하고 MY/상세/묶음 주변 UI만 정돈. 정지한 획득 메달 native DPR 캐시로 반복 GPU 비용 완화, 전체2842PASS/9SKIP·AnalyzePASS. Android drive 종료정리로 기존 APP88이 삭제되는 사고 발생, Play1.0.6(88) 재설치·기존 로컬 데이터 보존 미확인. 기존 앱 보존 FAILED/업데이트 NOT_TESTED로 기록하고 사전 QA ID 검사 및 keep-app-running을 필수화했다. [최종 근거·잔여](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증). 운영 추가지급/ACK쓰기/자동활성/스토어제출0.
+
+## 2026-12-08 APP90 잔여 검증 및 기기 보호
+
+제품59aa·디자인/전체회귀/서명산출물 보존. qa-profile-safe 보호도구3PASS/양OS ID검사·삭제옵션거부. Android APP88재설치확인·MY미로그인, Owner지정admin 서버학습6/성적4/잔액92/배지3/최근2/홈revision2 존재(기기복원과구분). 실제ACK는review가아닌admin21:43:34 저장/HTTP200 확인, 알림읽음과독립. 30명82개/기간48·대기0/중복0·H/cronOFF 유지. 최종AAB/IPA해시재확인·공식내부테스트업데이트경로검토, 업로드0. [상세 및 미완료](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분). 삭제ACK24h미도래/기존예약유지.
+
+
+## 2026-12-08 배지 자동 지급 운영 ON
+
+Owner OFF해제/명시승인 후 패키지9SHA·운영함수4MD5·권한/단일cron/기준지급수 대조PASS. 22:48:13KST H·cron3·G신규알림ON,22:50/22:52 실제cron성공(19.558/39.651ms). 30명82개/기간48·중복/대기/실패0·reviewACKNULL 보존,신규지급0. 15m/1h/24h 관측예약ACTIVE,미도래NOT_TESTED. 제품/빌드변경0·Store0. [근거](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화).
+
+
+## 2026-12-08 배지 자동 지급 15분 관측
+
+23:04:54KST 확인:고정15분cron7/7성공·평균18.478ms/최대39.651ms,경계후1회성공별도. 30명82개/기간48·신규0·대기/실패/중복/미전달0·reviewACKNULL. 무처리안정성PASS/실제신규지급E2E NOT_TESTED. 15분예약종료,1h/24h유지. [근거](study-badge-system-v1-design.md#2026-12-08-자동-지급-15분-관측).
+
+
+## 2026-12-08 현재 출시 요약 정합성 정리
+
+current-status 본문/JSON의 현재후보를APP90 1.0.8(90)/59aaab2f BUILT·UNRELEASED로 일치. APP89/이전JSON은 history에보존, 완료된배지정책/소급/활성화를승인대기에서제거, WEB12/7근거반영. 기존3관측예약ACTIVE확인·중복예약0. 보호실행기check PASS 후 Android com.legendstudy.app1.0.6(88)/Play설치확인; 시스템UI만노출되어로그인후복원대조미완료. 재설치/초기화/재빌드/운영쓰기/Store0.
+
+
+## 2026-12-08 APP90 Owner 출시 산출물 전달 및 개발 종료
+
+기존59aa/1.0.8(90) AAB·IPA해시일치/서명확인, Archive및ZIP을 Downloads 정식전달폴더에보존하고Finder열기. QA구분·스토어별한국어설명 전달. 재빌드/운영변경0. Owner직접업로드/심사제출 예정,실제결과 RELEASE_CONFIRMATION_PENDING; 미검증기록/3관측예약유지. [산출물](app-release-89-preparation-20261125.md#2026-12-08-owner-직접-업로드용-최종-산출물-전달).
+
+
+## 2026-12-08 배지 자동 지급 1시간 관측
+
+23:49:49KST읽기:고정1시간cron30/30성공·평균17.026ms/최대39.651ms. 30명82개/기간48·신규0·실패/중복/대기/미전달0·reviewACKNULL. 무처리안정성PASS/실제신규지급E2E NOT_TESTED. 1h예약완료삭제,배지/삭제ACK24h예약유지·운영변경0. [근거](study-badge-system-v1-design.md#2026-12-08-자동-지급-1시간-관측).
+
+
+## 2026-12-09 삭제 ACK 24시간 관측 완료
+
+고정24h tokenACK11/11성공·sink11·pending/소진/중복/23514오류0. 최초10건후실제1건10:53KST1회정상처리. cron1440성공,Worker39/11파일manifest·DB4함수hash일치. 24h PASS,1회예약종료·운영쓰기0。[상세](notification-loading-fix-20261111.md#2026-12-09-삭제-ack-24시간-관측-pass).
+
+
+## 2026-12-10 배지 24시간 지연 관측 완료
+
+실행지연을명시하고고정24h별도집계:cron720/720성공·평균16.984ms/최대59.439ms. live1건처리/경계후1건추가,짧은학습으로신규지급0. 기존30명82개/기간48보존·오류/중복/현재대기/미전달0. 24h운영관측PASS·조건충족지급E2E NOT_TESTED. 1회예약종료·운영쓰기0. [상세](study-badge-system-v1-design.md#2026-12-10-배지-24시간-고정창-및-지연-관측-완료).
+
+## 2026-12-10 — 오답노트·프리미엄 Phase1
+
+공식main/운영DB/Flutter/WEB/Catalog 읽기대조. 45시험932단위·A181/C733/E18, 38attempt/1130답안·복원후보38·집계불일치0; 응답오답215/미응답오답246, 성적메타스냅샷8/미보존30. PDF좌표+캐시·계보/이력·구독권한 설계와 비용가정/권리미확인/Owner 결정 기록. 제품·DB·운영·산출물 변경0, 새기능E2E NOT_TESTED. [상세](task03-mixed-scoring-20261111.md#2026-12-10-오답노트-및-프리미엄-phase-1).
+
+## 2026-12-10 — 오답 콘텐츠 원본 조사 1차
+
+격리9890d47e: PDF1483/1.412GB/8389쪽 구조검사, 손상0·중복사본2·내용불일치1·원본변경0. 제외후45시험751단위765key19535행, 원본READY502/문항승인0. 10과목군20PDF Pilot·11테스트PASS, 공통부/해설/실고유문항검수잔여. source자료와운영읽기만, APP90/DB/공개/결제변경0. [공식 상세](task03-mixed-scoring-20261111.md#2026-12-10-owner-원본-전수-조사-및-콘텐츠-pilot-1차).
+
+
+## 2026-12-10 — 콘텐츠 Pilot 고도화·무료 Phase2 격리 후보
+
+격리5a7fd83b: 정밀READY662/765(+160), 추가PDF30/267쪽, Pilot289/290영역연결·승인0·전체확대HOLD. 로컬검수도구/복습RPC후보/Native목록,25Python·24로컬SQL·4Flutter PASS/Analyze PASS. 실제고유문항·정확도·host연결미완료,운영쓰기0·원본/APP90보존. [상세](task03-mixed-scoring-20261111.md#2026-12-10-콘텐츠-pilot-고도화-및-무료-phase2-격리-후보).
+
+
+## 2026-12-10 오답노트 무료 Phase2 진입 및 Pilot 품질 검증
+
+격리 dd72736c/959b79fa: 무료4진입·시험/과목/attempt필터·성적삭제 오답보존·개별숨김·계정guard. 31Python/48SQL/90Flutter·Analyze PASS, 합성 Flutter10화면. Pilot다단/다중페이지 수정290연결,최신승인0·전체확대HOLD. 외국어14PDF+합본추가,READY662유지/103미확정. [범위·실측·미완료](task03-mixed-scoring-20261111.md#2026-12-10-pilot-품질-검증-및-무료-phase2-진입-연결). 운영/원본/APP90변경0.
+
+
+## 2026-12-10 오답 삭제 계약 승인 및 원본 대조 후속
+
+격리2e3c11c9: Owner승인 숨김/복원/명시삭제 분리·old attempt 부활차단·원성적보존. 전체Flutter2869PASS/9SKIP·Analyze·76SQL/33Python PASS. 실제Flutter10화면 갱신, 운영읽기38응시/오답461발생339항목·적용0. 일본어30 원본대조/국어공통4블록 부분검수,승인0. 공통추출v3.4 전체290재처리,READY665/잔여100·고유물리문항미확정. [근거·한계·다음 작업](task03-mixed-scoring-20261111.md#2026-12-10-삭제-계약-승인-및-pilot-원본-대조-후속). APP90/원본/운영보존.
+
+
+## 2026-12-11 오답 상세 버튼 간격 조정
+
+59fb53e9: 버튼 사이12/20/8dp 적용, 집중28PASS·Analyze PASS·실제Flutter 화면 확인. [근거](task03-mixed-scoring-20261111.md#2026-12-11-오답-상세-버튼-간격). 운영/원본/APP90 변경0.
+
+
+## 2026-12-11 수학 콘텐츠 대표 시험 검수
+
+격리14441736: 수학30문항 원본·추출물 실제 대조/기술승인, layout-v3.5 공통경계 수정·37Python PASS. READY665보존·한국사 해설 오연결1격리·전체고유문항 미확정. 운영패키지6해시 일치/운영적용0. [범위·실측·잔여](task03-mixed-scoring-20261111.md#2026-12-11-수학-대표-시험-기술-검수-완료).
+
+
+## 2026-12-11 — 한국사20 기술 검수 및 수학90 증분 추출
+
+격리94c8b787: 기존수학30보존+한국사20기술승인(원본·수정본·EBS정답배점대조),공개0. 3단선택과목 경계/정답표/한국사 장식 공통수정41PythonPASS. 새수학90연결/시각미검수. 한국사누락해설1확보·원천hash일치/READY665유지. 최신38응시461발생339개fingerprint동일;실제삭제guard/열ACL을넣은로컬77SQL callsPASS,운영전체복제/E2E미검증. 원본·APP90·운영변경0. [상세](task03-mixed-scoring-20261111.md#2026-12-11-한국사-기술-검수-및-수학-증분-생산).
+
+
+### 2026-12-11 — 과거 Taxonomy HOLD 및 오답노트 복귀
+
+Owner 지시:15fe19c2/codex/day-7-school-neis와 검증 보존, 운영seed/재공개/main
+제품병합/오답branch 통합 금지. 기존 taxonomy 문서에 후보HOLD 및projection 실패2건 기록.
+최신 오답94c8b787·공식0b00d174 복원 후 e7a686aa에서 안내상자 crop 경계 수정;
+43Python PASS, 새수학90 중3개 좌표 변경/원본 대조, 기존 승인수학30 불변.
+추가승인/운영/공개0. 상세는 기존 task03-mixed-scoring 문서; 새 인수인계 문서 없음.
+
+## 2026-12-12 — 오답 세션 통합·수학90 실제 검수
+
+1b7476b9: 새 수학90 기술검수 완료·누적140, 분수 해설 경계/마침표 없는 출제의도 제목 보완·Python45PASS·승인140 좌표 영향0. 원천 SHA/상세해설 대조20키 READY 추가(685/765). 실제 고유문항/운영전체호환성 미검증 유지. 원본/운영/APP90 변경0. [근거와 잔여](task03-mixed-scoring-20261111.md#2026-12-12--세션-통합과-수학-90문항-기술-검수).
+
+## 2026-12-12 — 오답노트 Claude 리뷰 보완
+
+개발 `0d50ecb8`: WN1/4/5/6 수정, 운영 dependency 읽기 확인, 실제20테이블/38함수 격리28PASS. Flutter2876/9SKIP·Analyze·Python46·SQL98PASS. WN2/3/7 잔여 분리, 승인140·READY685 보존. [범위·근거·미완료](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증). 운영 변경0.
+
+## 2026-12-12 — Claude 최종 리뷰 문서 선택 통합
+
+리뷰 `7d462268`의 Wiki 차이만 공식 문서에 반영. 검토대상d4a63d3d/보완소스0d50ecb8·기존 최신 결과 보존. 로컬290 상태별 원시 집계 재확인·140 시각 대조와 Claude NOT_TESTED 구분. [최종 기록·정확한 재검토 범위·잔여](task03-mixed-scoring-20261111.md#2026-12-12--claude-최종-기록-통합과-재검토-범위-확정). 제품/운영 변경0, 전체 회귀 반복 없음.
+
+## 2026-12-12 — 내신 LAB Phase 0 조사·설계
+
+- [내신 LAB Phase 0](internal-lab-phase0-20261212.md) A–O·13화면·7보존질문·운영비 시나리오 작성. 공식 main22f2d9a9, APP90제품59aaab2f/읽기HEAD850032e4, 오답0d50ecb8 구분. 별도 codex/internal-lab-phase0-20261212 worktree.
+- 코드 및 운영 information_schema/subjects SELECT 확인: 내신 준비화면, 과목v1 23개/curriculum NULL, 대학학과는 text 참조, 실제 수능 snapshot·Credit 재사용점 확인. APP90 전달 AAB/IPA hash 기존기록 일치.
+- 셀티 초기 검색 후 Owner 결정으로 조사/복구만 HOLD; 개발 선행조건 해제, AWS 실행0. 기존 오답 Claude 후속은 독립 유지.
+- Wiki만 변경, 제품/DB쓰기/배포/결제/AI실행0. 신규 서비스 E2E/실원가 NOT_TESTED. 다음 Owner 범위 검토→공식자료·격리 Pilot.
+- 공식 게시: `8ad9b30e` 문서9파일 origin/main push 후 공식 main checker `--official` 전체 PASS(11,983 bytes/4,380 links). 제품 코드 병합0.
+
+## 2026-12-12 — 오답 A/B/C 진행
+
+Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→누적160, 기존685매핑유지. 운영read-only38응시/461발생/339고유, Worker격리53PASS. 외부E2E실행안·프리미엄Native/계보/entitlement계약초안, 운영미변경. [근거e0190f99·트랙별한계](task03-mixed-scoring-20261111.md#2026-12-12--리뷰-종료와-track-a-b-c-전환).
+
+## 2026-12-12 — 내신 Phase 1 실제 격리 구현
+
+- [기존 내신 명세 후속](internal-lab-phase0-20261212.md#phase-1-implementation--2026-12-12): APP90제품59aaab2f 기준 별도 codex/internal-lab-phase1-20261212, 공식 Wiki0a376f30 복원. A성적/RPC·Bprivate업로드/검색·C공식자료/DSL·DNative 구현, 운영0.
+- 성적37·학교25 격리 SQL 검증, 입시22+필드provenance34 검증. 검수APK는 com.legendstudy.app.internallabqa, 실제 출시/설치 아님. 화면·정확 미완료·후속은 feature 본문 단일 참조.
+- 독립 리뷰의 public whitelist/NULL CAS/분포/계정전환 P1 보완. 셀티/HOLD·오답브랜치·APP90 파일해시 보존. 본 작업은 전체 서비스 DONE이 아닌 PARTIAL, 운영/실원본/전체 대학 환산 별도.
+- 구현 소스8e19da86; 최종 Flutter2861PASS/9SKIP·AnalyzePASS·Android 별도QA APK BUILT. 공식 main에는 Wiki/검수PNG만 게시하며 제품 미병합.

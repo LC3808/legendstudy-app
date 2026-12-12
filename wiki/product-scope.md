@@ -153,3 +153,11 @@ features and meaningful Guest/free access remain. This update implements nothing
 ## 2026-11-30 Owner 우선순위
 
 [최신결정](decisions.md#2026-11-30--고1고2-학습-강화-및-매출-전-운영비-억제): 고1·고2 학습서비스 강화/장기유료전환, 매출전운영비억제, PITR보류. 현 단계는 P0운영안정성 확인과기존APP89 QA준비이며 신규제품·운영변경승인은아니다. 가입추세와매출보고는실제계측과구분한다.
+
+## 2026-12-12 내신 LAB Phase 0
+
+기존 내신/Admissions 로드맵의 조사·설계를 [내신 LAB Phase 0](internal-lab-phase0-20261212.md)로 구체화했다. 이번은 A–O 명세·공식 Wiki만 승인, 실제 구현/배포/결제는 별도다. 무료 학교 기출·프리미엄 AI 응용·과목별1회 체험·개인 자료 비공개 원칙을 적용한다.
+
+## 2026-12-12 내신 Phase 1 격리 구현
+
+[Phase1 구현·검증·미완료](internal-lab-phase0-20261212.md#phase-1-implementation--2026-12-12). Owner 승인으로 성적 관리·학교 기출·공식 환산 기반·Native UI 격리 개발에 착수했다. 운영 DB/배포/공개/유료AI/포인트/구독 활성화는 승인 범위 밖이며 이번 실행0.

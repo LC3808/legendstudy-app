@@ -318,3 +318,7 @@ Earlier manual-score Academic Record direction does not authorize merging local
 Free Practice scores into official analytics; preserve the latest Official/Free
 provenance boundary. Catalogue/input-completion award examples remain unapproved
 candidates, not production badges. New architecture PLANNED, not implemented.
+
+## 2026-12-12 내신 LAB 조사와 설계
+
+내신 성적·5/9 평가체계·대학별 공식 계산·학교기출·AI 생성의 현황/모델/검증 게이트는 [내신 LAB Phase 0](internal-lab-phase0-20261212.md)를 따른다. 셀티 자산 확보는 선행조건이 아니며 합격확률은 기존 evidence gate를 유지한다.
