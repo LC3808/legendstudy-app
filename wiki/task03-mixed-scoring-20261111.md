@@ -797,11 +797,21 @@ Claude가 독립 Reviewer로 Codex 구현을 재신뢰 없이 검증했다. 격�
 **결함.** P0·P1 **0건**.
 - **P2 WN-1(migration 순서):** `candidate.sql`이 `public.mock_exam_result_snapshots`(별도 후보 `supabase/migrations/20261206072046_mock_result_snapshots.sql`, 자체 `APPROVAL_PENDING_NOT_DEPLOYED`)에 하드 의존하나 preflight/steps가 하드 게이트가 아니다→순서가 어긋나면 컬럼 grant/뷰 생성에서 트랜잭션 abort. preflight에 `to_regclass('public.mock_exam_result_snapshots') is not null` 단정+package.json steps에 선행 후보(`mock_results_20261206`) 명시 권장.
 - **P2 WN-2(검증 범위):** `full_production_schema_clone: NOT_TESTED`(package 자체 선언). Claude가 컬럼 타입 설치는 확인했으나 전체 운영 스키마(모든 restrictive 정책+실제 snapshots 테이블) 클론 dry-run 미실행. 배포 전 1회 수행 권장.
-- **P2 WN-3(콘텐츠 정확도):** answer_match186/290(64%)·points_match149/290(51%)·`accuracy NOT_VERIFIED`·시각 정확도 독립검증 불가→대량 구축 선결. 현재 `publication_allowed:false`/HOLD로 **올바르게** 차단됨.
-- **P3:** blocked_attempts 중복 누적(무해·배열 증가), `WrongNote.points` null-safe 렌더, 상세 버튼 저장중 busy 피드백, 추출 휴리스틱(`확인 사항`·국어34/수학22 경계) 비정형 레이아웃 재점검.
+- **P2 WN-3(콘텐츠 정확도):** `answer_match 186/290`·`points_match 149/290`는 **MATCH 개수이지 불일치율이 아니다**(`refine.py:226`: MATCH=추출∧DB일치, MISMATCH=추출됐으나 상이, NOT_VERIFIED=미추출). 비-MATCH 104/141은 MISMATCH와 미추출(NOT_VERIFIED)의 합이며 **커밋 증거엔 MATCH 수만 있어 분해 불가**(분해는 로컬 전용 `review-input.json`). points는 `[n점]` 토큰 미추출 시 NOT_VERIFIED이므로 낮은 수치는 주로 **미추출**에 기인(오배점 아님). `accuracy NOT_VERIFIED`·시각 정확도 독립검증 불가→대량 구축 선결, 현재 `publication_allowed:false`/HOLD로 **올바르게** 차단됨.
+- **P3 WN-4** `wrong_note_deletions.blocked_attempts` 반복 삭제 시 attempt_id 중복 누적(논리상 무해·배열 증가, distinct 병합 권장). **WN-5** `WrongNote.points=j['points'].toString()` null 시 "null" 렌더(현재 NOT NULL이라 잠재적). **WN-6** 상세화면 액션 버튼 저장중 disabled/busy 시각 피드백 부재(기능적 이중제출은 부모 `busy`로 방지). **WN-7** 추출 휴리스틱(`확인 사항` 공지·국어34/수학22 경계)은 구조적이나 비정형 레이아웃 오작동 여지, 대량 구축 전 재점검.
 
 **콘텐츠 독립 검수=NOT_TESTED(근거).** 원본 PDF·908 크롭 PNG(67MB)가 리포지토리에 없고 pymupdf 부재→수학/한국사 시각 정확도·정답/배점 대조 독립 검증 불가. `measure_pilot.py`의 `visual_accuracy=NOT_TESTED`·`physical_unique_questions=NOT_VERIFIED`와 일치. 영역 연결률을 시각 정확도로 승격하지 않는다. `refine.py`는 시험 UUID 하드코딩0의 **일반화 로직**(공지상자 제외/선택과목 컬럼/경계)이며 특정 시험 임시예외가 아니다.
 
 **영역별 판정.** ① 무료 오답노트 운영 적용=**PASS WITH FIXES**(P0/P1 없음; 배포 전 WN-1·WN-2 해소, `account_private.allowed(uuid)` 운영 시그니처 확인; 플래그 dark 유지). ② 전체 콘텐츠 대량 구축=**BLOCKED**(WN-3; Codex 자체 HOLD 정확). ③ 프리미엄 착수=**PASS**(무료/프리미엄 권한 분리·서버 검증형 게이팅 지원). 한 영역 미완료가 타 영역을 일괄 차단하지 않으며, 실제 위험·영향 범위 기준으로 판단했다.
 
 근거: 본 범위 diff 및 `supabase/candidates/wrong_note_phase2/`, `tool/test_wrong_note_phase2_sql.py`, `lib/features/wrong_notes/`, `tool/wrong_note_content/`. Claude 검토는 제품 코드·운영 변경을 포함하지 않는다.
+
+### Owner 확정 — 명확 구분 5건
+
+1. **운영 Migration 파일 ≠ 운영 DB 적용.** `candidate.sql` 등 파일 존재·해시와 실제 운영 DB 반영은 별개다. 본 리뷰는 파일·격리 실행만 검증했고 운영 적용 상태는 조회 불가=NOT_TESTED(AGENTS §4: 파일 존재로 배포 단정 금지).
+2. **`answer_match`/`points_match` = MATCH 개수.** 실제 불일치(MISMATCH)와 미추출·미검증(NOT_VERIFIED)을 반드시 구분해야 한다. 커밋 증거엔 MATCH 수만 있어 비-MATCH를 오류율(예: 36%)로 읽어서는 안 된다. points 저수치는 주로 `[n점]` 미추출(NOT_VERIFIED).
+3. **Codex 기술 검수 ≠ Claude 독립 시각 검수.** Codex의 기술 검수 기록(영역 연결·페어링·좌표 커버리지, 누적140)과 Claude의 독립 시각 검수 **NOT_TESTED**(원본 PDF·908 크롭 부재)는 별개다. 기술 검수는 시각 정확도·운영 공개 승인이 아니다.
+4. **CAS 이벤트 동시성 ≠ 문항 계보.** `set_wrong_note_review_state`의 revision CAS + advisory lock(이벤트 동시성)은 독립 검증됨. 정답 key `revision` 간 동일 물리 문항 식별(문항 계보, `unique_physical_questions`)은 별개 축이며 **NOT_VERIFIED**.
+5. **`WRONG_NOTE_ENABLED` ≠ 프리미엄 권한 검증.** 기능 노출(dark launch) 컴파일 플래그이며, 향후 프리미엄의 서버측 권한 검증(SECURITY DEFINER RPC/RLS)을 **대체하지 않는다**. 프리미엄 권한은 서버에서 별도 검증 설계가 필요하다.
+
+본 기록은 리뷰 브랜치 `claude/legendstudy-wrong-note-review-7f2377`에 commit/push하며, main 직접 병합·운영 변경·콘텐츠 공개·구독 활성화는 하지 않는다.
