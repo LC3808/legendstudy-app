@@ -135,9 +135,9 @@ void main() {
       }
       final image = await b.toImage(pixelRatio: 2);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await Directory('wiki/assets/admissions-expansion-20261212')
+      await Directory('wiki/assets/lab-result-first-20261212')
           .create(recursive: true);
-      await File('wiki/assets/admissions-expansion-20261212/$name.png')
+      await File('wiki/assets/lab-result-first-20261212/$name.png')
           .writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });
@@ -147,8 +147,8 @@ void main() {
     'real public rural data remains separate from other routes and missing values',
     (t) async {
       await mount(t);
-      expect(find.textContaining('과거 입시의 공개 결과'), findsOneWidget);
-      expect(find.textContaining('합격 가능성을 계산하지'), findsOneWidget);
+      expect(find.text('공식 입결'), findsOneWidget);
+      expect(find.textContaining('합격 가능성을 계산하지'), findsNothing);
       await t.tap(find.byType(Switch));
       await t.pumpAndSettle();
       await t.scrollUntilVisible(
@@ -212,6 +212,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       if (render) {
+        await capture(t, 'results-${size.$1.toInt()}-${size.$2.toInt()}x');
         await t.scrollUntilVisible(
           find.text('공개 지표 비교'),
           300,

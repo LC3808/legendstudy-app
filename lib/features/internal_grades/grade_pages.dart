@@ -661,15 +661,14 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
           child: ListView(
             padding: const EdgeInsets.all(LabSpace.page),
             children: [
-              const Text('아는 항목부터 입력하세요. 비워 둔 값은 0으로 계산하지 않아요.'),
+              const Text('아는 항목부터 입력하세요.'),
               const SizedBox(height: 16),
               Text(
                 '1. 학년 · 학기 선택',
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 12),
-              if (widget.course != null)
-                const Text('저장한 학년도·학년·학기는 유지돼요. 다른 학기 성적은 새로 입력하세요.'),
+              if (widget.course != null) const Text('다른 학기는 새 성적으로 등록'),
               for (final k in ['entry_year', 'academic_year'])
                 field(k, required: true),
               for (final k in ['grade', 'semester'])
@@ -710,7 +709,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                   });
                 },
               ),
-              const Text('학교를 바꿔도 이전 성적의 학교 기록은 유지돼요.'),
+              const Text('성적표에 기재된 학교'),
               const SizedBox(height: 24),
               Text(
                 '2. 과목 성적 입력',
@@ -735,7 +734,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
-              const Text('입학 연도만으로 자동 환산하지 않아요. 성적표의 교육과정과 평가체계를 확인하세요.'),
+              const Text('성적표의 교육과정·평가체계를 선택하세요.'),
               DropdownButtonFormField<String>(
                 initialValue: group,
                 isExpanded: true,
@@ -905,7 +904,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
-              const Text('미입력·미수강·미이수는 달라요. 확인된 상태만 선택하고 미기재 점수란은 비워 두세요.'),
+              const Text('성적표의 이수 상태 선택 · 미기재 점수는 빈칸'),
               SwitchListTile(
                 title: const Text('상세 입력'),
                 value: detail,
@@ -963,9 +962,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
-                const Text(
-                  '예외 기재가 있으면 학교에서 확인한 근거를 입력하세요. 확인되지 않은 근거를 만들지 마세요.',
-                ),
+                const Text('예외 기재: 학교 확인 근거 입력'),
                 field('exception_evidence', numeric: false),
                 const Text('성적표에 기재된 성취도 분포를 그대로 입력하세요. 없는 항목은 비워 두세요.'),
                 for (final label in ['A', 'B', 'C', 'D', 'E'])

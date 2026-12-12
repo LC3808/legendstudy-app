@@ -684,7 +684,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
           style: AppTokens.secondary,
         ),
         const SizedBox(height: LabSpace.caption),
-        const Text('교과 환산점수 · 전형 총점은 아니에요', style: AppTokens.caption),
+        const Text('예상 성적 · 교과 부분점수', style: AppTokens.caption),
         if (forecast?['value'] == null) ...[
           const SizedBox(height: LabSpace.gap),
           const Text('반영 기간·과목 유형·성취도를 확인해 주세요.', style: AppTokens.secondary),
@@ -762,10 +762,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                         style: LabText.card,
                       ),
                       const SizedBox(height: LabSpace.caption),
-                      const Text(
-                        '계산할 때는 현재 실제 성적을 함께 반영해요.',
-                        style: AppTokens.secondary,
-                      ),
+                      const Text('현재 성적 기준', style: AppTokens.secondary),
                       if (baselineChanged)
                         const Text(
                           '저장 후 실제 성적이 달라졌어요. 다시 계산해 주세요.',
@@ -791,10 +788,7 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
                       style: LabText.section,
                     ),
                     const SizedBox(height: LabSpace.caption),
-                    const Text(
-                      '실제 성적은 유지돼요. 저장한 목표는 다음에도 불러올 수 있어요.',
-                      style: AppTokens.secondary,
-                    ),
+                    const Text('예상 성적', style: AppTokens.secondary),
                     const SizedBox(height: LabSpace.gap),
                     if (preservedImprovements.isNotEmpty) ...[
                       Text(

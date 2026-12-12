@@ -416,7 +416,7 @@ void main() {
         ),
       );
       expect(find.text('86.50점'), findsOneWidget);
-      expect(find.text('전형 총점은 아니에요'), findsOneWidget);
+      expect(find.text('교과 부분점수'), findsOneWidget);
       await reach(t, find.text('+5.40점'));
       expect(find.text('합성 과목 3'), findsOneWidget);
       expect(repo.analyses.single['scenario'], isNull);

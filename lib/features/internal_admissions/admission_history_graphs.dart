@@ -136,7 +136,7 @@ class _AdmissionHistoryGraphsState extends State<AdmissionHistoryGraphs> {
             if (shown.length < 2)
               const Padding(
                 padding: EdgeInsets.only(top: 12),
-                child: Text('같은 기준의 비교 자료가 더 필요해요.'),
+                child: Text('비교 자료 없음'),
               )
             else
               for (final entry in shown)
@@ -262,10 +262,7 @@ class AdmissionPublishedTrend extends StatelessWidget {
         ],
       ),
       const SizedBox(height: LabSpace.caption),
-      const Text(
-        '동일 명칭의 당시 공개값 · 전형 조건은 해마다 다를 수 있어요. — 미확인',
-        style: AppTokens.caption,
-      ),
+      const Text('학년도별 공개값 · — 미확인', style: AppTokens.caption),
     ],
   );
 }

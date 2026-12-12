@@ -349,10 +349,7 @@ class _LearningMockGraphState extends State<LearningMockGraph> {
           },
         ),
         const SizedBox(height: LabSpace.gap),
-        const Text(
-          '최근 6개월 기록 순서 · 1등급에 가까울수록 좋아요.\n— 미기록 또는 비교할 수 없는 기록',
-          style: AppTokens.caption,
-        ),
+        const Text('최근 6개월 · 9등급제 · — 기록 없음', style: AppTokens.caption),
       ],
     );
   }

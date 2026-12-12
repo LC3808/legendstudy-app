@@ -111,6 +111,21 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
     )) {
       groups.putIfAbsent(r['route_id'] as String, () => []).add(r);
     }
+    const metricOrder = {
+      'recruitment_places': 0,
+      'competition_ratio': 1,
+      'school_grade_cut_50': 2,
+      'school_grade_cut_70': 3,
+      'converted_score_cut_50': 2,
+      'converted_score_cut_70': 3,
+    };
+    for (final group in groups.values) {
+      group.sort(
+        (a, b) => (metricOrder[a['metric_key']] ?? 9).compareTo(
+          metricOrder[b['metric_key']] ?? 9,
+        ),
+      );
+    }
     final sources = {
       for (final s in history['sources'] as List? ?? []) (s as Map)['id']: s,
     };
@@ -122,7 +137,28 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
           children: [
             Text(widget.title, style: LabText.section),
             const SizedBox(height: LabSpace.gap),
-            const Text('과거 입시의 공개 결과예요. 현재 성적과 직접 비교하거나 합격 가능성을 계산하지 않아요.'),
+            Row(
+              children: [
+                Chip(
+                  label: Text(
+                    '공식 입결',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+                const Spacer(),
+                IconButton(
+                  tooltip: '입결 안내',
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () => showLabDetails(
+                    context,
+                    '입결 안내',
+                    const Text(
+                      '발표 당시의 전형·모집단위와 지표 기준입니다. 현재 성적과의 직접 비교나 합격 확률을 의미하지 않습니다. 농어촌 지원자격은 대학별 요강을 확인하세요. 충원합격 순위는 충원 인원이 아닙니다.',
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: LabSpace.section),
             if (years.isEmpty) const Text('아직 원문 연도와 모집단위가 확인된 입결 자료가 없어요.'),
             if (years.isNotEmpty) ...[
@@ -141,8 +177,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
               const SizedBox(height: LabSpace.field),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('농어촌 전형만 보기'),
-                subtitle: const Text('개인의 농어촌 지원자격을 판정하지 않아요.'),
+                title: const Text('농어촌'),
                 value: rural,
                 onChanged: (v) => setState(() {
                   rural = v;
@@ -155,7 +190,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                   key: ValueKey('$selectedYear-$rural-$selectedUnit'),
                   initialValue: selectedUnit,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: '당시 모집단위'),
+                  decoration: const InputDecoration(labelText: '모집단위'),
                   items: [
                     for (final u in units)
                       DropdownMenuItem(
@@ -170,18 +205,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                   onChanged: (v) => setState(() => unit = v),
                 ),
               const SizedBox(height: LabSpace.section),
-              const Text(
-                '전형명과 모집단위는 당시 원문 기준이며, 현재 전형과 같다는 뜻은 아니에요. 충원합격 순위는 충원 인원이 아니에요.',
-              ),
               const SizedBox(height: LabSpace.gap),
-              if (groups.isNotEmpty)
-                AdmissionHistoryGraphs(
-                  records: rows,
-                  selected: groups.values.expand((g) => g).toList(),
-                ),
               if (groups.isEmpty) const Text('이 조건의 확인된 공개 자료가 없어요.'),
               for (final group in groups.values) ...[
                 LabSurface(
+                  emphasized: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -189,29 +217,61 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                         (group.first['route'] as Map)['track'] as String,
                         style: LabText.card,
                       ),
-                      const SizedBox(height: LabSpace.gap),
-                      for (final r in group)
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: LabSpace.caption,
-                          ),
-                          child: Wrap(
-                            spacing: 12,
-                            runSpacing: 4,
-                            children: [
-                              Text(
-                                labels[r['metric_key']] ??
-                                    r['metric_key'] as String,
-                              ),
-                              Text(
-                                r['value'] == null
-                                    ? '비공개·확인 불가'
-                                    : '${r['value']} ${r['unit']}',
-                                style: AppTokens.cardTitle,
-                              ),
-                            ],
-                          ),
+                      if (group.any(
+                        (r) =>
+                            (r['comparison_contract']
+                                as Map?)?['grade_regime'] ==
+                            'rank9',
+                      ))
+                        const Padding(
+                          padding: EdgeInsets.only(top: 8),
+                          child: Text('9등급제', style: AppTokens.caption),
                         ),
+                      const SizedBox(height: LabSpace.gap),
+                      LayoutBuilder(
+                        builder: (context, bounds) => Wrap(
+                          spacing: 16,
+                          runSpacing: 16,
+                          children: [
+                            for (final r in group)
+                              SizedBox(
+                                width:
+                                    MediaQuery.textScalerOf(context).scale(14) >
+                                        21
+                                    ? bounds.maxWidth
+                                    : (bounds.maxWidth - 16) / 2,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      labels[r['metric_key']] ??
+                                          r['metric_key'] as String,
+                                      style: AppTokens.caption,
+                                    ),
+                                    Text(
+                                      r['value'] == null
+                                          ? '—'
+                                          : '${r['value']} ${r['unit']}',
+                                      style:
+                                          [
+                                            'recruitment_places',
+                                            'competition_ratio',
+                                            'school_grade_cut_50',
+                                            'school_grade_cut_70',
+                                            'converted_score_cut_50',
+                                            'converted_score_cut_70',
+                                          ].contains(r['metric_key'])
+                                          ? LabText.section.copyWith(
+                                              color: AppTokens.primaryInk,
+                                            )
+                                          : AppTokens.cardTitle,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
                       TextButton.icon(
                         icon: const Icon(Icons.source_outlined),
                         label: const Text('원문과 지표 기준'),
@@ -279,6 +339,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                 ),
                 const SizedBox(height: LabSpace.gap),
               ],
+              if (groups.isNotEmpty)
+                AdmissionHistoryGraphs(
+                  records: rows,
+                  selected: groups.values.expand((g) => g).toList(),
+                ),
             ],
           ],
         ),

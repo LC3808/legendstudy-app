@@ -860,7 +860,7 @@ class _AdmissionAnalysisState extends ConsumerState<AdmissionAnalysisPage> {
                     Text(
                       component?['value'] == null
                           ? admissionGap(widget.catalog, component)
-                          : '전형 총점은 아니에요',
+                          : '교과 부분점수',
                       style: AppTokens.secondary,
                     ),
                   ],
