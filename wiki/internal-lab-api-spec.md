@@ -137,3 +137,7 @@ Conversion.score는 complete에서만 전체 정의된 점수다. 부분 계산�
 RecordingDefinition.applies_to의 필드끼리는 AND, 같은 배열의 값끼리는 OR, 빈 배열은 그 축 제한 없음이다. curriculum·효력·실제 편제 및 모든 필수 context가 확인되어 정확히 하나의 프로필로 판정돼야 한다. 복수 일치는 정렬 우선승리가 아니라 SCHEME_CONTEXT, 미상은 확인필요다. 학기 중 규정 변경의 적용례가 불명하면 오늘 날짜로 대입하지 않는다. 검수자는 소인수/공동교육과정 같은 예외가 일반 프로필과 중복되지 않도록 범위를 구성한다.
 
 v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 export한다. coverage의 rule_output은 score/eligibility/csat_minimum 또는 이 components의 export key로만 해석하며 내부 임의 node 접근은 금지한다. 최종총점이 미정이면 outputs.score는 unknown, parts만 값이 있다. reference validator는 schema/DAG/scope 일부를 확인하며 실제 compiler의 타입·필드 가용성·출처 검수는 후속 구현 조건이다.
+
+## 특별전형 조건 결과의 해석
+
+[2028 자격 clause 상세](internal-lab-2028-design.md#농어촌특별전형-조건-분기)를 기존 조건 평가와 input manifest 계약에 적용한다. 조건별 3값(true/false/unknown), 증거 신뢰도(verified/self_reported/unknown), 평가기간/기준일·미래 유지 의무를 구별한다. 경로 OR와 공통/제외조건 AND, 세칙 미공개는 지원조건 결과에 드러나야 하며 환산점수에 섞지 않는다. 이번 보완은 HTTP operation/물리 Schema 변경이나 런타임 구현을 뜻하지 않는다. source revision 불명확·신뢰도 소실은 X05 교차검증 차단 항목이다.

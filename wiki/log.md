@@ -6443,3 +6443,11 @@ Owner결정을제품전략/수익화/장기데이터/수능오답/내신문서�
 
 [공식근거·독립안](internal-lab-2028-design.md): 교육부훈령555/2026기재요령·평가원·대교협·연세서울/미래·한양 현행시행계획 대조. 기재프로필/이수연도·P/미이수·분포반올림 수정,50표494컬럼/42API125Schema·Rulev2·13화면 네분석영역. 정적기존16+추가31PASS, 실제학생/DB쓰기/제품변경0. Claude실행경로없음·결과PENDING/교차검증미착수; 진접고2027·셀티/TaxonomyHOLD 유지.
 - 2028독립안 공식게시34df79ee 후 official checker PASS(11,931bytes/4,495links), 소스273e67eb. 최신사업전략d7016593 보존·Wiki만반영·제품/운영변경0.
+
+## 2026-12-12 — APP91 출시 완료 및 내신 개발 집중
+
+Owner 확인으로 [APP91 양OS1.0.9(91) RELEASED](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료), 소스9d668c2d 보존·AAB/IPA SHA 기존일치·Archive존재 확인. 잔여 E2E/실기기/업데이트/성능은 별도 운영 PARTIAL/NOT_TESTED. 신규 개발 최우선 내신 LAB·수능 콘텐츠 독립·사용자확보/통합프리미엄·HOLD 유지. 공식 main db7a2114 계승, 제품/DB/유료AI/결제/배포 변경0.
+
+기존 Codex 독립안273e67eb·정적47PASS를 보존하고 [농어촌·특별전형 clause와10개 수용 사례](internal-lab-2028-design.md#10-app91-이후-개발-집중과-자격-조건-상세-보완)를 후속 명세로 추가. Claude 결과/교차검증은 미완료. 새 DB/API operation이나 실제 자격 판정 엔진을 구현하지 않았다. Wiki 검사기는 다음 Store 후보 미지정(null+사유)을 허용하도록 보완해 출시APP91을 계속 UNRELEASED로 표시해야 했던 제약을 제거했다. 기존 역사적APP88 소스 검사와 main ancestry 검사는 유지한다.
+
+검증: Wiki 검사기18 tests PASS(미지정 후보 허용·사유 검증·기존 출시 소스 검사 유지), task Wiki 구조/링크/출시·Git 정합성 PASS, diff whitespace PASS. 기존 설계47건은 계약파일 변경이 없어 재실행하지 않았으며 위10사례는 명세 검토용으로만 기록했다. 공식 게시 후 원격 일치 검사는 별도 실행한다.

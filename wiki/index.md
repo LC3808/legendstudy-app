@@ -1,6 +1,6 @@
 # LegendStudy Wiki Index
 
-공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 APP90·다음 후보 APP91은 [출시 기록](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보)을 읽습니다. [Build88](pdf-white-screen-hotfix-20261117.md)은 역사적 소스 기준입니다. 아래 기능 문서는 날짜별 설계·구현·시험 근거이며, 과거 HOLD/OFF를 현재 상태로 사용하지 않습니다.
+공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 APP91 1.0.9(91) RELEASED는 [Owner 확인 기록](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료)을 읽습니다. 신규 개발 최우선은 [내신 LAB 상세설계](internal-lab-2028-design.md)입니다. [Build88](pdf-white-screen-hotfix-20261117.md)은 역사적 소스 기준입니다. 아래 기능 문서는 날짜별 설계·구현·시험 근거이며, 과거 HOLD/OFF를 현재 상태로 사용하지 않습니다.
 
 This directory is the canonical long-term development knowledge base for LegendStudy.
 
@@ -21,7 +21,7 @@ not an inferred promotion of a whole roadmap. Current is not historical evidence
 
 사용자 확보/무료 단계 출시/통합 프리미엄: [12/12 Owner 최신 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄) → [공통 KPI](admin-integrated-analytics-task10.md#2026-12-12-사용자-확보-kpi-정의). 기존 논술·광고 유지, 신규 구독 활성화 HOLD.
 
-무료 오답노트 출시: [12/12 운영 적용·APP91·검증범위](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보) · [정식 산출물/업데이트 설명](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보). 양OS BUILT, 업로드Owner절차.
+무료 오답노트 출시: [12/12 운영 적용·APP91·검증범위](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보) · [정식 산출물/업데이트 설명](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보). 양OS RELEASED(12/12 Owner확인), 잔여검증은별도운영.
 
 2026-12-06 모의고사 고1·고2 확대: [932조합 채점 연결·등급E18·QA 및 출시 잔여](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 앱 배포0, 전체 PARTIAL.
 
@@ -248,7 +248,7 @@ Monetization / B2B 설계는 아래 상위 Longitudinal Strategy를 먼저 읽�
 | SCHOOL HISTORY / 학교 변경 / 쿠폰 / COUPON / VOUCHER / 첨삭권 쿠폰 / B2B 학교 / campaign / redemption | [School History & Coupon/Voucher design](school-history-and-coupon-design-v1.md) → [longitudinal strategy](longitudinal-learning-admissions-data-strategy.md), [monetization roadmap](roadmap-monetization-and-in-app-learning.md), [Essay G1 credit](essay-lab-product-v1.md) |
 | ADMISSIONS DATA / ANALYTICS / 입시 데이터 / 합격 가능성 | [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md) → [Owner allocation](product-architecture.md#academic-analytics-three-layer-allocation--2026-09-24), [roadmap / research gate](roadmap-academic-analytics.md#research-boundary--2026-09-24), [Manus registry](research-registry.md), [decisions](decisions.md) |
 | DAILY SYNC / INGESTION / Daily Sync 시작하자 / 사이트에 새 글 올렸는데 앱에 안 보여 / Pilot C / quarantine | [Current ingestion handoff](ingestion.md#daily-sync-current-handoff--2026-09-24) → [Phase 1 deterministic delta package](daily-sync-phase-1-deterministic-delta-package.md) → [Research synthesis](research-2026-09-24-product-operations-synthesis.md) → [Current baseline/status](current-status.md#daily-sync-status); [historical pipeline](day-9-ingestion.md), [source provenance and reconciliation](research-registry.md#owner-provided-manus-exports--source-acquired) |
-| COMPLIANCE / RELEASE / App Store 출시 | [실제 출시88](pdf-white-screen-hotfix-20261117.md), [후보89](app-release-89-preparation-20261125.md), [Privacy/deletion](account-deletion-privacy.md), [Auth acceptance](auth-native-owner-acceptance.md), [current release gates](current-status.md), [Community safety](product-platform-boundaries.md), [research audit boundary](research-registry.md) |
+| COMPLIANCE / RELEASE / App Store 출시 | [역사적 소스88](pdf-white-screen-hotfix-20261117.md), [최신 출시91](app-release-89-preparation-20261125.md), [Privacy/deletion](account-deletion-privacy.md), [Auth acceptance](auth-native-owner-acceptance.md), [current release gates](current-status.md), [Community safety](product-platform-boundaries.md), [research audit boundary](research-registry.md) |
 | PRODUCT STRATEGY / 2026~2027 출시 일정 / Subscription / Essay 가격 | [상위 데이터 전략](longitudinal-learning-admissions-data-strategy.md) → [Product architecture](product-architecture.md), [scope](product-scope.md), [2026–2027 canonical roadmap](roadmap-monetization-and-in-app-learning.md#20262027-roadmap-and-monetization--owner-decision-2026-09-29), [Manus registry](research-registry.md) |
 | COMMUNITY / 커뮤니티 | [monetization/learning roadmap](roadmap-monetization-and-in-app-learning.md), [Community decision](decisions.md#2026-09-19--community-is-a-free-retention-feature-not-a-launch-blocker), [Profile privacy and safety gates](product-platform-boundaries.md), [private profile](database.md), [research/compliance registry](research-registry.md) |
 
