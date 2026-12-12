@@ -6451,3 +6451,5 @@ Owner 확인으로 [APP91 양OS1.0.9(91) RELEASED](app-release-89-preparation-20
 기존 Codex 독립안273e67eb·정적47PASS를 보존하고 [농어촌·특별전형 clause와10개 수용 사례](internal-lab-2028-design.md#10-app91-이후-개발-집중과-자격-조건-상세-보완)를 후속 명세로 추가. Claude 결과/교차검증은 미완료. 새 DB/API operation이나 실제 자격 판정 엔진을 구현하지 않았다. Wiki 검사기는 다음 Store 후보 미지정(null+사유)을 허용하도록 보완해 출시APP91을 계속 UNRELEASED로 표시해야 했던 제약을 제거했다. 기존 역사적APP88 소스 검사와 main ancestry 검사는 유지한다.
 
 검증: Wiki 검사기18 tests PASS(미지정 후보 허용·사유 검증·기존 출시 소스 검사 유지), task Wiki 구조/링크/출시·Git 정합성 PASS, diff whitespace PASS. 기존 설계47건은 계약파일 변경이 없어 재실행하지 않았으며 위10사례는 명세 검토용으로만 기록했다. 공식 게시 후 원격 일치 검사는 별도 실행한다.
+
+공식 게시 `6f2b4fc0`(전용 branch `1170ac4a`) push 후 공식 main checkout의 `python3 tool/check_wiki_handoff.py --official` 전체 PASS. current-status11,269bytes·내부링크4,508. 문서/검사도구만 게시했으며 제품 코드 병합·운영 변경0.
