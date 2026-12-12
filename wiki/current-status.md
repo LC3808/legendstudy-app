@@ -6,7 +6,7 @@
 
 ## 2026-12-12 오답노트
 
-[PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--세션-통합과-수학-90문항-기술-검수): `codex/wrong-note-phase2-quality`/1b7476b9. 신규수학90 검수·누적140(수학120/한국사20), 공개0. Python45PASS. READY685/765·잔여80. 무료Phase2 기존PASS보존. 전체고유문항/운영전체호환성 미검증·미적용.
+[오답 PARTIAL](task03-mixed-scoring-20261111.md#2026-12-12--claude-wn-리뷰-보완-및-운영-의존-검증): WN보완·Flutter2876/9SKIP·Python46·SQL98·실제스키마28PASS. 기술140/READY685보존. 외부E2E·고유문항 미검증, 운영미적용.
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
@@ -113,7 +113,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "오답Pilot PARTIAL/기술승인140;READY685/765·잔여80·운영미적용",
+    "오답리뷰 PARTIAL/기술140·READY685;핵심스키마PASS·외부E2E미검증·운영미적용",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"
