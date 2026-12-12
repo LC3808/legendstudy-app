@@ -437,3 +437,47 @@ App Store 업데이트 설명:
 | Android/iOS 동일 앱 업데이트 | 기존 계정·저장 성적·복원 보존, 잔여 기기 QA | NOT_TESTED |
 
 기존 scoped34PASS·운영 postflight·ACK 관측 결과는 유지한다. 출시 확인만으로 이 표를 PASS로 바꾸지 않는다. 내부테스트 업로드·운영앱 설치 변경 등 별도 권한 경계도 유지한다. 신규 개발은 [내신 LAB 우선](decisions.md#2026-12-12-app91-출시와-내신-lab-최우선)이며 운영 검증은 별도 작업으로 관리한다.
+
+## 2026-12-12 급식 커뮤니티 격리 빌드
+
+[급식 구현·검수·출시 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). APP91 source9d668c2d 기반 독립 branch `codex/meal-community-20261212`. Android debug APK/iOS simulator Runner.app BUILT, 공유 Flutter/SQL/서버 검증 TESTED. 이 검증 빌드는 저장소 pubspec 기본값1.0.6(88)을 유지한 컴파일 산출물이며 기기 설치·출시 후보가 아니다. 운영 APP91 1.0.9(91) 정식 산출물·출시 상태는 보존한다. 양OS 업로드/제출/승인/출시0, 새 출시 버전/날짜 미지정. 기능 기본OFF, 운영 Migration/Edge/Storage/cleanup·실계정/실기기 QA APPROVAL_PENDING/DEPLOYMENT_PENDING/NOT_TESTED. 마지막검증2026-12-12.
+
+Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-app/commit/e0fd604b)).
+
+### 2026-12-12 Muselry 자산 이식 후 재검증
+
+급식 작업 branch의 [독립 이식·원본과 차이](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212): SQL113/Flutter65·변경 analyze·Edge typecheck PASS. 최신 코드로 Android debug APK/iOS simulator Runner.app 및 격리 Web 재빌드 BUILT. pubspec1.0.6(88) 컴파일 검증용·기기설치/신규 Store 후보 아님. 브라우저 합성 학생1→학생2 차단→피드 숨김→차단목록→해제→동일 피드 복구 실제 확인. 앱 공개/업로드/제출/승인/출시 없음, APP91 보존. 최종검증2026-12-12. 운영/실기기 미검증과 기능기본OFF 유지.
+
+검증 소스: [`bbb5d3d4`](https://github.com/LC3808/legendstudy-app/commit/bbb5d3d4).
+
+### 2026-12-12 급식 UI·알림·운영 패키지 마무리
+
+[구현/화면/실행/잔여](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). bbb5d3d4 기준 보존 후 공통UI·문의/UGC검수·기존inbox 연동·수신설정·서버중지·v39보존 worker 패키지를 추가했다. SQL154+rollout7/Flutter120+flagOFF4/변경Analyze PASS. 기존Deno26 보존, v39결합 Storage3/typecheck PASS. 실제15PNG·브라우저 댓글→알림→상세→읽음 확인. Android debug APK/iOS simulator Runner.app 및격리Web BUILT. pubspec1.0.6(88)은 기존 컴파일값이며 기기설치/새 Store 후보 아님. 양OS IMPLEMENTED/격리TESTED/BUILT, UPLOADED/SUBMITTED/APPROVED/RELEASED 진행0. 새version/build/source 통합·출시일 미지정. APP91 1.0.9(91) RELEASED 보존. 마지막검증2026-12-12. 운영 승인/적용·Storage/Auth/admin/탈퇴·실기기/UGC운영 확인 잔여, 기능기본OFF. 전체 PARTIAL.
+
+검증 제품 source: [`a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b`](https://github.com/LC3808/legendstudy-app/commit/a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b). 공식 main에는 Wiki·이미지만 선택 게시하며 미출시 제품 merge/배포 없음.
+
+### 2026-12-12 급식 최종 UI 출시 준비 종료
+
+[UI/정책/운영패키지/차단](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). Flutter123+OFF4/변경Analyze PASS. SQL154/복구7 및 기존서버검증 근거보존, SQL/권한 변경0. 17개 실제 Flutter 합성렌더·키보드inset/사진스와이프 확인. 운영metadata preflight만 PASS_SCOPED. 실제Auth/Storage/HEIC·탈퇴·UGC운영·Owner 적용/Store 잔여. 기존1.0.6(88) 컴파일 검증값 유지·새 Store 후보/기기설치 아님, APP91 1.0.9(91) RELEASED 보존. 최종검증2026-12-12. OS푸시는 후속이며 출시 차단으로 보지 않는다.
+
+최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.
+
+최종 제품 source: [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25). 공식 main은 Wiki/검수이미지 선택 게시이며 제품 merge/운영 배포 없음.
+
+## 2026-12-12 급식 즉시 공개·APP92 통합 후보
+
+[정책/수정/통합/패키지/승인 게이트](roadmap-monetization-and-in-app-learning.md#latest-main-integration-candidate--20261212). 급식 제품23de56ca(behavior05bb428f), main fdf6046d + APP91 9d668c2d 기반 별도 통합 후보. 전체Flutter2898 PASS/9 SKIP, 급식ON·알림·탈퇴123 PASS, SQL170/복구7/실제로컬HTTP19/배포guard8 PASS. main에 제품 반영 안 됨. 운영 신규SQL/Storage/Edge 배포0.
+
+다음 버전 **1.0.10(92) 제안, 미확정**. APP91 Android/iOS1.0.9(91) RELEASED는 기존 Owner 확인 근거로 보존한다. 이번 Apple 공개 lookup(id6820826957, KR)은 1.0.8(90)/2026-12-09T04:13:04Z를 반환하여 Owner 출시 기록과 공개조회 시차가 남음; 공개 응답으로 운영 상태를 되돌리지 않는다. Play/ASC 관리 콘솔의 최신 업로드 build는 NOT_TESTED. 고유 build 확인 전92 확정/업로드 금지.
+
+범위: 무료 급식 자랑(즉시공개·댓글/좋아요·신고/차단·관리자 사후관리·in-app알림), 기존APP91 성적/오답/배지/논술/인증/삭제 보존. 미완성 내신 LAB 활성화 없음; 별도 작업 보존, 준비가 늦어도 급식 출시를 지연하지 않음. OS push/AI 이미지검사 등 후속 제외. `MEAL_COMMUNITY_ENABLED=true`는 hosted QA 완료 후 최종 서명 빌드에만 확정하고 기존 production 설정/필수ON 항목 유지. 합성 검수 엔트리/자료는 실제 app main에서 사용하지 않는다.
+
+Android/iOS 각각 IMPLEMENTED·격리TESTED. **새 정식 signed build는 미생성**(최종 main 통합/출시범위/버전 승인 전), AAB/IPA/Archive 경로·크기·SHA 없음. 이전 debug/simulator 빌드를 APP92 정식 산출물로 재명명하지 않음. UPLOADED/SUBMITTED/APPROVED/RELEASED 모두 미진행. APP91 산출물·운영 보존. 실제 Auth/Storage/카메라/HEIC/운영자 문의·신고 대응·탈퇴/cleanup/기능OFF 복구는 승인 후 hosted/기기 검증 대상.
+
+예정 업데이트 설명(양OS): “급식 자랑이 추가됐어요. 우리 학교와 전국의 급식 사진을 나누고, 댓글과 좋아요로 소통해 보세요. 신고와 차단 기능으로 편하게 이용할 수 있어요.”
+
+통합 후보 source [`5957b94a`](https://github.com/LC3808/legendstudy-app/commit/5957b94aa5f9cd10376c46077b6eae0e9d940847) push 완료, main 반영 APPROVAL_PENDING. 운영 패키지/ZIP 해시는 위 연결된 feature 문서에 고정 기록. 정식 signed build·스토어 제출은 아직 진행하지 않았다.
+
+최종 통합 head96da348b는 공식Wiki 동기화만 추가했고 검증제품5957b94a와 제품파일 동일. 제품의 main 반영은 여전히 승인 대기.
+
+2026-12-12 소비자 UI 추가 보완: 제품cb0d634a/통합후보03246144, [사진 피드/작성/댓글 실제20렌더](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212), Flutter관련126/최종UI15/Analyze PASS. 기존 운영 패키지SHA 불변. main 제품 반영·정식 서명 빌드·배포/Store는 이전 승인 대기 상태를 유지한다.

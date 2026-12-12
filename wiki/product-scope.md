@@ -168,3 +168,7 @@ features and meaningful Guest/free access remain. This update implements nothing
 ## 2026-12-12 내신 Phase 1 격리 구현
 
 [Phase1 구현·검증·미완료](internal-lab-phase0-20261212.md#phase-1-implementation--2026-12-12). Owner 승인으로 성적 관리·학교 기출·공식 환산 기반·Native UI 격리 개발에 착수했다. 운영 DB/배포/공개/유료AI/포인트/구독 활성화는 승인 범위 밖이며 이번 실행0.
+
+## 2026-12-12 Meal community parallel delivery
+
+Owner는 급식 자랑을 무료 사용자 참여 기능으로 승격해 내신 LAB 개선과 병행 구현하도록 지시했다. [현재 구현·검수·운영 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)와 [결정](decisions.md#2026-12-12--급식-자랑-무료-커뮤니티-격리-구현-승인)을 따른다. 사진 피드·작성·댓글·좋아요·소유자 관리·신고/차단/관리자까지 초기 범위이며 하단 탭/새 상품/대댓글/개인메시지는 추가하지 않는다. 운영 Migration/배포·스토어는 별도 절차, APP91과 내신 진행은 보존한다.

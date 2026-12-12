@@ -133,3 +133,8 @@ WEB Push 완료 후 read-only 재확인: Production은 위 기준 그대로이�
 DB gate PASS 뒤 source `76e24b44266f5d4156952b11ad28845a5f4bb5bc`를 Pages `624664a1-c22b-49a3-9c47-9d656dd95449`로 배포했고 canonical success를 확인했다. 관리자 root/새 일정 관리/MY account 15파일과 신규자산25개만 반영, 기존3107파일·Pages Worker·routing·bindings·전체환경설정 보존. Toss LIVE/Finance Automatic 유지. [WEB 영수증](evidence/admissions-dday-web-deployment-20261120.json).
 
 실제 Owner 세션에서 관리자 일정15건·아주12/5 수정 화면·변경불가identity를 확인했다(저장하지 않음). MY 신규영역은 정상로드했고 해당Owner의 연결일정은0건으로 빈상태를 확인했다. 대상학생 계정을 대리 로그인하거나 지원을 추가하지 않았다. 대상학생12개 카드의 개별 브라우저 표시와 일반학생 브라우저 관리자차단은 NOT TESTED이며, 실제DB 생성12개·본인/타인RLS·일반회원관리자RPC차단 검증과 구분한다. 기존학생삭제/복원/날짜변경은 운영에서시험하지 않았으며 격리46검사+배포함수동일성으로 검증했다. Flutter59검사 통과 코드 준비, 실기기·스토어제출은 이번범위 밖이다.
+
+
+## 2026-12-12 입시 확대 연결
+
+공식2대학6일정확보 및기존adminRPC importer/별도기본OFF관심연결후보를구현했다. 새table/publicRPC0,숨김상태는정정/목표재추가후보존. 관심과실제지원DTO구분,실제운영미적용. 달력20testsPASS/실계정검증미완. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).

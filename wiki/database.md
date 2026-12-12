@@ -707,3 +707,19 @@ validation limits and post-review Owner verification/rollback are canonical in
 ## 2026-12-12 내신 Phase 0 읽기 관측
 
 [내신 LAB Phase 0](internal-lab-phase0-20261212.md)에서 실제 운영 metadata SELECT 확인: subjects v1 23개, curriculum_version 모두 NULL. 본 문서의 초기 not-applied 문구는 당시 이력이다. universities/목표·지원·mock_exam_result_snapshots/Credit 원장 존재 확인, 내신 전용 성적·교육과정 전체 Catalog·입결/환산·포인트/구독 모델은 미확인/신규 설계다. 전체 migration·RLS/API E2E 인증 아님. DB 변경0.
+
+## 2026-12-12 Meal community candidate
+
+[급식 후보·API·65검증·Owner 실행/원복](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). 운영 읽기에서 기존 profiles NEIS pair/display_name, admin_users, private school cache, notifications 확인; 새 community 관계 없음. 후보는 public meal_posts/meal_post_images/meal_comments/meal_post_likes/meal_comment_likes/meal_reports/user_blocks 및 private 정책/cleanup/검토, 전부 RLS·RPC 경계다. auth.users CASCADE와 기존 account_private.allowed/lock을 재사용한다. 운영 APPLIED 아님; 기존 migrations 존재로 배포를 추론하지 않는다. 별도 private meal-photos bucket 및 서버 디코딩/권한확인 후 전송; avatar bucket은 유지한다.
+
+## 2026-12-12 Meal blocking reuse
+
+[원본 계약·113 SQL 결과](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 미적용 candidate의 양방향 helper·역방향 index·block/쓰기 transaction lock·본인신고 금지·명시적 관리자 검토읽기 추가. 일반사회적 쓰기/비관리자 flag 우회 불가. 원본 Muselry DB/RLS 운영검증은 재사용 주장하지 않음; LegendStudy local fixture 실행. 공개 guest 정책 및 production 미적용 유지.
+
+### 2026-12-12 급식 알림·운영 제어 후보
+
+[검증/적용/복구](roadmap-monetization-and-in-app-learning.md#owner-운영-적용중지복구). 기존 미적용 meal candidate에 server enabled=false와 notifications_enabled=false 추가. canonical user_notifications allowlist3종·meal_post 확장, private notification_settings/events(RLS/직접grant없음·auth/UGC FK cascade), authenticated owner-only settingsRPC, 좁은 inbox 소비자2개에 노출 필터 추가. 기존 함수/제약 hash 불일치 시 설치중지. 생존 UGC/알림설정/동의·차단·감사 기록이 있으면 제거금지, disable은 보존형. SQL154 + rollout7 PASS(localhost synthetic), 운영 적용0. account/admin/profile/school 구조·학생학업이력·APP91 DB 변경0.
+
+### 2026-12-12 급식 즉시 공개·비로그인 권한 수정
+
+[Owner 최신 정책/보존 검토/실행 패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 완료 사진 결합 후 동일 트랜잭션 내 published; 정상 수정 공개 유지, hidden 작성자 수정 유지·admin restore만 복원. visible NULL은 false, 공개 상태라도 사진 미완료면 공개 조회/이미지 거부. 내부 pending은 업로드/작성 상태로 유지하며 사전승인 폐기. SQL170/로컬HTTP19/guard8/복구7 PASS. read-only 운영 재확인: meal_posts/user_blocks/settings/bucket 미설치, account/admin 및 notification consumer/constraint 기대hash 일치. 운영 적용0, hosted Auth/Storage NOT_TESTED.

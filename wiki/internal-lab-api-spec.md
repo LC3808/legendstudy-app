@@ -170,3 +170,8 @@ v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 
 운영 후보의 `internal_lab_capabilities()`는 인자없음·개인정보없는 JSON, revision20261212.1과 grades/targets/school_exams/personal_insights/admissions_analysis/peer_comparison/ai_generation이다. 기본false, peer/AI상수false. production 환산 Gateway는 호출자JWT로 매요청 확인하며 `admissions_analysis is true`만 통과한다. 미설치/실패/누락/문자열true/숫자1은 HTTP503 FEATURE_DISABLED, preflight는Auth호출없음. 기존 RLS/회원탈퇴검증은 별도로 유지한다.
 
 5과목 격리 검수는 기존 `/school-generation/*`을 유지하면서 `/school-generation/v2/*`를 사용한다. 동일 owner/job/content/PDF계약, `scope=authored_subject`, 난도standard·1~2문항, production_ready=false와 model_semantic=not_run을 반환한다. 이는 실제 유료/운영 route가 아니다. [실제 코드·검증·미완료](internal-lab-phase0-20261212.md#official-public-data--2026-12-12).
+
+
+## 2026-12-12 입시 확대 연결
+
+schema3 public_history는metric_rows[9] comparison_contracts, [10] nullablePDFpage를전송한다. 가천nullcampus는history자동연결금지. catalog.scope_level/campus_display_label/next_semester_supported를APPWEB공유,단국rank9미지원future는명시차단한다. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).

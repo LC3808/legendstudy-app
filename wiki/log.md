@@ -6514,3 +6514,26 @@ Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반
 ## 2026-12-12 — 내신 LAB 공식 공개 자료·운영 준비
 
 제품 `d1887f22`: 종합PDF/기관 조사→2028모집1070·3개년입결9435지표→공개입결 화면,5과목한글분리PDF와Worker수정,기본OFF실행SQL62checks. Flutter3091/11SKIP·AnalyzePASS. 실제Auth/Storage/유료AI/전체환산/운영배포미완. [실제 범위·출처·차단점](internal-lab-phase0-20261212.md#official-public-data--2026-12-12). 급식 별도진행·APP91/HOLD보존.
+
+## 2026-12-12 — 급식 즉시 공개·P0/P2 수정
+
+Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정 즉시공개·hidden 작성자수정 유지·관리자 사후 검색/학교필터/복구 구현. guest NULL fail-closed와 실제HTTP19, 배포guard8, SQL170/복구7, focusedFlutter53/최종UI12 PASS. [정책·리뷰 조치·패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 운영/스토어 변경0; main 후보 통합과 최종 승인 단계 분리.
+
+- 후속 통합 검증: 최신 main fdf6046d에 APP91 소스+급식23de56ca를 선별 적용한 별도 후보, 전체Flutter2898/9SKIP·ON123 PASS. package manifest31 SHA591a080c…afa291, 생산DB metadata만 재확인·신규배포0. APP92 1.0.10(92)는 관리콘솔 최신build 확인 전 제안; signed build/main 반영/운영실계정 QA/Store 승인 단계 잔여.
+
+- 최종 후보5957b94a push 및 [draft PR#12](https://github.com/LC3808/legendstudy-app/pull/12) 생성. 제품23de56ca·ZIP70,856bytes/SHA9e204d09…00f575. 실제병합/배포0, 최종승인 대기.
+
+- 공식Wiki42e4ca4b 게시 후 후보 문서충돌3개를 canonical main으로 정리, 후보head96da348b push; 제품 파일은 검증5957b94a와 동일. main 제품 merge0.
+
+## 2026-12-12 — 급식 소비자 UI/UX 보완
+
+사진 중심 피드·간결한 탭/정렬·아바타·확대·작성/댓글·빈 화면·스크롤 복귀 보완. 제품cb0d634a/후보03246144 push, [실제 Flutter20화면·검증](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212): 관련126/최종15/Analyze PASS. 합성 사진/학교 명시, backend·운영·APP91·내신 변경0.
+
+- 2026-12-12 — 급식 누락 프로필 Bottom Sheet 완료: integration d94b0dc2/feature eb0c4dd5, Flutter29·SQL175·Analyze PASS, 실제 모달4장·패키지 SHA 갱신. 공통 금칙어 필터 부재 GAP 명시. 운영/main 제품 미적용. [근거](roadmap-monetization-and-in-app-learning.md#inline-account-profile--20261212).
+
+- 2026-12-12 — 급식 학교 미설정 UX 완료: integration52cab1b9/featureca037153, 선택형 계정1회 안내·학교 탭·홈 즉시갱신. Flutter80/OFF41·SQL181·Analyze PASS, 실제화면11장·패키지 갱신. 운영/제품main 미적용. [근거](roadmap-monetization-and-in-app-learning.md#optional-school-welcome--20261212).
+
+
+## 2026-12-12 내신 공식 데이터·환산·일정 확대
+
+제품 `e782a722`: 모집10대학4204값·입결13551·신규가천2/단국1scope,비교그래프·공식일정6건·관심OFF연결. Flutter88/입시Python149/SQL62/달력20/AnalyzePASS. 승인AI첫1회401중단·품질미검증. 운영0. [근거·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).
