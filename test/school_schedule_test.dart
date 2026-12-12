@@ -63,6 +63,7 @@ class Profiles extends profile.Profiles {
 }
 
 class Schedules implements SchoolRepository, SchoolScheduleRepository {
+  List<dynamic>? overrideRows;
   final calls = <(String, String, String)>[];
   bool fail = false;
   @override
@@ -73,7 +74,7 @@ class Schedules implements SchoolRepository, SchoolScheduleRepository {
   ) async {
     calls.add((office, school, month));
     if (fail) throw Exception('offline');
-    return live
+    return (overrideRows ?? live)
         .where((r) => (r['AA_YMD'] as String).startsWith(month))
         .map((r) => SchoolScheduleEvent(Map<String, dynamic>.from(r as Map)))
         .toList();
@@ -89,10 +90,12 @@ class Schedules implements SchoolRepository, SchoolScheduleRepository {
 
 class MemoryCalendarStore extends CalendarPreferenceStore {
   final values = <String, String>{};
+  bool failWrite = false;
   @override
   Future<String?> read(String owner) async => values[owner];
   @override
   Future<void> write(String owner, String value) async {
+    if (failWrite) throw StateError('offline');
     values[owner] = value;
   }
 }
@@ -105,6 +108,7 @@ Future<void> mount(
   double width = 390,
   Set<int> years = const {},
   DateTime? clock,
+  MemoryCalendarStore? store,
 }) async {
   t.view.physicalSize = Size(width, 844);
   t.view.devicePixelRatio = 1;
@@ -112,7 +116,7 @@ Future<void> mount(
     ProviderScope(
       overrides: [
         calendarPreferenceStoreProvider.overrideWithValue(
-          MemoryCalendarStore(),
+          store ?? MemoryCalendarStore(),
         ),
         calendarExplicitYearsProvider.overrideWith((ref) async => years),
         authStateProvider.overrideWith(
@@ -383,7 +387,7 @@ void main() {
     );
   }
   testWidgets(
-    'school event seeds existing form and adds without replacing primary',
+    'school event detail pins without replacing or duplicating primary',
     (t) async {
       final days = FakeDayEventRepository(() => review.user);
       await days.addEvent(DateTime.utc(2027, 11, 18), '나의 목표', primary: true);
@@ -402,21 +406,14 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('2026.12.14.(월)'), findsOneWidget);
       await review.capture(t, 'schedule-event-detail');
-      await t.tap(find.text('나의 D-Day로 설정'));
+      await t.tap(find.widgetWithText(FilledButton, '고정'));
       await t.pumpAndSettle();
-      expect(find.widgetWithText(TextFormField, '기말고사(1,2)'), findsOneWidget);
-      expect(find.text('날짜: 2026.12.14.(월)'), findsOneWidget);
-      await review.capture(t, 'schedule-dday-prefill');
-      expect((await days.fetchEvents()).length, 1);
-      await t.tap(find.text('적용'));
-      await t.pumpAndSettle();
+      expect(find.byType(TextFormField), findsNothing);
       final saved = await days.fetchEvents();
-      expect(saved.length, 2);
-      expect(saved.singleWhere((e) => e.isPrimary).label, '나의 목표');
-      expect(
-        saved.singleWhere((e) => e.label == '기말고사(1,2)').date,
-        DateTime.utc(2026, 12, 14),
-      );
+      expect(saved.length, 1);
+      expect(saved.single.isPrimary, isTrue);
+      expect(saved.single.label, '나의 목표');
+      expect(find.text('고정됨'), findsOneWidget);
       await t.ensureVisible(find.text('나의 주요 일정'));
       await review.capture(t, 'calendar-school-pinned');
       await t.pumpWidget(const SizedBox());
@@ -458,7 +455,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('고정'));
     await t.pumpAndSettle();
-    expect((await days.fetchEvents()).length, 1);
+    expect(await days.fetchEvents(), isEmpty);
     expect(find.text('고정됨'), findsOneWidget);
     await review.capture(t, 'calendar-360-one-tap-pinned');
     await t.ensureVisible(find.byTooltip('일정 표시'));
@@ -499,8 +496,8 @@ void main() {
     expect(find.text('6월 모의평가'), findsNWidgets(2));
     await t.ensureVisible(find.text('나의 주요 일정'));
     await review.capture(t, 'calendar-exams-pinned');
-    await t.ensureVisible(find.byTooltip('일정 표시').first);
-    await t.tap(find.byTooltip('일정 표시').first);
+    await t.ensureVisible(find.byTooltip('일정 표시').last);
+    await t.tap(find.byTooltip('일정 표시').last);
     await t.pumpAndSettle();
     await t.tap(find.text('숨김'));
     await t.pumpAndSettle();
@@ -564,4 +561,98 @@ void main() {
       },
     );
   }
+  testWidgets('long school title pins once without editor or personal copy', (
+    t,
+  ) async {
+    final schools = Schedules()
+      ..overrideRows = [
+        {
+          ...Map<String, dynamic>.from(live.first as Map),
+          'AA_YMD': '20261214',
+          'EVENT_NM': '긴 학교 행사 이름도 편집하지 않고 한 번에 고정해요',
+        },
+      ];
+    final days = FakeDayEventRepository(() => review.user);
+    await days.addEvent(DateTime.utc(2027, 11, 18), '나의 목표', primary: true);
+    await mount(t, schools, Profiles(), days, width: 360);
+    await t.tap(find.byKey(const Key('day-school-expand')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('calendar-day-2026-12-14')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('고정'));
+    await t.tap(find.text('고정'));
+    await t.pumpAndSettle();
+    expect(find.byType(TextFormField), findsNothing);
+    expect((await days.fetchEvents()).length, 1);
+    expect((await days.fetchEvents()).single.isPrimary, isTrue);
+    final c = ProviderScope.containerOf(t.element(find.byType(DayTargetCard)));
+    expect(c.read(calendarPreferencesProvider).value!.schoolPins.length, 1);
+    await t.ensureVisible(find.text('나의 주요 일정'));
+    await review.capture(t, 'calendar-final-long-pin');
+    await t.ensureVisible(find.byTooltip('일정 표시').first);
+    await t.tap(find.byTooltip('일정 표시').first);
+    await t.pumpAndSettle();
+    await t.tap(find.text('고정 해제'));
+    await t.pumpAndSettle();
+    expect((await days.fetchEvents()).length, 1);
+    expect(c.read(calendarPreferencesProvider).value!.schoolPins, isEmpty);
+    expect(
+      find.byKey(const ValueKey('calendar-dot-2026-12-14')),
+      findsOneWidget,
+    );
+  });
+  testWidgets(
+    'major agenda is chronological and shows only four until expanded',
+    (t) async {
+      final days = FakeDayEventRepository(() => review.user);
+      for (final date in [19, 18, 17, 16, 15, 14]) {
+        await days.addEvent(DateTime.utc(2026, 12, date), '일정 $date');
+      }
+      await mount(t, Schedules(), Profiles(), days, width: 360);
+      await t.tap(find.byKey(const Key('day-school-expand')));
+      await t.pumpAndSettle();
+      expect(find.text('일정 14'), findsOneWidget);
+      expect(find.text('일정 18'), findsNothing);
+      expect(
+        t.getTopLeft(find.text('일정 14')).dy,
+        lessThan(t.getTopLeft(find.text('일정 15')).dy),
+      );
+      await t.ensureVisible(find.text('일정 2개 더보기'));
+      await review.capture(t, 'calendar-final-many-collapsed');
+      await t.tap(find.text('일정 2개 더보기'));
+      await t.pumpAndSettle();
+      expect(find.text('일정 19'), findsOneWidget);
+      await t.ensureVisible(find.text('접기'));
+      await t.tap(find.text('접기'));
+      await t.pumpAndSettle();
+      expect(find.text('일정 19'), findsNothing);
+    },
+  );
+  testWidgets(
+    'pin failure preserves calendar and retries without a personal copy',
+    (t) async {
+      final store = MemoryCalendarStore();
+      final days = FakeDayEventRepository(() => review.user);
+      await mount(t, Schedules(), Profiles(), days, store: store);
+      await t.tap(find.byKey(const Key('day-school-expand')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('calendar-day-2026-12-14')));
+      await t.pumpAndSettle();
+      store.failWrite = true;
+      await t.tap(find.text('고정'));
+      await t.pumpAndSettle();
+      expect(find.text('저장하지 못했어요. 다시 시도해 주세요.'), findsOneWidget);
+      expect(find.text('고정됨'), findsNothing);
+      expect(await days.fetchEvents(), isEmpty);
+      store.failWrite = false;
+      await t.tap(find.text('고정'));
+      await t.pumpAndSettle();
+      expect(find.text('고정됨'), findsOneWidget);
+      expect(await days.fetchEvents(), isEmpty);
+      final c = ProviderScope.containerOf(
+        t.element(find.byType(DayTargetCard)),
+      );
+      expect(c.read(calendarPreferencesProvider).value!.schoolPins.length, 1);
+    },
+  );
 }

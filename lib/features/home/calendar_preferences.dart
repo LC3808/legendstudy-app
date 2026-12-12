@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/supabase/supabase_providers.dart';
 
-/// Presentation metadata only. Dates remain in the existing day_targets collection.
+/// Existing per-account display preferences. School pins never create day_targets.
 /// Guest choices are session-only; account choices are isolated on this device.
 class CalendarPreferences {
   const CalendarPreferences({

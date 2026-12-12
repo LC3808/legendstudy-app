@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class SchoolScheduleEvent {
   SchoolScheduleEvent(Map<String, dynamic> source)
     : raw = Map.unmodifiable(source) {
@@ -19,6 +21,8 @@ class SchoolScheduleEvent {
   }
   final Map<String, dynamic> raw;
   late final DateTime date;
+  String get calendarKey =>
+      'school:${jsonEncode([raw['ATPT_OFCDC_SC_CODE'], raw['SD_SCHUL_CODE'], raw['AA_YMD'], raw['EVENT_NM']])}';
   String get name => raw['EVENT_NM'] as String;
   String get content => (raw['EVENT_CNTNT'] as String? ?? '').trim();
   String get closure => (raw['SBTR_DD_SC_NM'] as String? ?? '').trim();
