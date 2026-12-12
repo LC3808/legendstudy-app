@@ -1,5 +1,7 @@
 # 내신 LAB Phase 0 — 기존 자산 조사 및 서비스 설계
 
+> **현재 순서 조정 — 2026-12-12:** Owner는 [Phase1A–C 상세 아키텍처·데이터 계약](internal-lab-system-spec.md)을 우선 검토한다. 기존 Phase0 완료와 아래 구현 후보는 보존한다. 추가 Backend/제품 구현, 진접고 성적 전수OCR·엑셀 재작업, 실제 학생자료 반입은 HOLD. 운영 DB·공개·유료 AI·결제 적용 금지.
+
 검증일: **2026-12-12 KST**. 범위: A–O 조사·설계, 공식 Wiki 기록. 제품 구현·운영 Migration·콘텐츠 공개·AI 유료 실행·결제 활성화·배포 **0**. Phase 0 문서 설계와 코드/운영 메타데이터 조사는 DONE, 실제 서비스는 미구현이다. 다음 구현 범위는 Owner 검토 후 확정한다. 셀티 조사만 HOLD이며 프로젝트 전체 HOLD가 아니다.
 
 ## 기준과 보존 경계
@@ -420,3 +422,10 @@ APP90 AAB/IPA SHA256는 기존37a42be7…/85041469…와 동일, 기존890a clea
 iOS **BUILT (Simulator DEBUG)**, 최종 소스 `Runner.app` compile PASS. 실기기 설치/서명IPA/Store UPLOADED·SUBMITTED·APPROVED·RELEASED는 이번에 수행하지 않았다. 기존 flutter_tts SwiftPM 미지원 향후경고는 유지한다. Android/iOS 모두 앱 실제기기 TESTED나 RELEASED로 올리지 않는다.
 
 공식 게시: main `947e9f39`에 Wiki7파일만 선택 push 후 공식 main checkout에서 `python3 tool/check_wiki_handoff.py --official` 전체 PASS(11,994 bytes/4,397 links). 제품 e4e9c417은 main 미병합, 개발 브랜치135e5499 push 확인. 이 게시 증거 추가도 문서만 변경한다.
+
+
+## Phase 1A–1C detailed specification — 2026-12-12
+
+Owner의 개발 순서 조정을 반영했다. [전체 아키텍처와 A–N 연결](internal-lab-system-spec.md), [50테이블·476컬럼 Dictionary/ERD/물리초안](internal-lab-data-dictionary.md), [42개 API/RPC·116 Schema](internal-lab-api-spec.md), [13화면·A–F 동선](internal-lab-ui-spec.md)을 공식 Wiki 내부 상세 문서로 작성했다. 별도 status/인수인계 문서는 만들지 않았다. 진접고2027 대입 cohort 후보의4학기(2024고1-2,2025고2-1/2,2026고3-1)·고1-1미확보·원본보존만·기존OCR운영사용금지를 명시했다.
+
+설계 검증은 SQL 문법/참조, 모든 신규표RLS default deny, OpenAPI/합성 Schema, 내부링크에 한정한다. 실제 DB/RPC 실행·업무원자성·부하·삭제·제품UI 검증완료가 아니다. 기존 구현 source e4e9c417 및 APK/APP90/오답노트·Taxonomy/셀티·AWS HOLD는 보존했고 이번 제품파일 변경0이다. 명세 검토 후 Owner가 후속 실제 Backend·제품 구현 범위를 결정한다.

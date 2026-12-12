@@ -6419,3 +6419,12 @@ Claude2차879ef5f8 선택통합, 내신Phase0보존. 신규한국사20검수→�
 - Owner의 완료된Phase0 `42ef2ae5` 기준을 유지하고 [표·셀 인식 후속](internal-lab-phase0-20261212.md#phase-1-transcript-tables--2026-12-12)을 실제 구현. source e4e9c417, 별도 내신 worktree/branch 유지.
 - Native 좌표·PDF·복합셀/빈칸/미이수/다중페이지·원본 대조·가중평균 검산·확인 후 기존 입력, dataset별 다학기 연구 staging. 합성 actual Vision43/31tokens·3과목8필드·평균1.90 확인.
 - 전체Flutter2909PASS/9SKIP·집중48PASS·전체Analyze clean. 실기기/다양한 실제양식·영속연구Import/Hosted lifecycle은 미검증/잔여. 운영DB/배포/유료AI0, APP90 hash·890a clean, 오답/셀티/AWS HOLD 보존.
+
+
+## 2026-12-12 — 내신 Phase1A–C 상세 아키텍처·데이터 계약
+
+- Owner 순서 변경을 [상세 명세](internal-lab-system-spec.md)에 반영. Phase0 조사 반복0·추가 제품구현0, 진접고4학기/고1-1미확보·원본보존/OCR·Import HOLD 명시.
+- 5시스템/7Domain, 50테이블476컬럼·ERD/DDL·권한/생명주기, 42API/RPC116Schema, Rule AST, Worker·포인트/권한, 13화면A–F, 구현의존/검증/Owner정책 작성.
+- LegendStudy 운영metadata SELECT만: 기존키/RLS/컬럼·계정gate 확인, 학생행조회0·DB쓰기0. 정적SQL/OpenAPI/FK/소량합성계약 검사; runtime/전체UI완성으로표시하지않음. 기존e4e9c417/APP90·오답·Taxonomy/셀티 보존.
+
+- 최종 정적 검사: SQL314문장·105FK·50표RLS, OpenAPI42/116, 합성Schema11·Rule5 PASS. 런타임/DB 적용0. 재현 스크립트와검증결과는기존Wiki/design아래에보존.

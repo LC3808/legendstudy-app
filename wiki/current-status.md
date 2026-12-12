@@ -4,7 +4,7 @@
 
 [12/8 최종네온](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증): 디자인승인·2842PASS/9SKIP. APP88재설치·세션미복원,admin서버기록존재/ACK저장. [잔여](app-release-89-preparation-20261125.md#2026-12-08-최종-출시-잔여-검증--운영-데이터와-기기-복원-구분).
 
-[내신 Phase1 PARTIAL](internal-lab-phase0-20261212.md#phase-1-transcript-tables--2026-12-12): 표OCR·교차검산·연구Import. 운영0·기기검증잔여·셀티HOLD.
+[내신 상세설계 검토대기](internal-lab-system-spec.md): 1A/B/C 명세. 추가구현·자료반입·진접고OCR HOLD, 운영0.
 
 ## 2026-12-12 오답노트
 

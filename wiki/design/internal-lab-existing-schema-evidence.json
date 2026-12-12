@@ -1,0 +1,1180 @@
+{
+  "observed_on": "2026-12-12",
+  "project": "LegendStudy",
+  "project_id": "stlhijzpjfgwwdgunlsd",
+  "scope": "information_schema/pg_catalog SELECT only; no student row reads",
+  "columns": [
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "subject_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "requested_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "clock_timestamp()"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "scheduled_deletion_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "state",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'DELETION_PENDING'::text"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "cancelled_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "completed_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "expires_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "phase",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'PERSONAL'::text"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "lease_token",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "lease_until",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "retry_count",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "next_attempt_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "clock_timestamp()"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "error_code",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "notification_pending",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "provider_verified",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "account_deletion_requests",
+      "column_name": "benefit_capture_state",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'NOT_AVAILABLE'::text"
+    },
+    {
+      "table_name": "credit_accounts",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "credit_accounts",
+      "column_name": "user_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_accounts",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "account_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "grant_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "decision_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "transaction_type",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "balance_delta",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "reserved_delta",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "idempotency_key",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "reversal_of",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "reason_code",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "actor_reference",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "credit_transactions",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "answer_key_version_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "question_number",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "answer_type",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'multiple_choice'::text"
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "correct_answer",
+      "udt_name": "int2",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "points",
+      "udt_name": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "accepted_answers",
+      "udt_name": "_int2",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "all_credit",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "question_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "unit",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "domain",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_questions",
+      "column_name": "item_type",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "content_item_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "source_subject_key",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "subject_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "raw_subject_label",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "taxonomy_version",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "mapping_status",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'unmapped'::text"
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "mapping_confidence",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "mapping_note",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "mapping_rule_version",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "verified_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "display_order",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "is_active",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "exam_subjects",
+      "column_name": "updated_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "exams",
+      "column_name": "content_item_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "content_type",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "year",
+      "udt_name": "int2",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "academic_year",
+      "udt_name": "int2",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "exam_month",
+      "udt_name": "int2",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "exam_date",
+      "udt_name": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "sort_date",
+      "udt_name": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "grade_level",
+      "udt_name": "int2",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "raw_grade_label",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "exam_type",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "raw_exam_type",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "exam_round",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "curriculum_version",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "normalization_note",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "exams",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "exams",
+      "column_name": "updated_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "payment_events",
+      "column_name": "id",
+      "udt_name": "int8",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_events",
+      "column_name": "order_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_events",
+      "column_name": "operation_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_events",
+      "column_name": "event",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_events",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "clock_timestamp()"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "subject_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "request_key",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "provider",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'TOSS'::text"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "mode",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "sku",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "amount",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "quantity",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "currency",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'KRW'::text"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "policy_version",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'commerce-2026-10-03'::text"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "deduction_unit",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "4900"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "validity_months",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "3"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "state",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'ORDER_CREATED'::text"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "grant_state",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'NONE'::text"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "provider_purchase_id",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "grant_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "clock_timestamp()"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "expires_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "(clock_timestamp() + '00:30:00'::interval)"
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "paid_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "payment_orders",
+      "column_name": "credit_expires_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "content_item_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "exam_subject_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "source_post_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "source_resource_key",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "resource_type",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'other'::text"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "title",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "source_label",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "source_url",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "link_kind",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'unknown'::text"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "file_url",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "mime_type",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "file_extension",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "file_size",
+      "udt_name": "int8",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "link_status",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "'unchecked'::text"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "last_checked_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "resources",
+      "column_name": "display_order",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "is_active",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "resources",
+      "column_name": "updated_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "application_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "user_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "request_key",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "kind",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "occurred_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "recorded_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "clock_timestamp()"
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "supersedes_event_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "student_application_events",
+      "column_name": "payload",
+      "udt_name": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "user_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "admission_year",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "university_id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "university_name_snapshot",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "intended_division",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "admission_type",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "admission_name",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "revision",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "1"
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "student_applications",
+      "column_name": "updated_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "code",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "name",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "category",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "taxonomy_version",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "curriculum_version",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "parent_id",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "is_active",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "sort_order",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "subjects",
+      "column_name": "updated_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "universities",
+      "column_name": "id",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "universities",
+      "column_name": "slug",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "universities",
+      "column_name": "name",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "universities",
+      "column_name": "is_active",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "universities",
+      "column_name": "created_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "universities",
+      "column_name": "updated_at",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    }
+  ],
+  "keys": [
+    {
+      "relname": "account_deletion_requests",
+      "relrowsecurity": true,
+      "keys": [
+        "PRIMARY KEY (id)",
+        "FOREIGN KEY (subject_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+      ]
+    },
+    {
+      "relname": "exam_questions",
+      "relrowsecurity": true,
+      "keys": [
+        "FOREIGN KEY (answer_key_version_id) REFERENCES answer_key_versions(id) ON DELETE RESTRICT",
+        "PRIMARY KEY (answer_key_version_id, question_number)"
+      ]
+    },
+    {
+      "relname": "exam_subjects",
+      "relrowsecurity": true,
+      "keys": [
+        "FOREIGN KEY (content_item_id) REFERENCES exams(content_item_id) ON DELETE RESTRICT",
+        "UNIQUE (id, content_item_id)",
+        "PRIMARY KEY (id)",
+        "UNIQUE (content_item_id, source_subject_key)",
+        "FOREIGN KEY (subject_id, taxonomy_version) REFERENCES subjects(id, taxonomy_version) MATCH FULL ON DELETE RESTRICT"
+      ]
+    },
+    {
+      "relname": "payment_events",
+      "relrowsecurity": true,
+      "keys": [
+        "FOREIGN KEY (operation_id) REFERENCES payment_operations(id) ON DELETE RESTRICT",
+        "FOREIGN KEY (order_id) REFERENCES payment_orders(id) ON DELETE RESTRICT",
+        "PRIMARY KEY (id)"
+      ]
+    },
+    {
+      "relname": "payment_orders",
+      "relrowsecurity": true,
+      "keys": [
+        "FOREIGN KEY (grant_id) REFERENCES credit_grants(id) ON DELETE RESTRICT",
+        "UNIQUE (grant_id)",
+        "PRIMARY KEY (id)",
+        "UNIQUE (provider, mode, provider_purchase_id)",
+        "FOREIGN KEY (subject_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "UNIQUE (subject_id, request_key)"
+      ]
+    },
+    {
+      "relname": "student_applications",
+      "relrowsecurity": true,
+      "keys": [
+        "UNIQUE (id, user_id)",
+        "PRIMARY KEY (id)",
+        "FOREIGN KEY (university_id) REFERENCES universities(id) ON DELETE RESTRICT",
+        "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "relname": "subjects",
+      "relrowsecurity": true,
+      "keys": [
+        "UNIQUE (id, taxonomy_version)",
+        "FOREIGN KEY (parent_id, taxonomy_version) REFERENCES subjects(id, taxonomy_version) ON DELETE RESTRICT",
+        "PRIMARY KEY (id)",
+        "UNIQUE (taxonomy_version, code)"
+      ]
+    },
+    {
+      "relname": "universities",
+      "relrowsecurity": true,
+      "keys": [
+        "PRIMARY KEY (id)",
+        "UNIQUE (slug)"
+      ]
+    }
+  ],
+  "proposed_schemas_observed": [],
+  "proposed_schema_absence_query": "pg_namespace names in ('lab_private','research','school_exam_private')"
+}

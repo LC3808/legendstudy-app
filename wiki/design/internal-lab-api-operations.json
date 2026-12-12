@@ -1,0 +1,411 @@
+[
+  {
+    "name": "catalog_list",
+    "auth": "guest",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "transcript_save",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "SCHEME_CONTEXT",
+      "UNRESOLVED_CELLS",
+      "CONTEXT_CONFLICT"
+    ],
+    "transaction": "lock transcript; owner+revision; validate all rows; append context/snapshot/courses; advance head; receipt atomically; no partial rows",
+    "pagination": false
+  },
+  {
+    "name": "transcript_list",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "transcript_delete",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [],
+    "transaction": "lock container; erase course/revisions/scenarios/derived refs; tombstone; file erase outbox; receipt",
+    "pagination": false
+  },
+  {
+    "name": "grade_analysis",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "scenario_save",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [],
+    "transaction": "owner base check; immutable scenario revision; exclude actual projections",
+    "pagination": false
+  },
+  {
+    "name": "admission_routes",
+    "auth": "guest",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "official_outcomes",
+    "auth": "guest",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "admission_convert",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "RULE_UNVERIFIED",
+      "SOURCE_WITHDRAWN",
+      "INCOMPLETE_INPUT",
+      "SCHEME_NOT_SUPPORTED"
+    ],
+    "transaction": "read immutable input+rule; deterministic calculation; append derived result+receipt; insufficient input returns score null, no invented result",
+    "pagination": false
+  },
+  {
+    "name": "admission_predict",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "MODEL_NOT_APPROVED",
+      "COHORT_NOT_SUPPORTED",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "transaction": "default OFF; verify cohort/scheme/track/validation/privacy; never infer from formula or official cutoff alone",
+    "pagination": false
+  },
+  {
+    "name": "upload_begin",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "FILE_LIMIT",
+      "UNSUPPORTED_MIME"
+    ],
+    "transaction": "private session+assets+items+receipt; 20MB each/80MB total/40pages exams, transcript20; provider signed URL after commit renewed safely",
+    "pagination": false
+  },
+  {
+    "name": "upload_finish",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "HASH_MISMATCH",
+      "FILE_INCOMPLETE"
+    ],
+    "transaction": "verify actual object bytes/mime/hash/pagecount; quarantine then enqueue extractor; no public state",
+    "pagination": false
+  },
+  {
+    "name": "upload_list",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "upload_status",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "upload_withdraw",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [],
+    "transaction": "freeze access; invalidate publication/derived; reward review; outbox object/cache cleanup",
+    "pagination": false
+  },
+  {
+    "name": "source_review",
+    "auth": "scoped_reviewer",
+    "mutation": true,
+    "errors": [
+      "SELF_REVIEW_FORBIDDEN",
+      "ROLE_SCOPE"
+    ],
+    "transaction": "scoped current grant; contributor != reviewer; evidence same source; append event + source version CAS",
+    "pagination": false
+  },
+  {
+    "name": "source_publish",
+    "auth": "publisher",
+    "mutation": true,
+    "errors": [
+      "REVIEW_INCOMPLETE",
+      "RIGHTS_REVOKED"
+    ],
+    "transaction": "all required reviews incl technical/answer; redacted derivative; append publication; outbox search/reward delta",
+    "pagination": false
+  },
+  {
+    "name": "exam_search",
+    "auth": "guest",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "exam_content",
+    "auth": "guest_or_entitled",
+    "mutation": false,
+    "errors": [
+      "CONTENT_NOT_VERIFIED",
+      "CONTENT_WITHDRAWN",
+      "ENTITLEMENT_REQUIRED"
+    ],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "exam_download",
+    "auth": "guest",
+    "mutation": false,
+    "errors": [
+      "PUBLICATION_WITHDRAWN"
+    ],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "usage_quote",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [
+      "POLICY_UNCONFIGURED",
+      "NOT_ELIGIBLE",
+      "BALANCE_LOW"
+    ],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "generation_request",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "QUOTE_EXPIRED",
+      "BUDGET_EXCEEDED",
+      "TRIAL_USED",
+      "ENTITLEMENT_EXPIRED",
+      "SOURCE_NOT_ALLOWED"
+    ],
+    "transaction": "lock trial/account/grant; recheck rights+policy+quote; reserve usage/points/budget and create job+inputs+outbox+receipt atomically",
+    "pagination": false
+  },
+  {
+    "name": "job_status",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "job_cancel",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "ALREADY_FINALIZED"
+    ],
+    "transaction": "lock state; cancel/fence; release reservation once; provider unknown reconciliation separate",
+    "pagination": false
+  },
+  {
+    "name": "practice_start",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "ENTITLEMENT_REQUIRED"
+    ],
+    "transaction": "verify accessible exact content+answer; pin both; return question only, no answer",
+    "pagination": false
+  },
+  {
+    "name": "practice_submit",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [],
+    "transaction": "owner+started; server answer validation; submit once; outbox learning event; never UPDATE mock exam results",
+    "pagination": false
+  },
+  {
+    "name": "points_balance",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "points_ledger",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "points_redeem",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "QUOTE_EXPIRED",
+      "BALANCE_LOW",
+      "POLICY_UNCONFIGURED"
+    ],
+    "transaction": "lock account+lots; signed quote; append debit allocations+grant+receipt atomic",
+    "pagination": false
+  },
+  {
+    "name": "trial_claim",
+    "auth": "owner",
+    "mutation": true,
+    "errors": [
+      "TRIAL_USED",
+      "POLICY_UNCONFIGURED"
+    ],
+    "transaction": "same generation_request transaction with funding=trial; no isolated claim without job; unique user+trial_subject",
+    "pagination": false
+  },
+  {
+    "name": "entitlements",
+    "auth": "owner",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": false
+  },
+  {
+    "name": "subscription_event",
+    "auth": "billing_worker",
+    "mutation": true,
+    "errors": [
+      "UNVERIFIED_PROVIDER_EVENT"
+    ],
+    "transaction": "trusted adapter revalidates signed receipt server-side; unique provider event; append event+grant/revoke+outbox; public client cannot call",
+    "pagination": false
+  },
+  {
+    "name": "research_stage",
+    "auth": "research_importer",
+    "mutation": true,
+    "errors": [
+      "DATASET_HOLD",
+      "CONSENT_NOT_APPROVED",
+      "IDENTITY_CONFLICT"
+    ],
+    "transaction": "default HOLD; accepted only after governance gate; source and every participant/term scoped; staged rows never student DB",
+    "pagination": false
+  },
+  {
+    "name": "research_validate",
+    "auth": "research_importer",
+    "mutation": true,
+    "errors": [],
+    "transaction": "deterministic schema/identity/coverage/source/weighted checks; no OCR reprocessing in current phase",
+    "pagination": false
+  },
+  {
+    "name": "research_promote",
+    "auth": "research_importer",
+    "mutation": true,
+    "errors": [
+      "DATASET_HOLD",
+      "UNRESOLVED_CELLS",
+      "IDENTITY_CONFLICT"
+    ],
+    "transaction": "lock dataset+participant-term in stable order; entire batch atomic; append immutable terms/courses; manifest receipt; no auth mapping",
+    "pagination": false
+  },
+  {
+    "name": "research_history",
+    "auth": "research_reader",
+    "mutation": false,
+    "errors": [],
+    "transaction": "",
+    "pagination": true
+  },
+  {
+    "name": "research_erase",
+    "auth": "research_importer",
+    "mutation": true,
+    "errors": [],
+    "transaction": "dataset rights+deletionauthority; block first; delete outcomes/transcripts/private raw; propagate training manifest invalidation",
+    "pagination": false
+  },
+  {
+    "name": "worker_claim",
+    "auth": "worker",
+    "mutation": true,
+    "errors": [],
+    "transaction": "FOR UPDATE SKIP LOCKED ready job; new fencing token/lease; pin provider adapter; no auth user role",
+    "pagination": false
+  },
+  {
+    "name": "worker_complete",
+    "auth": "worker",
+    "mutation": true,
+    "errors": [
+      "STALE_LEASE",
+      "ACCOUNT_PENDING",
+      "RIGHTS_REVOKED"
+    ],
+    "transaction": "lock job+reservation; token/state/account/rights/version; validate output; commit verified result+usage or release; unknown hold/reconcile; late completion no double charge",
+    "pagination": false
+  },
+  {
+    "name": "upload_map",
+    "auth": "scoped_reviewer",
+    "mutation": true,
+    "errors": [
+      "IDENTITY_CONFLICT",
+      "ROLE_SCOPE"
+    ],
+    "transaction": "Lock upload; require verified Catalog mapping and same-owner assets; exact occurrence key match or explicit new occurrence; append source/item links; set mapped atomically.",
+    "pagination": false
+  },
+  {
+    "name": "research_applications_list",
+    "auth": "research_reader",
+    "mutation": false,
+    "errors": [
+      "ROLE_SCOPE"
+    ],
+    "transaction": "Dataset purpose/retention/access scope and participant ownership; no auth-user linkage.",
+    "pagination": true
+  },
+  {
+    "name": "research_outcomes_list",
+    "auth": "research_reader",
+    "mutation": false,
+    "errors": [
+      "ROLE_SCOPE"
+    ],
+    "transaction": "Same subject/application event history with corrections and actual registration distinct.",
+    "pagination": true
+  }
+]
