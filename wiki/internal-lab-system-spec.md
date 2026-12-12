@@ -239,4 +239,6 @@ A 전체시스템/B Domain: 이 문서A–B. C ERD/D 물리Schema/E Dictionary: 
 
 설계 산출물 작성과 정적 정합성 확인은 DONE, Owner 검토/정책 결정은 PENDING, 실제 구현·데이터 구축·Migration은 현재 범위 밖/HOLD다. 100% 목표는 누락 없이 검토 가능한 명세를 만드는 기준이며 검증하지 않은 운영/예측/인식 정확도를 완료로 표시하지 않는다. 후속 구현은 N9 검토 후에만 시작한다.
 
-설계 소스는 전용 브랜치 `d59e199b`이다. 공식 게시 시 main `09b3fe63`의 APP90 출시 확인·APP91 준비 기록을 보존해 Wiki 변경만 선택 반영한다. 이 작업은 해당 제품 코드의 병합·배포를 수행하지 않는다.
+설계 소스는 전용 브랜치 `d59e199b`이다. 공식 게시 시 main `09b3fe63`의 APP90 출시 확인·APP91 준비 기록을 보존해 Wiki 변경만 선택 반영했다. 이 작업은 해당 제품 코드의 병합·배포를 수행하지 않는다.
+
+공식 Wiki 게시 `22b98714` push 후 공식 main checkout에서 `python3 tool/check_wiki_handoff.py --official`을 실행해 OFFICIAL_WIKI/HANDOFF_READINESS/WIKI_STRUCTURE/RELEASE_CONSISTENCY/GIT_BASELINE PASS를 확인했다. current-status 11,905bytes, 내부 링크 4,446개. 이 검사는 문서·Git 정합성 검사이며 운영 런타임 검증이 아니다. APP90 AAB/IPA의 기존 SHA256 일치도 확인했다.
