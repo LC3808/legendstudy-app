@@ -2,7 +2,7 @@
 
 이 파일은 급식 작업 브랜치의 검수 상태다. 공식 운영/출시·내신 최신 상태는 [origin/main Wiki](https://github.com/LC3808/legendstudy-app/blob/main/wiki/current-status.md)를 따른다. 기존 task snapshot의 과거 APP89 후보/오답 미배포 문구는 이 작업의 출시 판단 근거로 사용하지 않는다. 과거 근거는 Git 이력·기존 release/feature 문서에 보존한다.
 
-**급식 PARTIAL:** [최종 UI·출시준비 종료](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). Flutter123+OFF4/Analyze PASS·17렌더, SQL154/복구7 보존. 모든글/수정 수동승인 유지. 운영승인·실기기/Auth/Storage/UGC운영 검증 잔여, OS푸시는후속. APP91·내신 보존.
+**급식 PARTIAL:** [즉시 공개·사후 관리](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 사전승인 폐기, P0 guest NULL/비공개사진 차단·P2 실행형 배포guard 완료. SQL170/복구7/HTTP19/guard8 PASS, focusedFlutter53·최종UI12 PASS. main통합 후보·운영/실기기·Store 승인 대기. APP91·내신 보존.
 
 APP91 양OS1.0.9(91) RELEASED는 Owner12/12 확인(공식 main 기준). 내신 LAB 소비자UI 개선은 별도 worktree에서 진행·보존하며 급식 코드와 병합하지 않았다. 운영 DB/Edge/Store 변경0, feature flag 기본OFF. 다음: 실제기기 카메라/HEIC·권한·네트워크 QA, Owner 승인 후 운영 JWT/Storage/탈퇴·cleanup/관리자 E2E 및 적용. 원격 hosted 검수판·OS push는 미구현이며 기존 앱 안 알림센터 연동은 완료했다. 스토어 UPLOADED/SUBMITTED/APPROVED/RELEASED 아님.
 

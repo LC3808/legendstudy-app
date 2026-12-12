@@ -9,7 +9,7 @@ def sql(q,actor=A,role='authenticated',ok=True):
  if not ok and not r.returncode:raise AssertionError('unexpected success: '+q)
  return r.stdout.strip() if ok else r.stderr
 def call(action,data={},actor=A,ok=True):
- if action=='moderate' and data.get('decision')=='approve' and 'expected_updated_at' not in data and ok:
+ if action=='moderate' and data.get('decision')=='restore' and 'expected_updated_at' not in data and ok:
   data={**data,'expected_updated_at':call('detail',{'id':data['id']},actor)['updated_at']}
  s=json.dumps(data,ensure_ascii=False).replace("'","''")
  out=sql(f"select public.meal_community('{action}','{s}'::jsonb)",actor,ok=ok)
@@ -31,7 +31,7 @@ sql('update meal_private.policy set enabled=true',role='postgres')
 for u in (A,B,ADMIN):call('accept',actor=u)
 posts={}
 for u in (A,B,ADMIN):
- posts[u]=post(u);call('moderate',{'id':posts[u]['id'],'decision':'approve'},ADMIN)
+ posts[u]=post(u)
 neutral=posts[ADMIN]['id']
 comments={}
 for u in (A,B):

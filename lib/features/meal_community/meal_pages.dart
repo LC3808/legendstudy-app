@@ -355,7 +355,11 @@ class MealPostCard extends ConsumerWidget {
             subtitle: Text(
               '${post['school_name']} · ${mealTime(post['created_at'])}',
             ),
-            trailing: post['state'] == 'pending' ? const Text('검토 중') : null,
+            trailing: post['state'] == 'hidden'
+                ? const Text('숨김')
+                : post['state'] == 'pending'
+                ? const Text('작성 중')
+                : null,
             onTap: onTap,
           ),
           if ((post['images'] as List).isNotEmpty)
@@ -760,9 +764,8 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
         'images': [...existing.map((e) => e['id']), ...photos.map((p) => p.id)],
       });
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('등록했어요. 확인 후 모두에게 공개돼요.')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('등록했어요.')));
         Navigator.pop(context, true);
       }
     } catch (e) {
@@ -1408,6 +1411,7 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
   late Future<dynamic> data;
   bool busy = false;
   int offset = 0;
+  String query = '', school = '', state = 'all';
   @override
   void initState() {
     super.initState();
@@ -1416,6 +1420,9 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
 
   void reload() {
     data = ref.read(mealCommunityApiProvider).call('admin_queue', {
+      'query': query,
+      'school': school,
+      'state': state,
       'offset': offset,
     });
   }
@@ -1452,10 +1459,65 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
         return ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text('공개 전 사진 검토', style: Theme.of(context).textTheme.titleLarge),
+            Text('게시글 관리', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 16),
-            if ((d['pending'] as List).isEmpty) const Text('검토할 사진이 없어요.'),
-            for (final p in (d['pending'] as List))
+            TextField(
+              decoration: const InputDecoration(
+                labelText: '내용·닉네임 검색',
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (value) => query = value,
+              onSubmitted: (_) => setState(() {
+                offset = 0;
+                reload();
+              }),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    decoration: const InputDecoration(labelText: '학교 이름'),
+                    onChanged: (value) => school = value,
+                    onSubmitted: (_) => setState(() {
+                      offset = 0;
+                      reload();
+                    }),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                FilledButton(
+                  onPressed: () => setState(() {
+                    offset = 0;
+                    reload();
+                  }),
+                  child: const Text('검색'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final entry in const {
+                  'all': '전체',
+                  'published': '공개',
+                  'hidden': '숨김',
+                }.entries)
+                  ChoiceChip(
+                    label: Text(entry.value),
+                    selected: state == entry.key,
+                    onSelected: (_) => setState(() {
+                      state = entry.key;
+                      offset = 0;
+                      reload();
+                    }),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if ((d['posts'] as List).isEmpty) const Text('게시글이 없어요.'),
+            for (final p in (d['posts'] as List))
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -1474,10 +1536,12 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
                             ? null
                             : () => act('moderate', {
                                 'id': p['id'],
-                                'decision': 'approve',
+                                'decision': p['state'] == 'hidden'
+                                    ? 'restore'
+                                    : 'hide',
                                 'expected_updated_at': p['updated_at'],
                               }),
-                        child: const Text('공개 승인'),
+                        child: Text(p['state'] == 'hidden' ? '숨김 해제' : '숨기기'),
                       ),
                       OutlinedButton(
                         onPressed: busy
@@ -1572,7 +1636,7 @@ class _MealAdminState extends ConsumerState<MealAdminPage> {
                     }),
                     child: const Text('이전'),
                   ),
-                if ((d['pending'] as List).length == 20 ||
+                if ((d['posts'] as List).length == 20 ||
                     (d['reports'] as List).length == 20)
                   TextButton(
                     onPressed: () => setState(() {

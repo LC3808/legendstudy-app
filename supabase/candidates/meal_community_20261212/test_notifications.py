@@ -9,7 +9,7 @@ def sql(q,actor=A,role='authenticated',ok=True):
  if not ok and not r.returncode:raise AssertionError('unexpected success: '+q)
  return r.stdout.strip() if ok else r.stderr
 def call(action,data={},actor=A,ok=True):
- if action=='moderate' and data.get('decision')=='approve' and 'expected_updated_at' not in data and ok:
+ if action=='moderate' and data.get('decision')=='restore' and 'expected_updated_at' not in data and ok:
   data={**data,'expected_updated_at':call('detail',{'id':data['id']},actor)['updated_at']}
  s=json.dumps(data,ensure_ascii=False).replace("'","''")
  out=sql(f"select public.meal_community('{action}','{s}'::jsonb)",actor,ok=ok)
@@ -37,7 +37,7 @@ check('COMMUNITY_PAUSED' in call('feed',ok=False),'server gate defaults OFF')
 sql('update meal_private.policy set enabled=true',role='postgres')
 for u in (A,B,ADMIN):call('accept',actor=u)
 check(prefs(B)=={'enabled':True,'comments':True,'likes':True,'school':False},'default comment/like ON school opt-in OFF')
-p=post(A);pid=p['id'];call('moderate',{'id':pid,'decision':'approve'},ADMIN)
+p=post(A);pid=p['id']
 c0=comment(pid,B)
 check(kinds(A)==[],'notification rollout gate defaults OFF')
 sql('update meal_private.policy set notifications_enabled=true',role='postgres')
@@ -89,17 +89,23 @@ check('INVALID_SETTINGS' in sql("select public.meal_notification_settings('{\"us
 check('permission denied' in sql('select * from meal_private.notification_settings',ok=False),'private preference RLS denied')
 check('permission denied' in sql('select * from meal_private.notification_events',ok=False),'private event access denied')
 # Opt-in recipients only, current school checked at read time too.
-prefs(B,{'school':True});p2=post(A);call('moderate',{'id':p2['id'],'decision':'approve'},ADMIN)
+prefs(B,{'school':True});p2=post(A)
 check(len(kinds(B,'meal_school'))==1 and kinds(A,'meal_school')==[],'school publication notifies opt-in other user only')
-call('edit',{'id':p2['id'],'body':'수정'},A);call('moderate',{'id':p2['id'],'decision':'approve'},ADMIN)
-check(len(kinds(B,'meal_school'))==1,'same-day reapproval deduped')
+call('edit',{'id':p2['id'],'body':'수정'},A)
+check(len(kinds(B,'meal_school'))==1,'edit does not resend school notification')
+call('moderate',{'id':p2['id'],'decision':'hide'},ADMIN)
+call('edit',{'id':p2['id'],'body':'숨김 수정'},A)
+check(kinds(B,'meal_school')==[],'hidden edit cannot reveal school notification')
+call('moderate',{'id':p2['id'],'decision':'restore'},ADMIN)
+check(len(kinds(B,'meal_school'))==1,'restore does not duplicate school publication')
+check(sql(f"select dedupe_key from public.user_notifications where user_id='{B}' and target_id='{p2['id']}' and type='meal_school'",role='postgres')=='meal_school:'+p2['id'],'school dedupe independent of date')
 sql(f"update public.profiles set neis_school_code='100002' where id='{B}'",role='postgres')
 check(kinds(B,'meal_school')==[],'school change hides mismatched school notice')
 sql(f"update public.profiles set neis_school_code='100001' where id='{B}'",role='postgres')
 prefs(B,{'school':False});check(kinds(B,'meal_school')==[],'school opt-out respected')
 call('moderate',{'id':pid,'decision':'hide'},ADMIN)
 check(kinds(A,'meal_comment')==[] and kinds(B,'meal_like')==[],'hidden post suppresses child notifications')
-call('moderate',{'id':pid,'decision':'approve'},ADMIN)
+call('moderate',{'id':pid,'decision':'restore'},ADMIN)
 call('delete_comment',{'id':c1},B)
 check(kinds(A,'meal_comment')==[] and kinds(B,'meal_like')==[],'deleted comment suppresses notification and likes')
 sql(f"insert into public.account_deletion_requests values('{B}','DELETION_PENDING')",role='postgres')

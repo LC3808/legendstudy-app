@@ -53,7 +53,7 @@ create function meal_private.notify(recipient uuid,actor uuid,pid uuid,cid uuid,
 declare nid uuid;k text;
 begin
  if not meal_private.notification_allowed(recipient,actor,pid,cid,kind) then return;end if;
- k=case when kind='meal_comment' then kind||':'||cid else kind||':'||pid||':'||coalesce(cid::text,'post')||':'||(now() at time zone 'Asia/Seoul')::date end;
+ k=case when kind='meal_comment' then kind||':'||cid when kind='meal_school' then kind||':'||pid else kind||':'||pid||':'||coalesce(cid::text,'post')||':'||(now() at time zone 'Asia/Seoul')::date end;
  insert into public.user_notifications(user_id,type,title,body,target_type,target_id,dedupe_key)
  values(recipient,kind,case kind when 'meal_comment' then '새 댓글이 달렸어요' when 'meal_like' then '좋아요가 도착했어요' else '우리 학교 급식 자랑' end,
  case kind when 'meal_comment' then '내 급식 사진에 새 댓글이 달렸어요.' when 'meal_like' then '내 글이나 댓글에 좋아요가 모였어요.' else '우리 학교의 새로운 급식 사진을 만나 보세요.' end,'meal_post',pid,k)
@@ -81,7 +81,7 @@ create trigger meal_notify_comment after insert on public.meal_comments for each
 create trigger meal_notify_post_like after insert or delete on public.meal_post_likes for each row execute function meal_private.notify_activity();
 create trigger meal_notify_comment_like after insert or delete on public.meal_comment_likes for each row execute function meal_private.notify_activity();
 create function meal_private.notify_school() returns trigger language plpgsql security definer set search_path='' as $$declare u uuid;begin
- if new.state='published' and old.state<>'published' then
+ if new.state='published' and old.state='pending' then
   for u in select pr.id from public.profiles pr join meal_private.notification_settings s on s.user_id=pr.id where s.enabled and s.school and pr.neis_office_code=new.office_code and pr.neis_school_code=new.school_code loop
    perform meal_private.notify(u,new.author_id,new.id,null,'meal_school',new.id::text);
   end loop;

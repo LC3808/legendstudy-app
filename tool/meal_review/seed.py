@@ -25,7 +25,7 @@ for idx,u in enumerate([B,A,B]):
  sql(f"select public.meal_media_register('{u}','{image}',1000);select public.meal_media_ready('{u}','{image}')",role='service_role')
  rpc('create',{'id':post,'images':[image],'body':['오늘 달걀말이가 정말 맛있었어요!','내일 급식도 기대돼요.','따뜻한 점심, 잘 먹었습니다.'][idx]},u)
  if idx<2:
-  rpc('moderate',{'id':post,'decision':'approve','expected_updated_at':rpc('detail',{'id':post},ADMIN)['updated_at']},ADMIN)
   rpc('comment',{'id':post,'request_id':str(uuid.uuid4()),'body':'든든한 한 끼네요!'},A)
   rpc('like',{'id':post,'value':True},A)
-print('Synthetic review database ready; 3 posts, 2 public, 1 pending.')
+ else: rpc('moderate',{'id':post,'decision':'hide'},ADMIN)
+print('Synthetic review database ready; 3 posts, 2 public, 1 hidden.')

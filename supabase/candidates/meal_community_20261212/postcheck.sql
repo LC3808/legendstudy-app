@@ -11,3 +11,8 @@ select policyname,permissive,roles,cmd,qual,with_check from pg_policies where sc
 select enabled,notifications_enabled from meal_private.policy;
 select has_table_privilege('authenticated','meal_private.notification_events','SELECT') must_be_false,has_function_privilege('authenticated','public.meal_notification_settings(jsonb)','EXECUTE') must_be_true;
 select n.nspname,p.proname,md5(pg_get_functiondef(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('user_notifications_list','user_notifications_unread_count','meal_notification_settings');
+
+-- Guest NULL regression: empty/nonexistent composite must be strictly false.
+select meal_private.visible(null::public.meal_posts) is false must_be_true;
+-- School notification is first registration only; no day-scoped restoration notification.
+select pg_get_functiondef('meal_private.notify_school()'::regprocedure);

@@ -6321,3 +6321,7 @@ Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반
 ## 2026-12-12 급식 최종 UI 및 출시 준비 종료
 
 [최종 화면·운영패키지·잔여](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). a348b7b5/7c7180ad 보존, UI·화면시험만 변경. Flutter123+OFF4/Analyze PASS·17렌더. SQL154/복구7 근거보존·서버변경0. 운영메타 preflight PASS_SCOPED, 실제Auth/Storage/HEIC/탈퇴/UGC운영 및 Store 잔여. Muselry client텍스트분류와 사진자동검사 차이 확인, 모든글·수정 수동승인 유지. OS푸시·확장기능 후속, APP91/내신/뮤즐리 운영 변경0.
+
+## 2026-12-12 — 급식 즉시 공개·P0/P2 수정
+
+Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정 즉시공개·hidden 작성자수정 유지·관리자 사후 검색/학교필터/복구 구현. guest NULL fail-closed와 실제HTTP19, 배포guard8, SQL170/복구7, focusedFlutter53/최종UI12 PASS. [정책·리뷰 조치·패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 운영/스토어 변경0; main 후보 통합과 최종 승인 단계 분리.

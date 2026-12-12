@@ -118,6 +118,7 @@ Deno.serve(async (req) => {
         p_data: { id: body.id, size: body.size, moderation: body.moderation === true },
       });
       if (r.error) throw r.error;
+      if (!r.data || typeof r.data.path !== "string" || !/^[0-9a-f-]{36}\/[0-9a-f-]{36}-(feed|detail)\.png$/i.test(r.data.path)) throw Error("INVALID_PATH");
       const file = await bucket.download(r.data.path);
       if (file.error) throw file.error;
       return new Response(file.data, {

@@ -76,8 +76,8 @@ class FakeMeals implements MealCommunityApi {
         },
       ],
       'admin_queue' => {
-        'pending': [
-          {...post(), 'state': 'pending'},
+        'posts': [
+          {...post(), 'state': 'hidden'},
         ],
         'reports': [
           {
@@ -316,17 +316,35 @@ void main() {
     await t.pumpAndSettle();
     expect(api.calls, contains('report'));
   });
-  testWidgets('admin review and approval', (t) async {
+  testWidgets('admin post management and restore', (t) async {
     final api = FakeMeals();
     await mount(t, const MealAdminPage(), api);
+    await t.enterText(find.byType(TextField).first, '점심');
+    await t.enterText(find.byType(TextField).last, '검수');
+    await t.tap(find.text('검색'));
+    await t.pumpAndSettle();
+    expect(api.requests.last['query'], '점심');
+    expect(api.requests.last['school'], '검수');
+    await t.tap(find.widgetWithText(ChoiceChip, '숨김'));
+    await t.pumpAndSettle();
+    expect(api.requests.last['state'], 'hidden');
     await capture(t, '08-admin');
-    await t.ensureVisible(find.text('신고 종결'));
+    await t.scrollUntilVisible(
+      find.text('신고 종결'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     await t.pumpAndSettle();
     await capture(t, '15-admin-reports');
-    await t.ensureVisible(find.text('공개 승인'));
-    await t.tap(find.text('공개 승인'));
+    await t.scrollUntilVisible(
+      find.text('숨김 해제'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.tap(find.text('숨김 해제'));
     await t.pumpAndSettle();
     expect(api.calls, contains('moderate'));
+    expect(api.requests[api.calls.indexOf('moderate')]['decision'], 'restore');
   });
   testWidgets('own posts, editing and blocks', (t) async {
     final api = FakeMeals();
