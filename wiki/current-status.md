@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**내신 LAB PARTIAL:** [Track A/B/C 구현·검수](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12). 목표/공식교과환산·미래학기/기출PDF·개인인사이트/비교OFF기반. Flutter3036·SQL318·Rule98PASS, WEB/AndroidQA BUILT. iOS합성OCR27/27(단일표본); Owner자동검증만. Hosted·완전대학총점·실촬영·프리미엄미완. M1–2/APP91보존·연구/셀티/결제/운영배포HOLD.
+**내신 LAB PARTIAL:** [소비자 UI·전후 화면·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12). 핵심숫자·여백·차트·입력/대학/PDF/인사이트 개선. Flutter3047·AnalyzePASS, WEB/AndroidQA BUILT. [A/B/C](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12) SQL318·Rule98 근거 보존. Hosted·완전대학총점·실촬영·프리미엄 미완. Owner자동검증한정·APP91/연구/셀티/결제/운영배포HOLD.
 
 ## 2026-12-12 오답노트
 
@@ -39,7 +39,7 @@
 
 ## 진행·미완료·승인·다음 작업
 
-**신규개발 최우선:** 내신 M1–2 검수→M3 공식전형·시뮬레이션/M4 기출 콘텐츠 연결. Hosted·물리촬영/iOS 검증 후 운영 적용은 Owner 결정.
+**신규개발 최우선:** 내신 소비자 UI 검수판 확인→Hosted 연결·미확정 대학 규칙 보완. 물리 촬영은 이번 범위 제외. 운영 적용은 Owner 결정.
 
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
@@ -77,7 +77,7 @@
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": null,
   "unreleased": [
-    "내신통합M1–2 검수판BUILT·APP91선택통합;운영Migration/배포미승인·프리미엄HOLD"
+    "내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"
   ],
   "web": {
     "source": "dd71b63fe7c57264c3375e250fdab467dea4186f",
@@ -99,7 +99,7 @@
     "web": "codex/lab-admin-operations-20261114"
   },
   "work": [
-    "내신통합8RPC/SQL215/Flutter2999PASS·검수판BUILT·APP91보존",
+    "내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존",
     "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
     "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
     "품질 Q15/Owner 집계·E18 별도 보완"
@@ -116,7 +116,7 @@
     "프리미엄 콘텐츠 공개/구독 활성화 별도"
   ],
   "next": [
-    "내신실제코드·RPC/UI검토·batch/registry/대학rule증분구현;문서교차검증차단없음",
+    "내신소비자UI검수·Hosted연결준비·대학rule증분;전면설계반복없음",
     "배포후 dedicated계정 Auth/탈퇴HTTP/학습·배지queue·오답실사용·성능검증",
     "콘텐츠검증유형만확대/권리·운영공개별도"
   ],

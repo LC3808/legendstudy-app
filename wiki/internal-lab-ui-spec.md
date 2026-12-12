@@ -143,3 +143,37 @@ Claude UI/UX 검토와 Owner 방향 검토는 후속 구현의 명시적 단계�
 ## 대학 분석 화면의 특별전형 조건 표시
 
 기존 대학 분석 화면에 [조건 분기와 수용 사례](internal-lab-2028-design.md#농어촌특별전형-조건-분기)를 연결한다. 일반/농어촌/기타 기회균형 선택 후 적용 revision·조건별 충족/불충족/추가 확인 필요·자가신고 여부를 표시한다. 농어촌 두 경로는 별도 카드로, 미래 졸업일까지의 유지 조건은 미완료 안내로 표현한다. 입력하지 않은 증빙을 불충족으로 표시하지 않는다. 원문 조건 펼치기와 누락 사실 수정 후 재평가 동선을 기존 화면 안에 두며 새 개인정보 증빙 수집 화면은 추가하지 않는다. Claude 독립 UX와 대조 전 최종 UI 구현 완료로 처리하지 않는다.
+
+
+## 2026-12-12 소비자 UI 품질 개선
+
+Owner는 Track A/B/C `04b98ff1`의 기능을 보존하고 소비자 화면 가독성 개선을 우선하도록 지시했다. 기존 13화면 설계를 다시 만들지 않고 실제 Flutter 페이지를 수정했다. 이 절은 과거 설계 단계 상태와 구분되는 구현 기록이다. [공통 규격](design-system.md#2026-12-12-내신-lab-소비자-화면-품질-개선), [실행 검증](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12).
+
+### 화면별 개선 전후
+
+모든 링크는 읽을 수 있는 독립 PNG다. before는 기존 커밋의 이미지 원본을 보존했고 after는 실제 Flutter 렌더다. 합성 데이터이며 대학/학과/점수는 검수 입력에 따른다. 시안의 예시 수치를 제품 데이터로 복제하지 않았다. 과거와 현재 fixture/스크롤 위치가 다른 경우 값 자체의 성능 비교로 해석하지 않는다. 등록 방식 선택은 기존 하단 선택창을 독립 페이지로 바꾼 것으로, 이전 독립 페이지 이미지가 없어 등록 진입 화면을 비교 근거로 제시한다.
+
+| 화면 | 개선 전 | 개선 후 | 실제 변경 |
+|---|---|---|---|
+| 내신 홈 | [전](assets/internal-lab-ui-quality/before/integrated-home.png) | [후](assets/internal-lab-ui-quality/after/integrated-home-390.png) | 38sp 평균, 촬영 CTA, 대학·학교·인사이트 3영역 |
+| 성적 등록 | [기존 등록 진입](assets/internal-lab-ui-quality/before/transcript-capture.png) | [후](assets/internal-lab-ui-quality/after/integrated-registration-390.png) | 촬영/사진/PDF/직접 입력을 독립 선택 페이지로 제공 |
+| 다중 과목 입력 | [전](assets/internal-lab-ui-quality/before/integrated-batch.png) | [후](assets/internal-lab-ui-quality/after/integrated-batch.png) | 학기 1회 설정, 기본 입력·상세 펼치기, 필드16dp |
+| 성적표 인식 결과 | [전](assets/internal-lab-ui-quality/before/integrated-ocr.png) | [후](assets/internal-lab-ui-quality/after/transcript-result-390.png) | 인식 과목 우선, 원본/설정 접기, 대조·확인 저장 게이트 유지 |
+| 성적 분석 | [전](assets/internal-lab-ui-quality/before/integrated-analysis.png) | [후](assets/internal-lab-ui-quality/after/integrated-analysis.png) | 핵심 평균·학기 선 그래프·교과 비교 |
+| 목표 대학 선택 | [전](assets/internal-lab-ui-quality/before/admissions-catalog.png) | [후](assets/internal-lab-ui-quality/after/admissions-catalog-390.png) | 검색 우선, 상세 조건 접기, 대학·학과·전형 위계 |
+| 대학 환산 분석 | [전](assets/internal-lab-ui-quality/before/admissions-analysis.png) | [후](assets/internal-lab-ui-quality/after/admissions-analysis-390.png) | 교과 환산점수, 총점 아님 짧은 안내·근거 상세 |
+| 시뮬레이션 | [전](assets/internal-lab-ui-quality/before/admissions-scenario.png) | [후](assets/internal-lab-ui-quality/after/admissions-scenario-result-390.png) | 결과 우선, 여백 있는 목표 입력·세부 항목 접기 |
+| 취약점·개선순위 | [전 분석 내 목록](assets/internal-lab-ui-quality/before/admissions-analysis.png) | [후 목록](assets/internal-lab-ui-quality/after/admissions-priorities-390.png) | 실제 개선 효과 순위·등급 변화·점수 차이, 학습 연결 |
+| 학교 기출 검색 | [전](assets/internal-lab-ui-quality/before/school-trackb-search.png) | [후](assets/internal-lab-ui-quality/after/school-search-390.png) | 간결한 필터·시험 행·무료 배지 |
+| 기출 상세 | [전](assets/internal-lab-ui-quality/before/school-trackb-pdf-files.png) | [후](assets/internal-lab-ui-quality/after/school-detail-390.png) | 문제지/정답·해설 카드 분리·미리보기/다운로드 |
+| 학습 인사이트 | [전](assets/internal-lab-ui-quality/before/learning-overview-360.png) | [후](assets/internal-lab-ui-quality/after/insight-390.png) | 오늘 시간·주간 실제 막대·목표·연속일·성적·학습 행동 |
+
+추가 독립 화면: [교과 비교](assets/internal-lab-ui-quality/after/integrated-subjects.png), [인사이트 성적 변화](assets/internal-lab-ui-quality/after/insight-grade-390.png), [학교 공유](assets/internal-lab-ui-quality/after/school-upload-390.png), [검수 상태](assets/internal-lab-ui-quality/after/school-status-390.png).
+
+### 접근성과 데이터 의미
+
+360dp/390dp와 글자200%를 렌더했다. [홈200%](assets/internal-lab-ui-quality/after/integrated-home-200.png), [등록200%](assets/internal-lab-ui-quality/after/integrated-registration-200.png), [입력200%](assets/internal-lab-ui-quality/after/integrated-batch-200.png), [환산200%](assets/internal-lab-ui-quality/after/admissions-analysis-200.png), [PDF200%](assets/internal-lab-ui-quality/after/school-detail-360-200.png), [인사이트200%](assets/internal-lab-ui-quality/after/insight-200pct.png). 자동 키보드 viewport 검증: [성적 입력](assets/internal-lab-ui-quality/after/integrated-batch-keyboard.png), [시뮬레이션](assets/internal-lab-ui-quality/after/admissions-scenario-keyboard.png), [공유](assets/internal-lab-ui-quality/after/school-upload-360-keyboard.png). 물리 키보드/카메라 검증으로 간주하지 않는다.
+
+200%에서 제목이 잘리거나 글꼴 상속이 빠지는 실제 렌더 문제를 수정했다. 큰 글자는 스크롤·줄바꿈을 허용하며 크기를 강제로 줄이지 않는다. 누적 평균과 최근 두 학기 변화의 범위를 문구로 구분했다. 누락 학기/학습 미기록은 0이 아니며, 교과 환산 성분은 전형 총점/합격 확률이 아니다. 공식 데이터 부족은 기존 차단/unknown 계약을 유지한다.
+
+기존 성적 저장·정정·삭제·임시저장·계정 격리·OCR 대조/확인·가정의 원본 불변·기출 무료 PDF·학습 타이머 연결은 유지한다. 자료 공유의 권리·개인정보 동의는 숨기지 않았다. 비교 통계 공개 조건·결제 HOLD도 유지한다. 미완료 기능을 활성 버튼으로 추가하지 않았다. 실기기·Hosted·Owner 최종 시각 검수는 별도 범위다.

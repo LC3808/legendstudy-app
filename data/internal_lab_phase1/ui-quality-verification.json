@@ -1,0 +1,665 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "source_sha": "ee9bec26098b7c185a36e67a5f99d51cb8d64a63",
+  "baseline_product": "04b98ff124a6d3276b50ef11182e6ef77219038b",
+  "before_image_source": "c7eda064c9e25b2dbab4f230676764e6619aa4ee",
+  "before_images_byte_identical": 23,
+  "scope": "Consumer UI refinement; product remains PARTIAL; no production deployment",
+  "flutter": {
+    "pass": 3047,
+    "skip": 11,
+    "fail": 0,
+    "initial_failure_count": 6,
+    "initial_failures": "Old copy and collapsed recognition-setting test finders; updated UI journeys without weakening validation"
+  },
+  "focused": {
+    "root_font_render_and_flow": 31,
+    "ocr_final_label_render": 3,
+    "admissions_ui_render": 11,
+    "school_exams": 23,
+    "insights": 22
+  },
+  "dart_analyze": "PASS",
+  "git_diff_check": "PASS",
+  "baseline_tests_not_rerun": {
+    "sql": 318,
+    "rule_service": 98
+  },
+  "backend_rule_repository_changes": 0,
+  "visual": {
+    "primary_screens": 12,
+    "widths_dp": [
+      360,
+      390
+    ],
+    "text_scale": 2,
+    "keyboard": "Simulated viewInsets 280/300dp, not physical keyboard",
+    "after_image_count": 73,
+    "owner_visual_approval": "PENDING",
+    "images": [
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-analysis-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "f78297c395a43a159a127fe417a70e1cfaf37848d97ff43152d43172d1f9336a"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-analysis-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "f43b483830d3d83a2730e1c1d16a59cf6e6ab6f5f5d5d9d17d17c9febf5823da"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-analysis-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "946c0c26c5286f60fee6d6865a86860f6ee1d856e4722524478034c76bcd70d5"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-analysis.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "f43b483830d3d83a2730e1c1d16a59cf6e6ab6f5f5d5d9d17d17c9febf5823da"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-catalog-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "3bad52b42fc619d2e46d0da920e5b3cc664ef58f7b9962a2699a3823d14df6ec"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-catalog-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "5b4f2f15dbc90a4e4cb1394f6029d02fb016b27769e0259e7c860b18e973c12f"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-catalog-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "3dc2b06728d9e2646f70186934d9b0198363dfad534aeb739b218cb544127244"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-catalog.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "5b4f2f15dbc90a4e4cb1394f6029d02fb016b27769e0259e7c860b18e973c12f"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-goals-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "77b4db82b2ac1058922f10fab0b59968efea6c62197195e4dc0b976c3eac5ef7"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-goals-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "ccfe20d3f4ff461d08b2327b567dcc6b89d8c6192703fa07a79982e2d330e5fc"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-goals-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "175cc615fb376ff11f4be517a469e89b8ab5965f7406a6a7c965c805ee228233"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-goals.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "175cc615fb376ff11f4be517a469e89b8ab5965f7406a6a7c965c805ee228233"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-improvements-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "a9e5e72d49ecb0418323aa849be4644d29dadfdd1da47774cacf81fd5cc3de64"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-improvements-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "f216cf3fa3b7367901952b0b0a0e2cee9b097cb255f2073065d86df54bcb31e5"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-improvements-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "3c1d3468950efc9b1c70b3bccac36edcc61cc8cd529787064599b8dc514c88e1"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-priorities-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "3c1d3468950efc9b1c70b3bccac36edcc61cc8cd529787064599b8dc514c88e1"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "fff244a548c90ffdd280ecfefeb0368fad6c4ab398d748312e2f2733ae5b2bb9"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario-input-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "1c0f456ebca384bb0a8ed4f220ed0b81c9673a7c78573cac81f484dc7f81eacb"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario-input-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "b5a6f64bf958fb586b6791c47d4395e91a652e8ba7545a138318c3dcd30a25d4"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario-keyboard.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "cd9b740f747bca8f8398bb8206573a56b7d6d814a302b27b0a2680502a672887"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario-result-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "d5a3bca53afede314819973ba1a40ee216e27894d6d23293f0e11846eadadad2"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario-result-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "b8bbb83f7f61cc31d6111d71383a55517162c78ba9668068fc65e734834dc301"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/admissions-scenario.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "f7d1f7ccd81d976c78181ef3da5ace980cef8efd2442c6ded229374beff286f0"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/analysis-200.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "2b3449abd7ee6bd5f6b9d39d1e6fb2fd9763b0772ab874e17b958528cb427626"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/home-empty.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "7dd3567489a01472c36870b02e33dbaa0e7962d6c8c412f637d0adf780c02d33"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/input-200.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "9bef304822c1d0b93ac62bb2679a34e04c8f879817bfd775cec67d7ea5904b7d"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/insight-200pct.png",
+        "width": 360,
+        "height": 900,
+        "sha256": "089fb6c88fdede788c556f2be8d18d3c514a074dd299677f4f141a71030ea5eb"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/insight-360.png",
+        "width": 360,
+        "height": 900,
+        "sha256": "726d12c310647be127aaef9f899013ca18867b801e142a6c54dad2bde29a080e"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/insight-390.png",
+        "width": 390,
+        "height": 900,
+        "sha256": "2b05621f590bd83fa982d012df0aa60b30e96ab0ca65eb09777c9479f98c1272"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/insight-grade-390.png",
+        "width": 390,
+        "height": 900,
+        "sha256": "6ec66ad2e41db6fcbc5b3322bf8ac4bb015509e0bb9680ca657a471da859ae62"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-analysis.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "a249274d79e81220f84e010af11341ffa7f97c6fe0895f0d0bf0836a13bd07a0"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-batch-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "cd0d5437d45385ab3d15dff5e8e4189ec4e8fd393ef682d88ff7b7d5c284e485"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-batch-keyboard.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "efd93f2d3ef47608999820ce2d39212d202c1e27d7724c216ed018d75af3f633"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-batch.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "1d9cb1415c9c8fed4a2014308ffdd78bb783172a038c6819842cd43b8d052170"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-empty.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "2219c9693e5a6923a5f02e5d29c287d6fb2c75e1f7904397ba0a9285e5496e63"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-home-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "c100df3279629cb91d9303a4891ce14980930b2c33f2cc39176428ec63e55f6c"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-home-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "c08473327c68dce70d049ede16f336497bb347a5e2e3acc34d5da158c4f6bc9f"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-home.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "abaca81d5c9ce6d055bfcfeb48deedd4ddba1f027106451cb91acbb1d76298a0"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-registration-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "0baa95be8f032ccac25f64ee7f2475c6231ee8b3c4ab092ffdbc9e97689523fa"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-registration-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "c2337047ea46d3a27845b3716f884bdfbd400b87d8b6f6d93fcffd7e9cbd2f5b"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-registration-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "1ea216adb3b0a2f89971dc855acdb38c981ba642e5df6a9cd0d70a16fec9204c"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-subjects.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "5cd0159b942668585a4770a46392ce346a27e2af2da554351477436feff90193"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/integrated-trend.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "e0c2a8a9d31fb456a573a2705b63917f6dbb0e4fde6ccd3ae79de562e03598f6"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/milestone-analysis.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "56769714e97be0fcc02ccd72bbf9a7f738865a3d5c4b09bf74ef3552c7ef752d"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/milestone-context.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "937611158b78712ee990053ea882eaf1b688a6f85c51d4cbf131d322fe5ccd16"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/milestone-home.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "a4325f79fb0517c5642ca17cc05b4560fa6aa67357a12230c060076019d5dda6"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/milestone-input.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "cd2eb8c269173a4a8e49a7414478bae38a4eb65644510c6e35346d42f948be93"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/milestone-trend.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "d0ff22f8f174989434dc881b0b0af4a033030ec78a38834b887b4a9475978bbb"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-detail-360-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "4c3addc3b99ce42fa07762e6839fe465164c69be47500959b2d76c7a6b3715c5"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-detail-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "efc4529caedcb0dc0fcb1ef6c44ae8962d8e763172f636ce6999e49bd04d0e78"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-detail-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "c3255485f5440bd54a719e44e6d43fb1da0bdf078f15cb29e0262c7d47b11c58"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-search-360-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "ac23cea625e6c2d4854f847e3731a76c0404b369cf43a2bba809a156784a2d74"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-search-360-keyboard.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "fd9adfeb4a0b9b99a27530638ca52a19a2f9b6acad9c352e1053a706ebaf4aae"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-search-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "4022b9cc2e290a816629e3ed186913ebce68f599956ec0beadd4e10bd8aff86a"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-search-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "52238e1a01c3fa251884911ef446eba27977f4f6f67a1f9617e0f7ff58092cab"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-status-360-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "6c886a324fa1ded875f96345fab39a283073c66e98fa169639cb6f304f725327"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-status-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "cfac1ddc15184d3e556b8c002006dbcabd38b3e9aeb738db4176619227fa7ab8"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-status-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "74d319e084a0eb567564f9d20a4223a5bb4174adab088245a25799e0d7b7ccb4"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-trackb-answers-preview.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "84e45c1e3e9a01ea6337088c2fbfc7e7db765fe557c67df7e838c213c9218ac0"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-trackb-pdf-files.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "efc4529caedcb0dc0fcb1ef6c44ae8962d8e763172f636ce6999e49bd04d0e78"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-trackb-pdf-preview.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "d19b6ee8a08a82a643c3c91f0bacc501ee8657cb70c371ee5af59f9f7573bb88"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-trackb-search.png",
+        "width": 860,
+        "height": 1864,
+        "sha256": "8a6cd59e2af57b175d035c213a303259d3d0345afb30c1d477add7557bbe8da4"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-trackb-status.png",
+        "width": 860,
+        "height": 1864,
+        "sha256": "bbf1d72f96f97516fdfe07272d9d813f26c2c53e5339a63fe22a7996a237591a"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-trackb-upload.png",
+        "width": 860,
+        "height": 1864,
+        "sha256": "c441c697f75a9b3fa9fdba89cb6ffbb8593bd139eef945aef06054387989d151"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-upload-360-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "fd9bed69110982c10ad129737a84b07ffc7f9daf75b6e5d2aa95cde1df20f41c"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-upload-360-keyboard.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "70c0702e196eb5e7f41c8b167d0fabfbc071d8b9cc96c4e584d8b814fd99c09e"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-upload-360.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "63faca7981c71ed6598bf69da6138fcd18d9c69b2251432c248d472f0a95d946"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/school-upload-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "f15f72157afcab88940682dbc6278a7d57b3a8cffb9c3f6c6af18c34c809bfce"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/transcript-capture.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "c00e1490491acea82e38333bcbffbe4801b7a0130d63f46bc53939544095c99a"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/transcript-recognized.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "99c708c9bc349ebee9e6c738688fb18f2d25e86091d9de77354d33c0accfa059"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/transcript-result-390.png",
+        "width": 780,
+        "height": 1800,
+        "sha256": "81285677b4cfa64685c743dc265a7104bec8f959637a8f08a2b4bdcc5fa6db13"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/transcript-result-batch.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "58a30981c3e850cb394c97cdf59f40d22405521e8e7147ab1fecb23f32f9e408"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/after/transcript-row-200.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "58cb4f14325634e2994f428ffc8393c649c1e172e8f96db01533cb3162318114"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/admissions-analysis.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "1cceb1199359d24452c28426b404b1457ad849dba7a685f4c5c1a1ea137c043a"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/admissions-catalog.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "19145bf5725356b04420562a7cc7a45e02ee7b26521b2d64d35129a726d80e58"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/admissions-goals.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "d98c857b2c53fd7dd47b7b18fd4686e179326ce1a7bf11d7fb75d7b25ccc6cb9"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/admissions-scenario-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "471a54998d2f771c383ee2d0e390f2f2e0b890e9bc44f923d08f47b75e02e06f"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/admissions-scenario.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "42f42d91e562f588735017f873e4f3b147e8e19a63afb2e0b162d4bec7b1ba01"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-analysis.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "a83e29481addf69292be97f7e66d893ee582a4dbf6af05ece05c56d9f83b3423"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-batch-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "0def1a21c577d78fa9ed952bda3730f1ab00f0f0d19e07d52f301441686362a4"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-batch.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "5bee2fb605aec57fd953287fc9e32f6422810726afdb20cd710ebc2a2ed361bd"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-empty.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "2ae5de501e15943f45b4577b05480a10e6d05bbeac98f22e7fa8ef5f54b74da4"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-home-200.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "606c971a376005b50b533236602050e1855d66d8791887f85fada5ae61f183b0"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-home.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "e4ea02b1dea9016846a3c289f5d6933c8c944a9bce732e419bffdd2d412ae6f5"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-ocr.png",
+        "width": 780,
+        "height": 1688,
+        "sha256": "34fa1cbb847ccc7a856adbe96282cb538248de0d633d95f89b43cc85657b6168"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/integrated-trend.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "8c1027704fce00488dd5b16a5d1746acd9d6f336afd8869f22b70081632ef997"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/learning-overview-200pct.png",
+        "width": 360,
+        "height": 900,
+        "sha256": "ccf9d42a471c021824a583d3857f6e8b4cca0b8735fad5a354d92f4bd6f4b13f"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/learning-overview-360.png",
+        "width": 360,
+        "height": 900,
+        "sha256": "e00f1bb8749844dda0191944150f988949a9822e65e65dd1049b7ae1ddd1358d"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/school-trackb-answers-preview.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "03c01000cb1fc9e832f155713629599d97bfc1109a7b8ddfdd0a5d40c1eec6d8"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/school-trackb-pdf-files.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "88f73349b1645533636d190ae429b186db18a4ef399fd73ea6211df2af376edf"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/school-trackb-pdf-preview.png",
+        "width": 720,
+        "height": 1800,
+        "sha256": "f8b7a0802c66b8b6b9732555e89c6e1e9f333b9357180350b1f948dedf5022c5"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/school-trackb-search.png",
+        "width": 860,
+        "height": 1864,
+        "sha256": "fa2b340104dc0c9997a8bf25e10e41055c874a577fabd2f665710145311ec2a9"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/school-trackb-status.png",
+        "width": 860,
+        "height": 1864,
+        "sha256": "c233372c5d6fcbd177d24d64c9cb7d1d94f706fd8193a423a83a903b384c08ee"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/school-trackb-upload.png",
+        "width": 860,
+        "height": 1864,
+        "sha256": "cce5f0a9338659834bac429564c49974c5b023ba4d03c1984499d9ad92b2c34f"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/transcript-capture.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "f1061596d099bd555f59e1d1f3ec06d37e63dbfe4b7cb332f68755bfc725a02a"
+      },
+      {
+        "path": "wiki/assets/internal-lab-ui-quality/before/transcript-row-200.png",
+        "width": 720,
+        "height": 1600,
+        "sha256": "004d6550f1e06a0e675abc19163b58fb7289dcd21c6fea295d715a48d259bf1a"
+      }
+    ]
+  },
+  "web": {
+    "url": "http://127.0.0.1:9080/",
+    "backend": "http://127.0.0.1:8767/",
+    "build": "PASS",
+    "actual_ui": {
+      "registration_to_batch": "PASS",
+      "goals_analysis": "86.50",
+      "scenario": "88.00",
+      "actual_grade_after": "1.90 / 3 courses unchanged",
+      "pdf_preview": "PASS",
+      "insights_missing_record": "PASS"
+    },
+    "synthetic_only": true
+  },
+  "apk": {
+    "path": "/Users/woojinchang/Downloads/LegendStudy_InternalLAB_UI_20261212/internal-lab-ui-synthetic-emulator-qa.apk",
+    "package": "com.legendstudy.app.internallabqa",
+    "version": "1.0.9-internal-lab-qa",
+    "build_number": 91,
+    "bytes": 266412777,
+    "sha256": "8ef7ea2f0c79c7458ba3c93b6afe06474f89feeaba0b020df3a3ce63204ec54c",
+    "backend": "http://10.0.2.2:8767",
+    "built": true,
+    "installed_or_uploaded": false
+  },
+  "build_warnings": [
+    "Existing flutter_tts JS interop prevents optional WASM dry run; JS WEB built",
+    "Existing Cupertino font warning; Material icon assets built",
+    "Existing Kotlin 2.2.20 future support warning; Android debug built"
+  ],
+  "not_tested": [
+    "physical camera/file picker/keyboard (Owner automatic only)",
+    "Hosted auth/account deletion/performance",
+    "Store release or physical-device installation"
+  ],
+  "not_implemented_this_scope": [
+    "complete admission totals/rank9 bindings expansion",
+    "persisted target-grade plans",
+    "WEB scan OCR worker",
+    "real school content population",
+    "paid AI/premium/peer activation"
+  ],
+  "production_changes": 0,
+  "real_student_import": 0,
+  "paid_ai_calls": 0,
+  "store_uploads": 0
+}
