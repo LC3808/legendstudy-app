@@ -711,3 +711,7 @@ validation limits and post-review Owner verification/rollback are canonical in
 ## 2026-12-12 Meal community candidate
 
 [급식 후보·API·65검증·Owner 실행/원복](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). 운영 읽기에서 기존 profiles NEIS pair/display_name, admin_users, private school cache, notifications 확인; 새 community 관계 없음. 후보는 public meal_posts/meal_post_images/meal_comments/meal_post_likes/meal_comment_likes/meal_reports/user_blocks 및 private 정책/cleanup/검토, 전부 RLS·RPC 경계다. auth.users CASCADE와 기존 account_private.allowed/lock을 재사용한다. 운영 APPLIED 아님; 기존 migrations 존재로 배포를 추론하지 않는다. 별도 private meal-photos bucket 및 서버 디코딩/권한확인 후 전송; avatar bucket은 유지한다.
+
+## 2026-12-12 Meal blocking reuse
+
+[원본 계약·113 SQL 결과](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 미적용 candidate의 양방향 helper·역방향 index·block/쓰기 transaction lock·본인신고 금지·명시적 관리자 검토읽기 추가. 일반사회적 쓰기/비관리자 flag 우회 불가. 원본 Muselry DB/RLS 운영검증은 재사용 주장하지 않음; LegendStudy local fixture 실행. 공개 guest 정책 및 production 미적용 유지.

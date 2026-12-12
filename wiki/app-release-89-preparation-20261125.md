@@ -443,3 +443,9 @@ App Store 업데이트 설명:
 [급식 구현·검수·출시 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). APP91 source9d668c2d 기반 독립 branch `codex/meal-community-20261212`. Android debug APK/iOS simulator Runner.app BUILT, 공유 Flutter/SQL/서버 검증 TESTED. 이 검증 빌드는 저장소 pubspec 기본값1.0.6(88)을 유지한 컴파일 산출물이며 기기 설치·출시 후보가 아니다. 운영 APP91 1.0.9(91) 정식 산출물·출시 상태는 보존한다. 양OS 업로드/제출/승인/출시0, 새 출시 버전/날짜 미지정. 기능 기본OFF, 운영 Migration/Edge/Storage/cleanup·실계정/실기기 QA APPROVAL_PENDING/DEPLOYMENT_PENDING/NOT_TESTED. 마지막검증2026-12-12.
 
 Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-app/commit/e0fd604b)).
+
+### 2026-12-12 Muselry 자산 이식 후 재검증
+
+급식 작업 branch의 [독립 이식·원본과 차이](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212): SQL113/Flutter65·변경 analyze·Edge typecheck PASS. 최신 코드로 Android debug APK/iOS simulator Runner.app 및 격리 Web 재빌드 BUILT. pubspec1.0.6(88) 컴파일 검증용·기기설치/신규 Store 후보 아님. 브라우저 합성 학생1→학생2 차단→피드 숨김→차단목록→해제→동일 피드 복구 실제 확인. 앱 공개/업로드/제출/승인/출시 없음, APP91 보존. 최종검증2026-12-12. 운영/실기기 미검증과 기능기본OFF 유지.
+
+검증 소스: [`bbb5d3d4`](https://github.com/LC3808/legendstudy-app/commit/bbb5d3d4).

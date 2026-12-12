@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** [소비자 UI·전후 화면·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12). 핵심 UI 개선·홈/대학 배너 테두리·그림자 보강. Flutter3047·AnalyzePASS, WEB/AndroidQA BUILT. [A/B/C](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12) SQL318·Rule98 근거 보존. Hosted·완전대학총점·실촬영·프리미엄 미완. Owner자동검증한정·APP91/연구/셀티/결제/운영배포HOLD.
 
-**급식 PARTIAL:** [격리구현·검수](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). 운영미적용·내신병행.
+**급식 PARTIAL:** [격리구현·검수](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). [자산이식·차단113검증](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 운영미적용·내신병행.
 
 ## 2026-12-12 오답노트
 
