@@ -1343,3 +1343,10 @@ erDiagram
 - 모든 본인 조회는 RLS+계정 lifecycle, 클라이언트 직접 DML은 없음. SECURITY DEFINER RPC는 빈 search_path·명시 grant·서버 owner·CAS·동일 owner transaction 잠금을 사용한다. explicit 삭제/목표 대학 삭제는 계획 본문 이력을 지우고 tombstone을 남긴다. 탈퇴는 기존 auth cascade를 계승하며 Hosted deletion worker 검증은 미완료다.
 
 장기 보존 검토7항목: 생성/정정 시각 분리, catalog·기준 성적 revision 유지, 확정 이력 append 및 명시 삭제, 기존 auth UUID 재사용, Decision과 Learning/실제 Outcome 분리, 본인 RLS·탈퇴·raw 개인정보 배제, 파생 환산 재계산. 연구 데이터 반입·새 수집 범위는 추가하지 않는다.
+
+
+## 2026-12-12 공개 자료 구현 매핑
+
+[실제 구축 결과](internal-lab-phase0-20261212.md#official-public-data--2026-12-12)의 public_data_mapping.json은 기존 master대학ID·캠퍼스·전형/공식통계 논리 계약과 구조화 artifact를 연결한다. 원문 파일은 기존 외부 SHA archive, 서비스의 공개 입결은 versioned JSON으로 읽으며 중복 운영 table을 신설하지 않았다. 원본/파생/운영 반입을 구분한다. 원문 대학·캠퍼스·모집단위·전형·입학연도와 공시 페이지연도/발표/개정/수집시점을 따로 보존한다.
+
+`official_outcomes`는 공개집계지표9435개(개인 합격자 레코드 아님), 숫자8448/null987이다. 누락 사유 not_disclosed/unparsed를 유지하고 최초합격/최종등록자, 모집인원/충원순위/평균/50·70·90cut/환산점수·등급을 혼합하지 않는다. 수시·정시가 원문에서 확정되지 않은 행과 가천의 캠퍼스는 unknown. 2028모집1070건은 기관 제출 계획 집계이며 입결이 아니다. 대학 원문 대조 전 rule catalog로 승격하지 않는다. 원문 locator는 sourceSHA+PDF쪽/HTML표·행·열로 재현된다. 기존 개인/연구DB·학생ID는 전혀 반입하거나 변경하지 않았다.

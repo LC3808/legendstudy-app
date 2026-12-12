@@ -161,3 +161,12 @@ v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 
 기존 Python 환산 service의 HTTPS proxy 뒤 loopback listener는 APP bearer와 WEB bearer에 동일 dispatch를 사용한다. `--web-origin`으로 승인된 정확 HTTPS Origin만 허용하며 기본은 WEB 허용0이다. OPTIONS는 Auth/DB를 읽지 않고 POST만 허용한다. Host·JSON·100KB·bearer·중복헤더/JSON키를 검사하며 응답은 no-store다. 로컬 검증은 실제 운영 TLS/proxy/Auth/탈퇴 검증을 대체하지 않는다.
 
 학교 응용문제의 `/school-generation/catalog`, `/jobs`, `/jobs/{id}/{status|run|result|retry}`는 **격리 합성 검수 어댑터의 POST 경로**다. 실제 서비스 API 공개·프리미엄 권한 활성화가 아니다. 기존 LAB Worker를 재사용하고 결과 manifest에 원본/content/rights revision, 검증기 버전, 각 PDF role/hash/page/size를 고정한다. `question`과 `answer_explanation`은 별도 PDF이며 공유 직전에 최신 원본 권리를 다시 확인한다. production queue/RPC·승인된 provider 연결은 별도 미완료 범위다.
+
+
+## 2026-12-12 실제 공개 입결·운영 capability delta
+
+기존 `internal_admissions_analyze` 응답에 `public_history` v2를 추가했다. `routes`와 `sources`(공식URL/SHA)를 공통 사전으로 보내고 `metric_rows`는 `[routeIndex, metricKey, value|null, valueStatus, sourceIndex, section, tableIndex, rowIndex, columnIndex]`, `metric_units`는 지표 단위 사전이다. Flutter에서 원문 전형·모집단위·연도·locator를 복원한다. 실제 같은 대학ID+캠퍼스만 반환, 현재 학생 성적은 history화면에 전달하지 않는다. 2028 성적과 과거9등급 입결의 직접 비교·확률은 unavailable. 별도 DB/RPC를 만들지 않았다. 서울3788지표의 응답545122bytes 검증; 전 대학 무제한 응답을 허용한다는 뜻은 아니다.
+
+운영 후보의 `internal_lab_capabilities()`는 인자없음·개인정보없는 JSON, revision20261212.1과 grades/targets/school_exams/personal_insights/admissions_analysis/peer_comparison/ai_generation이다. 기본false, peer/AI상수false. production 환산 Gateway는 호출자JWT로 매요청 확인하며 `admissions_analysis is true`만 통과한다. 미설치/실패/누락/문자열true/숫자1은 HTTP503 FEATURE_DISABLED, preflight는Auth호출없음. 기존 RLS/회원탈퇴검증은 별도로 유지한다.
+
+5과목 격리 검수는 기존 `/school-generation/*`을 유지하면서 `/school-generation/v2/*`를 사용한다. 동일 owner/job/content/PDF계약, `scope=authored_subject`, 난도standard·1~2문항, production_ready=false와 model_semantic=not_run을 반환한다. 이는 실제 유료/운영 route가 아니다. [실제 코드·검증·미완료](internal-lab-phase0-20261212.md#official-public-data--2026-12-12).

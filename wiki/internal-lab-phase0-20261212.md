@@ -746,3 +746,77 @@ Owner 요청에 따라 홈 내신 요약/대학 환산점수 두 배너에 진�
 Android APK: `Downloads/LegendStudy_InternalLAB_Followup_20261212/internal-lab-followup-synthetic-emulator-qa.apk`, 270039711bytes, SHA256 `68f148cf5dfe5d90f20952d9dd54f2754cb8e0ec58e13b21691240f783f958f0`. `com.legendstudy.app.internallabqa`, 1.0.9-internal-lab-qa/91, emulator10.0.2.2:8768. 물리 설치·공유 OS sheet·Store 제출0. 기존 flutter_tts WASM dry-run/폰트 및 Android AGP/Kotlin 향후 지원 경고는 남아 있으나 JS/DEBUG 빌드는 통과했다.
 
 개별 화면: [현재·목표 비교](assets/internal-lab-followup/admissions-comparison-390-normal.png), [저장 복원](assets/internal-lab-followup/admissions-restored-390-normal.png), [개선 우선순위](assets/internal-lab-followup/admissions-improvements-390.png), [주간·도넛](assets/internal-lab-followup/insights-weekly-390.png), [모의고사 추이](assets/internal-lab-followup/insights-mock-390.png), [원본 선택](assets/internal-lab-followup/generation-select-360.png), [PDF 결과](assets/internal-lab-followup/generation-result-360.png). 모두 명시적 합성 검수이며 제품 기본 수치가 아니다. [실제 문제지 PDF](assets/internal-lab-followup/generation-question.pdf) · [실제 정답·해설 PDF](assets/internal-lab-followup/generation-answer_explanation.pdf). 기계 증거 `data/internal_lab_phase1/followup-verification.json`은45 PNG·2 PDF 해시와 APK·검증 범위를 기록한다.
+
+
+## Official public data — 2026-12-12
+
+**PARTIAL — 실제 공개 데이터·조회 화면·5과목 PDF 준비·운영 OFF 패키지 구현/격리 검증 완료, 운영 적용 미실행.** 제품 `d1887f22`. Owner의 공식 입시 자료 구축 지시에 따라 종합 자료 조사→원본 확보→원문 셀 추출→기존 계약 매핑→서비스 연결을 수행했다. 기존 ce4379f6 / Wiki ea43c93d와 APP91 출시 산출물, 카드/그래프/UI를 보존했다. 전면 재설계·실제 학생 연구 반입·유료 AI·운영 DDL·콘텐츠 공개·결제 실행은 없다.
+
+### 공식 기관과 실제 원본
+
+| 기관 | 실제 확인 자료/경로 | 적용 학년도 / 게시일 | 확인 형식 | 확인 범위 |
+|---|---|---|---|---|
+| A. 대입정보포털 어디가 | [2028학년도 대학입학전형시행계획 주요사항 자료집](https://www.adiga.kr/uct/ces/archiveAjax.do) | 2028 / 2026-12-10 | PDF, HTML | ATTACHMENTS_ACQUIRED |
+| B. 한국대학교육협의회 | [2028학년도 대학입학전형기본사항 (2026.7.31 개정)](https://kcue.or.kr/news/sub02/sub01.php?at=view&idx=2764740&pagenumber=1) | 2028 / 2025-08-28 | PDF, HWP | ATTACHMENTS_CHECKED |
+| C. 경기도교육청 | [경기진학지원센터 관련 공식 안내](https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10102&nttSn=2378490&searchAt1=&searchValue1=) | 공시/정책 / 2026-10-22 | HTML | PAGE_VERIFIED |
+| D. 경기도교육청 경기진학정보센터 | [2027+2028 대학입학전형 시행계획 검색기](https://more.goe.go.kr/jinhak/subList/30300001883?nttSeq=415&pmode=detail) | 2027,2028 / 2026-05-06 | PDF, WEB | RESTRICTED_USE_DISCOVERY_ONLY |
+| E. 서울특별시교육청 교육연구정보원 / 서울진로진학정보센터 | [쎈(SEN)진학 프리뷰 2028 대입전형시행계획 요약](https://school.cbe.go.kr/os-h/M010602/view/5772139) | 2028 / 2026-06-05 | HWP | OFFICIAL_MIRROR_ATTACHMENT_CHECKED |
+| F. 시도교육청 진학지원센터 (부산·울산·인천·경남 등) | [2028 대학입학전형시행계획 톺아보기](https://dream.pen.go.kr/sb33.php?md=V&idx=23973) | 2027,2028 / 확인 미완 | PDF, HWP, HWPX | ATTACHMENTS_CHECKED |
+| G. 교육부 | [2026 학교생활기록부 기재요령 및 고교학점제 안내](https://star.moe.go.kr/web/contents/m20103.do?id=108056&schM=view) | 2028 / 확인 미완 | PDF, HTML | EXISTING_ARCHIVE_REUSED |
+| H. 한국교육과정평가원 | [2028 수능 예시문항 및 안내](https://www.suneung.re.kr/) | 2028 / 확인 미완 | PDF, HTML | EXISTING_MOE_ATTACHMENT_REUSED |
+| I. 한국교육개발원 | [2026년 교육기본통계 조사 결과 발표](https://www.kedi.re.kr/khome/mobile2/announce/selectAnnounceForm.do?article_sq_no=36467&board_sq_no=3&currentPage=1&selectTp=0) | 공시/정책 / 2026-08-26 | HTML | PAGE_VERIFIED |
+| J. 대학알리미 | [주요지표·신입생 경쟁률](https://m.academyinfo.go.kr/main/main0680/doInit.do?programId=main0680) | 공시/정책 / 확인 미완 | HTML | PAGE_VERIFIED_DATA_NOT_ACQUIRED |
+| K. 학교알리미 | [공개용데이터 및 Open API 개발 가이드](https://www.schoolinfo.go.kr/ng/go/pnnggo_a01_l2.do) | 공시/정책 / 확인 미완 | PDF, API, HTML | API_GUIDE_CHECKED |
+| L. 공공데이터포털 | [경상남도교육청_대입정보센터 자료실](https://www.data.go.kr/data/15177000/fileData.do) | 공시/정책 / 2026-10-27 | CSV, JSON, XML | API_SCHEMA_VERIFIED_NOT_CALLED |
+| M. 국가교육과정정보센터 | [2022 개정 교육과정 원문 및 2026 일부개정 고시](https://ncic.re.kr/bbs/eduNotice2022/list.do) | 2028 / 2026-01-21 | HTML | LIST_VERIFIED_ATTACHMENT_NOT_ACQUIRED |
+| N. EBSi | [2028학년도 고1를 위한 입시자료집](https://school.cbe.go.kr/seowongo-h/M010801/view/5563761) | 2028 / 2025-08-19 | PDF | OFFICIAL_MIRROR_LIST_VERIFIED |
+| O. 대학별 공식 입학처 | [대학별 시행계획·모집요강·공식 입결](https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf) | 2023,2024,2025,2027,2028 / 확인 미완 | PDF, HTML | EXISTING_AND_NEW_SOURCES |
+
+[기관별 메타데이터·첨부 URL·SHA·제한](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/data/internal_admissions/public_institution_survey.json), [어디가 종합 원본 manifest](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/data/internal_admissions/institutional_adiga_sources.json), [정량 집계](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/data/internal_admissions/public_data_counts.json)를 구분한다. 최신 홈페이지/목록 확인이 파일 확보나 환산 규칙 검증을 뜻하지 않는다.
+
+- 이번 범위 실제 확보: **PDF 9개**(어디가 4개 4,075쪽 + 대교협 기본사항·부산 2종·학교알리미 API 가이드·어디가 권장과목 인천 공개본 5개), **HWP 1개**, **공식 입결 HTML 12개**. 입결 9개 HTML에서 원문 연도를 확인해 추출했고 나머지 3개를 입결로 계수하지 않았다. XLS/XLSX/CSV/HWPX 원본 확보와 인증 API 데이터 호출은 **0**. API 가이드/명세 확인과 실제 API 데이터 확보는 별개다.
+- 대교협 기본사항은 2025-08-28 게시, **2026-07-31 개정** 55쪽. 파일 URL의 2026/10/20을 공식 개정일로 오인하지 않았다. 농어촌 요건 PDF19/인쇄15쪽을 텍스트와 렌더로 대조했다. 중·고 경로 학생+부모 / 초·중·고 경로 학생, 입학~졸업 연속기간·거주기록 요건을 구조화했으며 대학별 세칙과 개인 자격 판정은 분리한다.
+- 경기도 194대학 검색기는 상업적 이용·변형 불허를 확인하여 발견 경로로만 사용했다. 서울 원기관/EBSi WAF는 우회하지 않았다. 오송고 공식 첨부 SEN HWP는 실제 HWP 컨테이너·배포용 보호 플래그를 확인해 **본문 추출하지 않았다**. NCIC 2026-01-21 개정 목록은 확인했으나 상세 링크 404, 첨부 미확보다. 학교알리미는 학교 집계정보이며 학생 성적/입결이 아니다. 공공데이터의 게시판 메타데이터 허락은 연결 문항의 저작권 허락이 아니다.
+- 기존 `acquire.py`의 SHA 보관을 재사용하고 기본 실행은 로컬 SHA가 일치하면 재수집하지 않는다. `--refresh`만 새 관측을 수행하며 이전 관측을 보존한다. 원본은 Git 밖에 둔다. 해당 보관 경로의 보존 snapshot은 **40파일/40고유 SHA**, PDF18·HTML21·HWP컨테이너1(기존 확보분 포함), `/Users/woojinchang/Downloads/LegendStudy_OfficialAdmissions_20261212/official-source-snapshot.tar.gz`; index·SHA는 registry에 기록했다. 원문 공개 재배포는 허용 처리하지 않았다.
+
+### 실제 데이터 구축과 환산 범위
+
+[공식 입결](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/data/internal_admissions/official_outcomes.json): **2대학**, 확인 캠퍼스 **2개(연세 서울/미래)**, 가천은 **캠퍼스 미분리 버킷 1개**다. 2023·2024·2025 세 입학연도, **1,921개 학년도·전형·모집단위 조합**, **9,435개 공개 지표** 중 숫자 8,448 / null 987(미공개 891, 미해석 96). 농어촌 297조합 / 1,381지표. 합격자 개인 레코드 수가 아니다. 대학/캠퍼스 내 원문 모집단위 명칭은 가천73·미래16·서울141, 전형 명칭16·21·13; 현재 학과 동일성으로 자동 병합하지 않는다.
+
+[2028 종합 모집인원](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/data/internal_admissions/institutional_quotas_2028.json): 가천·건국·연세·중앙 **4대학 1,070건**, 농어촌 141건. 어디가 자료기준2026-10-20/게시12-10, PDF7·26·234·295쪽의 셀/행/열/항목 위치와 SHA를 연결했다. 본교/분교 표기를 실제 캠퍼스 명칭으로 추정하지 않았다. 대학 원문 교차확인 **PENDING**, 환산 catalog 비활성. **2028 실제 입결 0건**이다.
+
+원본과 일치한 추출 상태를 `EXTRACTED_SOURCE_CELL_MATCHED` 또는 `INSTITUTION_SUBMITTED_AGGREGATE_SOURCE_CELL_MATCHED`로 기록한다. 전형 전체 의미 검증 완료로 부풀리지 않는다. 모집인원/경쟁률/최종 충원합격 **순위**/등록자 평균/50·70·90%/대학별 환산점수·만점을 별도 지표로 보존한다. `x:1`은 분모1이 명시된 경우만 경쟁률로 파싱하며 비공개·미해석을0으로 만들지 않는다. 소스가 명시하지 않은 모집시기/분모/정확한 산식 revision은 unknown이다.
+
+서비스는 기존 **4개 binding**을 유지한다: 연세 서울·미래 및 건국GLOCAL 교과 성분 **3개**, 중앙 수능최저 전용 **1개**. 점수 계산 대학 **2개(3캠퍼스 범위)**, 조건까지 포함한 대학 **3개**, 전형 전체 총점 **0개**, 확률 **0개**, 새 VERIFIED binding **0개**. 가천의 기관 제출표 기반 후보 논리식1개(5/9등급 프로필2개)는 기존 deterministic Rule v2로 실행·합성 검산했지만 대학 원문 대조가 끝나지 않아 서비스에 노출하지 않았다. 경희 교과 가중·성취도 대체는 원문과 종합표가 일치하지만 등급 환산표 미공개로 공식 계산 범위를 늘리지 않았다. 지원자격/정성평가/전체총점은 임의 생성하지 않는다.
+
+기존 `internal_admissions_analyze.public_history`와 [공개 입결 화면](assets/official-data-20261212/admissions-history-390-1x.png)을 연결했다. 학년도·농어촌·당시 모집단위 필터와 출처 상세보기만 제공하며 현재 5등급 성적과 과거9등급 입결의 수치 차이/안정권/확률은 제공하지 않는다. 동일 대학ID+캠퍼스만 반환하며 개인정보 성적은 history 화면에 전달하지 않는다. compact DTO v2로 서울 응답을 **3,143,134→545,122bytes**로 줄였고 source URL/hash·표 위치를 복원 검증했다. 새 입결 DB/사용자 identity를 만들지 않는다. [오프라인 재현·Schema 매핑](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/tool/internal_admissions/README.md)을 따른다.
+
+### AI 응용 문제와 A4 PDF
+
+기존 Worker·작업 상태·실행권한·검수 receipt·unknown 재처리를 재사용한 5과목 계약/실제 Responses adapter를 준비했다. 기존 수능 자료는 `publication_allowed=false`/rights 미확인이므로 재사용하지 않았다. **국어·영어·수학·사회·과학 독립 제작 10문항**, 생성 전 원본 분석/평가 요소→문항·정답·해설→독립 검증→문제지/해설 PDF 계약을 구현했다. fixture 참조 답안·지원 계산 PASS와 실제 모델 의미 검증 NOT_RUN을 명시적으로 분리한다. 고정 fixture 난도를 AI 난도 조절로 표시하지 않는다.
+
+[문제지](assets/official-data-20261212/ai-questions.pdf)와 [정답·해설](assets/official-data-20261212/ai-answers.pdf)은 **A4 각5쪽**, 한글 TrueType 내장·수식·공통지문·표·그래프·이미지·문항/배점/페이지번호를 포함한다. 전체10쪽과 [Flutter 실제 완료 화면](assets/official-data-20261212/ai-five-subject-completed.jpg), [수식 미리보기](assets/official-data-20261212/ai-korean-math-preview.jpg), 실제 브라우저 다운로드 PDF를 확인했다. 별도 APP/WEB HTTP 요청이 같은 owner/job/콘텐츠/PDF를 복원하는 합성 서버 통합 검증을 통과했다. 실제 hosted 계정 간 공유·물리 기기 공유는 NOT_TESTED다.
+
+초기 V2 claim이 legacy provider binding을 반환하여 실제 생성 경로가 실패하는 결함을 발견했다. job에 고정한 binding을 claim에 사용하도록 수정하고 cold-cache HTTP/실제 화면으로 재검증했다. [증거·파일 해시·권리·실제 테스트](assets/official-data-20261212/ai-readiness.json) 참조.
+
+모델 제안은 [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) 생성 / [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 독립 검수다. 2026-12-12 공식 Standard 입력/출력 단가 $2/$10, $8/$40 per1M tokens. **문항당** 생성5k/3k + 검수8k/2k 가정 $0.184, 10문항 약$1.84, 제안 예산$5(승인·실측 아님). 전체 요청의 지시문/schema/입력과 출력 상한을 로컬 보수 예약하되 공급자 결제 hard cap으로 주장하지 않는다. 실제 유료 호출 **0회**; 실행 허가 기본false, source권리·모델·호출수·만료·예산 검사. 프리미엄/결제 계속HOLD.
+
+### 무료 기능 운영 준비와 실제 차단점
+
+[운영 후보 안내](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/supabase/candidates/internal_lab_release_20261212/README.md), [해시 고정 manifest](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/supabase/candidates/internal_lab_release_20261212/manifest.json), [62개 격리 검사](https://github.com/LC3808/legendstudy-app/blob/d1887f22d0ccda4627c84121a9573ae872c23177/supabase/candidates/internal_lab_release_20261212/test-result.json). **preflight → install 단일 transaction/기본OFF → postflight → 기능별 실제 검증 → guarded enable**, OFF/데이터 보존 복구까지 실행 가능한 SQL로 준비했다. install SHA `e6da219d026ecdca019d77d3dd329436ff5e829529a3aca26e237736a3e7e39d`. fixture/observed lifecycle definitions는 운영 설치 대상이 아니다. Owner 승인 전 운영 적용하지 않는다.
+
+실제 read-only metadata에서 신규 내신 table/RPC 미설치, 기존 개인 학습·목표·회원탈퇴 계약과 private bucket4종을 확인했다. 서로 다른 탈퇴 잠금 seed를 발견하여 기존 lifecycle lock을 신규 mutator12개 앞에 재사용했고, hosted 기본 ACL의 광범위 자동권한을 격리 재현해 신규 domain allowlist로 제한했다. 기존 서비스의 함수/권한/bucket을 변경하지 않았다. `internal_lab_capabilities()`는 전 기능false, peer/AI는 상수false. HTTP 환산 Gateway도 literal boolean true가 아니거나 RPC가 없으면 **503 FEATURE_DISABLED**로 닫는다.
+
+출시 차단은 실제 Auth JWT/PostgREST/APP·WEB 계정전환/탈퇴 worker 검증, TLS Gateway 배포다. 학교 기능은 추가로 신뢰 가능한 byte validator·권리 검수·Storage API와 signed URL·실제 파일 purge consumer/receipt가 필요하다. 로컬 Docker daemon 부재로 실제 Supabase Auth를 검증하지 못했으며 GUC fixture를 실제 JWT 성공으로 보고하지 않는다. 삭제 outbox는 물리 파일 삭제 worker가 아니다. 기능별 검증으로 분리해 학교/전 대학 구축/유료 AI 때문에 기본 성적 출시를 막지 않는다.
+
+### 검증·보존·다음 작업
+
+- 전체 Flutter **3,091 PASS /11 SKIP**. 이후 compact history 최종 변경은 별도 입시 focused 검증. 최종 입시 Python **130 PASS**, Flutter 입시 **30 PASS**, Analyze PASS. [통합 검증·빌드·해시](assets/official-data-20261212/verification.json)에 범위와 중복 집계를 구분했다.
+- AI Python47 PASS, generation Flutter16 PASS, 추가 UI 렌더3 PASS, 공통 로컬 HTTP14 PASS, production Gateway12 PASS(입시 Python 집계에 포함, 중복 합산 금지). 운영 후보 PG17 **62 checks PASS**, manifest PASS. 실기기 OCR는 Owner 결정대로 이번 범위 제외.
+- 운영 DDL/배포/유료AI/연구학생 반입0. APP91 1.0.9(91) RELEASED·기존 학습/논술/수능 보존. 개인 인사이트의 기존 실제 기록·그래프, peersOFF와 인과 단정 금지 유지.
+- 급식 자랑은 별도 worktree/branch 유지. 공식 main `8c0cb599` 기준 최종UI/출시준비 Flutter123+OFF4·SQL154/복구7·양OS/WEB BUILT, 운영/실계정·기기/UGC운영 검증 잔여. 본 내신 작업에서 병합·배포하지 않았으며 먼저 준비된 무료 기능의 독립 출시 정책을 유지한다.
+- 다음: 접근 가능한 대학 원문으로 신규 후보 대조, 미해석96·캠퍼스/전형시기 불명 항목 보완, 2028 모집단위/정성·권장과목 coverage 확대; 실제 Auth/Storage/탈퇴 검증 및 Owner 운영 결정; 별도 승인 범위에서 소량 모델 실행 후 과목별 의미 검증. 2028입결·합격확률·전 대학 전체 환산·대량AI·실제학교원본권리·물리기기·운영출시는 미완료다.
+
+보존 검토7항: 원 발표/개정/입학연도/관측시점 분리, 원본 SHA·locator 유지, append revision과 conflict 보존, 기존 대학/사용자 식별체계 재사용, 개인 Learning/Decision과 공개 Outcome 분리, 공개 사실/원문권리·개인삭제 목적범위 분리, 파생 환산/입결 비교/예측의 기준·재계산·5/9체계 분리. 실제 학생의 자료 수집을 승인하거나 추가하지 않았다.
+
+최종 제품 소스 `d1887f22`의 WEB debug JavaScript 및 Android 격리 검수 APK **BUILT**. APK `com.legendstudy.app.internallabqa`, 1.0.9-internal-lab-qa(91), emulator 로컬 Backend 전용이며 실제 기기 설치/배포는 NOT_TESTED다. WEB WASM 사전 검사와 Android AGP/Kotlin 향후 지원 경고는 남아 있으나 해당 빌드는 성공했다. 실제 브라우저에서 [공개 입결](assets/official-data-20261212/admissions-history-live.jpg) → [농어촌 필터](assets/official-data-20261212/admissions-rural-live.jpg) → 원문 SHA/셀 위치를 확인했다. 합성 학생 성적과 공개 기관 입결을 구분하며 환산 입력이 불충분할 때 수치를 만들지 않는 상태도 확인했다. 검수 URL `http://127.0.0.1:9081/`, 재시작 계약은 제품 소스의 `tool/internal_lab_review/README.md`를 따른다.

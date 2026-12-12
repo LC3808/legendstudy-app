@@ -1,2 +1,6 @@
 # Generated review PDFs preserve xref byte offsets and trailing spaces.
 wiki/assets/internal-lab-followup/*.pdf binary
+
+wiki/assets/official-data-20261212/*.pdf binary
+
+wiki/assets/official-data-20261212/ai-font-OFL.txt whitespace=-blank-at-eol

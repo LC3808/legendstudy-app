@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
-**내신 LAB PARTIAL:** [후속 구현·검수판](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12). 목표성적 SQL저장·복원, 대학/학습그래프·건국GLOCAL교과 규칙, 합성응용문제/분리PDF 구현. Flutter3084·SQL37·Python113·HTTP13·AnalyzePASS, WEB/AndroidQA BUILT. Hosted·완전총점·일반AI/실촬영·프리미엄 미완. 기존 UI/APP91·연구/셀티/결제 HOLD 보존.
+**내신 LAB PARTIAL:** [공식 데이터·운영준비](internal-lab-phase0-20261212.md#official-public-data--2026-12-12). 2028모집1070·공개지표9435, 입결화면·5과목한글PDF·기본OFF설치패키지 구현. Flutter3091/11SKIP·SQL62·AnalyzePASS. 실제Auth/Storage·원문대조/전체환산·유료AI·운영배포미완. APP91·UI·기존HOLD보존.
 
 **급식 PARTIAL:** [최종UI·출시준비](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). Flutter123+OFF4·양OS/Web BUILT·17렌더, SQL154/복구7보존. 수동승인 유지·OS푸시후속. 운영적용/실계정·기기/UGC운영 잔여. 내신병행.
 
