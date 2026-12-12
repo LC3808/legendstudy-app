@@ -2,7 +2,7 @@
 
 공식 기준: **LC3808/legendstudy-app origin/main:wiki/**. 검증 시점·범위를 구분한다. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
-[APP90 디자인·실기기 이력](student-activation-ui-20261130.md#2026-12-08-precision-neon-최종-확정-및-출시-검증) 보존. 최신 출시는 아래 APP91 항목 참조.
+[12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 사용자확보·무료단계출시우선, 통합프리미엄완성후공동출시·신규구독HOLD. 기존논술/광고·진행개발유지.
 
 [내신2028 설계](internal-lab-2028-design.md): Codex완료·Claude교차검증대기. 구현·자료반입·진접고OCR·운영HOLD.
 
@@ -24,7 +24,7 @@
 
 ## P0 논술 LAB 운영 장애 — 2026-11-26 22:43 KST Owner 보고
 
-11/26 Owner 정상 작동 확인으로 DONE. [당시 상세·QA 한계](history/status-checkpoints.md#2026-12-08-registry-복구-상세-상태-보존) 보존. 영향 분석·만료 감시는 후속이며 신규 운영 적용 별도 승인.
+11/26 Owner확인 복구DONE. [상세·후속](finance-auth-renewal-20261117.md), [역사 보존](history/status-checkpoints.md#2026-12-08-registry-복구-상세-상태-보존).
 
 ## APP 실제 출시와 다음 후보
 

@@ -1,5 +1,9 @@
 # LegendStudy Product Family Architecture
 
+## 2026-12-12 사용자 확보 우선
+
+[최신 제품·수익화 결정](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄)을 우선한다. 신규 회원/활성/재방문·학습/성적 기록·학교 콘텐츠·신뢰도 확보가 현 단계 목표다. 완성된 무료 기능은 독립적으로 단계 출시하며 무료 오답노트가 최우선이다. 수능·내신 프리미엄은 통합 서비스 완성 후 함께 출시, 단독 출시 및 신규 상품 등록/결제 활성화 HOLD. APP/WEB 공통 서버 entitlement와 동일 identity를 사용하고 기존 논술 첨삭권 원장은 분리한다. 진행 중인 개발·설계 결과와 APP90/91 산출물은 보존한다. 아래 과거 우선순위와 충돌하는 부분은 이번 결정으로 대체한다.
+
 ## Post-audit Owner alignment — 2026-09-30
 
 Cross Review A/B와 Owner 교차검토의 **HEALTHY_WITH_DEBT** 판정을 유지한다.

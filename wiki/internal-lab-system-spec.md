@@ -222,7 +222,7 @@ DSL v1은 JSON AST allowlist. 입력 leaf=`course`, `context`, `csat`의 명명 
 |---|---|---|
 | N1 체험단위 | 교과군/공식세부과목, 교육과정변경·수능/내신체험공유범위·문항수 | resolver/policy확정전claim불가, 횟수policy변경초기화금지 |
 | N2 보상·회수 | 가치delta판정담당, 지급량·유효기간·기여분쟁·기사용분회수 | award/expire/reversal실제발행0 |
-| N3 상품 | 통합feature·기간·quota·가격·points환산/중첩·환불·만료중세션 | grant/quote실제상품미활성 |
+| N3 상품 | 확정된 수능/내신 통합 프리미엄 내 세부feature·기간·quota·가격·points환산/중첩·환불·만료중세션 | grant/quote실제상품미활성 |
 | N4 권리 | 학교기출원본/파생/AI변형허용근거, 공개승인역할·이의신청 | verified rights없는공개/생성0 |
 | N5 연구 governance | 진접고/향후dataset 목적·적법취득·동의·비식별검수·접근자·retention/철회 | source보존만, 전수OCR·ImportHOLD |
 | N6 개인정보 보관 | 개인원본/초안/학습·연구·transaction·suppression·provider사용고지 | 정해지지않은장기보관/재가입지문수집0 |

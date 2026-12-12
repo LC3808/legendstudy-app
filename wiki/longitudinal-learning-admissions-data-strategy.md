@@ -668,3 +668,10 @@ Source: Owner의 2026-09-24 Longitudinal Learning & Admissions Data Strategy 지
 CODE_CHANGED:NO · DATABASE_CHANGED:NO · MIGRATION:NO · PRODUCTION_MUTATION:0.
 전략/문서 handoff만 완료; 신규 엔진·데이터 수집·공유·알림·결제·Daily Sync 착수 없음.
 PUSH:NO. 현재 기능/Owner E2E와 검증 수치는 [current-status](current-status.md)에 유지한다.
+
+
+## 2026-12-12 사용자 확보와 최소 데이터
+
+[Owner 최신 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄)이 현재 우선순위다. 학습/성적 기록과 학교별 콘텐츠 축적은 학생에게 지속적인 학습 가치를 제공하기 위한 것이며 신규 수집량 자체가 목표가 아니다. 기존 Analytics/운영 원장으로 [공통 KPI 정의](admin-integrated-analytics-task10.md#2026-12-12-사용자-확보-kpi-정의)를 재현한다. 미연결 이벤트를 0이나 실제 전환으로 보고하지 않고 신규warehouse/행동원장/광고전송을 만들지 않는다. 기존 목적·권한·삭제·보존 계약을 유지한다.
+
+이번 지표 정의의 보존 검토: ①가입/학습완료/채점/확정성적/유효기여 발생시각과 수신시각을 분리 ②기존 canonical ID·원천·정의version으로 재현 가능한 범위만 집계 ③원장 UPDATE/삭제 대신 읽기 파생, 정정·탈퇴 후 과거 수치 재현 한계 표기 ④APP/WEB 동일학생 ID 재사용, 미연결 익명ID는 억지 병합하지 않음 ⑤행동 telemetry/학습 Learning/거래 사실을 분리하고 활동을 입시 Outcome으로 오인하지 않음 ⑥최소집계·접근통제·학교 소규모집단 식별 방지, 새 데이터 수집/보관 확대0 ⑦집계는 파생값이며 분모/기간/완결성/definition version 표시. 신규 storage 또는 UPDATE semantics 선택은 없다.

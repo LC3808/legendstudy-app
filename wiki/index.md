@@ -19,6 +19,8 @@ not an inferred promotion of a whole roadmap. Current is not historical evidence
 
 ## Task Routing Map
 
+사용자 확보/무료 단계 출시/통합 프리미엄: [12/12 Owner 최신 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄) → [공통 KPI](admin-integrated-analytics-task10.md#2026-12-12-사용자-확보-kpi-정의). 기존 논술·광고 유지, 신규 구독 활성화 HOLD.
+
 무료 오답노트 출시: [12/12 운영 적용·APP91·검증범위](task03-mixed-scoring-20261111.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보) · [정식 산출물/업데이트 설명](app-release-89-preparation-20261125.md#2026-12-12-무료-오답노트-운영-적용과-app91-출시-후보). 양OS BUILT, 업로드Owner절차.
 
 2026-12-06 모의고사 고1·고2 확대: [932조합 채점 연결·등급E18·QA 및 출시 잔여](task03-result-ux-20261111.md#2026-12-06-고1고2-포함-정답등급-운영-연결). 앱 배포0, 전체 PARTIAL.
