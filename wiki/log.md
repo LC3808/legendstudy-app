@@ -6562,3 +6562,8 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 ## 2026-12-12 달력 계정 동기화
 
 제품b99a5c6b. 기존Home revision/RPC 재사용, 학교·시험 선택 계정 저장·CAS·첫이관·재진입/복귀 갱신. 개인D-Day/입시계약보존. Flutter27/SQLdelta1/AnalyzePASS·운영0/적용대기. [적용순서·검증](home-personalization-and-events.md#계정-간-달력-표시-설정-동기화--2026-12-12).
+
+
+## 2026-12-13 달력 동기화 운영 DB 적용
+
+Owner 설치 후 [운영 검증](home-personalization-and-events.md#2026-12-13-운영-db-적용-확인) PASS. b99a5c6b 함수 본문·열·RLS·권한 확인. 실제 두 기기 NOT_TESTED, 앱 배포 대기.
