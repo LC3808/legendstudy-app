@@ -1,3 +1,7 @@
+## 2026-12-13 — Claude 독립 통합 리뷰 결과 공식 반영 (Owner 승인)
+
+Owner 승인으로 12-12 급식 단독 리뷰와 12-13 APP92 통합 리뷰 결과를 공식 Wiki에 선택적으로 반영했다. 검토 `b99a5c6b`(급식+D-Day)·`06a5a395`(내신 LAB)·main `a46fef28`. **급식 P0는 과거 문제이며 해소를 재현 확인했다**(비로그인 4경로 NOT_FOUND, `visible()` NULL→false) — 현재 미해결 아님. `deployment_guard.sql`이 worker 배포 순서 P2를 해소. 달력 UI/UX 검토 종료(방점 유지·개인 D-Day 미복제 코드 검증). **차단: `flutter test` 2,933 PASS/9 skip/6 FAIL(exit 1)** — D-DAY 단언 4건(플래그 ON에도 실패)·급식 플래그 미가드 2건, analyze clean. 급식 진입 버튼 어포던스 개선 권고. 내신 LAB 머지 충돌 20파일(main→통합은 충돌0). 운영 SQL: 급식 미적용, 달력 동기화는 12/13 적용 완료이므로 `calendar-sync-install.sql` **재실행 금지**(rollback 선행). APP92 권장 범위 = 급식 자랑 + D-Day. 호스티드·실기기·실계정은 NOT_TESTED, AI API 401은 미해결. 제품코드 병합·수정0, 운영 적용0. Claude 리뷰 작업 종료. [전문](roadmap-monetization-and-in-app-learning.md#app92-integration-review--20261213)
+
 ## 2026-12-12 — 내신 LAB 소비자 UI 품질 개선
 
 제품ee9bec26 전용브랜치. 12주요화면·공통여백/타이포·숫자/차트·간결한 입력/대학/PDF/인사이트 적용, 전23장byte보존·후73장. Flutter3047PASS/11SKIP·AnalyzePASS, WEB실제86.50→88.00/원본보존·PDF확인. WEB/별도AndroidQA BUILT, 운영·APP91·Backend변경0. 물리촬영제외·Hosted/Owner시각검수잔여. [개별 전후](internal-lab-ui-spec.md#2026-12-12-소비자-ui-품질-개선)·[구현/검증](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12).
