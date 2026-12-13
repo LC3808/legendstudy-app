@@ -1,3 +1,7 @@
+## 2026-12-13 — APP92 출시 전 Claude 독립 통합 리뷰
+
+검토 `b99a5c6b`(origin/codex/meal-release-integration-20261212, 급식+D-Day)·`06a5a395`(내신 LAB)·main `a46fef28`. 급식 12-12 **P0 해소를 원본 재현 스크립트로 직접 확인**(guest 4경로 NOT_FOUND, `visible()` NULL→false), 격리 SQL 약 215 PASS, `deployment_guard.sql`이 12-12 P2 해소. 달력은 방점 유지·개인 D-Day 미복제를 코드로 검증. LAB은 농어촌 토글 제거 및 전형 계층화 확인, AI API 401 미해결. **차단: `flutter test` 2,933 PASS/9 skip/6 FAIL(exit 1)** — D-DAY 단언 4건(카드 제목 변경 미반영, 플래그 ON에도 실패)·급식 플래그 미가드 2건. Analyze clean. 머지 시뮬레이션 main 충돌0 / LAB 충돌 20파일(전부 abort). APP92 권장 범위 = 급식 + D-Day, 내신 LAB 제외. 제품코드 수정0·운영적용0·AI 호출0. [전문](roadmap-monetization-and-in-app-learning.md#app92-integration-review--20261213)
+
 ## 2026-12-12 — 급식 자랑 출시 전 Claude 독립 코드 리뷰
 
 검토대상 `58008f25`(origin/codex/meal-community-20261212; main에는 제품코드 미포함). 격리PG17.11 재현 SQL161PASS(격리65·차단48·알림41·롤아웃7)+probe3종, Flutter3.47.6 전체2898PASS/9SKIP·AnalyzePASS·급식5파일63PASS. Muselry 54e20f0 read-only 대조로 단방향→양방향 차단 하드닝 확인, 자원/인증정보 혼입0. **P0 1건**: `meal_private.visible`이 비로그인시 NULL을 반환해 PL/pgSQL `IF NULL` 가드가 무력화 → 게스트가 pending/hidden 글의 본문·닉네임·학교·사진까지 도달(`verify_jwt=false` meal-media 경유). 수정SQL 검증완료. Codex 이관용 패치 `supabase/candidates/meal_community_20261212_p0_visible_fix/` 정리(58008f25에 git apply 확인, 회귀10건이 수정전 실패함을 선확인, 적용후 격리 171PASS). P1 0건, P2 1(worker 배포순서), P3 5. 판정 **PASS WITH FIXES**, 운영DB적용은 수정 전 BLOCKED. 제품코드·운영DB·Worker·Muselry·내신LAB·Codex브랜치 변경0. [전문](roadmap-monetization-and-in-app-learning.md#independent-pre-release-review--20261212).

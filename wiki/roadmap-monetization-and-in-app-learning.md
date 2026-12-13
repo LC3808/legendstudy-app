@@ -858,3 +858,91 @@ P0 1건. 운영 DB 적용 전에 `apply.sql`을 고쳐야 한다. **아직 운�
 설계 전반의 보안 수준은 높다. 단일 RPC 게이트웨이, 전면 권한 revoke, restrictive Storage 정책, 양방향 차단, 읽기 시점 알림 재평가, fail-closed rollback은 이 규모의 제품에서 드물게 견고하다. 발견된 결함은 그 설계의 틈이 아니라 **한 함수의 3값 논리 한 줄**이며, 수정 범위도 그에 상응한다. 불필요한 개선 제안이나 반복 검증으로 출시를 지연시킬 사유는 없다.
 
 검토 환경: 격리 PostgreSQL 17.11 loopback cluster(운영 자원 미사용), Flutter 3.47.6/Dart 3.13.5, detached review worktree. 운영 DB·Worker·Muselry·내신 LAB·Codex 브랜치 변경0.
+
+### APP92 integration review — 20261213
+
+Claude 독립 통합 리뷰. 제품 코드 수정0·운영 적용0·스토어 제출0·AI API 호출0. 격리 PostgreSQL 17.11(UTF-8/en_US.UTF-8, 운영 자원 미사용), Flutter 3.47.6/Dart 3.13.5, detached review worktree.
+
+**A. 실제 검토한 제품 및 commit**
+
+| 대상 | commit | 비고 |
+| --- | --- | --- |
+| APP92 통합 후보 | `origin/codex/meal-release-integration-20261212` @ `b99a5c6b` | 급식 자랑 + D-Day 통합 달력, main 기반 |
+| 내신 LAB | `origin/codex/internal-lab-phase1-20261212` @ `06a5a395` (제품 tip `b887aed3`) | 통합 브랜치에 미포함 |
+| 공식 main | `a46fef28` | 문서만, 제품코드 미포함 |
+| 이전 Claude 리뷰 기준 | `58008f25` | 2026-12-12 급식 단독 리뷰 |
+
+**B. 기능별 최종 판정**
+
+- **급식 자랑 — PASS WITH FIXES.** 12-12 P0(비로그인 3값논리 노출) 해소를 직접 재현 검증했다. 내 원본 재현 스크립트를 `b99a5c6b`에 그대로 실행해 guest의 feed·detail·comments·image 4경로 전부 `NOT_FOUND`, `meal_private.visible()`가 NULL이 아닌 false를 반환함을 확인했다. 격리 SQL 스위트 재실행: test_isolated 83 / test_block_contract 48 / test_notifications 50 / test_rollout 7 / test_deployment_guard 8 / test_guest_http 19 / verify_package 31파일 = **약 215 PASS**. 12-12 P3로 지적한 `value` 누락 무음 처리도 `INVALID_VALUE`로 수정 확인. 즉시 공개(auto-publish) 전환 및 `moderate approve`→`restore` 교체도 확인했다.
+- **D-Day 통합 달력 — PASS WITH FIXES.** 7열 탁상달력, 숫자 상단 방점, 날짜 선택 패널, 학교 일정 선택적 고정, 주요 일정 4개+더보기를 코드와 렌더 양쪽에서 확인했다. 요구 규칙 2건을 코드로 직접 검증: 방점 집합은 `rows`·`exams`·`pins` 합집합이라 **고정 해제 후에도 방점이 유지**되고, 고정 경로는 `calendarPreferencesProvider.pin()`만 호출해 **개인 D-Day(day_targets)를 복제하지 않는다**.
+- **내신 LAB — PARTIAL, APP92 미포함 권고.** 농어촌 토글이 `b887aed3`에서 제거되고 학년도→모집시기→전형 유형→세부 전형→모집단위 계층으로 교체된 것을 확인했다(기본값 '전체 전형'). 부분점수는 '전형 총점 아님'·'교과 부분점수'로 명시되고 합격 확률은 부정 문구로만 등장한다. AI API HTTP 401은 **미해결**이며 생성 성공 0이다.
+- **통합 빌드 — BLOCKED.** 아래 C.
+
+**C. 실제 출시 차단 문제**
+
+**C-1 (P1). 통합 후보가 자체 테스트 게이트를 통과하지 못한다.** `b99a5c6b`에서 `flutter test` 결과 **2,933 PASS / 9 skip / 6 FAIL, exit code 1**. `flutter analyze`는 No issues found. 원인은 두 가지이고 둘 다 테스트측 결함이며 제품 동작 결함은 아니다. 그러나 릴리스 게이트가 RED이므로 수정 전 APP92 빌드를 진행하지 않는다.
+
+| 실패 | 파일 | 원인 |
+| --- | --- | --- |
+| 4건 | `test/widget_test.dart` ×2, `test/day7_school_test.dart` ×2 | main의 `day_target_card.dart:28` `title: rep?.label ?? 'D-DAY'`가 통합 브랜치에서 `title: 'D-Day · 학교 일정'`(`:130`)로 변경됐는데 `find.text('D-DAY')` 단언이 그대로다. **`MEAL_COMMUNITY_ENABLED=true`로 재실행해도 동일하게 실패**한다. |
+| 2건 | `test/meal_profile_sheet_test.dart` | 신규 테스트가 피처 플래그를 가드하지 않는다. 기본(플래그 OFF) 실행에서 `급식 자랑` 텍스트를 찾지 못한다. `--dart-define=MEAL_COMMUNITY_ENABLED=true`로 재실행하면 통과를 확인했다. |
+
+**D. 출시 전 수정 권고**
+
+1. C-1의 6건. D-DAY 4건은 단언 문자열을 현재 제목으로 교정, 급식 2건은 플래그 가드 추가(다른 급식 테스트와 동일 방식).
+2. 급식 진입부 어포던스(F-1). 저비용이고 첫 진입 화면이라 출시 전 처리를 권고한다.
+
+**E. 출시 이후 개선 가능 사항**
+
+- LAB `연도별 공개값` 추세 차트가 데이터 2점일 때 카드 높이 대부분이 빈 공간이다(`wiki/assets/lab-general-admissions-20261212/admissions-history-trend-390-1x.png`). 값은 하단에 텍스트로 중복 표기된다. n이 작을 때 차트 높이를 줄이거나 비교 표기로 대체하는 편이 낫다. LAB은 APP92 범위 밖이라 출시 후 처리로 충분하다.
+- 12-12 P3 잔여: PNG 전용 저장 비용, `sort=popular` LIMIT 미푸시다운, 차단 사용자 like 행 잔존, 익일 재승인 중복 학교 알림.
+
+**F. UI/UX 문제 및 실제 화면 근거**
+
+- **F-1 (출시 전 권고). 급식 진입부가 세그먼트 탭처럼 보인다.** `wiki/assets/meal-community-20261212/ui-390-entry.png`에서 `🍴 오늘 급식`(정적 제목 텍스트)과 `📷 급식 자랑`(파란 채움 pill)이 한 줄에 놓여, 사용자는 "급식 자랑 탭이 선택된 상태"로 읽는다. 실제로는 `급식 자랑`이 `home_meal_card.dart`의 `_MealCommunityHeader` 안 `FilledButton.tonalIcon`이고 `/meals/community`로 **이동**하는 버튼이다. 현재 보이는 본문은 선택된 탭의 내용이 아니라 오늘 급식이다. 같은 화면 아래 `급식 사진 자랑하기`(OutlinedButton, 작성 화면으로 이동)가 따로 있어 이름도 인접하다. 이동 버튼임이 드러나게 바꾸는 편이 낫다(우측 정렬·chevron·테두리 버튼 등). 전면 재설계는 필요 없다.
+- **달력 — 문제 없음.** `calendar-selected-day.png`에서 월~일 헤더(토 청색/일 적색), 숫자 상단 방점, 오늘(채움 원)과 선택일(연한 박스)의 구분, 선택일 패널 `12월 14일 월요일 / 기말고사(1,2) / 고정`이 확인된다. `calendar-final-many-collapsed.png`에서 `나의 주요 일정` 4개 후 `일정 2개 더보기`가 확인된다. 빈 상태 문구도 `등록된 일정이 없어요.`·`고정한 일정이 없어요.` 2종이 있다.
+- **LAB — 지적사항 해소 확인.** `results-390-1x.png`에서 특정 특별전형이 아니라 `입학 학년도 / 전체 전형(모집시기·전형 유형·세부 전형) / 모집단위` 계층이 보이고, 결과 카드가 `학교생활우수자전형`·`강원인재(일반)전형` 등 일반 전형으로 나열된다.
+
+**G. 제품 통합 상태 및 통합 순서**
+
+머지 시뮬레이션은 전용 scratch worktree에서 `--no-commit --no-ff`로 수행하고 전부 abort·reset 했다. 커밋·푸시0.
+
+| 머지 | 결과 |
+| --- | --- |
+| `origin/main` → 통합 브랜치 | **충돌 0** |
+| `origin/codex/internal-lab-phase1-20261212` → 통합 브랜치 | **충돌 20파일** |
+
+LAB 충돌 20파일 중 제품코드 7(`lib/app/router.dart`, `day_target_card.dart`, `notification_models.dart`, `notifications_page.dart`, `profile_page.dart`, `settings_page.dart`, `.gitattributes`), 테스트·도구 3, candidate JSON 1, wiki 9. `day_target_card.dart`와 알림 모델을 두 기능이 함께 건드려 기계적 해소가 아니다. LAB 분기점(`4b6e8dd7`)이 통합 분기점(`42e4ca4b`)보다 훨씬 오래됐다.
+
+권고 순서: ① 통합 브랜치에서 C-1 6건 수정 → ② 통합 브랜치를 main에 병합(충돌 0) → ③ 내신 LAB은 main 재기반 후 별도 병합. ③을 APP92에 끼워 넣지 않는다.
+
+**H. 운영 SQL 적용 순서 및 주의사항**
+
+두 패키지는 서로 독립이며 순서 제약이 없다. 각 패키지 내부 순서는 지켜야 한다.
+
+급식: `precheck.sql`(읽기) → `apply.sql` → `notifications.sql`(+`notifications_consumers_before.sql`/`notifications_consumers.sql`) → **`deployment_guard.sql`(읽기 전용 게이트)** → meal-media Edge·worker 배포 → `postcheck.sql` → `activate.sql`(마지막, 실계정 QA 승인 후).
+
+- `deployment_guard.sql`은 12-12에 내가 P2로 지적한 "worker를 apply.sql보다 먼저 배포하면 탈퇴가 전면 실패" 문제를 **해소한다.** apply/notifications 설치, 비공개 `meal-photos` 버킷 계약, restrictive Storage 정책, 커뮤니티 비활성, 학교 알림 트리거, RLS·권한 계약을 모두 검사하고 하나라도 어긋나면 예외로 배포를 막는다. 예외가 나면 Edge/worker 배포를 중단한다.
+- `activate.sql`은 `enabled`·`notifications_enabled`를 동시에 켠다. 앱 컴파일 플래그는 별도로 OFF 유지가 가능하다.
+
+달력 계정 동기화: `calendar-sync-preflight.sql`(읽기) → `calendar-sync-install.sql` → `calendar-sync-postflight.sql`(읽기).
+
+- `calendar-sync-install.sql`은 `public.my_home_configuration()`과 `public.save_my_home_configuration(jsonb,bigint)`의 **md5 preimage를 고정 검사**한다. 운영 정의가 조금이라도 다르면 `HOME_RPC_PREIMAGE_CHANGED`로 중단된다. 선행 preflight로 해시를 먼저 확인한다.
+- **재실행 불가.** 1회 적용 후 다시 돌리면 교체된 함수의 md5가 달라 같은 예외가 나고, `add column`도 실패한다. 재설치가 필요하면 `calendar-sync-rollback.sql`을 먼저 적용한다.
+- 신규 테이블·신규 공개 RPC 생성 0. 기존 `home_configuration_revisions`에 nullable jsonb 1열 추가 및 기존 Home RPC 2개 교체뿐이다. 기존 입시 일정 DB를 중복 구축하지 않는다.
+
+**I. APP92 권장 출시 범위**
+
+**급식 자랑 + D-Day 통합 달력.** 내신 LAB 제외. 근거: 통합 브랜치가 이미 두 기능을 담고 main과 충돌 0인 반면 LAB은 20파일 충돌에 분기점이 오래됐고, AI API 401이 미해결이다. 통합 프리미엄 출시 HOLD 유지, 셀티 합격 가능성 예측은 추후. 최종 결정은 Owner.
+
+**J. Codex가 수행해야 할 최종 잔여 작업**
+
+1. C-1 테스트 6건 수정 후 `flutter test` 녹색 확인.
+2. F-1 급식 진입부 어포던스 조정.
+3. 실기기·실계정 검증(K).
+4. 통합 순서 G의 ①②.
+
+**K. 미검증 항목 (NOT_TESTED)**
+
+실제 Supabase 호스티드 환경 전반(모든 SQL·Edge 검증은 격리 cluster와 합성 loopback gateway 기준), 실기기 카메라·HEIC 업로드, 실계정 2기기 달력 동기화, 실제 탈퇴 worker 실행, APP92 빌드·스토어 제출. AI API HTTP 401은 미검증이 아니라 **미해결**로 구분한다. 격리 환경 PASS를 운영 검증 PASS로 해석하지 않는다.

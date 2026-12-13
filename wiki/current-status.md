@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** [후속 구현·검수판](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12). 목표성적 SQL저장·복원, 대학/학습그래프·건국GLOCAL교과 규칙, 합성응용문제/분리PDF 구현. Flutter3084·SQL37·Python113·HTTP13·AnalyzePASS, WEB/AndroidQA BUILT. Hosted·완전총점·일반AI/실촬영·프리미엄 미완. 기존 UI/APP91·연구/셀티/결제 HOLD 보존.
 
-**급식 PARTIAL·운영적용 BLOCKED:** [독립리뷰·최종UI](roadmap-monetization-and-in-app-learning.md#independent-pre-release-review--20261212). 제품코드PASS(2898·Analyze)·격리SQL161PASS. **P0**: 비로그인 3값논리로 미승인/숨김글 노출, apply.sql 수정 전 적용금지(운영미설치·영향0). UGC충족. 실계정·기기 잔여.
+**APP92 통합후보 BLOCKED:** [통합리뷰](roadmap-monetization-and-in-app-learning.md#app92-integration-review--20261213) `b99a5c6b`=급식+D-Day. 급식P0해소 재현확인·격리SQL215PASS·Analyze clean. **flutter test 6건 실패**(D-DAY단언4·급식플래그2, 테스트). main충돌0·LAB충돌20. APP92=급식+D-Day 권고. 실계정·기기 잔여.
 
 ## 2026-12-12 오답노트
 
