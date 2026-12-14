@@ -178,6 +178,7 @@ String mealError(Object e) {
     'OPERATOR_REQUIRED': '관리자만 이용할 수 있어요.',
     'REVIEW_CHANGED': '게시글이 수정되었어요. 다시 확인해 주세요.',
     'SCHOOL_REQUIRED': '학교를 먼저 설정해 주세요.',
+    'INVALID_PUBLIC_NAME': '공개할 수 있는 닉네임으로 변경해 주세요.',
     'NICKNAME_REQUIRED': '닉네임을 먼저 설정해 주세요.',
     'TERMS_REQUIRED': '커뮤니티 이용 기준에 동의해 주세요.',
     'RESTRICTED': '현재 커뮤니티 이용이 제한되어 있어요. 문의하기에서 도움을 요청해 주세요.',

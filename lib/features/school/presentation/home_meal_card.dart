@@ -408,16 +408,25 @@ class _MealCommunityHeader extends StatelessWidget {
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       Text(title, style: Theme.of(context).textTheme.titleMedium),
-      FilledButton.tonalIcon(
+      FilledButton(
+        key: const Key('meal-community-entry'),
         style: FilledButton.styleFrom(
           backgroundColor: AppTokens.primary,
           foregroundColor: Colors.white,
           minimumSize: const Size(0, 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         ),
         onPressed: () => context.push('/meals/community'),
-        icon: const Icon(Icons.photo_camera_outlined, size: 20),
-        label: const Text('급식 자랑'),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.photo_camera_outlined, size: 18),
+            SizedBox(width: 6),
+            Text('급식 자랑'),
+            SizedBox(width: 4),
+            Icon(Icons.chevron_right_rounded, size: 20),
+          ],
+        ),
       ),
       TextButton(
         onPressed: () => context.push('/my/school'),

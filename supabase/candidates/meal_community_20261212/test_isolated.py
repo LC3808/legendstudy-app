@@ -40,6 +40,10 @@ pid=str(uuid.uuid4());args={'id':pid,'images':[i],'body':'맛있는 점심','sch
 p=call('create',args)
 check(p['school_name']=='검수고등학교' and p['nickname']=='학생1','server profile owns school/nickname')
 check(call('create',args)['id']==pid,'create idempotent retry')
+for bad in ('씨발','name@example.org','010-1234-5678','https://spam'):
+ sql(f"update public.profiles set display_name='{bad}' where id='{A}'",role='postgres')
+ check(call('detail',{'id':pid},None)['nickname']=='사용자','unsafe legacy nickname masked')
+ check('INVALID_PUBLIC_NAME' in call('edit',{'id':pid,'body':'점심'},ok=False),'invalid nickname cannot publish')
 sql("update public.profiles set display_name='새닉네임' where id='"+A+"'",role='postgres')
 renamed=call('detail',{'id':pid})
 check(renamed['nickname']=='새닉네임' and renamed['school_name']==p['school_name'],'live nickname with historical school')

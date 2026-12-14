@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../core/supabase/supabase_providers.dart';
 import '../personal/personal_providers.dart';
+import '../profile/nickname_validation.dart';
 import '../school/school_providers.dart';
 import 'meal_repository.dart';
 import 'meal_profile_sheet.dart';
@@ -41,7 +42,7 @@ Future<bool> mealReady(BuildContext context, WidgetRef ref) async {
   if (!context.mounted || ref.read(authStateProvider).value?.userId != owner) {
     return false;
   }
-  if (profile?.displayName?.trim().isNotEmpty != true ||
+  if (needsPublicNickname(profile?.displayName) ||
       profile?.neisOfficeCode?.isNotEmpty != true ||
       profile?.neisSchoolCode?.isNotEmpty != true) {
     if (!await showMealProfileSetup(context, profile) || !context.mounted) {

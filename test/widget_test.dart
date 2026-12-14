@@ -11,7 +11,14 @@ void main() {
   ) async {
     await tester.pumpWidget(const ProviderScope(child: LegendStudyApp()));
     await tester.pumpAndSettle();
-    expect(find.text('D-DAY'), findsOneWidget);
+    expect(find.text('D-Day · 학교 일정'), findsOneWidget);
+    expect(find.text('D-DAY'), findsNothing);
+    expect(find.widgetWithText(TextButton, '설정'), findsOneWidget);
+    await tester.tap(find.byTooltip('일정 펼치기'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('일정 접기'), findsOneWidget);
+    await tester.tap(find.byTooltip('일정 접기'));
+    await tester.pumpAndSettle();
     expect(find.byType(NavigationDestination), findsNWidgets(5));
 
     await tester.ensureVisible(find.byTooltip('자료 검색'));
@@ -27,7 +34,7 @@ void main() {
       '학습': '00:00:00',
       'LAB': '논술 LAB',
       'MY': '로그인',
-      '홈': 'D-DAY',
+      '홈': 'D-Day · 학교 일정',
     }.entries) {
       await tester.tap(find.text(entry.key));
       await tester.pumpAndSettle();
@@ -59,7 +66,7 @@ void main() {
     expect(find.text('페이지를 찾을 수 없어요'), findsOneWidget);
     await tester.tap(find.text('홈으로 가기'));
     await tester.pumpAndSettle();
-    expect(find.text('D-DAY'), findsOneWidget);
+    expect(find.text('D-Day · 학교 일정'), findsOneWidget);
   });
 
   testWidgets('small display supports large text without overflow', (

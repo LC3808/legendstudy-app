@@ -10,6 +10,9 @@ import 'package:legendstudy_app/features/personal/domain/personal_models.dart';
 import 'package:legendstudy_app/features/personal/domain/personal_repositories.dart';
 import 'package:legendstudy_app/features/school/domain/school.dart';
 
+import 'package:legendstudy_app/features/meal_community/meal_repository.dart'
+    show mealCommunityEnabled;
+
 import 'meal_community_test.dart' as review;
 
 import 'package:legendstudy_app/features/school/presentation/home_meal_card.dart';
@@ -187,6 +190,16 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('학교 검색'), findsNothing);
     await review.capture(t, 'school-nickname-only');
+    for (final bad in [
+      '씨발',
+      'name@example.org',
+      '010-1234-5678',
+      'https://spam',
+    ]) {
+      await t.enterText(find.widgetWithText(TextField, '닉네임 입력'), bad);
+      await t.pump();
+      expect(find.textContaining('닉네임에 개인정보'), findsOneWidget);
+    }
     await t.enterText(find.widgetWithText(TextField, '닉네임 입력'), '가' * 21);
     await t.pump();
     expect(find.text('닉네임은 공백을 제외한 1~20자로 입력해 주세요.'), findsOneWidget);
@@ -319,7 +332,27 @@ void main() {
         dynamicSchool: true,
       );
       expect(find.text('학교 설정'), findsOneWidget);
-      expect(find.text('급식 자랑'), findsOneWidget);
+      void checkEntry() {
+        final entry = find.byKey(const Key('meal-community-entry'));
+        expect(
+          find.text('급식 자랑'),
+          mealCommunityEnabled ? findsOneWidget : findsNothing,
+        );
+        expect(entry, mealCommunityEnabled ? findsOneWidget : findsNothing);
+        if (mealCommunityEnabled) {
+          expect(
+            find.descendant(
+              of: entry,
+              matching: find.byIcon(Icons.chevron_right_rounded),
+            ),
+            findsOneWidget,
+          );
+          expect(t.widget<FilledButton>(entry).onPressed, isNotNull);
+        }
+      }
+
+      checkEntry();
+      expect(find.text('학교를 설정하면 오늘 급식을 볼 수 있어요.'), findsOneWidget);
       await review.capture(t, 'school-${width.toInt()}-home-missing');
       await t.pumpWidget(const SizedBox());
       profiles.school = true;
@@ -333,6 +366,8 @@ void main() {
         dynamicSchool: true,
       );
       expect(find.text('검수고등학교'), findsOneWidget);
+      checkEntry();
+      expect(find.byKey(const Key('meal-expand')), findsOneWidget);
       await review.capture(t, 'school-${width.toInt()}-home-set');
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());

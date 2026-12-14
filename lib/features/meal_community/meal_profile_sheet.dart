@@ -41,7 +41,7 @@ class _MealProfileSheetState extends ConsumerState<MealProfileSheet> {
   final name = TextEditingController();
   late final needsName =
       widget.requireNickname &&
-      widget.profile?.displayName?.trim().isNotEmpty != true;
+      needsPublicNickname(widget.profile?.displayName);
   late final needsSchool =
       widget.profile?.neisOfficeCode?.isNotEmpty != true ||
       widget.profile?.neisSchoolCode?.isNotEmpty != true;
@@ -72,7 +72,7 @@ class _MealProfileSheetState extends ConsumerState<MealProfileSheet> {
       // Re-read before writing so another profile editor is never overwritten.
       final latest = await repository.fetchCurrentProfile();
       if (!sameOwner()) return;
-      if (needsName && latest?.displayName?.trim().isNotEmpty != true) {
+      if (needsName && needsPublicNickname(latest?.displayName)) {
         await repository.upsertCurrentProfile(displayName: name.text.trim());
       }
       if (!sameOwner()) return;
