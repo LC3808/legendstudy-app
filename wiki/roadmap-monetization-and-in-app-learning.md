@@ -888,3 +888,22 @@ Owner 승인에 따라 Claude 독립 통합 리뷰(12-12 급식 단독, 12-13 AP
 **8. APP92 권장 출시 범위 — 급식 자랑 + D-Day 우선.** 통합 후보가 이미 두 기능을 담고 main과 충돌 0인 반면 내신 LAB은 20파일 충돌에 분기점이 오래됐고 AI API 401이 미해결이다. 따라서 **APP92 = 급식 자랑 + D-Day 통합 달력**, 내신 LAB은 main 재기반 후 별도 병합을 권고한다. 통합 프리미엄 출시 HOLD 유지, 셀티 합격 가능성 예측은 추후 개발. 내신 LAB 미완성을 이유로 급식·D-Day 출시를 지연시키지 않는다. 최종 출시 범위 결정은 Owner.
 
 **9. 실제 운영 및 실기기 미검증 범위(NOT_TESTED).** 모든 SQL·Edge 검증은 격리 cluster와 합성 loopback gateway 기준이며 **격리 환경 PASS를 운영 검증 PASS로 해석하지 않는다.** 미검증: 실제 Supabase 호스티드 환경 전반, 실기기 카메라·HEIC 업로드, 실계정 2기기 달력 동기화, 실제 탈퇴 worker 실행, APP92 빌드·스토어 제출. 앞서 적은 대로 AI API 401은 미검증이 아니라 미해결이다.
+
+### APP92 20261215
+
+[제품 55d04e00](https://github.com/LC3808/legendstudy-app/commit/55d04e0070d99918772206839e5c6d6c26036640) · [Draft PR12](https://github.com/LC3808/legendstudy-app/pull/12) · [기존 리뷰](#app92-integration-review--20261213). 기존 6건 해소. D-Day 4건은 새 제목과 미설정 시 펼침·접힘을 확인하고 대표명·날짜·D-N·설정 검증을 유지했다. 급식 2건은 OFF에서 조회·학교 설정 유지 및 진입 숨김, ON에서 진입 버튼 노출과 활성 상태를 확인한다. 카메라 옆 문구에 이동 화살표를 추가했다. Flutter 합성 계정 렌더 [360dp 미설정](assets/meal-community-20261212/app92-school-360-home-missing.png) · [390dp 설정](assets/meal-community-20261212/app92-school-390-home-set.png).
+
+기존 공통 닉네임 검증에서 급식 text_ok 기준으로 금칙어·연락처·링크를 안내한다. 급식 RPC가 작성·수정에도 검사하며 부적합한 과거 이름은 글·댓글·차단 목록에서 사용자로 표시한다. 작성 시 기존 시트에서 변경한다. 원본 일괄 수정이나 운영 프로필 트리거 교체 없음. 12/12 닉네임 GAP의 급식 공개 경로를 보완했다. 기존 이름·중복·20자 정책 유지. 사진 AI 검수 없음.
+
+Flutter 3.47.6 기본 OFF 전체 2939 PASS / 기존 9 SKIP / 신규 SKIP 0 / FAIL 0. ON 급식·닉네임·대표 일정 111 PASS(전체와 별도). Flutter analyze PASS. 한글 경로의 분석 서버 JSON 오류로 동일 추적 Dart 소스와 설정·패키지 해석 파일을 영문 임시 경로에 복사해 확인했다. 격리 PG17 test_isolated 91 PASS. 새 닉네임 검증 8개 포함. 패키지 31파일 해시 PASS. 기존 P0/P2 결과 보존.
+
+#### 운영 적용 순서와 중단 조건
+
+12/15 LegendStudy stlhijzpjfgwwdgunlsd 읽기 전용 precheck PASS. PG17.6, migration 최신 20261212050511, meal_community 이름 이력 0. posts·user_blocks·meal_private·버킷 없음. 계정/관리자 함수·학교 캐시·프로필 4열 및 알림 제약 2개와 RPC 2개 해시 일치. meal-media 미배포. 운영 v39 탈퇴 Worker 새 다운로드 11개 원본과 storage.ts만 교체한 후보 11개가 각 manifest와 일치했다. 이번 운영 쓰기 0. [검증한 패키지](https://github.com/LC3808/legendstudy-app/tree/55d04e00/supabase/candidates/meal_community_20261212)만 사용한다.
+
+1. Owner 승인 후 제품 checkout에서 verify_package.py와 precheck.sql 재확인. 변동 시 중단. apply.sql 전체(비공개 meal-photos PNG 5MiB·직접 접근 제한 포함) → notifications.sql 전체. 소비자 SQL 별도 중복 실행 금지. 두 플래그 OFF 확인.
+2. deployment_guard.sql 통과 후에만 위 기존 prepare_worker.py 및 deploy_functions.py 절차로 meal-media → 탈퇴 Worker 배포. v39 변경 시 중단. 배포 후 다시 내려받아 after 해시 대조. 기존 Secret 유지. 신규 cleanup 전용 Edge MEAL_CLEANUP_TOKEN과 Vault meal_media_cleanup_token을 안전하게 일치시킨 뒤 cleanup_schedule.sql → postcheck.sql. 비공개 버킷·권한·두 플래그 OFF·15분 정리 확인.
+3. 별도 승인된 NEIS 배포는 기존 v41 원본 보존 후 제품 루트에서 `supabase functions deploy neis --project-ref stlhijzpjfgwwdgunlsd --no-verify-jwt --use-api`. 기존 학교 검색·급식과 실제 월별 schedule 응답을 대조한다. 회귀 시 보존한 v41 소스로 복구한다.
+4. 검수 활성화 승인 후에만 activate.sql(서버 급식·알림 동시 ON, 전용 계정 한정 스위치는 아님). 공개 앱은 OFF, 검수 빌드만 MEAL_COMMUNITY_ENABLED=true. 실제 계정으로 동의·설정 유무·사진/HEIC·편집·댓글·좋아요·신고와 운영자 처리·숨김 후 편집 방지·차단·알림·비공개 접근 거부·탈퇴/정리를 확인한다. 장애 시 disable.sql로 둘 다 끄고 데이터·정리·탈퇴를 보존한다. 미사용이 입증된 경우에 한해 Worker 의존성 제거 및 원본 복구 후 notifications_rollback.sql → rollback.sql을 별도 승인으로 검토한다.
+
+[스토어·실기기 상태](app-release-89-preparation-20261125.md#app92-20261215). 내신 LAB 06a5a395 별도 보존. 소스 병합·프리미엄·셀티 작업 없음.

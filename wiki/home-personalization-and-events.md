@@ -391,3 +391,7 @@ Owner preflight PASS 후 설치 성공 보고. 운영 메타데이터 읽기 전
 5. 필요 시 [rollback SQL](https://github.com/LC3808/legendstudy-app/blob/b99a5c6b/supabase/candidates/internal_admissions_calendar_20261212/calendar-sync-rollback.sql)로 두 Home RPC만 원본 복구한다. 다른 후속 변경이 없는지 먼저 비교한다. 추가 열과 이력은 삭제하지 않는다. 신규 앱 동기화는 중단된다. 복구 후 구 Home 저장은 최신 행에 calendar null을 만들 수 있으므로, 재활성화 전 마지막 유효 스냅샷 보존/복구를 검토해야 한다. install 단순 재실행은 지원하지 않는다.
 
 [격리 SQL 결과·파일 해시](https://github.com/LC3808/legendstudy-app/blob/b99a5c6b/supabase/candidates/internal_admissions_calendar_20261212/calendar-sync-test-result.json). 실계정 두 기기 확인과 앱 배포가 남았다.
+
+### APP92 20261215
+
+[통합 결과](roadmap-monetization-and-in-app-learning.md#app92-20261215). 12/13 동기화 DB APPLIED 유지. 운영 Home RPC 두 해시가 postflight와 동일하다. 개인·지원 대학 RPC 보존. 재설치·원복 없음. 운영 NEIS v41 소스에 SchoolSchedule 없음. 관심 대학 gate 함수와 internal_admissions_goals 테이블 미설치로 자동 연동 OFF. 내신 검수 일정 6건을 운영 노출로 간주하지 않는다. 승인 후 전용 계정 A에서 고정 → B 재진입 후 확인 → B 해제/숨김 → A 복귀 후 확인. 방점 유지·복원·개인 일정 중복 없음·다른 계정과 학교 전환 확인은 NOT_TESTED.

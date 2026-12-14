@@ -6571,3 +6571,7 @@ Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정
 ## 2026-12-13 달력 동기화 운영 DB 적용
 
 Owner 설치 후 [운영 검증](home-personalization-and-events.md#2026-12-13-운영-db-적용-확인) PASS. b99a5c6b 함수 본문·열·RLS·권한 확인. 실제 두 기기 NOT_TESTED, 앱 배포 대기.
+
+## 2026-12-15 APP92 통합
+
+[55d04e00](roadmap-monetization-and-in-app-learning.md#app92-20261215) 실패 6건 해소, 급식 진입과 공개 닉네임 보완. 전체 2939 PASS/9 SKIP/0 FAIL, ON111·SQL91·Analyze PASS. 급식 precheck 완료, 운영 적용·검수 승인 대기. 달력 DB 유지.

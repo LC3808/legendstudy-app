@@ -481,3 +481,11 @@ Android/iOS 각각 IMPLEMENTED·격리TESTED. **새 정식 signed build는 미�
 최종 통합 head96da348b는 공식Wiki 동기화만 추가했고 검증제품5957b94a와 제품파일 동일. 제품의 main 반영은 여전히 승인 대기.
 
 2026-12-12 소비자 UI 추가 보완: 제품cb0d634a/통합후보03246144, [사진 피드/작성/댓글 실제20렌더](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212), Flutter관련126/최종UI15/Analyze PASS. 기존 운영 패키지SHA 불변. main 제품 반영·정식 서명 빌드·배포/Store는 이전 승인 대기 상태를 유지한다.
+
+### APP92 20261215
+
+[후보 55d04e00 및 검증](roadmap-monetization-and-in-app-learning.md#app92-20261215). APP91 1.0.9(91) RELEASED 소스 9d668c2d는 패치 이식으로 직접 조상은 아니다. 공통 조상 4b6e8dd7. 비교 결과 Android·assets·pubspec 동일, iOS는 사진/카메라 사용 설명만 변경, lib 22개는 급식·학교·달력·라우팅·프로필·알림·관리 연동 범위다. APP91 산출물은 유지했다. main 제품 병합 없음.
+
+Android와 iOS 모두 IMPLEMENTED / 로컬 TESTED. 목표 1.0.10(92), 저장소 기본 1.0.6+88을 출시 번호로 사용하지 않는다. Play는 현재 계정에서 개발자 가입 화면, ASC는 로그인 화면이라 최신 업로드 번호 NOT_TESTED. Android 미연결, iPhone 오프라인. 전용 계정·두 기기·APP91 업데이트와 신규 설치·실제 카메라 및 키보드 NOT_TESTED. 두 OS 모두 BUILT/UPLOADED/SUBMITTED/APPROVED/RELEASED 미진행. 최종 범위·운영 QA·번호 확인 후 승인 소스와 서명 빌드의 SHA 및 AAB/IPA SHA256을 기록한다. 제출은 별도 승인.
+
+12/15 [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 대조. 게시 전 동의·텍스트 필터·신고·차단·관리·이용 기준과 문의(/my/feedback) 구현. 공개 연락처 유효성·신고 대응과 계정 삭제는 운영 확인 필요. [Apple 개인정보](https://developer.apple.com/app-store/app-privacy-details/)·[Play 데이터 보안](https://support.google.com/googleplay/android-developer/answer/10144311)에서 사진·글/댓글·닉네임·학교와 계정 연결, 공개 범위와 삭제·보존 설명을 대조하고 [삭제 요청 웹 경로](https://support.google.com/googleplay/android-developer/answer/13327111)와 연령 등급의 UGC 응답을 확인한다. 콘솔 선언 변경 없음.
