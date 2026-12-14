@@ -394,4 +394,4 @@ Owner preflight PASS 후 설치 성공 보고. 운영 메타데이터 읽기 전
 
 ### APP92 20261215
 
-[통합 결과](roadmap-monetization-and-in-app-learning.md#app92-20261215). 12/13 동기화 DB APPLIED 유지. 운영 Home RPC 두 해시가 postflight와 동일하다. 개인·지원 대학 RPC 보존. 재설치·원복 없음. 운영 NEIS v41 소스에 SchoolSchedule 없음. 관심 대학 gate 함수와 internal_admissions_goals 테이블 미설치로 자동 연동 OFF. 내신 검수 일정 6건을 운영 노출로 간주하지 않는다. 승인 후 전용 계정 A에서 고정 → B 재진입 후 확인 → B 해제/숨김 → A 복귀 후 확인. 방점 유지·복원·개인 일정 중복 없음·다른 계정과 학교 전환 확인은 NOT_TESTED.
+[통합 결과](roadmap-monetization-and-in-app-learning.md#app92-20261215). 12/13 동기화 DB APPLIED 유지. 운영 Home RPC 두 해시가 postflight와 동일하다. 개인·지원 대학 RPC 보존. 재설치·원복 없음. 운영 NEIS v41에 없던 SchoolSchedule을 12/15 Owner 승인 후 v42로 배포했다. ACTIVE, verify_jwt=false 유지, index.ts와 handler.ts가 55d04e00과 바이트 일치. 복구 기준은 기존 v41과 일치한 43aac239의 두 파일. 가락고 B10/7010057 검색·상세 각 1건, 202612 일정 19건 모두 학교·월 일치, 급식 12/15 빈 결과와 12/08·12/01·09/01 각 1건 HTTP 200 확인. 관심 대학 gate 함수와 internal_admissions_goals 테이블 미설치로 자동 연동 OFF. 내신 검수 일정 6건을 운영 노출로 간주하지 않는다. 승인 후 전용 계정 A에서 고정 → B 재진입 후 확인 → B 해제/숨김 → A 복귀 후 확인. 방점 유지·복원·개인 일정 중복 없음·다른 계정과 학교 전환 확인은 NOT_TESTED.

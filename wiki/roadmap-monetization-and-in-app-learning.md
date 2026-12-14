@@ -907,3 +907,5 @@ Flutter 3.47.6 기본 OFF 전체 2939 PASS / 기존 9 SKIP / 신규 SKIP 0 / FAI
 4. 검수 활성화 승인 후에만 activate.sql(서버 급식·알림 동시 ON, 전용 계정 한정 스위치는 아님). 공개 앱은 OFF, 검수 빌드만 MEAL_COMMUNITY_ENABLED=true. 실제 계정으로 동의·설정 유무·사진/HEIC·편집·댓글·좋아요·신고와 운영자 처리·숨김 후 편집 방지·차단·알림·비공개 접근 거부·탈퇴/정리를 확인한다. 장애 시 disable.sql로 둘 다 끄고 데이터·정리·탈퇴를 보존한다. 미사용이 입증된 경우에 한해 Worker 의존성 제거 및 원본 복구 후 notifications_rollback.sql → rollback.sql을 별도 승인으로 검토한다.
 
 [스토어·실기기 상태](app-release-89-preparation-20261125.md#app92-20261215). 내신 LAB 06a5a395 별도 보존. 소스 병합·프리미엄·셀티 작업 없음.
+
+12/15 후속 승인 결과. [NEIS v42 운영 배포·공개 조회 확인](home-personalization-and-events.md#app92-20261215). 급식 DB 설치 승인, 55d04e00 패키지 31개와 운영 precheck 재확인 PASS. Owner SQL Editor에서 apply.sql 실행 결과 대기. 이후 설치 확인 뒤 notifications.sql로 진행. Edge/Worker 및 활성화 미실행.
