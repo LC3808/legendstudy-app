@@ -53,7 +53,7 @@ sql("update public.profiles set display_name='학생1' where id='"+A+"'",role='p
 
 check('IDEMPOTENCY_CONFLICT' in call('create',{**args,'body':'변경'},ok=False),'retry payload conflict')
 check(p['state']=='published' and len(call('feed',actor=B))==1,'successful registration immediately public')
-check(call('image',{'id':i},actor=B)['path'].endswith('-detail.png'),'ready image immediately public')
+check(call('image',{'id':i},actor=B)=={'id':i,'post_id':pid},'ready image immediately public')
 check('OPERATOR_REQUIRED' in call('moderate',{'id':pid,'decision':'hide'},ok=False),'nonadmin moderation denied')
 check(len(call('admin_queue',actor=ADMIN)['posts'])==1,'admin all posts management')
 check(call('admin_queue',{'query':'없는 단어'},ADMIN)['posts']==[],'admin search filters posts')
@@ -69,7 +69,7 @@ for action,target in [('detail',pid),('comments',pid),('image',i)]:
  check('NOT_FOUND' in call(action,{'id':target},actor=None,ok=False),'guest hidden '+action+' denied')
 call('moderate',{'id':pid,'decision':'restore'},ADMIN)
 check(len(call('feed',actor=None))==1,'restored guest feed')
-check(call('image',{'id':i},actor=None)['path'].endswith('-detail.png'),'public guest image authorized')
+check(call('image',{'id':i},actor=None)=={'id':i,'post_id':pid},'public guest image authorized')
 for value in [None,'true',1]:
  check('INVALID_VALUE' in call('like',{'id':pid,'value':value},B,False),'nonboolean like rejected '+str(value))
 check('INVALID_VALUE' in call('like',{'id':pid},B,False),'missing like value rejected')

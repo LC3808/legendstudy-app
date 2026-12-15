@@ -81,7 +81,7 @@ check(sql(f"select count(*) from public.meal_post_likes where post_id='{posts[A]
 call('block',{'id':ADMIN,'value':True},A)
 check('NOT_FOUND' in call('detail',{'id':posts[A]['id']},ADMIN,False),'operator normal feed respects block')
 check(call('detail',{'id':posts[A]['id'],'moderation':True},ADMIN)['id']==posts[A]['id'],'explicit operator review survives author block')
-check(call('image',{'id':posts[A]['images'][0]['id'],'moderation':True},ADMIN)['path'],'explicit operator image review survives author block')
+check(call('image',{'id':posts[A]['images'][0]['id'],'moderation':True},ADMIN)['id']==posts[A]['images'][0]['id'],'explicit operator image review survives author block')
 check('OPERATOR_REQUIRED' in call('detail',{'id':posts[A]['id'],'moderation':True},B,False),'ordinary user cannot forge moderation bypass')
 check('NOT_FOUND' in call('like',{'id':posts[A]['id'],'value':True,'moderation':True},ADMIN,False),'moderation read exception does not grant social writes')
 # Erasure removes both directions and private blocks; media paths remain only in cleanup.

@@ -118,8 +118,27 @@ Deno.serve(async (req) => {
         p_data: { id: body.id, size: body.size, moderation: body.moderation === true },
       });
       if (r.error) throw r.error;
-      if (!r.data || typeof r.data.path !== "string" || !/^[0-9a-f-]{36}\/[0-9a-f-]{36}-(feed|detail)\.png$/i.test(r.data.path)) throw Error("INVALID_PATH");
-      const file = await bucket.download(r.data.path);
+      // Authorize as the caller before resolving either private object path.
+      const authorized = r.data;
+      if (
+        !authorized || typeof body.id !== "string" || !uuid.test(body.id) ||
+        authorized.id !== body.id.toLowerCase() ||
+        typeof authorized.post_id !== "string" || !uuid.test(authorized.post_id)
+      ) throw Error("INVALID_IMAGE");
+      const { data: image, error } = await service.from("meal_post_images")
+        .select("feed_path,detail_path")
+        .eq("id", authorized.id)
+        .eq("post_id", authorized.post_id)
+        .eq("ready", true)
+        .single();
+      if (error || !image) throw Error("IMAGE_UNAVAILABLE");
+      const feed = body.size === "feed";
+      const path = feed ? image.feed_path : image.detail_path;
+      if (
+        typeof path !== "string" || !uuid.test(path.split("/")[0]) ||
+        path.slice(36) !== "/" + authorized.id + (feed ? "-feed.png" : "-detail.png")
+      ) throw Error("INVALID_PATH");
+      const file = await bucket.download(path);
       if (file.error) throw file.error;
       return new Response(file.data, {
         headers: {

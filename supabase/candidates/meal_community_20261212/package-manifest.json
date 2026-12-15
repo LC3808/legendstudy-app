@@ -5,8 +5,8 @@
   "deployment": "OWNER_APPROVAL_REQUIRED",
   "files": {
     "supabase/candidates/meal_community_20261212/activate.sql": {
-      "sha256": "256c228e1a717f3b05b1dad20a0deb48549cb4dfb9d57ce81f5d35f2a06d1430",
-      "bytes": 247
+      "sha256": "61d1a1e9d11fadde73a2fe9eb712bfebbf07e8ad9d2a070de298424ac60e5b63",
+      "bytes": 481
     },
     "supabase/candidates/meal_community_20261212/apply.sql": {
       "sha256": "de0179c524096b8f167d0a29180e8074423a75d103af8115f97f921080a7101c",
@@ -65,28 +65,28 @@
       "bytes": 1403
     },
     "supabase/candidates/meal_community_20261212/test_block_contract.py": {
-      "sha256": "67d1e7979e222f168b83686ac7048b2eab812ac15dc2cd4bb268b500b5a487d6",
-      "bytes": 7307
+      "sha256": "7b6fc911ccd8dc0b6c088055ce067f745a47814c025c46e328bd38a880bf6663",
+      "bytes": 7334
     },
     "supabase/candidates/meal_community_20261212/test_deployment_guard.py": {
       "sha256": "ab89eb116e10b89533d95facba8efa724983a4c7560028f7904fcb8c6d83d347",
       "bytes": 2969
     },
     "supabase/candidates/meal_community_20261212/test_guest_http.py": {
-      "sha256": "8dfb4ee99ff42dbe3eb0d94bf61b30153081753e9755cc769b1aafc05b86b354",
-      "bytes": 7231
+      "sha256": "8fff9374f187351cbb3585420e77446a467d90cd2e09427763a5850a3c7ba1f7",
+      "bytes": 7901
     },
     "supabase/candidates/meal_community_20261212/test_isolated.py": {
-      "sha256": "53d9bea508ac6c1a67db42330bfff33df7df4303eae6a19fa1e84e94ef0e93df",
-      "bytes": 12992
+      "sha256": "721fc78e77a6a5e9230a89a7b3a0f3b34f14328e77cea746143ee72417bd28f7",
+      "bytes": 12976
     },
     "supabase/candidates/meal_community_20261212/test_notifications.py": {
       "sha256": "6f091c17a258fdf5becec644ddee9c4fc9d9d941372f03457cbcc0e260d3431d",
       "bytes": 10097
     },
     "supabase/candidates/meal_community_20261212/test_rollout.py": {
-      "sha256": "8c853d61116d8cf86f1109cd8f5f1149484cd8fab04845ffcb8d2284a7a7c815",
-      "bytes": 2759
+      "sha256": "24c9da0a5bc064ae09b184eb7e4f9940e8d5f319a137fe1235c29f569aa8c519",
+      "bytes": 2790
     },
     "supabase/candidates/meal_community_20261212/verify_package.py": {
       "sha256": "762a2c8ac68e0b59f801764dd9d71f5cd64f82c46721857129f51337b82dbabe",
@@ -121,12 +121,16 @@
       "bytes": 2376
     },
     "supabase/functions/meal-media/index.ts": {
-      "sha256": "61ad7982062830400baa4e652456b2b38e98f3c2ef09f7089c7502b6d44489ff",
-      "bytes": 6602
+      "sha256": "2be35a5bc0244c335fd4fe8caaf4607737220b4fb6c4c7e1d168aa4ae95a3a99",
+      "bytes": 7414
     },
     "supabase/functions/meal-media/storage_test.ts": {
       "sha256": "bcebd7273383cc67e5b2bcbd9ceaadae392eaf1f88005c8d123c0d2c254430a9",
       "bytes": 1829
+    },
+    "supabase/candidates/meal_community_20261212/image_privacy.sql": {
+      "sha256": "e64b6b669261a259e9055c2b496acad937e255464cbff79e2737ab0b11c53d2a",
+      "bytes": 999
     }
   }
 }

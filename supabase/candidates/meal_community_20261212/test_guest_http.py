@@ -33,6 +33,7 @@ for command in ['drop database if exists '+DB, 'create database '+DB]:
     subprocess.run(P+['-d','postgres','-c',command],check=True)
 sql((HERE/'fixture.sql').read_text().replace('create role anon;create role authenticated;create role service_role;',''))
 sql((HERE/'apply.sql').read_text())
+sql((HERE/'image_privacy.sql').read_text())
 sql('update meal_private.policy set enabled=true')
 
 rows = {}
@@ -59,6 +60,15 @@ class Gateway(http.server.BaseHTTPRequestHandler):
         if result.returncode: return self.send(400,json.dumps({'code':'P0001','message':'NOT_FOUND'}).encode())
         self.send(200,result.stdout.strip().encode())
     def do_GET(self):
+        if self.path.startswith('/rest/v1/meal_post_images?'):
+            from urllib.parse import parse_qs, urlsplit
+            query = parse_qs(urlsplit(self.path).query)
+            assert self.headers.get('Authorization') == 'Bearer synthetic-service'
+            assert query['ready'] == ['eq.true']
+            iid = str(uuid.UUID(query['id'][0].removeprefix('eq.')))
+            pid = str(uuid.UUID(query['post_id'][0].removeprefix('eq.')))
+            assert (pid, iid) in rows.values()
+            return self.send(200,json.dumps({'detail_path':f'{A}/{iid}-detail.png','feed_path':f'{A}/{iid}-feed.png'}).encode())
         if not self.path.startswith('/storage/v1/object/'): return self.send(404,b'{}')
         downloads.append(self.path)
         self.send(200,payload,'image/png')
