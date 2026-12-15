@@ -14,7 +14,7 @@ def run(worker_project, execute=False):
     subprocess.run([sys.executable, str(HERE / 'verify_package.py')], check=True)
     source = worker_project / 'supabase/functions/account-deletion-worker'
     subprocess.run([sys.executable, str(HERE / 'prepare_worker.py'), 'after', str(source)], check=True)
-    subprocess.run(['supabase', 'db', 'query', '--project-ref', PROJECT,
+    subprocess.run(['supabase', 'db', 'query', '--linked', '--project-ref', PROJECT,
                     '--file', str(HERE / 'deployment_guard.sql')], check=True)
     commands = [
         ['supabase', 'functions', 'deploy', 'meal-media', '--project-ref', PROJECT,

@@ -17,8 +17,8 @@
       "bytes": 992
     },
     "supabase/candidates/meal_community_20261212/deploy_functions.py": {
-      "sha256": "fe66aabd19f31f094dfa7cac064bfb39950c813c78565d51c2f4ed3510da6da5",
-      "bytes": 1714
+      "sha256": "8e8acb76cad8335c49c5f9179b544d9264e1b6369c93a6f3ac30e73e5a4fa81f",
+      "bytes": 1726
     },
     "supabase/candidates/meal_community_20261212/deployment_guard.sql": {
       "sha256": "f0b81302b8f35e5edb4392ddb0038072e79fea776f7e9932c98aaf95180c391d",
