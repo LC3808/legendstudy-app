@@ -6582,3 +6582,7 @@ Owner 설치 후 [운영 검증](home-personalization-and-events.md#2026-12-13-�
 
 ## 2026-12-15 급식 DB·알림 설치
 [운영 설치 확인](roadmap-monetization-and-in-app-learning.md#app92-20261215). 두 기능 OFF. 800f75fd CLI 대상 지정 수정 후 guard PASS. 미디어·탈퇴 Worker 배포 승인 대기.
+
+## 2026-12-15 급식 미디어·계정 삭제 Worker 운영 배포
+
+[배포 근거](roadmap-monetization-and-in-app-learning.md#app92-20261215). meal-media v1·탈퇴 v40 ACTIVE, 배포본 해시·GET 거부 확인. 급식과 알림 OFF. 자동 정리 설정·실계정 검증 대기.
