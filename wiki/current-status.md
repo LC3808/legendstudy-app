@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** APP92 출시 후 선택 UI 1.2. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
-**APP92 PARTIAL** [운영 검수](app-release-89-preparation-20261125.md#app92-급식-운영-검수-20261215). 43eed720 OFF 보존·제출 금지. ccbdcea7 미디어3·서버 ON/알림 OFF. 실사진·UGC·고지 후 ON 빌드 필요.
+**APP92 PARTIAL** [급식 운영·제출](app-release-89-preparation-20261125.md#app92-급식-최종-20261215). 서버 ON/알림 OFF. v4 사진·신고·차단 실검수. OFF 산출물 제출 금지.
 
 [앱 KPI](app-usage-analytics-implementation-20261115.md) 회원RPC·WEB 운영. GA4 기기검수 대기.
 
@@ -32,7 +32,7 @@
 
 ## APP 실제 출시와 다음 후보
 
-**Android/iOS APP91 1.0.9(91) RELEASED** — 2026-12-12 Owner 출시완료확인. 소스9d668c2d·AAB/IPA 해시일치·Archive보존. [출시·잔여운영검증](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). APP92 1.0.10(92) OFF BUILT, ON pending·미제출. APP90/89보존. [APP88 검사 기준](pdf-white-screen-hotfix-20261117.md).
+**Android/iOS APP91 1.0.9(91) RELEASED** — 2026-12-12 Owner 출시완료확인. 소스9d668c2d·AAB/IPA 해시일치·Archive보존. [출시·잔여운영검증](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). APP92 1.0.10(92) ON BUILT·미제출. APP90/89보존. [APP88 검사 기준](pdf-white-screen-hotfix-20261117.md).
 
 ## 운영 상태와 DB
 
@@ -79,8 +79,8 @@
   "wiki_branch": "main",
   "last_verified": "2026-12-15",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"43eed7207a8b320cd8358c154c8c171441a5bee0","branch":"codex/meal-release-integration-20261212","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.10","artifact_build":92,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
-  "unreleased": ["APP92 1.0.10(92) OFF BUILT, ON pending","내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"],
+  "candidate": {"source":"0fbf3099b0fb8a604917e62a0eed2de6765aee01","branch":"codex/meal-release-integration-20261212","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.10","artifact_build":92,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "unreleased": ["APP92 1.0.10(92) ON BUILT","내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"],
   "web": {"source":"b815269a12032e89b52055911b9e7f279a73e64b","deployment":"2a1b2f4e-d096-4a7c-96a7-5bf16783fbb9","state":"DEPLOYED","evidence":"app-usage-analytics-implementation-20261115.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI APPLIED",

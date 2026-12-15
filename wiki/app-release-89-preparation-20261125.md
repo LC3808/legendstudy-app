@@ -572,3 +572,18 @@ Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌
 - [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content) 및 [Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 대조. 작성 전 동의·금칙어·신고·차단·운영 검토·연락처·계정 삭제 경로 존재. 실제 대응 미검증. 양 스토어 사진·사용자 콘텐츠 공개 표시 확인. WEB a688b8f 약관·개인정보 공개 범위와 정리 고지 21 PASS, DEPLOYMENT_PENDING.
 - [GA4](app-usage-analytics-implementation-20261115.md) 양 OS QA 수신 증거 재사용. 다른 계정이라 동일 계정 D-Day 동기화, 정식 앱 업데이트 보존, iOS PDF 실패 재시도 NOT_TESTED. QA 업데이트와 구분.
 - Android·iOS 1.0.10(92) OFF 서명본은 보존 전용. 실사진·정책 확인 전 ON 빌드·서명·SHA256·제출 직전 번호 재확인 보류. 양쪽 이번 업로드·심사 제출·출시 없음. 기존 APP91 보존.
+
+## APP92 급식 최종 20261215
+
+2026-12-15 KST. 제품 codex/meal-release-integration-20261212 0fbf3099b0fb8a604917e62a0eed2de6765aee01, 1.0.10(92), com.legendstudy.app. APP91과 43eed720 OFF 보존. 제품 main 병합 없음.
+
+- 서버 커뮤니티 ON, 알림 OFF. ccbdcea7 경로 보호 유지. Galaxy 사진 열람 오류는 PNG 응답을 SDK가 텍스트로 처리한 문제로 3f32d5d1 meal-media v4 다운로드만 application/octet-stream 적용. 사진 및 저장 경로 권한 유지. 68d6feef report_visibility.sql로 신고자에게만 숨기던 조건 제거. 전체 자동 블라인드는 없었다. [즉시 공개와 관리자 사후 처리](decisions.md#2026-12-15-급식-자랑-즉시-공개와-신고-처리).
+- 2a801a93 진입 안내 모달 제거, 첫 게시·댓글 동의와 운영자 연락 유지. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content), [Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 관련 신고·차단·필터·연락처·약관·탈퇴·정보 공개 점검. WEB a688b8f 약관과 개인정보 고지만 배포해 운영 페이지 및 회원 탈퇴·관리자 분석 경로 확인. WEB 21건 통과.
+- Galaxy QA에서 사진 게시, iPhone QA에서 피드·사진 확인 및 좋아요. Galaxy에서 신고 접수 후 표시 유지, 직접 차단 시 제외, 해제 시 복귀, 댓글 등록·삭제와 글 삭제 확인. 검수 글 두 건 피드 제외 확인. 계정 API로 수정·댓글 좋아요·게시글 및 댓글 신고, 운영자 숨김·복원 확인. 15:30 cron 성공 및 HTTP 200과 별도로 앞선 검수 이미지 두 파일 삭제와 연결 파일 8개 보존 확인. 15:45 이후 cron 성공, 정리 대기 0, 15:29:30~15:33 검수 시간대 파일 0, 남은 6개 모두 게시글 연결 확인. 전용 계정 1건 탈퇴 대기, 12월 29일 유예 종료 후 실제 삭제 NOT_TESTED.
+- 격리 SQL 93, 미디어 19, 운영 전환 7 통과. Flutter ON 집중 57건 통과. 73bbdccb 급식 제목·녹색 급식 자랑·학교명 한 줄 배치와 좁은 화면 줄바꿈, ab720b59 홈·피드 작성 버튼 ‘급식 자랑하기’ 통일. 마지막 두 변경은 360·390dp Flutter 렌더 및 집중 테스트 2건과 3건 통과. 실기기 기능 검수는 68d6feef 기준이며 최종 문구 실기기 재확인은 NOT_TESTED.
+- 기존 QA 양 플랫폼 GA4 수신과 Galaxy PDF 재시도 확인. 서로 다른 로그인 유지로 동일 계정 D-Day 동기화, 배포판 업데이트 보존, iOS PDF 재시도 NOT_TESTED. 별도 내부 테스트 없음.
+- 0fbf3099 직접 추가·고정한 일정명 19sp 파랑 굵게, 접힌 배너 날짜 14sp 보조색. 360dp 렌더와 D-Day 25건, 변경 파일 분석 통과. 실기기에서 마지막 강조 스타일은 NOT_TESTED. ab720b59까지의 중간 빌드는 제출 대상에서 제외.
+- Android/iOS BUILT, 서명·앱 ID·버전·플랫폼별 Firebase·ON 확인, 임시 설정 제거. 로컬 Downloads/LegendStudy_APP92_1.0.10_92_0fbf3099_ON/에 서명 파일, Runner.xcarchive, QA 보관.
+- app92.aab SHA256 5521f982ac625ff3b479dbdd92f307080e569b898b2259977b2ac17c9208b976
+- legendstudy_app.ipa SHA256 00d49b1118fb715e8ab8e8f1ce27fc54eb83b50a5b277c3a32b97294468c458e
+- 15:48 양쪽 최신 91 확인 후 출시 노트 입력, iOS 1.0.10 초안 저장. Google Chrome 파일 URL 접근 권한 제한. 양쪽 업로드·제출 전, 출시일 미정.
