@@ -1,3 +1,5 @@
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
 import '../../exams/cutoffs/grade_cutoff_panel.dart';
 
 import 'package:flutter/material.dart';
@@ -104,6 +106,9 @@ class _MockExamPanelState extends State<MockExamPanel> {
     await widget.study.configureScoring(null);
     if (!mounted) return;
     setState(() {
+      if (value != 'timer-only' && value != selectedExam) {
+        UsageActions.record(context, AnalyticsEvents.mockExamSelect);
+      }
       selectedExam = value == 'timer-only' ? null : value;
       selectedPaper = null;
       preparing = false;

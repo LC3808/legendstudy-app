@@ -1,3 +1,5 @@
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
 import '../../meal_community/meal_repository.dart';
 import '../../meal_community/meal_pages.dart';
 
@@ -263,6 +265,7 @@ class _MealSummaryState extends State<MealSummary> {
                     dates.lastOrNull;
         }
       });
+      if (expanded) UsageActions.record(context, AnalyticsEvents.mealExpand);
       if (expanded && contextMeals == null) loadDates();
     }
 

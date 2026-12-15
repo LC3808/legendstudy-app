@@ -1,3 +1,6 @@
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -143,7 +146,12 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
             key: const Key('day-school-expand'),
             tooltip: expanded ? '일정 접기' : '일정 펼치기',
             onPressed: () {
-              if (!expanded) ref.invalidate(calendarPreferencesProvider);
+              if (!expanded) {
+                ref.invalidate(calendarPreferencesProvider);
+                ref
+                    .read(usageActionsProvider)
+                    .feature(AnalyticsEvents.calendarExpand);
+              }
               setState(() => expanded = !expanded);
             },
             icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),

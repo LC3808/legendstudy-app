@@ -160,6 +160,7 @@ class WrongNoteHost extends ConsumerWidget {
             MaterialPageRoute<void>(
               builder: (_) => PdfViewerPage(
                 args: PdfViewerRouteArgs(
+                  fromWrongNote: true,
                   title: '${n.subject} · ${n.number}번',
                   resourceId: paper.id,
                   contentSlug: slug,

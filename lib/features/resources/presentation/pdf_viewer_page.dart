@@ -26,9 +26,11 @@ class PdfViewerRouteArgs {
     this.resourceId,
     this.resourceType = 'other',
     this.contentSlug,
+    this.fromWrongNote = false,
     this.pageHint,
   });
 
+  final bool fromWrongNote;
   final (String, int)? pageHint;
   final String title;
   final ResourceDelivery delivery;
@@ -57,6 +59,11 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     if (!mounted || _viewRecorded) return;
     _viewRecorded = true;
     ref.read(usageActionsProvider).feature(AnalyticsEvents.pdfView);
+    if (widget.args?.fromWrongNote == true) {
+      ref
+          .read(usageActionsProvider)
+          .feature(AnalyticsEvents.wrongNotePaperView);
+    }
   }
 
   Future<Uint8List>? _bytes;

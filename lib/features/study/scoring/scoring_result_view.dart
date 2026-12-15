@@ -1,3 +1,5 @@
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
 import '../../wrong_notes/wrong_note_host.dart';
 
 import 'package:flutter/material.dart';
@@ -172,6 +174,14 @@ class ScoringResultView extends StatelessWidget {
                 Material(
                   color: Colors.transparent,
                   child: ExpansionTile(
+                    onExpansionChanged: (open) {
+                      if (open) {
+                        UsageActions.record(
+                          context,
+                          AnalyticsEvents.resultCutoffView,
+                        );
+                      }
+                    },
                     tilePadding: EdgeInsets.zero,
                     shape: const Border(
                       top: BorderSide(color: AppTokens.cardBorder),

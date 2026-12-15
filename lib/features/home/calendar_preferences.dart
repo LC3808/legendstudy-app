@@ -1,10 +1,14 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'customization/home_configuration.dart' show HomeRpc, HomeConfiguration, homeConfigurationProvider;
+import 'customization/home_configuration.dart'
+    show HomeRpc, HomeConfiguration, homeConfigurationProvider;
 
 import '../../core/supabase/supabase_providers.dart';
 
@@ -259,6 +263,13 @@ class CalendarPreferencesController extends AsyncNotifier<CalendarPreferences> {
         _guest = next;
       }
       state = AsyncData(next);
+      if (kind == 'school_pin' &&
+          !value.schoolPins.containsKey(id) &&
+          next.schoolPins.containsKey(id)) {
+        ref
+            .read(usageActionsProvider)
+            .feature(AnalyticsEvents.schoolSchedulePin);
+      }
     });
     _queue = operation;
     return operation;

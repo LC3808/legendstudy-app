@@ -1,3 +1,5 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
 import '../study/scoring/scoring_display_title.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -316,6 +318,10 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
         return;
       }
       setState(() {
+        if (!recordedList) {
+          recordedList = true;
+          UsageActions.record(context, AnalyticsEvents.wrongNoteView);
+        }
         rows = [...rows, ...next];
         more = next.length == 50;
         busy = false;
@@ -398,7 +404,9 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
     return false;
   }
 
+  bool recordedList = false;
   Future<void> detail(WrongNote n) async {
+    UsageActions.record(context, AnalyticsEvents.wrongNoteDetail);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => WrongNoteDetail(

@@ -1,3 +1,6 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -368,6 +371,13 @@ class _MealLikeState extends State<MealLike> {
       load: () async => confirmed,
       write: (liked) async {
         final result = await widget.change(liked);
+        if (mounted &&
+            liked &&
+            !confirmed.liked &&
+            result is Map &&
+            result['liked'] == true) {
+          UsageActions.record(context, AnalyticsEvents.mealLike);
+        }
         confirmed = result is Map && result['likes'] is num
             ? LikeState(
                 liked: result['liked'] == true,
@@ -1195,6 +1205,9 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
         'images': [...existing.map((e) => e['id']), ...photos.map((p) => p.id)],
       });
       if (mounted) {
+        if (widget.post == null) {
+          UsageActions.record(context, AnalyticsEvents.mealPostCreate);
+        }
         ScaffoldMessenger.of(context)
             .showSnackBar(const SnackBar(content: Text('등록했어요.')));
         Navigator.pop(context, true);
@@ -1778,6 +1791,12 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                                       'body': input.text.trim(),
                                     },
                                   );
+                                  if (context.mounted) {
+                                    UsageActions.record(
+                                      context,
+                                      AnalyticsEvents.mealCommentCreate,
+                                    );
+                                  }
                                   generation++;
                                   loading = true;
                                   input.clear();

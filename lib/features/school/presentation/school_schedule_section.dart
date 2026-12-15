@@ -1,3 +1,6 @@
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -607,7 +610,14 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
           ),
         if (major.length > 4)
           TextButton(
-            onPressed: () => setState(() => showAll = !showAll),
+            onPressed: () {
+              if (!showAll) {
+                ref
+                    .read(usageActionsProvider)
+                    .feature(AnalyticsEvents.calendarMore);
+              }
+              setState(() => showAll = !showAll);
+            },
             child: Text(showAll ? '접기' : '일정 ${major.length - 4}개 더보기'),
           ),
       ],
