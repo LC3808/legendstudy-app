@@ -461,7 +461,16 @@ void main() {
     await t.ensureVisible(expand);
     await t.tap(expand);
     await t.pumpAndSettle();
-    expect(find.textContaining('기말고사(1,2) ·'), findsOneWidget);
+    final pinned = find.textContaining('기말고사(1,2) ·');
+    expect(pinned, findsOneWidget);
+    final spans = (t.widget<Text>(pinned).textSpan! as TextSpan).children!;
+    expect(
+      spans.first.style!.fontSize,
+      greaterThan(AppTokens.cardTitle.fontSize!),
+    );
+    expect(spans.first.style!.color, AppTokens.primary);
+    expect(spans.last.style!.color, AppTokens.textSecondary);
+    await review.capture(t, 'calendar-personal-compact');
     expect(find.text('D-2'), findsOneWidget);
     expect(find.text('지난 일정'), findsNothing);
     await t.tap(expand);

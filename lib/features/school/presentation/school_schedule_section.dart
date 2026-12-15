@@ -90,6 +90,12 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
     });
   }
 
+  static final _personalTitle = AppTokens.sectionTitle.copyWith(
+    fontSize: 19,
+    fontWeight: FontWeight.w800,
+    color: AppTokens.primary,
+  );
+
   String dLabel(DateTime date) {
     final days = date.difference(koreanCalendarDay(widget.now)).inDays;
     return days < 0
@@ -166,6 +172,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
               String title,
               String kind,
               bool unpin,
+              bool highlighted,
               DayEvent? day,
               OfficialCalendarEvent? exam,
             })
@@ -184,6 +191,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                         ? '학교 일정'
                         : '개인 D-Day'),
                 unpin: preferences.schoolPins.containsKey(event.id),
+                highlighted: event.admission == null,
                 day: event,
                 exam: null,
               ),
@@ -198,6 +206,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                   id: entry.key,
                   title: entry.value.name,
                   kind: '학교 일정',
+                  highlighted: true,
                   unpin: true,
                   day: null,
                   exam: null,
@@ -209,6 +218,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                   id: event.id,
                   title: event.title,
                   kind: event.confirmed ? '확정' : '예정',
+                  highlighted: preferences.examPins.contains(event.id),
                   unpin: !event.automatic,
                   day: null,
                   exam: event,
@@ -253,10 +263,23 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                 runSpacing: 4,
                 children: [
                   if (e.day?.admission != null) const Text('입시 일정'),
-                  Text(
-                    '${e.title} · ${formatEventDate(e.date)}',
-                    style: AppTokens.cardTitle,
-                  ),
+                  if (e.highlighted)
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: e.title, style: _personalTitle),
+                          TextSpan(
+                            text: ' · ${formatEventDate(e.date)}',
+                            style: AppTokens.secondary,
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    Text(
+                      '${e.title} · ${formatEventDate(e.date)}',
+                      style: AppTokens.cardTitle,
+                    ),
                   Text(
                     e.date.isBefore(today) ? '지난 일정' : dLabel(e.date),
                     style: AppTokens.sectionTitle.copyWith(
@@ -513,7 +536,10 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
                         onPressed: () => widget.onSelect(event),
-                        child: Text(event.name, style: AppTokens.body),
+                        child: Text(
+                          event.name,
+                          style: pinned ? _personalTitle : AppTokens.body,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -531,7 +557,14 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
           for (final event in exams.where((e) => e.date == selected))
             Row(
               children: [
-                Expanded(child: Text(event.title, style: AppTokens.body)),
+                Expanded(
+                  child: Text(
+                    event.title,
+                    style: preferences.examPins.contains(event.id)
+                        ? _personalTitle
+                        : AppTokens.body,
+                  ),
+                ),
                 if (!event.automatic)
                   TextButton(
                     onPressed: busy || prefs.isLoading || prefs.hasError
@@ -555,7 +588,9 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
                 event.admission?.displayTitle ?? event.label,
-                style: AppTokens.body,
+                style: event.admission == null
+                    ? _personalTitle
+                    : AppTokens.body,
               ),
             ),
         ],
@@ -618,9 +653,11 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
                         event.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTokens.body.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: event.highlighted
+                            ? _personalTitle
+                            : AppTokens.body.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
                       ),
                       const SizedBox(height: 4),
                       Text(
