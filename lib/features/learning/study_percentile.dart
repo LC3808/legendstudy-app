@@ -77,9 +77,7 @@ class _PercentileState extends ConsumerState<StudyPercentileCard> {
       runSpacing: 4,
       children: [
         Text('개인 공부 순위', style: theme.textTheme.titleSmall),
-        if (widget.home)
-          Text('전체 기간', style: theme.textTheme.bodySmall)
-        else
+        if (!widget.home)
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: period,

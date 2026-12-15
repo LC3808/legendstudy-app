@@ -564,20 +564,22 @@ class HomeBadgeSummary extends ConsumerWidget {
     final badge = earned.isNotEmpty ? earned.first : next.first;
     return Column(
       children: [
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         Row(
           children: [
             BadgeView(
               badge: badge.definition,
               state: badgeVisualState(badge),
               progress: badge.progress ?? 0,
-              size: 56,
+              size: 40,
             ),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 earned.isNotEmpty
-                    ? '최근 획득 · ${badge.definition.name}'
+                    ? badge.definition.name
                     : '다음 목표 · ${badge.definition.name}',
+                style: AppTokens.secondary,
               ),
             ),
             TextButton(

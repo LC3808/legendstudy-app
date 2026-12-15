@@ -203,6 +203,7 @@ void main() {
         ),
       );
       await snap('empty');
+      expect(find.text('전체 기간'), findsNothing);
       expect(find.text('2시간 0분'), findsOneWidget);
       expect(find.textContaining('최근 채점'), findsNothing);
       expect(find.text('상위 8%'), findsOneWidget);
