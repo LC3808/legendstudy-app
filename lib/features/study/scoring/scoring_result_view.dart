@@ -91,15 +91,27 @@ class ScoringResultView extends StatelessWidget {
     // Version-pinned resolver enforces official A/B before external C and
     // backtested internal D. Stored authenticated projections stay authoritative.
     final referenceGrade = PracticeGrade.forAttempt(attempt);
+    final grade =
+        gradeMessage ??
+        storedResult?.gradeLabel ??
+        referenceGrade?.label ??
+        (score.hasGradeBasis && score.grade != null
+            ? score.gradeLabel
+            : '등급 산출 준비 중');
+    final cuts =
+        gradeMessage != null || storedResult?.gradeKind == 'unavailable'
+        ? <(int, num, num)>[]
+        : storedResult?.cutoffRows ??
+              [
+                for (final (i, b)
+                    in (referenceGrade?.thresholds ?? const <List<num>>[])
+                        .indexed)
+                  if (b.length == 2) (i + 1, b.first, b.last),
+              ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ExamTitleBanner(title: attempt.title, subject: attempt.subject),
-        if (!guest)
-          WrongNoteEntry(
-            attemptId: attempt.id,
-            label: storedResult == null ? '이번 시험 오답 확인' : '해당 시험 오답 확인',
-          ),
         if (storedResult?.examContext.isNotEmpty == true)
           Text(storedResult!.examContext, style: AppTokens.caption),
         const SizedBox(height: 20),
@@ -115,94 +127,83 @@ class ScoringResultView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Semantics(
-                label: '원점수 ${score.rawScore}점, 만점 ${score.maxScore}점',
-                child: ExcludeSemantics(
-                  child: Text(
-                    '${score.rawScore} / ${score.maxScore}점',
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                      color: Theme.of(context).colorScheme.primary,
+              Row(
+                children: [
+                  Expanded(
+                    child: _Metric(
+                      '원점수',
+                      '${score.rawScore} / ${score.maxScore}점',
+                      '${score.rawScore}',
+                      ' / ${score.maxScore}점',
                     ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Expanded(child: _GradeMetric(grade)),
+                ],
               ),
-              if (gradeMessage != null) ...[
-                const SizedBox(height: 6),
-                Text(gradeMessage!),
-              ] else if (storedResult != null) ...[
-                const SizedBox(height: 6),
-                Text(storedResult!.gradeLabel, style: AppTokens.sectionTitle),
-                if (storedResult!.gradeKind != 'unavailable')
-                  Material(
-                    color: Colors.transparent,
-                    child: ExpansionTile(
-                      title: const Text('적용 등급컷'),
-                      children: [Text(storedResult!.cutoffDescription)],
+              const Divider(height: 32),
+              Row(
+                children: [
+                  Expanded(
+                    child: _ResultStat(
+                      '정답',
+                      '${score.correctCount} / ${score.answers.length}',
+                      AppTokens.info,
                     ),
                   ),
-              ] else if (referenceGrade != null) ...[
-                const SizedBox(height: 10),
-                Text(
-                  referenceGrade.label,
-                  style: const TextStyle(
-                    fontSize: 23,
-                    fontWeight: FontWeight.w800,
-                    color: AppTokens.primaryInk,
+                  Expanded(
+                    child: _ResultStat(
+                      '오답',
+                      '${score.wrong.length}',
+                      AppTokens.dangerInk,
+                    ),
                   ),
-                ),
+                  Expanded(
+                    child: _ResultStat(
+                      '미응답',
+                      '${score.unanswered.length}',
+                      AppTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              if (cuts.isNotEmpty) ...[
+                const SizedBox(height: 12),
                 Material(
                   color: Colors.transparent,
                   child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    shape: const Border(
+                      top: BorderSide(color: AppTokens.cardBorder),
+                    ),
+                    collapsedShape: const Border(
+                      top: BorderSide(color: AppTokens.cardBorder),
+                    ),
                     title: const Text('적용 등급컷'),
                     children: [
-                      for (final basis in referenceGrade.basis) Text(basis),
-                      for (final url in referenceGrade.urls)
-                        SelectableText(url),
-                      if (referenceGrade.estimated)
-                        const Text(
-                          '과거 동일 유형 시험 자료로 산출한 추정입니다. 실제 성적표 등급과 다를 수 있어요.',
-                        ),
-                      for (var i = 0; i < referenceGrade.thresholds.length; i++)
-                        Text(
-                          '${i + 1}등급: '
-                          '${referenceGrade.thresholds[i][0] == referenceGrade.thresholds[i][1] ? referenceGrade.thresholds[i][0] : '${referenceGrade.thresholds[i][0]}~${referenceGrade.thresholds[i][1]}'}점',
+                      for (final (g, l, h) in cuts)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 4,
+                            horizontal: 4,
+                          ),
+                          child: Row(
+                            children: [
+                              Text('$g등급'),
+                              const Spacer(),
+                              Text(
+                                l == h ? '$l점' : '$l~$h점',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                     ],
                   ),
                 ),
-              ] else if (score.hasGradeBasis && score.grade != null) ...[
-                const SizedBox(height: 6),
-                Text(score.gradeLabel, style: AppTokens.sectionTitle),
               ],
-              if (gradeMessage == null &&
-                  storedResult == null &&
-                  !score.hasGradeBasis &&
-                  referenceGrade == null)
-                const Text('등급 산출 준비 중'),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 20,
-                runSpacing: 12,
-                children: [
-                  _ResultStat(
-                    '정답',
-                    '${score.correctCount} / ${score.answers.length}',
-                    AppTokens.info,
-                  ),
-                  _ResultStat(
-                    '오답',
-                    '${score.wrong.length}',
-                    AppTokens.dangerInk,
-                  ),
-                  _ResultStat(
-                    '미응답',
-                    '${score.unanswered.length}',
-                    AppTokens.textSecondary,
-                  ),
-                ],
-              ),
             ],
           ),
         ),
@@ -217,11 +218,74 @@ class ScoringResultView extends StatelessWidget {
             minimumSize: const Size(48, 52),
           ),
         ),
+        if (!guest) WrongNoteEntry(attemptId: attempt.id, label: '오답노트 확인'),
         numbers(context, '틀린 문제', score.wrong, AppTokens.dangerInk),
         numbers(context, '미응답 문제', score.unanswered, AppTokens.textSecondary),
       ],
     );
   }
+}
+
+class _GradeMetric extends StatelessWidget {
+  const _GradeMetric(this.grade);
+  final String grade;
+  @override
+  Widget build(BuildContext context) {
+    final m = RegExp(r'^(예상 |실제 |추정 )?([0-9~]+)등급$').firstMatch(grade);
+    if (m == null) {
+      return Text(
+        grade,
+        textAlign: TextAlign.center,
+        style: AppTokens.sectionTitle,
+      );
+    }
+    return _Metric('${m[1] ?? ""}등급', grade, m[2]!, '등급');
+  }
+}
+
+class _Metric extends StatelessWidget {
+  const _Metric(this.label, this.description, this.value, this.unit);
+  final String label, description, value, unit;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: '$label, $description',
+    excludeSemantics: true,
+    child: Column(
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: AppTokens.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 6),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text.rich(
+            TextSpan(
+              text: value,
+              style: const TextStyle(
+                color: AppTokens.primary,
+                fontSize: 30,
+                fontWeight: FontWeight.w800,
+              ),
+              children: [
+                TextSpan(
+                  text: unit,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _ResultStat extends StatelessWidget {
@@ -230,7 +294,7 @@ class _ResultStat extends StatelessWidget {
   final Color color;
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Text(
         label,
@@ -299,13 +363,19 @@ class _ScoringAnswersPageState extends State<ScoringAnswersPage> {
                     style: AppTokens.sectionTitle,
                   ),
                   const SizedBox(height: 16),
+                  const _AnswerLine([
+                    '문항 · 결과',
+                    '내 답',
+                    '정답',
+                    '배점',
+                  ], header: true),
                   for (final review in widget.attempt.result!.answers)
                     Padding(
                       key: anchors.putIfAbsent(
                         review.number,
                         () => GlobalKey(),
                       ),
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 2),
                       child: _AnswerCard(review),
                     ),
                 ],
@@ -346,44 +416,54 @@ class _AnswerCard extends StatelessWidget {
       label:
           '${a.number}번, 내 답 $own, 정답 ${a.correctLabel}, $label, 배점 ${a.points}점',
       child: ExcludeSemantics(
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: a.isCorrect
-                ? const Color(0xFFF3F7FC)
-                : a.submitted == null
-                ? Colors.white
-                : const Color(0xFFFFF4F4),
-            border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant,
-            ),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${a.number}번 · $label',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: color,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 24,
-                runSpacing: 12,
-                children: [
-                  _ResultStat('내 답', own, color),
-                  _ResultStat('정답', a.correctLabel, AppTokens.info),
-                  _ResultStat('배점', '${a.points}점', AppTokens.textSecondary),
-                ],
-              ),
-            ],
-          ),
-        ),
+        child: _AnswerLine([
+          '${a.number}번 · $label',
+          own,
+          a.correctLabel,
+          '${a.points}점',
+        ], color: color),
       ),
     );
   }
+}
+
+class _AnswerLine extends StatelessWidget {
+  const _AnswerLine(
+    this.cells, {
+    this.header = false,
+    this.color = AppTokens.textSecondary,
+  });
+  final List<String> cells;
+  final bool header;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Container(
+    constraints: const BoxConstraints(minHeight: 46),
+    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+    decoration: BoxDecoration(
+      color: header ? Colors.transparent : color.withValues(alpha: 0.045),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Row(
+      children: [
+        for (final (i, text) in cells.indexed)
+          Expanded(
+            flex: i == 0 ? 5 : 3,
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontWeight: header ? FontWeight.w600 : FontWeight.w700,
+                fontSize: header ? 13 : 15,
+                color: header || i == 3
+                    ? AppTokens.textSecondary
+                    : i == 2
+                    ? AppTokens.info
+                    : color,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }

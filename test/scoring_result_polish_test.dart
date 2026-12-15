@@ -84,7 +84,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('예상 1등급'), findsOneWidget);
+    expect(find.bySemanticsLabel('예상 등급, 예상 1등급'), findsOneWidget);
     expect(t.takeException(), isNull);
     await capture(t, 'estimated-grade');
   });
@@ -150,7 +150,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text('88 / 100점'), findsOneWidget);
+      expect(find.text('88 / 100점', findRichText: true), findsOneWidget);
       expect(find.text('2025학년도 수능 기출 · 수학 · 기하'), findsOneWidget);
       expect(find.text('수학 · 기하'), findsNothing);
       expect(t.takeException(), isNull);

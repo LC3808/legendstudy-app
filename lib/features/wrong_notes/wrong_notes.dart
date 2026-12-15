@@ -1,3 +1,6 @@
+import '../study/scoring/scoring_display_title.dart';
+import '../../core/theme/app_theme.dart';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -19,7 +22,8 @@ class WrongNote {
       number = (j['number'] as num).toInt(),
       examId = j['exam_id'] as String?,
       examSubjectId = j['exam_subject_id'] as String,
-      title = j['exam_title'] as String? ?? '시험 기록',
+      variant = (j['variant'] as String? ?? '').trim(),
+      title = scoringDisplayTitle(j['exam_title'] as String? ?? '시험 기록'),
       subject = j['subject'] as String? ?? '과목 정보 확인 필요',
       submitted = (j['submitted'] as num?)?.toInt(),
       accepted = (j['accepted'] as List? ?? const [])
@@ -44,7 +48,7 @@ class WrongNote {
       ? '배점 확인 필요'
       : '$points'
             '점';
-  final String keyId, examSubjectId, title, subject;
+  final String variant, keyId, examSubjectId, title, subject;
   final String? points;
   final String? examId;
   final int number, answeredCount, unansweredCount, revision;
@@ -99,9 +103,11 @@ class SupabaseWrongNoteRepository implements WrongNoteRepository {
       },
     );
     checkOwner();
-    return (rows as List)
-        .map((r) => WrongNote.fromJson(Map<String, dynamic>.from(r as Map)))
+    final items = (rows as List)
+        .map((r) => Map<String, dynamic>.from(r as Map))
         .toList();
+    await _titles(items, 'exam_id', 'exam_title');
+    return items.map(WrongNote.fromJson).toList();
   }
 
   Future<void> state(WrongNote n, String value, String event) async {
@@ -135,7 +141,49 @@ class SupabaseWrongNoteRepository implements WrongNoteRepository {
       params: {'p_attempt': attemptId},
     );
     checkOwner();
-    return Map<String, dynamic>.from(r as Map);
+    final data = Map<String, dynamic>.from(r as Map);
+    if (data['exams'] is List) {
+      final exams = (data['exams'] as List)
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+      await _titles(exams, 'id', 'title');
+      data['exams'] = exams;
+    }
+    return data;
+  }
+
+  final _names = <String, String>{};
+  Future<void> _titles(
+    List<Map<String, dynamic>> rows,
+    String id,
+    String title,
+  ) async {
+    final ids = rows
+        .map((e) => e[id])
+        .whereType<String>()
+        .where((v) => !_names.containsKey(v))
+        .toSet()
+        .toList();
+    try {
+      for (var i = 0; i < ids.length; i += 50) {
+        final data = await client
+            .from('exams')
+            .select(
+              'content_item_id,year,academic_year,grade_level,exam_month,exam_type',
+            )
+            .inFilter('content_item_id', ids.skip(i).take(50).toList());
+        for (final e in data) {
+          final name = examName(e);
+          if (name != null) _names[e['content_item_id'] as String] = name;
+        }
+      }
+    } catch (_) {
+      /* Keep the normalized snapshot when the catalog is offline. */
+    }
+    checkOwner();
+    for (final row in rows) {
+      row[title] = _names[row[id]] ?? row[title];
+    }
   }
 }
 
@@ -163,6 +211,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
   List<WrongNote> rows = [];
   List<Map<String, dynamic>> exams = [];
   List<String> subjects = [];
+  WrongNote? opening;
   String kind = 'all';
   bool showHidden = false;
   String? exam, subject;
@@ -398,15 +447,6 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
               '합성 데이터 · 검수용',
               style: TextStyle(color: Colors.deepOrange),
             ),
-          Text(
-            widget.initialFilter.attemptId != null
-                ? '이번 응시의 오답'
-                : '틀린 문제를 다시, 내 것으로',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          const Text('성적을 삭제해도 오답과 복습 기록은 유지돼요.'),
-          const SizedBox(height: 20),
           SwitchListTile.adaptive(
             title: const Text('숨긴 오답 보기'),
             value: showHidden,
@@ -433,7 +473,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
                 DropdownMenuItem(
                   value: e['id'] as String,
                   child: Text(
-                    e['title'] as String? ?? '시험 기록',
+                    scoringDisplayTitle(e['title'] as String? ?? '시험 기록'),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -467,21 +507,20 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children:
-                [('all', '전체'), ('answered', '응답 오답'), ('unanswered', '미응답')]
-                    .map(
-                      (v) => ChoiceChip(
-                        label: Text(v.$2),
-                        selected: kind == v.$1,
-                        onSelected: busy
-                            ? null
-                            : (_) {
-                                setState(() => kind = v.$1);
-                                load();
-                              },
-                      ),
-                    )
-                    .toList(),
+            children: [('all', '전체'), ('answered', '오답'), ('unanswered', '미응답')]
+                .map(
+                  (v) => ChoiceChip(
+                    label: Text(v.$2),
+                    selected: kind == v.$1,
+                    onSelected: busy
+                        ? null
+                        : (_) {
+                            setState(() => kind = v.$1);
+                            load();
+                          },
+                  ),
+                )
+                .toList(),
           ),
           const SizedBox(height: 16),
           if (busy) const LinearProgressIndicator(),
@@ -497,6 +536,11 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
             ),
           for (final n in rows)
             Card(
+              margin: const EdgeInsets.only(bottom: 14),
+              shape: RoundedRectangleBorder(
+                side: const BorderSide(color: AppTokens.cardBorder),
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -507,39 +551,73 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
-                    Text(n.title),
-                    const SizedBox(height: 12),
-                    Text(
-                      '최근 내 답 ${n.submitted ?? '미응답'} · 정답 ${n.accepted.isEmpty ? '정답 근거 미보존' : n.accepted.join(', ')} · ${n.pointsLabel}',
-                    ),
-                    Text(
-                      '응답 오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회',
-                    ),
+                    Text(n.title, style: AppTokens.caption),
                     if (n.reviewed)
                       const Text(
                         '복습 완료',
-                        style: TextStyle(color: Color(0xff24774e)),
+                        style: TextStyle(
+                          color: AppTokens.info,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        TextButton(
-                          onPressed: busy ? null : () => detail(n),
-                          child: const Text('오답 상세'),
+                    const SizedBox(height: 12),
+                    _Comparison(n),
+                    const SizedBox(height: 8),
+                    TextButtonTheme(
+                      data: TextButtonThemeData(
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          minimumSize: const Size(48, 48),
+                          textStyle: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
                         ),
-                        TextButton(
-                          onPressed: busy ? null : () => change(n),
-                          child: Text(n.reviewed ? '다시 복습' : '복습 완료로 표시'),
-                        ),
-                        TextButton(
-                          onPressed: () async {
-                            if (valid) {
-                              await widget.openOriginal(n);
-                            }
-                          },
-                          child: const Text('원본 시험지'),
-                        ),
-                      ],
+                      ),
+                      child: Wrap(
+                        spacing: 6,
+                        children: [
+                          TextButton(
+                            onPressed: busy || opening != null
+                                ? null
+                                : () => detail(n),
+                            child: const Text('오답 상세'),
+                          ),
+                          TextButton(
+                            onPressed: busy || opening != null
+                                ? null
+                                : () => change(n),
+                            child: Text(n.reviewed ? '다시 복습' : '복습 완료'),
+                          ),
+                          TextButton(
+                            onPressed: opening != null || busy
+                                ? null
+                                : () async {
+                                    if (!valid) {
+                                      return;
+                                    }
+                                    setState(() => opening = n);
+                                    try {
+                                      await widget.openOriginal(n);
+                                    } finally {
+                                      if (mounted) {
+                                        setState(() => opening = null);
+                                      }
+                                    }
+                                  },
+                            child: opening == n
+                                ? const SizedBox.square(
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      semanticsLabel: '시험지 여는 중',
+                                    ),
+                                  )
+                                : const Text('원본 시험지'),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -579,7 +657,7 @@ class WrongNoteDetail extends StatefulWidget {
 }
 
 class _WrongNoteDetailState extends State<WrongNoteDetail> {
-  bool saving = false;
+  bool saving = false, opening = false;
 
   Future<void> save(Future<bool> Function() action) async {
     if (saving ||
@@ -628,22 +706,30 @@ class _WrongNoteDetailState extends State<WrongNoteDetail> {
           Text(n.title, style: Theme.of(c).textTheme.titleMedium),
           const SizedBox(height: 12),
           Text(
-            '${n.subject} ${n.number}번',
+            '${n.subject} · ${n.number}번',
             style: Theme.of(c).textTheme.headlineSmall,
           ),
-          const SizedBox(height: 24),
-          Text('내가 선택한 답  ${n.submitted ?? '미응답'}'),
-          const Divider(height: 32),
+          const SizedBox(height: 8),
           Text(
-            '정답  ${n.accepted.isEmpty ? '정답 근거 미보존' : n.accepted.join(', ')}',
+            n.reviewed
+                ? '복습 완료'
+                : n.submitted == null
+                ? '미응답'
+                : '오답',
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: n.reviewed
+                  ? AppTokens.info
+                  : n.submitted == null
+                  ? AppTokens.textSecondary
+                  : AppTokens.dangerInk,
+            ),
           ),
-          const Divider(height: 32),
-          Text('배점  ${n.pointsLabel}'),
-          Text('응답 오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회'),
+          const SizedBox(height: 16),
+          _Comparison(n),
           const SizedBox(height: 24),
           if (n.scoreDeleted) const Text('성적 삭제 후 보존된 오답이에요.'),
-          Text(n.reviewed ? '복습 완료' : '복습할 문제'),
-          const SizedBox(height: 16),
+
           if (saving) ...[
             const LinearProgressIndicator(semanticsLabel: '오답 상태 저장 중'),
             const Padding(
@@ -652,32 +738,113 @@ class _WrongNoteDetailState extends State<WrongNoteDetail> {
             ),
           ],
           FilledButton(
-            onPressed: saving
+            onPressed: saving || opening
                 ? null
                 : () async {
                     if (widget.currentOwner() == widget.owner) {
-                      await widget.openOriginal(n);
+                      setState(() => opening = true);
+                      try {
+                        await widget.openOriginal(n);
+                      } finally {
+                        if (mounted) {
+                          setState(() => opening = false);
+                        }
+                      }
                     }
                   },
-            child: const Text('원본 시험지에서 보기'),
+            child: Text(opening ? '시험지 여는 중…' : '원본 시험지에서 보기'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
-            onPressed: saving ? null : () => save(widget.onReview),
+            onPressed: saving || opening ? null : () => save(widget.onReview),
             child: Text(n.reviewed ? '다시 복습할 문제로 표시' : '복습 완료'),
           ),
           const SizedBox(height: 20),
           TextButton(
-            onPressed: saving ? null : () => save(widget.onHide),
+            onPressed: saving || opening ? null : () => save(widget.onHide),
             child: Text(n.hidden ? '숨긴 오답 복원' : '오답 숨김'),
           ),
           const SizedBox(height: 8),
           TextButton(
-            onPressed: saving ? null : () => save(widget.onRemove),
+            onPressed: saving || opening ? null : () => save(widget.onRemove),
             child: const Text('오답 삭제'),
           ),
         ],
       ),
+    );
+  }
+}
+
+String? examName(Map<String, dynamic> e) {
+  final month = e['exam_month'],
+      year = e['year'],
+      academic = e['academic_year'],
+      grade = e['grade_level'];
+  if (month is! int || month < 1 || month > 12) return null;
+  if (e['exam_type'] == 'evaluation_mock' && academic is int) {
+    return '$academic학년도 $month월 모의평가';
+  }
+  if (e['exam_type'] == 'national_mock' && year is int && grade is int) {
+    return '$year년 $month월 고$grade 모의고사';
+  }
+  return null;
+}
+
+class _Comparison extends StatelessWidget {
+  const _Comparison(this.n);
+  final WrongNote n;
+  @override
+  Widget build(BuildContext context) {
+    Widget stat(String name, String value, Color color) => Expanded(
+      child: Column(
+        children: [
+          Text(name, style: AppTokens.caption),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            color: AppTokens.primary.withValues(alpha: 0.045),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              stat(
+                '내 답',
+                n.submitted?.toString() ?? '미응답',
+                n.submitted == null
+                    ? AppTokens.textSecondary
+                    : AppTokens.dangerInk,
+              ),
+              stat(
+                '정답',
+                n.accepted.isEmpty ? '확인 중' : n.accepted.join(', '),
+                AppTokens.info,
+              ),
+              stat('배점', n.pointsLabel, AppTokens.textSecondary),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회',
+          style: AppTokens.caption,
+        ),
+      ],
     );
   }
 }

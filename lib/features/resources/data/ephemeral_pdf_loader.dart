@@ -16,6 +16,17 @@ final ephemeralPdfLoaderProvider = Provider<Future<Uint8List> Function(Uri)>(
 /// No disk cache, redirects, cookies or persisted URL. Bytes live only in the viewer.
 Future<Uint8List> loadEphemeralPdf(Uri uri, {http.Client? transport}) async {
   if (safeResolvedPdf(uri.toString()) == null) throw StateError('자료를 열 수 없어요.');
+  return _readPdf(uri, transport);
+}
+
+Future<Uint8List> loadMappedFile(Uri uri) {
+  if (uri.scheme != 'https' || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
+    throw StateError('자료를 열 수 없어요.');
+  }
+  return _readPdf(uri, null);
+}
+
+Future<Uint8List> _readPdf(Uri uri, http.Client? transport) async {
   final client = transport ?? reviewHttpClient();
   Future<Uint8List> download() async {
     final request = http.Request('GET', uri)..followRedirects = false;

@@ -106,46 +106,58 @@ class MockResultRecord {
   final int attemptNumber, gradeCount;
   final Map<String, dynamic> basis;
   final DateTime submittedAt;
-  String get cutoffDescription {
-    final references = basis['references'];
-    final thresholds = basis['minimum_scores'];
-    final lower = basis['lower_bounds'], upper = basis['upper_bounds'];
-    final bands = lower is List && upper is List
-        ? List.generate(lower.length, (i) => [lower[i], upper[i]])
-        : basis['bands'];
-    final source = basis['source'];
-    final urls = <String>{
-      if (basis['source_url'] is String) basis['source_url'] as String,
-      if (basis['urls'] is List) ...List<String>.from(basis['urls'] as List),
-      if (source is Map && source['url'] is String) source['url'] as String,
-      if (references is List)
-        for (final row in references.cast<Map<dynamic, dynamic>>())
-          if (row['source_url'] is String) row['source_url'] as String,
-    };
-    return [
-      if (basis['source_name'] != null) basis['source_name'].toString(),
-      if (source is Map && source['name'] is String) source['name'] as String,
-      if (basis['method'] == 'internal_estimate')
-        '과거 동일 유형 시험 자료로 산출한 추정입니다. 실제 성적표 등급과 다를 수 있어요.',
-      if (basis['method'] == 'external_estimate') '외부 입시기관 예상 등급컷 기준입니다.',
-      if (basis['method'] == 'official_absolute') '이 시험의 공식 절대평가 기준입니다.',
-      if (basis['method'] == 'official_raw') '이 시험의 공식 원점수 등급컷 기준입니다.',
-      if (references is List) ...{
-        for (final row in references.cast<Map<dynamic, dynamic>>())
-          if (row['source_name'] is String) row['source_name'] as String,
-      },
-      if (references is List)
-        for (final row in references.cast<Map<dynamic, dynamic>>())
-          "${row['grade']}등급: ${row['minimum'] == row['maximum'] ? row['minimum'] : "${row['minimum']}~${row['maximum']}"}점",
-      if (thresholds is List)
-        for (var i = 0; i < thresholds.length && i < gradeCount - 1; i++)
-          '${i + 1}등급: ${thresholds[i]}점',
-      if (bands is List && references == null && thresholds == null)
-        for (var i = 0; i < bands.length; i++)
-          '${i + 1}등급: ${bands[i][0] == bands[i][1] ? bands[i][0] : "${bands[i][0]}~${bands[i][1]}"}점',
-      ...urls,
-    ].join('\n');
+
+  List<(int, num, num)> get cutoffRows {
+    final rows = <(int, num, num)>[];
+    void add(Object? grade, Object? low, Object? high) {
+      if (grade is int &&
+          grade > 0 &&
+          grade < gradeCount &&
+          low is num &&
+          high is num &&
+          low.isFinite &&
+          high.isFinite &&
+          low >= 0 &&
+          low <= high) {
+        rows.add((grade, low, high));
+      }
+    }
+
+    final refs = basis['references'],
+        scores = basis['minimum_scores'],
+        lower = basis['lower_bounds'],
+        upper = basis['upper_bounds'],
+        bands = basis['bands'];
+    if (refs is List) {
+      for (final r in refs.whereType<Map<dynamic, dynamic>>()) {
+        add(r['grade'], r['minimum'], r['maximum'] ?? r['minimum']);
+      }
+    }
+    if (rows.isEmpty && scores is List) {
+      for (final (i, value) in scores.indexed) {
+        add(i + 1, value, value);
+      }
+    }
+    if (rows.isEmpty &&
+        lower is List &&
+        upper is List &&
+        lower.length == upper.length) {
+      for (final (i, value) in lower.indexed) {
+        add(i + 1, value, upper[i]);
+      }
+    }
+    if (rows.isEmpty && bands is List) {
+      for (final (i, b) in bands.indexed) {
+        if (b is List && b.length == 2) add(i + 1, b.first, b.last);
+      }
+    }
+    return rows..sort((a, b) => a.$1.compareTo(b.$1));
   }
+
+  String get cutoffDescription => [
+    for (final (grade, low, high) in cutoffRows)
+      '$grade등급: ${low == high ? low : "$low~$high"}점',
+  ].join('\n');
 
   String get variantLabel => switch (variant) {
     'common' || '공통' => '',

@@ -1,3 +1,7 @@
+import 'package:legendstudy_app/features/study/scoring/scoring_models.dart';
+
+import 'support/grade_fixture.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -32,11 +36,12 @@ WrongNote sample(int n, {bool reviewed = false, bool unanswered = false}) =>
       'number': n,
       'exam_id': 'exam',
       'exam_subject_id': 'subject',
-      'exam_title': '2026년 6월 고2 모의고사',
-      'subject': n == 1 ? '수학' : '영어',
+      'exam_title':
+          '[2022년 6월 시행] 2023학년도 6월 모의평가 문제, 답, 해설, 등급컷, 영어듣기 - 국어/영어/수학/사탐/과탐',
+      'subject': '경제',
       'submitted': unanswered ? null : 2,
       'accepted': <int>[3],
-      'points': n == 1 ? 1.5 : 2,
+      'points': 2,
       'answered_wrong_count': unanswered ? 0 : 2,
       'unanswered_count': unanswered ? 1 : 0,
       'review_revision': 0,
@@ -94,8 +99,12 @@ void main() {
         ))
         .load();
   });
-  for (final width in <double>[390, 320]) {
+  for (final width in <double>[390, 360, 320]) {
     for (final name in [
+      'score',
+      'expanded',
+      'answers',
+      'decimal',
       '01-lab-entry',
       '02-result-entry',
       '03-main',
@@ -136,7 +145,73 @@ void main() {
         final frame = GlobalKey();
         String? routedAttempt;
         Widget page;
-        if (name == '01-lab-entry') {
+        if (['score', 'expanded', 'answers', 'decimal'].contains(name)) {
+          final decimal = name == 'decimal';
+          final reviews = List.generate(decimal ? 25 : 45, (i) {
+            final correct = decimal ? i < 3 : [2, 5, 11, 12].contains(i);
+            return AnswerReview.typed(
+              i + 1,
+              decimal && i >= 3 || i == 44
+                  ? null
+                  : correct
+                  ? 2
+                  : 1,
+              decimal
+                  ? i < 3
+                        ? 1.5
+                        : i < 6
+                        ? 2.5
+                        : 2
+                  : i < 10
+                  ? 3
+                  : 2,
+              answerType: 'multiple_choice',
+              acceptedAnswers: [2],
+              questionId: 'q$i',
+            );
+          });
+          final attempt = ScoringAttempt(
+            id: 'fixture',
+            title: decimal
+                ? '2026년 6월 고1 모의고사'
+                : '[2024년 9월 시행] 2025학년도 9월 모의평가 문제, 답, 해설',
+            subject: decimal ? '통합사회' : '국어(언매)',
+            draft: gradeDraft('unavailable', List.filled(100, 1)),
+            result: ScoreResult(
+              decimal ? 4.5 : 10,
+              decimal ? 50 : 100,
+              reviews,
+            ),
+          );
+          final record = MockResultRecord.fromJson({
+            ...resultRow(grade: 9),
+            'grade_level': null,
+            'exam_date': null,
+            'raw_score': decimal ? 4.5 : 10,
+            'max_score': decimal ? 50 : 100,
+            'grade_basis': {
+              'source_name': '내부 검증 문구',
+              'source_url': 'https://blog.kakaocdn.net/test',
+              'lower_bounds': decimal
+                  ? [50, 46, 42.5, 38.5, 32.5, 23, 13, 9.5]
+                  : [96, 90, 84, 74, 60, 35, 21, 17],
+              'upper_bounds': decimal
+                  ? [50, 46, 42.5, 38.5, 32.5, 23, 13, 9.5]
+                  : [96, 91, 84, 75, 61, 36, 21, 17],
+            },
+          });
+          page = Scaffold(
+            appBar: AppBar(title: const Text('시험 결과')),
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: ScoringResultView(
+                attempt: attempt,
+                guest: false,
+                storedResult: record,
+              ),
+            ),
+          );
+        } else if (name == '01-lab-entry') {
           page = Scaffold(
             appBar: AppBar(title: const Text('수능 LAB')),
             body: SingleChildScrollView(
@@ -179,7 +254,7 @@ void main() {
               examId: name == '04-exam' ? 'exam' : null,
               subject: name == '05-subject' ? '수학' : null,
             ),
-            synthetic: true,
+            synthetic: false,
           );
         }
         final router = GoRouter(
@@ -194,7 +269,7 @@ void main() {
                   currentOwner: () => 'A',
                   openOriginal: (_) async {},
                   initialFilter: WrongNoteFilter(attemptId: routedAttempt),
-                  synthetic: true,
+                  synthetic: false,
                 );
               },
             ),
@@ -261,12 +336,36 @@ void main() {
           ),
         );
         await t.pumpAndSettle();
+        if (['score', 'expanded', 'answers', 'decimal'].contains(name)) {
+          expect(find.text('예상 등급'), findsOneWidget);
+          expect(find.text('90~91점'), findsNothing);
+          expect(find.text('오답노트 확인'), findsOneWidget);
+          if (name == 'expanded' || name == 'decimal') {
+            if (find.text('적용 등급컷').hitTestable().evaluate().isEmpty) {
+              await t.ensureVisible(find.text('적용 등급컷'));
+            }
+            await t.tap(find.text('적용 등급컷'));
+            await t.pumpAndSettle();
+            expect(
+              find.text(name == 'decimal' ? '42.5점' : '90~91점'),
+              findsOneWidget,
+            );
+            expect(find.textContaining('https://'), findsNothing);
+            expect(find.textContaining('내부 검증'), findsNothing);
+          }
+          if (name == 'answers') {
+            await t.ensureVisible(find.text('답안 확인'));
+            await t.tap(find.text('답안 확인'));
+            await t.pumpAndSettle();
+            expect(find.text('내 답'), findsOneWidget);
+          }
+        }
         if (name == '06-unanswered') {
           await t.tap(find.widgetWithText(ChoiceChip, '미응답'));
           await t.pumpAndSettle();
         }
         expect(t.takeException(), isNull);
-        if (render && width == 390) {
+        if (render) {
           await t.runAsync(() async {
             final image =
                 await (frame.currentContext!.findRenderObject()!
@@ -279,16 +378,28 @@ void main() {
               Platform.environment['WRONG_NOTE_RENDER_DIR']!,
             );
             await dir.create(recursive: true);
-            await File('${dir.path}/$name.png')
+            await File('${dir.path}/$width-$name.png')
                 .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });
         }
+        if (name == 'decimal' || name == 'expanded') {
+          await t.tap(find.text('적용 등급컷'));
+          await t.pumpAndSettle();
+          expect(
+            find.text(name == 'decimal' ? '42.5점' : '90~91점'),
+            findsNothing,
+          );
+        }
+        if (name == '07-detail' || name == '03-main') {
+          expect(find.text('2023학년도 6월 모의평가'), findsWidgets);
+          expect(find.textContaining('영어듣기'), findsNothing);
+        }
         if (name.endsWith('entry')) {
           final label = switch (name) {
             '01-lab-entry' => '나의 오답노트',
-            '02-result-entry' => '이번 시험 오답 확인',
-            '10-history-entry' => '해당 시험 오답 확인',
+            '02-result-entry' => '오답노트 확인',
+            '10-history-entry' => '오답노트 확인',
             _ => '누적 오답 및 복습',
           };
           await t.ensureVisible(find.text(label));

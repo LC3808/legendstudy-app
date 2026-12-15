@@ -1,4 +1,5 @@
-import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../analytics/usage_actions.dart';
 import '../../analytics/domain/analytics_events.dart';
@@ -25,8 +26,10 @@ class PdfViewerRouteArgs {
     this.resourceId,
     this.resourceType = 'other',
     this.contentSlug,
+    this.pageHint,
   });
 
+  final (String, int)? pageHint;
   final String title;
   final ResourceDelivery delivery;
   final bool ephemeral;
@@ -46,6 +49,8 @@ class PdfViewerPage extends ConsumerStatefulWidget {
 }
 
 class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
+  int _initialPage = 1;
+  static String _digest(Uint8List bytes) => sha256.convert(bytes).toString();
   int _attempt = 0;
   bool _viewRecorded = false;
   void _recordView(PdfDocument document, PdfViewerController controller) {
@@ -63,7 +68,8 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
 
   void _load() {
     final args = widget.args;
-    if (args?.ephemeral == true && args?.delivery.uri != null) {
+    if ((args?.ephemeral == true || args?.pageHint != null) &&
+        args?.delivery.uri != null) {
       _bytes = _loadCurrent(args!);
     }
   }
@@ -77,7 +83,16 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     }
     if (uri == null) throw StateError('자료를 열 수 없어요.');
     if (!mounted) throw StateError('자료를 열 수 없어요.');
-    return ref.read(ephemeralPdfLoaderProvider)(uri);
+    final bytes = await (args.ephemeral
+        ? ref.read(ephemeralPdfLoaderProvider)(uri)
+        : loadMappedFile(uri));
+    final hint = args.pageHint;
+    if (hint != null && await compute(_digest, bytes) == hint.$1) {
+      _initialPage = hint.$2;
+    } else {
+      _initialPage = 1;
+    }
+    return bytes;
   }
 
   void _retry() => setState(() {
@@ -127,7 +142,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
       body: usable
           ? KeyedSubtree(
               key: ValueKey(_attempt),
-              child: args!.ephemeral
+              child: args!.ephemeral || args.pageHint != null
                   ? FutureBuilder<Uint8List>(
                       future: _bytes,
                       builder: (context, snapshot) {
@@ -142,7 +157,8 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                         }
                         return PdfViewer.data(
                           snapshot.data!,
-                          sourceName: '자료',
+                          sourceName: 'pdf-${identityHashCode(snapshot.data)}',
+                          initialPageNumber: _initialPage,
                           params: PdfViewerParams(
                             onViewerReady: _recordView,
                             errorBannerBuilder:

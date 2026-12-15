@@ -1,25 +1,30 @@
+import 'package:legendstudy_app/features/resources/domain/content_resource.dart';
+import 'package:legendstudy_app/features/wrong_notes/wrong_note_host.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legendstudy_app/features/wrong_notes/wrong_notes.dart';
 
-WrongNote note({bool hidden = false}) => WrongNote.fromJson({
-  'hidden': hidden,
-  'key_id': 'key',
-  'number': 1,
-  'exam_id': 'exam',
-  'exam_subject_id': 'subject',
-  'exam_title': '검수 시험',
-  'subject': '수학',
-  'submitted': 2,
-  'accepted': [3],
-  'points': 1.5,
-  'answered_wrong_count': 2,
-  'unanswered_count': 1,
-  'review_revision': 0,
-  'review_state': 'to_review',
-});
+WrongNote note({bool hidden = false, String variant = '공통'}) =>
+    WrongNote.fromJson({
+      'hidden': hidden,
+      'variant': variant,
+      'key_id': 'key',
+      'number': 1,
+      'exam_id': 'exam',
+      'exam_subject_id': 'subject',
+      'exam_title': '검수 시험',
+      'subject': '수학',
+      'submitted': 2,
+      'accepted': [3],
+      'points': 1.5,
+      'answered_wrong_count': 2,
+      'unanswered_count': 1,
+      'review_revision': 0,
+      'review_state': 'to_review',
+    });
 
 class FakeRepo implements WrongNoteRepository {
   FakeRepo(this.owner);
@@ -82,6 +87,85 @@ class FakeRepo implements WrongNoteRepository {
 }
 
 void main() {
+  test('public paper uses the exact key, occurrence, variant and question', () {
+    final n = note(variant: '미적분 · 홀수형');
+    final key = {
+      'answer_key_version_id': n.keyId,
+      'exam_subject_id': n.examSubjectId,
+      'paper_variant': n.variant,
+      'question_count': 30,
+    };
+    expect(validPaperKey(n, key), isTrue);
+    for (final field in key.keys) {
+      expect(
+        validPaperKey(n, {
+          ...key,
+          field: field == 'question_count' ? 0 : 'other',
+        }),
+        isFalse,
+      );
+    }
+    ContentResource paper({
+      String name = '미적분 홀수형',
+      String kind = 'question',
+      String occurrence = 'subject',
+      String exam = 'exam',
+      String ext = 'pdf',
+    }) => ContentResource(
+      id: 'file',
+      contentItemId: exam,
+      examSubjectId: occurrence,
+      resourceType: kind,
+      title: name,
+      sourceUrl: '',
+      fileUrl: 'https://files.example.com/source.pdf',
+      linkKind: 'file',
+      fileExtension: ext,
+    );
+    expect(
+      questionPaper(n, 'exam', [paper(kind: 'answer'), paper()])?.id,
+      'file',
+    );
+    for (final bad in [
+      paper(kind: 'answer'),
+      paper(name: '미적분 짝수형'),
+      paper(name: '기하 홀수형'),
+      paper(name: '미적분 홀수형 해설'),
+      paper(name: '미적분'),
+      paper(occurrence: 'different'),
+      paper(exam: 'another'),
+      paper(ext: 'zip'),
+    ]) {
+      expect(questionPaper(n, 'exam', [bad]), isNull);
+    }
+    expect(questionPaper(n, 'exam', [paper(), paper()]), isNull);
+    expect(paperPage(n, 'file'), isNull);
+  });
+  test('exam year and admission year stay separate', () {
+    expect(
+      examName({
+        'year': 2022,
+        'academic_year': 2023,
+        'exam_month': 6,
+        'exam_type': 'evaluation_mock',
+      }),
+      '2023학년도 6월 모의평가',
+    );
+    expect(
+      examName({
+        'year': 2026,
+        'grade_level': 1,
+        'exam_month': 6,
+        'exam_type': 'national_mock',
+      }),
+      '2026년 6월 고1 모의고사',
+    );
+    expect(
+      examName({'year': 2022, 'exam_month': 6, 'exam_type': 'evaluation_mock'}),
+      isNull,
+    );
+  });
+
   test('points never fabricates missing or invalid numeric evidence', () {
     for (final value in [
       null,
@@ -387,12 +471,12 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.tap(find.text('복습 완료로 표시'));
+    await t.tap(find.text('복습 완료'));
     await t.pumpAndSettle();
     await t.pump(const Duration(seconds: 5));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.text('복습 완료로 표시'));
-    await t.tap(find.text('복습 완료로 표시'));
+    await t.ensureVisible(find.text('복습 완료'));
+    await t.tap(find.text('복습 완료'));
     await t.pumpAndSettle();
     expect(r.events.length, 2);
     expect(r.events[0], r.events[1]);

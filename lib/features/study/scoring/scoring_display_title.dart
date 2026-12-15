@@ -10,7 +10,13 @@ String scoringDisplayTitle(String title) {
       .firstMatch(withoutDate);
   if (csat != null) return csat.group(1)!.trim();
   // Use the same mock-exam trimming as the materials search/list.
-  return materialDisplayTitle(withoutDate, 'exam');
+  final name = materialDisplayTitle(withoutDate, 'exam')
+      .replaceFirst(
+        RegExp(r'\s*[-–—,:·]?\s*(?:문제지?|정답|등급컷|영어듣기)\s*[,/·:].*$'),
+        '',
+      )
+      .trim();
+  return name.isEmpty || name.contains(RegExp(r'https?://')) ? '시험 기록' : name;
 }
 
 /// Use the saved subject, never infer it from a title or score.
