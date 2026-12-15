@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -12,6 +13,13 @@ val uploadPropertiesFile = rootProject.file("key.properties")
 val uploadProperties = Properties().apply {
     if (uploadPropertiesFile.exists()) uploadPropertiesFile.inputStream().use { load(it) }
 }
+
+// Android Analytics reads named resources before Flutter initializes Firebase.
+val firebaseDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
+    .split(',')
+    .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+    .filter { it.startsWith("FIREBASE_") || it.startsWith("ANALYTICS_ENABLED=") }
+    .associate { it.substringBefore('=') to it.substringAfter('=') }
 
 android {
     namespace = "com.legendstudy.app"
@@ -35,6 +43,14 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
+        if (firebaseDefines["ANALYTICS_ENABLED"] == "true") {
+            val appId = firebaseDefines.getValue("FIREBASE_APP_ID")
+            require(appId.contains(":android:")) { "Expected Android Firebase app ID" }
+            resValue("string", "google_app_id", appId)
+            resValue("string", "google_api_key", firebaseDefines.getValue("FIREBASE_API_KEY"))
+            resValue("string", "gcm_defaultSenderId", firebaseDefines.getValue("FIREBASE_MESSAGING_SENDER_ID"))
+            resValue("string", "project_id", firebaseDefines.getValue("FIREBASE_PROJECT_ID"))
+        }
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
