@@ -1,3 +1,7 @@
+## 2026-12-15 앱 이용 분석과 회원 성장 PARTIAL
+
+[운영 실측 및 후보](app-usage-analytics-implementation-20261115.md#2026-12-15-앱-수신과-계측-확대). APP 121ba3a1·내신 dd5d3eb2·WEB b815269 검증, 운영 미배포. Android 수신 확인 필요.
+
 ## 2026-12-15 급식 사진 정리 5단계 운영 적용
 
 [기존 패키지 및 결과](roadmap-monetization-and-in-app-learning.md#app92-20261215). 15분 예약 1건 등록, KST 10:15 첫 자동 호출 200·빈 큐. 격리 PG17 10 PASS. 기존 예약·Secret 보존, 급식·알림 OFF. 운영 실사진 삭제 미시험.
