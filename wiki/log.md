@@ -1,3 +1,7 @@
+## 2026-12-15 APP92 답안과 무료 오답 연결 PARTIAL
+
+[답안 필터·복습 복귀](task03-result-ux-20261111.md#app92-답안에서-오답-상세로) · [원본 검증 범위](task03-mixed-scoring-20261111.md#app92-원본-문항-연결-확대). 후보 31cc93b1, 운영 변경 없음. 로그인 실기기 검수 대기.
+
 ## 2026-12-15 앱 이용 분석과 회원 성장 PARTIAL
 
 [운영 실측 및 후보](app-usage-analytics-implementation-20261115.md#2026-12-15-앱-수신과-계측-확대). APP 121ba3a1·내신 dd5d3eb2·WEB b815269 검증, 운영 미배포. Android 수신 확인 필요.

@@ -750,3 +750,14 @@ Flutter 검수용 합성 응시 기록. 실제 학생 계정·운영 성적을 �
 
 - 360dp [결과](assets/task03-result-ux/app92-360-score.png) · [등급컷](assets/task03-result-ux/app92-360-expanded.png) · [통합사회](assets/task03-result-ux/app92-360-decimal.png) · [답안](assets/task03-result-ux/app92-360-answers.png) · [오답](assets/task03-result-ux/app92-360-03-main.png) · [상세](assets/task03-result-ux/app92-360-07-detail.png)
 - 390dp [결과](assets/task03-result-ux/app92-390-score.png) · [등급컷](assets/task03-result-ux/app92-390-expanded.png) · [통합사회](assets/task03-result-ux/app92-390-decimal.png) · [답안](assets/task03-result-ux/app92-390-answers.png) · [오답](assets/task03-result-ux/app92-390-03-main.png) · [상세](assets/task03-result-ux/app92-390-07-detail.png)
+
+## APP92 답안에서 오답 상세로
+
+2026-12-15 [후보 31cc93b1](https://github.com/LC3808/legendstudy-app/commit/31cc93b1825b799ccac9754621410a361f1403da) · [원본 연결 범위](task03-mixed-scoring-20261111.md#app92-원본-문항-연결-확대). IMG_9685의 반복 카드 대신 기존 표에 이번 응시 요약·전체/오답/미응답 필터를 붙였다. 문항 번호를 유지하고 회원 오답·미응답에만 무료 오답노트 버튼을 둔다. 기본 글꼴에서 첫 화면에 완전한 행 약 9~10개. 320dp 큰 글자에서 등급컷 넘침도 수정했다.
+
+기존 list_own_wrong_notes를 응시로 한정해 계정·시험(저장 시)·정답키 버전·과목·선택 유형·원래 번호·해당 응시 답을 대조한다. RPC가 별도 문항 UUID를 주지 않아 키와 번호로 문항을 식별한다. 숨김·삭제·불일치 시 다른 응시로 대체하지 않는다. 조회만으로 기록을 쓰지 않는다. 복습 완료 후 필터와 35번 위치 및 채점 결과 유지를 확인했다.
+
+Flutter 합성 응시 45문항(정답 4, 오답 40, 미응답 1). 실제 학생 답안 미사용.
+
+- 360dp [전체](assets/task03-result-ux/app92-link-360-all.png) · [오답](assets/task03-result-ux/app92-link-360-wrong.png) · [미응답](assets/task03-result-ux/app92-link-360-blank.png) · [35번 상세](assets/task03-result-ux/app92-link-360-detail.png) · [복습 후 복귀](assets/task03-result-ux/app92-link-360-return.png)
+- 390dp [전체](assets/task03-result-ux/app92-link-390-all.png) · [오답](assets/task03-result-ux/app92-link-390-wrong.png) · [미응답](assets/task03-result-ux/app92-link-390-blank.png) · [35번 상세](assets/task03-result-ux/app92-link-390-detail.png) · [복습 후 복귀](assets/task03-result-ux/app92-link-390-return.png)
