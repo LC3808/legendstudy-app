@@ -1,3 +1,7 @@
+## 2026-12-15 APP92 수능 LAB 결과와 오답 복습
+
+[통합 후보 284021de · UI 및 원본 PDF](task03-mixed-scoring-20261111.md#app92-수능-lab-결과와-오답-복습). 회귀264·버튼 보완58·PDF7 PASS, 변경분 분석 clean. 실계정·실기기·서명빌드 대기. 운영 변경 없음.
+
 ## 2026-12-13 — Claude 독립 통합 리뷰 결과 공식 반영 (Owner 승인)
 
 Owner 승인으로 12-12 급식 단독 리뷰와 12-13 APP92 통합 리뷰 결과를 공식 Wiki에 선택적으로 반영했다. 검토 `b99a5c6b`(급식+D-Day)·`06a5a395`(내신 LAB)·main `a46fef28`. **급식 P0는 과거 문제이며 해소를 재현 확인했다**(비로그인 4경로 NOT_FOUND, `visible()` NULL→false) — 현재 미해결 아님. `deployment_guard.sql`이 worker 배포 순서 P2를 해소. 달력 UI/UX 검토 종료(방점 유지·개인 D-Day 미복제 코드 검증). **차단: `flutter test` 2,933 PASS/9 skip/6 FAIL(exit 1)** — D-DAY 단언 4건(플래그 ON에도 실패)·급식 플래그 미가드 2건, analyze clean. 급식 진입 버튼 어포던스 개선 권고. 내신 LAB 머지 충돌 20파일(main→통합은 충돌0). 운영 SQL: 급식 미적용, 달력 동기화는 12/13 적용 완료이므로 `calendar-sync-install.sql` **재실행 금지**(rollback 선행). APP92 권장 범위 = 급식 자랑 + D-Day. 호스티드·실기기·실계정은 NOT_TESTED, AI API 401은 미해결. 제품코드 병합·수정0, 운영 적용0. Claude 리뷰 작업 종료. [전문](roadmap-monetization-and-in-app-learning.md#app92-integration-review--20261213)

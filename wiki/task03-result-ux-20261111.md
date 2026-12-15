@@ -739,3 +739,14 @@ Owner가 legendstudy1로 재로그인한 후 기존6건 모두 실제 화면 확
 
 
 2026-12-08 Owner가iPhone LAB세카드문구에“잘 보여”확인: 새설명시각검수OWNER_CONFIRMED/PASS. Android계정격리A→B→A기존PASS보존. iPhone계정전환질문은Owner가중복검수를원하지않아추가요청중단; iPhone별도격리를수행했다고확대하지않고NOT_TESTED유지. 새성적제출/기존성적수정0.
+
+## APP92 수능 LAB 결과와 오답 복습
+
+2026-12-15 [통합 후보 284021de](https://github.com/LC3808/legendstudy-app/commit/284021de62b0a64b6df5af865d8dbe04222d8e7a). Owner 실기기 IMG_9677~9683 기준. 회원 저장 결과와 비회원 연습 결과에서 원점수·등급을 나란히 강조하고 정답·오답·미응답 다음에 기본 접힘 등급컷을 둔다. 기준 점수와 범위만 렌더링한다. 원본 출처·URL·검증 메모와 계산식은 보존한다. 답안 확인 아래 오답노트 확인은 기존 플래그와 응시 필터를 유지한다. 답안은 한 번의 열 제목과 문항별 상태 텍스트·내 답·정답·배점으로 표시한다.
+
+오답 목록·필터·상세는 학교급 시험의 시행 연도와 평가원 모의평가의 학년도를 구분한다. 카탈로그 조회 실패 시 결과·답안·학습 기록과 같은 시험명 정리 함수를 사용한다. 과목은 저장된 값을 유지한다. 자료 검색·상세는 그대로 둔다. [무료 원본 PDF 경로와 검증 범위](task03-mixed-scoring-20261111.md#app92-수능-lab-결과와-오답-복습).
+
+Flutter 검수용 합성 응시 기록. 실제 학생 계정·운영 성적을 사용하지 않았다.
+
+- 360dp [결과](assets/task03-result-ux/app92-360-score.png) · [등급컷](assets/task03-result-ux/app92-360-expanded.png) · [통합사회](assets/task03-result-ux/app92-360-decimal.png) · [답안](assets/task03-result-ux/app92-360-answers.png) · [오답](assets/task03-result-ux/app92-360-03-main.png) · [상세](assets/task03-result-ux/app92-360-07-detail.png)
+- 390dp [결과](assets/task03-result-ux/app92-390-score.png) · [등급컷](assets/task03-result-ux/app92-390-expanded.png) · [통합사회](assets/task03-result-ux/app92-390-decimal.png) · [답안](assets/task03-result-ux/app92-390-answers.png) · [오답](assets/task03-result-ux/app92-390-03-main.png) · [상세](assets/task03-result-ux/app92-390-07-detail.png)
