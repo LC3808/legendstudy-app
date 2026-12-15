@@ -6579,3 +6579,6 @@ Owner 설치 후 [운영 검증](home-personalization-and-events.md#2026-12-13-�
 ## 2026-12-15 NEIS 학사일정 배포
 
 [NEIS v42](home-personalization-and-events.md#app92-20261215) 운영 배포 및 학사일정·학교·급식 조회 확인. 급식 자랑 DB 설치 승인, precheck PASS, Owner 실행 대기.
+
+## 2026-12-15 급식 DB·알림 설치
+[운영 설치 확인](roadmap-monetization-and-in-app-learning.md#app92-20261215). 두 기능 OFF. 800f75fd CLI 대상 지정 수정 후 guard PASS. 미디어·탈퇴 Worker 배포 승인 대기.

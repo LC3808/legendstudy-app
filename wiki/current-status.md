@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
-**APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) Flutter2939/기존SKIP9/실패0·Analyze PASS. 달력DB APPLIED. NEIS v42 운영·급식 DB 승인/실행대기·OFF·실기기/Store 대기.
+**APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) Flutter2939/기존SKIP9/실패0·Analyze PASS. 달력DB APPLIED. NEIS v42 운영·급식 DB·알림 설치/guard PASS·OFF·Edge 승인대기·실기기/Store 대기.
 
 ## 2026-12-12 오답노트
 

@@ -758,19 +758,19 @@ Executable package (run from selected product/integration checkout; SQL editor m
 MEAL_PACKAGE=supabase/candidates/meal_community_20261212
 python3 "$MEAL_PACKAGE/verify_package.py"
 # Read-only preflight; STOP on unexpected schema/consumer hashes.
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/precheck.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/precheck.sql"
 # ONLY after Owner approval of the exact manifest:
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/apply.sql"
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/notifications.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/apply.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/notifications.sql"
 # Prepare fresh v39 source with the existing download/prepare commands above.
 python3 "$MEAL_PACKAGE/deploy_functions.py" --worker-project "$MEAL_RUN/candidate" --owner-approved-deploy
 # Owner configures matching Edge MEAL_CLEANUP_TOKEN and Vault meal_media_cleanup_token securely.
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/cleanup_schedule.sql"
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/postcheck.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/cleanup_schedule.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/postcheck.sql"
 # Only approved dedicated-account QA window; public app remains OFF until QA succeeds.
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/activate.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/activate.sql"
 # On failure: preserve all UGC and restore service safety.
-supabase db query --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/disable.sql"
+supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/disable.sql"
 ```
 
 The activation and failure-disable lines are separate decision steps, not an unattended batch. Verify current worker download again after deploy using `prepare_worker.py after`. Unused-only removal remains notifications_rollback → rollback; live-data removal is refused. `package-manifest.json` identifies all31 deployment/test/source/config files by SHA256 and length; `verify_package.py` stops drift before deployment. Source hashes do not certify a production installation.
@@ -908,4 +908,4 @@ Flutter 3.47.6 기본 OFF 전체 2939 PASS / 기존 9 SKIP / 신규 SKIP 0 / FAI
 
 [스토어·실기기 상태](app-release-89-preparation-20261125.md#app92-20261215). 내신 LAB 06a5a395 별도 보존. 소스 병합·프리미엄·셀티 작업 없음.
 
-12/15 후속 승인 결과. [NEIS v42 운영 배포·공개 조회 확인](home-personalization-and-events.md#app92-20261215). 급식 DB 설치 승인, 55d04e00 패키지 31개와 운영 precheck 재확인 PASS. Owner SQL Editor에서 apply.sql 실행 결과 대기. 이후 설치 확인 뒤 notifications.sql로 진행. Edge/Worker 및 활성화 미실행.
+12/15 후속 승인 결과. [NEIS v42 운영 배포·공개 조회 확인](home-personalization-and-events.md#app92-20261215). 급식 DB 설치 승인, 55d04e00 패키지 31개와 운영 precheck 재확인 PASS. Owner SQL Editor에서 apply.sql 및 notifications.sql 실행 완료. 재실행 금지. 운영에서 공개 7개 테이블 RLS·직접 접근 차단, private 5개 기반 테이블, 비공개 사진 버킷·제한 정책 확인. 알림 트리거 6개, 제약 2개, 목록·미확인 함수 연동, 로그인 전용 설정 RPC 및 이벤트 직접 조회 차단 확인. 급식·알림 OFF. deployment_guard.sql PASS. CLI의 --linked 누락을 [800f75fd](https://github.com/LC3808/legendstudy-app/commit/800f75fd)에서 수정해 패키지 31파일과 Worker 전후 각 11파일 일치, 실제 운영 대상 배포 없이 wrapper GUARD PASS. 설치 SQL 변경 없음. 다음은 meal-media·계정 삭제 Worker 배포 승인 후 cleanup 설정·postcheck. 활성화 별도 승인, 실계정 NOT_TESTED.
