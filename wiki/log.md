@@ -1,3 +1,7 @@
+## 2026-12-15 APP92 양OS BUILT · Owner 직접 업로드 대기
+
+[최종 검수와 파일](app-release-89-preparation-20261125.md#app92-최종-파일-및-검수-결과). Android 네이티브 설정 수정·실수신 확인, iOS 기존 IPA 유지. 업로드·심사 제출 미진행.
+
 ## 2026-12-15 APP92 실기기 자체 검수 PARTIAL
 
 [기기별 확인 결과와 제출 조건](app-release-89-preparation-20261125.md#app92-실기기-자체-검수-및-심사-대기). 양쪽 QA92 실행, 정식90 보존. 실계정·Android 수신 대기. 내부 테스트 취소, 양OS 미업로드·미제출.

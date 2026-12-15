@@ -538,3 +538,13 @@ Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌
 - Android 비회원 홈에서 수능 LAB 선택·순서 이동·저장·종료 후 두 번째 위치 복원·채점하기→모의고사 및 성적 분석→수능 LAB 진입 확인. 카드 숨김 복구. D-Day 없이 12월 펼침·1월 이동·7일 선택·복귀·접기 확인. 네트워크 없음, 시험 목록 재시도 UI와 로그인 연결 안내까지 확인. iOS는 XCTest로 온보딩·로그인 화면 확인 후 기기 잠금으로 중단.
 - GA4 실시간 앱 버전 1.0.10과 플랫폼 비교에서 iOS app_open·menu_view·screen_view·mock_scores_view·result_cutoff_view 수신 관측. 개별 기기 식별 및 전체 이벤트 검증 아님. Android 데이터 미확인, 오프라인 상태로 APP91 수집 오류 해결 판정 보류.
 - 다음 단계는 Galaxy 인터넷 연결, iPhone 잠금 해제, 두 QA 앱 동일 검수 계정 인증. 로그인 유지·계정 분리·기존 기록·순위 RPC·NEIS/두 기기 고정 동기화·성적/오답→PDF 전환 및 재시도→복습 복귀·플랫폼별 검색/PDF 등 실제 수신 검수 후 제출. 급식과 알림 OFF, 전용 경로 없는 운영 UGC 검수 NOT_TESTED. 관심 대학 OFF·프리미엄 HOLD 유지.
+
+#### APP92 최종 파일 및 검수 결과
+
+2026-12-15 최신 Owner 지시로 양OS BUILT에서 종료. 업로드·심사 제출은 Owner 담당, 결과 미확인. 내부 테스트·TestFlight 배포·심사 제출·공개를 진행하지 않았다. 새 폴더 ~/Downloads/LegendStudy_APP92_1.0.10_92_a5935510/ 사용. com.legendstudy.app 1.0.10(92).
+
+- Android app92.aab [a5935510](https://github.com/LC3808/legendstudy-app/commit/a593551038d6ec298288d096003d969fa94dfef5) SHA256 0478ab7d1222e056d53f9c860141b0ea30721eaf871d3597d65e61bf2836b7d1. 기존 0a8ce777 AAB 사용 금지. jarsigner 검증 및 APP91 인증서 일치, 기존 자체서명 경고 동일. 임시 서명 링크 제거.
+- iOS legendstudy_app.ipa 기존 0a8ce777 그대로 SHA256 a1f100bceaa4461960aff0450765c7bc4fd990a52716715b34b8631c303770ae. 기존 Archive 보존.
+- Android 전용 Gradle 수정 후 [GA4 수신 확인](app-usage-analytics-implementation-20261115.md#app92-android-실수신). 두 기기 별도 QA 로그인. Galaxy 학교 순위 12위·자료 검색·오답 원본 PDF 재진입·학교 일정 확인. 관리자 계정 수학 기하 1번 복습 완료를 오터치한 직후 다시 복습으로 복구해 미완료·오답 1회 확인. 변경 이력까지 원복됐는지는 미확인.
+- iPhone Review 계정 10/100 및 4.5/50점·등급컷·정오답 수와 필터, 국어 오답 1번과 미응답 25번 원본 1쪽·9쪽, 1번 복습 완료 후 필터 복귀 및 재진입 확인. 12/23 학교 일정 고정·재실행 유지·해제·원래 일정 유지, 개인 일정 숨김 및 복원 확인.
+- 계정이 달라 Owner 지시대로 유지. 동일 계정 동기화·계정 전환 격리, APP91 업데이트, PDF 네트워크 재시도와 긴 목록 위치 복원 미검증. 두 계정 주간 공부 0으로 실제 앱 순위 RPC 미호출, 임의 표본 없음. 급식·알림 OFF 및 실계정 UGC 미검증 유지.

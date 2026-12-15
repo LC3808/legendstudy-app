@@ -103,3 +103,7 @@ WEB legendstudy-lab codex/usage-kpi-20261215 b815269 기존 페이지에 90일·
 ## APP92 회원 집계 운영 배포
 
 2026-12-15 admin_app_growth(integer) 사전 부재 후 admin_app_growth_20261215 적용. 본문 809d20a5a68ff8633c0c3509dfa09b3b. anon 실행 거부, 일반 회원 권한 거부, 실제 운영 관리자 7·30·90일 조회 PASS. [WEB b815269](https://github.com/LC3808/legendstudy-lab/commit/b815269a12032e89b52055911b9e7f279a73e64b) Pages 2a1b2f4e-d096-4a7c-96a7-5bf16783fbb9 성공. 이전 224662a3 기준 /admin/data/app-usage/ 및 필요한 해시 자산만 교체. 배포 매니페스트·함수 라우팅·운영 설정 대조 PASS. 비인증 HTTP 도구는 403, Chrome 로그인 관리자 화면에서 집계를 확인했다. [지표](admin-integrated-analytics-task10.md#app92-운영-관리자-확인). APP92 실제 기기 GA4는 별도 미검증.
+
+### APP92 Android 실수신
+
+2026-12-15 Galaxy S8 QA에서 Missing google_app_id 및 Analytics disabled 재현. 기존 AAB의 Dart 앱 ID는 있으나 네이티브 리소스 누락. a5935510에서 기존 활성 설정만 Android 리소스로 전달했다. Analytics 집중 테스트 22 PASS. 수정 QA 앱 신규 프로세스에서 초기화 및 GA4 실시간 Android 1.0.10 app_open·menu_view·screen_view 각 1건 확인. 정식 AAB 리소스에 Android ID 포함·iOS ID 없음. iOS 1.0.10도 앱 실행·메뉴·화면·성적·등급컷 수신 확인. 전체 세부 이벤트 및 Store 설치본 수신은 미검증.

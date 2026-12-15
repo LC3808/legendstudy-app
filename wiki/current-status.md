@@ -6,7 +6,7 @@
 
 **내신 LAB PARTIAL:** APP92 출시 후 선택 UI 1.2. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
-**APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) 2972PASS/9SKIP. [수능 결과·PDF](task03-result-ux-20261111.md) 답안→오답·PDF2035. 홈 수능LAB·순위RPC적용. 달력DB APPLIED. NEIS43·미디어2·탈퇴41 운영. 급식·알림 OFF. 15분 자동정리 200(0건). [실기기 QA 일부](app-release-89-preparation-20261125.md#app92-실기기-자체-검수-및-심사-대기). iOS GA4 일부 수신. Android 오프라인·계정 QA 후 심사 제출 승인됨.
+**APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) 2972PASS/9SKIP. [수능 결과·PDF](task03-result-ux-20261111.md) 답안→오답·PDF2035. 홈 수능LAB·순위RPC적용. 달력DB APPLIED. NEIS43·미디어2·탈퇴41 운영. 급식·알림 OFF. 15분 자동정리 200(0건). [실기기 QA 일부](app-release-89-preparation-20261125.md#app92-실기기-자체-검수-및-심사-대기). 양OS GA4 수신. AAB a5935510·IPA 0a8ce777. Owner 직접 업로드 대기.
 
 [앱 KPI](app-usage-analytics-implementation-20261115.md) 회원RPC·WEB 운영. GA4 기기검수 대기.
 
@@ -79,7 +79,7 @@
   "wiki_branch": "main",
   "last_verified": "2026-12-15",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"0a8ce777d0638c142268db2407a858c7ba710255","branch":"codex/meal-release-integration-20261212","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.10","artifact_build":92,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "candidate": {"source":"a593551038d6ec298288d096003d969fa94dfef5","branch":"codex/meal-release-integration-20261212","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.10","artifact_build":92,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
   "unreleased": ["APP92 1.0.10(92) 양OS BUILT","내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"],
   "web": {"source":"b815269a12032e89b52055911b9e7f279a73e64b","deployment":"2a1b2f4e-d096-4a7c-96a7-5bf16783fbb9","state":"DEPLOYED","evidence":"app-usage-analytics-implementation-20261115.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
