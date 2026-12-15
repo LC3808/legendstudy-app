@@ -131,9 +131,9 @@ class _DraftState extends ConsumerState<Draft> {
 void main() {
   setUpAll(() async {
     await (FontLoader('MealReview')..addFont(
-          File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
-              .readAsBytes()
-              .then(ByteData.sublistView),
+          File(
+            '/System/Library/Fonts/AppleSDGothicNeo.ttc',
+          ).readAsBytes().then(ByteData.sublistView),
         ))
         .load();
     await (FontLoader(
@@ -383,6 +383,12 @@ void main() {
       );
       expect(find.text('검수고등학교'), findsOneWidget);
       checkEntry();
+      if (mealCommunityEnabled) {
+        final school = find.text('검수고등학교');
+        final link = find.text('급식 자랑');
+        expect(t.getCenter(school).dy, closeTo(t.getCenter(link).dy, 1));
+        expect(t.getTopLeft(school).dx, greaterThan(t.getTopRight(link).dx));
+      }
       expect(find.byKey(const Key('meal-expand')), findsOneWidget);
       await review.capture(t, 'school-${width.toInt()}-home-set');
       expect(t.takeException(), isNull);

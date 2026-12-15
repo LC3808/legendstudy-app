@@ -414,48 +414,54 @@ class _MealCommunityHeader extends StatelessWidget {
   final String title;
   final String? schoolName;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 8,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          TextButton(
-            key: const Key('meal-community-entry'),
-            style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF176B4A),
-              padding: const EdgeInsets.only(right: 8),
-            ),
-            onPressed: () => context.push('/meals/community'),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const ExcludeSemantics(
-                  child: Text('·', style: AppTokens.secondary),
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    '급식 자랑',
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(color: const Color(0xFF176B4A)),
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 4,
+      children: [
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            TextButton(
+              key: const Key('meal-community-entry'),
+              style: TextButton.styleFrom(
+                foregroundColor: const Color(0xFF176B4A),
+                padding: const EdgeInsets.only(right: 8),
+              ),
+              onPressed: () => context.push('/meals/community'),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const ExcludeSemantics(
+                    child: Text('·', style: AppTokens.secondary),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      '급식 자랑',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: const Color(0xFF176B4A),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-      TextButton(
-        style: TextButton.styleFrom(
-          padding: EdgeInsets.zero,
-          alignment: Alignment.centerLeft,
+          ],
         ),
-        onPressed: () => context.push('/my/school'),
-        child: Text(schoolName ?? '학교 설정', style: AppTokens.secondary),
-      ),
-    ],
+        TextButton(
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.zero,
+            alignment: Alignment.centerLeft,
+          ),
+          onPressed: () => context.push('/my/school'),
+          child: Text(schoolName ?? '학교 설정', style: AppTokens.secondary),
+        ),
+      ],
+    ),
   );
 }
