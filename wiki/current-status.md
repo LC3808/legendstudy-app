@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
-**내신 LAB PARTIAL:** [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
+**내신 LAB PARTIAL:** APP92 출시 후 선택 UI 1.2. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
 **APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) 2972PASS/9SKIP. [수능 결과·PDF](task03-result-ux-20261111.md) 답안→오답·PDF2035. 홈 수능LAB·순위RPC대기. 달력DB APPLIED. NEIS43·미디어2·탈퇴41 운영. 급식·알림 OFF. 15분 자동정리 200(0건). 실기기·Store 대기.
 

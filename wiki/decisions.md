@@ -4,6 +4,10 @@ APP 저장소 origin/main:wiki가 프로젝트의 단일 공식 상태다. 작�
 
 # Durable Decisions
 
+## 2026-12-15 — 학교 및 관심 대학 선택 Phase 1.2
+
+APP92 출시 후 내신 LAB 통합과 함께 [기존 개인화 모션 기획](personalization-motion-ux.md)을 재개한다. [공통 대학 식별자](#2026-09-27--platform-university-identity-and-minimal-essay-exam-keys)와 기존 저장 계약을 유지하며 관심 대학 변경이 재학생 학교 정보에 영향을 주지 않도록 한다.
+
 
 ## 2026-11-13 — 기존 다운로드 활성화와 MY 완료 목록
 

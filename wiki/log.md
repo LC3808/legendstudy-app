@@ -1,3 +1,7 @@
+## 2026-12-15 학교·관심 대학 선택 후속 등록
+
+[Phase 1.2](personalization-motion-ux.md)를 APP92 출시 후 내신 LAB 통합 범위로 기록했다. 제품 변경 없음.
+
 ## 2026-12-15 APP92 통합 PARTIAL
 
 [홈 수능 LAB·주간 순위·출시 확인](app-release-89-preparation-20261125.md#app92-홈과-순위-통합). 0a8ce777 전체 2972 PASS, 기존 9 SKIP. 운영 개인 RPC·서명·실기기·제출 대기.

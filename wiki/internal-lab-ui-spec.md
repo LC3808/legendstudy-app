@@ -4,6 +4,8 @@
 
 **설계 명세 / 전체 제품 UI 구현 완료 아님.** [기존 Phase0의13화면](internal-lab-phase0-20261212.md#web-및-app-화면라우팅-계획)을 계승한다. [시스템](internal-lab-system-spec.md) · [API](internal-lab-api-spec.md) · [디자인 시스템](design-system.md). 이번에는 Flutter/WEB 라우터·화면 코드를 변경하지 않는다.
 
+**APP92 출시 후** 목표 대학 설정에 [학교·관심 대학 선택 UI Phase 1.2](personalization-motion-ux.md)를 함께 적용한다.
+
 ## 공통 정보 구조와 상태
 
 기존 하단 탭과 LAB의 논술/수능/내신 위치를 유지한다. `/lab/school-record`가 내신 홈, `/lab/school-scores`는 성적 분석의 호환 진입이다. 아래 상세 경로는 확정할 후속 라우터 명세이며 현재 모든 경로가 배포됐다는 뜻이 아니다. APP은 Flutter Native 촬영·폼·리스트·PDF/이미지뷰어, WEB은 동일 Backend를 사용하는 표 입력·병렬 원본 검수 표현이다. WebView wrapper0.
