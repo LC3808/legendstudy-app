@@ -352,7 +352,18 @@ void main() {
           );
           expect(t.widget<TextButton>(entry).onPressed, isNotNull);
           expect(t.getSize(entry).height, greaterThanOrEqualTo(44));
-          expect(t.getCenter(entry).dx, greaterThan(width * .68));
+          final title = find.textContaining(RegExp(r'^(오늘|내일) 급식$'));
+          final label = find.text('급식 자랑');
+          expect(
+            find.descendant(of: entry, matching: find.text('·')),
+            findsOneWidget,
+          );
+          expect(t.getCenter(label).dy, closeTo(t.getCenter(title).dy, 1));
+          expect(
+            t.getTopLeft(label).dx - t.getTopRight(title).dx,
+            inInclusiveRange(16, 32),
+          );
+          expect(t.widget<Text>(label).style?.color, const Color(0xFF176B4A));
         }
       }
 

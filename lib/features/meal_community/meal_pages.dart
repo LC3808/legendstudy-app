@@ -788,6 +788,7 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
         );
       } else if (action == 'report') {
         await mealReport(context, ref, post['id'] as String);
+        return;
       } else if (action == 'block') {
         await mealSetBlock(ref, post['author_id'] as String, true);
       } else if (action == 'delete') {
@@ -1399,7 +1400,7 @@ Future<void> mealReport(
   );
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('신고했어요. 이 내용은 숨겨지고 관리자가 확인해요.')),
+      const SnackBar(content: Text('신고가 접수됐어요. 관리자가 확인할게요.')),
     );
   }
 }
@@ -1504,7 +1505,6 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
         await load();
       } else if (action == 'report') {
         await mealReport(context, ref, widget.id);
-        await load();
       } else if (action == 'block') {
         await mealSetBlock(ref, post!['author_id'] as String, true);
         if (mounted) Navigator.pop(context);
@@ -1539,6 +1539,7 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
       final api = ref.read(mealCommunityApiProvider);
       if (action == 'report') {
         await mealReport(context, ref, c['id'] as String, comment: true);
+        return;
       } else if (action == 'block') {
         await mealSetBlock(ref, c['author_id'] as String, true);
       } else if (action == 'delete') {

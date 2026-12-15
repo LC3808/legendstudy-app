@@ -452,6 +452,8 @@ void main() {
     await t.tap(find.text('얼굴·개인정보 노출'));
     await t.pumpAndSettle();
     expect(api.calls, contains('report'));
+    expect(find.text('신고가 접수됐어요. 관리자가 확인할게요.'), findsOneWidget);
+    expect(find.byType(MealDetailPage), findsOneWidget);
   });
   testWidgets('admin post management and restore', (t) async {
     final api = FakeMeals();

@@ -32,6 +32,7 @@ apply('notifications.sql')
 assert sql('select not enabled and not notifications_enabled from meal_private.policy') == 't'
 print('PASS both default gates OFF')
 apply('image_privacy.sql')
+apply('report_visibility.sql')
 apply('activate.sql')
 assert sql('select enabled and not notifications_enabled from meal_private.policy') == 't'
 apply('disable.sql')

@@ -34,6 +34,7 @@ for command in ['drop database if exists '+DB, 'create database '+DB]:
 sql((HERE/'fixture.sql').read_text().replace('create role anon;create role authenticated;create role service_role;',''))
 sql((HERE/'apply.sql').read_text())
 sql((HERE/'image_privacy.sql').read_text())
+sql((HERE/'report_visibility.sql').read_text())
 sql('update meal_private.policy set enabled=true')
 
 rows = {}

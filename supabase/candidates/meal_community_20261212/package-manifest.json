@@ -5,8 +5,8 @@
   "deployment": "OWNER_APPROVAL_REQUIRED",
   "files": {
     "supabase/candidates/meal_community_20261212/activate.sql": {
-      "sha256": "61d1a1e9d11fadde73a2fe9eb712bfebbf07e8ad9d2a070de298424ac60e5b63",
-      "bytes": 481
+      "sha256": "de44391e99e32ec9bf94fda66fd4dd37d978bf384ef53e6b7e3e1a1e9b64eed6",
+      "bytes": 502
     },
     "supabase/candidates/meal_community_20261212/apply.sql": {
       "sha256": "de0179c524096b8f167d0a29180e8074423a75d103af8115f97f921080a7101c",
@@ -73,20 +73,20 @@
       "bytes": 2969
     },
     "supabase/candidates/meal_community_20261212/test_guest_http.py": {
-      "sha256": "9007252abc4867a556072cfc23494a88b8a7daf8316358cae8f0026906748de3",
-      "bytes": 8116
+      "sha256": "bc862303ea7a664a9f5a832d6cd3c6d08b62f1003a7acb8c24ed75dea34af14d",
+      "bytes": 8164
     },
     "supabase/candidates/meal_community_20261212/test_isolated.py": {
-      "sha256": "721fc78e77a6a5e9230a89a7b3a0f3b34f14328e77cea746143ee72417bd28f7",
-      "bytes": 12976
+      "sha256": "31336c755c1adab386f7f669c2fb99c41a00716520c5ca06039a4f20f8c527aa",
+      "bytes": 13207
     },
     "supabase/candidates/meal_community_20261212/test_notifications.py": {
       "sha256": "6f091c17a258fdf5becec644ddee9c4fc9d9d941372f03457cbcc0e260d3431d",
       "bytes": 10097
     },
     "supabase/candidates/meal_community_20261212/test_rollout.py": {
-      "sha256": "24c9da0a5bc064ae09b184eb7e4f9940e8d5f319a137fe1235c29f569aa8c519",
-      "bytes": 2790
+      "sha256": "933139e89ec5d50effeab01f6c9a3a2f351323e97ce1031bece81f337f6b981f",
+      "bytes": 2821
     },
     "supabase/candidates/meal_community_20261212/verify_package.py": {
       "sha256": "762a2c8ac68e0b59f801764dd9d71f5cd64f82c46721857129f51337b82dbabe",
@@ -131,6 +131,10 @@
     "supabase/candidates/meal_community_20261212/image_privacy.sql": {
       "sha256": "e64b6b669261a259e9055c2b496acad937e255464cbff79e2737ab0b11c53d2a",
       "bytes": 999
+    },
+    "supabase/candidates/meal_community_20261212/report_visibility.sql": {
+      "sha256": "dd0c154f3d87ea716825ec7f385f749233a2654dbab5a37cdf70215ea0907592",
+      "bytes": 1128
     }
   }
 }
