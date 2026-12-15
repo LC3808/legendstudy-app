@@ -144,18 +144,11 @@ void main() {
         print(
           'Home $state ${scale}x study bottom: ${tester.getBottomLeft(find.text("오늘 공부 기록이 아직 없어요.")).dy}',
         );
-        // Multi D-Day UX: 설정 opens the manage sheet; add an event via the form.
-        await tester.ensureVisible(find.widgetWithText(TextButton, '설정'));
-        await tester.tap(find.widgetWithText(TextButton, '설정'));
-        await tester.pumpAndSettle();
-        expect(find.text('D-Day 관리'), findsOneWidget);
+        await tester.ensureVisible(find.widgetWithText(TextButton, '일정 추가'));
         await tester.tap(find.widgetWithText(TextButton, '일정 추가'));
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(TextFormField), '수능');
         await tester.tap(find.text('적용'));
-        await tester.pumpAndSettle();
-        // Close the manage sheet to reveal the Home representative card.
-        Navigator.of(tester.element(find.text('D-Day 관리'))).pop();
         await tester.pumpAndSettle();
         expect(find.textContaining('수능 · 2026.09.13'), findsOneWidget);
         expect(find.text('D-DAY'), findsOneWidget);

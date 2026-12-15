@@ -223,7 +223,12 @@ class _PersonalMaterialCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final item = material.item;
-    final displayTitle = materialDisplayTitle(item.title, item.contentType);
+    final displayTitle = materialDisplayTitle(
+      item.title,
+      item.contentType,
+      list: true,
+      exam: item.exam,
+    );
     final timestamp = material.entry.timestamp.toLocal();
     final label = kind == PersonalListKind.bookmarks ? '저장' : '최근 본';
     return Padding(

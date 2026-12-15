@@ -119,7 +119,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
     final visible =
         days.where((e) => !preferences.hidden.contains(e.id)).toList()
           ..sort(compareEvents);
-    if (!widget.expanded) return const SizedBox.shrink();
+
     final years = ref.watch(calendarExplicitYearsProvider);
     final exams = selectOfficialExams(
       profile.value,
@@ -134,10 +134,15 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
     final key = (
       school.value?.officeCode ?? '',
       school.value?.schoolCode ?? '',
-      '${month.year}${month.month.toString().padLeft(2, '0')}',
+      !widget.expanded
+          ? ''
+          : '${month.year}${month.month.toString().padLeft(2, '0')}',
     );
     final schedule =
-        school.value != null && !school.isLoading && !school.hasError
+        widget.expanded &&
+            school.value != null &&
+            !school.isLoading &&
+            !school.hasError
         ? ref.watch(schoolScheduleProvider(key))
         : const AsyncData<List<SchoolScheduleEvent>>([]);
     final rows = (schedule.value ?? <SchoolScheduleEvent>[])
@@ -220,6 +225,58 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
             return date != 0 ? date : a.id.compareTo(b.id);
           });
     final today = koreanCalendarDay(widget.now);
+    if (!widget.expanded) {
+      if (major.isEmpty) return const SizedBox.shrink();
+      final upcoming = major.where((e) => !e.date.isBefore(today)).toList();
+      final rep = representativeEvent(visible, widget.now);
+      final primary = major
+          .where(
+            (e) =>
+                rep != null &&
+                identical(e.day, rep) &&
+                (upcoming.isEmpty ||
+                    (rep.isPrimary && !e.date.isBefore(today))),
+          )
+          .firstOrNull;
+      final first = primary ?? major.first;
+      final items = [first, ...upcoming.where((e) => e.id != first.id)];
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final e in items.take(2))
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  if (e.day?.admission != null) const Text('입시 일정'),
+                  Text(
+                    '${e.title} · ${formatEventDate(e.date)}',
+                    style: AppTokens.cardTitle,
+                  ),
+                  Text(
+                    e.date.isBefore(today) ? '지난 일정' : dLabel(e.date),
+                    style: AppTokens.sectionTitle.copyWith(
+                      color: e.date.isBefore(today)
+                          ? AppTokens.textSecondary
+                          : AppTokens.info,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (items.length > 2)
+            Text(
+              '외 ${items.length - 2}개',
+              textAlign: TextAlign.end,
+              style: AppTokens.caption,
+            ),
+        ],
+      );
+    }
     final cells = calendarMonthCells(month);
     final dotted = {
       ...rows.map((e) => e.date),
@@ -264,7 +321,7 @@ class _SchoolScheduleSectionState extends ConsumerState<SchoolScheduleSection> {
             ),
             Expanded(
               child: Text(
-                '${month.year}년 ${month.month}월',
+                !widget.expanded ? '' : '${month.year}년 ${month.month}월',
                 textAlign: TextAlign.center,
                 style: AppTokens.cardTitle,
               ),

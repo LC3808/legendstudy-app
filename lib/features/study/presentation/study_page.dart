@@ -1,3 +1,4 @@
+import '../trends/study_goals.dart';
 import '../../wrong_notes/wrong_note_host.dart';
 import '../../learning/learning_widgets.dart';
 
@@ -32,7 +33,7 @@ class StudyPage extends ConsumerWidget {
       builder: (context, _) => ShellPage(
         children: [
           const AppHeader(title: '학습'),
-          const WrongNoteEntry(label: '누적 오답 및 복습'),
+
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Row(
@@ -82,8 +83,10 @@ class StudyPage extends ConsumerWidget {
           const SizedBox(height: AppTokens.space12),
           if (!study.mockSelected) ...[
             const ConfirmedStudySummary(),
+            if (study.ready) _TimerGoals(study),
             const SizedBox(height: 12),
           ],
+          if (study.mockSelected) const WrongNoteEntry(label: '누적 오답 및 복습'),
           if (study.mockSelected)
             MockExamPanel(
               key: ValueKey(study.viewGeneration),
@@ -404,6 +407,31 @@ class StudyWeekSummary extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _TimerGoals extends StatelessWidget {
+  const _TimerGoals(this.study);
+  final StudyController study;
+  @override
+  Widget build(BuildContext context) {
+    final day = koreanDay(study.nowMs);
+    final end = dayStartMs(day.add(const Duration(days: 1)));
+    final totals = studyBuckets(
+      study.records,
+      [(dayStartMs(day), end), (dayStartMs(monday(day)), end)],
+      draft: study.recovery ? null : study.draft,
+      offset: study.offset,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: StudyGoals(
+        study: study,
+        today: totals.first,
+        week: totals.last,
+        complete: study.summaryComplete,
+      ),
     );
   }
 }

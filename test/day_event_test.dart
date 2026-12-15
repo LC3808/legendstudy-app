@@ -391,10 +391,10 @@ void main() {
         size: const Size(360, 900),
       );
       addTearDown(c.dispose);
-      await tester.tap(find.widgetWithText(TextButton, '설정'));
+      await tester.tap(find.byTooltip('일정 관리'));
       await tester.pumpAndSettle();
       expect(find.text('D-Day 관리'), findsOneWidget);
-      expect(find.widgetWithText(TextButton, '일정 추가'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, '일정 추가'), findsNWidgets(2));
       expect(find.byType(Radio<String>), findsNWidgets(2));
       expect(tester.takeException(), isNull);
     });
@@ -411,7 +411,7 @@ void main() {
       addTearDown(c.dispose);
       expect(find.textContaining('수능 · ${rep.displayDate}'), findsOneWidget);
       expect(find.text(rep.dLabel(now)), findsOneWidget); // e.g. D-48
-      expect(find.widgetWithText(TextButton, '설정'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, '일정 추가'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -423,7 +423,7 @@ void main() {
         DayEvent(date: DateTime(2026, 10, 1), label: '국어 수행'),
       ]);
       addTearDown(c.dispose);
-      await tester.tap(find.widgetWithText(TextButton, '설정'));
+      await tester.tap(find.byTooltip('일정 관리'));
       await tester.pumpAndSettle();
       expect(find.byType(Radio<String>), findsNWidgets(2));
 

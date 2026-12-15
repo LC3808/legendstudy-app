@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'learning_repository.dart';
 
@@ -9,7 +8,7 @@ class StudyPercentile {
   final String status, asOf;
   final int? topPercent;
 
-  factory StudyPercentile.parse(Object? raw) {
+  factory StudyPercentile.parse(Object? raw, {String period = 'all'}) {
     final r = object(raw);
     final status = string(r['status']);
     final asOf = string(r['as_of']);
@@ -19,7 +18,8 @@ class StudyPercentile {
         !{'ready', 'no_records', 'insufficient_sample'}.contains(status) ||
         DateTime.tryParse(asOf) == null ||
         integer(r['minimum_sample']) != 20 ||
-        r['period'] != 'week') {
+        !const {'all', 'week'}.contains(period) ||
+        r['period'] != period) {
       throw const LearningFailure();
     }
     final percent = nullableInteger(r['top_percent']);
@@ -46,64 +46,75 @@ class StudyPercentile {
   }
 }
 
-final studyPercentileProvider = FutureProvider.autoDispose<StudyPercentile>(
-  (ref) async => StudyPercentile.parse(
-    await ref.watch(learningRpcProvider)('my_study_percentile', {
-      'p_period': 'week',
-    }),
-  ),
-  retry: (_, _) => null,
-);
+final studyPercentileProvider = FutureProvider.autoDispose
+    .family<StudyPercentile, String>(
+      (ref, period) async => StudyPercentile.parse(
+        await ref.watch(learningRpcProvider)('my_study_percentile', {
+          'p_period': period,
+        }),
+        period: period,
+      ),
+      retry: (_, _) => null,
+    );
 
-class StudyPercentileCard extends ConsumerWidget {
-  const StudyPercentileCard({required this.week, this.home = false, super.key});
-  final int week;
+class StudyPercentileCard extends ConsumerStatefulWidget {
+  const StudyPercentileCard({this.home = false, super.key});
   final bool home;
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    const empty = Text('이번 주 공부를 시작해 보세요.');
-    const hidden = SizedBox.shrink();
-    if (week == 0) return home ? hidden : empty;
+  ConsumerState<StudyPercentileCard> createState() => _PercentileState();
+}
+
+class _PercentileState extends ConsumerState<StudyPercentileCard> {
+  String period = 'all';
+  @override
+  Widget build(BuildContext context) {
+    final provider = studyPercentileProvider(widget.home ? 'all' : period);
     final theme = Theme.of(context);
-    return ref
-        .watch(studyPercentileProvider)
-        .when(
-          skipLoadingOnRefresh: false,
-          loading: () => home ? hidden : const Text('이번 주 순위 확인 중…'),
-          error: (e, _) {
-            if (home || e is PostgrestException && e.code == 'PGRST202') {
-              return hidden;
-            }
-            return TextButton(
-              onPressed: () => ref.invalidate(studyPercentileProvider),
-              child: const Text('순위 다시 확인'),
-            );
-          },
-          data: (p) {
-            if (p.status == 'no_records') return home ? hidden : empty;
-            if (p.status == 'insufficient_sample') {
-              return home ? hidden : const Text('공부 기록이 더 모이면 순위를 알려드릴게요.');
-            }
-            return Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 4,
-              children: [
-                Text(
-                  home ? '이번 주  ${learningDuration(week)}' : '이번 주 공부 순위',
-                  style: theme.textTheme.bodyMedium,
-                ),
-                Text(
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 10,
+      runSpacing: 4,
+      children: [
+        Text('개인 공부 순위', style: theme.textTheme.titleSmall),
+        if (widget.home)
+          Text('전체 기간', style: theme.textTheme.bodySmall)
+        else
+          DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: period,
+              style: theme.textTheme.bodyMedium,
+              items: const [
+                DropdownMenuItem(value: 'all', child: Text('전체 기간')),
+                DropdownMenuItem(value: 'week', child: Text('이번 주')),
+              ],
+              onChanged: (v) {
+                if (v != null) setState(() => period = v);
+              },
+            ),
+          ),
+        ref
+            .watch(provider)
+            .when(
+              skipLoadingOnRefresh: false,
+              loading: () => const Text('순위 확인 중…'),
+              error: (_, _) => TextButton(
+                onPressed: () => ref.invalidate(provider),
+                child: const Text('순위 다시 확인'),
+              ),
+              data: (p) => switch (p.status) {
+                'ready' => Text(
                   '상위 ${p.topPercent}%',
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: theme.colorScheme.primary,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-              ],
-            );
-          },
-        );
+                'no_records' => const Text('공부 기록을 시작해 보세요.'),
+                _ => const Text('집계 중'),
+              },
+            ),
+      ],
+    );
   }
 }

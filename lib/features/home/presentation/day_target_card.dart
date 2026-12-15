@@ -17,9 +17,6 @@ import '../domain/day_event.dart';
 import '../domain/admission_day_event.dart';
 import '../domain/day_target.dart' show koreanCalendarDay;
 
-/// Home representative D-Day card plus a compact list of upcoming events.
-/// The representative (user-chosen primary, else nearest upcoming) is a single
-/// strong row: `📅 title · date(요일)  D-N` with 설정 trailing (no large hero row).
 class DayTargetCard extends ConsumerStatefulWidget {
   const DayTargetCard({super.key});
 
@@ -117,12 +114,6 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
     final events = state.isLoading || state.hasError
         ? const <DayEvent>[]
         : state.value!;
-    final hidden =
-        ref.watch(calendarPreferencesProvider).value?.hidden ?? <String>{};
-    final rep = representativeEvent(
-      events.where((e) => !hidden.contains(e.id)).toList(),
-      now,
-    );
     final ready =
         !state.isLoading &&
         !state.hasError &&
@@ -131,32 +122,107 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
 
     return DailyUtilityCard(
       title: 'D-Day · 학교 일정',
-      icon: Icons.event_outlined,
-      accentColor: AppTokens.info,
-      wrapHeader: true,
-
-      action: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          TextButton(
-            onPressed: ready ? () => _openManageSheet(context, ref, now) : null,
-            child: const Text('설정'),
-          ),
-          IconButton(
-            key: const Key('day-school-expand'),
-            tooltip: expanded ? '일정 접기' : '일정 펼치기',
-            onPressed: () {
-              if (!expanded) {
-                ref.invalidate(calendarPreferencesProvider);
-                ref
-                    .read(usageActionsProvider)
-                    .feature(AnalyticsEvents.calendarExpand);
-              }
-              setState(() => expanded = !expanded);
-            },
-            icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
-          ),
-        ],
+      heading: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.event_outlined,
+                  size: 18,
+                  color: AppTokens.info,
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    'D-Day · 학교 일정',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    minimumSize: const Size(60, 44),
+                  ),
+                  onPressed: ready
+                      ? () async {
+                          final owner = auth.value?.userId;
+                          final result = await showDialog<(DateTime, String)>(
+                            context: context,
+                            builder: (_) =>
+                                _EventFormDialog(initial: null, now: now),
+                          );
+                          if (result == null ||
+                              !context.mounted ||
+                              ref.read(authStateProvider).value?.userId !=
+                                  owner) {
+                            return;
+                          }
+                          try {
+                            final current = ref
+                                .read(dayEventsProvider)
+                                .asData
+                                ?.value;
+                            if (current == null ||
+                                !await ref
+                                    .read(dayEventsProvider.notifier)
+                                    .addEvent(
+                                      result.$1,
+                                      result.$2,
+                                      primary: current.isEmpty,
+                                    )) {
+                              throw StateError('add');
+                            }
+                          } catch (_) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('일정을 저장하지 못했어요. 다시 시도해 주세요.'),
+                                ),
+                              );
+                            }
+                          }
+                        }
+                      : null,
+                  child: const Text('일정 추가'),
+                ),
+                if (events.isNotEmpty || expanded)
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    tooltip: '일정 관리',
+                    onPressed: ready
+                        ? () => _openManageSheet(context, ref, now)
+                        : null,
+                    icon: const Icon(Icons.more_horiz),
+                  ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  key: const Key('day-school-expand'),
+                  tooltip: expanded ? '일정 접기' : '일정 펼치기',
+                  onPressed: () {
+                    if (!expanded) {
+                      ref.invalidate(calendarPreferencesProvider);
+                      ref
+                          .read(usageActionsProvider)
+                          .feature(AnalyticsEvents.calendarExpand);
+                    }
+                    setState(() => expanded = !expanded);
+                  },
+                  icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -167,12 +233,7 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
             TextButton(
               onPressed: () => ref.invalidate(dayEventsProvider),
               child: const Text('일정을 불러오지 못했어요. 다시 시도'),
-            )
-          else if (rep == null)
-            const SizedBox.shrink()
-          else ...[
-            _RepInfo(target: rep, now: now),
-          ],
+            ),
           SchoolScheduleSection(
             expanded: expanded,
             now: now,
@@ -197,39 +258,6 @@ Future<void> _openManageSheet(
     showDragHandle: true,
     builder: (_) => _ManageEventsSheet(now: now, authenticated: owner != null),
   );
-}
-
-/// Representative info as one strong, wrapping row: title·date (dark, larger,
-/// bold) and a blue-emphasized D-N. Wraps naturally on small/large-text screens.
-class _RepInfo extends StatelessWidget {
-  const _RepInfo({required this.target, required this.now});
-  final DayEvent target;
-  final DateTime now;
-
-  @override
-  Widget build(BuildContext context) {
-    final expired = target.daysFrom(now) < 0;
-    return Wrap(
-      spacing: 10,
-      runSpacing: 2,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (target.admission != null) const _AdmissionBadge(),
-        Text(
-          '${target.label} · ${target.displayDate}',
-          style: AppTokens.cardTitle.copyWith(color: AppTokens.textPrimary),
-        ),
-        Text(
-          target.dLabel(now),
-          // Representative D-N is emphasized one point above sectionTitle (18→19).
-          style: AppTokens.sectionTitle.copyWith(
-            fontSize: 19,
-            color: expired ? AppTokens.textSecondary : AppTokens.info,
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 /// Manage sheet: list every saved event, choose the representative (radio),

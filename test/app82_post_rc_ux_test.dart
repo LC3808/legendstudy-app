@@ -69,7 +69,7 @@ Map<String, Object?> rankPage(
 
 Map<String, Object?> percentile({String status = 'ready'}) => {
   'version': 'study-percentile-v1',
-  'period': 'week',
+  'period': 'all',
   'source': 'completed_synced_sessions',
   'method': 'ceil_tie_upper_bound',
   'as_of': '2026-11-12T00:00:00Z',
@@ -473,11 +473,11 @@ void main() {
       await t.pumpWidget(
         ProviderScope(
           overrides: [
-            studyPercentileProvider.overrideWith(
+            studyPercentileProvider('all').overrideWith(
               (_) async => StudyPercentile.parse(percentile(status: status)),
             ),
           ],
-          child: app(const Scaffold(body: StudyPercentileCard(week: 3600000))),
+          child: app(const Scaffold(body: StudyPercentileCard())),
         ),
       );
       await t.pumpAndSettle();
@@ -486,34 +486,33 @@ void main() {
           status == 'ready'
               ? '상위 8%'
               : status == 'no_records'
-              ? '이번 주 공부를 시작해 보세요.'
-              : '공부 기록이 더 모이면 순위를 알려드릴게요.',
+              ? '공부 기록을 시작해 보세요.'
+              : '집계 중',
         ),
         findsOneWidget,
       );
     });
   }
-  testWidgets(
-    'zero total does not request server percentile or add start button',
-    (t) async {
-      var calls = 0;
-      await t.pumpWidget(
-        ProviderScope(
-          overrides: [
-            studyPercentileProvider.overrideWith((_) async {
-              calls++;
-              throw Exception();
-            }),
-          ],
-          child: app(const Scaffold(body: StudyPercentileCard(week: 0))),
-        ),
-      );
-      await t.pumpAndSettle();
-      expect(calls, 0);
-      expect(find.text('이번 주 공부를 시작해 보세요.'), findsOneWidget);
-      expect(find.byType(FilledButton), findsNothing);
-    },
-  );
+  testWidgets('all time is requested independently of weekly records', (
+    t,
+  ) async {
+    var calls = 0;
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyPercentileProvider('all').overrideWith((_) async {
+            calls++;
+            throw Exception();
+          }),
+        ],
+        child: app(const Scaffold(body: StudyPercentileCard())),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(calls, 1);
+    expect(find.text('순위 다시 확인'), findsOneWidget);
+    expect(find.byType(FilledButton), findsNothing);
+  });
   testWidgets(
     'percentile loading/failure/retry and missing RPC never invent value',
     (t) async {
@@ -522,18 +521,18 @@ void main() {
       await t.pumpWidget(
         ProviderScope(
           overrides: [
-            studyPercentileProvider.overrideWith((_) async {
+            studyPercentileProvider('all').overrideWith((_) async {
               calls++;
               return calls == 1
                   ? pending.future
                   : StudyPercentile.parse(percentile());
             }),
           ],
-          child: app(const Scaffold(body: StudyPercentileCard(week: 1))),
+          child: app(const Scaffold(body: StudyPercentileCard())),
         ),
       );
       await t.pump();
-      expect(find.text('이번 주 순위 확인 중…'), findsOneWidget);
+      expect(find.text('순위 확인 중…'), findsOneWidget);
       pending.completeError(Exception('offline'));
       await t.pumpAndSettle();
       expect(find.text('상위 8%'), findsNothing);

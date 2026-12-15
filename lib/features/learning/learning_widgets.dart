@@ -71,44 +71,43 @@ class ConfirmedStudySummary extends ConsumerWidget {
         ref.invalidate(learningSummaryProvider);
       },
     );
-    final summary = ref.watch(learningSummaryProvider);
     if (home) {
-      final s = summary.asData?.value;
-      if (s == null || s.week == 0) return const SizedBox.shrink();
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: StudyPercentileCard(week: s.week, home: true),
+      return const Padding(
+        padding: EdgeInsets.only(top: 8),
+        child: StudyPercentileCard(home: true),
       );
     }
     return LearningCard(
-      child: summary.when(
-        skipLoadingOnRefresh: false,
-        data: (s) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            StudySummaryMetrics(
-              today: s.today,
-              allTime: s.allTime,
-              week: s.week,
-            ),
-            const SizedBox(height: 16),
-            StudyPercentileCard(week: s.week),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () {
-                  ref.invalidate(learningSummaryProvider);
-                  ref.invalidate(studyPercentileProvider);
-                },
-                child: const Text('학습 현황 새로고침'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ref
+              .watch(learningSummaryProvider)
+              .when(
+                skipLoadingOnRefresh: false,
+                data: (s) => StudySummaryMetrics(
+                  today: s.today,
+                  allTime: s.allTime,
+                  week: s.week,
+                ),
+                error: (_, _) => LearningError(
+                  retry: () => ref.invalidate(learningSummaryProvider),
+                ),
+                loading: () => const LinearProgressIndicator(),
               ),
+          const SizedBox(height: 12),
+          const StudyPercentileCard(),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () {
+                ref.invalidate(learningSummaryProvider);
+                ref.invalidate(studyPercentileProvider);
+              },
+              child: const Text('학습 현황 새로고침'),
             ),
-          ],
-        ),
-        error: (_, _) =>
-            LearningError(retry: () => ref.invalidate(learningSummaryProvider)),
-        loading: () => const LinearProgressIndicator(),
+          ),
+        ],
       ),
     );
   }
@@ -145,7 +144,29 @@ class StudySummaryMetrics extends StatelessWidget {
               for (final value in values)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: value,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        value.label,
+                        style: TextStyle(
+                          color: value.color,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        value.value,
+                        style: TextStyle(
+                          color: value.color,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           );

@@ -234,6 +234,7 @@ void main() {
             ),
           );
         } else if (name == '09-study-entry') {
+          c.selectMock(true);
           page = const StudyPage();
         } else if (name == '07-detail') {
           page = WrongNoteDetail(

@@ -13,7 +13,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('D-Day · 학교 일정'), findsOneWidget);
     expect(find.text('D-DAY'), findsNothing);
-    expect(find.widgetWithText(TextButton, '설정'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, '일정 추가'), findsOneWidget);
     await tester.tap(find.byTooltip('일정 펼치기'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('일정 접기'), findsOneWidget);

@@ -184,7 +184,7 @@ void main() {
             ),
             learningRpcProvider.overrideWithValue((n, p) async {
               expect(n, 'my_study_percentile');
-              expect(p['p_period'], 'week');
+              expect(p['p_period'], 'all');
               calls++;
               return percentile();
             }),
@@ -213,22 +213,16 @@ void main() {
       ];
       view.value++;
       await snap('record');
-      expect(find.textContaining('최근 채점'), findsOneWidget);
-      for (final label in ['성적 분석 ›', '오답노트']) {
-        await t.tap(find.text(label));
-        await t.pumpAndSettle();
-        expect(
-          find.text(label == '오답노트' ? 'notes' : 'analysis'),
-          findsOneWidget,
-        );
-        router.pop();
-        await t.pumpAndSettle();
+      expect(find.textContaining('최근 채점'), findsNothing);
+      for (final label in ['성적 분석 ›', '오답노트', '채점하기']) {
+        expect(find.text(label), findsNothing);
       }
+      await t.tap(find.text('수능 LAB'));
+      await t.pumpAndSettle();
+      expect(find.text('analysis'), findsOneWidget);
+      router.pop();
+      await t.pumpAndSettle();
       expect(calls, 1);
-      await t.tap(find.text('채점하기'));
-      await t.pump();
-      expect(c.mockSelected, true);
-      c.selectMock(false);
       await snap('study');
       expect(find.text('상위 8%'), findsOneWidget);
     });

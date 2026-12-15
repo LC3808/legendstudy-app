@@ -147,6 +147,21 @@ class _HomeMealCardState extends ConsumerState<HomeMealCard>
             );
     }
     if (school.value != null && !school.isLoading && !school.hasError) {
+      if (mealCommunityEnabled && body is! MealSummary) {
+        return LsCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _MealCommunityHeader(
+                title: '우리 학교 급식',
+                schoolName: school.value!.name,
+              ),
+              const SizedBox(height: 12),
+              body,
+            ],
+          ),
+        );
+      }
       return LsCard(child: body);
     }
     if (mealCommunityEnabled && !school.isLoading && !school.hasError) {

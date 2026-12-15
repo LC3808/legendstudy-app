@@ -442,6 +442,7 @@ void main() {
   });
   testWidgets('school one-tap pin unpin and dot above date', (t) async {
     final days = FakeDayEventRepository(() => review.user);
+    await days.addEvent(DateTime.utc(2026, 11, 19), '수능', primary: true);
     await mount(t, Schedules(), Profiles(), days, width: 360);
     await t.tap(find.byKey(const Key('day-school-expand')));
     await t.pumpAndSettle();
@@ -453,19 +454,33 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('고정'));
     await t.pumpAndSettle();
-    expect(await days.fetchEvents(), isEmpty);
+    expect((await days.fetchEvents()).single.isPrimary, isTrue);
     expect(find.text('고정됨'), findsOneWidget);
     await review.capture(t, 'calendar-360-one-tap-pinned');
-    await t.ensureVisible(find.byTooltip('일정 표시'));
-    await t.tap(find.byTooltip('일정 표시'));
+    final expand = find.byKey(const Key('day-school-expand'));
+    await t.ensureVisible(expand);
+    await t.tap(expand);
+    await t.pumpAndSettle();
+    expect(find.textContaining('기말고사(1,2) ·'), findsOneWidget);
+    expect(find.text('D-2'), findsOneWidget);
+    expect(find.text('지난 일정'), findsNothing);
+    await t.tap(expand);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byTooltip('일정 표시').first);
+    await t.tap(find.byTooltip('일정 표시').first);
     await t.pumpAndSettle();
     await t.tap(find.text('고정 해제'));
     await t.pumpAndSettle();
-    expect(await days.fetchEvents(), isEmpty);
+    expect((await days.fetchEvents()).single.isPrimary, isTrue);
     expect(
       find.byKey(const ValueKey('calendar-dot-2026-12-14')),
       findsOneWidget,
     );
+    await t.ensureVisible(expand);
+    await t.tap(expand);
+    await t.pumpAndSettle();
+    expect(find.textContaining('기말고사(1,2) ·'), findsNothing);
+    expect(find.text('지난 일정'), findsOneWidget);
   });
   testWidgets('CSAT automatic, mock dots only then pin, hide and restore', (
     t,

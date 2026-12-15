@@ -529,7 +529,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('설정'));
+        await tester.tap(find.byTooltip('일정 관리'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('삭제·중단된 입시 일정'));
         await tester.pumpAndSettle();
@@ -589,7 +589,7 @@ void main() {
         final fetches = repo.fetches;
         await tester.tap(find.byKey(const Key('day-school-expand')));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('설정'));
+        await tester.tap(find.byTooltip('일정 관리'));
         await tester.pumpAndSettle();
         expect(repo.fetches, greaterThan(fetches));
         expect(find.byIcon(Icons.edit_outlined), findsOneWidget); // manual only

@@ -95,7 +95,7 @@ class SupabaseContentRepository implements ContentRepository {
     }
     final rows = await client
         .from('content_items')
-        .select(projection)
+        .select('$projection,${DiscoveryPolicy.examProjection}')
         .eq('is_active', true)
         .inFilter('id', ids);
     return rows.map(ContentItem.fromJson).toList();

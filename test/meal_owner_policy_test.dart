@@ -65,6 +65,9 @@ void main() {
         ),
         findsNothing,
       );
+      if (const bool.fromEnvironment('MEAL_COMMUNITY_ENABLED')) {
+        expect(find.byKey(const Key('meal-community-entry')), findsOneWidget);
+      }
       if (failure) {
         expect(find.text('급식 정보를 불러오지 못했어요.'), findsOneWidget);
       } else {

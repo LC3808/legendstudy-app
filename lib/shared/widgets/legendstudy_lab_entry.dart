@@ -11,7 +11,7 @@ class LabEntryCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.description,
-    required this.note,
+    this.note,
     required this.route,
     this.status,
     this.accent = const Color(0xFF4338CA),
@@ -19,7 +19,7 @@ class LabEntryCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String description;
-  final String note;
+  final String? note;
   final String route;
   final Widget? status;
   final Color accent;
@@ -51,8 +51,10 @@ class LabEntryCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(description, style: Theme.of(context).textTheme.bodyMedium),
-            const SizedBox(height: 6),
-            Text(note, style: AppTokens.secondary.copyWith(fontSize: 13)),
+            if (note != null) ...[
+              const SizedBox(height: 6),
+              Text(note!, style: AppTokens.secondary.copyWith(fontSize: 13)),
+            ],
           ],
         ),
       ),

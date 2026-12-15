@@ -1,6 +1,4 @@
-import '../../lab/score_summary.dart';
-import '../../study/scoring/scoring_models.dart';
-import '../../wrong_notes/wrong_note_host.dart';
+import '../../../shared/widgets/legendstudy_lab_entry.dart';
 import '../../learning/learning_widgets.dart';
 import '../../badges/badge_pages.dart';
 
@@ -99,68 +97,16 @@ class HomeGreeting extends ConsumerWidget {
   }
 }
 
-class HomeCsatCard extends ConsumerWidget {
+class HomeCsatCard extends StatelessWidget {
   const HomeCsatCard({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final auth = ref.watch(authStateProvider);
-    final owner = auth.asData?.value.userId;
-    final attempts = ref.watch(
-      studyControllerProvider.select(
-        (s) => auth is AsyncData && s.ready && s.signedInOwner == owner
-            ? s.attempts
-            : const <ScoringAttempt>[],
-      ),
-    );
-    final hasResult = attempts.any(
-      (a) => a.outcome == ScoringOutcome.complete && a.result != null,
-    );
-    return DailyUtilityCard(
-      title: '수능 LAB',
-      icon: Icons.fact_check_outlined,
-      accentColor: AppTokens.primary,
-      wrapHeader: true,
-      action: TextButton(
-        onPressed: () => context.push('/lab/csat-mock'),
-        child: const Text('성적 분석 ›'),
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (hasResult)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                '최근 채점  ${mockScoreSummary(attempts, compact: true)}',
-                style: AppTokens.secondary,
-              ),
-            ),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton(
-                  onPressed: () {
-                    ref.read(studyControllerProvider).selectMock(true);
-                    context.go('/study');
-                  },
-                  child: const Text('채점하기'),
-                ),
-              ),
-              if (ref.watch(wrongNoteEnabledProvider) && owner != null) ...[
-                const SizedBox(width: 12),
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => context.push('/wrong-notes'),
-                    child: const Text('오답노트'),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const LabEntryCard(
+    icon: Icons.fact_check_outlined,
+    accent: AppTokens.primary,
+    title: '수능 LAB',
+    description: '모의고사 채점부터 성적 분석, 오답 복습까지.',
+    route: '/lab/csat-mock',
+  );
 }
 
 class HomeStudyCard extends ConsumerWidget {

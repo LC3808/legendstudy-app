@@ -43,7 +43,12 @@ class ContentCard extends StatelessWidget {
               ContentTypeBadge(item.contentType, examType: exam?.examType),
               const SizedBox(height: 8),
               Text(
-                materialDisplayTitle(item.title, item.contentType),
+                materialDisplayTitle(
+                  item.title,
+                  item.contentType,
+                  list: true,
+                  exam: exam ?? item.exam,
+                ),
                 style: Theme.of(context).textTheme.titleMedium,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
