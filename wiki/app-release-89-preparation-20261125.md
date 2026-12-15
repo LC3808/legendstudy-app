@@ -518,3 +518,13 @@ Android 최초 --no-pub 빌드에서 integration_test 생성 등록 오류. 표�
 [주간 백분위](app82-post-rc-ux-20261112.md#app92-개인-순위-운영-적용) 및 [관리자 KPI](app-usage-analytics-implementation-20261115.md#app92-회원-집계-운영-배포) APPLIED. 급식·알림 OFF, 관심 대학 게이트 미설치, 달력 동기화 RPC 2개 유지. meal-media v2·NEIS v43·계정 삭제 v41 ACTIVE, 사진 정리 15분 예약 한 건 최근 cron 성공. 실제 삭제 대상 처리 재검증 없음.
 
 Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌드 92 중복 NOT_TESTED. Android와 iPhone 온라인 연결 0. 위 홈·순위 통합 절의 미검증 경로에 APP91 업데이트 데이터 보존과 두 OS 실기기 GA4를 포함한다. 실제 번호 확인과 기기 검수 후 Store 제출 별도 승인. 급식은 별도 공개 승인 전까지 OFF. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 동의·텍스트 필터·신고·차단·문의·탈퇴 정리 경로 보존. 사진 파일 검증만으로 부적절한 이미지 대응을 입증할 수 없다. 공개 전 실사진 신고 대응·운영 연락·삭제 및 [App Privacy](https://developer.apple.com/app-store/app-privacy-details/)·[Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) 선언과 약관 반영 확인 필요.
+
+#### APP92 내부 테스트 준비 · 2026-12-15
+
+기존 0a8ce777 서명 파일 두 개의 SHA256이 위 표와 일치한다. 재빌드·운영 변경·업로드·심사 제출·공개 없음. 양OS BUILT 유지, 제출 및 공개는 Owner 최종 승인 대기.
+
+- Android는 기존 개발자 계정의 레전드스터디+ Play Console에서 프로덕션 91(1.0.9), 내부 테스트 40(1.0.1)을 확인했다. 최신 버전 및 번들 → 앱 버전에서 92 검색 결과 없음. 조회 시점 충돌 없음.
+- iOS는 [공개 버전](https://apps.apple.com/kr/app/id6820826957) 1.0.9(91). [TestFlight](https://appstoreconnect.apple.com/apps/6820826957/testflight/ios) 로그인 필요. 1.0.10 빌드 92 사용 여부 NOT_TESTED. 양쪽 번호 확인 후 기존 파일로 내부 검수 진행.
+- 연결된 실기기 없음 · NOT_TESTED. APP91 삭제 없이 업데이트해 로그인·데이터, 수능 LAB 홈 카드 저장·복원, 주간 순위, NEIS와 기기 간 동기화, 답안→오답 상세→원본 PDF 연속 전환·재시도→복습 완료→위치 복귀를 확인한다. 양OS 별 GA4 수신을 확인할 때까지 APP91 Android 수집 문제는 미해결로 둔다.
+- [Play 데이터 보안](https://play.google.com/store/apps/datasafety?id=com.legendstudy.app)에 사진·기타 사용자 제작 콘텐츠·삭제 요청, Apple 앱 기능에 사진 또는 비디오·기타 사용자 콘텐츠가 표시된다. [처리방침](https://lab.legendstudy.com/privacy)과 [약관](https://lab.legendstudy.com/terms/)에서 급식 사진·댓글 공개 범위와 보관·신고 처리 안내는 확인되지 않았다. 급식 공개 전 실제 처리와 대조 필요.
+- 급식·알림 OFF 유지. 기존 activate.sql은 계정 한정이 아니므로 미실행. APP92 배포본에서는 진입 불가. 격리된 검수 환경에서 실사진 업로드·댓글·좋아요·신고 대응·차단·탈퇴·사진 정리 NOT_TESTED. 공개 별도 승인.
