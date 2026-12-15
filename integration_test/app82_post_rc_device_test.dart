@@ -90,7 +90,7 @@ void main() {
                               allTime: 36000000,
                             ),
                             const SizedBox(height: 16),
-                            const StudyPercentileCard(allTime: 36000000),
+                            const StudyPercentileCard(week: 36000000),
                           ],
                         ],
                       ),
@@ -167,7 +167,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byIcon(Icons.timer_outlined));
     await t.pumpAndSettle();
-    expect(find.text('🏆 나의 공부시간은 상위 8%'), findsOneWidget);
+    expect(find.text('상위 8%'), findsOneWidget);
     await capture('post-rc-native-percentile');
     router.go('/home');
     await t.pumpAndSettle();

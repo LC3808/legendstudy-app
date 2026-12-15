@@ -69,6 +69,7 @@ Map<String, Object?> rankPage(
 
 Map<String, Object?> percentile({String status = 'ready'}) => {
   'version': 'study-percentile-v1',
+  'period': 'week',
   'source': 'completed_synced_sessions',
   'method': 'ceil_tie_upper_bound',
   'as_of': '2026-11-12T00:00:00Z',
@@ -476,19 +477,17 @@ void main() {
               (_) async => StudyPercentile.parse(percentile(status: status)),
             ),
           ],
-          child: app(
-            const Scaffold(body: StudyPercentileCard(allTime: 3600000)),
-          ),
+          child: app(const Scaffold(body: StudyPercentileCard(week: 3600000))),
         ),
       );
       await t.pumpAndSettle();
       expect(
         find.text(
           status == 'ready'
-              ? '🏆 나의 공부시간은 상위 8%'
+              ? '상위 8%'
               : status == 'no_records'
-              ? '나의 공부시간은 상위 몇 %일까?'
-              : '공부 기록이 더 모이면 나의 학습 순위를 알려드릴게요.',
+              ? '이번 주 공부를 시작해 보세요.'
+              : '공부 기록이 더 모이면 순위를 알려드릴게요.',
         ),
         findsOneWidget,
       );
@@ -506,12 +505,12 @@ void main() {
               throw Exception();
             }),
           ],
-          child: app(const Scaffold(body: StudyPercentileCard(allTime: 0))),
+          child: app(const Scaffold(body: StudyPercentileCard(week: 0))),
         ),
       );
       await t.pumpAndSettle();
       expect(calls, 0);
-      expect(find.text('나의 공부시간은 상위 몇 %일까?'), findsOneWidget);
+      expect(find.text('이번 주 공부를 시작해 보세요.'), findsOneWidget);
       expect(find.byType(FilledButton), findsNothing);
     },
   );
@@ -530,17 +529,17 @@ void main() {
                   : StudyPercentile.parse(percentile());
             }),
           ],
-          child: app(const Scaffold(body: StudyPercentileCard(allTime: 1))),
+          child: app(const Scaffold(body: StudyPercentileCard(week: 1))),
         ),
       );
       await t.pump();
-      expect(find.text('나의 공부시간 순위를 계산하고 있어요.'), findsOneWidget);
+      expect(find.text('이번 주 순위 확인 중…'), findsOneWidget);
       pending.completeError(Exception('offline'));
       await t.pumpAndSettle();
-      expect(find.text('🏆 나의 공부시간은 상위 8%'), findsNothing);
+      expect(find.text('상위 8%'), findsNothing);
       await t.tap(find.text('순위 다시 확인'));
       await t.pumpAndSettle();
-      expect(find.text('🏆 나의 공부시간은 상위 8%'), findsOneWidget);
+      expect(find.text('상위 8%'), findsOneWidget);
     },
   );
 

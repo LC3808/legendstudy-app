@@ -150,4 +150,13 @@ final homeCards = <HomeCardDefinition>[
     ['interestedUniversities', 'applications', 'verifiedUniversityNews'],
     availability: 'release-hold',
   ),
+  HomeCardDefinition(
+    'csat_lab',
+    '수능 LAB',
+    '채점 · 성적 분석 · 오답 복습',
+    Icons.fact_check_outlined,
+    (_) => const HomeCsatCard(),
+    ['studyController'],
+    route: '/lab/csat-mock',
+  ),
 ];

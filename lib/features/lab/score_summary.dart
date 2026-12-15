@@ -7,11 +7,12 @@ import 'package:go_router/go_router.dart';
 import '../study/study_providers.dart';
 import '../../core/supabase/supabase_providers.dart';
 import 'mock_results_panel.dart';
+import '../study/scoring/scoring_display_title.dart';
 import '../study/scoring/scoring_models.dart';
 import '../study/scoring/practice_grade.dart';
 import '../study/scoring/scoring_pages.dart';
 
-String mockScoreSummary(List<ScoringAttempt> attempts) {
+String mockScoreSummary(List<ScoringAttempt> attempts, {bool compact = false}) {
   final rows =
       attempts
           .where(
@@ -27,6 +28,13 @@ String mockScoreSummary(List<ScoringAttempt> attempts) {
   if (rows.isEmpty) return '성적을 입력해 주세요.';
   final a = rows.first, r = rows.first.result!;
   final grade = PracticeGrade.forAttempt(a)?.label ?? r.gradeLabel;
+  if (compact) {
+    final subject = a.subject?.trim();
+    final label = subject == null || subject.isEmpty
+        ? scoringDisplayTitle(a.title)
+        : subject;
+    return '$label · ${r.rawScore}/${r.maxScore}점 · $grade';
+  }
   return '${a.subject ?? a.title} · ${r.rawScore}/${r.maxScore}점 · $grade';
 }
 

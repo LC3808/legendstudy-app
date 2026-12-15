@@ -18,7 +18,8 @@ class StudyPercentile {
         r['method'] != 'ceil_tie_upper_bound' ||
         !{'ready', 'no_records', 'insufficient_sample'}.contains(status) ||
         DateTime.tryParse(asOf) == null ||
-        integer(r['minimum_sample']) < 2) {
+        integer(r['minimum_sample']) != 20 ||
+        r['period'] != 'week') {
       throw const LearningFailure();
     }
     final percent = nullableInteger(r['top_percent']);
@@ -47,77 +48,61 @@ class StudyPercentile {
 
 final studyPercentileProvider = FutureProvider.autoDispose<StudyPercentile>(
   (ref) async => StudyPercentile.parse(
-    await ref.watch(learningRpcProvider)('my_study_percentile', {}),
+    await ref.watch(learningRpcProvider)('my_study_percentile', {
+      'p_period': 'week',
+    }),
   ),
   retry: (_, _) => null,
 );
 
-class StudyPercentilePrompt extends StatelessWidget {
-  const StudyPercentilePrompt({super.key});
-  @override
-  Widget build(BuildContext context) => const Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text('나의 공부시간은 상위 몇 %일까?', style: TextStyle(fontWeight: FontWeight.w700)),
-      SizedBox(height: 6),
-      Text('공부를 시작하고 나의 학습 순위를 확인해 보세요.'),
-    ],
-  );
-}
-
-/// Only a server-confirmed lifetime total can opt into the percentile request.
-/// No local timer, unsynced record, or client-side rank calculation is used.
 class StudyPercentileCard extends ConsumerWidget {
-  const StudyPercentileCard({required this.allTime, super.key});
-  final int? allTime;
+  const StudyPercentileCard({required this.week, this.home = false, super.key});
+  final int week;
+  final bool home;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (allTime == null) return const SizedBox.shrink();
-    if (allTime == 0) return const StudyPercentilePrompt();
+    const empty = Text('이번 주 공부를 시작해 보세요.');
+    const hidden = SizedBox.shrink();
+    if (week == 0) return home ? hidden : empty;
+    final theme = Theme.of(context);
     return ref
         .watch(studyPercentileProvider)
         .when(
           skipLoadingOnRefresh: false,
-          loading: () => const Text('나의 공부시간 순위를 계산하고 있어요.'),
-          error: (error, _) {
-            // The additive RPC needs separate operational approval. Keep the
-            // existing study experience intact until it is actually deployed.
-            if (error is PostgrestException && error.code == 'PGRST202') {
-              return const SizedBox.shrink();
+          loading: () => home ? hidden : const Text('이번 주 순위 확인 중…'),
+          error: (e, _) {
+            if (home || e is PostgrestException && e.code == 'PGRST202') {
+              return hidden;
             }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            return TextButton(
+              onPressed: () => ref.invalidate(studyPercentileProvider),
+              child: const Text('순위 다시 확인'),
+            );
+          },
+          data: (p) {
+            if (p.status == 'no_records') return home ? hidden : empty;
+            if (p.status == 'insufficient_sample') {
+              return home ? hidden : const Text('공부 기록이 더 모이면 순위를 알려드릴게요.');
+            }
+            return Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 4,
               children: [
-                const Text('나의 공부시간 순위를 불러오지 못했어요.'),
-                TextButton(
-                  onPressed: () => ref.invalidate(studyPercentileProvider),
-                  child: const Text('순위 다시 확인'),
+                Text(
+                  home ? '이번 주  ${learningDuration(week)}' : '이번 주 공부 순위',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                Text(
+                  '상위 ${p.topPercent}%',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
             );
-          },
-          data: (p) => switch (p.status) {
-            'no_records' => const StudyPercentilePrompt(),
-            'insufficient_sample' => const Text(
-              '공부 기록이 더 모이면 나의 학습 순위를 알려드릴게요.',
-            ),
-            _ => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '🏆 나의 공부시간은 상위 ${p.topPercent}%',
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  '유효한 누적 공부시간 기준 · 같은 시간은 같은 순위',
-                  style: TextStyle(fontSize: 12),
-                ),
-              ],
-            ),
           },
         );
   }
