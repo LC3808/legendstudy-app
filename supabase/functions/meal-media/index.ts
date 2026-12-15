@@ -143,7 +143,8 @@ Deno.serve(async (req) => {
       return new Response(file.data, {
         headers: {
           ...cors,
-          "Content-Type": "image/png",
+          // functions_client 2.6.x only decodes octet-stream into Uint8List.
+          "Content-Type": "application/octet-stream",
           "Cache-Control": "private, no-store",
         },
       });

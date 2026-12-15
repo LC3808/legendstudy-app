@@ -99,7 +99,10 @@ try:
                     before=len(downloads)
                     req=urllib.request.Request(f'http://127.0.0.1:{port}',data=json.dumps({'action':'image','id':rows[state][1],'moderation':moderation}).encode(),headers={'Content-Type':'application/json',**({'Authorization':'Bearer '+token} if token else {})})
                     try:
-                        with urllib.request.urlopen(req) as res: status,body=res.status,res.read()
+                        with urllib.request.urlopen(req) as res:
+                            assert res.headers.get_content_type() == 'application/octet-stream'
+                            assert res.headers.get('Cache-Control') == 'private, no-store'
+                            status,body=res.status,res.read()
                     except urllib.error.HTTPError as res: status,body=res.code,res.read()
                     assert (status==200 and body==payload and len(downloads)==before+1) if allowed else (status>=400 and body!=payload and len(downloads)==before), (state,status,body)
                     count+=1; print('PASS HTTP',state,token or 'guest','allowed' if allowed else 'denied before Storage')
