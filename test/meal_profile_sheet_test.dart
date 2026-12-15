@@ -333,6 +333,12 @@ void main() {
       );
       expect(find.text('학교 설정'), findsOneWidget);
       void checkEntry() {
+        expect(find.textContaining('우리 학교 '), findsNothing);
+        expect(
+          find.text('오늘 급식').evaluate().length +
+              find.text('내일 급식').evaluate().length,
+          1,
+        );
         final entry = find.byKey(const Key('meal-community-entry'));
         expect(
           find.text('급식 자랑'),
@@ -341,13 +347,12 @@ void main() {
         expect(entry, mealCommunityEnabled ? findsOneWidget : findsNothing);
         if (mealCommunityEnabled) {
           expect(
-            find.descendant(
-              of: entry,
-              matching: find.byIcon(Icons.chevron_right_rounded),
-            ),
-            findsOneWidget,
+            find.descendant(of: entry, matching: find.byType(Icon)),
+            findsNothing,
           );
-          expect(t.widget<FilledButton>(entry).onPressed, isNotNull);
+          expect(t.widget<TextButton>(entry).onPressed, isNotNull);
+          expect(t.getSize(entry).height, greaterThanOrEqualTo(44));
+          expect(t.getCenter(entry).dx, greaterThan(width * .68));
         }
       }
 

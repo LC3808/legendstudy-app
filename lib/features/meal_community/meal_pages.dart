@@ -1,4 +1,5 @@
 import '../analytics/usage_actions.dart';
+import '../analytics/admin_analytics_providers.dart';
 import '../analytics/domain/analytics_events.dart';
 
 import 'dart:typed_data';
@@ -30,12 +31,19 @@ const mealReportReasons = <String, String>{
   'other': '기타',
 };
 
-const mealGuidelines =
-    '급식 사진과 이야기를 나눠요. 다른 학생의 얼굴·이름·연락처, 욕설·괴롭힘, 광고·성적인 내용은 올릴 수 없어요. 신고된 내용은 검토 후 숨기거나 삭제하며 반복 위반 시 이용이 제한돼요.';
+const _mealRules = Padding(
+  padding: EdgeInsets.only(bottom: 8),
+  child: Text('이용 규칙 · 얼굴·개인정보, 욕설·괴롭힘, 광고·성적 내용은 금지돼요. 닉네임과 학교명이 공개돼요.'),
+);
 void mealSnack(BuildContext context, Object e) =>
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(mealError(e))));
-Future<bool> mealReady(BuildContext context, WidgetRef ref) async {
+Future<bool> mealReady(
+  BuildContext context,
+  WidgetRef ref, {
+  bool agree = false,
+  VoidCallback? showRules,
+}) async {
   if (ref.read(authStateProvider).value?.userId == null) {
     await context.push('/auth');
     return false;
@@ -57,26 +65,17 @@ Future<bool> mealReady(BuildContext context, WidgetRef ref) async {
   }
   final api = ref.read(mealCommunityApiProvider);
   final policy = await api.call('policy') as Map;
-  if (!context.mounted) return false;
+  if (!context.mounted || ref.read(authStateProvider).value?.userId != owner) {
+    return false;
+  }
   if (policy['accepted'] != true) {
-    final agree = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('함께 지키는 급식 자랑'),
-        content: const Text(mealGuidelines),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: const Text('취소'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: const Text('동의하고 계속'),
-          ),
-        ],
-      ),
-    );
-    if (agree != true) return false;
+    if (showRules == null) {
+      return true; // Draft only. No media leaves the device.
+    }
+    if (!agree) {
+      showRules();
+      return false;
+    }
     await api.call('accept');
   }
   await api.prepare();
@@ -858,6 +857,7 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
       Future.microtask(() => load(reset: true));
       Future.microtask(welcomeSchool);
     });
+    final canModerate = ref.watch(analyticsAdminProvider).asData?.value == true;
     return Scaffold(
       appBar: AppBar(
         titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
@@ -873,32 +873,12 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
             color: AppTokens.surface,
             shape: mealMenuShape,
             onSelected: (value) {
+              if (value == 'moderate') {
+                if (canModerate) context.push('/my/admin/meals');
+                return;
+              }
               if (value == 'guide') {
-                showModalBottomSheet<void>(
-                  context: context,
-                  builder: (c) => SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('함께 지키는 급식 자랑', style: AppTokens.sectionTitle),
-                          const SizedBox(height: 16),
-                          const Text(mealGuidelines),
-                          const SizedBox(height: 16),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(c);
-                              context.push('/my/feedback');
-                            },
-                            child: const Text('운영자에게 문의'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
+                context.push('/my/feedback');
                 return;
               }
               Navigator.push(
@@ -912,11 +892,13 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
                 ),
               );
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'mine', child: Text('내 게시글')),
-              PopupMenuItem(value: 'settings', child: Text('급식 알림 설정')),
-              PopupMenuItem(value: 'blocks', child: Text('차단 관리')),
-              PopupMenuItem(value: 'guide', child: Text('이용 기준·문의')),
+            itemBuilder: (_) => [
+              if (canModerate)
+                const PopupMenuItem(value: 'moderate', child: Text('급식 자랑 관리')),
+              const PopupMenuItem(value: 'mine', child: Text('내 게시글')),
+              const PopupMenuItem(value: 'settings', child: Text('급식 알림 설정')),
+              const PopupMenuItem(value: 'blocks', child: Text('차단 관리')),
+              const PopupMenuItem(value: 'guide', child: Text('운영자에게 문의')),
             ],
           ),
         ],
@@ -1131,6 +1113,7 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
   final id = const Uuid().v4();
   bool busy = false;
   int maxImages = 3;
+  bool needsRules = false;
   String? owner;
   @override
   void initState() {
@@ -1139,7 +1122,12 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
     Future.microtask(() async {
       try {
         final p = await ref.read(mealCommunityApiProvider).call('policy');
-        if (mounted) setState(() => maxImages = p['max_images'] as int);
+        if (mounted) {
+          setState(() {
+            maxImages = p['max_images'] as int;
+            needsRules = p['accepted'] != true;
+          });
+        }
       } catch (e) {
         if (mounted) mealSnack(context, e);
       }
@@ -1192,7 +1180,16 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
       if (owner != ref.read(authStateProvider).value?.userId) {
         throw const SignedOutException();
       }
-      if (!await mealReady(context, ref)) return;
+      if (!await mealReady(
+        context,
+        ref,
+        agree: needsRules,
+        showRules: () => setState(() => needsRules = true),
+      )) {
+        return;
+      }
+      if (!mounted) return;
+      setState(() => needsRules = false);
       for (final photo in photos) {
         if (!photo.uploaded) {
           await api.upload(photo.id, photo.bytes);
@@ -1245,30 +1242,42 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-            child: FilledButton(
-              onPressed: busy || existing.isEmpty && photos.isEmpty
-                  ? null
-                  : save,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (busy) ...[
-                      const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (needsRules) _mealRules,
+                FilledButton(
+                  onPressed: busy || existing.isEmpty && photos.isEmpty
+                      ? null
+                      : save,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (busy) ...[
+                          const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                        ],
+                        Text(
+                          busy
+                              ? '사진을 올리는 중…'
+                              : needsRules
+                              ? '동의하고 게시하기'
+                              : '게시하기',
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                    ],
-                    Text(busy ? '사진을 올리는 중…' : '게시하기'),
-                  ],
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -1409,6 +1418,25 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
   List<MealJson> comments = [];
   Object? error;
   bool loading = true, busy = false, more = true;
+  bool needsRules = false;
+  bool checkedRules = false;
+  Future<void> checkCommentRules() async {
+    final user = ref.read(authStateProvider).value?.userId;
+    if (user == null || checkedRules || busy) return;
+    checkedRules = true;
+    try {
+      final policy = await ref.read(mealCommunityApiProvider).call('policy');
+      if (mounted &&
+          !busy &&
+          ref.read(authStateProvider).value?.userId == user) {
+        setState(() => needsRules = policy['accepted'] != true);
+      }
+    } catch (_) {
+      // Submission checks policy again before any write.
+      checkedRules = false;
+    }
+  }
+
   final input = TextEditingController();
   String requestId = const Uuid().v4();
   @override
@@ -1571,6 +1599,8 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
         generation++;
         loading = true;
         input.clear();
+        needsRules = false;
+        checkedRules = false;
         comments = [];
         post = null;
         Future.microtask(load);
@@ -1749,61 +1779,77 @@ class _MealDetailState extends ConsumerState<MealDetailPage> {
                       ),
                     ),
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Expanded(
-                          child: TextField(
-                            controller: input,
-                            maxLength: 300,
-                            maxLines: 4,
-                            minLines: 1,
-                            enabled: !busy,
-                            buildCounter:
-                                (
-                                  _, {
-                                  required currentLength,
-                                  required isFocused,
-                                  maxLength,
-                                }) => currentLength >= 270
-                                ? Text(
-                                    '$currentLength/300',
-                                    style: AppTokens.caption,
-                                  )
-                                : null,
-                            decoration: const InputDecoration(
-                              hintText: '댓글을 남겨 주세요',
+                        if (needsRules) _mealRules,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: input,
+                                onTap: checkCommentRules,
+                                maxLength: 300,
+                                maxLines: 4,
+                                minLines: 1,
+                                enabled: !busy,
+                                buildCounter:
+                                    (
+                                      _, {
+                                      required currentLength,
+                                      required isFocused,
+                                      maxLength,
+                                    }) => currentLength >= 270
+                                    ? Text(
+                                        '$currentLength/300',
+                                        style: AppTokens.caption,
+                                      )
+                                    : null,
+                                decoration: const InputDecoration(
+                                  hintText: '댓글을 남겨 주세요',
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        FilledButton(
-                          onPressed: busy
-                              ? null
-                              : () => operation(() async {
-                                  if (input.text.trim().isEmpty) return;
-                                  if (!await mealReady(context, ref)) return;
-                                  await ref.read(mealCommunityApiProvider).call(
-                                    'comment',
-                                    {
-                                      'id': widget.id,
-                                      'request_id': requestId,
-                                      'body': input.text.trim(),
-                                    },
-                                  );
-                                  if (context.mounted) {
-                                    UsageActions.record(
-                                      context,
-                                      AnalyticsEvents.mealCommentCreate,
-                                    );
-                                  }
-                                  generation++;
-                                  loading = true;
-                                  input.clear();
-                                  requestId = const Uuid().v4();
-                                  await load();
-                                }),
-                          child: const Text('등록'),
+                            const SizedBox(width: 12),
+                            FilledButton(
+                              onPressed: busy
+                                  ? null
+                                  : () => operation(() async {
+                                      if (input.text.trim().isEmpty) return;
+                                      if (!await mealReady(
+                                        context,
+                                        ref,
+                                        agree: needsRules,
+                                        showRules: () =>
+                                            setState(() => needsRules = true),
+                                      )) {
+                                        return;
+                                      }
+                                      if (!mounted) return;
+                                      setState(() => needsRules = false);
+                                      await ref
+                                          .read(mealCommunityApiProvider)
+                                          .call('comment', {
+                                            'id': widget.id,
+                                            'request_id': requestId,
+                                            'body': input.text.trim(),
+                                          });
+                                      if (context.mounted) {
+                                        UsageActions.record(
+                                          context,
+                                          AnalyticsEvents.mealCommentCreate,
+                                        );
+                                      }
+                                      generation++;
+                                      loading = true;
+                                      input.clear();
+                                      requestId = const Uuid().v4();
+                                      await load();
+                                    }),
+                              child: Text(needsRules ? '동의 후 등록' : '등록'),
+                            ),
+                          ],
                         ),
                       ],
                     ),

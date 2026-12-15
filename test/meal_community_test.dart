@@ -1,3 +1,5 @@
+import 'package:legendstudy_app/features/analytics/admin_analytics_providers.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -40,6 +42,7 @@ MealJson post({bool mine = false}) => {
 };
 
 class FakeMeals implements MealCommunityApi {
+  bool accepted = true;
   bool fail = false;
   final calls = <String>[];
   final requests = <MealJson>[];
@@ -56,11 +59,12 @@ class FakeMeals implements MealCommunityApi {
       settings.addAll(d);
       return {...settings};
     }
+    if (a == 'accept') accepted = true;
     calls.add(a);
     requests.add(d);
     if (fail && ['like', 'create'].contains(a)) throw Exception('offline');
     return switch (a) {
-      'policy' => {'max_images': 3, 'max_bytes': 5242880, 'accepted': true},
+      'policy' => {'max_images': 3, 'max_bytes': 5242880, 'accepted': accepted},
       'feed' => [post(mine: d['scope'] == 'mine')],
       'detail' => post(),
       'comments' => [
@@ -253,12 +257,14 @@ Future<void> mount(
   ProfileRepository? profiles,
   SchoolRepository? schools,
   bool dynamicSchool = false,
+  bool moderator = false,
 }) async {
   t.view.physicalSize = Size(width, 844);
   t.view.devicePixelRatio = 1;
   await t.pumpWidget(
     ProviderScope(
       overrides: [
+        analyticsAdminProvider.overrideWith((ref) async => moderator),
         if (profiles != null)
           profileRepositoryProvider.overrideWithValue(profiles),
         if (schools != null)
@@ -531,6 +537,18 @@ void main() {
     }
     await capture(t, '12-small-large-text');
   });
+  testWidgets('existing moderation route is offered to operators only', (
+    t,
+  ) async {
+    for (final operator in [false, true]) {
+      await mount(t, const MealFeedPage(), FakeMeals(), moderator: operator);
+      await t.tap(find.byTooltip('급식 자랑 메뉴'));
+      await t.pumpAndSettle();
+      expect(find.text('급식 자랑 관리'), operator ? findsOneWidget : findsNothing);
+      expect(find.text('운영자에게 문의'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    }
+  });
   testWidgets('ported unblock invalidation restores mounted feed', (t) async {
     final api = BlockMeals();
     await mount(t, const MealFeedPage(), api);
@@ -788,6 +806,42 @@ void main() {
       expect(api.calls.where((a) => a == 'feed').length, feedsBefore);
     },
   );
+  testWidgets('first meal draft opens directly and accepts only on publish', (
+    t,
+  ) async {
+    final api = FakeMeals()..accepted = false;
+    await mount(t, const MealFeedPage(), api, width: 360);
+    await t.tap(find.text('사진 자랑하기'));
+    await t.pumpAndSettle();
+    expect(find.byType(MealComposePage), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(api.calls, isNot(contains('accept')));
+    await t.tap(find.text('사진 선택 (0/3)'));
+    await t.pumpAndSettle();
+    await capture(t, 'inline-post');
+    await t.tap(find.text('동의하고 게시하기'));
+    await t.pumpAndSettle();
+    expect(api.calls, containsAllInOrder(['accept', 'create']));
+    expect(api.calls.where((a) => a == 'accept'), hasLength(1));
+  });
+  testWidgets('first comment keeps draft until explicit inline acceptance', (
+    t,
+  ) async {
+    final api = FakeMeals()..accepted = false;
+    await mount(t, const MealDetailPage(id: 'p1'), api, width: 360);
+    final field = find.byType(TextField).last;
+    await t.tap(field);
+    await t.enterText(field, '점심');
+    await t.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(t.widget<TextField>(field).controller!.text, '점심');
+    expect(api.calls, isNot(contains('accept')));
+    expect(api.calls, isNot(contains('comment')));
+    await capture(t, 'inline-comment');
+    await t.tap(find.text('동의 후 등록'));
+    await t.pumpAndSettle();
+    expect(api.calls, containsAllInOrder(['accept', 'comment']));
+  });
   testWidgets(
     'successful photo publication returns to refreshed feed without confirmation',
     (t) async {
