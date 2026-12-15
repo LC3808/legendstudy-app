@@ -284,3 +284,9 @@ technical readiness as App exam selection. Reuse existing identity/coverage/sour
 relations; partial HOLD and ambiguous REVIEW before exact Owner publication gate.
 [Read-only audit](exam-canonical-audit-2026-09-27.md):30 of57 are canonical review
 candidates; no writer integration, new architecture or Production change claimed.
+
+## APP92 20261215
+
+[12/13 실행](https://github.com/LC3808/legendstudy-app/actions/runs/49087528907)에서 [고1](https://legendstudy.com/1755)·[고2](https://legendstudy.com/1756)는 existing_exam_identity. 12/7 KST에 교육청 1581204로 이미 활성 등록된 10월 시험의 게시일이 비어 있었다. [고3](https://legendstudy.com/1757)은 study_material로 수집. 홈은 별도 RPC 없이 활성 자료를 게시일 내림차순·ID 내림차순 6건, 접힘 2건으로 조회한다. 학년 필터 없음.
+
+Owner 예외 승인으로 2026-10-grade-1-national-mock 및 2026-10-grade-2-national-mock의 비어 있던 published_at만 RSS 발행 시각 12/10 KST 20:56:32·21:15:52로 반영. 고3 21:46:02 다음 두 자료와 기존 논술 확인. 원본 URL·제목·ID·파일·수정일 보존. 블로그 자료 추가 생성 없음. 자동 중복 차단은 유지되어 향후 같은 충돌은 원본별 검토 필요. 목록은 시험 메타데이터·오답노트 공통 시험명을 우선하고 시험 행 없는 명확한 모의고사 기출 제목만 시행 연월·학년으로 표시. 원문 검색 유지.

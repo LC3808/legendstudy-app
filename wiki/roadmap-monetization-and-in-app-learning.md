@@ -920,3 +920,7 @@ Owner 5단계 승인. [기존 패키지](https://github.com/LC3808/legendstudy-a
 - 첫 자동 실행 KST 10:15. cron run 232703 succeeded, pg_net 92806 HTTP 200·ok=true·timeout 및 오류 없음. meal-media v2 Edge 호출 HTTP 200, 4014ms. 전후 사진 메타데이터·급식 버킷 객체·정리 대기열 모두 0건. 빈 대기열 성공, 운영 실사진 삭제·실패 주입 NOT_TESTED.
 - 격리 PG17 합성 데이터 10 PASS. 일반·복원 가능한 숨김 게시물 연결 유지, 업로드 중 및 정확히 24시간인 미연결 사진 보존. 미연결 24시간 초과 또는 삭제 확정분만 두 경로 대기. 급식 버킷만 최대 100경로 처리, 성공 확인 전 큐 유지 및 다음 호출 재시도, 부분 확인·잔여 완료·타 버킷 보존 확인.
 - Secret 설정 후 조회한 버전은 meal-media v2, NEIS v43, 탈퇴 Worker v41 모두 ACTIVE. 미디어 index.ts·image.ts 및 NEIS 2파일 소스 일치, 탈퇴 Worker 11파일 after 해시 일치. 기존 기능 재배포·APP91·D-Day DB 변경 없음. 중지 필요 시 해당 작업만 cron.unschedule('meal-media-cleanup') 대상으로 하며 다른 예약과 사용자 자료는 유지한다. 실계정·실기기 QA 및 공개는 별도 승인.
+
+### APP92 실기기 정정
+
+[2026-12-15 검수](app-release-89-preparation-20261125.md#app92-실기기-수정-20261215). 접힌 홈 배너와 펼친 주요 일정에 고정 항목 공통 적용. 급식 자랑과 알림은 OFF. 공개 전 실계정 UGC 검수와 별도 승인 필요.
