@@ -813,7 +813,7 @@ void main() {
   ) async {
     final api = FakeMeals()..accepted = false;
     await mount(t, const MealFeedPage(), api, width: 360);
-    await t.tap(find.text('사진 자랑하기'));
+    await t.tap(find.text('급식 자랑하기'));
     await t.pumpAndSettle();
     expect(find.byType(MealComposePage), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
@@ -850,7 +850,7 @@ void main() {
       final api = FakeMeals();
       await mount(t, const MealFeedPage(), api);
       final initialFeedRequests = api.calls.where((a) => a == 'feed').length;
-      await t.tap(find.text('사진 자랑하기'));
+      await t.tap(find.text('급식 자랑하기'));
       await t.pumpAndSettle();
       expect(find.byType(MealComposePage), findsOneWidget);
       await t.tap(find.text('사진 선택 (0/3)'));

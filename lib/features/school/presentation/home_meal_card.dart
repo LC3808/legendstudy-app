@@ -392,7 +392,7 @@ class _MealSummaryState extends State<MealSummary> {
                   }
                 },
                 icon: const Icon(Icons.add_a_photo_outlined),
-                label: const Text('급식 사진 자랑하기'),
+                label: const Text('급식 자랑하기'),
               ),
             ),
           ),

@@ -912,7 +912,7 @@ class _MealFeedState extends ConsumerState<MealFeedPage> {
               foregroundColor: Theme.of(context).colorScheme.onPrimary,
               onPressed: compose,
               icon: const Icon(Icons.add_a_photo_outlined),
-              label: const Text('사진 자랑하기'),
+              label: const Text('급식 자랑하기'),
             ),
       body: RefreshIndicator(
         onRefresh: () => load(reset: true, preserve: true),
