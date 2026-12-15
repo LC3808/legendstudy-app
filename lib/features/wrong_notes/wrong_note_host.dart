@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../study/study_providers.dart';
 import 'wrong_notes.dart';
+import 'verified_papers.dart';
 
 final wrongNoteEnabledProvider = Provider<bool>(
   (_) => const bool.fromEnvironment('WRONG_NOTE_ENABLED'),
@@ -67,8 +68,16 @@ class WrongNoteEntry extends ConsumerWidget {
   }
 }
 
+final wrongNoteSessionProvider = Provider<String? Function()>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return () => client?.auth.currentSession?.isExpired == false
+      ? client?.auth.currentUser?.id
+      : null;
+});
+
 class WrongNoteHost extends ConsumerWidget {
-  const WrongNoteHost({super.key, this.attemptId});
+  const WrongNoteHost({super.key, this.attemptId, this.target});
+  final NoteTarget? target;
   final String? attemptId;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -90,15 +99,17 @@ class WrongNoteHost extends ConsumerWidget {
       );
     }
     final client = ref.watch(supabaseClientProvider);
-    String? currentOwner() => client?.auth.currentSession?.isExpired == false
-        ? client?.auth.currentUser?.id
-        : null;
+    final currentOwner = ref.watch(wrongNoteSessionProvider);
     return WrongNotesPage(
       key: ValueKey('${repo.owner}:$attemptId'),
+      target: target,
       repository: repo,
       currentOwner: currentOwner,
       sessionChanges: ref.watch(studyControllerProvider),
-      initialFilter: WrongNoteFilter(attemptId: attemptId),
+      initialFilter: WrongNoteFilter(
+        attemptId: attemptId,
+        examId: target?.examId,
+      ),
       openOriginal: (n) async {
         final owner = repo.owner;
         if (client == null || owner != currentOwner()) {
@@ -168,6 +179,7 @@ class WrongNoteHost extends ConsumerWidget {
                   ephemeral: temporary,
                   resolverResourceId: temporary ? paper.id : null,
                   pageHint: paperPage(n, paper.id),
+                  requireVerifiedPaper: verifiedPapers.containsKey(n.keyId),
                   delivery: ResourceDelivery(
                     kind: ResourceDeliveryKind.externalFile,
                     uri: uri,
@@ -220,10 +232,19 @@ ContentResource? questionPaper(
       (note.examId != null && note.examId != exam)) {
     return null;
   }
+  final index = verifiedPapers[note.keyId];
+  if (index != null &&
+      (index.exam != exam ||
+          index.subject != note.examSubjectId ||
+          index.variant != note.variant ||
+          note.number > index.pages.length)) {
+    return null;
+  }
   final matches = resources.where(
     (r) =>
         r.resourceType == 'question' &&
-        r.examSubjectId == note.examSubjectId &&
+        r.examSubjectId == (index?.sourceSubject ?? note.examSubjectId) &&
+        (index == null || r.id == index.resource) &&
         r.contentItemId == exam,
   );
   if (matches.length != 1) return null;
@@ -231,7 +252,10 @@ ContentResource? questionPaper(
   final title = '${paper.title} ${paper.sourceLabel ?? ''}';
   if (RegExp('정답|해설|답안').hasMatch(title)) return null;
   for (final v in ['홀수형', '짝수형']) {
-    if (note.variant.contains(v) != title.contains(v)) return null;
+    if (title.contains(v) && !note.variant.contains(v)) return null;
+    if (index == null && note.variant.contains(v) && !title.contains(v)) {
+      return null;
+    }
   }
   for (final options in [
     const ['미적분', '기하', '확률과통계'],
@@ -260,65 +284,13 @@ ContentResource? questionPaper(
 
 // Public PDF pages only (one-based). Never ship review assets or signed links.
 (String, int)? paperPage(WrongNote note, String resourceId) {
-  final result = switch ((note.keyId, resourceId, note.variant)) {
-    (
-      '6749fcb9-6fa3-5a3b-9741-b1c8e4b3b679',
-      'b69613e5-d099-5c23-8722-2e828ce8d405',
-      '공통',
-    ) =>
-      (
-        '99dbae411254496c2f8bb1505f04d9e7585d1232d3cc9c1c9e4b6eafaa37a5de',
-        <int, int>{1: 1, 2: 1, 3: 1, 4: 1}[note.number],
-      ),
-    (
-      'c71f4d87-36a9-5928-828d-8e658109daa6',
-      '24637b2e-4768-5b45-91cf-6b9d0ae4360a',
-      '언어와 매체 · 공통',
-    ) =>
-      (
-        '729f0b7fb1861efbdfad62f1ba6ad71d44eb2f99472e77bc4c392812b098822b',
-        <int, int>{38: 14, 39: 14, 40: 15, 41: 15, 42: 15}[note.number],
-      ),
-    (
-      '009bc384-e241-57be-a64f-f9d23fb72ae3',
-      '0b6233c5-2ec9-5fc4-b2cf-2f2c2dda1268',
-      '공통',
-    ) =>
-      (
-        'bee2501e1027b5af612215b7ed4882da4fcda13b906c79afb1c8f769ff4bccae',
-        <int, int>{1: 1, 2: 1, 3: 1, 4: 1, 5: 1}[note.number],
-      ),
-    (
-      '1f46111f-cec4-5ec3-9463-16aedefc06c3',
-      'eba1473e-1a13-5f7b-b3e1-6a56a853363e',
-      '미적분 · 홀수형',
-    ) =>
-      (
-        'c5e0938d6de60d4f6bf8bb656490ffdb8968192beb8980747dd97479c6e66ab3',
-        <int, int>{
-          1: 1,
-          2: 1,
-          3: 1,
-          4: 1,
-          23: 9,
-          24: 9,
-          29: 12,
-          30: 12,
-        }[note.number],
-      ),
-    (
-      '033cd045-f812-5337-a409-12f51c19912e',
-      'f8d7e7d3-6c0e-5f35-978f-4bad5db4cdcd',
-      '공통',
-    ) =>
-      (
-        '9da5ad2e65a6b769a32ab7c34538686c2e2f9b1ab4f01a7824db089baaa7e862',
-        <int, int>{
-          for (var n = 1; n <= 20; n++) n: 1 + (n - 1) ~/ 5,
-        }[note.number],
-      ),
-    _ => null,
-  };
-  if (result == null || result.$2 == null) return null;
-  return (result.$1, result.$2!);
+  final entry = verifiedPapers[note.keyId];
+  if (entry == null ||
+      entry.resource != resourceId ||
+      entry.variant != note.variant ||
+      note.number < 1 ||
+      note.number > entry.pages.length) {
+    return null;
+  }
+  return (entry.digest, entry.pages[note.number - 1]);
 }

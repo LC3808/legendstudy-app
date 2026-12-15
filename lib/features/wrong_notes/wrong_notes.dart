@@ -20,7 +20,8 @@ class WrongNoteFilter {
 
 class WrongNote {
   WrongNote.fromJson(Map<String, dynamic> j)
-    : keyId = j['key_id'] as String,
+    : attemptId = j['attempt_id'] as String?,
+      keyId = j['key_id'] as String,
       number = (j['number'] as num).toInt(),
       examId = j['exam_id'] as String?,
       examSubjectId = j['exam_subject_id'] as String,
@@ -52,7 +53,7 @@ class WrongNote {
             '점';
   final String variant, keyId, examSubjectId, title, subject;
   final String? points;
-  final String? examId;
+  final String? attemptId, examId;
   final int number, answeredCount, unansweredCount, revision;
   final int? submitted;
   final List<int> accepted;
@@ -189,12 +190,36 @@ class SupabaseWrongNoteRepository implements WrongNoteRepository {
   }
 }
 
+// The existing RPC identifies a question by immutable key version and number.
+typedef NoteTarget = ({
+  String owner,
+  String attemptId,
+  String? examId,
+  String keyId,
+  String subjectId,
+  String variant,
+  int number,
+  int? submitted,
+});
+bool matchesAttempt(WrongNote n, NoteTarget target) =>
+    !n.hidden &&
+    !n.scoreDeleted &&
+    n.attemptId == target.attemptId &&
+    n.examId != null &&
+    (target.examId == null || n.examId == target.examId) &&
+    n.keyId == target.keyId &&
+    n.examSubjectId == target.subjectId &&
+    n.variant == target.variant &&
+    n.number == target.number &&
+    n.submitted == target.submitted;
+
 class WrongNotesPage extends StatefulWidget {
   const WrongNotesPage({
     super.key,
     required this.repository,
     required this.currentOwner,
     required this.openOriginal,
+    this.target,
     this.initialFilter = const WrongNoteFilter(),
     this.synthetic = false,
     this.sessionChanges,
@@ -202,6 +227,7 @@ class WrongNotesPage extends StatefulWidget {
   final WrongNoteRepository repository;
   final String? Function() currentOwner;
   final Future<void> Function(WrongNote) openOriginal;
+  final NoteTarget? target;
   final WrongNoteFilter initialFilter;
   final bool synthetic;
   final Listenable? sessionChanges;
@@ -222,6 +248,9 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
   int generation = 0;
   final pending = <String, String>{};
   bool get valid =>
+      (widget.target == null ||
+          (widget.target!.owner == widget.repository.owner &&
+              widget.target!.attemptId == widget.initialFilter.attemptId)) &&
       widget.repository.owner != null &&
       widget.repository.owner == widget.currentOwner();
   WrongNoteFilter get filter => WrongNoteFilter(
@@ -246,13 +275,14 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
     exam = widget.initialFilter.examId;
     subject = widget.initialFilter.subject;
     load();
-    loadFilters();
+    if (widget.target == null) loadFilters();
   }
 
   @override
   void didUpdateWidget(covariant WrongNotesPage old) {
     super.didUpdateWidget(old);
-    if (old.repository != widget.repository ||
+    if (old.target != widget.target ||
+        old.repository != widget.repository ||
         old.initialFilter.examId != widget.initialFilter.examId ||
         old.initialFilter.subject != widget.initialFilter.subject ||
         old.initialFilter.attemptId != widget.initialFilter.attemptId) {
@@ -302,11 +332,29 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
       }
     });
     try {
-      final next = await widget.repository.list(
+      var next = await widget.repository.list(
         kind,
         after: append && rows.isNotEmpty ? rows.last : null,
         filter: filter,
       );
+      final target = widget.target;
+      if (target != null) {
+        final matches = next.where((n) => matchesAttempt(n, target)).toList();
+        if (matches.isEmpty &&
+            next.length == 50 &&
+            target.number > next.last.number &&
+            mounted &&
+            valid &&
+            generation == epoch) {
+          final rest = await widget.repository.list(
+            kind,
+            after: next.last,
+            filter: filter,
+          );
+          matches.addAll(rest.where((n) => matchesAttempt(n, target)));
+        }
+        next = matches.length == 1 ? matches : <WrongNote>[];
+      }
       if (!mounted || epoch != generation) {
         return;
       }
@@ -318,9 +366,14 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
         return;
       }
       setState(() {
-        if (!recordedList) {
+        if (!recordedList && (target == null || next.isNotEmpty)) {
           recordedList = true;
-          UsageActions.record(context, AnalyticsEvents.wrongNoteView);
+          UsageActions.record(
+            context,
+            target == null
+                ? AnalyticsEvents.wrongNoteView
+                : AnalyticsEvents.wrongNoteDetail,
+          );
         }
         rows = [...rows, ...next];
         more = next.length == 50;
@@ -391,7 +444,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
         return false;
       }
       pending.remove(key);
-      await load();
+      if (widget.target == null) await load();
       return true;
     } catch (_) {
       if (mounted && epoch == generation && valid) {
@@ -404,23 +457,22 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
     return false;
   }
 
+  WrongNoteDetail detailPage(WrongNote n) => WrongNoteDetail(
+    attemptOnly: widget.target != null,
+    note: n,
+    sessionChanges: widget.sessionChanges,
+    currentOwner: widget.currentOwner,
+    owner: widget.repository.owner,
+    openOriginal: widget.openOriginal,
+    onReview: () => change(n),
+    onRemove: () => change(n, remove: true),
+    onHide: () => change(n, toggleHidden: true),
+  );
   bool recordedList = false;
   Future<void> detail(WrongNote n) async {
     UsageActions.record(context, AnalyticsEvents.wrongNoteDetail);
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => WrongNoteDetail(
-          note: n,
-          sessionChanges: widget.sessionChanges,
-          currentOwner: widget.currentOwner,
-          owner: widget.repository.owner,
-          openOriginal: widget.openOriginal,
-          onReview: () => change(n),
-          onRemove: () => change(n, remove: true),
-          onHide: () => change(n, toggleHidden: true),
-        ),
-      ),
-    );
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => detailPage(n)));
   }
 
   @override
@@ -429,6 +481,26 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
       return Scaffold(
         appBar: AppBar(title: const Text('오답노트')),
         body: const Center(child: Text('로그인한 계정의 오답을 확인해 주세요.')),
+      );
+    }
+    if (widget.target != null) {
+      if (rows.length == 1) return detailPage(rows.single);
+      return Scaffold(
+        appBar: AppBar(title: const Text('오답 상세')),
+        body: Center(
+          child: busy
+              ? const CircularProgressIndicator()
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(failed ? '오답을 불러오지 못했어요.' : '이 응시에서 볼 수 있는 오답이 없어요.'),
+                    TextButton(
+                      onPressed: () => load(),
+                      child: const Text('다시 시도'),
+                    ),
+                  ],
+                ),
+        ),
       );
     }
     return Scaffold(
@@ -645,6 +717,7 @@ class _WrongNotesPageState extends State<WrongNotesPage> {
 class WrongNoteDetail extends StatefulWidget {
   const WrongNoteDetail({
     super.key,
+    this.attemptOnly = false,
     required this.note,
     required this.currentOwner,
     required this.owner,
@@ -655,6 +728,7 @@ class WrongNoteDetail extends StatefulWidget {
     this.sessionChanges,
   });
   final Listenable? sessionChanges;
+  final bool attemptOnly;
   final WrongNote note;
   final String? Function() currentOwner;
   final String? owner;
@@ -734,7 +808,7 @@ class _WrongNoteDetailState extends State<WrongNoteDetail> {
             ),
           ),
           const SizedBox(height: 16),
-          _Comparison(n),
+          _Comparison(n, attemptOnly: widget.attemptOnly),
           const SizedBox(height: 24),
           if (n.scoreDeleted) const Text('성적 삭제 후 보존된 오답이에요.'),
 
@@ -799,7 +873,8 @@ String? examName(Map<String, dynamic> e) {
 }
 
 class _Comparison extends StatelessWidget {
-  const _Comparison(this.n);
+  const _Comparison(this.n, {this.attemptOnly = false});
+  final bool attemptOnly;
   final WrongNote n;
   @override
   Widget build(BuildContext context) {
@@ -832,7 +907,7 @@ class _Comparison extends StatelessWidget {
           child: Row(
             children: [
               stat(
-                '내 답',
+                attemptOnly ? '이번 응시 답' : '내 답',
                 n.submitted?.toString() ?? '미응답',
                 n.submitted == null
                     ? AppTokens.textSecondary
@@ -847,11 +922,12 @@ class _Comparison extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 10),
-        Text(
-          '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회',
-          style: AppTokens.caption,
-        ),
+        if (!attemptOnly) const SizedBox(height: 10),
+        if (!attemptOnly)
+          Text(
+            '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회',
+            style: AppTokens.caption,
+          ),
       ],
     );
   }

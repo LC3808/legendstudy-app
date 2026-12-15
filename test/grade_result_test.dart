@@ -181,14 +181,14 @@ void main() {
         expect(find.text('정답·등급 기준 출처'), findsNothing);
         expect(find.text('다시 학습으로'), findsNothing);
         expect(find.text('홈으로'), findsNothing);
-        expect(find.text('7번 · 오답'), findsNothing);
+        expect(find.text('7번 ×'), findsNothing);
         final button = find.widgetWithText(FilledButton, '답안 확인');
         await t.ensureVisible(button);
         await t.tap(button);
         await t.pumpAndSettle();
         expect(find.byType(ScoringAnswersPage), findsOneWidget);
         expect(find.text('98 / 100점'), findsNothing);
-        expect(find.text('1번 · 정답'), findsOneWidget);
+        expect(find.text('1번 ○'), findsOneWidget);
         expect(t.takeException(), isNull);
         await t.pageBack();
         await t.pumpAndSettle();
@@ -198,24 +198,21 @@ void main() {
         expect(find.text('100번'), findsOneWidget);
         await t.tap(jump);
         await t.pumpAndSettle();
-        expect(find.text('100번 · 미응답').hitTestable(), findsOneWidget);
+        expect(find.text('100번 –').hitTestable(), findsOneWidget);
         expect(
           find.bySemanticsLabel('100번, 내 답 미응답, 정답 ①, 미응답, 배점 1점'),
           findsOneWidget,
         );
-        await t.ensureVisible(find.text('7번 · 오답'));
+        await t.ensureVisible(find.text('7번 ×'));
         expect(
-          t.widget<Text>(find.text('7번 · 오답')).style!.color,
+          t.widget<Text>(find.text('7번 ×')).style!.color,
           AppTokens.dangerInk,
         );
-        expect(
-          t.widget<Text>(find.text('1번 · 정답')).style!.color,
-          AppTokens.info,
-        );
+        expect(t.widget<Text>(find.text('1번 ○')).style!.color, AppTokens.info);
         expect(t.takeException(), isNull);
         session.value = false;
         await t.pumpAndSettle();
-        expect(find.text('7번 · 오답'), findsNothing);
+        expect(find.text('7번 ×'), findsNothing);
         expect(find.text('이 계정의 결과를 확인할 수 없어요.'), findsOneWidget);
         expect(jsonEncode(result.toJson()), before);
         sem.dispose();

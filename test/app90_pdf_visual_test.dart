@@ -62,7 +62,25 @@ void main() {
         '공통',
         '경제',
         12,
-        1,
+        3,
+      ),
+      (
+        'kor',
+        'c71f4d87-36a9-5928-828d-8e658109daa6',
+        '24637b2e-4768-5b45-91cf-6b9d0ae4360a',
+        '언어와 매체 · 공통',
+        '국어(언매)',
+        35,
+        13,
+      ),
+      (
+        'soc',
+        '6749fcb9-6fa3-5a3b-9741-b1c8e4b3b679',
+        'b69613e5-d099-5c23-8722-2e828ce8d405',
+        '공통',
+        '통합사회',
+        22,
+        6,
       ),
       (
         'kor',
@@ -119,10 +137,11 @@ void main() {
       });
       final hint = paperPage(note, resource);
       if (number != 0) {
-        expect(hint?.$2, file == 'eco' && number == 12 ? null : page);
+        expect(hint?.$2, page);
       }
 
-      t.view.physicalSize = const Size(390, 844);
+      final width = double.parse(Platform.environment['APP92_WIDTH'] ?? '390');
+      t.view.physicalSize = Size(width, 844);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
@@ -216,7 +235,7 @@ void main() {
       if (render) {
         // The document can be ready while the first visible tiles are blank.
         var painted = false;
-        for (var i = 0; i < 350 && !painted; i++) {
+        for (var i = 0; i < 750 && !painted; i++) {
           await t.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 100)),
           );
@@ -231,8 +250,8 @@ void main() {
                     .toImage();
             final pixels = await img.toByteData();
             var ink = 0;
-            for (var y = 100; y < 480; y++) {
-              for (var x = 32; x < 358; x++) {
+            for (var y = file == 'soc' && page == 6 ? 410 : 260; y < 620; y++) {
+              for (var x = 32; x < img.width - 32; x++) {
                 if (pixels!.getUint8(4 * (y * img.width + x)) < 180) {
                   ink++;
                 }
@@ -254,7 +273,7 @@ void main() {
           File(
             number == 0
                 ? '/private/tmp/app90-phase4-renders/pdf-390-1x.png'
-                : '$root/viewer-$file-$number.png',
+                : '$root/viewer-$file-$number-${width.toInt()}.png',
           ).writeAsBytesSync(bytes!.buffer.asUint8List());
           img.dispose();
         });

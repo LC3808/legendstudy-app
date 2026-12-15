@@ -3,6 +3,7 @@ import '../../analytics/domain/analytics_events.dart';
 import '../../wrong_notes/wrong_note_host.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
 import 'scoring_display_title.dart';
@@ -30,11 +31,19 @@ class ScoringResultView extends StatelessWidget {
   final bool Function()? canReadResult;
 
   void openAnswers(BuildContext context, [int? number]) {
+    final scope = guest
+        ? null
+        : ProviderScope.containerOf(context, listen: false);
+    final owner = scope != null && scope.read(wrongNoteEnabledProvider)
+        ? scope.read(wrongNoteRepositoryProvider)?.owner
+        : null;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ScoringAnswersPage(
           attempt: attempt,
           initialQuestion: number,
+          owner: owner,
+          record: storedResult,
           sessionChanges: sessionChanges,
           canReadResult: canReadResult,
         ),
@@ -200,11 +209,14 @@ class ScoringResultView extends StatelessWidget {
                           child: Row(
                             children: [
                               Text('$g등급'),
-                              const Spacer(),
-                              Text(
-                                l == h ? '$l점' : '$l~$h점',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  textAlign: TextAlign.end,
+                                  l == h ? '$l점' : '$l~$h점',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ],
@@ -332,11 +344,15 @@ class ScoringAnswersPage extends StatefulWidget {
     super.key,
     required this.attempt,
     this.initialQuestion,
+    this.owner,
+    this.record,
     this.sessionChanges,
     this.canReadResult,
   });
   final ScoringAttempt attempt;
   final int? initialQuestion;
+  final String? owner;
+  final MockResultRecord? record;
   final Listenable? sessionChanges;
   final bool Function()? canReadResult;
   @override
@@ -355,44 +371,183 @@ class _ScoringAnswersPageState extends State<ScoringAnswersPage> {
     });
   }
 
-  Widget page(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('답안 확인')),
-    body: SafeArea(
-      child: widget.canReadResult?.call() == false
-          ? const Center(child: Text('이 계정의 결과를 확인할 수 없어요.'))
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    scoringResultTitle(
-                      widget.attempt.title,
-                      widget.attempt.subject,
-                    ),
-                    style: AppTokens.sectionTitle,
+  int filter = 0;
+  Widget page(BuildContext context) {
+    if (widget.canReadResult?.call() == false) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('답안 확인')),
+        body: const Center(child: Text('이 계정의 결과를 확인할 수 없어요.')),
+      );
+    }
+    final score = widget.attempt.result!;
+    final visible = score.answers.where(
+      (a) => switch (filter) {
+        1 => a.submitted != null && !a.isCorrect,
+        2 => a.submitted == null,
+        _ => true,
+      },
+    );
+    final title = scoringDisplayTitle(widget.attempt.title);
+    final sub = [
+      if (widget.record?.gradeLevel != null)
+        scoringExamContext(title, gradeLevel: widget.record!.gradeLevel),
+      widget.attempt.subject ?? '',
+    ].where((s) => s.isNotEmpty).join(' · ');
+    final media = MediaQuery.of(context);
+    final large = media.textScaler.scale(14) > 17 || media.size.width < 350;
+    final scrollHeader =
+        media.size.height < 580 || media.textScaler.scale(14) > 21;
+    final top = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: AppTokens.sectionTitle),
+        if (sub.isNotEmpty) Text(sub, style: AppTokens.body),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 16,
+          runSpacing: 6,
+          children: [
+            for (final (name, count, color) in [
+              ('정답', score.correctCount, AppTokens.info),
+              ('오답', score.wrong.length, AppTokens.dangerInk),
+              ('미응답', score.unanswered.length, AppTokens.textSecondary),
+            ])
+              Text(
+                '$name $count',
+                style: AppTokens.body.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (i, label) in [
+              '전체 ${score.answers.length}',
+              '오답 ${score.wrong.length}',
+              '미응답 ${score.unanswered.length}',
+            ].indexed)
+              ChoiceChip(
+                key: ValueKey('answers-filter-$i'),
+                selected: filter == i,
+                showCheckmark: false,
+                selectedColor: AppTokens.primary,
+                side: BorderSide(
+                  color: filter == i ? AppTokens.primary : AppTokens.cardBorder,
+                ),
+                label: Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: filter == i ? Colors.white : AppTokens.textSecondary,
                   ),
-                  const SizedBox(height: 16),
-                  const _AnswerLine([
-                    '문항 · 결과',
-                    '내 답',
-                    '정답',
-                    '배점',
-                  ], header: true),
-                  for (final review in widget.attempt.result!.answers)
-                    Padding(
-                      key: anchors.putIfAbsent(
-                        review.number,
-                        () => GlobalKey(),
-                      ),
-                      padding: const EdgeInsets.only(bottom: 2),
-                      child: _AnswerCard(review),
-                    ),
-                ],
+                ),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 5),
+                onSelected: (_) {
+                  if (filter == i) return;
+                  setState(() => filter = i);
+                  if (scroll.hasClients) scroll.jumpTo(0);
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        _AnswerLine(large: large, links: widget.owner != null),
+      ],
+    );
+    final list = SingleChildScrollView(
+      controller: scroll,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (scrollHeader) top,
+          if (visible.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 40),
+              child: Text(
+                filter == 1 ? '틀린 문항이 없어요.' : '모든 문항에 답했어요.',
+                textAlign: TextAlign.center,
               ),
             ),
-    ),
-  );
+          for (final review in visible)
+            Padding(
+              key: anchors.putIfAbsent(review.number, () => GlobalKey()),
+              padding: EdgeInsets.zero,
+              child: _AnswerLine(
+                large: large,
+                links: widget.owner != null,
+                answer: review,
+                onOpen: () => open(review),
+              ),
+            ),
+        ],
+      ),
+    );
+    return Scaffold(
+      appBar: AppBar(title: const Text('답안 확인')),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!scrollHeader) top,
+              Expanded(child: list),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  final scroll = ScrollController();
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  void open(AnswerReview a) {
+    if (a.isCorrect ||
+        widget.owner == null ||
+        widget.canReadResult?.call() == false) {
+      return;
+    }
+    final attempt = widget.attempt;
+    final key = attempt.draft.availability;
+    final record = widget.record;
+    if (key.answerKeyVersionId == null ||
+        key.paperVariant == null ||
+        (record != null &&
+            (record.id != attempt.id ||
+                record.keyId != key.answerKeyVersionId ||
+                record.examSubjectId != key.examSubjectId ||
+                record.variant != key.paperVariant))) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('이 응시의 오답을 확인할 수 없어요.')));
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WrongNoteHost(
+          attemptId: attempt.id,
+          target: (
+            owner: widget.owner!,
+            attemptId: attempt.id,
+            examId: record?.examId,
+            keyId: key.answerKeyVersionId!,
+            subjectId: key.examSubjectId,
+            variant: key.paperVariant!.trim(),
+            number: a.number,
+            submitted: a.submitted,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => widget.sessionChanges == null
@@ -403,69 +558,71 @@ class _ScoringAnswersPageState extends State<ScoringAnswersPage> {
         );
 }
 
-class _AnswerCard extends StatelessWidget {
-  const _AnswerCard(this.review);
-  final AnswerReview review;
+class _AnswerLine extends StatelessWidget {
+  const _AnswerLine({
+    required this.large,
+    required this.links,
+    this.answer,
+    this.onOpen,
+  });
+  final bool large, links;
+  final AnswerReview? answer;
+  final VoidCallback? onOpen;
   @override
   Widget build(BuildContext context) {
-    final a = review;
-    final label = a.allCredit
+    final a = answer;
+    final status = a == null
+        ? ''
+        : a.allCredit
         ? '전원 정답'
-        : a.submitted == null
-        ? '미응답'
         : a.isCorrect
         ? '정답'
+        : a.submitted == null
+        ? '미응답'
         : '오답';
-    final color = a.isCorrect
+    final color = a == null
+        ? AppTokens.textSecondary
+        : a.isCorrect
         ? AppTokens.info
         : a.submitted == null
         ? AppTokens.textSecondary
         : AppTokens.dangerInk;
-    final own = a.submitted == null ? '미응답' : a.formatAnswer(a.submitted);
-    return Semantics(
-      label:
-          '${a.number}번, 내 답 $own, 정답 ${a.correctLabel}, $label, 배점 ${a.points}점',
-      child: ExcludeSemantics(
-        child: _AnswerLine([
-          '${a.number}번 · $label',
-          own,
-          a.correctLabel,
-          '${a.points}점',
-        ], color: color),
-      ),
-    );
-  }
-}
-
-class _AnswerLine extends StatelessWidget {
-  const _AnswerLine(
-    this.cells, {
-    this.header = false,
-    this.color = AppTokens.textSecondary,
-  });
-  final List<String> cells;
-  final bool header;
-  final Color color;
-  @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: 46),
-    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-    decoration: BoxDecoration(
-      color: header ? Colors.transparent : color.withValues(alpha: 0.045),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Row(
+    final own = a == null
+        ? '내 답'
+        : a.submitted == null
+        ? '미응답'
+        : a.formatAnswer(a.submitted);
+    final symbol = a == null
+        ? '문항'
+        : '${a.number}번 ${a.isCorrect
+              ? '○'
+              : a.submitted == null
+              ? '–'
+              : '×'}';
+    final cells = [
+      symbol,
+      own,
+      a?.correctLabel ?? '정답',
+      a == null ? '배점' : '${a.points}점',
+    ];
+    final values = Row(
       children: [
         for (final (i, text) in cells.indexed)
           Expanded(
-            flex: i == 0 ? 5 : 3,
+            flex: i == 0 ? 13 : 11,
             child: Text(
               text,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontWeight: header ? FontWeight.w600 : FontWeight.w700,
-                fontSize: header ? 13 : 15,
-                color: header || i == 3
+                fontWeight: a == null || i == 3
+                    ? FontWeight.w500
+                    : FontWeight.w700,
+                fontSize: a == null
+                    ? 13
+                    : i == 3
+                    ? 14
+                    : 16,
+                color: a == null || i == 3
                     ? AppTokens.textSecondary
                     : i == 2
                     ? AppTokens.info
@@ -474,6 +631,66 @@ class _AnswerLine extends StatelessWidget {
             ),
           ),
       ],
-    ),
-  );
+    );
+    final info = a == null
+        ? values
+        : Semantics(
+            label:
+                '${a.number}번, 내 답 $own, 정답 ${a.correctLabel}, $status, 배점 ${a.points}점',
+            excludeSemantics: true,
+            child: values,
+          );
+    final action = links && a != null && !a.isCorrect
+        ? TextButton(
+            key: ValueKey('note-${a.number}'),
+            onPressed: onOpen,
+            style: TextButton.styleFrom(
+              foregroundColor: AppTokens.primary,
+              minimumSize: const Size(48, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    '오답노트',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 18),
+              ],
+            ),
+          )
+        : null;
+    return Container(
+      constraints: BoxConstraints(minHeight: a == null ? 36 : 56),
+      padding: EdgeInsets.symmetric(vertical: large ? 6 : 3),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: a == null
+            ? AppTokens.primary.withValues(alpha: 0.055)
+            : Colors.white,
+        border: Border(
+          bottom: BorderSide(
+            color: AppTokens.cardBorder.withValues(alpha: 0.55),
+          ),
+        ),
+      ),
+      child: large
+          ? Column(
+              children: [
+                info,
+                if (action != null)
+                  Align(alignment: Alignment.centerRight, child: action),
+              ],
+            )
+          : Row(
+              children: [
+                Expanded(child: info),
+                if (links) SizedBox(width: 88, child: action),
+              ],
+            ),
+    );
+  }
 }

@@ -160,7 +160,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       if (scale == 1) await capture(t, 'answers');
-      await t.ensureVisible(find.text('30번 · 오답'));
+      await t.ensureVisible(find.text('30번 ×'));
       await t.pumpAndSettle();
       expect(find.text('315'), findsOneWidget);
       expect(find.text('316'), findsOneWidget);
