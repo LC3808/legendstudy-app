@@ -587,3 +587,11 @@ Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌
 - app92.aab SHA256 5521f982ac625ff3b479dbdd92f307080e569b898b2259977b2ac17c9208b976
 - legendstudy_app.ipa SHA256 00d49b1118fb715e8ab8e8f1ce27fc54eb83b50a5b277c3a32b97294468c458e
 - 15:48 양쪽 최신 91 확인 후 출시 노트 입력, iOS 1.0.10 초안 저장. Google Chrome 파일 URL 접근 권한 제한. 양쪽 업로드·제출 전, 출시일 미정.
+
+### 공부 시간 배너 변경 후 최종 후보
+
+- 2026-12-15 제품 3a37851b288a857ffee75e171fa8f0330a02c991 (codex/meal-release-integration-20261212). 이전 0fbf3099 산출물은 보존만 한다. 홈 순위는 전체 기간 RPC를 유지하며 기간 문구 생략, 홈 배지 56→40dp 및 최근 획득 문구 제거. 학습 기간 선택 유지. 집중 테스트 3건, 360·390dp 배지 포함 합성 렌더 2건, 변경 4파일 정적 분석 통과. 최신 문구·크기 실기기 재확인은 NOT_TESTED.
+- 1.0.10(92) Android/iOS BUILT. ON, 서명, ID, 버전, Firebase 분리 확인. 임시 설정 정리. Downloads/LegendStudy_APP92_1.0.10_92_3a37851b_ON/
+- app92.aab SHA256 bf5a649853684eed022abd48e15536dac313335d7b748de1b2ff6c8c6c8df72d
+- legendstudy_app.ipa SHA256 bdbd7a94fb4016e324bad9312fda863ae023d86e04ddb35a838783f63532cf70
+- Owner가 출시를 직접 진행하도록 변경. Android BUILT, 파일 선택 취소, 업로드 없음. iOS UPLOADED, 이전 지시로 시작한 전송이 15:58 KST Transporter에서 완료되어 Apple 처리 중. 빌드 재업로드 불필요. 양쪽 심사 미제출·미출시. RELEASE_CONFIRMATION_PENDING.
