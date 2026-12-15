@@ -644,7 +644,7 @@ Owner는 bbb5d3d4/SQL113/Flutter65를 보존하고 실제 화면·급식 알림�
 2. `apply.sql` → `notifications.sql`. private bucket·RLS/RPC·알림 확장 설치이며 `enabled=false`, `notifications_enabled=false`. `notifications_consumers*.sql`은 비교용 원본/후보이고 별도 실행하지 않는다. 테스트 fixture/test 파일은 운영 실행 금지.
 3. `deployment_guard.sql`을 통과한 뒤 `deploy_functions.py --owner-approved-deploy`로 meal-media Edge와 **아래 v39 기반 별도 worker 패키지** 배포. cleanup token은 서버 환경과 Vault `meal_media_cleanup_token`에 동일한 강한 값으로 Owner가 설정하고 소스/채팅에 남기지 않는다. `cleanup_schedule.sql`로15분 job 설치. 기존 삭제worker/알림 ACK cron·설정·secret은 그대로 유지한다. **급식 worktree의 account-deletion-worker 전체 디렉터리를 직접 배포하면 안 된다.**
 4. `postcheck.sql`: RLS true/client direct grant false, bucket public=false, 두 gate false, narrow RPC grant/auth 검증, notification private SELECT=false·settings EXECUTE=true 확인. consumer 후보 hash는 list `e250a210c9f9802e28d9c2c1817d10da`, count `b3fb289df8b1802b3d0d6055ab5b3870`. 관리자 역할은 기존 admin_operator 계약 사용, 신규 임의 권한 부여 없음.
-5. Owner의 통제된 실계정 QA 창에서만 `activate.sql`로 두 gate ON. 공개 앱 flag는 아직OFF로 두고 전용 검수빌드에서 A/B/admin의 사진작성→즉시공개→댓글/좋아요→알림/차단→신고처리→삭제/탈퇴 정리 및 cleanup 성공을 확인한다. 실패 즉시 `disable.sql`. 과거 글/활동 알림 소급생성 없음. 학교 알림은 opt-in 계정만 확인한다.
+5. [2026-12-15 적용 절차](#app92-급식-운영-20261215)로 대체. 커뮤니티만 ON, 알림 OFF.
 6. 실기기/UGC운영·개인정보/Store 표기 검수 후 출시 통합 source/version 지정, `MEAL_COMMUNITY_ENABLED=true`로 서명빌드. APP91과 별도 승인/업로드/제출/승인/출시 결과를 기존 release 문서에 확인 기록한다. 컴파일 성공을 출시로 전이하지 않는다.
 
 **즉시 중지:** `disable.sql`로 서버 조회·작성/사진 접근과 급식 알림을 중지(관리자 처리·삭제 cleanup은 유지). 다음 앱 빌드에서 flagOFF. UGC/동의/차단/설정/읽음/queue는 보존. 알림만 중지하려면 `update meal_private.policy set notifications_enabled=false;`이며 재활성은 승인 후 true. 휴대폰 push나 기존 다른 서비스 알림을 끄지 않는다.
@@ -708,7 +708,7 @@ Muselry 공식제품 `claude/release-20261012`와 로컬 SHA `54e20f093756df06fc
 
 기존 [Owner 운영 실행 순서](#owner-운영-적용중지복구)와 [v39 보존 패키지](#운영-탈퇴-worker-소스-보존)를 그대로 사용한다. 운영 SQL/Edge 변경은 이번에도0. 2026-12-12 read-only preflight: meal_posts/user_blocks/meal notification_settings/meal-photos bucket 모두미설치, account_allowed/subject_lock/admin_operator/school_cache 및 profiles4필드 존재. 기존 notification consumer2/constraint2 hash는 패키지 기대값과 일치. 이는 **설치 전 metadata PASS_SCOPED**이며 실제 Auth/JWT·RLS/Storage 동작 PASS가 아니다.
 
-Owner 실행 순서: `precheck.sql` → `apply.sql` → `notifications.sql` → meal-media 및 검증된 v39 storage-only worker 패키지 배포·secret설정 → `cleanup_schedule.sql` → `postcheck.sql` → 승인된 통제 QA 창에서 `activate.sql` → 실제기기/계정 검증 → 출시 flagON·서명/Store 절차. 전용 project확인·드리프트중지·비밀값비기록 원칙 유지. 오류 시 `disable.sql`, 사용데이터가 있으면 삭제rollback 금지. 빈설치만 `notifications_rollback.sql` → `rollback.sql`. 각 파일/정확한 명령·예상hash·복구 조건은 위 기존 절차에 모두 있다.
+이전 설치 이력(재실행 금지). Owner 실행 순서: `precheck.sql` → `apply.sql` → `notifications.sql` → meal-media 및 검증된 v39 storage-only worker 패키지 배포·secret설정 → `cleanup_schedule.sql` → `postcheck.sql` → 승인된 통제 QA 창에서 `activate.sql` → 실제기기/계정 검증 → 출시 flagON·서명/Store 절차. 전용 project확인·드리프트중지·비밀값비기록 원칙 유지. 오류 시 `disable.sql`, 사용데이터가 있으면 삭제rollback 금지. 빈설치만 `notifications_rollback.sql` → `rollback.sql`. 각 파일/정확한 명령·예상hash·복구 조건은 위 기존 절차에 모두 있다.
 
 | 출시 전에 닫아야 할 항목 | 현재 근거/상태 |
 | --- | --- |
@@ -768,7 +768,7 @@ python3 "$MEAL_PACKAGE/deploy_functions.py" --worker-project "$MEAL_RUN/candidat
 supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/cleanup_schedule.sql"
 supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/postcheck.sql"
 # Only approved dedicated-account QA window; public app remains OFF until QA succeeds.
-supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/activate.sql"
+# 2026-12-15 운영 반영 완료. 이전 활성화 명령 재실행 금지.
 # On failure: preserve all UGC and restore service safety.
 supabase db query --linked --project-ref stlhijzpjfgwwdgunlsd --file "$MEAL_PACKAGE/disable.sql"
 ```
@@ -882,7 +882,7 @@ Owner 승인에 따라 Claude 독립 통합 리뷰(12-12 급식 단독, 12-13 AP
 
 **7. 운영 SQL 재실행 주의사항.** 급식과 달력 두 패키지는 서로 독립이며 패키지 간 순서 제약은 없다. 패키지 내부 순서는 지킨다.
 
-- 급식(**아직 운영 미적용**): `precheck.sql` → `apply.sql` → `notifications.sql`(+consumers) → `deployment_guard.sql`(읽기 전용 게이트) → meal-media Edge·worker 배포 → `postcheck.sql` → `activate.sql`(마지막). 게이트에서 예외가 발생하면 Edge/worker 배포를 중단한다. `activate.sql`은 `enabled`·`notifications_enabled`를 동시에 켜며 앱 컴파일 플래그는 별도로 OFF 유지가 가능하다.
+이전 설치 이력(재실행 금지). - 급식(**아직 운영 미적용**): `precheck.sql` → `apply.sql` → `notifications.sql`(+consumers) → `deployment_guard.sql`(읽기 전용 게이트) → meal-media Edge·worker 배포 → `postcheck.sql` → `activate.sql`(마지막). 게이트에서 예외가 발생하면 Edge/worker 배포를 중단한다. `activate.sql`은 `enabled`·`notifications_enabled`를 함께 켜던 과거 후보였으며 앱 컴파일 플래그는 별도로 OFF 유지가 가능하다.
 - 달력 계정 동기화(**12/13 운영 적용 완료, postflight PASS**): `calendar-sync-install.sql`은 `my_home_configuration()`과 `save_my_home_configuration(jsonb,bigint)`의 md5 preimage를 고정 검사하므로 **이미 적용된 현재 상태에서 재실행하면 안 된다.** 교체된 함수의 md5가 달라 `HOME_RPC_PREIMAGE_CHANGED`로 중단되고 `add column`도 실패한다. 재설치가 필요하면 `calendar-sync-rollback.sql`을 먼저 적용한다. 이 패키지는 신규 테이블·신규 공개 RPC를 만들지 않고 기존 `home_configuration_revisions`에 nullable jsonb 1열 추가와 기존 Home RPC 2개 교체뿐이므로 기존 입시 일정 DB를 중복 구축하지 않는다.
 
 **8. APP92 권장 출시 범위 — 급식 자랑 + D-Day 우선.** 통합 후보가 이미 두 기능을 담고 main과 충돌 0인 반면 내신 LAB은 20파일 충돌에 분기점이 오래됐고 AI API 401이 미해결이다. 따라서 **APP92 = 급식 자랑 + D-Day 통합 달력**, 내신 LAB은 main 재기반 후 별도 병합을 권고한다. 통합 프리미엄 출시 HOLD 유지, 셀티 합격 가능성 예측은 추후 개발. 내신 LAB 미완성을 이유로 급식·D-Day 출시를 지연시키지 않는다. 최종 출시 범위 결정은 Owner.
@@ -904,7 +904,7 @@ Flutter 3.47.6 기본 OFF 전체 2939 PASS / 기존 9 SKIP / 신규 SKIP 0 / FAI
 1. Owner 승인 후 제품 checkout에서 verify_package.py와 precheck.sql 재확인. 변동 시 중단. apply.sql 전체(비공개 meal-photos PNG 5MiB·직접 접근 제한 포함) → notifications.sql 전체. 소비자 SQL 별도 중복 실행 금지. 두 플래그 OFF 확인.
 2. deployment_guard.sql 통과 후에만 위 기존 prepare_worker.py 및 deploy_functions.py 절차로 meal-media → 탈퇴 Worker 배포. v39 변경 시 중단. 배포 후 다시 내려받아 after 해시 대조. 기존 Secret 유지. 신규 cleanup 전용 Edge MEAL_CLEANUP_TOKEN과 Vault meal_media_cleanup_token을 안전하게 일치시킨 뒤 cleanup_schedule.sql → postcheck.sql. 비공개 버킷·권한·두 플래그 OFF·15분 정리 확인.
 3. 별도 승인된 NEIS 배포는 기존 v41 원본 보존 후 제품 루트에서 `supabase functions deploy neis --project-ref stlhijzpjfgwwdgunlsd --no-verify-jwt --use-api`. 기존 학교 검색·급식과 실제 월별 schedule 응답을 대조한다. 회귀 시 보존한 v41 소스로 복구한다.
-4. 검수 활성화 승인 후에만 activate.sql(서버 급식·알림 동시 ON, 전용 계정 한정 스위치는 아님). 공개 앱은 OFF, 검수 빌드만 MEAL_COMMUNITY_ENABLED=true. 실제 계정으로 동의·설정 유무·사진/HEIC·편집·댓글·좋아요·신고와 운영자 처리·숨김 후 편집 방지·차단·알림·비공개 접근 거부·탈퇴/정리를 확인한다. 장애 시 disable.sql로 둘 다 끄고 데이터·정리·탈퇴를 보존한다. 미사용이 입증된 경우에 한해 Worker 의존성 제거 및 원본 복구 후 notifications_rollback.sql → rollback.sql을 별도 승인으로 검토한다.
+4. [2026-12-15 적용 절차](#app92-급식-운영-20261215)로 대체. 커뮤니티만 ON, 알림 OFF.
 
 [스토어·실기기 상태](app-release-89-preparation-20261125.md#app92-20261215). 내신 LAB 06a5a395 별도 보존. 소스 병합·프리미엄·셀티 작업 없음.
 
@@ -924,3 +924,9 @@ Owner 5단계 승인. [기존 패키지](https://github.com/LC3808/legendstudy-a
 ### APP92 실기기 정정
 
 [2026-12-15 검수](app-release-89-preparation-20261125.md#app92-실기기-수정-20261215). 접힌 홈 배너와 펼친 주요 일정에 고정 항목 공통 적용. 급식 자랑과 알림은 OFF. 공개 전 실계정 UGC 검수와 별도 승인 필요.
+
+## APP92 급식 운영 20261215
+
+Owner 승인 후 서버 후보 ccbdcea7 운영 적용. 이전 설치·활성화 안내보다 본 절 우선. APP91 9d668c2d 및 배포 WEB b815269에는 학생용 게시판 진입이 없지만 API는 앱 버전이나 검수 계정에 한정되지 않는다. 전국·선택 학교 공개 피드와 댓글·사진은 비회원도 조회 가능. 내 학교·내 글은 로그인 필요. 쓰기는 계정 상태·약관·제재·행위별 학교/닉네임 조건, 운영 조치는 관리자 권한을 확인한다.
+
+기존 OFF·빈 버킷·원격 함수 본문 확인 후 image_privacy.sql만 적용. image 응답은 id/post_id로 제한하고 권한 확인 후 Edge 내부에서만 저장 경로 조회. 기존 meal-media v2 → v3 ACTIVE, 두 소스 일치. activate.sql로 커뮤니티만 ON, 알림 OFF. 기존 설치 SQL·Worker·Secret·cron 재적용 없음. 이상 시 disable.sql로 중지하고 데이터 보존. [실기기와 출시 상태](app-release-89-preparation-20261125.md#app92-급식-운영-검수-20261215).

@@ -563,3 +563,12 @@ Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌
 - 급식 미노출은 빌드 플래그와 서버 정책 OFF. QA만 앱 ON으로 Galaxy 카메라·화살표→전국/우리 학교→준비 중 확인. 급식 로딩·실패 시에도 활성 빌드 진입 유지. 서버 일반 계정 경로 COMMUNITY_PAUSED, 계정 한정 예외 없음. 운영 enabled·notifications_enabled false. 15분 cron 활성·최근 호출 예약 성공, 응답 시간대 3건으로 개별 귀속 미확인. 정리 대기·연결 사진 0. 실사진 업로드·확대·글·댓글·좋아요·신고·차단·삭제·전용 계정 탈퇴·정상/숨김 사진 보존 및 정리는 NOT_TESTED.
 - [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 기준 기존 동의·필터·신고·차단·문의 유지. 격리 운영 검수와 사진 신고 대응, 약관·공개 연락처·개인정보 및 Store 사진/사용자 콘텐츠 선언 대조, 별도 공개 승인 필요. **현재 정식 파일은 급식 OFF**. 급식 포함 출시는 앱 ON 재빌드와 출시 시점 서버 활성화가 필요하다. 알림은 별도 승인 전 OFF. 기존 일괄 활성화 SQL 미실행. Worker·Secret·관심대학 OFF·프리미엄 HOLD 보존.
 - 기존 수능 답안·오답·PDF 및 GA4 실수신 근거는 이전 절 참조. 서로 다른 로그인 유지로 동일 계정 양 기기 동기화, 기존 일반 앱 직접 업데이트, PDF 네트워크 재시도 및 최종 정식 파일 실사용은 NOT_TESTED.
+
+## APP92 급식 운영 검수 20261215
+
+- 2026-12-15 KST PARTIAL. [서버 영향과 승인](roadmap-monetization-and-in-app-learning.md#app92-급식-운영-20261215). Flutter 43eed720 유지. 서버 ccbdcea7 운영 적용, RPC 본문 6397780dc78007b0734e5d725c8ca05f. 비로그인 전국 피드 응답, 내 학교·내 글 SIGN_IN_REQUIRED 확인. 미인증 정리 401, 없는 사진 400. 격리 SQL 91·HTTP 19·차단 48·활성화 7 통과, 패키지 32·Deno 검사 통과.
+- Galaxy와 iPhone QA 1.0.10(92) 학교 설정 상태 홈 버튼 → 전국 빈 피드 확인. Galaxy 작성 전 규칙 표시, 오프라인 고2 수학 PDF 실패 후 Wi-Fi 복구·재시도 열람 성공. 기존 산출물 폴더 QA/meal-live/ 7장 로컬 보관.
+- 게시물·사진 0건. 14:45 KST 15분 cron 성공은 실삭제 증거가 아님. 학교 미설정·닉네임, 업로드부터 즉시 공개·열람·수정·댓글·양쪽 좋아요와 신고·차단·운영 숨김/복원·삭제·탈퇴·실사진 정리 NOT_TESTED. 관리자·Review 계정 보존. 검수 전용 계정 필요.
+- [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content) 및 [Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 대조. 작성 전 동의·금칙어·신고·차단·운영 검토·연락처·계정 삭제 경로 존재. 실제 대응 미검증. 양 스토어 사진·사용자 콘텐츠 공개 표시 확인. WEB a688b8f 약관·개인정보 공개 범위와 정리 고지 21 PASS, DEPLOYMENT_PENDING.
+- [GA4](app-usage-analytics-implementation-20261115.md) 양 OS QA 수신 증거 재사용. 다른 계정이라 동일 계정 D-Day 동기화, 정식 앱 업데이트 보존, iOS PDF 실패 재시도 NOT_TESTED. QA 업데이트와 구분.
+- Android·iOS 1.0.10(92) OFF 서명본은 보존 전용. 실사진·정책 확인 전 ON 빌드·서명·SHA256·제출 직전 번호 재확인 보류. 양쪽 이번 업로드·심사 제출·출시 없음. 기존 APP91 보존.
