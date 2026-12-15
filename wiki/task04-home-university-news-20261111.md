@@ -188,3 +188,7 @@ APP75 대비 Auth·학습·자동채점·논술·PDF·플랫폼 설정·pubspec 
 작업04의 전체 커밋은 `git log 633f982..codex/task04-applications-app75`로 확인한다.
 후속 코드 SHA는 완료 응답과 Git 기록에 남기며 current-status에 영구 HEAD를 하드코딩하지 않는다.
 검수 후에도 최신 릴리스 소스와 재비교가 필요하며 이번 실행은 로컬 commit까지만 수행한다.
+
+## APP92 수능 LAB 카드
+
+2026-12-15 [후보 0a8ce777](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255). 기존 Registry 끝에 csat_lab 기본 OFF 추가. HomeEditor와 온보딩 선택기·기존 계정별 저장 및 순서·초기화·이전 설정 유지. 운영 my_home_configuration 및 save_my_home_configuration의 인증·ID 규칙 확인. 새 온보딩 강제 없음. 카드가 보일 때만 현재 계정의 기기 내 완료 응시를 읽고 미보유 시 버튼만 표시한다. 별도 오답 수 조회와 이벤트 추가 없음. 채점하기는 학습의 모의고사 모드, 성적 분석은 /lab/csat-mock, 로그인 회원의 활성 오답노트는 /wrong-notes. [홈·학습 화면과 서버 범위](app82-post-rc-ux-20261112.md#app92-주간-공부-순위).

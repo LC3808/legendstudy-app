@@ -491,3 +491,13 @@ Android와 iOS 모두 IMPLEMENTED / 로컬 TESTED. 목표 1.0.10(92), 저장소 
 12/15 [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 대조. 게시 전 동의·텍스트 필터·신고·차단·관리·이용 기준과 문의(/my/feedback) 구현. 공개 연락처 유효성·신고 대응과 계정 삭제는 운영 확인 필요. [Apple 개인정보](https://developer.apple.com/app-store/app-privacy-details/)·[Play 데이터 보안](https://support.google.com/googleplay/android-developer/answer/10144311)에서 사진·글/댓글·닉네임·학교와 계정 연결, 공개 범위와 삭제·보존 설명을 대조하고 [삭제 요청 웹 경로](https://support.google.com/googleplay/android-developer/answer/13327111)와 연령 등급의 UGC 응답을 확인한다. 콘솔 선언 변경 없음.
 
 2026-12-15 후속. [APP92 통합 후보 284021de](task03-result-ux-20261111.md#app92-수능-lab-결과와-오답-복습)에 수능 LAB 결과 및 오답 원본 PDF 수정 반영. [사진 자동 정리](roadmap-monetization-and-in-app-learning.md#app92-20261215) 예약 적용 및 첫 빈 큐 실행 확인. 급식·알림 OFF. APP91 유지, 양 OS APP92 정식 빌드·제출 미진행.
+
+### APP92 홈과 순위 통합
+
+2026-12-15 [후보 0a8ce777](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255) 1.0.10(92) 목표. 55d04e00·284021de·121ba3a1·31cc93b1 포함. [수능 LAB 홈](task04-home-university-news-20261111.md#app92-수능-lab-카드) · [개인 순위·SQL·렌더](app82-post-rc-ux-20261112.md#app92-주간-공부-순위). 내신 dd5d3eb2 분리, APP91 산출물 보존. 제품 main 미병합. 로그인 직후 홈 갱신 회귀 5건 수정 후 관련 24 PASS, 최종 전체 2972 PASS / 기존 9 SKIP / 신규 0 / FAIL 0. Flutter analyze PASS(한글 경로 LSP JSON 오류 후 동일 인덱스 Dart·설정의 ASCII 임시 사본). Android/iOS 별도 Analytics 설정 --check PASS.
+
+운영 읽기 확인. 급식·알림 OFF, 사진 정리 15분 예약 1건 최근 cron 성공, 이전 HTTP 200 빈 큐와 구분. meal-media 2·neis 43·account-deletion-worker 41 ACTIVE. calendar_preferences와 양쪽 RPC 확인. 관심 대학 게이트 미설치, 비활성 유지. 개인 백분위와 admin_app_growth RPC 미설치, 관리자 WEB b815269 별도 원격 브랜치만 확인. 프리미엄 HOLD. DB·Secret 변경 없음.
+
+Android 미연결·iPhone 오프라인. 로그인 계정 간 분리, 홈 저장·학교 일정 2기기 동기화, NEIS, 수능 답안→오답→PDF 연속 전환·재시도→복습 복귀, 양OS GA4 실수신 NOT_TESTED. 급식은 공개 전 격리 계정으로 사진·신고/차단·탈퇴 정리 및 운영 대응을 확인한다. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 기준 동의·필터·신고·차단·운영자 문의 동선 유지. 실제 사진 대응·공개 연락처·등급 및 심사 표기 확인 대기.
+
+양OS IMPLEMENTED·로컬 TESTED. Play 개발자 가입 화면·App Store Connect 로그인으로 번호 충돌 NOT_TESTED. 서명 설정 연결 대기, 양OS BUILT 미완. 업로드·제출·승인·출시 없음. APP91 RELEASED 유지.

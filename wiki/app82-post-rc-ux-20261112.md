@@ -139,3 +139,16 @@ Owner 최종 판단 항목:
 4. 적용 후 실계정 읽기 전용/실기기 확인, 그 다음 main 통합·새 빌드 번호 릴리스 후보 승인.
 
 지금 기존APP82 배포 바이너리를 교체하거나 main을 변경하지 않는다. 인증·온보딩 저장·자료/PDF·LAB·Credit·학습 기록·기존 회원 데이터 변경0. [기존 릴리스 승인](decisions.md#2026-11-12--app82-릴리스-승인검수-면제기존-회원-영향-수용)과 [이번 후속 결정](decisions.md#2026-11-12--app82-post-rc-학습홈-ux-개선)을 구분한다.
+
+## APP92 주간 공부 순위
+
+2026-12-15 [0a8ce777](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255). 기존 홈 공부시간과 학습에서 공유 provider로 이번 주만 요청한다. 동기화·한국 날짜 변경·수동 갱신 시 무효화. 계정 전환 시 과거 값을 폐기하고 위젯 빌드 후 조회한다. 홈 숨김 시 카드 조회 없음. 주간 기록이 없거나 표본 미달이면 숫자를 만들지 않는다. 학교 등수는 기존 경로 유지. 개인 순위·원문 분석 이벤트 추가 없음.
+
+기존 APP82 SQL에서 개인 함수만 분리. KST 월요일부터 집계 시각까지 유효한 동기화 완료 구간을 잘라 합집합 처리, 미래 종료·제외 세션·비허용 계정·0시간 제외. 20명 이상일 때 긴 인원과 동률 인원의 합을 유효 인원으로 나눈 백분율을 올림한다. 기존 누적 호출을 기본으로 유지하고 APP92는 week를 명시한다. 오늘·월간 순위 선택은 제공하지 않는다. 개인별 서버 파생값만 사용하고 신규 원장·보관·삭제 정책 변경 없음.
+
+운영 미설치 APPROVAL_PENDING. 요약·계정 함수 해시와 세션 5열 확인. 당시 SELECT 기준 주간 유효 1명. 격리 PG17에서 함수 본문·권한·표본·중복·KST 경계·동률(100명 단독 1%, 공동 3%, 20명 공동 10%)·원복 통과. 승인 후 [개인 전용 설치](https://github.com/LC3808/legendstudy-app/blob/0a8ce777/supabase/candidates/app82_post_rc_ux_20261112/app92-percentile.sql)만 실행. 기존 통합 apply.sql 금지. 결과 member_execute true, anon_execute false, body_hash 544b7a4f4f7e19743d0ab17edc3f223d 확인 후 로그인 조회. [동일 본문에 한한 원복](https://github.com/LC3808/legendstudy-app/blob/0a8ce777/supabase/candidates/app82_post_rc_ux_20261112/app92-percentile-rollback.sql).
+
+실제 Flutter 위젯과 합성 계정 데이터. 홈은 카드 조합 검수이며 수치는 운영값이 아니다.
+
+- 360dp [홈 설정](assets/app82-post-rc-ux-20261112/app92-360-editor.png) · [성적 없음](assets/app82-post-rc-ux-20261112/app92-360-empty.png) · [채점 기록과 학교·개인 순위](assets/app82-post-rc-ux-20261112/app92-360-record.png) · [학습](assets/app82-post-rc-ux-20261112/app92-360-study.png)
+- 390dp [홈 설정](assets/app82-post-rc-ux-20261112/app92-390-editor.png) · [성적 없음](assets/app82-post-rc-ux-20261112/app92-390-empty.png) · [채점 기록과 학교·개인 순위](assets/app82-post-rc-ux-20261112/app92-390-record.png) · [학습](assets/app82-post-rc-ux-20261112/app92-390-study.png)
