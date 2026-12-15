@@ -528,3 +528,13 @@ Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌
 - 연결된 실기기 없음 · NOT_TESTED. APP91 삭제 없이 업데이트해 로그인·데이터, 수능 LAB 홈 카드 저장·복원, 주간 순위, NEIS와 기기 간 동기화, 답안→오답 상세→원본 PDF 연속 전환·재시도→복습 완료→위치 복귀를 확인한다. 양OS 별 GA4 수신을 확인할 때까지 APP91 Android 수집 문제는 미해결로 둔다.
 - [Play 데이터 보안](https://play.google.com/store/apps/datasafety?id=com.legendstudy.app)에 사진·기타 사용자 제작 콘텐츠·삭제 요청, Apple 앱 기능에 사진 또는 비디오·기타 사용자 콘텐츠가 표시된다. [처리방침](https://lab.legendstudy.com/privacy)과 [약관](https://lab.legendstudy.com/terms/)에서 급식 사진·댓글 공개 범위와 보관·신고 처리 안내는 확인되지 않았다. 급식 공개 전 실제 처리와 대조 필요.
 - 급식·알림 OFF 유지. 기존 activate.sql은 계정 한정이 아니므로 미실행. APP92 배포본에서는 진입 불가. 격리된 검수 환경에서 실사진 업로드·댓글·좋아요·신고 대응·차단·탈퇴·사진 정리 NOT_TESTED. 공개 별도 승인.
+
+#### APP92 실기기 자체 검수 및 심사 대기
+
+2026-12-15 PARTIAL. Owner가 실기기 핵심 검수 후 양대 Store 심사 제출을 승인했다. 위 내부 테스트 계획은 취소했다. Google 내부 테스트 및 TestFlight 테스트 없음. Play 92 검색 결과 없음, Apple 로그인 후 빌드 업로드 최신 1.0.9(91), 1.0.10(92) 중복 관측 안 됨. 양쪽 모두 BUILT, 이번 작업에서 업로드·심사 제출 없음. 승인·출시 미진행. 제출 시 위 0a8ce777 정식 파일과 SHA256을 그대로 사용하고 기존 출시 정책 유지.
+
+- Galaxy S8 SM-G950N과 iPhone 12 Pro Max의 com.legendstudy.app은 모두 1.0.8(90). 삭제·초기화 없이 보존했다. Play 서명과 업로드 서명이 다르다. APP91→92 및 정식 앱 데이터 승계 NOT_TESTED.
+- 양쪽 LS APP92 QA는 기존 별도 ID com.legendstudy.app.app90qa, 1.0.10(92). Android는 제품 소스의 격리 APK로 기존 QA90을 업데이트했다. 첫 사본 폰트 누락 해결 후 설치 성공. iPhone은 정식 Archive 복사본을 기존 QA 개발 프로파일로 서명해 설치했다. 두 앱 실행 확인. 정식 산출물·제품·운영 변경 없음.
+- Android 비회원 홈에서 수능 LAB 선택·순서 이동·저장·종료 후 두 번째 위치 복원·채점하기→모의고사 및 성적 분석→수능 LAB 진입 확인. 카드 숨김 복구. D-Day 없이 12월 펼침·1월 이동·7일 선택·복귀·접기 확인. 네트워크 없음, 시험 목록 재시도 UI와 로그인 연결 안내까지 확인. iOS는 XCTest로 온보딩·로그인 화면 확인 후 기기 잠금으로 중단.
+- GA4 실시간 앱 버전 1.0.10과 플랫폼 비교에서 iOS app_open·menu_view·screen_view·mock_scores_view·result_cutoff_view 수신 관측. 개별 기기 식별 및 전체 이벤트 검증 아님. Android 데이터 미확인, 오프라인 상태로 APP91 수집 오류 해결 판정 보류.
+- 다음 단계는 Galaxy 인터넷 연결, iPhone 잠금 해제, 두 QA 앱 동일 검수 계정 인증. 로그인 유지·계정 분리·기존 기록·순위 RPC·NEIS/두 기기 고정 동기화·성적/오답→PDF 전환 및 재시도→복습 복귀·플랫폼별 검색/PDF 등 실제 수신 검수 후 제출. 급식과 알림 OFF, 전용 경로 없는 운영 UGC 검수 NOT_TESTED. 관심 대학 OFF·프리미엄 HOLD 유지.
