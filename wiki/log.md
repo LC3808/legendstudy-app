@@ -1,3 +1,7 @@
+## 2026-12-15 급식 사진 정리 5단계 운영 적용
+
+[기존 패키지 및 결과](roadmap-monetization-and-in-app-learning.md#app92-20261215). 15분 예약 1건 등록, KST 10:15 첫 자동 호출 200·빈 큐. 격리 PG17 10 PASS. 기존 예약·Secret 보존, 급식·알림 OFF. 운영 실사진 삭제 미시험.
+
 ## 2026-12-15 APP92 수능 LAB 결과와 오답 복습
 
 [통합 후보 284021de · UI 및 원본 PDF](task03-mixed-scoring-20261111.md#app92-수능-lab-결과와-오답-복습). 회귀264·버튼 보완58·PDF7 PASS, 변경분 분석 clean. 실계정·실기기·서명빌드 대기. 운영 변경 없음.

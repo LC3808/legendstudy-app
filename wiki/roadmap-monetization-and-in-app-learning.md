@@ -910,4 +910,13 @@ Flutter 3.47.6 기본 OFF 전체 2939 PASS / 기존 9 SKIP / 신규 SKIP 0 / FAI
 
 12/15 후속 승인 결과. [NEIS v42 운영 배포·공개 조회 확인](home-personalization-and-events.md#app92-20261215). 급식 DB 설치 승인, 55d04e00 패키지 31개와 운영 precheck 재확인 PASS. Owner SQL Editor에서 apply.sql 및 notifications.sql 실행 완료. 재실행 금지. 운영에서 공개 7개 테이블 RLS·직접 접근 차단, private 5개 기반 테이블, 비공개 사진 버킷·제한 정책 확인. 알림 트리거 6개, 제약 2개, 목록·미확인 함수 연동, 로그인 전용 설정 RPC 및 이벤트 직접 조회 차단 확인. 급식·알림 OFF. deployment_guard.sql PASS. CLI의 --linked 누락을 [800f75fd](https://github.com/LC3808/legendstudy-app/commit/800f75fd)에서 수정해 패키지 31파일과 Worker 전후 각 11파일 일치, 실제 운영 대상 배포 없이 wrapper GUARD PASS. 설치 SQL 변경 없음. 아래 후속 배포 전까지 두 기능은 OFF로 유지했다.
 
-12/15 Owner 승인 후 800f75fd 배포 도구로 운영 프로젝트 stlhijzpjfgwwdgunlsd의 DB guard와 31개 패키지 해시 확인 후 meal-media v1 → account-deletion-worker v40 배포. 두 함수 ACTIVE, 기존 구성대로 verify_jwt=false. 미디어 index.ts·image.ts·deno.json 원본 일치, 탈퇴 v39 배포 전 및 v40 재다운로드 후 각 11개 해시 일치(storage.ts만 교체). 두 함수 GET 405 정상 거부. 실제 삭제나 업로드는 수행하지 않았다. enabled=false, notifications_enabled=false, 정리 대기 0. Edge MEAL_CLEANUP_TOKEN·Vault meal_media_cleanup_token·meal-media-cleanup cron 미설정. 다음은 별도 승인 후 신규 전용 키를 양쪽에 안전하게 설정하고 cleanup_schedule.sql → postcheck.sql. 실계정 업로드·탈퇴·사진 정리 NOT_TESTED. 검수 활성화 별도 승인.
+12/15 Owner 승인 후 800f75fd 배포 도구로 운영 프로젝트 stlhijzpjfgwwdgunlsd의 DB guard와 31개 패키지 해시 확인 후 meal-media v1 → account-deletion-worker v40 배포. 두 함수 ACTIVE, 기존 구성대로 verify_jwt=false. 미디어 index.ts·image.ts·deno.json 원본 일치, 탈퇴 v39 배포 전 및 v40 재다운로드 후 각 11개 해시 일치(storage.ts만 교체). 두 함수 GET 405 정상 거부. 실제 삭제나 업로드는 수행하지 않았다. enabled=false, notifications_enabled=false, 정리 대기 0. 당시 전용 키와 예약 작업 미설정. 이후 적용 결과는 아래에 기록했다. 실계정 업로드·탈퇴·사진 정리 NOT_TESTED. 검수 활성화 별도 승인.
+
+#### 2026-12-15 급식 사진 자동 정리 운영 적용
+
+Owner 5단계 승인. [기존 패키지](https://github.com/LC3808/legendstudy-app/tree/284021de/supabase/candidates/meal_community_20261212) 31파일 검사 통과. 기존 동명 키·동일 호출 작업 0건 확인 후 Vault meal_media_cleanup_token 신규 생성, Edge MEAL_CLEANUP_TOKEN 일치 확인. 기존 Edge Secret 38개 비교 일치. cleanup_schedule.sql 중복 방지 검사 후 meal-media-cleanup 1건만 등록(job 4, */15 * * * *). 기존 cron 3건 정의 비교 일치. postcheck.sql 실행, 공개 7표 RLS·직접 접근 제한, 비공개 버킷·게이트·알림 권한 확인. 급식 및 알림 OFF 유지. 신규 등록 SQL 재실행 금지.
+
+- 수동 검증 KST 10:00. 동일 pg_net 호출 200 및 ok=true, 인증 누락 401. 자동 실행 건수에서 제외.
+- 첫 자동 실행 KST 10:15. cron run 232703 succeeded, pg_net 92806 HTTP 200·ok=true·timeout 및 오류 없음. meal-media v2 Edge 호출 HTTP 200, 4014ms. 전후 사진 메타데이터·급식 버킷 객체·정리 대기열 모두 0건. 빈 대기열 성공, 운영 실사진 삭제·실패 주입 NOT_TESTED.
+- 격리 PG17 합성 데이터 10 PASS. 일반·복원 가능한 숨김 게시물 연결 유지, 업로드 중 및 정확히 24시간인 미연결 사진 보존. 미연결 24시간 초과 또는 삭제 확정분만 두 경로 대기. 급식 버킷만 최대 100경로 처리, 성공 확인 전 큐 유지 및 다음 호출 재시도, 부분 확인·잔여 완료·타 버킷 보존 확인.
+- Secret 설정 후 조회한 버전은 meal-media v2, NEIS v43, 탈퇴 Worker v41 모두 ACTIVE. 미디어 index.ts·image.ts 및 NEIS 2파일 소스 일치, 탈퇴 Worker 11파일 after 해시 일치. 기존 기능 재배포·APP91·D-Day DB 변경 없음. 중지 필요 시 해당 작업만 cron.unschedule('meal-media-cleanup') 대상으로 하며 다른 예약과 사용자 자료는 유지한다. 실계정·실기기 QA 및 공개는 별도 승인.
