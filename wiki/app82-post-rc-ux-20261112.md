@@ -152,3 +152,7 @@ Owner 최종 판단 항목:
 
 - 360dp [홈 설정](assets/app82-post-rc-ux-20261112/app92-360-editor.png) · [성적 없음](assets/app82-post-rc-ux-20261112/app92-360-empty.png) · [채점 기록과 학교·개인 순위](assets/app82-post-rc-ux-20261112/app92-360-record.png) · [학습](assets/app82-post-rc-ux-20261112/app92-360-study.png)
 - 390dp [홈 설정](assets/app82-post-rc-ux-20261112/app92-390-editor.png) · [성적 없음](assets/app82-post-rc-ux-20261112/app92-390-empty.png) · [채점 기록과 학교·개인 순위](assets/app82-post-rc-ux-20261112/app92-390-record.png) · [학습](assets/app82-post-rc-ux-20261112/app92-390-study.png)
+
+## APP92 개인 순위 운영 적용
+
+2026-12-15 APPLIED. 사전 부재 확인 후 위 전용 SQL의 함수·권한만 Supabase migration app92_study_percentile_20261215로 설치했다. my_study_percentile(text) 본문 544b7a4f4f7e19743d0ab17edc3f223d, authenticated 허용·anon 거부. 운영 읽기 전용 회원 역할에서 week 최소 20·숫자 미반환, 잘못된 기간 거부 확인. 현재 표본 미달. 학교 순위·공부 요약·계정 함수 해시와 세션 141건 유지. 로그인 기기 및 실표본 20명 이상 표시는 NOT_TESTED. 재설치 금지.

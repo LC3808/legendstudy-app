@@ -501,3 +501,20 @@ Android와 iOS 모두 IMPLEMENTED / 로컬 TESTED. 목표 1.0.10(92), 저장소 
 Android 미연결·iPhone 오프라인. 로그인 계정 간 분리, 홈 저장·학교 일정 2기기 동기화, NEIS, 수능 답안→오답→PDF 연속 전환·재시도→복습 복귀, 양OS GA4 실수신 NOT_TESTED. 급식은 공개 전 격리 계정으로 사진·신고/차단·탈퇴 정리 및 운영 대응을 확인한다. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 기준 동의·필터·신고·차단·운영자 문의 동선 유지. 실제 사진 대응·공개 연락처·등급 및 심사 표기 확인 대기.
 
 양OS IMPLEMENTED·로컬 TESTED. Play 개발자 가입 화면·App Store Connect 로그인으로 번호 충돌 NOT_TESTED. 서명 설정 연결 대기, 양OS BUILT 미완. 업로드·제출·승인·출시 없음. APP91 RELEASED 유지.
+
+### APP92 정식 서명 빌드 및 운영 연결
+
+2026-12-15 Owner 승인. [0a8ce777d0638c142268db2407a858c7ba710255](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255) codex/meal-release-integration-20261212. 빌드 전후 추적 파일 차이 없음. Flutter 3.47.6 기존 전체 2972 PASS / 기존 9 SKIP / FAIL 0 재사용. pubspec 기본 1.0.6+88은 검사기 소스 기준이며 양OS 출시 도구 인자로 1.0.10(92)를 지정했다. manifest와 IPA plist 모두 com.legendstudy.app, 1.0.10(92) 확인. Android와 iOS 각각 IMPLEMENTED / TESTED(로컬) / BUILT / UNRELEASED. UPLOADED·SUBMITTED·APPROVED·RELEASED 모두 미진행. 기존 APP91 AAB·IPA 해시 일치 및 Archive 보존. 내신 별도, 프리미엄 HOLD.
+
+보관 위치 `/Users/woojinchang/Downloads/LegendStudy_APP92_1.0.10_92_0a8ce777`에 기존 형식으로 Archive와 artifacts.json 포함.
+
+| 배포 파일 | bytes | SHA256 |
+|---|---:|---|
+| app92.aab | 103535166 | `18b0b002d06f26daf42820e0261cd6d404650508633833ff1f1a7cb27285cc46` |
+| legendstudy_app.ipa | 34818118 | `a1f100bceaa4461960aff0450765c7bc4fd990a52716715b34b8631c303770ae` |
+
+Android 최초 --no-pub 빌드에서 integration_test 생성 등록 오류. 표준 의존성 준비 포함 재빌드 성공. jarsigner verified, APP91 업로드 인증서 일치. 자체서명 체인·타임스탬프 없음·POSIX 메타데이터 경고 유지. IPA Apple Distribution, codesign deep strict 및 배포 프로비저닝·Google URL scheme 확인. 압축 해제 기준 각 파일의 해당 OS Firebase 앱 ID 존재, 상대 OS ID 없음. 임시 Android 링크·iOS 공개 콜백·WEB 배포 사본 제거. 기존 키와 Secret 변경 없음.
+
+[주간 백분위](app82-post-rc-ux-20261112.md#app92-개인-순위-운영-적용) 및 [관리자 KPI](app-usage-analytics-implementation-20261115.md#app92-회원-집계-운영-배포) APPLIED. 급식·알림 OFF, 관심 대학 게이트 미설치, 달력 동기화 RPC 2개 유지. meal-media v2·NEIS v43·계정 삭제 v41 ACTIVE, 사진 정리 15분 예약 한 건 최근 cron 성공. 실제 삭제 대상 처리 재검증 없음.
+
+Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌드 92 중복 NOT_TESTED. Android와 iPhone 온라인 연결 0. 위 홈·순위 통합 절의 미검증 경로에 APP91 업데이트 데이터 보존과 두 OS 실기기 GA4를 포함한다. 실제 번호 확인과 기기 검수 후 Store 제출 별도 승인. 급식은 별도 공개 승인 전까지 OFF. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 동의·텍스트 필터·신고·차단·문의·탈퇴 정리 경로 보존. 사진 파일 검증만으로 부적절한 이미지 대응을 입증할 수 없다. 공개 전 실사진 신고 대응·운영 연락·삭제 및 [App Privacy](https://developer.apple.com/app-store/app-privacy-details/)·[Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) 선언과 약관 반영 확인 필요.

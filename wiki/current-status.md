@@ -6,9 +6,9 @@
 
 **내신 LAB PARTIAL:** APP92 출시 후 선택 UI 1.2. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
-**APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) 2972PASS/9SKIP. [수능 결과·PDF](task03-result-ux-20261111.md) 답안→오답·PDF2035. 홈 수능LAB·순위RPC대기. 달력DB APPLIED. NEIS43·미디어2·탈퇴41 운영. 급식·알림 OFF. 15분 자동정리 200(0건). 실기기·Store 대기.
+**APP92 PARTIAL** [급식·달력 통합](roadmap-monetization-and-in-app-learning.md#app92-20261215) 2972PASS/9SKIP. [수능 결과·PDF](task03-result-ux-20261111.md) 답안→오답·PDF2035. 홈 수능LAB·순위RPC적용. 달력DB APPLIED. NEIS43·미디어2·탈퇴41 운영. 급식·알림 OFF. 15분 자동정리 200(0건). 실기기·Store 대기.
 
-[앱 KPI](app-usage-analytics-implementation-20261115.md) PARTIAL Android 수신·배포 대기.
+[앱 KPI](app-usage-analytics-implementation-20261115.md) 회원RPC·WEB 운영. GA4 기기검수 대기.
 
 ## 2026-12-12 오답노트
 
@@ -32,7 +32,7 @@
 
 ## APP 실제 출시와 다음 후보
 
-**Android/iOS APP91 1.0.9(91) RELEASED** — 2026-12-12 Owner 출시완료확인. 소스9d668c2d·AAB/IPA 해시일치·Archive보존. [출시·잔여운영검증](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). 다음Store후보미지정. APP90/89보존. [APP88기록](pdf-white-screen-hotfix-20261117.md)은검사기의역사적소스기준이며현재Store는current_store_release를따른다.
+**Android/iOS APP91 1.0.9(91) RELEASED** — 2026-12-12 Owner 출시완료확인. 소스9d668c2d·AAB/IPA 해시일치·Archive보존. [출시·잔여운영검증](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). APP92 1.0.10(92) 양OS BUILT·미제출. APP90/89보존. [APP88 검사 기준](pdf-white-screen-hotfix-20261117.md).
 
 ## 운영 상태와 DB
 
@@ -67,77 +67,31 @@
 
 ## 과거 상태
 
-과거 Store BLOCKED/AI OFF/10월 우선순위는 [정상화 전 상태 원문](history/status-checkpoints.md#pre-normalization-release-branch-status--2026-11-25)에 보존했다. 현재 판정으로 사용하지 않는다. 제품 정책은 [decisions](decisions.md), 실제 과거 작업은 [log](log.md)를 따른다.
+[이전 상태](history/status-checkpoints.md#pre-normalization-release-branch-status--2026-11-25) · [정책](decisions.md) · [이력](log.md)
 
 ## 검사 입력 (동일 문서의 구조화된 요약)
 
-자동 검사는 문서/Git 정합성만 확인한다. 외부 운영 사실은 실행·업로드 전에 재확인한다.
+자동 검사 범위는 Wiki·Git 정합성이다.
 
 <!-- handoff-status -->
 ```json
 {
   "wiki_branch": "main",
-  "last_verified": "2026-12-12",
+  "last_verified": "2026-12-15",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": null,
-  "unreleased": [
-    "내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"
-  ],
-  "web": {
-    "source": "dd71b63fe7c57264c3375e250fdab467dea4186f",
-    "deployment": "224662a3-98c7-4e7f-9e42-28706965c6e0",
-    "state": "DEPLOYED",
-    "evidence": "signup-credit-policy-two-20261125.md"
-  },
-  "worker": {
-    "essay_version": "29f4f6cc-433f-4e8e-8da4-9ca5710f2e71",
-    "finance_version": "d14a757e-5b46-448c-8b66-325d181c2a9f",
-    "evidence": "project-cross-review-20261125.md"
-  },
-  "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존",
+  "candidate": {"source":"0a8ce777d0638c142268db2407a858c7ba710255","branch":"codex/meal-release-integration-20261212","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.10","artifact_build":92,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "unreleased": ["APP92 1.0.10(92) 양OS BUILT","내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"],
+  "web": {"source":"b815269a12032e89b52055911b9e7f279a73e64b","deployment":"2a1b2f4e-d096-4a7c-96a7-5bf16783fbb9","state":"DEPLOYED","evidence":"app-usage-analytics-implementation-20261115.md"},
+  "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
+  "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
-  "development": {
-    "app": "codex/internal-lab-phase1-20261212",
-    "backend": "codex/material-service-app-20261022",
-    "web": "codex/lab-admin-operations-20261114"
-  },
-  "work": [
-    "내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존",
-    "APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED",
-    "배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED",
-    "품질 Q15/Owner 집계·E18 별도 보완"
-  ],
-  "blocked": [
-    "현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후",
-    "과거 Android 삭제 전 로컬 원본 복원 불입증"
-  ],
-  "approval": [
-    "공식 내부테스트 업로드/운영앱 업데이트 설치",
-    "q1 실제 복구",
-    "부분 재생성/상한 활성화",
-    "Q15 DB/Owner 역할 계약",
-    "프리미엄 콘텐츠 공개/구독 활성화 별도"
-  ],
-  "next": [
-    "내신목표/그래프검수·Hosted계정검증·공식rule/AI연결;전면설계반복없음",
-    "배포후 dedicated계정 Auth/탈퇴HTTP/학습·배지queue·오답실사용·성능검증",
-    "콘텐츠검증유형만확대/권리·운영공개별도"
-  ],
+  "development": {"app":"codex/internal-lab-phase1-20261212","backend":"codex/material-service-app-20261022","web":"codex/lab-admin-operations-20261114"},
+  "work": ["내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계·E18 별도 보완"],
+  "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
+  "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
+  "next": ["내신목표/그래프검수·Hosted계정검증·공식rule/AI연결;전면설계반복없음","배포후 dedicated계정 Auth/탈퇴HTTP/학습·배지queue·오답실사용·성능검증","콘텐츠검증유형만확대/권리·운영공개별도"],
   "release_record_scope": "APP88 historical source baseline for existing checker; latest public release is current_store_release",
-  "current_store_release": {
-    "version": "1.0.9",
-    "build": 91,
-    "source": "9d668c2d96519557ddcdd44b52c1f12d69a75b27",
-    "platforms": {
-      "android": "RELEASED",
-      "ios": "RELEASED"
-    },
-    "owner_confirmed": "2026-12-12",
-    "released_on": "2026-12-12",
-    "date_basis": "Owner confirmation; exact platform public timestamps not independently verified",
-    "evidence": "app-release-89-preparation-20261125.md"
-  },
-  "candidate_absence_reason": "APP91 RELEASED; 다음 Store 후보 미지정. 내신 격리후보는 출시 후보 아님."
+  "current_store_release": {"version":"1.0.9","build":91,"source":"9d668c2d96519557ddcdd44b52c1f12d69a75b27","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-12","released_on":"2026-12-12","date_basis":"Owner confirmation; exact platform public timestamps not independently verified","evidence":"app-release-89-preparation-20261125.md"}
 }
 ```

@@ -1,3 +1,7 @@
+## 2026-12-15 APP92 양OS BUILT · 운영 연결
+
+[1.0.10(92) 서명·보관·운영 범위](app-release-89-preparation-20261125.md#app92-정식-서명-빌드-및-운영-연결). 개인 순위와 회원 KPI 설치, 관리자 WEB 운영 조회 완료. Store 제출·급식 공개 없음.
+
 ## 2026-12-15 학교·관심 대학 선택 후속 등록
 
 [Phase 1.2](personalization-motion-ux.md)를 APP92 출시 후 내신 LAB 통합 범위로 기록했다. 제품 변경 없음.

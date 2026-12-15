@@ -99,3 +99,7 @@ APP91 양OS 배포본 분석 설정 포함, AAB에도 iOS Firebase app ID가 들
 APP92 121ba3a1 (codex/meal-release-integration-20261212) 급식 펼치기·게시판 진입·등록·댓글·좋아요 반영, 달력 펼침·학교 고정·더보기, 시험 선택·성적 화면·결과 등급컷, 오답 목록 성공·상세·원본 PDF 준비. 기존 essay_lab_view는 LAB 첫 방문이며 실제 논술 메뉴 진입은 7/30/90일 8/4·70/27·143/48. 후보부터 /lab/essay 진입 기준. exam_select는 논술용. 첨삭·재작성 기존 이벤트 재사용, 재작성 수신 미확인. 채점·복습 확정은 서버 원장. 별도 내신 LAB dd5d3eb2 (codex/internal-lab-phase1-20261212) 진입·일괄저장·OCR 행 인식·입결 화면·시뮬레이션·기출 열기·AI 결과. 신규 전송은 정해진 이벤트명과 버전·플랫폼만 사용. 원문·현지 중복 키 전송 없음. 두 후보 통합 시 이벤트 허용 목록과 경로 모두 보존.
 
 WEB legendstudy-lab codex/usage-kpi-20261215 b815269 기존 페이지에 90일·직전 동기간·빈도 막대·커뮤니티·미수신·회원 성장·학교 공부 기록자 추가. 신규 이벤트 추가로 등록 행동 합계 범위 변경. Flutter 89 + 내신 41 및 8 PASS, 변경 Dart analyze 양쪽 이상 없음, 출시 설정 5 PASS, APP/WEB 계약 양쪽 PASS, WEB 56 PASS·tsc·eslint PASS. [회원 산식](admin-integrated-analytics-task10.md#2026-12-15-회원-원장-실측). 후보 모두 DEPLOYMENT_PENDING, 운영 활성화 없음.
+
+## APP92 회원 집계 운영 배포
+
+2026-12-15 admin_app_growth(integer) 사전 부재 후 admin_app_growth_20261215 적용. 본문 809d20a5a68ff8633c0c3509dfa09b3b. anon 실행 거부, 일반 회원 권한 거부, 실제 운영 관리자 7·30·90일 조회 PASS. [WEB b815269](https://github.com/LC3808/legendstudy-lab/commit/b815269a12032e89b52055911b9e7f279a73e64b) Pages 2a1b2f4e-d096-4a7c-96a7-5bf16783fbb9 성공. 이전 224662a3 기준 /admin/data/app-usage/ 및 필요한 해시 자산만 교체. 배포 매니페스트·함수 라우팅·운영 설정 대조 PASS. 비인증 HTTP 도구는 403, Chrome 로그인 관리자 화면에서 집계를 확인했다. [지표](admin-integrated-analytics-task10.md#app92-운영-관리자-확인). APP92 실제 기기 GA4는 별도 미검증.

@@ -1,6 +1,6 @@
 # LegendStudy Wiki Index
 
-공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 APP91 1.0.9(91) RELEASED는 [Owner 확인 기록](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료)을 읽습니다. 신규 개발 최우선은 [내신 LAB 실제 구현·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12)입니다. [Build88](pdf-white-screen-hotfix-20261117.md)은 역사적 소스 기준입니다. 아래 기능 문서는 날짜별 설계·구현·시험 근거이며, 과거 HOLD/OFF를 현재 상태로 사용하지 않습니다.
+공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. [APP92 서명 완료·미제출](app-release-89-preparation-20261125.md#app92-정식-서명-빌드-및-운영-연결). 최신 출시 APP91 1.0.9(91) RELEASED는 [Owner 확인 기록](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료)을 읽습니다. 신규 개발 최우선은 [내신 LAB 실제 구현·검수판](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12)입니다. [Build88](pdf-white-screen-hotfix-20261117.md)은 역사적 소스 기준입니다. 아래 기능 문서는 날짜별 설계·구현·시험 근거이며, 과거 HOLD/OFF를 현재 상태로 사용하지 않습니다.
 
 This directory is the canonical long-term development knowledge base for LegendStudy.
 

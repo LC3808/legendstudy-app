@@ -179,3 +179,7 @@ TASK01~09는 현재 코드/기존 보고서를 재사용했다. TEST Gateway·SQ
 기간 가입자 중 해당 일자가 끝난 회원만 exact-day 분모, — 미성숙. 최초 완료는 168시간 관측자 중 복습 제외 1회 이상. 세션과 채점 합산 금지. 학교는 기존 admin_study_by_school 현재 소속 공부 기록자 5명 이상만 표시, 당시 학교 기준 통합 활성 미확인. 보유 오답만으로 조회율 추정 금지. [GA4 실측과 변경분](app-usage-analytics-implementation-20261115.md#2026-12-15-앱-수신과-계측-확대).
 
 APP 121ba3a1 supabase/candidates/admin_app_growth_20261215.sql. 운영 SELECT 본문만 실행, 격리 PostgreSQL 17 합성 데이터로 관리자 외 거부·기간 제한·중복·성숙 분모 PASS. 새 저장소 없음. 승인 후 SQL 적용, 관리자/일반 회원 권한 검증, WEB 배포 및 실제 조회 필요. 복구는 해당 함수만 제거. 운영 RPC 미설치, APP91·급식 OFF·기존 삭제/보존 정책 유지.
+
+## APP92 운영 관리자 확인
+
+2026-12-15 KST [운영 화면](https://lab.legendstudy.com/admin/data/app-usage/) 실측. 보유 회원 1,145명, 학습·채점·복습·첨삭 원장 기준 1·7·30일 활동 0·8·23명. 신규 7·30·90일 34·434·1,144명. 90일 가입 코호트 D1 13/1139, D7 0/1104, D30 0/671, 168시간 내 첫 학습 41/1105. 당일 진행 중이며 GA4 앱 인스턴스와 구분. [배포 근거](app-usage-analytics-implementation-20261115.md#app92-회원-집계-운영-배포).
