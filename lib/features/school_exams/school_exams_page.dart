@@ -1,3 +1,6 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_selector/file_selector.dart';
@@ -460,6 +463,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
       final capturedRepo = repo!;
       final files = await capturedRepo.read(row);
       if (repo != capturedRepo || !mounted) return;
+      UsageActions.recordLab(context, AnalyticsEvents.schoolExamOpen);
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => SchoolExamReadPage(

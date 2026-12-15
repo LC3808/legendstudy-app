@@ -1,3 +1,4 @@
+import 'package:legendstudy_app/features/analytics/usage_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
 import 'package:legendstudy_app/features/analytics/analytics_providers.dart';
@@ -24,6 +25,30 @@ class Recording implements AnalyticsService {
 }
 
 void main() {
+  testWidgets('replayed result is counted once without local identity', (
+    tester,
+  ) async {
+    final sink = Recording();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [analyticsServiceProvider.overrideWithValue(sink)],
+        child: Builder(
+          builder: (context) {
+            for (var i = 0; i < 2; i++) {
+              UsageActions.recordLab(
+                context,
+                AnalyticsEvents.schoolAiResult,
+                localKey: 'private-job',
+              );
+            }
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    expect(sink.events.single.name, 'school_ai_result');
+    expect(sink.events.single.params, {'schema_version': 2});
+  });
   testWidgets(
     'detail success logs Registry once, refresh does not log, failure does not log',
     (tester) async {

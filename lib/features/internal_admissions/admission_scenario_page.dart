@@ -1,3 +1,6 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -394,7 +397,8 @@ class _ScenarioState extends ConsumerState<AdmissionScenarioPage> {
         scenario: input['scenario'] as Map<String, dynamic>?,
         csat: input['csat'] as Map<String, dynamic>?,
       );
-      if (active && token == generation) {
+      if (mounted && active && token == generation) {
+        UsageActions.recordLab(context, AnalyticsEvents.scenarioResult);
         setState(() => result = next);
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (active && token == generation && scroll.hasClients) {

@@ -1,3 +1,5 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
 import 'lab_presentation.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -293,6 +295,13 @@ class _TranscriptCaptureState extends ConsumerState<TranscriptCapturePage> {
         sourceIds.removeWhere((p, _) => !pages.contains(p));
         final ids = pages.map((p) => sourceIds[p]!).toList()..sort();
         sourceHash = sha256.convert(ids.join('|').codeUnits).toString();
+        if (parsed.rows.isNotEmpty) {
+          UsageActions.recordLab(
+            context,
+            AnalyticsEvents.transcriptOcrResult,
+            localKey: sourceHash,
+          );
+        }
         table = parsed;
         rows = List.of(parsed.rows);
         if (rows.isEmpty) error = '표의 과목 행을 찾지 못했어요. 머리글과 전체 표가 선명하게 보이도록 촬영해 주세요. 직접 입력도 사용할 수 있어요.';

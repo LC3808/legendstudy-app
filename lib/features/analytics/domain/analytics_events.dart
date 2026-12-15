@@ -27,6 +27,13 @@ abstract final class AnalyticsEvents {
   static const studyTimerStart = 'study_timer_start';
   static const studyTimerComplete = 'study_timer_complete';
   static const materialOpen = 'material_open';
+  static const internalLabView = 'internal_lab_view';
+  static const gradeBatchSave = 'grade_batch_save';
+  static const transcriptOcrResult = 'transcript_ocr_result';
+  static const admissionHistoryView = 'admission_history_view';
+  static const scenarioResult = 'scenario_result';
+  static const schoolExamOpen = 'school_exam_open';
+  static const schoolAiResult = 'school_ai_result';
   static const gradeCutoffView = 'grade_cutoff_view';
   static const pdfDownloadClick = 'pdf_download_click';
   static const pdfDownloadSuccess = 'pdf_download_success';

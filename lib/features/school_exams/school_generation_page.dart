@@ -1,3 +1,6 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:share_plus/share_plus.dart';
@@ -138,6 +141,13 @@ class _SchoolGenerationPageState extends State<SchoolGenerationPage> {
           ? await repo.result(current.id)
           : null;
       if (!active || stamp != epoch) return;
+      if (mounted && completed != null) {
+        UsageActions.recordLab(
+          context,
+          AnalyticsEvents.schoolAiResult,
+          localKey: current.id,
+        );
+      }
       setState(() {
         job = current;
         result = completed;

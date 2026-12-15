@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:flutter/widgets.dart';
+
+import 'analytics_guard.dart';
 import 'analytics_providers.dart';
 import 'domain/analytics_service.dart';
 import 'domain/analytics_events.dart';
@@ -19,6 +22,13 @@ class UsageActions {
     AnalyticsEvents.bookmarkRemove,
     AnalyticsEvents.studyTimerStart,
     AnalyticsEvents.studyTimerComplete,
+    AnalyticsEvents.internalLabView,
+    AnalyticsEvents.gradeBatchSave,
+    AnalyticsEvents.transcriptOcrResult,
+    AnalyticsEvents.admissionHistoryView,
+    AnalyticsEvents.scenarioResult,
+    AnalyticsEvents.schoolExamOpen,
+    AnalyticsEvents.schoolAiResult,
   };
   void feature(String event, {int? durationMs}) {
     if (!features.contains(event)) return;
@@ -27,6 +37,29 @@ class UsageActions {
       if (durationMs != null && durationMs >= 0)
         AnalyticsParamKeys.durationMs: durationMs,
     });
+  }
+
+  static void recordLab(
+    BuildContext context,
+    String event, {
+    String? localKey,
+  }) {
+    if (!features.contains(event)) return;
+    try {
+      final a = ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(usageActionsProvider);
+      if (localKey == null) {
+        a.feature(event);
+      } else {
+        a.analytics.logEventOnce(localKey, event, {
+          AnalyticsParamKeys.schemaVersion: 2,
+        });
+      }
+    } catch (_) {
+      /* Independent of feature success. */
+    }
   }
 
   void menuClick(int index) {

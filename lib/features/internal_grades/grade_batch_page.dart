@@ -1,3 +1,6 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -435,6 +438,13 @@ class _GradeBatchState extends ConsumerState<GradeBatchPage> {
         requestId: pendingBatch!.request,
         items: pendingBatch!.items,
       );
+      if (mounted && active) {
+        UsageActions.recordLab(
+          context,
+          AnalyticsEvents.gradeBatchSave,
+          localKey: pendingBatch!.request,
+        );
+      }
       pendingBatch = null;
       if (!active) return;
       try {

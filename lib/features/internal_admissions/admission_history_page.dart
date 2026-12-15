@@ -1,3 +1,6 @@
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -54,6 +57,16 @@ class AdmissionHistoryPage extends StatefulWidget {
 }
 
 class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        UsageActions.recordLab(context, AnalyticsEvents.admissionHistoryView);
+      }
+    });
+  }
+
   late final Map<String, dynamic> history = expandAdmissionHistory(
     widget.history,
   );
