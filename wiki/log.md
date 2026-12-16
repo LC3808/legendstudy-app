@@ -1,3 +1,7 @@
+## 2026-12-16 APP93 운영 연결 PARTIAL
+
+[수능 직접 입력 운영 CRUD와 양 OS 화면](suneung-lab-manual-score-input-ui-2026-12-16.md#app93-운영-연결-2026-12-16) · [선택 UI](personalization-motion-ux.md) eccf2830 · [내신 전용 키·자체 제작 예시 8문항, 실제 기출 미검증](internal-lab-phase0-20261212.md#app93-운영-연결-2026-12-16) b67f57d9. 내신 운영 OFF, 신규 결제 HOLD.
+
 ## 2026-12-16 APP93 수능 LAB PARTIAL
 
 [제품 01d0c0dd와 Flutter 검증](suneung-lab-manual-score-input-ui-2026-12-16.md). 내신·[순위](app82-post-rc-ux-20261112.md#app93-공부-순위)·[달력](home-personalization-and-events.md#app93-calendar-toggle) 통합. 운영 DB 대기, 기기 미검증.

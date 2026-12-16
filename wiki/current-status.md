@@ -4,9 +4,9 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
-**내신 LAB PARTIAL:** APP92 출시 후 선택 UI 1.2. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
+**내신 LAB PARTIAL:** 선택 UI 후보. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI자체예시8문항·기출미검증. 실제Auth/Storage·총점·운영미완,HOLD.
 
-APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 01d0c0dd PARTIAL·Flutter 통과·운영 DB 대기·기기 미검증.
+APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) eccf2830 PARTIAL·수능 직접 입력 운영 CRUD 통과·내신 OFF.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
