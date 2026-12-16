@@ -1,4 +1,4 @@
-"""Trusted, single upload runner. No discovery, model access or public switch."""
+"""Trusted single-item worker. CLI scans only. Generation needs a scoped permit."""
 from uuid import UUID
 import os
 import sys
@@ -12,16 +12,46 @@ def storage_client():
                          os.environ['SUPABASE_SERVICE_ROLE_KEY']).storage
 
 
-def process(upload):
+from contextlib import contextmanager
+
+
+@contextmanager
+def connection():
     import psycopg
-    from worker import prepare
     with psycopg.connect(os.environ['DATABASE_URL'],sslmode='require',connect_timeout=10,
                          prepare_threshold=None) as conn:
         host=conn.info.host
         if not (host==f'db.{PROJECT}.supabase.co' or
                 (host.endswith('.pooler.supabase.com') and conn.info.user=='postgres.'+PROJECT)):
             raise ValueError('WRONG_PROJECT')
+        yield conn
+
+
+def process(upload):
+    from worker import prepare
+    with connection() as conn:
         return prepare(conn,storage_client(),upload)
+
+
+def generate(job, *, permit, audit):
+    """One approved live job only. Never change hold, rights or entitlement here."""
+    import time
+    from worker import deliver
+    if not permit.approved or time.time()>=permit.expires_at:
+        raise ValueError('NOT_AUTHORIZED')
+    with connection() as conn:
+        return deliver(conn,storage_client(),UUID(str(job)),permit=permit,audit=audit)
+
+
+def readiness():
+    """Report only dependency presence. No DB login, provider request or key output."""
+    from tool.essay_lab.school_pdf_v2 import ready
+    from tool.essay_lab.school_quality_run import internal_lab_key
+    from worker import deliver
+    return dict(pdf=ready(),worker=callable(deliver),
+                dedicated_key=bool(os.environ.get('INTERNAL_LAB_OPENAI_API_KEY') and internal_lab_key()),
+                database=bool(os.environ.get('DATABASE_URL')),
+                storage=bool(os.environ.get('SUPABASE_SERVICE_ROLE_KEY')))
 
 
 def publish_reviewed(conn,upload,version,hashes,*,rights,privacy,allow_ai=False):
@@ -51,6 +81,9 @@ def publish_reviewed(conn,upload,version,hashes,*,rights,privacy,allow_ai=False)
 
 
 if __name__=='__main__':
+    if sys.argv[1:]==['--check']:
+        print(readiness())
+        sys.exit(0)
     try:
         process(UUID(sys.argv[1]))
     except Exception as exc:

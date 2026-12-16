@@ -19,6 +19,16 @@ create table storage.buckets(id text primary key,name text,public boolean,file_s
 create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text,unique(bucket_id,name));alter table storage.objects enable row level security;
 grant usage on schema auth,storage to anon,authenticated;grant select,insert on storage.objects to anon,authenticated;
 insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002');''')
+  from member_release import build as member_sql
+  sql("begin;"+member_sql()+"""
+set local role authenticated;
+set local request.uid='00000000-0000-0000-0000-000000000001';
+select school_exam_search();
+do $$ begin
+ if has_function_privilege('anon','public.school_exam_search(jsonb,boolean)','EXECUTE')
+ or exists(select 1 from pg_proc where proname='school_exam_pilot') then raise exception 'MEMBER_ACL'; end if;
+end $$;
+rollback;""")
   from private_pilot import build
   pilot=build('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002')
   sql(pilot.rstrip()[:-7]+"""

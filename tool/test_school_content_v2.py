@@ -16,7 +16,9 @@ class MultiContentTests(unittest.TestCase):
     def test_inline_presentation_and_unsafe_commands(self):
         self.assertEqual(inline_math(r'\(\frac{1}{2}\)'),r'\frac{1}{2}')
         self.assertEqual(inline_math('$x^2$'),'x^2')
-        for expr in (r'\input{secret}',r'\begin{array}',r'$x$y$',r'\href{x}'):
+        self.assertEqual(inline_math(r'\tfrac{1}{2}\le x\ge\dfrac{2}{3}'),
+                         r'\frac{1}{2}\leq x\geq\frac{2}{3}')
+        for expr in (r'\lebad',r'\tfracevil',r'\input{secret}',r'\begin{array}',r'$x$y$',r'\href{x}'):
             with self.assertRaises(Invalid): inline_math(expr)
 
     def setUp(self):self.sources=fixture_sources();self.paper=authored_paper(self.sources)

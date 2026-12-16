@@ -65,6 +65,9 @@ def inline_math(value):
             break
     require(bool(value) and len(value)<=500 and '$' not in value
             and not any(ord(c)<32 for c in value),'UNSAFE_MATH')
+    # MathText requires the full inequality names and has no text-style fraction.
+    aliases={'le':'leq','ge':'geq','tfrac':'frac','dfrac':'frac'}
+    value=re.sub(r'\\([A-Za-z]+)',lambda m:'\\'+aliases.get(m[1],m[1]),value)
     allowed=set('frac sqrt times div cdot pm mp le leq ge geq ne neq approx equiv infty pi theta alpha beta gamma Delta sum prod int lim sin cos tan log ln left right overline vec angle triangle parallel perp circ in notin subset cup cap to rightarrow ldots cdots'.split())
     require(all(token in allowed for token in re.findall(r'\\([A-Za-z]+)',value)),'UNSAFE_MATH')
     return value
