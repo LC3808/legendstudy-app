@@ -47,3 +47,52 @@ Widget universityLabel(
     ],
   );
 }
+
+/// Decorative examples only. Selection and search always use the full repository.
+class UniversityExamples extends StatelessWidget {
+  const UniversityExamples({super.key});
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.viewInsetsOf(context).bottom > 0 ||
+        MediaQuery.textScalerOf(context).scale(12) > 16) {
+      return const SizedBox.shrink();
+    }
+    final still =
+        MediaQuery.disableAnimationsOf(context) ||
+        MediaQuery.sizeOf(context).width < 360;
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: Opacity(
+          opacity: .45,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: still ? 0 : 6, end: 0),
+            duration: still ? Duration.zero : const Duration(seconds: 3),
+            curve: Curves.easeOut,
+            builder: (_, offset, child) =>
+                Transform.translate(offset: Offset(0, offset), child: child),
+            child: Row(
+              children: [
+                for (final row in essayUniversityCatalog.take(2))
+                  Expanded(
+                    child: Center(
+                      child: universityLabel(
+                        context,
+                        row['universityId'] as String,
+                        Text(
+                          row['name'] as String,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        selected: false,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -175,11 +175,31 @@ class _SchoolSearchPickerState extends ConsumerState<SchoolSearchPicker> {
               duration: _touched || MediaQuery.disableAnimationsOf(context)
                   ? Duration.zero
                   : const Duration(milliseconds: 350),
-              child: Text(
-                _touched ? '학교 이름을 검색해 주세요' : _examples[_example],
-                maxLines: widget.inlineSearch ? 1 : null,
-                overflow: widget.inlineSearch ? TextOverflow.ellipsis : null,
+              child: IgnorePointer(
                 key: ValueKey(_touched ? -1 : _example),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(
+                    begin:
+                        _touched ||
+                            MediaQuery.disableAnimationsOf(context) ||
+                            MediaQuery.sizeOf(context).width < 360
+                        ? 0
+                        : 6,
+                    end: 0,
+                  ),
+                  duration: _touched || MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 2400),
+                  builder: (_, dx, child) =>
+                      Transform.translate(offset: Offset(dx, 0), child: child),
+                  child: Text(
+                    _touched ? '학교 이름을 검색해 주세요' : _examples[_example],
+                    maxLines: widget.inlineSearch ? 1 : null,
+                    overflow: widget.inlineSearch
+                        ? TextOverflow.ellipsis
+                        : null,
+                  ),
+                ),
               ),
             ),
           ),

@@ -207,7 +207,13 @@ class _InterestedUniversitiesFieldState
             onRetry: () => ref.invalidate(interestedUniversitiesProvider),
           ),
         if (!interested.isLoading && !interested.hasError && selected.isEmpty)
-          const EmptyState('첫 번째 목표 대학을 찾아보세요.')
+          Column(
+            children: [
+              if (_query.isEmpty && _input.text.isEmpty)
+                const UniversityExamples(),
+              const EmptyState('첫 번째 목표 대학을 찾아보세요.'),
+            ],
+          )
         else
           AnimatedSize(
             alignment: Alignment.topCenter,
