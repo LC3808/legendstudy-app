@@ -68,7 +68,6 @@ class _PercentileState extends ConsumerState<StudyPercentileCard> {
   String period = 'all';
   @override
   Widget build(BuildContext context) {
-    final provider = studyPercentileProvider(widget.home ? 'all' : period);
     final theme = Theme.of(context);
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
@@ -91,28 +90,47 @@ class _PercentileState extends ConsumerState<StudyPercentileCard> {
               },
             ),
           ),
-        ref
-            .watch(provider)
-            .when(
-              skipLoadingOnRefresh: false,
-              loading: () => const Text('순위 확인 중…'),
-              error: (_, _) => TextButton(
-                onPressed: () => ref.invalidate(provider),
-                child: const Text('순위 다시 확인'),
-              ),
-              data: (p) => switch (p.status) {
-                'ready' => Text(
-                  '상위 ${p.topPercent}%',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                'no_records' => const Text('공부 기록을 시작해 보세요.'),
-                _ => const Text('집계 중'),
-              },
-            ),
+        StudyPercentileValue(
+          period: widget.home ? 'all' : period,
+          style: theme.textTheme.titleMedium,
+        ),
       ],
     );
+  }
+}
+
+class StudyPercentileValue extends ConsumerWidget {
+  const StudyPercentileValue({
+    required this.period,
+    required this.style,
+    super.key,
+  });
+  final String period;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = studyPercentileProvider(period);
+    return ref
+        .watch(provider)
+        .when(
+          skipLoadingOnRefresh: false,
+          loading: () => const Text('순위 확인 중…'),
+          error: (_, _) => TextButton(
+            onPressed: () => ref.invalidate(provider),
+            child: const Text('순위 다시 확인'),
+          ),
+          data: (p) => switch (p.status) {
+            'ready' => Text(
+              '상위 ${p.topPercent}%',
+              style: style?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            'no_records' => const Text('공부 기록을 시작해 보세요.'),
+            _ => const Text('집계 중'),
+          },
+        );
   }
 }

@@ -227,6 +227,24 @@ class LearningHomeExtras extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (ref.watch(authStateProvider).asData?.value.isAuthenticated ==
+            true) ...[
+          const LearningSectionHeader('개인 공부 순위'),
+          LearningCard(
+            child: Wrap(
+              spacing: 24,
+              runSpacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                StudyPercentileValue(
+                  period: 'all',
+                  style: Theme.of(context).textTheme.headlineLarge,
+                ),
+                Text('전체 기간', style: Theme.of(context).textTheme.titleMedium),
+              ],
+            ),
+          ),
+        ],
         const LearningSectionHeader('우리 학교 공부 순위'),
         const LearningCard(child: OwnSchoolRank()),
         const LearningSectionHeader('친구와 함께 공부하기'),
@@ -304,9 +322,12 @@ class OwnSchoolRank extends ConsumerWidget {
                                               .headlineLarge
                                               ?.copyWith(
                                                 fontWeight: FontWeight.w800,
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .primary,
+                                                color:
+                                                    Theme.of(context)
+                                                            .brightness ==
+                                                        Brightness.dark
+                                                    ? Colors.tealAccent.shade100
+                                                    : const Color(0xFF0F766E),
                                               ),
                                         ),
                                       ),

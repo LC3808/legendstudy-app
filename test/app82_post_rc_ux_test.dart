@@ -468,6 +468,64 @@ void main() {
       }
     },
   );
+  for (final width in [360, 390]) {
+    testWidgets('APP93 personal and school rank cards $width', (t) async {
+      screen(t, width: width.toDouble());
+      var calls = 0;
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authStateProvider.overrideWith(
+              (_) => Stream.value(const AuthStatus('A')),
+            ),
+            learningRpcProvider.overrideWithValue((name, params) async {
+              expect(name, 'my_study_percentile');
+              expect(params['p_period'], 'all');
+              calls++;
+              return {
+                ...percentile(),
+                'rank': 19,
+                'tie_count': 1,
+                'population': 52,
+                'top_percent': 37,
+              };
+            }),
+            schoolSelectionProvider.overrideWith(() => SelectedSchool(school)),
+            schoolRanksProvider.overrideWith(
+              (_, q) async => SchoolRanks.parse(
+                ranking(q, mine: row(12, 12, own: true, ms: 2460000)),
+                q,
+              ),
+            ),
+          ],
+          child: app(
+            const Scaffold(
+              body: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: LearningHomeExtras(),
+              ),
+            ),
+            scale: width == 360 ? 1.5 : 1,
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      final personal = find.text('상위 37%');
+      final own = find.text('12위');
+      expect(
+        t.getBottomLeft(personal).dy,
+        lessThan(t.getTopLeft(find.text('우리 학교 공부 순위')).dy),
+      );
+      final style = t.widget<Text>(personal).style!;
+      final schoolStyle = t.widget<Text>(own).style!;
+      expect(style.color, AppTheme.light.colorScheme.primary);
+      expect(schoolStyle.color, const Color(0xFF0F766E));
+      expect(style.fontSize, schoolStyle.fontSize);
+      expect(calls, 1);
+      await preview.capture(t, 'app93-rank-$width');
+    });
+  }
+
   for (final status in ['no_records', 'insufficient_sample', 'ready']) {
     testWidgets('personal percentile state $status', (t) async {
       await t.pumpWidget(
