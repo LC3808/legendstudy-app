@@ -185,3 +185,9 @@ school_exam_request는 p_id 또는 p_lesson 중 하나 이상 필요하다. 기�
 ## APP94 비공개 검수 20261216
 
 [검수 패키지와 복구 절차](https://github.com/LC3808/legendstudy-app/tree/f0820a9a/supabase/candidates/school_exams_phase1). private_pilot.py는 두 검수 계정용 SQL만 생성한다. process_scan.py는 비공개 원본을 읽어 review_pending까지 처리한다. 공개 권한·개인정보 확인과 정리본 버전 및 SHA256 일치 후 publish_reviewed를 사용한다. 개인 자료는 allow_private_analysis로 별도 처리한다. worker.deliver는 허가된 출처와 실행 범위, 이용권을 검사한다. fixture는 모의 전송만 사용한다. 운영 적용 대기.
+
+## APP94 운영 적용 20261216
+
+[member_release.py](https://github.com/LC3808/legendstudy-app/blob/932ce62d/supabase/candidates/school_exams_phase1/member_release.py) 출력으로 app94_school_exam_members 적용 완료. 재적용 금지. RLS 테이블 7개, 비공개 버킷 3개, 익명 검색 불가, 별도 pilot 함수 없음. 기존 회원 접근 정책을 사용한다. 합성 자료 공개를 차단한다. [검증과 한계](internal-lab-phase0-20261212.md#app94-회원-연결-20261216).
+
+process_scan.py --check에서 현재 로컬 PDF와 Worker 로딩은 PASS. DATABASE_URL, SUPABASE_SERVICE_ROLE_KEY, INTERNAL_LAB_OPENAI_API_KEY는 해당 프로세스에 미주입. 기존 키 변경 없음. 서버 전용 generate는 기존 권한과 승인된 비용·기간·자료 해시, 대기열을 확인한다. 상시 Worker DEPLOYMENT_PENDING. 사용 중단 시 [패키지 안내](https://github.com/LC3808/legendstudy-app/tree/932ce62d/supabase/candidates/school_exams_phase1)를 따른다.
