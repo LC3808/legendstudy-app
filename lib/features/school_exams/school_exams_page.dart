@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import '../feedback/presentation/feedback_page.dart';
 
 import 'package:flutter/foundation.dart' show compute, Uint8List;
@@ -775,8 +777,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (!files[i].isPdf)
-                        _ScanThumb(files[i], key: ObjectKey(files[i])),
+                      _ScanThumb(files[i], key: ObjectKey(files[i])),
                       Text('자료 ${i + 1}', style: LabText.card),
                       if (!files[i].isPdf)
                         TextButton(
@@ -1250,6 +1251,13 @@ class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
                       ],
                     ),
                     const SizedBox(height: LabSpace.gap),
+                    if (!widget.repository.synthetic) ...[
+                      InkWell(
+                        onTap: busy ? null : () => preview(file),
+                        child: _ScanThumb(file, key: ObjectKey(file)),
+                      ),
+                      const SizedBox(height: LabSpace.gap),
+                    ],
                     if (file.isPdf)
                       _SchoolFieldPair(
                         OutlinedButton.icon(
@@ -1845,7 +1853,9 @@ class _ScanThumb extends StatefulWidget {
 }
 
 class _ScanThumbState extends State<_ScanThumb> {
-  late final result = compute(_previewBytes, widget.file.bytes);
+  late final result = widget.file.isPdf
+      ? firstPagePreview(widget.file)
+      : compute(_previewBytes, widget.file.bytes);
   @override
   Widget build(BuildContext context) => FutureBuilder<Uint8List>(
     future: result,
@@ -1890,4 +1900,30 @@ Future<List<SchoolExamFile>> _pickFiles(String kind) async {
     );
   }
   return added;
+}
+
+Future<Uint8List> firstPagePreview(SchoolExamFile file) async {
+  final doc = await PdfDocument.openData(file.bytes, sourceName: file.hash);
+  try {
+    final page = doc.pages.first;
+    final longest = page.width > page.height ? page.width : page.height;
+    if (!longest.isFinite || longest <= 0) throw const FormatException();
+    final raster = await page.render(
+      fullWidth: page.width * 900 / longest,
+      fullHeight: page.height * 900 / longest,
+    );
+    if (raster == null) throw const FormatException();
+    ui.Image? image;
+    try {
+      image = await raster.createImage();
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      if (bytes == null) throw const FormatException();
+      return bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
+    } finally {
+      image?.dispose();
+      raster.dispose();
+    }
+  } finally {
+    await doc.dispose();
+  }
 }

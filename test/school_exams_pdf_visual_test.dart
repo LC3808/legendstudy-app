@@ -51,6 +51,10 @@ void main() {
     final repo = SyntheticSchoolExamRepository();
     final record = (await repo.search({})).single;
     final files = await repo.read(record);
+    final thumb = await t.runAsync(
+      () => firstPagePreview(files.firstWhere((f) => f.isPdf)),
+    );
+    expect(thumb!.take(4), [137, 80, 78, 71]);
     final capture = GlobalKey();
     await t.pumpWidget(
       ProviderScope(
