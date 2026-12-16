@@ -2,6 +2,19 @@
 
 **IMPLEMENTED / isolated SQL TESTED; production DEPLOYMENT_PENDING; public launch BLOCKED.** This is an executable installation candidate, not a deployment record or a second canonical Wiki. The authoritative project handoff is `origin/main:wiki/`. No hosted DDL, student row query, account operation, Storage object operation, or production deployment was performed in preparing this package. Celty/AWS recovery, peer comparison, paid AI and new common queues remain outside this package.
 
+## APP93 production subset, 2026-12-16
+
+The original full candidate above remains undeployed. Only the output of
+`python3 free_install.py` was installed. The production transaction omitted
+school exam tables, buckets and policies. The ordinary authenticated role uses
+the existing grants and owner checks. See app93_enable.sql for activation with
+rollback-only grade and target probes. The two placeholders are local subject
+IDs, never committed. The 14-day deletion check is follow-up evidence.
+app93_results.sql records historical evidence only. Do not run these files as a
+migration chain. To suspend both features without losing rows, call
+`select internal_lab_release.set_feature('grades',false);` as operator.
+The official APP main Wiki tracks availability and deployment evidence.
+
 ## Read-only production observation
 
 `metadata-observation.json` records LegendStudy project `stlhijzpjfgwwdgunlsd` catalog-only observation at **2026-12-12 20:50 KST** and a later same-session default-ACL check. No new grade/admissions/school domain relations or capability RPC were installed. Existing `study_sessions`, `mock_exam_result_snapshots`, `student_target_universities`, `account_service_allowed`, own mock/wrong-note readers, lifecycle functions and four private Storage buckets were present. Existing learning event stores are reused; this package creates no second study/mock/wrong-note event store.
