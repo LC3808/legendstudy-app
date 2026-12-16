@@ -761,3 +761,7 @@ Flutter 합성 응시 45문항(정답 4, 오답 40, 미응답 1). 실제 학생 
 
 - 360dp [전체](assets/task03-result-ux/app92-link-360-all.png) · [오답](assets/task03-result-ux/app92-link-360-wrong.png) · [미응답](assets/task03-result-ux/app92-link-360-blank.png) · [35번 상세](assets/task03-result-ux/app92-link-360-detail.png) · [복습 후 복귀](assets/task03-result-ux/app92-link-360-return.png)
 - 390dp [전체](assets/task03-result-ux/app92-link-390-all.png) · [오답](assets/task03-result-ux/app92-link-390-wrong.png) · [미응답](assets/task03-result-ux/app92-link-390-blank.png) · [35번 상세](assets/task03-result-ux/app92-link-390-detail.png) · [복습 후 복귀](assets/task03-result-ux/app92-link-390-return.png)
+
+## APP93 수능 LAB 통합
+
+[직접 입력·등급 우선순위·자동채점 회차 보존·운영 절차](suneung-lab-manual-score-input-ui-2026-12-16.md) · 2026-12-16 PARTIAL.

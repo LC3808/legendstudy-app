@@ -1,3 +1,7 @@
+## 2026-12-16 APP93 수능 LAB PARTIAL
+
+[제품 01d0c0dd와 Flutter 검증](suneung-lab-manual-score-input-ui-2026-12-16.md). 내신·[순위](app82-post-rc-ux-20261112.md#app93-공부-순위)·[달력](home-personalization-and-events.md#app93-calendar-toggle) 통합. 운영 DB 대기, 기기 미검증.
+
 ## 2026-12-16 APP93 D-Day
 
 [달력 아이콘·제목 터치](home-personalization-and-events.md#app93-calendar-toggle) 26건 통과, APP93 통합 대기.
