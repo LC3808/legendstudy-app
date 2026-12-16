@@ -1,3 +1,7 @@
+## 2026-12-16 APP94 학교별 시험지 PARTIAL
+
+[선별 통합·검증](internal-lab-phase0-20261212.md#app94-시험지-20261216) APP ac549672, Backend e11b917b, WEB 7838f31. 격리 58 PASS. 실제 시험지·배포·유료 호출·실지급 없음.
+
 ## 2026-12-16 APP93 정식 빌드
 
 [내신 운영·WEB](internal-lab-phase0-20261212.md#app93-2026-12-16) 성적·목표 ON. [74326bb0 양 OS 서명 빌드](app-release-89-preparation-20261125.md#app93-2026-12-16) 완료. Owner 제출 대기. 12/30 이후 탈퇴 삭제 확인.

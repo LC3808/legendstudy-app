@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
-**내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). 시험지·AI 보류.
+**내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 시험지 격리 검증 PARTIAL](internal-lab-phase0-20261212.md#app94-시험지-20261216). 운영·유료 AI 보류.
 
 APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 제품 74326bb0 BUILT.
 
@@ -90,11 +90,11 @@ APP92 1.0.10(92) RELEASED. [APP93 1.0.11(93)](app-release-89-preparation-2026112
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
-  "development": {"app":"codex/app93-lab-integration-20261216","backend":"codex/internal-lab-phase1-20261212","web":"codex/app93-free-grades-20261216"},
-  "work": ["내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계·E18 별도 보완"],
+  "development": {"app":"codex/app94-school-exams-20261216","backend":"codex/app94-exam-backend","web":"codex/app94-exams-web"},
+  "work": ["APP94 ac549672/e11b917b/7838f31 격리 58 PASS · 미배포","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계·E18 별도 보완"],
   "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["Owner 제출","12/30 이후 탈퇴 삭제 확인","시험지 2차 개발"],
+  "next": ["Owner 제출","12/30 이후 탈퇴 삭제 확인","시험지 실제 샘플·격리 Storage·기기 연동과 생성 Worker 검증"],
   "release_record_scope": "APP88 historical source baseline for existing checker; latest public release is current_store_release",
   "current_store_release": {"version":"1.0.10","build":92,"source":"3a37851b288a857ffee75e171fa8f0330a02c991","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-16","date_basis":"Public versions observed 2026-12-16, exact publication dates unverified","evidence":"app-release-89-preparation-20261125.md"}
 }
