@@ -928,3 +928,12 @@ Owner가5과목10문항/최대15호출/예상$2.72/로컬상한$5를승인했다
 - 격리 PostgreSQL test_isolated.py --journey 58개 PASS. Storage는 로컬 대역이다. 사진 보정·OCR과 합성 PDF 등록을 별도로 검사했다. A 등록, 스캔 Worker 비공개 처리, 테스트용 권리 확인, B 검색·해시 확인, 기존 자체 제작 10문항 참조 검증 및 A4 문제/정답해설 분리, B 전용 결과와 철회 검증. 수식 등 콘텐츠 테스트 19개 PASS(중복 메서드 정리 전 실행). 합성 원본 해시로 기존 참조 문항을 선택하고 테스트가 결과를 직접 연결한다. 실제 시험 분석·유료 모델 생성 실증은 없다.
 - NOT_TESTED: Docker 데몬 연결 불가, 별도 PostgREST 없음. 실제 JWT·Storage·APP/WEB 교차 검증, 기기 촬영, 실제 시험지 화질·필기·개인정보 누락 확인 필요. macOS Vision 의존 Worker 배치와 운영 권한 적용 전 후보 SQL 직접 설치 금지.
 - 후속: 정리본 페이지별 미리보기와 PDF 내부 재정렬, 자동 가림 검토(필기 누락·지문 손실 위험), 보완본 병합·유사 중복 판정, OCR 검색과 문항별 분석 재사용, 신고 처리 연결, WEB 필터·미리보기 보완. 대기 요청에서 기존 생성 Worker·독립 풀이·결과 저장까지 실연결 필요. 실제 시험지 확보와 검증 범위·비용 결정 후에만 내신 전용 키로 검증. 실제 포인트 원장·차감과 결제는 HOLD. 검수 자료 운영 공개 없음.
+
+## APP94 수업 자료 20261216
+
+[APP94 통합 범위](#app94-시험지-20261216)와 [Owner 결정](decisions.md#app94-수업-자료-20261216)을 함께 적용한다. 상태 PARTIAL · DEPLOYMENT_PENDING.
+
+- APP [f6f1010e](https://github.com/LC3808/legendstudy-app/commit/f6f1010e), Backend [12a7bdee](https://github.com/LC3808/legendstudy-app/commit/12a7bdee), WEB [4f1a710](https://github.com/LC3808/legendstudy-lab/commit/4f1a710) 각각 기존 APP94 브랜치에 push. APP93 운영 및 main 제품 미변경.
+- [화면](internal-lab-ui-spec.md#app94-수업-자료-20261216) · [저장 및 요청](internal-lab-api-spec.md#app94-수업-자료-20261216). 기출 단독 A, 학교 기출 없이 수업 자료 단독 B, 같은 과목의 기출과 수업 자료 결합 C를 격리 DB에서 기존 SchoolContentWorker 입력까지 확인. 검수용 OCR과 권한 상태 주입. 외부 모델 호출·실제 결과 생성·실지급 없음.
+- 격리 PostgreSQL --journey 73 PASS(누적). 검증된 본인 묶음 재사용, 타인 조회·첨부 및 공개 차단, 미동의 차단, 기여 제외, 철회와 요청 정리 포함. 수식·분리 PDF 등 콘텐츠 18 PASS. Flutter 변경 범위 analyze PASS, 시험지·렌더 테스트 11 PASS(화면 4조건 포함), WEB tsc 및 모의 테스트 2 PASS.
+- NOT_TESTED: 실제 학교 자료와 실기기·Hosted JWT/Storage, 분석 캐시의 실운영 재사용, 기존 유료 실행기에서 독립 풀이·PDF까지의 연결. 요청은 hold이다. 전용 INTERNAL_LAB_OPENAI_API_KEY만 사용한다. 실제 자료와 비용 범위 확정 후 각 과목에서 같은 난이도·문항 수로 A와 C의 시험 범위 일치, 출제 방식, 독창성, 정답 유일성, 해설을 대조한다. B의 독립 사용도 검증한다. 국어는 근거와 선지, 영어는 문맥·어법, 수학은 정의역·수식 출력과 독립 풀이를 확인한다.

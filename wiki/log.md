@@ -1,3 +1,7 @@
+## 2026-12-16 APP94 개인 수업 자료 PARTIAL
+
+[국영수 우선 및 세 가지 입력](internal-lab-phase0-20261212.md#app94-수업-자료-20261216). APP f6f1010e, Backend 12a7bdee, WEB 4f1a710. 격리 73 PASS. 실제 자료·유료 생성 대기.
+
 ## 2026-12-16 APP94 학교별 시험지 PARTIAL
 
 [선별 통합·검증](internal-lab-phase0-20261212.md#app94-시험지-20261216) APP ac549672, Backend e11b917b, WEB 7838f31. 격리 58 PASS. 실제 시험지·배포·유료 호출·실지급 없음.

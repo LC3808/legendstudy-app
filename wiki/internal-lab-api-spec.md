@@ -175,3 +175,9 @@ v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 
 ## 2026-12-12 입시 확대 연결
 
 schema3 public_history는metric_rows[9] comparison_contracts, [10] nullablePDFpage를전송한다. 가천nullcampus는history자동연결금지. catalog.scope_level/campus_display_label/next_semester_supported를APPWEB공유,단국rank9미지원future는명시차단한다. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).
+
+## APP94 수업 자료 20261216
+
+기존 school_exam_begin_upload/finish_upload와 private Storage를 사용한다. lesson은 교과와 파일 순서별 kinds만 필요하며 학교·시험 정보를 요구하지 않는다. 비공개 원본은 계정 및 등록 시점과 연결한다. 파일·유형·순서별 불변 버전, 수정 시 신규 묶음, 과거 소속 변경 영향 없음. 학습 자료이며 성적·입시 이력이 아니다. 공개 Registry 연결·기여 이벤트·공개용 복사 없음. 철회 시 기존 정리 큐를 사용하며 결합 작업도 제거한다. OCR과 분석은 파생 데이터다.
+
+school_exam_request는 p_id 또는 p_lesson 중 하나 이상 필요하다. 기존 기출 단독 호출과 호환한다. 수업 자료 권한·기술 검증·개인정보 확인·AI 동의는 실행 전에 다시 점검한다. 최초 접수는 hold. 분석 캐시 저장 훅은 검증된 단일 자료 전체 범위만 대상으로 한다. 같은 버전·해시·정책에서만 참조하고 결합 분석은 공용 캐시에서 제외한다. 실운영 실행기와 후처리 훅 배선은 미완료.
