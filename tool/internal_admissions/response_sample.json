@@ -1,0 +1,353 @@
+{
+  "catalog": {
+    "id": "90eb8d9d-b692-5cd1-8b22-d963e0802312",
+    "key": "yonsei-seoul-2028-korean",
+    "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+    "university_name": "연세대학교",
+    "campus": "서울",
+    "unit": "국어국문학과",
+    "track": "학생부교과 추천형",
+    "admission_year": 2028,
+    "curriculum": "2022",
+    "rank_scale": 5,
+    "availability": "partial_component",
+    "primary_component_id": "grade_a",
+    "source": {
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "title": "2028학년도 연세대학교 서울캠퍼스 입학전형 시행계획",
+      "published_on": "2026-04",
+      "revision": "rechecked-20261212",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+      "asset_id": "0233ec9f-f7bd-5ee7-bc43-0bb49c71557d",
+      "stage": "plan",
+      "checked_on": "2026-12-12",
+      "pdf_pages": [
+        9,
+        15,
+        16
+      ],
+      "final_guideline": false,
+      "archived_relative": "yonsei-2028/2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524.pdf"
+    },
+    "rule_revision": "track-a-20261212-v1",
+    "scheme_revision_id": "167a9135-61e1-5a9f-a9be-268c92e7bf95"
+  },
+  "actual": {
+    "calculation_status": "partial",
+    "score": null,
+    "score_result": {
+      "status": "unknown",
+      "value": null,
+      "reasons": [
+        "FINAL_TOTAL_NOT_COMPUTABLE_FROM_PLAN_COMPONENT"
+      ],
+      "missing_fields": []
+    },
+    "components": {
+      "grade_a": {
+        "status": "calculated",
+        "value": "86.5",
+        "reasons": [],
+        "missing_fields": [],
+        "label": "교과 A 환산 성분",
+        "unit": "점",
+        "max_value": "100",
+        "rounding": "display_half_up_4_not_official_final"
+      }
+    },
+    "eligibility": {
+      "status": "unknown",
+      "value": null,
+      "reasons": [
+        "APPLICANT_DOCUMENTS_AND_RECOMMENDATION_NOT_VERIFIED"
+      ],
+      "missing_fields": []
+    },
+    "csat_minimum": {
+      "status": "calculated",
+      "value": true,
+      "reasons": [],
+      "missing_fields": [],
+      "simulation": true
+    },
+    "verification_scope": "supplied_facts_not_document_authentication",
+    "source_stage": "plan",
+    "source_checked": true,
+    "official": false,
+    "rule_revision": "track-a-20261212-v1",
+    "rule_sha256": "e6905790493169408b8c829b324f41703919264442406e2230ff9de3fc493c2d",
+    "source_asset_id": "0233ec9f-f7bd-5ee7-bc43-0bb49c71557d",
+    "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+    "application": {
+      "admission_year": 2028,
+      "curriculum": "2022",
+      "university": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "campus": "서울",
+      "track": "학생부교과 추천형",
+      "unit": "국어국문학과",
+      "applicant_scope": "2022-rank5"
+    },
+    "binding_sha256": "4bf12792f8b0621aded781369adae21188824dc39ced18e98cdf1354c002910e",
+    "input_revision": "9a58d21ceae56837ef6c1270480d3bd3cf8c7cd5f9a8f9ece34c66d7f827f4c9",
+    "input_sha256": "905fda9e6fe72ef00e63cd1b858539d49501d7f8218078abba1b13f1bcb97ae7",
+    "calculator_version": "internal-admissions-dsl-2.0",
+    "evaluated_nodes": 71,
+    "comparison": {
+      "status": "unavailable",
+      "reason": "OUTCOME_NOT_AVAILABLE"
+    },
+    "prediction": {
+      "status": "unavailable",
+      "reason": "MODEL_NOT_READY"
+    },
+    "primary_component_id": "grade_a",
+    "excluded_course_ids": [],
+    "input_snapshot": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "context": {
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "curriculum": "2022"
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "revision": 1,
+        "context": {
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "curriculum": "2022"
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "revision": 1,
+        "context": {
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "curriculum": "2022"
+        }
+      }
+    ],
+    "source": {
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "title": "2028학년도 연세대학교 서울캠퍼스 입학전형 시행계획",
+      "published_on": "2026-04",
+      "revision": "rechecked-20261212",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+      "asset_id": "0233ec9f-f7bd-5ee7-bc43-0bb49c71557d",
+      "stage": "plan",
+      "checked_on": "2026-12-12",
+      "pdf_pages": [
+        9,
+        15,
+        16
+      ],
+      "final_guideline": false,
+      "archived_relative": "yonsei-2028/2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524.pdf"
+    },
+    "partial_notice": "시행계획의 일부 교과 성분입니다. 최종 전형 총점·지원자격·합격 가능성이 아닙니다.",
+    "csat": {
+      "status": "met",
+      "source_kind": "scenario",
+      "simulation": true,
+      "summary": "입력한 모의/가정 등급의 조건 검토",
+      "conditions": [
+        {
+          "status": "calculated",
+          "value": true,
+          "reasons": [],
+          "missing_fields": [],
+          "simulation": true
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "scenario": {
+    "calculation_status": "partial",
+    "score": null,
+    "score_result": {
+      "status": "unknown",
+      "value": null,
+      "reasons": [
+        "FINAL_TOTAL_NOT_COMPUTABLE_FROM_PLAN_COMPONENT"
+      ],
+      "missing_fields": []
+    },
+    "components": {
+      "grade_a": {
+        "status": "calculated",
+        "value": "91.9",
+        "reasons": [],
+        "missing_fields": [],
+        "label": "교과 A 환산 성분",
+        "unit": "점",
+        "max_value": "100",
+        "rounding": "display_half_up_4_not_official_final"
+      }
+    },
+    "eligibility": {
+      "status": "unknown",
+      "value": null,
+      "reasons": [
+        "APPLICANT_DOCUMENTS_AND_RECOMMENDATION_NOT_VERIFIED"
+      ],
+      "missing_fields": []
+    },
+    "csat_minimum": {
+      "status": "calculated",
+      "value": true,
+      "reasons": [],
+      "missing_fields": [],
+      "simulation": true
+    },
+    "verification_scope": "supplied_facts_not_document_authentication",
+    "source_stage": "plan",
+    "source_checked": true,
+    "official": false,
+    "rule_revision": "track-a-20261212-v1",
+    "rule_sha256": "e6905790493169408b8c829b324f41703919264442406e2230ff9de3fc493c2d",
+    "source_asset_id": "0233ec9f-f7bd-5ee7-bc43-0bb49c71557d",
+    "source_sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+    "application": {
+      "admission_year": 2028,
+      "curriculum": "2022",
+      "university": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "campus": "서울",
+      "track": "학생부교과 추천형",
+      "unit": "국어국문학과",
+      "applicant_scope": "2022-rank5"
+    },
+    "binding_sha256": "4bf12792f8b0621aded781369adae21188824dc39ced18e98cdf1354c002910e",
+    "input_revision": "24a050c2149b4122d4e21cc09e8e11f1e4dc65fdecba9c09f715b553312ab041",
+    "input_sha256": "6a7445eafc9eb15cde5dbfd8687cce415434ba5465a287fc28f7e0fe1ce1cfe8",
+    "calculator_version": "internal-admissions-dsl-2.0",
+    "evaluated_nodes": 71,
+    "comparison": {
+      "status": "unavailable",
+      "reason": "OUTCOME_NOT_AVAILABLE"
+    },
+    "prediction": {
+      "status": "unavailable",
+      "reason": "MODEL_NOT_READY"
+    },
+    "primary_component_id": "grade_a",
+    "excluded_course_ids": [],
+    "input_snapshot": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "context": {
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "curriculum": "2022"
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "revision": 1,
+        "context": {
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "curriculum": "2022"
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "revision": 1,
+        "context": {
+          "entry_year": 2025,
+          "academic_year": 2026,
+          "grade": 2,
+          "semester": 1,
+          "curriculum": "2022"
+        }
+      }
+    ],
+    "source": {
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "title": "2028학년도 연세대학교 서울캠퍼스 입학전형 시행계획",
+      "published_on": "2026-04",
+      "revision": "rechecked-20261212",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+      "asset_id": "0233ec9f-f7bd-5ee7-bc43-0bb49c71557d",
+      "stage": "plan",
+      "checked_on": "2026-12-12",
+      "pdf_pages": [
+        9,
+        15,
+        16
+      ],
+      "final_guideline": false,
+      "archived_relative": "yonsei-2028/2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524.pdf"
+    },
+    "partial_notice": "시행계획의 일부 교과 성분입니다. 최종 전형 총점·지원자격·합격 가능성이 아닙니다.",
+    "csat": {
+      "status": "met",
+      "source_kind": "scenario",
+      "simulation": true,
+      "summary": "입력한 모의/가정 등급의 조건 검토",
+      "conditions": [
+        {
+          "status": "calculated",
+          "value": true,
+          "reasons": [],
+          "missing_fields": [],
+          "simulation": true
+        }
+      ],
+      "reasons": []
+    },
+    "assumption_kinds": [
+      "existing_course_one_grade_counterfactual"
+    ]
+  },
+  "improvements": [
+    {
+      "course_id": "00000000-0000-0000-0000-000000000003",
+      "subject_name": "합성 과목 3",
+      "from_grade": 3,
+      "to_grade": 2,
+      "delta": "5.4",
+      "component_id": "grade_a",
+      "status": "calculated",
+      "reason": null,
+      "assumption_kind": "existing_course_one_grade_counterfactual",
+      "rounding": "difference_of_display_half_up_4_components"
+    },
+    {
+      "course_id": "00000000-0000-0000-0000-000000000001",
+      "subject_name": "합성 과목 1",
+      "from_grade": 2,
+      "to_grade": 1,
+      "delta": "2.1",
+      "component_id": "grade_a",
+      "status": "calculated",
+      "reason": null,
+      "assumption_kind": "existing_course_one_grade_counterfactual",
+      "rounding": "difference_of_display_half_up_4_components"
+    }
+  ],
+  "comparison": {
+    "status": "unavailable",
+    "reason": "OUTCOME_NOT_AVAILABLE"
+  },
+  "prediction": {
+    "status": "unavailable",
+    "reason": "MODEL_NOT_READY"
+  },
+  "actual_records_modified": false
+}

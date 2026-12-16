@@ -16,7 +16,7 @@ params = set(re.findall(r"static const \w+ = '([^']+)';", dart.split('abstract f
 web_events = json.loads(re.search(r'analyticsEvents = (\{.*?\}) as const', ts, re.S)[1])
 web_params = set(json.loads(re.search(r'analyticsParamKeys = (\[.*?\]) as const', ts, re.S)[1]))
 native_pdf = {'pdfDownloadClick', 'pdfDownloadSuccess', 'pdfDownloadFailure', 'pdfDownloadCancel'}
-native_only = native_pdf | {'gradeCutoffView', 'menuView', 'materialOpen',
+native_only = native_pdf | {'internalLabView','gradeBatchSave','transcriptOcrResult','admissionHistoryView','scenarioResult','schoolExamOpen','schoolAiResult', 'gradeCutoffView', 'menuView', 'materialOpen',
     'menuClick', 'materialSearch', 'pdfView', 'bookmarkAdd', 'bookmarkRemove',
     'studyTimerStart', 'studyTimerComplete','mealExpand','mealBoardView','mealPostCreate','mealCommentCreate','mealLike','calendarExpand','schoolSchedulePin','calendarMore','mockExamSelect','wrongNoteView','wrongNoteDetail','wrongNotePaperView','mockScoresView','resultCutoffView'}
 web_only = {'schoolInviteClick', 'schoolInviteShare', 'schoolInviteLinkOpen',

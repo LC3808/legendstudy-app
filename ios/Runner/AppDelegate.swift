@@ -77,11 +77,15 @@ import UserNotifications
     }
     let ocr = FlutterMethodChannel(name: "com.legendstudy.app/answer-ocr", binaryMessenger: binaryMessenger)
     ocr.setMethodCallHandler { call, result in
-      guard call.method == "recognize" else { result(FlutterMethodNotImplemented); return }
+      guard call.method == "recognize" || call.method == "recognizeTable" else { result(FlutterMethodNotImplemented); return }
       guard let args = call.arguments as? [String: Any],
             let typed = args["bytes"] as? FlutterStandardTypedData,
             !typed.data.isEmpty, typed.data.count <= 20971520 else {
         result(FlutterError(code: "INVALID_IMAGE", message: "Invalid image", details: nil)); return
+      }
+      let table = call.method == "recognizeTable"
+      if table && !typed.data.starts(with: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]) {
+        result(FlutterError(code: "INVALID_IMAGE", message: "Upright PNG required", details: nil)); return
       }
       DispatchQueue.global(qos: .userInitiated).async {
         do {
@@ -103,7 +107,29 @@ import UserNotifications
             guard let text = observation.topCandidates(1).first?.string else { return nil }
             return ["text": text, "top": 1 - observation.boundingBox.maxY, "height": observation.boundingBox.height]
           }
-          DispatchQueue.main.async { result(["engine": "ios-vision", "lines": lines]) }
+          if table {
+            var cells: [[String: Any]] = []
+            let tokenPattern = try NSRegularExpression(pattern: "\\S+")
+            for observation in request.results ?? [] {
+              guard let candidate = observation.topCandidates(1).first else { continue }
+              let text = candidate.string
+              // Vision computes each actual token's box. Never divide a line box by string length.
+              // Preserve punctuation in composite fields such as 85/70.2(10.5).
+              for match in tokenPattern.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+                guard let range = Range(match.range, in: text),
+                      let token = try? candidate.boundingBox(for: range) else { continue }
+                let word = String(text[range])
+                let box = token.boundingBox
+                let left = box.minX, top = 1 - box.maxY, right = box.maxX, bottom = 1 - box.minY
+                guard left >= 0, top >= 0, right <= 1, bottom <= 1, left < right, top < bottom else { continue }
+                cells.append(["text": word, "left": left, "top": top, "right": right, "bottom": bottom,
+                              "confidence": candidate.confidence, "confidenceScope": "line"])
+              }
+            }
+            DispatchQueue.main.async { result(["engine": "ios-vision-token-boxes-v1", "coordinateSpace": "upright-png-top-left", "width": width, "height": height, "cells": cells]) }
+          } else {
+            DispatchQueue.main.async { result(["engine": "ios-vision", "lines": lines]) }
+          }
         } catch {
           DispatchQueue.main.async { result(FlutterError(code: "OCR_FAILED", message: "Unable to recognize image", details: nil)) }
         }

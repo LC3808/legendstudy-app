@@ -55,6 +55,10 @@ class UsageTracker {
     };
     final entry = entries[path];
     if (entry != null) UsageActions(analytics).feature(entry);
+    if (const bool.fromEnvironment('INTERNAL_LAB_ENABLED') &&
+        path == '/lab/school-record') {
+      UsageActions(analytics).feature(AnalyticsEvents.internalLabView);
+    }
     final menu = usageMenus[path];
     if (menu != null) {
       _source = menu;

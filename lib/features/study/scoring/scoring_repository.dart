@@ -27,6 +27,7 @@ class ScoringPaper {
     this.year,
     this.grade,
     this.month,
+    this.academicYear,
     this.examType,
     this.subjectCode,
     this.subjectCategory,
@@ -36,7 +37,7 @@ class ScoringPaper {
   final MockScoringAvailability availability;
   final String title;
   final String? examId, subjectLabel;
-  final int? year, grade, month;
+  final int? year, grade, month, academicYear;
   final String? examType,
       subjectCode,
       subjectCategory,
@@ -184,7 +185,7 @@ class SupabaseScoringRepository
     for (var start = 0; start < ids.length; start += 40) {
       final chunk = ids.skip(start).take(40).toList();
       final titles = await _rows('exam_subjects', {
-        'select': 'id,content_item_id,raw_subject_label,subject_id,taxonomy_version,subjects(name,code,category),exams(year,grade_level,exam_month,exam_type,content_items(title))',
+        'select': 'id,content_item_id,raw_subject_label,subject_id,taxonomy_version,subjects(name,code,category),exams(year,academic_year,grade_level,exam_month,exam_type,content_items(title))',
         'id': 'in.(${chunk.join(',')})',
         'limit': '40',
       });
@@ -223,6 +224,7 @@ class SupabaseScoringRepository
             year: (row['exams'] as Map?)?['year'] as int?,
             grade: (row['exams'] as Map?)?['grade_level'] as int?,
             month: (row['exams'] as Map?)?['exam_month'] as int?,
+            academicYear: (row['exams'] as Map?)?['academic_year'] as int?,
             examType: (row['exams'] as Map?)?['exam_type'] as String?,
             subjectCode: subject?['code'] as String?,
             subjectCategory: subject?['category'] as String?,

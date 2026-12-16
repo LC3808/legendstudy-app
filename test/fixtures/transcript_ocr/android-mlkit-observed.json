@@ -1,0 +1,304 @@
+{
+  "synthetic_only": true,
+  "actual_ocr": true,
+  "engine": "mlkit-korean-elements-v1",
+  "device": "Android LS_phone emulator-5580",
+  "source_sha256": "15a1e6e457f46e387cfbf9b987291f5ae10ae83a12d630a8c5bffcf83f908635",
+  "width": 1600,
+  "height": 1000,
+  "cells": [
+    {
+      "text": "합성",
+      "left": 0.02,
+      "top": 0.064,
+      "right": 0.05125,
+      "bottom": 0.092
+    },
+    {
+      "text": "성적표",
+      "left": 0.05875,
+      "top": 0.064,
+      "right": 0.11,
+      "bottom": 0.092
+    },
+    {
+      "text": "-",
+      "left": 0.115625,
+      "top": 0.064,
+      "right": 0.131875,
+      "bottom": 0.092
+    },
+    {
+      "text": "실제",
+      "left": 0.138125,
+      "top": 0.064,
+      "right": 0.17,
+      "bottom": 0.092
+    },
+    {
+      "text": "학생",
+      "left": 0.1775,
+      "top": 0.064,
+      "right": 0.21,
+      "bottom": 0.092
+    },
+    {
+      "text": "자료",
+      "left": 0.216875,
+      "top": 0.064,
+      "right": 0.250625,
+      "bottom": 0.092
+    },
+    {
+      "text": "아님",
+      "left": 0.2575,
+      "top": 0.064,
+      "right": 0.289375,
+      "bottom": 0.092
+    },
+    {
+      "text": "교과",
+      "left": 0.019375,
+      "top": 0.205,
+      "right": 0.053125,
+      "bottom": 0.232
+    },
+    {
+      "text": "국어",
+      "left": 0.019375,
+      "top": 0.344,
+      "right": 0.05125,
+      "bottom": 0.373
+    },
+    {
+      "text": "수학",
+      "left": 0.019375,
+      "top": 0.484,
+      "right": 0.0525,
+      "bottom": 0.512
+    },
+    {
+      "text": "영어",
+      "left": 0.019375,
+      "top": 0.624,
+      "right": 0.05125,
+      "bottom": 0.652
+    },
+    {
+      "text": "과목",
+      "left": 0.125625,
+      "top": 0.204,
+      "right": 0.15875,
+      "bottom": 0.233
+    },
+    {
+      "text": "국어",
+      "left": 0.125625,
+      "top": 0.344,
+      "right": 0.1575,
+      "bottom": 0.373
+    },
+    {
+      "text": "수학",
+      "left": 0.125625,
+      "top": 0.484,
+      "right": 0.159375,
+      "bottom": 0.512
+    },
+    {
+      "text": "영어",
+      "left": 0.125625,
+      "top": 0.624,
+      "right": 0.1575,
+      "bottom": 0.652
+    },
+    {
+      "text": "학점",
+      "left": 0.231875,
+      "top": 0.204,
+      "right": 0.26375,
+      "bottom": 0.232
+    },
+    {
+      "text": "3",
+      "left": 0.231875,
+      "top": 0.346,
+      "right": 0.24125,
+      "bottom": 0.368
+    },
+    {
+      "text": "4",
+      "left": 0.231875,
+      "top": 0.486,
+      "right": 0.24125,
+      "bottom": 0.508
+    },
+    {
+      "text": "원점수",
+      "left": 0.3375,
+      "top": 0.202,
+      "right": 0.388125,
+      "bottom": 0.232
+    },
+    {
+      "text": "85",
+      "left": 0.33875,
+      "top": 0.346,
+      "right": 0.3575,
+      "bottom": 0.369
+    },
+    {
+      "text": "91",
+      "left": 0.338125,
+      "top": 0.486,
+      "right": 0.353125,
+      "bottom": 0.509
+    },
+    {
+      "text": "78",
+      "left": 0.338125,
+      "top": 0.626,
+      "right": 0.3575,
+      "bottom": 0.649
+    },
+    {
+      "text": "평균",
+      "left": 0.444375,
+      "top": 0.204,
+      "right": 0.476875,
+      "bottom": 0.232
+    },
+    {
+      "text": "70.2",
+      "left": 0.444375,
+      "top": 0.346,
+      "right": 0.48,
+      "bottom": 0.37
+    },
+    {
+      "text": "68.4",
+      "left": 0.444375,
+      "top": 0.483,
+      "right": 0.48,
+      "bottom": 0.51
+    },
+    {
+      "text": "65.7",
+      "left": 0.445,
+      "top": 0.626,
+      "right": 0.47875,
+      "bottom": 0.65
+    },
+    {
+      "text": "표준편차",
+      "left": 0.55,
+      "top": 0.202,
+      "right": 0.6175,
+      "bottom": 0.232
+    },
+    {
+      "text": "10.5",
+      "left": 0.550625,
+      "top": 0.346,
+      "right": 0.583125,
+      "bottom": 0.37
+    },
+    {
+      "text": "15.2",
+      "left": 0.550625,
+      "top": 0.486,
+      "right": 0.58125,
+      "bottom": 0.51
+    },
+    {
+      "text": "11.1",
+      "left": 0.55125,
+      "top": 0.626,
+      "right": 0.57375,
+      "bottom": 0.65
+    },
+    {
+      "text": "성취도",
+      "left": 0.656875,
+      "top": 0.201,
+      "right": 0.70625,
+      "bottom": 0.232
+    },
+    {
+      "text": "B",
+      "left": 0.65625,
+      "top": 0.346,
+      "right": 0.6675,
+      "bottom": 0.368
+    },
+    {
+      "text": "A",
+      "left": 0.655625,
+      "top": 0.485,
+      "right": 0.666875,
+      "bottom": 0.509
+    },
+    {
+      "text": "수강자수",
+      "left": 0.763125,
+      "top": 0.204,
+      "right": 0.83,
+      "bottom": 0.232
+    },
+    {
+      "text": "120",
+      "left": 0.76375,
+      "top": 0.346,
+      "right": 0.79125,
+      "bottom": 0.369
+    },
+    {
+      "text": "120",
+      "left": 0.7625,
+      "top": 0.486,
+      "right": 0.79,
+      "bottom": 0.508
+    },
+    {
+      "text": "118",
+      "left": 0.763125,
+      "top": 0.626,
+      "right": 0.786875,
+      "bottom": 0.649
+    },
+    {
+      "text": "석차등급",
+      "left": 0.86875,
+      "top": 0.202,
+      "right": 0.93625,
+      "bottom": 0.232
+    },
+    {
+      "text": "2",
+      "left": 0.87,
+      "top": 0.346,
+      "right": 0.87875,
+      "bottom": 0.369
+    },
+    {
+      "text": "1",
+      "left": 0.869375,
+      "top": 0.486,
+      "right": 0.87375,
+      "bottom": 0.509
+    },
+    {
+      "text": "3",
+      "left": 0.87,
+      "top": 0.626,
+      "right": 0.878125,
+      "bottom": 0.649
+    }
+  ],
+  "expected_source_cells": 27,
+  "matched_source_cells": 25,
+  "missing_fields": [
+    "영어/credits",
+    "영어/achievement"
+  ]
+}

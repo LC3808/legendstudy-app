@@ -10,6 +10,10 @@ import '../features/onboarding/device_intro.dart';
 import '../features/auth/account_deletion.dart';
 import '../features/study/trends/study_trend_page.dart';
 import '../features/lab/score_summary.dart';
+import '../features/lab/suneung_lab_page.dart';
+import '../features/lab/manual_score/manual_score_entry_page.dart';
+import '../features/internal_grades/grade_pages.dart'
+    show internalLabEnabled, InternalLabEntry;
 import '../features/lab/lab_page.dart';
 import '../features/lab/lab_coming_soon_page.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
@@ -251,25 +255,35 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'school-record',
                     builder: (_, _) => const NestedPage(
                       title: '내신 LAB',
-                      child: LabComingSoonPage(
-                        title: '내신 LAB',
-                        lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
-                        note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
-                      ),
+                      child: internalLabEnabled
+                          ? InternalLabEntry()
+                          : LabComingSoonPage(
+                              title: '내신 LAB',
+                              lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
+                              note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
+                            ),
                     ),
                   ),
                   GoRoute(
                     path: 'csat-mock',
                     builder: (_, _) => const NestedPage(
                       title: '수능 LAB',
-                      child: ScoreOverviewPage(),
+                      child: SuneungLabPage(),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'score-input',
+                        builder: (_, _) => const ManualScoreEntryPage(),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'school-scores',
                     builder: (_, _) => const NestedPage(
                       title: '내신 분석',
-                      child: SchoolScorePage(),
+                      child: internalLabEnabled
+                          ? InternalLabEntry()
+                          : SchoolScorePage(),
                     ),
                   ),
                   GoRoute(

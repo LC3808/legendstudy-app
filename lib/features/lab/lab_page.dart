@@ -1,3 +1,4 @@
+import '../internal_grades/grade_pages.dart' show internalLabEnabled;
 import '../feedback/essay_feedback.dart';
 
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class LabPage extends StatelessWidget {
       const _LabServiceCard(
         icon: Icons.assessment_outlined,
         title: '수능 LAB',
-        subtitle: '모의고사·수능 성적을 바탕으로 영역별 강점과 보완점을 살펴보세요.',
+        subtitle: '모의고사·수능 채점부터 점수 입력, 오답 복습까지.',
         note: '모의고사·수능 준비를 위한 나만의 학습 저장소',
         available: true,
         route: '/lab/csat-mock',
@@ -35,7 +36,7 @@ class LabPage extends StatelessWidget {
         title: '내신 LAB',
         subtitle: '관심 대학을 기준으로 내신 성적의 강점과 보완점을 분석해요.',
         note: '내신 준비를 위한 나만의 학습 저장소',
-        available: false,
+        available: internalLabEnabled,
         route: '/lab/school-record',
       ),
     ],

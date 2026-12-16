@@ -1,3 +1,4 @@
+import '../../core/theme/app_theme.dart';
 import '../../shared/widgets/shell_widgets.dart';
 
 import 'package:flutter/material.dart';
@@ -99,41 +100,53 @@ class MyScoreSummary extends ConsumerWidget {
 }
 
 class ScoreOverviewPage extends ConsumerWidget {
-  const ScoreOverviewPage({super.key});
+  const ScoreOverviewPage({super.key, this.inLab = false});
+  final bool inLab;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final study = ref.watch(studyControllerProvider);
     final auth = ref.watch(authStateProvider);
     final owner = auth.value?.userId;
-    return ShellPage(
-      children: [
-        if (auth.hasError) ...[
-          const Text('로그인 상태를 확인하지 못했어요.'),
-          TextButton(
-            onPressed: () => ref.invalidate(authStateProvider),
-            child: const Text('다시 시도'),
-          ),
-        ] else if (!study.ready || auth.isLoading)
-          const LinearProgressIndicator()
-        else if (owner != null && study.signedInOwner != owner)
-          const LinearProgressIndicator()
-        else if (owner != null)
-          MockResultsPanel(key: ValueKey(owner), owner: owner, study: study)
-        else ...[
-          const Text('로그인 전 결과는 이 기기에만 보관돼요.'),
-          Text(mockScoreSummary(study.attempts)),
-          ScoringHistory(study: study),
-        ],
-        if (owner == null)
-          TextButton(
-            onPressed: () {
-              study.selectMock(true);
-              context.go('/study');
-            },
-            child: const Text('모의고사로 가기'),
-          ),
+    final children = <Widget>[
+      if (inLab && owner == null)
+        const Text('나의 성적 기록', style: AppTokens.sectionTitle),
+      if (auth.hasError) ...[
+        const Text('로그인 상태를 확인하지 못했어요.'),
+        TextButton(
+          onPressed: () => ref.invalidate(authStateProvider),
+          child: const Text('다시 시도'),
+        ),
+      ] else if (!study.ready || auth.isLoading)
+        const LinearProgressIndicator()
+      else if (owner != null && study.signedInOwner != owner)
+        const LinearProgressIndicator()
+      else if (owner != null)
+        MockResultsPanel(
+          key: ValueKey(owner),
+          owner: owner,
+          study: study,
+          inLab: inLab,
+        )
+      else ...[
+        const Text('로그인 전 결과는 이 기기에만 보관돼요.'),
+        Text(mockScoreSummary(study.attempts)),
+        ScoringHistory(study: study),
       ],
-    );
+      if (!inLab && owner == null)
+        TextButton(
+          onPressed: () {
+            study.selectMock(true);
+            context.go('/study');
+          },
+          child: const Text('모의고사로 가기'),
+        ),
+    ];
+    return inLab
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: children,
+          )
+        : ShellPage(children: children);
   }
 }
 
