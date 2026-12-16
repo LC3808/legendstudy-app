@@ -290,3 +290,9 @@ candidates; no writer integration, new architecture or Production change claimed
 [12/13 실행](https://github.com/LC3808/legendstudy-app/actions/runs/49087528907)에서 [고1](https://legendstudy.com/1755)·[고2](https://legendstudy.com/1756)는 existing_exam_identity. 12/7 KST에 교육청 1581204로 이미 활성 등록된 10월 시험의 게시일이 비어 있었다. [고3](https://legendstudy.com/1757)은 study_material로 수집. 홈은 별도 RPC 없이 활성 자료를 게시일 내림차순·ID 내림차순 6건, 접힘 2건으로 조회한다. 학년 필터 없음.
 
 Owner 예외 승인으로 2026-10-grade-1-national-mock 및 2026-10-grade-2-national-mock의 비어 있던 published_at만 RSS 발행 시각 12/10 KST 20:56:32·21:15:52로 반영. 고3 21:46:02 다음 두 자료와 기존 논술 확인. 원본 URL·제목·ID·파일·수정일 보존. 블로그 자료 추가 생성 없음. 자동 중복 차단은 유지되어 향후 같은 충돌은 원본별 검토 필요. 목록은 시험 메타데이터·오답노트 공통 시험명을 우선하고 시험 행 없는 명확한 모의고사 기출 제목만 시행 연월·학년으로 표시. 원문 검색 유지.
+
+## 자료 찾기 시험명 20261216
+
+APP92 3a37851b의 자료 찾기 SearchResultTile에서 목록 옵션과 시험 정보를 누락했다. 운영 1757은 학습자료로 원문을 보존한다. codex/materials-search-title-20261216의 2c2b1d28에서 홈과 같은 materialDisplayTitle 목록 규칙을 연결했다. 데이터·검색 조건·자료 분류·첨부 변경 없음.
+
+390dp Flutter 검수용 목록에서 수정 전 실패, 수정 후 2026년 10월 고3 모의고사와 고2·고1 확인. 원문 영어듣기 검색 유지. 검색 UI 및 제목 정리 41건 통과, 분석 이상 없음. IMPLEMENTED / TESTED. 실기기 NOT_TESTED. 차기 앱 빌드·배포 필요. 기존 APP92 서명본은 그대로 유지한다.
