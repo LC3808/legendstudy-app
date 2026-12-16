@@ -23,6 +23,7 @@ dependencies:
   crypto: ^3.0.7
   file_selector: 1.1.0
   share_plus: 10.1.4
+  image: ^4.10.1
   image_picker: ^1.2.3
   pdfrx: ^2.6.5
   # In-app purchase (Apple IAP + Google Play Billing) for 논술 Credit. The app

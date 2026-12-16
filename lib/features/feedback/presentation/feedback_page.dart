@@ -13,13 +13,17 @@ import 'feedback_history.dart';
 import '../domain/feedback_models.dart';
 
 class FeedbackPage extends ConsumerStatefulWidget {
-  const FeedbackPage({super.key});
+  const FeedbackPage({super.key, this.paper});
+  final String? paper;
   @override
   ConsumerState<FeedbackPage> createState() => _FeedbackPageState();
 }
 
 class _FeedbackPageState extends ConsumerState<FeedbackPage> {
-  final _title = TextEditingController();
+  late final _title = TextEditingController(
+    text: widget.paper == null ? '' : '시험지 신고',
+  );
+
   final _body = TextEditingController();
   FeedbackCategory _category = FeedbackCategory.inquiry;
   bool _submitting = false;
@@ -55,7 +59,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage> {
             FeedbackDraft(
               category: _category,
               title: title,
-              body: body,
+              body: widget.paper == null ? body : '${widget.paper}\n$body',
               appVersion: '0.1.0',
               buildNumber: '1',
               platform: platform,
@@ -90,10 +94,17 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage> {
   @override
   Widget build(BuildContext context) => ShellPage(
     children: [
-      FeedbackHistory(key: ValueKey('${ref.watch(authStateProvider).value?.userId}:$_historyGeneration')),
+      FeedbackHistory(
+        key: ValueKey(
+          '${ref.watch(authStateProvider).value?.userId}:$_historyGeneration',
+        ),
+      ),
       const SizedBox(height: 24),
       const SectionHeader('문의·건의사항'),
-      const EssayFeedback(bugOnly: true),
+      if (widget.paper == null)
+        const EssayFeedback(bugOnly: true)
+      else
+        Text(widget.paper!),
       const Text('비밀번호, 주민등록번호 등 민감한 개인정보는 입력하지 마세요.'),
       const SizedBox(height: 16),
       DropdownButtonFormField<FeedbackCategory>(

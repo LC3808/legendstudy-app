@@ -112,7 +112,7 @@ void main() {
               format: ui.ImageByteFormat.png,
             );
             final directory = Directory(
-              'wiki/assets/internal-lab-ui-quality/after',
+              '/private/tmp/legendstudy-app94-render',
             );
             await directory.create(recursive: true);
             await File('${directory.path}/school-$screen-${variant.name}.png')
@@ -150,8 +150,22 @@ void main() {
             variant.scale > 1.4 ? b.top - a.bottom : b.left - a.right,
             greaterThanOrEqualTo(LabSpace.button),
           );
-
         }
+        await mount(
+          ExamSetup(
+            SchoolExamRecord({'exam_name': '중간고사', 'subject': '수학'}),
+            repo,
+          ),
+        );
+        expect(
+          t
+              .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '10문항'))
+              .selected,
+          isTrue,
+        );
+        expect(find.text('실전'), findsOneWidget);
+        expect(find.text('원본 시험 전체'), findsOneWidget);
+        await shot('generation');
         await mount(SchoolExamUploadPage(repository: repo));
         final examName = find.ancestor(
           of: find.byWidgetPredicate(

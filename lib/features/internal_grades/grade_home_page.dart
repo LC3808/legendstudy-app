@@ -1,3 +1,5 @@
+import '../school_exams/school_exams_page.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -392,6 +394,8 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             const SizedBox(height: LabSpace.section),
             if (widget.schoolExams == null)
               const Text('우리 학교 시험 대비 · 준비 중', style: AppTokens.secondary)
+            else if (widget.schoolExams is SchoolExamsPage)
+              SchoolExamMenu(onOpen: (page) => open(page))
             else
               feature(
                 '우리 학교 시험 대비',

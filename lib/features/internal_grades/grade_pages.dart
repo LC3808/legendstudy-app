@@ -1,3 +1,5 @@
+import '../school_exams/school_exams_page.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -130,6 +132,9 @@ class InternalLabEntry extends ConsumerWidget {
     }
     final targets = ref.watch(interestedUniversitiesProvider);
     return GradeHome(
+      schoolExams: enabled['school_exams'] == true
+          ? const SchoolExamsPage()
+          : null,
       targetSummary: targets.hasError
           ? '목표 정보를 불러오지 못했어요.'
           : targets.isLoading
