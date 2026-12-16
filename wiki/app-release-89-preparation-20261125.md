@@ -595,3 +595,16 @@ Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌
 - app92.aab SHA256 bf5a649853684eed022abd48e15536dac313335d7b748de1b2ff6c8c6c8df72d
 - legendstudy_app.ipa SHA256 bdbd7a94fb4016e324bad9312fda863ae023d86e04ddb35a838783f63532cf70
 - Owner가 출시를 직접 진행하도록 변경. Android BUILT, 파일 선택 취소, 업로드 없음. iOS UPLOADED, 이전 지시로 시작한 전송이 15:58 KST Transporter에서 완료되어 Apple 처리 중. 빌드 재업로드 불필요. 양쪽 심사 미제출·미출시. RELEASE_CONFIRMATION_PENDING.
+
+## APP93 2026-12-16
+
+12월 16일 공개 Store 확인 결과 [Apple](https://apps.apple.com/kr/app/id6820826957)과 [Google Play](https://play.google.com/store/apps/details?id=com.legendstudy.app)는 APP92 1.0.10 RELEASED. 기존 제품 3a37851b와 이전 산출물 보존. 실제 공개 시각과 비공개 업로드 번호는 확인하지 못했다.
+
+APP93 제품 `74326bb05827236dccef02a7870cc5c83e068608` (codex/app93-lab-integration-20261216). Android와 iOS 1.0.11(93) IMPLEMENTED, TESTED(아래 범위), BUILT. 업로드·제출은 Owner 담당. UPLOADED / SUBMITTED / APPROVED / RELEASED 확인 전으로 RELEASE_CONFIRMATION_PENDING. 양대 콘솔 93 중복 여부 NOT_TESTED.
+
+- [수능 LAB](suneung-lab-manual-score-input-ui-2026-12-16.md)의 성적 직접 입력·시험별 기록과 기존 자동채점·오답노트, 학습 개인 순위·학교 순위, 홈 D-Day 터치, 학교·대학 선택 연출, 급식 자랑 유지. [내신 무료 범위와 후속](internal-lab-phase0-20261212.md#app93-2026-12-16).
+- 실제 로그인 직후 홈 달력에서 관심 대학 Provider 갱신이 위젯 빌드와 겹치는 오류 수정. 신규 목표 설정 시 기존 프로필을 덮어쓰지 않고 누락된 본인 프로필만 초기화. 미지원 기능은 준비 중.
+- 통합 실행 3198 통과, 11 건너뜀, 12 실패. 자료 시험명·검색 필드·LAB 경로의 이전 기대값 수정과 달력 오류 수정 후 실패한 12건 각각 재검증 통과. 최종 로그인·달력 19건 통과, Flutter Analyze lib/test 문제 없음. 전체 재실행은 하지 않았다. 실기기는 분리 검수 앱으로 확인했다. Store 서명 파일 자체의 설치 검증은 NOT_TESTED.
+- 전달 경로 `~/Downloads/LegendStudy_APP93_1.0.11_93_74326bb0/`. SHA256SUMS, Runner.xcarchive와 QA 화면 포함. 두 바이너리에서 플랫폼별 Firebase 공개 구성, 성적·목표 RPC, 오답노트·급식 경로 확인.
+- Android `app93.aab` SHA256 `8365dac770346ceed9bb8302e27ea814de0d6cf96d1821edad8ec1bf401d74ee`. Manifest com.legendstudy.app 1.0.11(93), jarsigner 검증 및 기존 업로드 인증서 일치. 최초 개발용 플러그인 참조로 실패하여 Flutter 등록 목록 재생성 후 성공.
+- iOS `legendstudy_app.ipa` SHA256 `9232599825a024d949e64df1f0a8257b3ac8f2a5eb0c822ccd7e78916a025318`. Info.plist com.legendstudy.app 1.0.11(93), Apple Distribution, codesign strict 통과.

@@ -47,3 +47,7 @@ APP92 3a37851b 이후 시험명 2c2b1d28, 공부 순위 937c7a8d, D-Day 887285f9
 - 실기기는 01d0c0dd 기반 별도 QA 식별자와 테스트 대역을 사용했다. 네이티브 정식 빌드와 운영 저장을 동시에 검증한 결과로 해석하지 않는다. 기존 순위·달력 검증을 유지한다. 스토어 업로드·출시 없음.
 - Galaxy [수능 LAB](assets/app93-csat/android/csat.png) · [점수 입력](assets/app93-csat/android/input.png) · [내신 입력](assets/app93-csat/android/internal.png). 입력·정정·삭제·오답노트 동선 진행 후 테스트 전환 시 ProviderScope 오류 발생. 내신을 별도로 분리해 두 과목 메모리 저장 통과. 작은 화면에서 등급 입력 순번이 달라져 캡처는 한국사 3등급이다.
 - iPhone [수능 LAB](assets/app93-csat/ios/csat.png) · [점수 입력](assets/app93-csat/ios/input.png) · [내신 입력](assets/app93-csat/ios/internal.png). 초기 검수에서 키보드 입력이 기존값으로 남았다. 분리 앱 재설치 승인 후 테스트 입력 채널 등록과 과목 키 지정으로 재실행해 88.5→91.25 수정, 삭제, 국어 92.5·수학 0·영어 3등급 일괄 전송, 오답노트 연결, 내신 두 과목 메모리 저장 통과. 드라이버 종료 단계에서 앱 자동 중지 실패. 사용자 키보드 직접 조작은 별도다.
+
+## APP93 정식 빌드
+
+이전 검수 이후 [내신 운영 연결](internal-lab-phase0-20261212.md#app93-2026-12-16)과 [서명 빌드](app-release-89-preparation-20261125.md#app93-2026-12-16)를 완료했다. 수능 LAB 분석·대학 조회는 준비 중이다.

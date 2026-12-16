@@ -4,13 +4,13 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
-**내신 LAB PARTIAL:** 선택 UI 후보. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI자체예시8문항·기출미검증. 실제Auth/Storage·총점·운영미완,HOLD.
+**내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). 시험지·AI 보류.
 
-APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) eccf2830 PARTIAL·수능 직접 입력 운영 CRUD 통과·내신 OFF.
+APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 제품 74326bb0 BUILT.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
-**APP92 PARTIAL** [급식 운영·제출](app-release-89-preparation-20261125.md#app92-급식-최종-20261215). 서버 ON/알림 OFF. v4 사진·신고·차단 실검수. OFF 산출물 제출 금지.
+[급식](app-release-89-preparation-20261125.md#app92-급식-최종-20261215) ON, 알림 OFF.
 
 [앱 KPI](app-usage-analytics-implementation-20261115.md) 회원RPC·WEB 운영. GA4 기기검수 대기.
 
@@ -36,18 +36,18 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 ## APP 실제 출시와 다음 후보
 
-**Android/iOS APP91 1.0.9(91) RELEASED** — 2026-12-12 Owner 출시완료확인. 소스9d668c2d·AAB/IPA 해시일치·Archive보존. [출시·잔여운영검증](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료). APP92 1.0.10(92) Android BUILT / iOS UPLOADED·양쪽 심사 미제출. APP90/89보존. [APP88 검사 기준](pdf-white-screen-hotfix-20261117.md).
+APP92 1.0.10(92) RELEASED. [APP93 1.0.11(93)](app-release-89-preparation-20261125.md#app93-2026-12-16) Android/iOS BUILT. Owner 제출 대기.
 
 ## 운영 상태와 DB
 
-- WEB: source `dd71b63`/Pages `224662a3` 무료2 안내12/7 배포. 대상외2723자산·API·설정 보존. [배포·검증](signup-credit-policy-two-20261125.md). 개발 CLOSED, 로그인안내·APP표시는 최종QA로 이관.
+- WEB 42031ec Pages 0d932e91 배포. [무료 정책](signup-credit-policy-two-20261125.md).
 - Essay Worker: `29f4f6cc-433f-4e8e-8da4-9ca5710f2e71`,11/22 배포·11/25 확인. 관리자 복구/정확 인용 보정 운영, 부분 재생성·신규 상한은 비활성. [런타임](admin-recovery-runtime-fix-20261122.md).
 - DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은12/7 APPLIED. WEB2 일치확인. 모든 migration이 적용됐다는 뜻은 아니다.
 - 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
 
 ## 진행·미완료·승인·다음 작업
 
-**신규개발 최우선:** 내신 목표/그래프 검수판 확인→Hosted 계정·삭제검증·최종요강 보완. 물리 촬영은 이번 범위 제외. 운영 적용은 Owner 결정.
+12/30 이후 신규 검수 계정 탈퇴 실제 삭제 확인.
 
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
@@ -81,21 +81,21 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 ```json
 {
   "wiki_branch": "main",
-  "last_verified": "2026-12-15",
+  "last_verified": "2026-12-16",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"3a37851b288a857ffee75e171fa8f0330a02c991","branch":"codex/meal-release-integration-20261212","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.10","artifact_build":92,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
-  "unreleased": ["APP92 1.0.10(92) Android BUILT / iOS UPLOADED, Owner RELEASE_CONFIRMATION_PENDING","내신A/B/C·소비자UI 격리검수;운영Migration/배포미승인·프리미엄HOLD"],
-  "web": {"source":"b815269a12032e89b52055911b9e7f279a73e64b","deployment":"2a1b2f4e-d096-4a7c-96a7-5bf16783fbb9","state":"DEPLOYED","evidence":"app-usage-analytics-implementation-20261115.md"},
+  "candidate": {"source":"74326bb05827236dccef02a7870cc5c83e068608","branch":"codex/app93-lab-integration-20261216","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.11","artifact_build":93,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "unreleased": ["APP93 1.0.11(93) 양 OS BUILT, Owner RELEASE_CONFIRMATION_PENDING","시험지·AI·프리미엄 HOLD"],
+  "web": {"source":"42031eca9eb322f87eb58691625e71e3435ff01f","deployment":"0d932e91-2e34-45b0-b3d1-eb64fce61e5a","state":"DEPLOYED","evidence":"internal-lab-phase0-20261212.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
-  "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI APPLIED",
+  "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
-  "development": {"app":"codex/internal-lab-phase1-20261212","backend":"codex/material-service-app-20261022","web":"codex/lab-admin-operations-20261114"},
+  "development": {"app":"codex/app93-lab-integration-20261216","backend":"codex/internal-lab-phase1-20261212","web":"codex/app93-free-grades-20261216"},
   "work": ["내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계·E18 별도 보완"],
   "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["내신목표/그래프검수·Hosted계정검증·공식rule/AI연결;전면설계반복없음","배포후 dedicated계정 Auth/탈퇴HTTP/학습·배지queue·오답실사용·성능검증","콘텐츠검증유형만확대/권리·운영공개별도"],
+  "next": ["Owner 제출","12/30 이후 탈퇴 삭제 확인","시험지 2차 개발"],
   "release_record_scope": "APP88 historical source baseline for existing checker; latest public release is current_store_release",
-  "current_store_release": {"version":"1.0.9","build":91,"source":"9d668c2d96519557ddcdd44b52c1f12d69a75b27","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-12","released_on":"2026-12-12","date_basis":"Owner confirmation; exact platform public timestamps not independently verified","evidence":"app-release-89-preparation-20261125.md"}
+  "current_store_release": {"version":"1.0.10","build":92,"source":"3a37851b288a857ffee75e171fa8f0330a02c991","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-16","date_basis":"Public versions observed 2026-12-16, exact publication dates unverified","evidence":"app-release-89-preparation-20261125.md"}
 }
 ```

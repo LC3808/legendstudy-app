@@ -1,3 +1,7 @@
+## 2026-12-16 APP93 정식 빌드
+
+[내신 운영·WEB](internal-lab-phase0-20261212.md#app93-2026-12-16) 성적·목표 ON. [74326bb0 양 OS 서명 빌드](app-release-89-preparation-20261125.md#app93-2026-12-16) 완료. Owner 제출 대기. 12/30 이후 탈퇴 삭제 확인.
+
 ## 2026-12-16 APP93 운영 연결 PARTIAL
 
 [수능 직접 입력 운영 CRUD와 양 OS 화면](suneung-lab-manual-score-input-ui-2026-12-16.md#app93-운영-연결-2026-12-16) · [선택 UI](personalization-motion-ux.md) eccf2830 · [내신 전용 키·자체 제작 예시 8문항, 실제 기출 미검증](internal-lab-phase0-20261212.md#app93-운영-연결-2026-12-16) b67f57d9. 내신 운영 OFF, 신규 결제 HOLD.
