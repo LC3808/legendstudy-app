@@ -55,6 +55,21 @@ class SchoolQuestion:
                       'explanation':tuple(value['explanation']),'evidence':tuple(value['evidence'])})
 
 
+def inline_math(value):
+    '''Strip only paired presentation delimiters, never filter away commands.'''
+    import re
+    value=value.strip()
+    for left,right in (('$$','$$'),('$','$'),(r'\(',r'\)'),(r'\[',r'\]')):
+        if value.startswith(left) and value.endswith(right):
+            value=value[len(left):-len(right)].strip()
+            break
+    require(bool(value) and len(value)<=500 and '$' not in value
+            and not any(ord(c)<32 for c in value),'UNSAFE_MATH')
+    allowed=set('frac sqrt times div cdot pm mp le leq ge geq ne neq approx equiv infty pi theta alpha beta gamma Delta sum prod int lim sin cos tan log ln left right overline vec angle triangle parallel perp circ in notin subset cup cap to rightarrow ldots cdots'.split())
+    require(all(token in allowed for token in re.findall(r'\\([A-Za-z]+)',value)),'UNSAFE_MATH')
+    return value
+
+
 def validate_blocks(blocks):
     require(isinstance(blocks,(list,tuple)) and 1 <= len(blocks) <= 12,'BLOCKS')
     for b in blocks:
@@ -66,6 +81,7 @@ def validate_blocks(blocks):
             text(b[key],3000 if key=='text' else 500)
             require(bool(b[key].strip()),'EMPTY_BLOCK')
         if key=='latex':
+            inline_math(b[key])
             require(not any(x in b[key] for x in ('\\input','\\include','\\write','\\href','\\url','\\newcommand','\\def','\\begin')),'UNSAFE_MATH')
         if key=='table':
             t=b[key];shape(t,'headers rows');require(isinstance(t['headers'],list) and 1<=len(t['headers'])<=6,'TABLE_COLUMNS')

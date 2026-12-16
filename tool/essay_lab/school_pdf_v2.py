@@ -11,7 +11,7 @@ from uuid import uuid4
 from xml.sax.saxutils import escape
 
 from .live_worker import require
-from .school_content_v2 import SUBJECTS, validate_paper
+from .school_content_v2 import SUBJECTS, validate_paper, inline_math
 
 FONT_URL='https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf'
 LICENSE_URL='https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/OFL.txt'
@@ -115,7 +115,7 @@ def render_paper(paper,sources,*,answers=False,validation_mode="fixture"):
         for b in values:
             if b['kind']=='text':rendered.append(para(b['text']))
             elif b['kind']=='math':
-                raw=BytesIO();math_to_image('$'+b['latex']+'$',raw,prop=FontProperties(size=16),dpi=300,format='png',color='#17233B')
+                raw=BytesIO();math_to_image('$'+inline_math(b['latex'])+'$',raw,prop=FontProperties(size=16),dpi=300,format='png',color='#17233B')
                 raw.seek(0);from PIL import Image as Raster
                 with Raster.open(raw) as img:iw,ih=img.size
                 raw.seek(0);scale=min(1,430/(iw*72/300));rendered.append(Image(raw,width=iw*72/300*scale,height=ih*72/300*scale,hAlign='LEFT'));rendered.append(Spacer(1,12))

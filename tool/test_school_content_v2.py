@@ -13,6 +13,12 @@ from tool.essay_lab.school_pdf_v2 import render_paper
 from tool.essay_lab.live_worker import Unknown
 
 class MultiContentTests(unittest.TestCase):
+    def test_inline_presentation_and_unsafe_commands(self):
+        self.assertEqual(inline_math(r'\(\frac{1}{2}\)'),r'\frac{1}{2}')
+        self.assertEqual(inline_math('$x^2$'),'x^2')
+        for expr in (r'\input{secret}',r'\begin{array}',r'$x$y$',r'\href{x}'):
+            with self.assertRaises(Invalid): inline_math(expr)
+
     def setUp(self):self.sources=fixture_sources();self.paper=authored_paper(self.sources)
     def test_five_subject_typed_analysis_objective_question_answer_explanation(self):
         self.assertEqual(len(self.paper['items']),10);self.assertEqual(len(self.paper['analyses']),5)

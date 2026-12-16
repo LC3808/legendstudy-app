@@ -91,7 +91,7 @@ create function public.school_exam_search(p_filters jsonb default '{}',p_own boo
 begin
  if p_filters is null or jsonb_typeof(p_filters)<>'object' or exists(select 1 from jsonb_object_keys(p_filters)k where k not in ('office_code','school_code','school_name','academic_year','grade','semester','exam_type','subject')) then raise exception 'INVALID_FILTER';end if;
  if p_own and (auth.uid() is null or not public.account_service_allowed())then raise exception 'AUTH_REQUIRED';end if;
- return(select coalesce(jsonb_agg(x.row),'[]')from(select (select jsonb_object_agg(k,u.metadata->k) from unnest(array['office_code','school_code','school_name','academic_year','grade','semester','exam_type','exam_name','subject','curriculum','publisher','textbook','scope','exam_date'])k)||jsonb_build_object('id',u.id,'revision',u.revision,'status',u.status,'synthetic',u.synthetic,'material_role',u.material_role,'can_withdraw',p_own)row from public.school_exam_uploads u where
+ return(select coalesce(jsonb_agg(x.row),'[]')from(select (select jsonb_object_agg(k,u.metadata->k) from unnest(array['office_code','school_code','school_name','academic_year','grade','semester','exam_type','exam_name','subject','curriculum','exam_date'])k)||jsonb_build_object('id',u.id,'revision',u.revision,'status',u.status,'synthetic',u.synthetic,'material_role',u.material_role,'can_withdraw',p_own,'ai_allowed',coalesce((select v.ai_allowed from public.school_exam_versions v where v.upload_id=u.id),false))row from public.school_exam_uploads u where
  (case when p_own then u.owner_id=auth.uid() else u.status='approved' and u.rights_approved and u.technical_approved and exists(select 1 from public.school_exam_assets a where a.upload_id=u.id and a.validated and a.public_path is not null and a.public_sha256 is not null and a.public_mime is not null and a.public_page_count is not null) end)
  and not exists(select 1 from jsonb_each_text(p_filters)f where f.value is not null and f.value<>'' and (case when f.key in ('school_name','subject') then position(lower(f.value) in lower(coalesce(u.metadata->>f.key,'')))=0 else (u.metadata->>f.key)is distinct from f.value end)) order by u.created_at desc,u.id limit 50)x);
 end $$;
@@ -131,4 +131,84 @@ grant execute on function public.school_exam_object_allowed(text,boolean,boolean
 create policy school_source_insert on storage.objects for insert to authenticated with check(bucket_id='school-exam-private' and public.school_exam_object_allowed(name,true,false));
 create policy school_source_read on storage.objects for select to authenticated using(bucket_id='school-exam-private' and public.school_exam_object_allowed(name,false,false));
 create policy school_derivative_read on storage.objects for select to anon,authenticated using(bucket_id='school-exam-public' and public.school_exam_object_allowed(name,false,true));
+-- Loaded only inside candidate.sql's disposable cluster transaction.
+create table public.school_exam_registry(
+ id uuid primary key default gen_random_uuid(), context jsonb unique not null);
+create table public.school_exam_versions(
+ upload_id uuid primary key references public.school_exam_uploads on delete cascade,
+ registry_id uuid not null references public.school_exam_registry,
+ version bigint generated always as identity unique,
+ fingerprint text not null, unique(registry_id,fingerprint),
+ pages jsonb, analysis jsonb, ai_allowed boolean not null default false,
+ privacy_checked boolean not null default false,
+ reward text not null default 'pending' check(reward in ('pending','test','void')),
+ created_at timestamptz not null default now());
+create table public.school_exam_jobs(
+ id uuid primary key default gen_random_uuid(),
+ upload_id uuid not null references public.school_exam_versions on delete cascade,
+ student uuid not null references auth.users on delete cascade,
+ options jsonb not null, entitlement text check(entitlement in ('fixture','subscription','points')),
+ status text not null default 'hold' check(status in ('hold','queued','running','ready','failed')),
+ questions text unique, solutions text unique, created_at timestamptz default now(),
+ unique(student,upload_id,options));
+alter table public.school_exam_registry enable row level security;
+alter table public.school_exam_versions enable row level security;
+alter table public.school_exam_jobs enable row level security;
+revoke all on public.school_exam_registry,public.school_exam_versions,public.school_exam_jobs from public,anon,authenticated;
+
+create function public.school_exam_index() returns trigger language plpgsql security definer set search_path='' as $$
+declare ctx jsonb; reg uuid; digest text;
+begin
+ if new.status='quarantined' and old.status='uploading' then
+  select jsonb_object_agg(k,lower(trim(new.metadata->>k))) into ctx from unnest(array['office_code','school_code','academic_year','grade','semester','exam_type','subject','curriculum'])k;
+  insert into public.school_exam_registry(context)values(ctx) on conflict do nothing;
+  select id into strict reg from public.school_exam_registry where context=ctx;
+  select encode(sha256(convert_to(string_agg(source_sha256,',' order by source_sha256),'UTF8')),'hex') into digest from public.school_exam_assets where upload_id=new.id;
+  insert into public.school_exam_versions(upload_id,registry_id,fingerprint) values(new.id,reg,digest);
+ elsif new.status='withdrawn' then
+  update public.school_exam_versions set ai_allowed=false,reward='void',pages=null,analysis=null where upload_id=new.id;
+  delete from public.school_exam_jobs where upload_id=new.id;
+ end if;
+ return new;
+end $$;
+create trigger school_exam_index after update of status on public.school_exam_uploads for each row execute function public.school_exam_index();
+
+create function public.school_exam_request(p_id uuid,p_count int,p_level text,p_scope text) returns uuid language plpgsql security definer set search_path='' as $$
+declare opts jsonb; result uuid;
+begin
+ if auth.uid() is null or not public.account_service_allowed() or coalesce(p_count,0) not in (5,10,20) or coalesce(p_level,'') not in ('basic','standard','advanced') or length(coalesce(p_scope,''))>200 then raise exception 'INVALID_REQUEST'; end if;
+ perform 1 from public.school_exam_versions v join public.school_exam_uploads u on u.id=v.upload_id
+ where u.id=p_id and u.status='approved' and u.rights_approved and u.technical_approved and u.material_role='question' and v.privacy_checked and v.ai_allowed for share;
+ if not found then raise exception 'UNAVAILABLE';end if;
+ opts=jsonb_build_object('count',p_count,'level',p_level,'scope',coalesce(nullif(trim(p_scope),''),'전체'));
+ insert into public.school_exam_jobs(student,upload_id,options) values(auth.uid(),p_id,opts)
+ on conflict(student,upload_id,options) do nothing;
+ select id into strict result from public.school_exam_jobs where student=auth.uid() and upload_id=p_id and options=opts;
+ return result;
+end $$;
+create function public.school_exam_library()returns jsonb language sql stable security definer set search_path='' as $$
+ select coalesce(jsonb_agg(jsonb_build_object('title',u.metadata->>'exam_name','subject',u.metadata->>'subject','options',j.options,'status',j.status,
+ 'questions',case when j.status='ready' then j.questions end,'solutions',case when j.status='ready' then j.solutions end) order by j.created_at desc),'[]')
+ from public.school_exam_jobs j join public.school_exam_uploads u on j.upload_id=u.id join public.school_exam_versions v on v.upload_id=u.id
+ where j.student=auth.uid() and public.account_service_allowed() and u.status='approved' and u.rights_approved and u.technical_approved and v.privacy_checked and v.ai_allowed
+$$;
+revoke all on function public.school_exam_request(uuid,int,text,text),public.school_exam_library(),public.school_exam_index() from public;
+grant execute on function public.school_exam_request(uuid,int,text,text),public.school_exam_library() to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)values('school-exam-results','school-exam-results',false,20971520,array['application/pdf']);
+create policy school_exam_results on storage.objects for select to authenticated using(bucket_id='school-exam-results' and exists(select 1 from jsonb_array_elements(public.school_exam_library()) f where name in (f->>'questions',f->>'solutions')));
+create function public.school_result_cleanup() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ insert into public.school_exam_erasure_jobs(bucket,path) select 'school-exam-results',p from unnest(array[old.questions,old.solutions])p where p is not null on conflict do nothing;
+ return old;
+end $$;
+create trigger school_result_cleanup before delete on public.school_exam_jobs for each row execute function public.school_result_cleanup();
+create function public.school_exam_check_publication() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if new.status='approved' and not exists(select 1 from public.school_exam_versions where upload_id=new.id and privacy_checked) then raise exception 'PRIVACY_REQUIRED';end if;
+ if new.status='approved' and old.status is distinct from 'approved' then
+  insert into public.school_exam_contribution_events(upload_id,actor_id,event_type,revision)values(new.id,new.owner_id,'eligible_'||new.material_role,new.revision) on conflict do nothing;
+ end if;
+ return new;
+end $$;
+create trigger publication before update of status on public.school_exam_uploads for each row execute function public.school_exam_check_publication();
 commit;

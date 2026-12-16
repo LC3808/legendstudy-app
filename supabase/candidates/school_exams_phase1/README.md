@@ -46,3 +46,9 @@ PDF pages are previewable; ordering/deletion works between uploaded files (each 
 - No production migration, storage upload, real content publication, paid AI, entitlement activation, or shared exam identity change. Hosted JWT/Storage review workflow, real school-content rights review, native picking/export on physical devices and WEB browser download E2E remain unverified here.
 
 2026-12-12 integrated WEB follow-up: actual Flutter browser PDF rendering showed the synthetic question text; the free-download action returned a 752-byte PDF (`sha256 918591af6d0cf0a3125cb0fe896f582d4b05d3dd2b2538e5f674c05fe211fdfb`). This supersedes the earlier WEB download NOT_TESTED entry only. Physical native file-picker/save remains NOT_TESTED.
+
+## APP94 isolated extension
+
+Run from repository root on macOS with PostgreSQL 17 and Vision. Install requirements-scan.txt and tool/essay_lab/requirements_school_pdf.txt in a disposable venv. Supply SCHOOL_PDF_FONT as in school_pdf_v2.py. Run PYTHONPATH=. python3 supabase/candidates/school_exams_phase1/test_isolated.py --journey. No live credentials or paid provider. Storage objects are emulated. Only the authored synthetic digest resolves to test questions. The test stamps synthetic permissions and ready results explicitly.
+
+worker.prepare expects a trusted psycopg connection and private Supabase storage adapter. A successful scan only moves to review_pending. Verify reviewed metadata, privacy and publication rights before approval. The OCR strip mask is heuristic and can miss handwriting or mask printed content. Keep originals private. New versions append, contributions stay pending or test. AI rights are separate. Jobs stay on hold until entitlement and dispatch integration. No hosted installation. Discard the isolated database and temporary files to roll back.

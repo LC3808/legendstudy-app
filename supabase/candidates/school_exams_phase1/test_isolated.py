@@ -43,7 +43,16 @@ insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000
   check('other user storage invisible',sql("set role authenticated;set request.uid='00000000-0000-0000-0000-000000000002';select count(*)from storage.objects;").strip().endswith('0'))
   denied('client self approval denied',prefix+f"update school_exam_uploads set status='approved'where id='{eid}';")
   denied('pending lifecycle blocked',prefix+"set request.blocked='yes';"+begin)
+  denied('no privacy attestation',f"update school_exam_uploads set status='approved' where id='{eid}'")
+  sql(f"update school_exam_versions set privacy_checked=true where upload_id='{eid}'")
   sql(f"update school_exam_assets set validated=true,public_path='synthetic/'||id,public_sha256=source_sha256,public_mime=mime,public_page_count=page_count;update school_exam_uploads set status='approved',rights_approved=true,technical_approved=true,synthetic=true where id='{eid}';")
+  student_b=prefix.replace(uid,uid[:-1]+'2')
+  request=f"select school_exam_request('{eid}',10,'standard','');"
+  denied('separate AI consent',student_b+request)
+  sql(f"update school_exam_versions set ai_allowed=true,reward='test' where upload_id='{eid}'")
+  check('one request per version and options',sql(student_b+request)==sql(student_b+request))
+  check('no paid calls', 'hold' in sql(student_b+"select school_exam_library()"))
+  check('A cannot see B jobs',sql(prefix+"select school_exam_library()").strip().endswith('[]'))
   check('approved synthetic searchable',len(json.loads(sql("set role anon;select school_exam_search('{}',false);").strip().splitlines()[-1]))==1)
   denied('private filter inference denied',"set role anon;select school_exam_search('{\"private_note\":\"DO_NOT_PUBLISH\"}',false);")
   check('private metadata not exposed', 'DO_NOT_PUBLISH' not in sql("set role anon;select school_exam_search('{}',false);"))
@@ -73,6 +82,10 @@ insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000
   check('account cascade assets',sql('select count(*)from school_exam_assets;').strip()=='0')
   check('account cascade contributions',sql('select count(*)from school_exam_contribution_events;').strip()=='0')
   check('orphan storage no client access',sql(prefix+'select count(*)from storage.objects;').strip().endswith('0'))
+  if '--journey' in __import__('sys').argv:
+   from journey import journey
+   sql(f"insert into auth.users values('{uid}') on conflict do nothing")
+   journey(p,sql,prefix,student_b,check,denied,meta,port)
   result=dict(checks=checks,count=len(checks),status='PASS',scope='local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED')
   (ROOT/'test-result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps(result,ensure_ascii=False))
  finally:run([BIN+'pg_ctl','-D',str(p/'db'),'stop','-m','immediate'])

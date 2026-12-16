@@ -1,0 +1,4 @@
+opencv-python-headless==5.1.0.95
+PyMuPDF==2.2
+pillow==13.0.0
+psycopg[binary]==3.3.10
