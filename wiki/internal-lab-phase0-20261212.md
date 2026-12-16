@@ -937,3 +937,12 @@ Owner가5과목10문항/최대15호출/예상$2.72/로컬상한$5를승인했다
 - [화면](internal-lab-ui-spec.md#app94-수업-자료-20261216) · [저장 및 요청](internal-lab-api-spec.md#app94-수업-자료-20261216). 기출 단독 A, 학교 기출 없이 수업 자료 단독 B, 같은 과목의 기출과 수업 자료 결합 C를 격리 DB에서 기존 SchoolContentWorker 입력까지 확인. 검수용 OCR과 권한 상태 주입. 외부 모델 호출·실제 결과 생성·실지급 없음.
 - 격리 PostgreSQL --journey 73 PASS(누적). 검증된 본인 묶음 재사용, 타인 조회·첨부 및 공개 차단, 미동의 차단, 기여 제외, 철회와 요청 정리 포함. 수식·분리 PDF 등 콘텐츠 18 PASS. Flutter 변경 범위 analyze PASS, 시험지·렌더 테스트 11 PASS(화면 4조건 포함), WEB tsc 및 모의 테스트 2 PASS.
 - NOT_TESTED: 실제 학교 자료와 실기기·Hosted JWT/Storage, 분석 캐시의 실운영 재사용, 기존 유료 실행기에서 독립 풀이·PDF까지의 연결. 요청은 hold이다. 전용 INTERNAL_LAB_OPENAI_API_KEY만 사용한다. 실제 자료와 비용 범위 확정 후 각 과목에서 같은 난이도·문항 수로 A와 C의 시험 범위 일치, 출제 방식, 독창성, 정답 유일성, 해설을 대조한다. B의 독립 사용도 검증한다. 국어는 근거와 선지, 영어는 문맥·어법, 수학은 정의역·수식 출력과 독립 풀이를 확인한다.
+
+## APP94 비공개 연결 20261216
+
+[수업 자료 결정](#app94-수업-자료-20261216)을 이어서 적용했다. APP [81d785e0](https://github.com/LC3808/legendstudy-app/commit/81d785e0), Backend [f0820a9a](https://github.com/LC3808/legendstudy-app/commit/f0820a9a), WEB [a53fa9d4](https://github.com/LC3808/legendstudy-lab/commit/a53fa9d4) 브랜치 push. main에는 문서만 반영한다.
+
+- TESTED. 임시 PostgreSQL과 모의 Storage에서 합성 자료 79건 검사 통과. A 원본 보존, 스캔과 OCR, Registry 버전, 정리본 해시 불일치 차단, 권한 확인 후 B 검색과 다운로드, 중복 기여 방지, 철회, 개인 자료 비공개와 기여 제외를 확인했다. 두 계정 제한 SQL은 로컬 트랜잭션에서 제3자와 익명 접근 제한 확인 후 롤백했다.
+- 기출 단독, 수업 자료 단독, 결합 입력을 검증했다. 수학 모의 응답으로 독립 풀이와 정답 검토, A4 문제지 및 정답·해설 분리 저장, 재요청 시 재호출 방지를 확인했다. 실제 모델과 학교 자료의 수식 정확도는 NOT_TESTED. 국영수 실자료와 비용 범위 확정 전 유료 호출 금지. 신규 결제와 실제 포인트 지급 HOLD.
+- Flutter 분석 및 합성 PDF 렌더링 테스트 통과. WEB 테스트 2건, TypeScript 통과. [화면](internal-lab-ui-spec.md#app94-pdf-20261216) · [서버](internal-lab-api-spec.md#app94-비공개-검수-20261216).
+- APPROVAL_PENDING / DEPLOYMENT_PENDING. 운영 조회에서 성적·목표 ON, 시험지·생성 OFF, 시험지 업로드 테이블과 전용 버킷 없음. 운영 변경 없음. 승인 후 전용 SQL과 서버 실행 환경을 적용하고 실제 JWT, Storage, A 등록 → B 열람과 철회, 검수 파일 정리를 확인한다. 실기기 촬영 및 운영 APP·WEB 연동 NOT_TESTED. 자동 작업 배정과 일반 공개 전환은 남아 있다.

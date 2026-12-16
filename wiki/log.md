@@ -1,3 +1,7 @@
+## 2026-12-16 APP94 비공개 연결 PARTIAL
+
+[시험지 검수와 PDF 전달](internal-lab-phase0-20261212.md#app94-비공개-연결-20261216). 격리 79 PASS. 운영 테이블과 버킷 미설치. 검수 계정 간 실서비스 확인 대기.
+
 ## 2026-12-16 APP94 개인 수업 자료 PARTIAL
 
 [국영수 우선 및 세 가지 입력](internal-lab-phase0-20261212.md#app94-수업-자료-20261216). APP f6f1010e, Backend 12a7bdee, WEB 4f1a710. 격리 73 PASS. 실제 자료·유료 생성 대기.

@@ -181,3 +181,7 @@ schema3 public_history는metric_rows[9] comparison_contracts, [10] nullablePDFpa
 기존 school_exam_begin_upload/finish_upload와 private Storage를 사용한다. lesson은 교과와 파일 순서별 kinds만 필요하며 학교·시험 정보를 요구하지 않는다. 비공개 원본은 계정 및 등록 시점과 연결한다. 파일·유형·순서별 불변 버전, 수정 시 신규 묶음, 과거 소속 변경 영향 없음. 학습 자료이며 성적·입시 이력이 아니다. 공개 Registry 연결·기여 이벤트·공개용 복사 없음. 철회 시 기존 정리 큐를 사용하며 결합 작업도 제거한다. OCR과 분석은 파생 데이터다.
 
 school_exam_request는 p_id 또는 p_lesson 중 하나 이상 필요하다. 기존 기출 단독 호출과 호환한다. 수업 자료 권한·기술 검증·개인정보 확인·AI 동의는 실행 전에 다시 점검한다. 최초 접수는 hold. 분석 캐시 저장 훅은 검증된 단일 자료 전체 범위만 대상으로 한다. 같은 버전·해시·정책에서만 참조하고 결합 분석은 공용 캐시에서 제외한다. 실운영 실행기와 후처리 훅 배선은 미완료.
+
+## APP94 비공개 검수 20261216
+
+[검수 패키지와 복구 절차](https://github.com/LC3808/legendstudy-app/tree/f0820a9a/supabase/candidates/school_exams_phase1). private_pilot.py는 두 검수 계정용 SQL만 생성한다. process_scan.py는 비공개 원본을 읽어 review_pending까지 처리한다. 공개 권한·개인정보 확인과 정리본 버전 및 SHA256 일치 후 publish_reviewed를 사용한다. 개인 자료는 allow_private_analysis로 별도 처리한다. worker.deliver는 허가된 출처와 실행 범위, 이용권을 검사한다. fixture는 모의 전송만 사용한다. 운영 적용 대기.
