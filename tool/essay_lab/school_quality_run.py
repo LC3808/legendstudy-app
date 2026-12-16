@@ -105,13 +105,21 @@ def execute_quality_run(approval,path,*,api_key,transport=None,synthetic_transpo
     return report
 
 
+def internal_lab_key():
+    # Local QA and hosted runners share one dedicated credential name.
+    # Never read a general OpenAI key or an essay-worker binding.
+    value = os.environ.get('INTERNAL_LAB_OPENAI_API_KEY', '').strip()
+    require(bool(value) and not any(c.isspace() for c in value), 'INTERNAL_LAB_API_KEY_REQUIRED')
+    return value
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--plan',action='store_true');parser.add_argument('--approval');parser.add_argument('--output');args=parser.parse_args()
     plan=execution_plan()
     if args.plan or not args.approval:
         print(json.dumps(dict(plan=plan,plan_sha256=digest(plan),approval_template=dict(approved=False,approved_by='Owner',approval_reference='',plan_sha256=digest(plan),expires_at=0)),ensure_ascii=False,indent=2));return
     require(bool(args.output),'OUTPUT_REQUIRED');approval=json.loads(Path(args.approval).read_text());validate_approval(approval,plan)
-    require(ready(),'PDF_RUNTIME_UNAVAILABLE');key=os.environ.get('OPENAI_API_KEY');require(bool(key),'API_KEY_REQUIRED')
+    require(ready(),'PDF_RUNTIME_UNAVAILABLE');key=internal_lab_key()
     # Consume one exact approval once, before any external request. Unknown never replays.
     with Path(args.approval+'.consumed').open('x') as f:f.write(digest(plan))
     report=execute_quality_run(approval,args.output,api_key=key)

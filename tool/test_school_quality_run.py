@@ -11,6 +11,13 @@ from tool.essay_lab.school_model_v2 import CHECKS
 from tool.essay_lab.live_worker import Unknown
 
 class QualityRunTests(unittest.TestCase):
+    def test_internal_key_isolation(self):
+        with patch.dict('os.environ', {'OPENAI_API_KEY': 'other', 'ESSAY_PILOT_OPENAI_API_KEY': 'essay'}, clear=True):
+            with self.assertRaises(Invalid):
+                internal_lab_key()
+            with patch.dict('os.environ', {'INTERNAL_LAB_OPENAI_API_KEY': 'dedicated'}):
+                self.assertEqual(internal_lab_key(), 'dedicated')
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.path=Path(self.temp.name)/'run';self.calls=[];self.fail=None
         self.approval=dict(approved=True,approved_by='Owner',approval_reference='SYNTHETIC UNIT TEST ONLY',plan_sha256=digest(execution_plan()),expires_at=time.time()+120)
@@ -74,7 +81,7 @@ class QualityRunTests(unittest.TestCase):
             main();self.assertFalse(json.loads(out.getvalue())['approval_template']['approved'])
     def test_command_consumed_approval_refuses_network(self):
         approval=Path(self.temp.name)/'approval.json';approval.write_text(json.dumps(self.approval));Path(str(approval)+'.consumed').write_text('used')
-        with patch('sys.argv',['quality','--approval',str(approval),'--output',str(self.path)]),patch.dict('os.environ',{'OPENAI_API_KEY':'SYNTHETIC'}),patch('tool.essay_lab.school_quality_run.execute_quality_run',side_effect=AssertionError('network')):
+        with patch('sys.argv',['quality','--approval',str(approval),'--output',str(self.path)]),patch.dict('os.environ',{'INTERNAL_LAB_OPENAI_API_KEY':'SYNTHETIC'}),patch('tool.essay_lab.school_quality_run.execute_quality_run',side_effect=AssertionError('network')):
             with self.assertRaises(FileExistsError):main()
 
 if __name__=='__main__':unittest.main()
