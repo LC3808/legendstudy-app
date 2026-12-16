@@ -739,3 +739,29 @@ Owner가 legendstudy1로 재로그인한 후 기존6건 모두 실제 화면 확
 
 
 2026-12-08 Owner가iPhone LAB세카드문구에“잘 보여”확인: 새설명시각검수OWNER_CONFIRMED/PASS. Android계정격리A→B→A기존PASS보존. iPhone계정전환질문은Owner가중복검수를원하지않아추가요청중단; iPhone별도격리를수행했다고확대하지않고NOT_TESTED유지. 새성적제출/기존성적수정0.
+
+## APP92 수능 LAB 결과와 오답 복습
+
+2026-12-15 [통합 후보 284021de](https://github.com/LC3808/legendstudy-app/commit/284021de62b0a64b6df5af865d8dbe04222d8e7a). Owner 실기기 IMG_9677~9683 기준. 회원 저장 결과와 비회원 연습 결과에서 원점수·등급을 나란히 강조하고 정답·오답·미응답 다음에 기본 접힘 등급컷을 둔다. 기준 점수와 범위만 렌더링한다. 원본 출처·URL·검증 메모와 계산식은 보존한다. 답안 확인 아래 오답노트 확인은 기존 플래그와 응시 필터를 유지한다. 답안은 한 번의 열 제목과 문항별 상태 텍스트·내 답·정답·배점으로 표시한다.
+
+오답 목록·필터·상세는 학교급 시험의 시행 연도와 평가원 모의평가의 학년도를 구분한다. 카탈로그 조회 실패 시 결과·답안·학습 기록과 같은 시험명 정리 함수를 사용한다. 과목은 저장된 값을 유지한다. 자료 검색·상세는 그대로 둔다. [무료 원본 PDF 경로와 검증 범위](task03-mixed-scoring-20261111.md#app92-수능-lab-결과와-오답-복습).
+
+Flutter 검수용 합성 응시 기록. 실제 학생 계정·운영 성적을 사용하지 않았다.
+
+- 360dp [결과](assets/task03-result-ux/app92-360-score.png) · [등급컷](assets/task03-result-ux/app92-360-expanded.png) · [통합사회](assets/task03-result-ux/app92-360-decimal.png) · [답안](assets/task03-result-ux/app92-360-answers.png) · [오답](assets/task03-result-ux/app92-360-03-main.png) · [상세](assets/task03-result-ux/app92-360-07-detail.png)
+- 390dp [결과](assets/task03-result-ux/app92-390-score.png) · [등급컷](assets/task03-result-ux/app92-390-expanded.png) · [통합사회](assets/task03-result-ux/app92-390-decimal.png) · [답안](assets/task03-result-ux/app92-390-answers.png) · [오답](assets/task03-result-ux/app92-390-03-main.png) · [상세](assets/task03-result-ux/app92-390-07-detail.png)
+
+## APP92 답안에서 오답 상세로
+
+2026-12-15 [후보 31cc93b1](https://github.com/LC3808/legendstudy-app/commit/31cc93b1825b799ccac9754621410a361f1403da) · [원본 연결 범위](task03-mixed-scoring-20261111.md#app92-원본-문항-연결-확대). IMG_9685의 반복 카드 대신 기존 표에 이번 응시 요약·전체/오답/미응답 필터를 붙였다. 문항 번호를 유지하고 회원 오답·미응답에만 무료 오답노트 버튼을 둔다. 기본 글꼴에서 첫 화면에 완전한 행 약 9~10개. 320dp 큰 글자에서 등급컷 넘침도 수정했다.
+
+기존 list_own_wrong_notes를 응시로 한정해 계정·시험(저장 시)·정답키 버전·과목·선택 유형·원래 번호·해당 응시 답을 대조한다. RPC가 별도 문항 UUID를 주지 않아 키와 번호로 문항을 식별한다. 숨김·삭제·불일치 시 다른 응시로 대체하지 않는다. 조회만으로 기록을 쓰지 않는다. 복습 완료 후 필터와 35번 위치 및 채점 결과 유지를 확인했다.
+
+Flutter 합성 응시 45문항(정답 4, 오답 40, 미응답 1). 실제 학생 답안 미사용.
+
+- 360dp [전체](assets/task03-result-ux/app92-link-360-all.png) · [오답](assets/task03-result-ux/app92-link-360-wrong.png) · [미응답](assets/task03-result-ux/app92-link-360-blank.png) · [35번 상세](assets/task03-result-ux/app92-link-360-detail.png) · [복습 후 복귀](assets/task03-result-ux/app92-link-360-return.png)
+- 390dp [전체](assets/task03-result-ux/app92-link-390-all.png) · [오답](assets/task03-result-ux/app92-link-390-wrong.png) · [미응답](assets/task03-result-ux/app92-link-390-blank.png) · [35번 상세](assets/task03-result-ux/app92-link-390-detail.png) · [복습 후 복귀](assets/task03-result-ux/app92-link-390-return.png)
+
+## APP93 수능 LAB 통합
+
+[직접 입력·등급 우선순위·자동채점 회차 보존·운영 절차](suneung-lab-manual-score-input-ui-2026-12-16.md) · 2026-12-16 PARTIAL.

@@ -1,6 +1,8 @@
 # APP 1.0.7+89 출시 준비 — 2026-11-25
 
-**PARTIAL / 스토어 제출 전 QA 필요.** 양 스토어 최신1.0.6+88을 실제 콘솔에서 확인,89미등록. 기준08345b69의 PDF수정·기존출시기능을 보존했다. main을강제reset하거나운영DB를변경하지않았다.
+**최신: [APP91 1.0.9(91) 양OS RELEASED — 2026-12-12 Owner 확인](#2026-12-12-app91-정식-출시-완료). 배포 후 검증은 별도 운영 PARTIAL.** 아래 APP89/90/91 후보 문단은 해당 시점의 이력이다.
+
+**2026-11-25 당시 PARTIAL / 스토어 제출 전 QA 필요.** 양 스토어 최신1.0.6+88을 실제 콘솔에서 확인,89미등록. 기준08345b69의 PDF수정·기존출시기능을 보존했다. main을강제reset하거나운영DB를변경하지않았다.
 
 ## 변경 범위
 
@@ -407,3 +409,202 @@ App Store 업데이트 설명:
 • 원본 시험지를 바로 열어 학습을 이어갈 수 있어요.
 
 문제·해설 통합보기/프리미엄재풀이는이번출시미포함. Store업로드/공개는Owner가진행하며,배포후전용계정검증·로그관측을후속한다.
+
+## 2026-12-12 APP91 정식 출시 완료
+
+**출시 DONE / Android·iOS RELEASED, 1.0.9(91).** Owner가 2026-12-12 정식 스토어 출시 완료를 확인했다. 이전 APP91 BUILT/UNRELEASED·업로드대기 표시는 당시 이력으로 대체한다. 확인 근거는 이번 Owner 보고이며 Store 관리 콘솔·플랫폼별 정확한 공개 시각을 독립 조회했다는 의미는 아니다. 출시일 기록은 Owner 확인일 2026-12-12(KST), 마지막 검증일도 동일하다. 업로드·제출·승인 개별 시각은 미수집이며 출시 보고로 완료 사실을 기록한다.
+
+| 항목 | 현재 기록 |
+|---|---|
+| 제품 소스 | `9d668c2d96519557ddcdd44b52c1f12d69a75b27`, `codex/wrong-note-phase2-quality` |
+| 제품 단계 | IMPLEMENTED · TESTED(기존 기록 범위) · BUILT; UPLOADED · SUBMITTED · APPROVED · RELEASED(Owner 출시완료 근거) |
+| 버전 | 실제 양OS artifact 1.0.9(91), package/bundle `com.legendstudy.app`; 소스 pubspec 역사값1.0.6+88 보존 |
+| 포함 | 무료 오답/미응답 자동 집계, 시험·과목 분류, 반복 오답, 복습 완료·숨김·복원·명시적 삭제, 원본 시험지 연결; 기존 성적·배지·알림·논술 유지 |
+| 미포함 | 프리미엄 문항/해설 통합·재풀이, 내신 LAB 제품 출시 |
+| 다음 후보 | 미지정. 내신 격리 구현 후보를 Store 출시 후보로 승격하지 않음 |
+
+기존 전달 폴더 `/Users/woojinchang/Downloads/LegendStudy_APP91_1.0.9_91_9d668c2d`에서 AAB102959504bytes·SHA256 `fe60f36a41a1044c55011519af8af259b7e91a35ee263fdd1d97e884ad23a603`, IPA34703804bytes·SHA256 `dbe1d13603064e3641a47c3b85c15fa1fc350903b458a083b5afa326b8d87b93`를 다시 읽어 기존 기록 일치를 확인했다. `Runner.xcarchive` 디렉터리 존재 확인. Archive 전체 서명/manifest 검증을 이번에 반복했다는 의미는 아니다. 소스·APP90/91 산출물 수정·재빌드·재서명·재업로드0.
+
+### 출시 후 별도 운영 검증
+
+출시 사실과 검증 범위를 분리한다. 아래는 **운영 PARTIAL / NOT_TESTED**이며 내신 상세 설계의 선행조건이 아니다. 실제 장애 보고 시 기존 운영 대응 절차를 적용한다.
+
+| 운영 작업 | 남은 증거 | 상태 |
+|---|---|---|
+| 전용 계정 Auth·회원탈퇴 HTTP | 기존 승인 범위 내 성공/실패·데이터 정리 확인 | NOT_TESTED |
+| 학습·배지 queue와 신규 지급 | 실제 신규 이벤트부터 알림까지 E2E | NOT_TESTED |
+| 무료 오답 실사용·성능 | 집계/복습/숨김/복원/삭제·성적 불변·응답시간 | NOT_TESTED |
+| Android/iOS 동일 앱 업데이트 | 기존 계정·저장 성적·복원 보존, 잔여 기기 QA | NOT_TESTED |
+
+기존 scoped34PASS·운영 postflight·ACK 관측 결과는 유지한다. 출시 확인만으로 이 표를 PASS로 바꾸지 않는다. 내부테스트 업로드·운영앱 설치 변경 등 별도 권한 경계도 유지한다. 신규 개발은 [내신 LAB 우선](decisions.md#2026-12-12-app91-출시와-내신-lab-최우선)이며 운영 검증은 별도 작업으로 관리한다.
+
+## 2026-12-12 급식 커뮤니티 격리 빌드
+
+[급식 구현·검수·출시 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212). APP91 source9d668c2d 기반 독립 branch `codex/meal-community-20261212`. Android debug APK/iOS simulator Runner.app BUILT, 공유 Flutter/SQL/서버 검증 TESTED. 이 검증 빌드는 저장소 pubspec 기본값1.0.6(88)을 유지한 컴파일 산출물이며 기기 설치·출시 후보가 아니다. 운영 APP91 1.0.9(91) 정식 산출물·출시 상태는 보존한다. 양OS 업로드/제출/승인/출시0, 새 출시 버전/날짜 미지정. 기능 기본OFF, 운영 Migration/Edge/Storage/cleanup·실계정/실기기 QA APPROVAL_PENDING/DEPLOYMENT_PENDING/NOT_TESTED. 마지막검증2026-12-12.
+
+Source SHA: `e0fd604b` ([격리 소스](https://github.com/LC3808/legendstudy-app/commit/e0fd604b)).
+
+### 2026-12-12 Muselry 자산 이식 후 재검증
+
+급식 작업 branch의 [독립 이식·원본과 차이](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212): SQL113/Flutter65·변경 analyze·Edge typecheck PASS. 최신 코드로 Android debug APK/iOS simulator Runner.app 및 격리 Web 재빌드 BUILT. pubspec1.0.6(88) 컴파일 검증용·기기설치/신규 Store 후보 아님. 브라우저 합성 학생1→학생2 차단→피드 숨김→차단목록→해제→동일 피드 복구 실제 확인. 앱 공개/업로드/제출/승인/출시 없음, APP91 보존. 최종검증2026-12-12. 운영/실기기 미검증과 기능기본OFF 유지.
+
+검증 소스: [`bbb5d3d4`](https://github.com/LC3808/legendstudy-app/commit/bbb5d3d4).
+
+### 2026-12-12 급식 UI·알림·운영 패키지 마무리
+
+[구현/화면/실행/잔여](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212). bbb5d3d4 기준 보존 후 공통UI·문의/UGC검수·기존inbox 연동·수신설정·서버중지·v39보존 worker 패키지를 추가했다. SQL154+rollout7/Flutter120+flagOFF4/변경Analyze PASS. 기존Deno26 보존, v39결합 Storage3/typecheck PASS. 실제15PNG·브라우저 댓글→알림→상세→읽음 확인. Android debug APK/iOS simulator Runner.app 및격리Web BUILT. pubspec1.0.6(88)은 기존 컴파일값이며 기기설치/새 Store 후보 아님. 양OS IMPLEMENTED/격리TESTED/BUILT, UPLOADED/SUBMITTED/APPROVED/RELEASED 진행0. 새version/build/source 통합·출시일 미지정. APP91 1.0.9(91) RELEASED 보존. 마지막검증2026-12-12. 운영 승인/적용·Storage/Auth/admin/탈퇴·실기기/UGC운영 확인 잔여, 기능기본OFF. 전체 PARTIAL.
+
+검증 제품 source: [`a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b`](https://github.com/LC3808/legendstudy-app/commit/a348b7b5c01b1fc0ac1b0227bbab2dc974202a3b). 공식 main에는 Wiki·이미지만 선택 게시하며 미출시 제품 merge/배포 없음.
+
+### 2026-12-12 급식 최종 UI 출시 준비 종료
+
+[UI/정책/운영패키지/차단](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). Flutter123+OFF4/변경Analyze PASS. SQL154/복구7 및 기존서버검증 근거보존, SQL/권한 변경0. 17개 실제 Flutter 합성렌더·키보드inset/사진스와이프 확인. 운영metadata preflight만 PASS_SCOPED. 실제Auth/Storage/HEIC·탈퇴·UGC운영·Owner 적용/Store 잔여. 기존1.0.6(88) 컴파일 검증값 유지·새 Store 후보/기기설치 아님, APP91 1.0.9(91) RELEASED 보존. 최종검증2026-12-12. OS푸시는 후속이며 출시 차단으로 보지 않는다.
+
+최종 UI source로 Android debug APK·iOS simulator Runner.app·격리 Web 재빌드 BUILT. 서명/설치/UPLOAD/SUBMIT/APPROVED/RELEASED 진행0.
+
+최종 제품 source: [`58008f25`](https://github.com/LC3808/legendstudy-app/commit/58008f25). 공식 main은 Wiki/검수이미지 선택 게시이며 제품 merge/운영 배포 없음.
+
+## 2026-12-12 급식 즉시 공개·APP92 통합 후보
+
+[정책/수정/통합/패키지/승인 게이트](roadmap-monetization-and-in-app-learning.md#latest-main-integration-candidate--20261212). 급식 제품23de56ca(behavior05bb428f), main fdf6046d + APP91 9d668c2d 기반 별도 통합 후보. 전체Flutter2898 PASS/9 SKIP, 급식ON·알림·탈퇴123 PASS, SQL170/복구7/실제로컬HTTP19/배포guard8 PASS. main에 제품 반영 안 됨. 운영 신규SQL/Storage/Edge 배포0.
+
+다음 버전 **1.0.10(92) 제안, 미확정**. APP91 Android/iOS1.0.9(91) RELEASED는 기존 Owner 확인 근거로 보존한다. 이번 Apple 공개 lookup(id6820826957, KR)은 1.0.8(90)/2026-12-09T04:13:04Z를 반환하여 Owner 출시 기록과 공개조회 시차가 남음; 공개 응답으로 운영 상태를 되돌리지 않는다. Play/ASC 관리 콘솔의 최신 업로드 build는 NOT_TESTED. 고유 build 확인 전92 확정/업로드 금지.
+
+범위: 무료 급식 자랑(즉시공개·댓글/좋아요·신고/차단·관리자 사후관리·in-app알림), 기존APP91 성적/오답/배지/논술/인증/삭제 보존. 미완성 내신 LAB 활성화 없음; 별도 작업 보존, 준비가 늦어도 급식 출시를 지연하지 않음. OS push/AI 이미지검사 등 후속 제외. `MEAL_COMMUNITY_ENABLED=true`는 hosted QA 완료 후 최종 서명 빌드에만 확정하고 기존 production 설정/필수ON 항목 유지. 합성 검수 엔트리/자료는 실제 app main에서 사용하지 않는다.
+
+Android/iOS 각각 IMPLEMENTED·격리TESTED. **새 정식 signed build는 미생성**(최종 main 통합/출시범위/버전 승인 전), AAB/IPA/Archive 경로·크기·SHA 없음. 이전 debug/simulator 빌드를 APP92 정식 산출물로 재명명하지 않음. UPLOADED/SUBMITTED/APPROVED/RELEASED 모두 미진행. APP91 산출물·운영 보존. 실제 Auth/Storage/카메라/HEIC/운영자 문의·신고 대응·탈퇴/cleanup/기능OFF 복구는 승인 후 hosted/기기 검증 대상.
+
+예정 업데이트 설명(양OS): “급식 자랑이 추가됐어요. 우리 학교와 전국의 급식 사진을 나누고, 댓글과 좋아요로 소통해 보세요. 신고와 차단 기능으로 편하게 이용할 수 있어요.”
+
+통합 후보 source [`5957b94a`](https://github.com/LC3808/legendstudy-app/commit/5957b94aa5f9cd10376c46077b6eae0e9d940847) push 완료, main 반영 APPROVAL_PENDING. 운영 패키지/ZIP 해시는 위 연결된 feature 문서에 고정 기록. 정식 signed build·스토어 제출은 아직 진행하지 않았다.
+
+최종 통합 head96da348b는 공식Wiki 동기화만 추가했고 검증제품5957b94a와 제품파일 동일. 제품의 main 반영은 여전히 승인 대기.
+
+2026-12-12 소비자 UI 추가 보완: 제품cb0d634a/통합후보03246144, [사진 피드/작성/댓글 실제20렌더](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212), Flutter관련126/최종UI15/Analyze PASS. 기존 운영 패키지SHA 불변. main 제품 반영·정식 서명 빌드·배포/Store는 이전 승인 대기 상태를 유지한다.
+
+### APP92 20261215
+
+[후보 55d04e00 및 검증](roadmap-monetization-and-in-app-learning.md#app92-20261215). APP91 1.0.9(91) RELEASED 소스 9d668c2d는 패치 이식으로 직접 조상은 아니다. 공통 조상 4b6e8dd7. 비교 결과 Android·assets·pubspec 동일, iOS는 사진/카메라 사용 설명만 변경, lib 22개는 급식·학교·달력·라우팅·프로필·알림·관리 연동 범위다. APP91 산출물은 유지했다. main 제품 병합 없음.
+
+Android와 iOS 모두 IMPLEMENTED / 로컬 TESTED. 목표 1.0.10(92), 저장소 기본 1.0.6+88을 출시 번호로 사용하지 않는다. Play는 현재 계정에서 개발자 가입 화면, ASC는 로그인 화면이라 최신 업로드 번호 NOT_TESTED. Android 미연결, iPhone 오프라인. 전용 계정·두 기기·APP91 업데이트와 신규 설치·실제 카메라 및 키보드 NOT_TESTED. 두 OS 모두 BUILT/UPLOADED/SUBMITTED/APPROVED/RELEASED 미진행. 최종 범위·운영 QA·번호 확인 후 승인 소스와 서명 빌드의 SHA 및 AAB/IPA SHA256을 기록한다. 제출은 별도 승인.
+
+12/15 [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 대조. 게시 전 동의·텍스트 필터·신고·차단·관리·이용 기준과 문의(/my/feedback) 구현. 공개 연락처 유효성·신고 대응과 계정 삭제는 운영 확인 필요. [Apple 개인정보](https://developer.apple.com/app-store/app-privacy-details/)·[Play 데이터 보안](https://support.google.com/googleplay/android-developer/answer/10144311)에서 사진·글/댓글·닉네임·학교와 계정 연결, 공개 범위와 삭제·보존 설명을 대조하고 [삭제 요청 웹 경로](https://support.google.com/googleplay/android-developer/answer/13327111)와 연령 등급의 UGC 응답을 확인한다. 콘솔 선언 변경 없음.
+
+2026-12-15 후속. [APP92 통합 후보 284021de](task03-result-ux-20261111.md#app92-수능-lab-결과와-오답-복습)에 수능 LAB 결과 및 오답 원본 PDF 수정 반영. [사진 자동 정리](roadmap-monetization-and-in-app-learning.md#app92-20261215) 예약 적용 및 첫 빈 큐 실행 확인. 급식·알림 OFF. APP91 유지, 양 OS APP92 정식 빌드·제출 미진행.
+
+### APP92 홈과 순위 통합
+
+2026-12-15 [후보 0a8ce777](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255) 1.0.10(92) 목표. 55d04e00·284021de·121ba3a1·31cc93b1 포함. [수능 LAB 홈](task04-home-university-news-20261111.md#app92-수능-lab-카드) · [개인 순위·SQL·렌더](app82-post-rc-ux-20261112.md#app92-주간-공부-순위). 내신 dd5d3eb2 분리, APP91 산출물 보존. 제품 main 미병합. 로그인 직후 홈 갱신 회귀 5건 수정 후 관련 24 PASS, 최종 전체 2972 PASS / 기존 9 SKIP / 신규 0 / FAIL 0. Flutter analyze PASS(한글 경로 LSP JSON 오류 후 동일 인덱스 Dart·설정의 ASCII 임시 사본). Android/iOS 별도 Analytics 설정 --check PASS.
+
+운영 읽기 확인. 급식·알림 OFF, 사진 정리 15분 예약 1건 최근 cron 성공, 이전 HTTP 200 빈 큐와 구분. meal-media 2·neis 43·account-deletion-worker 41 ACTIVE. calendar_preferences와 양쪽 RPC 확인. 관심 대학 게이트 미설치, 비활성 유지. 개인 백분위와 admin_app_growth RPC 미설치, 관리자 WEB b815269 별도 원격 브랜치만 확인. 프리미엄 HOLD. DB·Secret 변경 없음.
+
+Android 미연결·iPhone 오프라인. 로그인 계정 간 분리, 홈 저장·학교 일정 2기기 동기화, NEIS, 수능 답안→오답→PDF 연속 전환·재시도→복습 복귀, 양OS GA4 실수신 NOT_TESTED. 급식은 공개 전 격리 계정으로 사진·신고/차단·탈퇴 정리 및 운영 대응을 확인한다. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 기준 동의·필터·신고·차단·운영자 문의 동선 유지. 실제 사진 대응·공개 연락처·등급 및 심사 표기 확인 대기.
+
+양OS IMPLEMENTED·로컬 TESTED. Play 개발자 가입 화면·App Store Connect 로그인으로 번호 충돌 NOT_TESTED. 서명 설정 연결 대기, 양OS BUILT 미완. 업로드·제출·승인·출시 없음. APP91 RELEASED 유지.
+
+### APP92 정식 서명 빌드 및 운영 연결
+
+2026-12-15 Owner 승인. [0a8ce777d0638c142268db2407a858c7ba710255](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255) codex/meal-release-integration-20261212. 빌드 전후 추적 파일 차이 없음. Flutter 3.47.6 기존 전체 2972 PASS / 기존 9 SKIP / FAIL 0 재사용. pubspec 기본 1.0.6+88은 검사기 소스 기준이며 양OS 출시 도구 인자로 1.0.10(92)를 지정했다. manifest와 IPA plist 모두 com.legendstudy.app, 1.0.10(92) 확인. Android와 iOS 각각 IMPLEMENTED / TESTED(로컬) / BUILT / UNRELEASED. UPLOADED·SUBMITTED·APPROVED·RELEASED 모두 미진행. 기존 APP91 AAB·IPA 해시 일치 및 Archive 보존. 내신 별도, 프리미엄 HOLD.
+
+보관 위치 `/Users/woojinchang/Downloads/LegendStudy_APP92_1.0.10_92_0a8ce777`에 기존 형식으로 Archive와 artifacts.json 포함.
+
+| 배포 파일 | bytes | SHA256 |
+|---|---:|---|
+| app92.aab | 103535166 | `18b0b002d06f26daf42820e0261cd6d404650508633833ff1f1a7cb27285cc46` |
+| legendstudy_app.ipa | 34818118 | `a1f100bceaa4461960aff0450765c7bc4fd990a52716715b34b8631c303770ae` |
+
+Android 최초 --no-pub 빌드에서 integration_test 생성 등록 오류. 표준 의존성 준비 포함 재빌드 성공. jarsigner verified, APP91 업로드 인증서 일치. 자체서명 체인·타임스탬프 없음·POSIX 메타데이터 경고 유지. IPA Apple Distribution, codesign deep strict 및 배포 프로비저닝·Google URL scheme 확인. 압축 해제 기준 각 파일의 해당 OS Firebase 앱 ID 존재, 상대 OS ID 없음. 임시 Android 링크·iOS 공개 콜백·WEB 배포 사본 제거. 기존 키와 Secret 변경 없음.
+
+[주간 백분위](app82-post-rc-ux-20261112.md#app92-개인-순위-운영-적용) 및 [관리자 KPI](app-usage-analytics-implementation-20261115.md#app92-회원-집계-운영-배포) APPLIED. 급식·알림 OFF, 관심 대학 게이트 미설치, 달력 동기화 RPC 2개 유지. meal-media v2·NEIS v43·계정 삭제 v41 ACTIVE, 사진 정리 15분 예약 한 건 최근 cron 성공. 실제 삭제 대상 처리 재검증 없음.
+
+Play는 개발자 계정 생성 화면, ASC는 로그인 화면으로 최신 빌드 92 중복 NOT_TESTED. Android와 iPhone 온라인 연결 0. 위 홈·순위 통합 절의 미검증 경로에 APP91 업데이트 데이터 보존과 두 OS 실기기 GA4를 포함한다. 실제 번호 확인과 기기 검수 후 Store 제출 별도 승인. 급식은 별도 공개 승인 전까지 OFF. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Google Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 동의·텍스트 필터·신고·차단·문의·탈퇴 정리 경로 보존. 사진 파일 검증만으로 부적절한 이미지 대응을 입증할 수 없다. 공개 전 실사진 신고 대응·운영 연락·삭제 및 [App Privacy](https://developer.apple.com/app-store/app-privacy-details/)·[Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) 선언과 약관 반영 확인 필요.
+
+#### APP92 내부 테스트 준비 · 2026-12-15
+
+기존 0a8ce777 서명 파일 두 개의 SHA256이 위 표와 일치한다. 재빌드·운영 변경·업로드·심사 제출·공개 없음. 양OS BUILT 유지, 제출 및 공개는 Owner 최종 승인 대기.
+
+- Android는 기존 개발자 계정의 레전드스터디+ Play Console에서 프로덕션 91(1.0.9), 내부 테스트 40(1.0.1)을 확인했다. 최신 버전 및 번들 → 앱 버전에서 92 검색 결과 없음. 조회 시점 충돌 없음.
+- iOS는 [공개 버전](https://apps.apple.com/kr/app/id6820826957) 1.0.9(91). [TestFlight](https://appstoreconnect.apple.com/apps/6820826957/testflight/ios) 로그인 필요. 1.0.10 빌드 92 사용 여부 NOT_TESTED. 양쪽 번호 확인 후 기존 파일로 내부 검수 진행.
+- 연결된 실기기 없음 · NOT_TESTED. APP91 삭제 없이 업데이트해 로그인·데이터, 수능 LAB 홈 카드 저장·복원, 주간 순위, NEIS와 기기 간 동기화, 답안→오답 상세→원본 PDF 연속 전환·재시도→복습 완료→위치 복귀를 확인한다. 양OS 별 GA4 수신을 확인할 때까지 APP91 Android 수집 문제는 미해결로 둔다.
+- [Play 데이터 보안](https://play.google.com/store/apps/datasafety?id=com.legendstudy.app)에 사진·기타 사용자 제작 콘텐츠·삭제 요청, Apple 앱 기능에 사진 또는 비디오·기타 사용자 콘텐츠가 표시된다. [처리방침](https://lab.legendstudy.com/privacy)과 [약관](https://lab.legendstudy.com/terms/)에서 급식 사진·댓글 공개 범위와 보관·신고 처리 안내는 확인되지 않았다. 급식 공개 전 실제 처리와 대조 필요.
+- 급식·알림 OFF 유지. 기존 activate.sql은 계정 한정이 아니므로 미실행. APP92 배포본에서는 진입 불가. 격리된 검수 환경에서 실사진 업로드·댓글·좋아요·신고 대응·차단·탈퇴·사진 정리 NOT_TESTED. 공개 별도 승인.
+
+#### APP92 실기기 자체 검수 및 심사 대기
+
+2026-12-15 PARTIAL. Owner가 실기기 핵심 검수 후 양대 Store 심사 제출을 승인했다. 위 내부 테스트 계획은 취소했다. Google 내부 테스트 및 TestFlight 테스트 없음. Play 92 검색 결과 없음, Apple 로그인 후 빌드 업로드 최신 1.0.9(91), 1.0.10(92) 중복 관측 안 됨. 양쪽 모두 BUILT, 이번 작업에서 업로드·심사 제출 없음. 승인·출시 미진행. 제출 시 위 0a8ce777 정식 파일과 SHA256을 그대로 사용하고 기존 출시 정책 유지.
+
+- Galaxy S8 SM-G950N과 iPhone 12 Pro Max의 com.legendstudy.app은 모두 1.0.8(90). 삭제·초기화 없이 보존했다. Play 서명과 업로드 서명이 다르다. APP91→92 및 정식 앱 데이터 승계 NOT_TESTED.
+- 양쪽 LS APP92 QA는 기존 별도 ID com.legendstudy.app.app90qa, 1.0.10(92). Android는 제품 소스의 격리 APK로 기존 QA90을 업데이트했다. 첫 사본 폰트 누락 해결 후 설치 성공. iPhone은 정식 Archive 복사본을 기존 QA 개발 프로파일로 서명해 설치했다. 두 앱 실행 확인. 정식 산출물·제품·운영 변경 없음.
+- Android 비회원 홈에서 수능 LAB 선택·순서 이동·저장·종료 후 두 번째 위치 복원·채점하기→모의고사 및 성적 분석→수능 LAB 진입 확인. 카드 숨김 복구. D-Day 없이 12월 펼침·1월 이동·7일 선택·복귀·접기 확인. 네트워크 없음, 시험 목록 재시도 UI와 로그인 연결 안내까지 확인. iOS는 XCTest로 온보딩·로그인 화면 확인 후 기기 잠금으로 중단.
+- GA4 실시간 앱 버전 1.0.10과 플랫폼 비교에서 iOS app_open·menu_view·screen_view·mock_scores_view·result_cutoff_view 수신 관측. 개별 기기 식별 및 전체 이벤트 검증 아님. Android 데이터 미확인, 오프라인 상태로 APP91 수집 오류 해결 판정 보류.
+- 다음 단계는 Galaxy 인터넷 연결, iPhone 잠금 해제, 두 QA 앱 동일 검수 계정 인증. 로그인 유지·계정 분리·기존 기록·순위 RPC·NEIS/두 기기 고정 동기화·성적/오답→PDF 전환 및 재시도→복습 복귀·플랫폼별 검색/PDF 등 실제 수신 검수 후 제출. 급식과 알림 OFF, 전용 경로 없는 운영 UGC 검수 NOT_TESTED. 관심 대학 OFF·프리미엄 HOLD 유지.
+
+#### APP92 최종 파일 및 검수 결과
+
+2026-12-15 최신 Owner 지시로 양OS BUILT에서 종료. 업로드·심사 제출은 Owner 담당, 결과 미확인. 내부 테스트·TestFlight 배포·심사 제출·공개를 진행하지 않았다. 새 폴더 ~/Downloads/LegendStudy_APP92_1.0.10_92_a5935510/ 사용. com.legendstudy.app 1.0.10(92).
+
+- Android app92.aab [a5935510](https://github.com/LC3808/legendstudy-app/commit/a593551038d6ec298288d096003d969fa94dfef5) SHA256 0478ab7d1222e056d53f9c860141b0ea30721eaf871d3597d65e61bf2836b7d1. 기존 0a8ce777 AAB 사용 금지. jarsigner 검증 및 APP91 인증서 일치, 기존 자체서명 경고 동일. 임시 서명 링크 제거.
+- iOS legendstudy_app.ipa 기존 0a8ce777 그대로 SHA256 a1f100bceaa4461960aff0450765c7bc4fd990a52716715b34b8631c303770ae. 기존 Archive 보존.
+- Android 전용 Gradle 수정 후 [GA4 수신 확인](app-usage-analytics-implementation-20261115.md#app92-android-실수신). 두 기기 별도 QA 로그인. Galaxy 학교 순위 12위·자료 검색·오답 원본 PDF 재진입·학교 일정 확인. 관리자 계정 수학 기하 1번 복습 완료를 오터치한 직후 다시 복습으로 복구해 미완료·오답 1회 확인. 변경 이력까지 원복됐는지는 미확인.
+- iPhone Review 계정 10/100 및 4.5/50점·등급컷·정오답 수와 필터, 국어 오답 1번과 미응답 25번 원본 1쪽·9쪽, 1번 복습 완료 후 필터 복귀 및 재진입 확인. 12/23 학교 일정 고정·재실행 유지·해제·원래 일정 유지, 개인 일정 숨김 및 복원 확인.
+- 계정이 달라 Owner 지시대로 유지. 동일 계정 동기화·계정 전환 격리, APP91 업데이트, PDF 네트워크 재시도와 긴 목록 위치 복원 미검증. 두 계정 주간 공부 0으로 실제 앱 순위 RPC 미호출, 임의 표본 없음. 급식·알림 OFF 및 실계정 UGC 미검증 유지.
+
+## APP92 실기기 수정 20261215
+
+2026-12-15 PARTIAL · [제품 43eed720](https://github.com/LC3808/legendstudy-app/commit/43eed7207a8b320cd8358c154c8c171441a5bee0) · codex/meal-release-integration-20261212 · com.legendstudy.app 1.0.10(92). 양 OS IMPLEMENTED / 집중 TESTED / 정식 BUILT. Play 최신 번들과 Apple 빌드 업로드 이력은 모두 1.0.9(91). 92 미사용 확인, UPLOADED·SUBMITTED·APPROVED·RELEASED 미진행. 출시일 미정. 내부 배포 없음. 심사 보류, 업로드는 Owner 담당. 기존 0a8ce777·a5935510 파일은 보존용.
+
+- 새 로컬 폴더 ~/Downloads/LegendStudy_APP92_1.0.10_92_43eed720/ 및 QA/ 실기기 캡처 18장. Git에 실계정 화면을 올리지 않는다.
+- app92.aab SHA256 ebea4ce9368e1871082c69242f4731cf0c268642fa7b4412e7aa5bd7c2405f95. jarsigner 검증, APP91 인증서 일치. 자체서명 체인 및 타임스탬프 경고 유지.
+- legendstudy_app.ipa SHA256 8e6e7a51ecb717a87c2987b0d03df2f6fa5ff0310ff31e1a5df09ac7ca03eb32. codesign deep strict 및 Apple Distribution·프로비저닝·로그인 스킴 확인. Archive 보관. 각 바이너리에서 해당 OS Firebase 앱 ID만 확인. 임시 서명 링크 및 로그인 설정 제거.
+- 첨부 IMG_1417~1424 대조. 앱 삭제 없이 별도 QA92 갱신, Galaxy 일반91·iPhone 일반90 유지. iPhone 홈에 종업식 D-16과 12/31, 펼친 달력 고정 내역, 일정 추가 폼 확인. 기존 개인 대표만 읽던 접힌 배너가 달력 주요 일정과 같은 목록을 사용한다. 유효한 대표 우선, 미래 일정이 있으면 지난 대표 제외. 2건과 추가 개수 표시. 개인 일정 복제·대표 변경 없음. 더보기로 관리 유지.
+- Galaxy에서 고3·고2·고1 순과 논술 후속 표시 확인. [자료 근거](ingestion.md#app92-20261215). iPhone에서 두 LAB 공통 LabEntryCard, 수능 LAB 전체 탭으로 채점·분석·오답 메인 진입. csat_lab 저장 계약 유지.
+- [기간·목표](app82-post-rc-ux-20261112.md#app92-20261215). Galaxy 모의고사 탭에서만 누적 오답 진입 확인. 양쪽 타이머에서 목표 입력 및 키보드·저장 버튼 확인 후 기존 값 유지. 로그인·학습 원장 불변. 실제 두 계정 모두 주간 기록이 없어 주간은 no_records. 실제 insufficient_sample 화면은 NOT_TESTED.
+- Flutter 3.47.6. 집중 회귀 278 PASS. 최종 레이아웃 관련 154 PASS, 목표·달력 동기화 15 PASS, 360/390dp 1.7배 키보드 2 PASS. 급식 ON 테스트 61 PASS/2 FAIL 후 로딩·오류 제목 수정, 해당 파일 31 PASS. 중복 포함 수치로 합산 금지. 원본 경로 분석기 LSP 오류 후 동일 lib/test 임시 복사본에서 Analyze 0건. 전체 재검사 없음.
+- 급식 미노출은 빌드 플래그와 서버 정책 OFF. QA만 앱 ON으로 Galaxy 카메라·화살표→전국/우리 학교→준비 중 확인. 급식 로딩·실패 시에도 활성 빌드 진입 유지. 서버 일반 계정 경로 COMMUNITY_PAUSED, 계정 한정 예외 없음. 운영 enabled·notifications_enabled false. 15분 cron 활성·최근 호출 예약 성공, 응답 시간대 3건으로 개별 귀속 미확인. 정리 대기·연결 사진 0. 실사진 업로드·확대·글·댓글·좋아요·신고·차단·삭제·전용 계정 탈퇴·정상/숨김 사진 보존 및 정리는 NOT_TESTED.
+- [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)·[Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 기준 기존 동의·필터·신고·차단·문의 유지. 격리 운영 검수와 사진 신고 대응, 약관·공개 연락처·개인정보 및 Store 사진/사용자 콘텐츠 선언 대조, 별도 공개 승인 필요. **현재 정식 파일은 급식 OFF**. 급식 포함 출시는 앱 ON 재빌드와 출시 시점 서버 활성화가 필요하다. 알림은 별도 승인 전 OFF. 기존 일괄 활성화 SQL 미실행. Worker·Secret·관심대학 OFF·프리미엄 HOLD 보존.
+- 기존 수능 답안·오답·PDF 및 GA4 실수신 근거는 이전 절 참조. 서로 다른 로그인 유지로 동일 계정 양 기기 동기화, 기존 일반 앱 직접 업데이트, PDF 네트워크 재시도 및 최종 정식 파일 실사용은 NOT_TESTED.
+
+## APP92 급식 운영 검수 20261215
+
+- 2026-12-15 KST PARTIAL. [서버 영향과 승인](roadmap-monetization-and-in-app-learning.md#app92-급식-운영-20261215). Flutter 43eed720 유지. 서버 ccbdcea7 운영 적용, RPC 본문 6397780dc78007b0734e5d725c8ca05f. 비로그인 전국 피드 응답, 내 학교·내 글 SIGN_IN_REQUIRED 확인. 미인증 정리 401, 없는 사진 400. 격리 SQL 91·HTTP 19·차단 48·활성화 7 통과, 패키지 32·Deno 검사 통과.
+- Galaxy와 iPhone QA 1.0.10(92) 학교 설정 상태 홈 버튼 → 전국 빈 피드 확인. Galaxy 작성 전 규칙 표시, 오프라인 고2 수학 PDF 실패 후 Wi-Fi 복구·재시도 열람 성공. 기존 산출물 폴더 QA/meal-live/ 7장 로컬 보관.
+- 게시물·사진 0건. 14:45 KST 15분 cron 성공은 실삭제 증거가 아님. 학교 미설정·닉네임, 업로드부터 즉시 공개·열람·수정·댓글·양쪽 좋아요와 신고·차단·운영 숨김/복원·삭제·탈퇴·실사진 정리 NOT_TESTED. 관리자·Review 계정 보존. 검수 전용 계정 필요.
+- [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content) 및 [Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 대조. 작성 전 동의·금칙어·신고·차단·운영 검토·연락처·계정 삭제 경로 존재. 실제 대응 미검증. 양 스토어 사진·사용자 콘텐츠 공개 표시 확인. WEB a688b8f 약관·개인정보 공개 범위와 정리 고지 21 PASS, DEPLOYMENT_PENDING.
+- [GA4](app-usage-analytics-implementation-20261115.md) 양 OS QA 수신 증거 재사용. 다른 계정이라 동일 계정 D-Day 동기화, 정식 앱 업데이트 보존, iOS PDF 실패 재시도 NOT_TESTED. QA 업데이트와 구분.
+- Android·iOS 1.0.10(92) OFF 서명본은 보존 전용. 실사진·정책 확인 전 ON 빌드·서명·SHA256·제출 직전 번호 재확인 보류. 양쪽 이번 업로드·심사 제출·출시 없음. 기존 APP91 보존.
+
+## APP92 급식 최종 20261215
+
+2026-12-15 KST. 제품 codex/meal-release-integration-20261212 0fbf3099b0fb8a604917e62a0eed2de6765aee01, 1.0.10(92), com.legendstudy.app. APP91과 43eed720 OFF 보존. 제품 main 병합 없음.
+
+- 서버 커뮤니티 ON, 알림 OFF. ccbdcea7 경로 보호 유지. Galaxy 사진 열람 오류는 PNG 응답을 SDK가 텍스트로 처리한 문제로 3f32d5d1 meal-media v4 다운로드만 application/octet-stream 적용. 사진 및 저장 경로 권한 유지. 68d6feef report_visibility.sql로 신고자에게만 숨기던 조건 제거. 전체 자동 블라인드는 없었다. [즉시 공개와 관리자 사후 처리](decisions.md#2026-12-15-급식-자랑-즉시-공개와-신고-처리).
+- 2a801a93 진입 안내 모달 제거, 첫 게시·댓글 동의와 운영자 연락 유지. [Apple 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content), [Play UGC](https://support.google.com/googleplay/android-developer/answer/9876937) 관련 신고·차단·필터·연락처·약관·탈퇴·정보 공개 점검. WEB a688b8f 약관과 개인정보 고지만 배포해 운영 페이지 및 회원 탈퇴·관리자 분석 경로 확인. WEB 21건 통과.
+- Galaxy QA에서 사진 게시, iPhone QA에서 피드·사진 확인 및 좋아요. Galaxy에서 신고 접수 후 표시 유지, 직접 차단 시 제외, 해제 시 복귀, 댓글 등록·삭제와 글 삭제 확인. 검수 글 두 건 피드 제외 확인. 계정 API로 수정·댓글 좋아요·게시글 및 댓글 신고, 운영자 숨김·복원 확인. 15:30 cron 성공 및 HTTP 200과 별도로 앞선 검수 이미지 두 파일 삭제와 연결 파일 8개 보존 확인. 15:45 이후 cron 성공, 정리 대기 0, 15:29:30~15:33 검수 시간대 파일 0, 남은 6개 모두 게시글 연결 확인. 전용 계정 1건 탈퇴 대기, 12월 29일 유예 종료 후 실제 삭제 NOT_TESTED.
+- 격리 SQL 93, 미디어 19, 운영 전환 7 통과. Flutter ON 집중 57건 통과. 73bbdccb 급식 제목·녹색 급식 자랑·학교명 한 줄 배치와 좁은 화면 줄바꿈, ab720b59 홈·피드 작성 버튼 ‘급식 자랑하기’ 통일. 마지막 두 변경은 360·390dp Flutter 렌더 및 집중 테스트 2건과 3건 통과. 실기기 기능 검수는 68d6feef 기준이며 최종 문구 실기기 재확인은 NOT_TESTED.
+- 기존 QA 양 플랫폼 GA4 수신과 Galaxy PDF 재시도 확인. 서로 다른 로그인 유지로 동일 계정 D-Day 동기화, 배포판 업데이트 보존, iOS PDF 재시도 NOT_TESTED. 별도 내부 테스트 없음.
+- 0fbf3099 직접 추가·고정한 일정명 19sp 파랑 굵게, 접힌 배너 날짜 14sp 보조색. 360dp 렌더와 D-Day 25건, 변경 파일 분석 통과. 실기기에서 마지막 강조 스타일은 NOT_TESTED. ab720b59까지의 중간 빌드는 제출 대상에서 제외.
+- Android/iOS BUILT, 서명·앱 ID·버전·플랫폼별 Firebase·ON 확인, 임시 설정 제거. 로컬 Downloads/LegendStudy_APP92_1.0.10_92_0fbf3099_ON/에 서명 파일, Runner.xcarchive, QA 보관.
+- app92.aab SHA256 5521f982ac625ff3b479dbdd92f307080e569b898b2259977b2ac17c9208b976
+- legendstudy_app.ipa SHA256 00d49b1118fb715e8ab8e8f1ce27fc54eb83b50a5b277c3a32b97294468c458e
+- 15:48 양쪽 최신 91 확인 후 출시 노트 입력, iOS 1.0.10 초안 저장. Google Chrome 파일 URL 접근 권한 제한. 양쪽 업로드·제출 전, 출시일 미정.
+
+### 공부 시간 배너 변경 후 최종 후보
+
+- 2026-12-15 제품 3a37851b288a857ffee75e171fa8f0330a02c991 (codex/meal-release-integration-20261212). 이전 0fbf3099 산출물은 보존만 한다. 홈 순위는 전체 기간 RPC를 유지하며 기간 문구 생략, 홈 배지 56→40dp 및 최근 획득 문구 제거. 학습 기간 선택 유지. 집중 테스트 3건, 360·390dp 배지 포함 합성 렌더 2건, 변경 4파일 정적 분석 통과. 최신 문구·크기 실기기 재확인은 NOT_TESTED.
+- 1.0.10(92) Android/iOS BUILT. ON, 서명, ID, 버전, Firebase 분리 확인. 임시 설정 정리. Downloads/LegendStudy_APP92_1.0.10_92_3a37851b_ON/
+- app92.aab SHA256 bf5a649853684eed022abd48e15536dac313335d7b748de1b2ff6c8c6c8df72d
+- legendstudy_app.ipa SHA256 bdbd7a94fb4016e324bad9312fda863ae023d86e04ddb35a838783f63532cf70
+- Owner가 출시를 직접 진행하도록 변경. Android BUILT, 파일 선택 취소, 업로드 없음. iOS UPLOADED, 이전 지시로 시작한 전송이 15:58 KST Transporter에서 완료되어 Apple 처리 중. 빌드 재업로드 불필요. 양쪽 심사 미제출·미출시. RELEASE_CONFIRMATION_PENDING.
+
+## APP93 2026-12-16
+
+12월 16일 공개 Store 확인 결과 [Apple](https://apps.apple.com/kr/app/id6820826957)과 [Google Play](https://play.google.com/store/apps/details?id=com.legendstudy.app)는 APP92 1.0.10 RELEASED. 기존 제품 3a37851b와 이전 산출물 보존. 실제 공개 시각과 비공개 업로드 번호는 확인하지 못했다.
+
+APP93 제품 `74326bb05827236dccef02a7870cc5c83e068608` (codex/app93-lab-integration-20261216). Android와 iOS 1.0.11(93) IMPLEMENTED, TESTED(아래 범위), BUILT. 업로드·제출은 Owner 담당. UPLOADED / SUBMITTED / APPROVED / RELEASED 확인 전으로 RELEASE_CONFIRMATION_PENDING. 양대 콘솔 93 중복 여부 NOT_TESTED.
+
+- [수능 LAB](suneung-lab-manual-score-input-ui-2026-12-16.md)의 성적 직접 입력·시험별 기록과 기존 자동채점·오답노트, 학습 개인 순위·학교 순위, 홈 D-Day 터치, 학교·대학 선택 연출, 급식 자랑 유지. [내신 무료 범위와 후속](internal-lab-phase0-20261212.md#app93-2026-12-16).
+- 실제 로그인 직후 홈 달력에서 관심 대학 Provider 갱신이 위젯 빌드와 겹치는 오류 수정. 신규 목표 설정 시 기존 프로필을 덮어쓰지 않고 누락된 본인 프로필만 초기화. 미지원 기능은 준비 중.
+- 통합 실행 3198 통과, 11 건너뜀, 12 실패. 자료 시험명·검색 필드·LAB 경로의 이전 기대값 수정과 달력 오류 수정 후 실패한 12건 각각 재검증 통과. 최종 로그인·달력 19건 통과, Flutter Analyze lib/test 문제 없음. 전체 재실행은 하지 않았다. 실기기는 분리 검수 앱으로 확인했다. Store 서명 파일 자체의 설치 검증은 NOT_TESTED.
+- 전달 경로 `~/Downloads/LegendStudy_APP93_1.0.11_93_74326bb0/`. SHA256SUMS, Runner.xcarchive와 QA 화면 포함. 두 바이너리에서 플랫폼별 Firebase 공개 구성, 성적·목표 RPC, 오답노트·급식 경로 확인.
+- Android `app93.aab` SHA256 `8365dac770346ceed9bb8302e27ea814de0d6cf96d1821edad8ec1bf401d74ee`. Manifest com.legendstudy.app 1.0.11(93), jarsigner 검증 및 기존 업로드 인증서 일치. 최초 개발용 플러그인 참조로 실패하여 Flutter 등록 목록 재생성 후 성공.
+- iOS `legendstudy_app.ipa` SHA256 `9232599825a024d949e64df1f0a8257b3ac8f2a5eb0c822ccd7e78916a025318`. Info.plist com.legendstudy.app 1.0.11(93), Apple Distribution, codesign strict 통과.

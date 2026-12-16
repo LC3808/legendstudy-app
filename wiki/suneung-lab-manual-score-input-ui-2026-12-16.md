@@ -1,0 +1,53 @@
+# APP93 수능 LAB 직접 입력과 통합 성적 기록
+
+2026-12-16 · PARTIAL · 제품 후보 IMPLEMENTED · Flutter/격리 PostgreSQL TESTED · 수능 직접 입력 운영 APPLIED · 실기기 범위는 아래 참고
+
+## 통합 범위
+
+APP92 3a37851b 이후 시험명 2c2b1d28, 공부 순위 937c7a8d, D-Day 887285f9를 유지했다. [앱 PR 13](https://github.com/LC3808/legendstudy-app/pull/13) 3e133462와 [문서 PR 4](https://github.com/LC3808/legendstudy-docs/pull/4)를 참고해 APP92 라우터와 [기존 성적 기록](task03-result-ux-20261111.md)에 맞췄다. 내신 dd5d3eb2의 앱 화면·네이티브 연동·검사 자료를 선택 통합했다. 내신 INTERNAL_LAB_ENABLED 기본 OFF와 기존 운영 승인 절차를 유지한다.
+
+- 기존 5탭 LAB → 수능 LAB. 시험 보기, 점수 입력과 동일한 회색 준비 중 카드 두 개를 배치했다. 성적 분석·합격 가능 대학 조회는 ‘서비스 준비 중이에요.’로 안내한다. 성적표 OCR은 후속, 통합 프리미엄은 HOLD다.
+- 오답노트는 APP92의 WRONG_NOTE_ENABLED가 켜진 구성에서 /wrong-notes로 연결한다. 자동채점 회차와 기존 답안·오답·삭제 정책을 유지한다. 직접 입력은 답안과 오답을 만들지 않는다.
+- 로그인 후 시험별 실제 채점 카탈로그에서 과목·선택과목·만점을 가져온다. 운영 읽기 확인 범위는 고1·2·3 전국연합 각 12개, 모의평가 12개, 수능 6개다. 시안 예시 점수는 테스트에만 사용한다.
+- 원점수(소수 셋째 자리까지)와 1~9등급 중 하나 이상을 입력한 과목만 일괄 저장한다. 0점과 빈값을 구분한다. 등급만 넣으면 점수는 비워 둔다. 표준점수·백분위를 만들지 않는다.
+- 연도·학년·과목 기본값은 전체다. 시험 ID로 자동채점과 직접 입력을 묶고 상세에서 구분한다. 입력 등급을 우선하며 미입력일 때만 기존 공개 정책·동일 시험 등급컷으로 산출한다. 확정과 학생 입력은 N등급, 추정은 예상 N등급 또는 근거 범위로 표시한다. 근거가 없으면 비워 둔다.
+- 학습 하단 개인 백분위(파랑)와 학교 절대순위(청록), 홈 개인 순위, 전체 기간·최소 20명·기존 RPC를 유지한다. D-Day 아이콘·제목·화살표가 같은 달력을 연다.
+
+## 성적 보존 검토
+
+[장기 데이터 전략](longitudinal-learning-admissions-data-strategy.md)의 일곱 항목에 따른 선택이다.
+
+1. 시행일 exam_date, 최초 입력 submitted_at, 정정 기록 시각 recorded_at을 구분한다.
+2. 시험·과목 ID, 명칭, 유형, 만점, 원점수·학생 등급과 당시 산출 근거를 보존한다.
+3. 새 입력은 별개 기록이다. 정정은 직전 revision이 일치할 때 새 버전을 추가한다. 명시적 삭제는 해당 과목 기록의 전 버전을 제거한다. 일괄 저장은 트랜잭션과 요청 ID로 중복을 막는다.
+4. 로그인 계정 ID에 연결하며 학교·학년 변경으로 소유자를 바꾸지 않는다.
+5. 학생 자기보고 Learning으로 한정한다. 지원·합격 실적이나 검증된 성적으로 취급하지 않는다.
+6. 본인만 RPC로 접근한다. 직접 테이블 권한을 차단하고 탈퇴 시 연쇄 삭제한다. 외부 공유·성적값 분석 이벤트·추가 집계를 만들지 않는다.
+7. student_grade와 system_grade를 분리한다. 채점 키, 정책 ID·버전 또는 등급컷 참조 ID, 방법과 불확실성 범위를 남긴다.
+
+## 운영 적용 전 검증 및 절차 (01d0c0dd 시점)
+
+- Flutter 360·390 논리 픽셀에서 테스트 계정 대역과 예시 자료로 카드·필터·오답노트 진입·선택과목·92.5점·0점·등급 단독·일괄 전송·수정·삭제를 확인했다. 실제 키보드·기기·운영 저장은 검증하지 않았다.
+- 신규 테스트 3건과 기존 성적 기록·내신 입시 UI 29건 통과. 기존 화면 스타일과 내신 검수 자료 누락을 수정했다. APP/WEB Analytics 계약 66개 이벤트·23개 매개변수 통과. 원본 Dart analyze lib test 통과. 긴 경로에서 Flutter 분석 서버 응답 파싱이 실패해 같은 소스를 짧은 임시 경로로 복사한 뒤 flutter analyze --no-pub lib test 통과.
+- 기존 자동채점은 문항·답안에 연결되므로 독립적인 직접 입력 이력만 기존 계정 DB에 추가하는 후보를 준비했다. 운영에는 미적용이다. 격리 DB에서 저장·재시도·직접 등급 우선·확정·예상·근거 없음·정정·삭제·타 계정 접근 차단·탈퇴 정리·권한 회수를 확인했다.
+- 제품 후보의 supabase/candidates/app93_manual_scores/에서 run_isolated.sh는 폐기용 PostgreSQL 전용이다. 운영 승인 후 Owner가 install.sql을 한 번 적용하고 verify.sql로 RLS true, direct_access false, 세 함수 모두 prosecdef true, anonymous false, member true를 확인한다. 장애 시 rollback.sql로 실행권만 회수하고 이력은 보존한다.
+- 출시 전 운영 계정 저장·재조회와 양 OS 검수가 남았다. 제품 main 병합·정식 빌드·스토어 제출·출시는 진행하지 않았다.
+
+## 제품 및 렌더링 증거
+
+[제품 01d0c0dd](https://github.com/LC3808/legendstudy-app/tree/01d0c0dd) · [운영 후보 SQL과 검증](https://github.com/LC3808/legendstudy-app/tree/01d0c0dd/supabase/candidates/app93_manual_scores)
+
+[메인 360](assets/app93-csat/app93-main-360.png) · [메인 390](assets/app93-csat/app93-main-390.png) · [입력 360](assets/app93-csat/app93-input-360.png) · [입력 390](assets/app93-csat/app93-input-390.png)
+
+## APP93 운영 연결 2026-12-16
+
+- Owner 승인으로 01d0c0dd의 install.sql을 지정 프로젝트에 CLI로 한 번 적용했다. 플러그인 확인 만료 후 테이블 부재를 다시 확인했다. RLS true, 회원 직접 테이블 접근 false, 세 함수 모두 SECURITY DEFINER, 익명 실행 false, 회원 실행 true. 재설치하지 않는다. 장애 시 같은 패키지 rollback.sql로 권한만 회수한다.
+- 검수 계정 실제 로그인 후 운영 REST RPC 사용. 2026년 10월 고3 모의고사 영어 88.5점 → 확정 2등급, 한국사 점수 없이 3등급, 미적분 0점과 직접 4등급을 한 번에 저장하고 같은 시험 ID로 조회했다. 영어 90.5점과 직접 5등급으로 정정 후 revision 2 확인. 검수 데이터 삭제 후 전체 직접 입력 이력 0건. 자동채점 39회·답안 1,160건·오답 복습 3건·보존 답안과 삭제 이력 각 0건은 전후 동일했다. 검수 계정 자체 자동채점 성적은 0건이므로 같은 시험의 자동채점·직접 입력 혼합은 Flutter 검수 데이터로만 확인했다.
+- [APP93 후보 ef773751](https://github.com/LC3808/legendstudy-app/commit/ef773751)에서 [선택 화면 개선](personalization-motion-ux.md)을 추가했고 [eccf2830](https://github.com/LC3808/legendstudy-app/commit/eccf2830)에서 배경 예시 전환을 보완했다. 수능 입력 테스트는 화면 순서 대신 과목 키를 지정해 3건 통과했다. [내신 연결 상태](internal-lab-phase0-20261212.md#app93-운영-연결-2026-12-16)와 분리한다.
+- 실기기는 01d0c0dd 기반 별도 QA 식별자와 테스트 대역을 사용했다. 네이티브 정식 빌드와 운영 저장을 동시에 검증한 결과로 해석하지 않는다. 기존 순위·달력 검증을 유지한다. 스토어 업로드·출시 없음.
+- Galaxy [수능 LAB](assets/app93-csat/android/csat.png) · [점수 입력](assets/app93-csat/android/input.png) · [내신 입력](assets/app93-csat/android/internal.png). 입력·정정·삭제·오답노트 동선 진행 후 테스트 전환 시 ProviderScope 오류 발생. 내신을 별도로 분리해 두 과목 메모리 저장 통과. 작은 화면에서 등급 입력 순번이 달라져 캡처는 한국사 3등급이다.
+- iPhone [수능 LAB](assets/app93-csat/ios/csat.png) · [점수 입력](assets/app93-csat/ios/input.png) · [내신 입력](assets/app93-csat/ios/internal.png). 초기 검수에서 키보드 입력이 기존값으로 남았다. 분리 앱 재설치 승인 후 테스트 입력 채널 등록과 과목 키 지정으로 재실행해 88.5→91.25 수정, 삭제, 국어 92.5·수학 0·영어 3등급 일괄 전송, 오답노트 연결, 내신 두 과목 메모리 저장 통과. 드라이버 종료 단계에서 앱 자동 중지 실패. 사용자 키보드 직접 조작은 별도다.
+
+## APP93 정식 빌드
+
+이전 검수 이후 [내신 운영 연결](internal-lab-phase0-20261212.md#app93-2026-12-16)과 [서명 빌드](app-release-89-preparation-20261125.md#app93-2026-12-16)를 완료했다. 수능 LAB 분석·대학 조회는 준비 중이다.

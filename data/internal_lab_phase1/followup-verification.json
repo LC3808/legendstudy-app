@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "source": "611b965144357b2b1be2d9ea29be0bc0ed476bd3",
+  "implementation_commit": "91d07f21",
+  "base": "f817ce5c",
+  "status": "IMPLEMENTED_TESTED_BUILT_ISOLATED",
+  "deployment": "DEPLOYMENT_PENDING",
+  "tests": {
+    "flutter_full": {
+      "pass": 3084,
+      "skip": 11,
+      "fail": 0,
+      "log_sha256": "3d6e1983439e37079f32cf8e4a9f178bc58cf4cf4e4e2151c1046f180201acce"
+    },
+    "after_final_large_text_presentation": {
+      "insight_ui_pass": 6,
+      "dart_analyze": "No issues found"
+    },
+    "admissions_sql_pass": 37,
+    "admissions_python_including_gateway_pass": 113,
+    "local_http_sql_generation_pass": 13,
+    "dart_real_sql_transport_pass": 2,
+    "school_generation_worker_regression_pass": 30,
+    "school_flutter_focused_pass": 36,
+    "insights_focused_pass": 39,
+    "admissions_flutter_focused_pass": 25
+  },
+  "browser": {
+    "url": "http://127.0.0.1:9080/",
+    "server": "http://127.0.0.1:8768/",
+    "synthetic_only": true,
+    "verified": [
+      "goal plan save revision1 and browser reload restore",
+      "actual86.50 vs projected88.00 same component",
+      "actual3courses average1.90 unchanged",
+      "school original selection to generated3questions",
+      "separate question/answer result manifests and visible question PDF body"
+    ],
+    "not_tested": [
+      "hosted JWT cross-client auth",
+      "physical camera/picker/share sheet",
+      "production TLS/proxy",
+      "actual school corpus and general AI educational validity"
+    ]
+  },
+  "apk": {
+    "path": "/Users/woojinchang/Downloads/LegendStudy_InternalLAB_Followup_20261212/internal-lab-followup-synthetic-emulator-qa.apk",
+    "bytes": 270039711,
+    "sha256": "68f148cf5dfe5d90f20952d9dd54f2754cb8e0ec58e13b21691240f783f958f0",
+    "package": "com.legendstudy.app.internallabqa",
+    "version": "1.0.9-internal-lab-qa",
+    "build": 91,
+    "state": "BUILT",
+    "connection": "Android emulator host10.0.2.2:8768",
+    "installed_or_uploaded": false
+  },
+  "images_count": 45,
+  "pdfs_count": 2,
+  "assets": [
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-analysis-200.png",
+      "bytes": 108882,
+      "sha256": "a3832cfd68b8d30f8abae092290a26c44197e6cbbbd955c4c046105bbe0947d6"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-analysis-360.png",
+      "bytes": 109364,
+      "sha256": "0e56892aa38aab2506d4066e97977e0b475609d1cca1d340125c4649b8a4e4bf"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-analysis-390.png",
+      "bytes": 110275,
+      "sha256": "11ccea7490fbe32497ca0dee18b4368d4bc2274c7ac91876848864eb4f9ad433"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-analysis.png",
+      "bytes": 109364,
+      "sha256": "0e56892aa38aab2506d4066e97977e0b475609d1cca1d340125c4649b8a4e4bf"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-catalog-200.png",
+      "bytes": 95988,
+      "sha256": "3bad52b42fc619d2e46d0da920e5b3cc664ef58f7b9962a2699a3823d14df6ec"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-catalog-360.png",
+      "bytes": 94183,
+      "sha256": "5b4f2f15dbc90a4e4cb1394f6029d02fb016b27769e0259e7c860b18e973c12f"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-catalog-390.png",
+      "bytes": 94966,
+      "sha256": "3dc2b06728d9e2646f70186934d9b0198363dfad534aeb739b218cb544127244"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-catalog.png",
+      "bytes": 94183,
+      "sha256": "5b4f2f15dbc90a4e4cb1394f6029d02fb016b27769e0259e7c860b18e973c12f"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-comparison-360-200.png",
+      "bytes": 114449,
+      "sha256": "884301e2dc9ef05e1af803742ec2d3330e92fe80350ac54d88c38e459ae2d722"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-comparison-360-normal.png",
+      "bytes": 106348,
+      "sha256": "716c83a319aadd07aa07b307b4f5a5fdc1fcfb0b191df077f6a297061446a2c3"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-comparison-390-normal.png",
+      "bytes": 106999,
+      "sha256": "1fd561246911ab9806f17af21692c7580f62298c54cc9bf87c22241d9c6b97d2"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-goals-200.png",
+      "bytes": 97209,
+      "sha256": "77b4db82b2ac1058922f10fab0b59968efea6c62197195e4dc0b976c3eac5ef7"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-goals-360.png",
+      "bytes": 66463,
+      "sha256": "ccfe20d3f4ff461d08b2327b567dcc6b89d8c6192703fa07a79982e2d330e5fc"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-goals-390.png",
+      "bytes": 66979,
+      "sha256": "175cc615fb376ff11f4be517a469e89b8ab5965f7406a6a7c965c805ee228233"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-goals.png",
+      "bytes": 66979,
+      "sha256": "175cc615fb376ff11f4be517a469e89b8ab5965f7406a6a7c965c805ee228233"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-improvements-200.png",
+      "bytes": 90160,
+      "sha256": "fb4c97aab0feecc0aa01303ff273287b3d5222ae87ba992e75d112e9545d7215"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-improvements-360.png",
+      "bytes": 105907,
+      "sha256": "2a26dca07210c7e3433af4144a386bdc7f7d2bf134ad9c593cb801d102afd119"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-improvements-390.png",
+      "bytes": 107013,
+      "sha256": "2116bb87df8fd72659e340157c3b92e1de3ea67ec97bdff5a10793f9329f98cc"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-priorities-390.png",
+      "bytes": 107013,
+      "sha256": "2116bb87df8fd72659e340157c3b92e1de3ea67ec97bdff5a10793f9329f98cc"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-restored-360-200.png",
+      "bytes": 125438,
+      "sha256": "571be7ef49725005f10829c21b10ac94bccabcad95f66aa47d6a963210e2112e"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-restored-360-normal.png",
+      "bytes": 122945,
+      "sha256": "833df696c74f622f514856df94845c47632536aeeaf0bc7ee87a65bb56f003d0"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-restored-390-normal.png",
+      "bytes": 123659,
+      "sha256": "b3ea916bc8bd3c98ec7ce989e88c33b885103cc573468cd8ff4328269722f858"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-saved-target-restored-360.png",
+      "bytes": 124851,
+      "sha256": "955fd45c2a65301bde276327610aefe991773c23ec430c18c3c424b21782c867"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario-200.png",
+      "bytes": 84837,
+      "sha256": "f2d81b9243e4770704bde1a9e757c2cab1a7b411d020222898f8e565397eac66"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario-input-360.png",
+      "bytes": 85909,
+      "sha256": "0503952c289e8c8e468228eb438873d63d3fab01f7c8715ee52aee4b9614e41b"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario-input-390.png",
+      "bytes": 86699,
+      "sha256": "b2b6a841edc92f0a4409a4662def7bfac3db0bbed5f34b5695c067cd348d5253"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario-keyboard.png",
+      "bytes": 62028,
+      "sha256": "7eb86212152c57040e6362b5c91f0e4925eec38aa0c5045cab214de00a911f4d"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario-result-360.png",
+      "bytes": 115986,
+      "sha256": "5d505cb149f97880b68da9c8cac24a7b3cfb0f8ac4e9733360c5b8f476f131b4"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario-result-390.png",
+      "bytes": 116796,
+      "sha256": "64ff9f0955678d34875cb706c9c9fa3e1b5b41e1aec9b812a35c887d57198d31"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/admissions-scenario.png",
+      "bytes": 113575,
+      "sha256": "9a66d696dddbf9f1a51d1cc35e1c3982b94773437d41706c0abed35456981dac"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-answer-preview.png",
+      "bytes": 58556,
+      "sha256": "6cfbe62a26461e4d2a00e6b815e4da67d0cb545a164e02b7eac3b24eac895bd1"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-answer_explanation.pdf",
+      "bytes": 1026,
+      "sha256": "51872681672e4f3b7b672b9a03c3b509aca5306b752bc65aac5448f5cb74ada6"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-question-preview.png",
+      "bytes": 43328,
+      "sha256": "9993a1b32e9713e06eafaeafbc4ad15b49de6d14c9233dcfc31a45ed47fdab7a"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-question.pdf",
+      "bytes": 910,
+      "sha256": "c4b91ab1897dfeb58f207576563245de162b5b08e5fed7400f2d3ce223ac4020"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-result-200.png",
+      "bytes": 95262,
+      "sha256": "8c3174b8ba6b6fcb2599d4387c6533290b21ee60d278a63b42f3622cfce70fcb"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-result-360.png",
+      "bytes": 102264,
+      "sha256": "77c9f91108ad251a839abfd1d85d7b08e1f00bd7afe5c4ee27fec62cf4b40227"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-select-200.png",
+      "bytes": 87344,
+      "sha256": "c9ef7582b41ba23c36219facc718413e464543ca0079f935b86fd46c4464d058"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/generation-select-360.png",
+      "bytes": 100239,
+      "sha256": "71054d23faada1ce2e157773e4a55161e817c33818fbf4247c261b3f8caba1ba"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-mock-200pct.png",
+      "bytes": 65313,
+      "sha256": "dbaac7ff0b10e255ef8fbf202a6e87f3d54bf7bbc1e0091dccca6bba1ec363de"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-mock-360.png",
+      "bytes": 58350,
+      "sha256": "8e31a0821c3830d63ade10702f06ed8b9b3f0393bd77e5f4ae03317c60b5c977"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-mock-390.png",
+      "bytes": 58294,
+      "sha256": "8786ffd00146e9d7f86548d5047de39262ba1808304910d836cd6b875aaa83e5"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-subject-200pct.png",
+      "bytes": 57460,
+      "sha256": "62f71c232cf771b725514efa3a8c5c6039389d921e7b166db24599f5f2ec33cd"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-subject-360.png",
+      "bytes": 61877,
+      "sha256": "e7898b0822f92bb75859158fa4f027d9fde1c88712b4b8824c37102be923b560"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-subject-390.png",
+      "bytes": 58972,
+      "sha256": "1e06d69b394332b7bb37a673df8d83f61e994dfb8fc1e0888cda2609fca7cec9"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-weekly-200pct.png",
+      "bytes": 62598,
+      "sha256": "ad94916ed502b92714f448957a67289ce563c863e6654f781050ee9a388f3aeb"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-weekly-360.png",
+      "bytes": 57550,
+      "sha256": "364a2890550737d3acdb2b3f85f75e2a8b1a8018c899d865235224e71ae09676"
+    },
+    {
+      "path": "wiki/assets/internal-lab-followup/insights-weekly-390.png",
+      "bytes": 57954,
+      "sha256": "f5b3074a1ba4d6da891cc2ba4fa476f56f31d555a07b45be45b86d0d6fa0c6cd"
+    }
+  ],
+  "production_mutations": 0,
+  "paid_ai_calls": 0,
+  "student_research_imports": 0,
+  "peer_comparison": "OFF",
+  "meal_branch_observed": {
+    "branch": "codex/meal-community-20261212",
+    "committed_head": "bbb5d3d4",
+    "new_uncommitted_notification_work": "separate concurrent work; not merged or certified by this task"
+  }
+}

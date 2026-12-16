@@ -36,6 +36,21 @@ class HandoffTest(unittest.TestCase):
     def test_missing_release_evidence(self):self.r['evidence']='missing.md';self.assertTrue(self.check()['RELEASE_CONSISTENCY'])
     def test_unconfirmed_not_released(self):self.r['platforms'][0]['state']='BUILT';self.assertTrue(self.check()['RELEASE_CONSISTENCY'])
     def test_candidate_not_branch(self):self.s['candidate']['branch']='';self.assertTrue(self.check()['RELEASE_CONSISTENCY'])
+    def test_no_candidate_with_reason(self):
+        self.s['candidate']=None;self.s['candidate_absence_reason']='Latest candidate released; no successor selected'
+        self.assertFalse(any(self.check(True).values()))
+    def test_no_candidate_without_reason(self):
+        self.s['candidate']=None
+        for reason in (None, '', '   ', 7):
+            with self.subTest(reason=reason):
+                self.s['candidate_absence_reason']=reason
+                self.assertTrue(self.check()['RELEASE_CONSISTENCY'])
+    def test_no_candidate_still_checks_release(self):
+        self.s['candidate']=None;self.s['candidate_absence_reason']='No successor';self.r['version']='2.0.0'
+        self.assertTrue(self.check()['GIT_BASELINE'])
+    def test_invalid_candidate_type(self):
+        self.s['candidate']='none'
+        self.assertTrue(self.check()['RELEASE_CONSISTENCY'])
     def test_wrong_pubspec(self):self.r['version']='2.0.0';self.assertTrue(self.check()['GIT_BASELINE'])
     def test_missing_commit(self):
         def bad(root,*a):

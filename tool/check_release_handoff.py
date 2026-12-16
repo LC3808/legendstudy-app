@@ -49,9 +49,15 @@ def validate(root, official=False):
             if p.get('state') != 'RELEASED': errors.append('Current release receipt must be RELEASED; keep pending candidates separate')
             if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', p.get('released_on','')): errors.append('Platform release date required')
         candidate = status['candidate']
-        if candidate.get('release_state') != 'UNRELEASED': errors.append('Candidate release state must be explicit UNRELEASED')
-        if candidate.get('state') not in {'IMPLEMENTED','TESTED','BUILT','UPLOADED','SUBMITTED','APPROVED','RELEASE_CONFIRMATION_PENDING'}: errors.append('Invalid candidate stage')
-        if not candidate.get('branch') or not (wiki/candidate.get('evidence','')).is_file(): errors.append('Candidate branch/evidence missing')
+        if candidate is None:
+            if not isinstance(status.get('candidate_absence_reason'), str) or not status['candidate_absence_reason'].strip():
+                errors.append('No candidate: explicit absence reason required')
+        elif isinstance(candidate, dict):
+            if candidate.get('release_state') != 'UNRELEASED': errors.append('Candidate release state must be explicit UNRELEASED')
+            if candidate.get('state') not in {'IMPLEMENTED','TESTED','BUILT','UPLOADED','SUBMITTED','APPROVED','RELEASE_CONFIRMATION_PENDING'}: errors.append('Invalid candidate stage')
+            if not candidate.get('branch') or not (wiki/candidate.get('evidence','')).is_file(): errors.append('Candidate branch/evidence missing')
+        else:
+            raise ValueError('Candidate must be an object or null')
         for item in (status['web'], status['worker']):
             if not (wiki/item.get('evidence','')).is_file(): errors.append('Deployment evidence missing')
     except (KeyError, TypeError, ValueError, OSError) as e:
@@ -59,7 +65,7 @@ def validate(root, official=False):
         groups['GIT_BASELINE'].append('Not evaluated: malformed release metadata')
         return groups
     gerrors=groups['GIT_BASELINE']
-    for label, obj in [('release',release),('candidate',candidate)]:
+    for label, obj in [('release',release)] + ([('candidate',candidate)] if candidate is not None else []):
         try:
             sha=obj['source']
             if not re.fullmatch('[0-9a-f]{40}',sha): raise ValueError('Full commit SHA required')
@@ -68,7 +74,7 @@ def validate(root, official=False):
             if not re.search(r'^version:\s*'+re.escape(f"{obj['version']}+{obj['build']}")+r'\s*$',pubspec,re.M): raise ValueError('pubspec version/build mismatch')
         except (KeyError, ValueError, subprocess.SubprocessError) as e:
             gerrors.append(label+': '+str(e))
-    for descendant in (candidate.get('source',''), 'main'):
+    for descendant in ([candidate.get('source','')] if candidate is not None else []) + ['main']:
         try: git(root,'merge-base','--is-ancestor',release['source'],descendant)
         except subprocess.SubprocessError: gerrors.append('Released source is not ancestor of '+descendant)
     if official:

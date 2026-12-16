@@ -230,3 +230,11 @@ deletion/Apple revoke/Store gates remain OPEN; no code or Production mutation.
 ## Oct18 Owner display-copy correction
 
 APP delete_account_page.dart request guidance now says “2주 후” instead of “336시간 후”. Search of lib/assets found no other336-hour user-facing copy. Pending receipt retains server scheduled-deletion timestamp; erasing/erased/cancellation messages unchanged. Actual336-hour/14-day grace, DB/RPC/Edge, request/cancel/cleanup contracts unchanged. Flutter Analyze PASS; existing account_deletion_test.dart10tests PASS. No real deletion, installation or deployment. Device copy acceptance pending.
+
+## 2026-12-12 Meal media deletion candidate
+
+[급식 자랑 격리 구현](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)은 auth user 삭제에 글/댓글/좋아요/공개 snapshot/media metadata CASCADE, 삭제대기에는 읽기·쓰기/공개 projection 차단을 적용한다. 사진 삭제/교체 CASCADE trigger가 두 Storage variant를 private cleanup queue에 넣는다. 기존 worker/storage.ts의 소유자 단일 prefix API 정리에 meal-photos를 추가했다. bucket 설치 후 media Edge·cleanup job·탈퇴 worker를 함께 배포해야 하며 기존 운영 worker가 이미 처리한다고 주장하지 않는다. 격리 SQL/worker 시험 PASS, 실제14일 운영 erasure/Storage E2E NOT_TESTED. 기존 Apple revoke/금융·복구 계약을 변경하지 않는다.
+
+### 2026-12-12 급식 알림 정리와 운영 worker 안전 패키지
+
+[급식 출시 패키지](roadmap-monetization-and-in-app-learning.md#운영-탈퇴-worker-소스-보존). 알림 본문에 UGC/개인정보 복제 없이 private FK참조, 글/댓글 삭제 시 target inbox 정리, Auth삭제 시 수신설정/event/recipient inbox cascade. 서버노출 판정은 삭제대기·차단·원본삭제에도 적용. 현재 ACTIVE v39 runtime11해시가 기존 ACK manifest와 일치함을 read-only 재확인. task worker 전체 배포를 금지하고 실제 다운로드본의 storage.ts만 교체하는 prepare_worker.py/manifest 제공; 다른10파일·ACK token 계약 보존. 조합후보 typecheck·Storage3 PASS. 기존14일 유예/취소/Provider/finance 정책변경0, 실계정 erasure/Storage는 NOT_TESTED.

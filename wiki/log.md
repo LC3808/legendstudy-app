@@ -1,4 +1,97 @@
+## 2026-12-16 APP93 정식 빌드
+
+[내신 운영·WEB](internal-lab-phase0-20261212.md#app93-2026-12-16) 성적·목표 ON. [74326bb0 양 OS 서명 빌드](app-release-89-preparation-20261125.md#app93-2026-12-16) 완료. Owner 제출 대기. 12/30 이후 탈퇴 삭제 확인.
+
+## 2026-12-16 APP93 운영 연결 PARTIAL
+
+[수능 직접 입력 운영 CRUD와 양 OS 화면](suneung-lab-manual-score-input-ui-2026-12-16.md#app93-운영-연결-2026-12-16) · [선택 UI](personalization-motion-ux.md) eccf2830 · [내신 전용 키·자체 제작 예시 8문항, 실제 기출 미검증](internal-lab-phase0-20261212.md#app93-운영-연결-2026-12-16) b67f57d9. 내신 운영 OFF, 신규 결제 HOLD.
+
+## 2026-12-16 APP93 수능 LAB PARTIAL
+
+[제품 01d0c0dd와 Flutter 검증](suneung-lab-manual-score-input-ui-2026-12-16.md). 내신·[순위](app82-post-rc-ux-20261112.md#app93-공부-순위)·[달력](home-personalization-and-events.md#app93-calendar-toggle) 통합. 운영 DB 대기, 기기 미검증.
+
+## 2026-12-16 APP93 D-Day
+
+[달력 아이콘·제목 터치](home-personalization-and-events.md#app93-calendar-toggle) 26건 통과, APP93 통합 대기.
+
+## 2026-12-16 APP93 공부 순위 PARTIAL
+
+[학습 하단 개인·학교 순위](app82-post-rc-ux-20261112.md#app93-공부-순위) 55건 통과. 출시 후보 통합 및 실기기 확인 대기.
+
+## 2026-12-16 자료 찾기 시험명 PARTIAL
+
+[검색 결과 표시 누락 수정](ingestion.md#자료-찾기-시험명-20261216). 41건 통과, 차기 빌드 대기.
+
+## 2026-12-15 APP92 공부 시간 배너 간소화 PARTIAL
+
+[3a37851b 최종 서명본과 제출 상태](app-release-89-preparation-20261125.md#app92-급식-최종-20261215). 홈 기간 생략, 배지 축소.
+
+## 2026-12-15 APP92 급식 운영 검수와 D-Day 강조 PARTIAL
+
+[0fbf3099 ON 정식 빌드와 제출 상태](app-release-89-preparation-20261125.md#app92-급식-최종-20261215). 즉시 공개, 신고만으로 숨김 없음, 알림 OFF. 실기기 게시·신고·차단과 실제 사진 정리 확인.
+
+## 2026-12-15 급식 자랑 운영 공개 PARTIAL
+
+[서버 ON·알림 OFF, 사진 경로 보호와 실기기 진입](app-release-89-preparation-20261125.md#app92-급식-운영-검수-20261215). 실사진 검수 전 정식 ON 빌드·제출 보류.
+
+## 2026-12-15 APP92 실기기 수정 PARTIAL
+
+[43eed720 양 OS 재빌드·기기 검수](app-release-89-preparation-20261125.md#app92-실기기-수정-20261215). 홈·학습·전체 순위 개선, 승인된 게시일 2건 적용. 이전 제출 파일 대체. 스토어 91 확인, 92 미제출·급식 OFF.
+
+## 2026-12-15 APP92 양OS BUILT · Owner 직접 업로드 대기
+
+[최종 검수와 파일](app-release-89-preparation-20261125.md#app92-최종-파일-및-검수-결과). Android 네이티브 설정 수정·실수신 확인, iOS 기존 IPA 유지. 업로드·심사 제출 미진행.
+
+## 2026-12-15 APP92 실기기 자체 검수 PARTIAL
+
+[기기별 확인 결과와 제출 조건](app-release-89-preparation-20261125.md#app92-실기기-자체-검수-및-심사-대기). 양쪽 QA92 실행, 정식90 보존. 실계정·Android 수신 대기. 내부 테스트 취소, 양OS 미업로드·미제출.
+
+## 2026-12-15 APP92 내부 검수 준비
+
+[Store 번호·공개 선언 확인](app-release-89-preparation-20261125.md#app92-내부-테스트-준비--2026-12-15). Play 92 검색 결과 없음, Apple 로그인 필요. 양OS 미업로드·미제출, 급식 OFF.
+
+## 2026-12-15 APP92 양OS BUILT · 운영 연결
+
+[1.0.10(92) 서명·보관·운영 범위](app-release-89-preparation-20261125.md#app92-정식-서명-빌드-및-운영-연결). 개인 순위와 회원 KPI 설치, 관리자 WEB 운영 조회 완료. Store 제출·급식 공개 없음.
+
+## 2026-12-15 학교·관심 대학 선택 후속 등록
+
+[Phase 1.2](personalization-motion-ux.md)를 APP92 출시 후 내신 LAB 통합 범위로 기록했다. 제품 변경 없음.
+
+## 2026-12-15 APP92 통합 PARTIAL
+
+[홈 수능 LAB·주간 순위·출시 확인](app-release-89-preparation-20261125.md#app92-홈과-순위-통합). 0a8ce777 전체 2972 PASS, 기존 9 SKIP. 운영 개인 RPC·서명·실기기·제출 대기.
+
+## 2026-12-15 APP92 답안과 무료 오답 연결 PARTIAL
+
+[답안 필터·복습 복귀](task03-result-ux-20261111.md#app92-답안에서-오답-상세로) · [원본 검증 범위](task03-mixed-scoring-20261111.md#app92-원본-문항-연결-확대). 후보 31cc93b1, 운영 변경 없음. 로그인 실기기 검수 대기.
+
+## 2026-12-15 앱 이용 분석과 회원 성장 PARTIAL
+
+[운영 실측 및 후보](app-usage-analytics-implementation-20261115.md#2026-12-15-앱-수신과-계측-확대). APP 121ba3a1·내신 dd5d3eb2·WEB b815269 검증, 운영 미배포. Android 수신 확인 필요.
+
+## 2026-12-15 급식 사진 정리 5단계 운영 적용
+
+[기존 패키지 및 결과](roadmap-monetization-and-in-app-learning.md#app92-20261215). 15분 예약 1건 등록, KST 10:15 첫 자동 호출 200·빈 큐. 격리 PG17 10 PASS. 기존 예약·Secret 보존, 급식·알림 OFF. 운영 실사진 삭제 미시험.
+
+## 2026-12-15 APP92 수능 LAB 결과와 오답 복습
+
+[통합 후보 284021de · UI 및 원본 PDF](task03-mixed-scoring-20261111.md#app92-수능-lab-결과와-오답-복습). 회귀264·버튼 보완58·PDF7 PASS, 변경분 분석 clean. 실계정·실기기·서명빌드 대기. 운영 변경 없음.
+
+## 2026-12-13 — Claude 독립 통합 리뷰 결과 공식 반영 (Owner 승인)
+
+Owner 승인으로 12-12 급식 단독 리뷰와 12-13 APP92 통합 리뷰 결과를 공식 Wiki에 선택적으로 반영했다. 검토 `b99a5c6b`(급식+D-Day)·`06a5a395`(내신 LAB)·main `a46fef28`. **급식 P0는 과거 문제이며 해소를 재현 확인했다**(비로그인 4경로 NOT_FOUND, `visible()` NULL→false) — 현재 미해결 아님. `deployment_guard.sql`이 worker 배포 순서 P2를 해소. 달력 UI/UX 검토 종료(방점 유지·개인 D-Day 미복제 코드 검증). **차단: `flutter test` 2,933 PASS/9 skip/6 FAIL(exit 1)** — D-DAY 단언 4건(플래그 ON에도 실패)·급식 플래그 미가드 2건, analyze clean. 급식 진입 버튼 어포던스 개선 권고. 내신 LAB 머지 충돌 20파일(main→통합은 충돌0). 운영 SQL: 급식 미적용, 달력 동기화는 12/13 적용 완료이므로 `calendar-sync-install.sql` **재실행 금지**(rollback 선행). APP92 권장 범위 = 급식 자랑 + D-Day. 호스티드·실기기·실계정은 NOT_TESTED, AI API 401은 미해결. 제품코드 병합·수정0, 운영 적용0. Claude 리뷰 작업 종료. [전문](roadmap-monetization-and-in-app-learning.md#app92-integration-review--20261213)
+
+## 2026-12-12 — 내신 LAB 소비자 UI 품질 개선
+
+제품ee9bec26 전용브랜치. 12주요화면·공통여백/타이포·숫자/차트·간결한 입력/대학/PDF/인사이트 적용, 전23장byte보존·후73장. Flutter3047PASS/11SKIP·AnalyzePASS, WEB실제86.50→88.00/원본보존·PDF확인. WEB/별도AndroidQA BUILT, 운영·APP91·Backend변경0. 물리촬영제외·Hosted/Owner시각검수잔여. [개별 전후](internal-lab-ui-spec.md#2026-12-12-소비자-ui-품질-개선)·[구현/검증](internal-lab-phase0-20261212.md#ui-quality-runtime--2026-12-12).
+
 ## 2026-12-08 — APP90 최종 정보 위계 폴리싱
+
+
+## 2026-12-12 — 내신 Track A/B/C 실제 구현
+
+제품04b98ff1 전용브랜치 push. 목표CRUD·공식2028부분환산/미래학기·개선순위, 무료학교PDF검색/열람/다운로드/기여, 개인인사이트·peer기반OFF 구현. Flutter3036/11SKIP·SQL318·Rule98·HTTP11PASS·AnalyzePASS. WEB목표86.50→가정88.00 및PDF다운로드 확인, iOS단일합성표27/27자동PASS. WEB/별도AndroidQA BUILT, 물리촬영은Owner자동검증한정. APP91/운영변경0·연구/셀티/결제HOLD. [구현·화면·한계](internal-lab-phase0-20261212.md#track-abc-runtime--2026-12-12).
 
 제품 `e403f2cd6d9ff98bc83726013391196adf25f5ca`. 공통flat·홈 브랜드·통계 요약/차트·LAB 아이콘·자료/MY/알림 목록 정리. 전체2841PASS/9SKIP·AnalyzePASS·렌더62PASS, 18개별+8전후. 운영/지급/Store변경0, 실기기·업데이트·시각승인·Claude2대기. [근거](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱).
 
@@ -6443,3 +6536,133 @@ Owner결정을제품전략/수익화/장기데이터/수능오답/내신문서�
 
 [공식근거·독립안](internal-lab-2028-design.md): 교육부훈령555/2026기재요령·평가원·대교협·연세서울/미래·한양 현행시행계획 대조. 기재프로필/이수연도·P/미이수·분포반올림 수정,50표494컬럼/42API125Schema·Rulev2·13화면 네분석영역. 정적기존16+추가31PASS, 실제학생/DB쓰기/제품변경0. Claude실행경로없음·결과PENDING/교차검증미착수; 진접고2027·셀티/TaxonomyHOLD 유지.
 - 2028독립안 공식게시34df79ee 후 official checker PASS(11,931bytes/4,495links), 소스273e67eb. 최신사업전략d7016593 보존·Wiki만반영·제품/운영변경0.
+
+## 2026-12-12 — APP91 출시 완료 및 내신 개발 집중
+
+Owner 확인으로 [APP91 양OS1.0.9(91) RELEASED](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료), 소스9d668c2d 보존·AAB/IPA SHA 기존일치·Archive존재 확인. 잔여 E2E/실기기/업데이트/성능은 별도 운영 PARTIAL/NOT_TESTED. 신규 개발 최우선 내신 LAB·수능 콘텐츠 독립·사용자확보/통합프리미엄·HOLD 유지. 공식 main db7a2114 계승, 제품/DB/유료AI/결제/배포 변경0.
+
+기존 Codex 독립안273e67eb·정적47PASS를 보존하고 [농어촌·특별전형 clause와10개 수용 사례](internal-lab-2028-design.md#10-app91-이후-개발-집중과-자격-조건-상세-보완)를 후속 명세로 추가. Claude 결과/교차검증은 미완료. 새 DB/API operation이나 실제 자격 판정 엔진을 구현하지 않았다. Wiki 검사기는 다음 Store 후보 미지정(null+사유)을 허용하도록 보완해 출시APP91을 계속 UNRELEASED로 표시해야 했던 제약을 제거했다. 기존 역사적APP88 소스 검사와 main ancestry 검사는 유지한다.
+
+검증: Wiki 검사기18 tests PASS(미지정 후보 허용·사유 검증·기존 출시 소스 검사 유지), task Wiki 구조/링크/출시·Git 정합성 PASS, diff whitespace PASS. 기존 설계47건은 계약파일 변경이 없어 재실행하지 않았으며 위10사례는 명세 검토용으로만 기록했다. 공식 게시 후 원격 일치 검사는 별도 실행한다.
+
+공식 게시 `6f2b4fc0`(전용 branch `1170ac4a`) push 후 공식 main checkout의 `python3 tool/check_wiki_handoff.py --official` 전체 PASS. current-status11,269bytes·내부링크4,508. 문서/검사도구만 게시했으며 제품 코드 병합·운영 변경0.
+
+## 2026-12-12 — 내신 설계 종료 및 첫 실행 마일스톤
+
+Owner가 실제 개발 승인·문서CROSS_REVIEW_PENDING gate 해제를 결정했다. [구현 `3ebc8c03` 및 실제 검수판](internal-lab-phase0-20261212.md#milestone-1-runtime--2026-12-12)을 전용 branch commit/push. 성적117SQL·기출25SQL·Rule61·HTTP7·Flutter전체2926PASS/10SKIP 및 서버별도2PASS·최종domain9PASS. 전체 DartAnalyze PASS; flutter analyze LSP도구오류는 구별. NativeQA APK/로컬SQL연결Flutterweb BUILT, 수동입력→저장→전체/교과/학기평균 확인.
+
+NULL계정허용·재이수UUID/역방향연결·nested snapshot/늦은응답·Rule Schema중복not 결함 수정. source/data생명주기와7보존답변 계승. 코드범위별 Codex독립검토, Claude수행으로표시하지않음. 기존 APP91/운영데이터/서비스 변경0·유료AI0·학생반입0. Full50schema/42API·HostedJWT/탈퇴E2E·전체대학환산·APP91출시통합은 후속, 실제구현 계속. 공식 main에는 Wiki만 선택게시한다.
+
+공식 게시 `b1862563` push 후 공식 main checkout의 `python3 -B tool/check_wiki_handoff.py --official` 전체 PASS. current-status11,319bytes/내부링크4,525, 공식원격·출시·Git정합성 확인. 제품 구현3ebc8c03은 main미병합, Wiki/검수이미지/정적설계결함 증거만 선택게시.
+
+
+## 2026-12-12 — 내신 통합 M1–2·실제 Android OCR 검수
+
+[통합 구현·실측](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12). Codex 단독 책임 전환, Claude c211e9a0 UI패턴/출시APP91 제품코드 선택통합. atomic8RPC·typed서버draft·촬영/PDF표 preview·다중행입력·기존study연결 구현. SQL215/HTTP10/FlutterSQL3/전체Flutter2999PASS·11SKIP 및 최종UI23PASS, Analyze/OpenAPI PASS. Android실제OCR 합성27칸중25칸 인식·누락2칸 저장차단 및 수정후1.90 확인; 일반정확도인증아님. NativeQA/WEB검수판 BUILT·운영/유료AI/학생자료/결제변경0. M3–7와Hosted/물리촬영/iOS/WEB사진Worker 남음, 별도인수문서0.
+
+## 2026-12-12 — Meal community isolated implementation
+
+[급식 무료 커뮤니티](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)를 APP91 기반 별도 worktree에 구현. Native 피드/작성/상세/댓글/MY/신고·차단/관리자, server-authoritative RPC·private media·탈퇴 cleanup. SQL65/Flutter6/기존급식·탈퇴51/Deno26 PASS, Android debug·iOS simulator·Web 검수판 BUILT. 합성 로컬 DB 브라우저 댓글 저장1 확인·개별12렌더. [소스](https://github.com/LC3808/legendstudy-app/tree/e0fd604b). 운영 DB/Edge/Store 변경0, 실제기기·운영JWT/Storage·cleanup관측 NOT_TESTED, default OFF. 내신 병행·APP91보존.
+
+
+## 2026-12-12 — 내신 홈·대학 배너 경계 보강
+
+Owner 요청, 제품9b6f889f. 두 핵심 배너만 cardBorder1.4dp·shadowMd 적용. 렌더12/AnalyzePASS·WEB갱신, Backend/APP91/운영변경0. [개별 화면](internal-lab-phase0-20261212.md#banner-emphasis--2026-12-12).
+
+## 2026-12-12 — Meal Muselry reuse validation
+
+Muselry 공식 제품54e20f0 읽기 전용 확인. LikeController/State·원본6시험 이식, block invalidation·자기신고/개인정보 회귀 재사용, 양방향 서버차단·동시성·관리자 검토 우회방지 보완. SQL113/Flutter65·변경analyze·Edge typecheck PASS. [원본/적용/미완료](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212). 운영변경0·APP91/내신보존.
+
+
+## 2026-12-12 — 내신 홈 하단 메뉴 테두리 보강
+
+Owner 요청, 제품8a1ede52. 목표대학/학교시험/학기관리 메뉴·분석/학습현황 버튼1.2dp경계. 렌더12/AnalyzePASS·WEB갱신, 운영변경0. [개별 화면](internal-lab-phase0-20261212.md#home-menu-outline--2026-12-12).
+
+## 2026-12-12 — 내신 목표 저장·그래프·응용문제 검수
+
+제품91d07f21/소스611b9651. 목표성적 서버revision 저장·복원, 현재/목표·개선효과·4주/도넛/모의그래프, 건국GLOCAL2028 교과 규칙, 기존Worker 기반 합성생성·분리PDF를 구현. Flutter3084/11SKIP·SQL37·입시Python113·HTTP13·Worker30·AnalyzePASS, WEB/QA APK BUILT. 실제WEB 저장/reload복원·86.50→88.00·원본불변·생성PDF렌더 확인. NULL lifecycle 차단 결함 수정. 운영/유료AI/실학생반입0, 급식별도브랜치 유지. [화면·시험·미완료](internal-lab-phase0-20261212.md#follow-up-runtime--2026-12-12).
+
+## 2026-12-12 급식 출시 준비 — UI·알림·복구 패키지
+
+bbb5d3d4 보존, [실제15화면·알림·운영절차](roadmap-monetization-and-in-app-learning.md#meal-release-preparation--20261212) 추가. SQL154+rollout7/Flutter120+flagOFF4/Analyze·양OS컴파일/Web PASS. 공통 알림센터·수신설정·서버중지·빈설치복구, 실제 v39와 다른 task worker를 발견해 storage.ts-only 오프라인 패키지/11해시 검증으로 운영ACK 보존; 조합후보Storage3 PASS. 운영쓰기/배포/Store0, APP91·LAB·Muselry 변경0. 공식 main 선택게시·checker로 마무리, 운영/실기기/Store는 잔여.
+
+## 2026-12-12 급식 진입 위치 조정
+
+Owner 요청: 제목 오른쪽에 급식 자랑 배치, 내일 날짜 명칭 반영. source7c7180ad·Flutter50/Analyze PASS. [실제 화면](assets/meal-community-20261212/01-meal-entry.png) 갱신, 운영·내신 보존.
+
+## 2026-12-12 급식 최종 UI 및 출시 준비 종료
+
+[최종 화면·운영패키지·잔여](roadmap-monetization-and-in-app-learning.md#final-ui-closeout--20261212). a348b7b5/7c7180ad 보존, UI·화면시험만 변경. Flutter123+OFF4/Analyze PASS·17렌더. SQL154/복구7 근거보존·서버변경0. 운영메타 preflight PASS_SCOPED, 실제Auth/Storage/HEIC/탈퇴/UGC운영 및 Store 잔여. Muselry client텍스트분류와 사진자동검사 차이 확인, 모든글·수정 수동승인 유지. OS푸시·확장기능 후속, APP91/내신/뮤즐리 운영 변경0.
+
+
+## 2026-12-12 — 내신 LAB 공식 공개 자료·운영 준비
+
+제품 `d1887f22`: 종합PDF/기관 조사→2028모집1070·3개년입결9435지표→공개입결 화면,5과목한글분리PDF와Worker수정,기본OFF실행SQL62checks. Flutter3091/11SKIP·AnalyzePASS. 실제Auth/Storage/유료AI/전체환산/운영배포미완. [실제 범위·출처·차단점](internal-lab-phase0-20261212.md#official-public-data--2026-12-12). 급식 별도진행·APP91/HOLD보존.
+
+## 2026-12-12 — 급식 즉시 공개·P0/P2 수정
+
+Owner 통합 지시로 사전승인 폐기, 완성사진 원자적 등록/수정 즉시공개·hidden 작성자수정 유지·관리자 사후 검색/학교필터/복구 구현. guest NULL fail-closed와 실제HTTP19, 배포guard8, SQL170/복구7, focusedFlutter53/최종UI12 PASS. [정책·리뷰 조치·패키지](roadmap-monetization-and-in-app-learning.md#immediate-publication-and-post-publication-management--20261212). 운영/스토어 변경0; main 후보 통합과 최종 승인 단계 분리.
+
+- 후속 통합 검증: 최신 main fdf6046d에 APP91 소스+급식23de56ca를 선별 적용한 별도 후보, 전체Flutter2898/9SKIP·ON123 PASS. package manifest31 SHA591a080c…afa291, 생산DB metadata만 재확인·신규배포0. APP92 1.0.10(92)는 관리콘솔 최신build 확인 전 제안; signed build/main 반영/운영실계정 QA/Store 승인 단계 잔여.
+
+- 최종 후보5957b94a push 및 [draft PR#12](https://github.com/LC3808/legendstudy-app/pull/12) 생성. 제품23de56ca·ZIP70,856bytes/SHA9e204d09…00f575. 실제병합/배포0, 최종승인 대기.
+
+- 공식Wiki42e4ca4b 게시 후 후보 문서충돌3개를 canonical main으로 정리, 후보head96da348b push; 제품 파일은 검증5957b94a와 동일. main 제품 merge0.
+
+## 2026-12-12 — 급식 소비자 UI/UX 보완
+
+사진 중심 피드·간결한 탭/정렬·아바타·확대·작성/댓글·빈 화면·스크롤 복귀 보완. 제품cb0d634a/후보03246144 push, [실제 Flutter20화면·검증](roadmap-monetization-and-in-app-learning.md#consumer-photo-ui--20261212): 관련126/최종15/Analyze PASS. 합성 사진/학교 명시, backend·운영·APP91·내신 변경0.
+
+- 2026-12-12 — 급식 누락 프로필 Bottom Sheet 완료: integration d94b0dc2/feature eb0c4dd5, Flutter29·SQL175·Analyze PASS, 실제 모달4장·패키지 SHA 갱신. 공통 금칙어 필터 부재 GAP 명시. 운영/main 제품 미적용. [근거](roadmap-monetization-and-in-app-learning.md#inline-account-profile--20261212).
+
+- 2026-12-12 — 급식 학교 미설정 UX 완료: integration52cab1b9/featureca037153, 선택형 계정1회 안내·학교 탭·홈 즉시갱신. Flutter80/OFF41·SQL181·Analyze PASS, 실제화면11장·패키지 갱신. 운영/제품main 미적용. [근거](roadmap-monetization-and-in-app-learning.md#optional-school-welcome--20261212).
+
+
+## 2026-12-12 내신 공식 데이터·환산·일정 확대
+
+제품 `e782a722`: 모집10대학4204값·입결13551·신규가천2/단국1scope,비교그래프·공식일정6건·관심OFF연결. Flutter88/입시Python149/SQL62/달력20/AnalyzePASS. 승인AI첫1회401중단·품질미검증. 운영0. [근거·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).
+
+
+## 2026-12-12 내신 LAB 결과 중심 문구 정리
+
+제품2d2b646d. 방어 문단→기존정보상세,공식입결·부분점수·예상성적라벨,핵심수치2열/큰글자1열. 변경분28/29·최종렌더6/AnalyzePASS,Backend변경0. [화면](internal-lab-ui-spec.md#2026-12-12-결과-중심-문구-정리).
+
+
+## 2026-12-12 일반 입결 조회 UX
+
+제품 `b887aed3`: 농어촌 독립 필터 제거, 전체 전형 기본값 및 접힌 계층형 선택. 기존 공식 데이터·Backend 보존. Flutter11/Analyze PASS, 실제 렌더9개. [범위·분류 미확인](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회).
+
+
+## 2026-12-12 D-Day 탁상달력 수정
+
+통합후보c542d464/기능fa86f2b0. 7열·날짜상단방점·선택일조회·학교고정·관심/지원/수능/모의고사 정책 반영. 기존LAB 입시후보 재사용, Flutter73/NEIS13/입시20/AnalyzePASS·실제렌더6. 운영변경0, neis/관심OFF/실기기·표시설정동기화 잔여. [상세](home-personalization-and-events.md#monthly-integrated-calendar--2026-12-12).
+
+
+## 2026-12-12 달력 잔여 마무리
+
+제품7f612dec. 학교고정 개인복제 제거·1회고정/해제·주요일정 날짜순4개/더보기. 변경6+개인UI7/AnalyzePASS,새렌더3. 기존DB/공식자료/검증보존·운영0. [상세](home-personalization-and-events.md#잔여-마무리--2026-12-12-owner-최종-지시).
+
+
+## 2026-12-12 달력 계정 동기화
+
+제품b99a5c6b. 기존Home revision/RPC 재사용, 학교·시험 선택 계정 저장·CAS·첫이관·재진입/복귀 갱신. 개인D-Day/입시계약보존. Flutter27/SQLdelta1/AnalyzePASS·운영0/적용대기. [적용순서·검증](home-personalization-and-events.md#계정-간-달력-표시-설정-동기화--2026-12-12).
+
+
+## 2026-12-13 달력 동기화 운영 DB 적용
+
+Owner 설치 후 [운영 검증](home-personalization-and-events.md#2026-12-13-운영-db-적용-확인) PASS. b99a5c6b 함수 본문·열·RLS·권한 확인. 실제 두 기기 NOT_TESTED, 앱 배포 대기.
+
+## 2026-12-15 APP92 통합
+
+[55d04e00](roadmap-monetization-and-in-app-learning.md#app92-20261215) 실패 6건 해소, 급식 진입과 공개 닉네임 보완. 전체 2939 PASS/9 SKIP/0 FAIL, ON111·SQL91·Analyze PASS. 급식 precheck 완료, 운영 적용·검수 승인 대기. 달력 DB 유지.
+
+## 2026-12-15 NEIS 학사일정 배포
+
+[NEIS v42](home-personalization-and-events.md#app92-20261215) 운영 배포 및 학사일정·학교·급식 조회 확인. 급식 자랑 DB 설치 승인, precheck PASS, Owner 실행 대기.
+
+## 2026-12-15 급식 DB·알림 설치
+[운영 설치 확인](roadmap-monetization-and-in-app-learning.md#app92-20261215). 두 기능 OFF. 800f75fd CLI 대상 지정 수정 후 guard PASS. 미디어·탈퇴 Worker 배포 승인 대기.
+
+## 2026-12-15 급식 미디어·계정 삭제 Worker 운영 배포
+
+[배포 근거](roadmap-monetization-and-in-app-learning.md#app92-20261215). meal-media v1·탈퇴 v40 ACTIVE, 배포본 해시·GET 거부 확인. 급식과 알림 OFF. 자동 정리 설정·실계정 검증 대기.

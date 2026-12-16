@@ -128,7 +128,7 @@
     }
   ],
   "passed": 31,
-  "rule_v2_runtime": "NOT_IMPLEMENTED",
+  "rule_v2_runtime": "NOT_EVALUATED_BY_THIS_SCRIPT",
   "database_execution": false,
   "production_changes": 0,
   "student_data_used": false,

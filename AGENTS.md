@@ -6,6 +6,8 @@ This file defines the operating rules for all AI agents working on LegendStudy.
 
 LegendStudy is a standalone project. It must remain completely separate from Muselry in code, database, Supabase project, OAuth configuration, bundle identifiers, secrets, wiki, CI/CD, and deployment.
 
+Owner-approved source/pattern/test reuse from Muselry is allowed as an independently adapted copy (2026-12-12 decision in wiki/decisions.md). Muselry remains read-only; no runtime service, user data, credentials, configuration, or deployment is shared.
+
 A simple WebView wrapper is not allowed. The app must be implemented as a real native mobile application experience.
 
 ## Official Wiki and release handoff
@@ -131,3 +133,7 @@ A development task is not complete until all applicable items are done:
 - Public learning materials should be accessible without forcing login where possible.
 - Login is primarily for personalization such as saved items, history, profile, and sync.
 - Initial ingestion should normalize existing LegendStudy content into app-friendly structured data instead of scraping the website during normal app runtime.
+
+## Owner common development principles — 2026-12-12
+
+Apply to meal community, 내신 LAB, 수능 LAB, 논술 LAB and future services: use common sense; keep interactions simple, intuitive, accurate and readable. Handle security and data complexity in the backend, keep the frontend simple, and minimize manual operational work. Reuse verified implementations. Avoid overdesign, redundant full reviews/tests and unnecessary intermediate approvals. Production, main integration and store approval gates remain explicit Owner decisions.

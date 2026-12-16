@@ -218,8 +218,7 @@ selection-rises-to-foreground metaphor, school then interested-university
 screens, visual-pool ≠ supported-university universe, ~30–50 representative
 visuals, multi-selection layout, reusable motion architecture, performance and
 Reduce-Motion rules, logo asset strategy) is specified in
-[personalization-motion-ux.md](personalization-motion-ux.md). It is **not
-implemented**; Owner opens that gate after Phase 1.1 device review.
+[personalization-motion-ux.md](personalization-motion-ux.md). Phase 1.2 is scheduled for the 내신 LAB integration after APP92 ships. Implementation is pending.
 
 ## Constraints honored
 

@@ -124,3 +124,11 @@ reports. Keep the three layers over shared canonical data, not duplicate records
 [External/B2B boundary](longitudinal-learning-admissions-data-strategy.md#external-sharing-and-b2b-boundary)
 requires separate Privacy/Legal/Governance review; neither a school membership nor
 this strategy grants access to raw student records. No feature implementation.
+
+## 2026-12-12 Meal community implementation boundary
+
+[급식 자랑 구현 승인과 검증](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)이 위 future/not-implemented 설명의 급식 범위를 대체한다. 공개 identity는 기존 닉네임과 작성 당시 NEIS 학교 스냅샷만 표시하며 실명/학번/이메일/학년·private avatar는 공개하지 않는다. 자기 등록 학교를 재학 인증으로 표시하지 않는다. 공개 profiles SELECT 없이 DTO/RPC, 신고/차단/관리자 처리와 탈퇴 정리를 함께 구현했다. 운영 미적용·default OFF, 내신/APP91보존. 다른 커뮤니티/개인메시지/추가 공개 프로필은 승인 범위 밖이다.
+
+## 2026-12-12 Approved source reuse boundary
+
+[Owner 독립이식](roadmap-monetization-and-in-app-learning.md#muselry-reuse--20261212): Muselry 소스·검증 패턴만 읽기 참조/독립 수정 가능, 운영데이터·인증·DB·Storage·설정 공유 금지. 양방향 차단은 인증 관계 제한이며 익명 공개조회/이미 다운로드한 정보 회수와 구분. 관리자 명시적 검토읽기는 별도 권한 검사. 급식 알림·사용자검색은 미출시라 차단검증 PASS로 기록하지 않는다.

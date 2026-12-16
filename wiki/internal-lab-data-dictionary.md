@@ -1,4 +1,6 @@
 # 내신 LAB 데이터 Dictionary와 물리 Schema 초안
+
+**현재 실행 범위:** [통합 M1–2](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12)는 기존 course revision/학교 시험 후보를 재사용한다. 이번 추가는 owner draft current projection과 command receipt 2개 표 및8RPC이며 학습/관심대학 DB를 복제하지 않는다. 아래50테이블은 목표 초안, 운영 적용/전체 구현 기록이 아니다.
 상태: **DESIGNED / OWNER_REVIEW_REQUIRED / NOT_APPLIED**. [상세 아키텍처](internal-lab-system-spec.md) · [API](internal-lab-api-spec.md) · [DDL 초안](design/internal-lab-schema.draft.sql) · [기계 판독 Dictionary](design/internal-lab-schema.json).
 전체50테이블/494컬럼은 최종 목표 시스템의 물리 초안이며 일괄 신규 Migration 제안이 아니다. Domain별 구현 순서에 따라 분리하고, 기존 격리 후보와 대체 관계를 확인한 후 승인된 범위만 후속 구현한다. 운영 기존 테이블을 ALTER/복제하지 않는다. SQL은 DDL 실행 전에 강제 중단하고 끝에 ROLLBACK을 둔 비적용 검토본이다. 함수·trigger·GRANT 구현이 아니며 적용 가능 Migration으로 인증하지 않는다.
 ## 공통 타입·생성·정정·권한 규약
@@ -1330,3 +1332,26 @@ erDiagram
 ## 2028 중심 추가 계약
 
 [2028 독립 설계](internal-lab-2028-design.md)의 프로필·공식 근거·조건 분기를 따른다. 모든 추가 컬럼은 각 표의 기존 RLS/revision/삭제 계약을 상속한다. recording_context/credit_policy/applicant_scope/coverage/comparison_contract는 API JSON Schema 및 2028 명세의 semantic invariant를 적용한다. replaces_course_key는 과거 snapshot의 stable key이므로 단일 row FK가 아니라 같은 owner/dataset 이력 그래프를 command에서 검증한다. 참조한 입력 revision은 evaluation manifest로 고정한다.
+
+## Follow-up scenario storage — 2026-12-12
+
+실행 SQL `supabase/candidates/internal_admissions_phase1/scenario.sql`은 기존 비활성 `public.internal_grade_scenarios` head를 재사용한다. 새로운 중복 scenario head DB는 만들지 않는다. 예상 밖 기존 행이 있으면 `SCENARIO_LEGACY_ROWS_REQUIRE_MAPPING`으로 중단하여 임의 재해석·삭제를 막는다.
+
+- head: 기존 UUID PK/user FK/created_at/revision을 유지하고 `catalog_id UUID NOT NULL`(rule catalog FK), `deleted boolean NOT NULL DEFAULT false`를 추가한다. 활성 `(user_id,catalog_id)` partial UNIQUE와 catalog 인덱스. 기존 `assumptions` placeholder는 `{}`로 고정하며 계획 본문을 중복 저장하지 않는다.
+- `internal_admissions_scenario_revisions`: `(id,revision)` PK, scenario/auth user CASCADE FK, `catalog_snapshot`, typed `payload`, `baseline_revisions` JSONB NOT NULL, 서버 `recorded_at timestamptz NOT NULL`. owner/id 인덱스. 수정은 새 revision INSERT이며 실제 성적 행/점수를 복제하거나 덮어쓰지 않는다.
+- `internal_admissions_scenario_requests`: `(user_id,request_id)` PK, scenario/auth user CASCADE FK, SHA256 signature·operation save/remove·result_revision. 같은 요청의 결과를 고정하며 삭제 후 과거 payload를 복원하지 않는다.
+- 모든 본인 조회는 RLS+계정 lifecycle, 클라이언트 직접 DML은 없음. SECURITY DEFINER RPC는 빈 search_path·명시 grant·서버 owner·CAS·동일 owner transaction 잠금을 사용한다. explicit 삭제/목표 대학 삭제는 계획 본문 이력을 지우고 tombstone을 남긴다. 탈퇴는 기존 auth cascade를 계승하며 Hosted deletion worker 검증은 미완료다.
+
+장기 보존 검토7항목: 생성/정정 시각 분리, catalog·기준 성적 revision 유지, 확정 이력 append 및 명시 삭제, 기존 auth UUID 재사용, Decision과 Learning/실제 Outcome 분리, 본인 RLS·탈퇴·raw 개인정보 배제, 파생 환산 재계산. 연구 데이터 반입·새 수집 범위는 추가하지 않는다.
+
+
+## 2026-12-12 공개 자료 구현 매핑
+
+[실제 구축 결과](internal-lab-phase0-20261212.md#official-public-data--2026-12-12)의 public_data_mapping.json은 기존 master대학ID·캠퍼스·전형/공식통계 논리 계약과 구조화 artifact를 연결한다. 원문 파일은 기존 외부 SHA archive, 서비스의 공개 입결은 versioned JSON으로 읽으며 중복 운영 table을 신설하지 않았다. 원본/파생/운영 반입을 구분한다. 원문 대학·캠퍼스·모집단위·전형·입학연도와 공시 페이지연도/발표/개정/수집시점을 따로 보존한다.
+
+`official_outcomes`는 공개집계지표9435개(개인 합격자 레코드 아님), 숫자8448/null987이다. 누락 사유 not_disclosed/unparsed를 유지하고 최초합격/최종등록자, 모집인원/충원순위/평균/50·70·90cut/환산점수·등급을 혼합하지 않는다. 수시·정시가 원문에서 확정되지 않은 행과 가천의 캠퍼스는 unknown. 2028모집1070건은 기관 제출 계획 집계이며 입결이 아니다. 대학 원문 대조 전 rule catalog로 승격하지 않는다. 원문 locator는 sourceSHA+PDF쪽/HTML표·행·열로 재현된다. 기존 개인/연구DB·학생ID는 전혀 반입하거나 변경하지 않았다.
+
+
+## 2026-12-12 입시 확대 연결
+
+원본공개입결과개인성적은분리유지,comparison_contract의population/grade_regime/rule_revision과PDFpage를DTO에보존한다. 캠퍼스null은확정identity가아니다. 일정은기존event/revision/preferences/day_targets를재사용한다. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).

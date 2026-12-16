@@ -1,0 +1,142 @@
+{
+  "verified_on": "2026-12-12",
+  "source_scope": "independently_authored_fixture_only",
+  "real_csat_rights": "NOT_VERIFIED; no original CSAT source used",
+  "paid_calls": 0,
+  "production_writes": 0,
+  "model_semantic": "NOT_RUN",
+  "human_subject_review": "NOT_RUN",
+  "publication_allowed": false,
+  "validation": "fixed reference match + bounded numeric checks; not general semantic verification",
+  "tests": {
+    "python_new_v2": 17,
+    "python_existing_school_worker_queue": 30,
+    "clean_cache_http_integration": 14,
+    "flutter_generation_total": 16,
+    "ui_render": 3
+  },
+  "pdf": {
+    "questions_pages": 5,
+    "answers_pages": 5,
+    "items": 10,
+    "visually_inspected_pages": 10,
+    "korean_glyphs": true,
+    "math_fraction_radical": true,
+    "shared_passages": true,
+    "tables": true,
+    "graphs": true,
+    "images": true,
+    "page_numbers": true
+  },
+  "budget": {
+    "verified_on": "2026-12-12",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "generator": "gpt-6.2-sol",
+    "reviewer": "gpt-6.3-astra",
+    "token_assumption": "PER_ITEM: generate 5000 input/3000 output; review 8000 input/2000 output",
+    "items": 10,
+    "per_item_usd": 0.184,
+    "estimated_total_usd": 1.84,
+    "proposed_cap_usd": 5,
+    "executed_paid_calls": 0,
+    "price_scope": "standard short context; no cache/image/tool/hosting/tax; estimate not invoice"
+  },
+  "budget_guard": "Local conservative reservation: full serialized Responses request UTF8 bytes plus4096 protocol token allowance, max_output4096 including visible/reasoning/formatting. Not vendor-enforced billing hard cap; unknown retains reservation.",
+  "output_cap_reference": "https://developers.openai.com/api/reference/python/resources/responses/methods/create",
+  "model_sources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  ],
+  "font": {
+    "family": "Noto Sans KR",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
+    "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+    "embedding": "reportlab subset static TrueType weight400 derived locally; OFL preserved"
+  },
+  "runtime": {
+    "requirements": "tool/essay_lab/requirements_school_pdf.txt",
+    "font_path_env": "SCHOOL_PDF_FONT",
+    "font_cache_env": "SCHOOL_PDF_CACHE",
+    "deployment": "DEPLOYMENT_PENDING; native reportlab/matplotlib runtime not provisioned on operational Worker"
+  },
+  "remaining": [
+    "Actual paid generator and independent reviewer NOT_RUN, including output truncation/quality/cost calibration",
+    "Production entitlement/quota/queue RPC/provider routing OFF; prepared adapter not installed",
+    "Source licensing and reviewer authorization require explicit approved material",
+    "Production PDF runtime/font provisioning pending",
+    "Physical APP share/file-picker device test NOT_TESTED",
+    "Fixed synthetic output cannot establish curriculum/difficulty calibration or educational quality"
+  ],
+  "artifacts": {
+    "ai-answer-page-1.png": {
+      "bytes": 51231,
+      "sha256": "ff69338d1e79e13123dac46c0444a1ea0a8e8a75ba581696adff5e2dbf759cf4"
+    },
+    "ai-answer-page-2.png": {
+      "bytes": 49708,
+      "sha256": "4026499f4903420f12401d9e0a3ef2020a2b765d5e96d977ebdcdf524a421ca0"
+    },
+    "ai-answer-page-3.png": {
+      "bytes": 50842,
+      "sha256": "a95ca57c4610a8603e2a2e5fc8e190e2cd221d205d9f03e57294a8ca0ac7cded"
+    },
+    "ai-answer-page-4.png": {
+      "bytes": 54372,
+      "sha256": "6110b982342882ae279de686b111dbe586e9a89a823495df6903aa125d391269"
+    },
+    "ai-answer-page-5.png": {
+      "bytes": 52022,
+      "sha256": "f05c6f72ce7a129261405edf73c91d9844f13ae6dbb32b88cb03580f207ff1d7"
+    },
+    "ai-answers.pdf": {
+      "bytes": 29224,
+      "sha256": "93bf556194c6ad6245c10f5c7278267478b4b2b629c66f20207a491513ca5d39"
+    },
+    "ai-korean-math-pdf-360.png": {
+      "bytes": 55090,
+      "sha256": "c5a072bb0f260d6c70123e44a16fa0495ce9fea7ad90aafe408b3514ceb65039"
+    },
+    "ai-question-page-1.png": {
+      "bytes": 86212,
+      "sha256": "fb84eac3dccc9ef9b9eec41fe3dbc1fafab5853c92d46ee295f9bfc65bba26d5"
+    },
+    "ai-question-page-2.png": {
+      "bytes": 87110,
+      "sha256": "6589e8c5d0e62fe97fc237e5b1c42fa2d87ce5c0b6cf410fdd9658794e87424a"
+    },
+    "ai-question-page-3.png": {
+      "bytes": 56024,
+      "sha256": "02f990347bb09734c7f2a3830d56ef5f2b7b9294308d211fb018ebb80367af60"
+    },
+    "ai-question-page-4.png": {
+      "bytes": 63977,
+      "sha256": "11fcf52ccbbc4a2c43eaa2f541873a39d5b6d7e0d9720dfdadbc9ad9f17978b0"
+    },
+    "ai-question-page-5.png": {
+      "bytes": 58724,
+      "sha256": "1bc0dea2317ba3c740e6599a684e4bb7438feee40e55f554775485db01b984ac"
+    },
+    "ai-questions.pdf": {
+      "bytes": 57635,
+      "sha256": "f3851f59b25720f746439dc74252969ec9225bc1bb516210d17b7f9849a682a9"
+    },
+    "ai-subject-result-200.png": {
+      "bytes": 99226,
+      "sha256": "b8d0684b9c3b673006790205db7fac829c1610347abd5880f9d65012419b149b"
+    },
+    "ai-subject-result-360.png": {
+      "bytes": 103864,
+      "sha256": "c954a45471783e537670c3795b15ca8926510870b4d8dce53fea8ac01a4443eb"
+    },
+    "ai-subject-select-200.png": {
+      "bytes": 108386,
+      "sha256": "66498fb920c82cd580e01c075bee1d1c019cd3cc80c96b8179b2de733f73dab8"
+    },
+    "ai-subject-select-360.png": {
+      "bytes": 161423,
+      "sha256": "6fad532e92215221970911e2d5b661ccb1644b4ec84fdcaef12a86e609c25863"
+    }
+  }
+}

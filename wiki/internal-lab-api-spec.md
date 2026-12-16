@@ -1,5 +1,7 @@
 # 내신 LAB API·RPC 상세 계약
 
+**현재 연결 계약:** [통합 M1–2](internal-lab-phase0-20261212.md#integrated-milestone-12--2026-12-12)의 실제8RPC를 사용한다. 기존4RPC에 atomic save_batch와 draft get/save/remove가 추가됐다. 파라미터·오류·nullable·CAS·RLS는 후보 OpenAPI/SQL을 함께 검증했다. 아래42 API는 목표 명세이며 전체 구현 완료가 아니다.
+
 **DESIGN ONLY / NOT_DEPLOYED / Owner 검토 후 구현.** [전체 아키텍처](internal-lab-system-spec.md) · [Dictionary](internal-lab-data-dictionary.md) · [화면](internal-lab-ui-spec.md). [OpenAPI3.1 JSON](design/internal-lab-openapi.json)의42 operation·125 component schema가 요청/응답 필드·필수값·nullable·enum의 기계 판독 원본이다. `servers: []`이며 배포된 endpoint를 주장하지 않는다. 기존 격리 `internal_grade_*`/`school_exam_*` RPC를 지금 교체하거나 호출하지 않는다.
 
 ## Transport·인증·직렬화
@@ -137,3 +139,39 @@ Conversion.score는 complete에서만 전체 정의된 점수다. 부분 계산�
 RecordingDefinition.applies_to의 필드끼리는 AND, 같은 배열의 값끼리는 OR, 빈 배열은 그 축 제한 없음이다. curriculum·효력·실제 편제 및 모든 필수 context가 확인되어 정확히 하나의 프로필로 판정돼야 한다. 복수 일치는 정렬 우선승리가 아니라 SCHEME_CONTEXT, 미상은 확인필요다. 학기 중 규정 변경의 적용례가 불명하면 오늘 날짜로 대입하지 않는다. 검수자는 소인수/공동교육과정 같은 예외가 일반 프로필과 중복되지 않도록 범위를 구성한다.
 
 v2 outputs.components는 공개 가능한 부분 계산 node를 명시적으로 export한다. coverage의 rule_output은 score/eligibility/csat_minimum 또는 이 components의 export key로만 해석하며 내부 임의 node 접근은 금지한다. 최종총점이 미정이면 outputs.score는 unknown, parts만 값이 있다. reference validator는 schema/DAG/scope 일부를 확인하며 실제 compiler의 타입·필드 가용성·출처 검수는 후속 구현 조건이다.
+
+## 특별전형 조건 결과의 해석
+
+[2028 자격 clause 상세](internal-lab-2028-design.md#농어촌특별전형-조건-분기)를 기존 조건 평가와 input manifest 계약에 적용한다. 조건별 3값(true/false/unknown), 증거 신뢰도(verified/self_reported/unknown), 평가기간/기준일·미래 유지 의무를 구별한다. 경로 OR와 공통/제외조건 AND, 세칙 미공개는 지원조건 결과에 드러나야 하며 환산점수에 섞지 않는다. 이번 보완은 HTTP operation/물리 Schema 변경이나 런타임 구현을 뜻하지 않는다. source revision 불명확·신뢰도 소실은 X05 교차검증 차단 항목이다.
+
+## Follow-up executable contracts — 2026-12-12
+
+이번 증분의 실행 기준은 `supabase/candidates/internal_admissions_phase1/scenario.sql`과 실제 Dart repository다. 과거 설계용 OpenAPI 전체가 운영에 설치되었다는 뜻이 아니다.
+
+| RPC | 정확 요청 | 응답 |
+|---|---|---|
+| `internal_admissions_scenario_list` | `p_catalog_id:uuid` | 본인 계획 DTO 배열 |
+| `internal_admissions_scenario_save` | `p_id:uuid, p_expected:int, p_request:uuid, p_catalog_id:uuid, p_payload:object` | 저장 revision DTO |
+| `internal_admissions_scenario_remove` | `p_id:uuid, p_expected:int, p_request:uuid` | void |
+
+`p_payload`의 정확한 키는 `title`(trim 후1–60자), `scenario`, `csat`다. 뒤의 두 값 중 적어도 하나는 있어야 하며 기존 typed 시뮬레이션 입력을 재사용한다. 사진·raw OCR·임의 metadata를 넣지 않는다. DTO는 `id, revision, catalog_id, catalog, payload, baseline_revisions, created_at, recorded_at`이고 기준 실제 성적은 서버가 읽은 `{id,revision}` 목록만 참조한다. 실제 성적 수정 RPC를 호출하지 않는다. catalog별 본인 활성 계획은 하나이며 수정은 CAS, 네트워크 결과 불명은 같은 request/payload 재시도, 충돌은 재조회 후 사용자 수정이다. 삭제된 계획의 이전 저장 응답은 부활하지 않는다. Catalog/규칙 변경·기준 성적 변경은 복원 후 재계산·확인 대상으로 표시한다.
+
+권한은 기존 JWT 사용자·`account_service_allowed() IS TRUE`와 본인 RLS다. NULL lifecycle은 거부한다. catalog/goal 기존 RPC도 동일한 NULL 경계를 보강했다. 알려진 오류는 `REVISION_CONFLICT`, `REQUEST_REUSED`, `RECORD_DELETED`, `CATALOG_NOT_FOUND`, `SCENARIO_ALREADY_EXISTS`, typed payload 오류이며 다른 사용자 행을 반환하지 않는다.
+
+기존 Python 환산 service의 HTTPS proxy 뒤 loopback listener는 APP bearer와 WEB bearer에 동일 dispatch를 사용한다. `--web-origin`으로 승인된 정확 HTTPS Origin만 허용하며 기본은 WEB 허용0이다. OPTIONS는 Auth/DB를 읽지 않고 POST만 허용한다. Host·JSON·100KB·bearer·중복헤더/JSON키를 검사하며 응답은 no-store다. 로컬 검증은 실제 운영 TLS/proxy/Auth/탈퇴 검증을 대체하지 않는다.
+
+학교 응용문제의 `/school-generation/catalog`, `/jobs`, `/jobs/{id}/{status|run|result|retry}`는 **격리 합성 검수 어댑터의 POST 경로**다. 실제 서비스 API 공개·프리미엄 권한 활성화가 아니다. 기존 LAB Worker를 재사용하고 결과 manifest에 원본/content/rights revision, 검증기 버전, 각 PDF role/hash/page/size를 고정한다. `question`과 `answer_explanation`은 별도 PDF이며 공유 직전에 최신 원본 권리를 다시 확인한다. production queue/RPC·승인된 provider 연결은 별도 미완료 범위다.
+
+
+## 2026-12-12 실제 공개 입결·운영 capability delta
+
+기존 `internal_admissions_analyze` 응답에 `public_history` v2를 추가했다. `routes`와 `sources`(공식URL/SHA)를 공통 사전으로 보내고 `metric_rows`는 `[routeIndex, metricKey, value|null, valueStatus, sourceIndex, section, tableIndex, rowIndex, columnIndex]`, `metric_units`는 지표 단위 사전이다. Flutter에서 원문 전형·모집단위·연도·locator를 복원한다. 실제 같은 대학ID+캠퍼스만 반환, 현재 학생 성적은 history화면에 전달하지 않는다. 2028 성적과 과거9등급 입결의 직접 비교·확률은 unavailable. 별도 DB/RPC를 만들지 않았다. 서울3788지표의 응답545122bytes 검증; 전 대학 무제한 응답을 허용한다는 뜻은 아니다.
+
+운영 후보의 `internal_lab_capabilities()`는 인자없음·개인정보없는 JSON, revision20261212.1과 grades/targets/school_exams/personal_insights/admissions_analysis/peer_comparison/ai_generation이다. 기본false, peer/AI상수false. production 환산 Gateway는 호출자JWT로 매요청 확인하며 `admissions_analysis is true`만 통과한다. 미설치/실패/누락/문자열true/숫자1은 HTTP503 FEATURE_DISABLED, preflight는Auth호출없음. 기존 RLS/회원탈퇴검증은 별도로 유지한다.
+
+5과목 격리 검수는 기존 `/school-generation/*`을 유지하면서 `/school-generation/v2/*`를 사용한다. 동일 owner/job/content/PDF계약, `scope=authored_subject`, 난도standard·1~2문항, production_ready=false와 model_semantic=not_run을 반환한다. 이는 실제 유료/운영 route가 아니다. [실제 코드·검증·미완료](internal-lab-phase0-20261212.md#official-public-data--2026-12-12).
+
+
+## 2026-12-12 입시 확대 연결
+
+schema3 public_history는metric_rows[9] comparison_contracts, [10] nullablePDFpage를전송한다. 가천nullcampus는history자동연결금지. catalog.scope_level/campus_display_label/next_semester_supported를APPWEB공유,단국rank9미지원future는명시차단한다. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).

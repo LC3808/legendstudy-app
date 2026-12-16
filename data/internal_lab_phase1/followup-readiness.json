@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "project_id": "stlhijzpjfgwwdgunlsd",
+  "inspection": "READ_ONLY_CATALOG_METADATA",
+  "student_rows_read": 0,
+  "migration_applied": false,
+  "observed_existing": [
+    "public.account_service_allowed",
+    "public.list_own_mock_results",
+    "public.list_own_wrong_notes",
+    "public.student_target_universities",
+    "public.study_sessions",
+    "public.universities"
+  ],
+  "observed_absent_function_prefixes": [
+    "internal_grade_",
+    "internal_admissions_"
+  ],
+  "scope": "Specific pg_class/pg_proc names and public university catalog only; no full schema, policies, JWT, account-worker or performance certification.",
+  "status": "DEPLOYMENT_PENDING",
+  "required_before_production": [
+    "fresh preflight and dependency/policy review",
+    "isolated clone migration and real Auth/account lifecycle validation",
+    "approved HTTPS origin configuration and proxy/TLS verification",
+    "Owner production execution and release approval"
+  ],
+  "holds": [
+    "actual student research import",
+    "Jinjeop bulk OCR",
+    "Celty recovery",
+    "paid AI execution",
+    "new subscription activation",
+    "peer comparison activation"
+  ]
+}

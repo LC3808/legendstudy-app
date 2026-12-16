@@ -139,3 +139,35 @@ Owner 최종 판단 항목:
 4. 적용 후 실계정 읽기 전용/실기기 확인, 그 다음 main 통합·새 빌드 번호 릴리스 후보 승인.
 
 지금 기존APP82 배포 바이너리를 교체하거나 main을 변경하지 않는다. 인증·온보딩 저장·자료/PDF·LAB·Credit·학습 기록·기존 회원 데이터 변경0. [기존 릴리스 승인](decisions.md#2026-11-12--app82-릴리스-승인검수-면제기존-회원-영향-수용)과 [이번 후속 결정](decisions.md#2026-11-12--app82-post-rc-학습홈-ux-개선)을 구분한다.
+
+## APP92 주간 공부 순위
+
+2026-12-15 [0a8ce777](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255). 기존 홈 공부시간과 학습에서 공유 provider로 이번 주만 요청한다. 동기화·한국 날짜 변경·수동 갱신 시 무효화. 계정 전환 시 과거 값을 폐기하고 위젯 빌드 후 조회한다. 홈 숨김 시 카드 조회 없음. 주간 기록이 없거나 표본 미달이면 숫자를 만들지 않는다. 학교 등수는 기존 경로 유지. 개인 순위·원문 분석 이벤트 추가 없음.
+
+기존 APP82 SQL에서 개인 함수만 분리. KST 월요일부터 집계 시각까지 유효한 동기화 완료 구간을 잘라 합집합 처리, 미래 종료·제외 세션·비허용 계정·0시간 제외. 20명 이상일 때 긴 인원과 동률 인원의 합을 유효 인원으로 나눈 백분율을 올림한다. 기존 누적 호출을 기본으로 유지하고 APP92는 week를 명시한다. 오늘·월간 순위 선택은 제공하지 않는다. 개인별 서버 파생값만 사용하고 신규 원장·보관·삭제 정책 변경 없음.
+
+운영 미설치 APPROVAL_PENDING. 요약·계정 함수 해시와 세션 5열 확인. 당시 SELECT 기준 주간 유효 1명. 격리 PG17에서 함수 본문·권한·표본·중복·KST 경계·동률(100명 단독 1%, 공동 3%, 20명 공동 10%)·원복 통과. 승인 후 [개인 전용 설치](https://github.com/LC3808/legendstudy-app/blob/0a8ce777/supabase/candidates/app82_post_rc_ux_20261112/app92-percentile.sql)만 실행. 기존 통합 apply.sql 금지. 결과 member_execute true, anon_execute false, body_hash 544b7a4f4f7e19743d0ab17edc3f223d 확인 후 로그인 조회. [동일 본문에 한한 원복](https://github.com/LC3808/legendstudy-app/blob/0a8ce777/supabase/candidates/app82_post_rc_ux_20261112/app92-percentile-rollback.sql).
+
+실제 Flutter 위젯과 합성 계정 데이터. 홈은 카드 조합 검수이며 수치는 운영값이 아니다.
+
+- 360dp [홈 설정](assets/app82-post-rc-ux-20261112/app92-360-editor.png) · [성적 없음](assets/app82-post-rc-ux-20261112/app92-360-empty.png) · [채점 기록과 학교·개인 순위](assets/app82-post-rc-ux-20261112/app92-360-record.png) · [학습](assets/app82-post-rc-ux-20261112/app92-360-study.png)
+- 390dp [홈 설정](assets/app82-post-rc-ux-20261112/app92-390-editor.png) · [성적 없음](assets/app82-post-rc-ux-20261112/app92-390-empty.png) · [채점 기록과 학교·개인 순위](assets/app82-post-rc-ux-20261112/app92-390-record.png) · [학습](assets/app82-post-rc-ux-20261112/app92-390-study.png)
+
+## APP92 개인 순위 운영 적용
+
+2026-12-15 APPLIED. 사전 부재 확인 후 위 전용 SQL의 함수·권한만 Supabase migration app92_study_percentile_20261215로 설치했다. my_study_percentile(text) 본문 544b7a4f4f7e19743d0ab17edc3f223d, authenticated 허용·anon 거부. 운영 읽기 전용 회원 역할에서 week 최소 20·숫자 미반환, 잘못된 기간 거부 확인. 현재 표본 미달. 학교 순위·공부 요약·계정 함수 해시와 세션 141건 유지. 로그인 기기 및 실표본 20명 이상 표시는 NOT_TESTED. 재설치 금지.
+
+## APP92 20261215
+
+Owner 실기기 정정으로 기존 주간 기본값을 대체한다. 주간 0분이면 RPC 호출을 생략하고 홈 영역을 숨기던 조건 제거. 홈은 전체 기간, 학습은 전체 기본·이번 주 선택. 운영 my_study_percentile(all/week) 그대로. KST 유효 구간 합집합의 회원 수는 전체 52·이번 주 1·지난주 8·오늘 포함 최근 30일 22. 뒤 두 기간은 조사 전용으로 RPC 미지원. 최소 20·동률 상한 올림 유지. 실계정 두 기기에서 전체 상위 비율 확인. 기록 없음·집계 중·실패 재시도 구분. 학교 절대 순위 유지.
+
+학습 타이머에서 MY 추이와 같은 목표 편집기를 사용한다. 기기 내 계정별 분 단위, 0 해제 유지. 실제 초과율과 기록 보존, 진행 막대만 제한. 설명 뒤 16dp·입력 간 20dp·버튼 전 20dp. 학습 탭 상단 오답은 모의고사 내부로 이동. [실기기 결과](app-release-89-preparation-20261125.md#app92-실기기-수정-20261215).
+
+## APP93 공부 순위
+
+2026-12-16 Owner가 APP92 정식 앱 홈에서 오늘 기록 없이도 상위 37% 표시를 확인했다. 가시성 개선으로 전환해 APP92 긴급 패치 없이 진행한다. 운영 조회 시 전체 52명, 일반 회원 대상 읽기 전용 RPC 집계 49명 모두 전체 기간 ready(이번 주 기록 없는 48명 포함). 일반 회원 기기 직접 로그인 검증과는 구분한다.
+
+- [937c7a8d](https://github.com/LC3808/legendstudy-app/commit/937c7a8dcbf6b92da83c6111f20f03469cfdfd4a) codex/app93-study-rank-20261216, 자료 제목 수정 2c2b1d28 기반. 로그인한 회원의 학습 → 공부 타이머 → 최근 7일 아래 개인 공부 순위(파란 상위 N%)와 우리 학교 공부 순위(청록 절대 등수)를 같은 카드·숫자 스타일로 표시. 홈과 학습 상단 기간 선택 유지. 하단은 전체 기간 고정.
+- 기존 studyPercentileProvider('all')과 my_study_percentile, 표본 20명 및 상태별 표시 재사용. 서버·DB·계산 변경 없음.
+- 변경 파일 분석 이상 없음, app82_post_rc_ux / app92_home / learning_integration 55 PASS. Flutter 테스트 데이터 렌더 [390dp](assets/app82-post-rc-ux-20261112/app93-rank-390.png) · [360dp 글자 150%](assets/app82-post-rc-ux-20261112/app93-rank-360.png) 직접 확인. 큰 글자에서는 기간과 학교 통계가 아래로 흐르며 숫자 잘림 없음.
+- APP93 통합·빌드·배포 대기. 실기기 NOT_TESTED. 통합 후 홈과 학습 하단의 전체 기간 값 및 학교 순위 진입 확인.
