@@ -19,6 +19,21 @@ create table storage.buckets(id text primary key,name text,public boolean,file_s
 create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text,unique(bucket_id,name));alter table storage.objects enable row level security;
 grant usage on schema auth,storage to anon,authenticated;grant select,insert on storage.objects to anon,authenticated;
 insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002');''')
+  from private_pilot import build
+  pilot=build('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002')
+  sql(pilot.rstrip()[:-7]+"""
+set local role authenticated;
+set local request.uid='00000000-0000-0000-0000-000000000001';
+select school_exam_search();
+set local request.uid='00000000-0000-0000-0000-000000000002';
+select school_exam_search();
+set local request.uid='00000000-0000-0000-0000-000000000003';
+do $$ begin
+ if school_exam_pilot() or has_function_privilege('anon','public.school_exam_search(jsonb,boolean)','EXECUTE') then raise exception 'PILOT_ACL'; end if;
+ begin perform school_exam_search(); raise exception 'PILOT_LEAK';
+ exception when others then if sqlerrm <> 'AUTH_REQUIRED' then raise; end if; end;
+end $$;
+rollback;""")
   sql("set legendstudy.isolated='yes';"+(ROOT/'candidate.sql').read_text())
   uid='00000000-0000-0000-0000-000000000001';rid='10000000-0000-0000-0000-000000000001'
   meta=dict(office_code='SYNTH',school_code='001',school_name='합성학교',academic_year=2026,grade=1,semester=1,exam_type='midterm',exam_name='중간',subject='수학',curriculum='2022',private_note='DO_NOT_PUBLISH')
@@ -121,11 +136,18 @@ insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000
     except ValueError as e:check('lesson consent required',str(e)=='SOURCE_NOT_READY')
     else:raise AssertionError('missing permission')
     pages=json.dumps([dict(ordinal=0,pages=[dict(page=1,ocr='x + 5 = 9')])])
-    sql(f"update school_exam_versions set pages='{pages}',privacy_checked=true,ai_allowed=true where upload_id in ('{lid}','{exam}')")
+    sql(f"update school_exam_versions set pages='{pages}' where upload_id in ('{lid}','{exam}')")
+    from process_scan import allow_private_analysis
+    v=db.execute('select version from school_exam_versions where upload_id=%s',(lid,)).fetchone()[0]
+    allow_private_analysis(db,lid,v,privacy=True,allow_ai=True)
+    db.commit()
+    check('lesson no contribution',sql(f"select count(*) from school_exam_contribution_events where upload_id='{lid}'").strip()=='0')
     for query,roles in [(lesson,['lesson']),(combined,['exam','lesson']),(f"select school_exam_request('{exam}',10,'standard','')",['exam'])]:
      spec=prepare_generation(db,job_id(query))
      value=SchoolContentWorker.prepare_input(None,dict(input=spec))
      check('worker '+spec['spec']['mode'],[s['source_role'] for s in value['sources']]==roles and lid not in str(value) and 'school-exam-private' not in str(value))
+    from test_delivery import exercise
+    exercise(db,job_id(lesson),check)
   sql(student_b+f"select school_exam_withdraw('{lid}',1)")
   check('withdraw revokes both jobs',sql(f"select count(*) from school_exam_jobs where lesson_id='{lid}'").strip()=='0')
   denied('withdrawn unavailable',student_b+lesson)

@@ -64,14 +64,22 @@ def journey(root,sql,a,b,check,denied,meta,port):
         def remove(self,keys):
             for key in keys: objects.pop(key)
     with psycopg.connect(host='127.0.0.1',port=port,user='postgres',dbname='postgres') as db:
-        prepare(db,LocalStore(),uid)
+        version=prepare(db,LocalStore(),uid)
     clean=one(f"select public_path from school_exam_assets where upload_id='{uid}'")
     check('scan not yet published',one(b+"select school_exam_search('{}',false)")=='[]')
     check('original preserved',objects[path]==source.read_bytes() and objects[clean]!=objects[path])
     # Explicit test-only rights and privacy attestation for this authored corpus.
-    sql(f"""update school_exam_versions set privacy_checked=true,ai_allowed=true,reward='test' where upload_id='{uid}';
-    insert into storage.objects(bucket_id,name)values('school-exam-public','{clean}');
-    update school_exam_uploads set synthetic=true,rights_approved=true,technical_approved=true,status='approved' where id='{uid}';""")
+    from process_scan import publish_reviewed
+    sql(f"""insert into storage.objects(bucket_id,name)values('school-exam-public','{clean}');
+    update school_exam_uploads set synthetic=true where id='{uid}';""")
+    with psycopg.connect(host='127.0.0.1',port=port,user='postgres',dbname='postgres') as db:
+        try:
+            publish_reviewed(db,uid,version,['0'*64],rights=True,privacy=True)
+        except ValueError as err:
+            check('changed derivative denied',str(err)=='REVIEW_CHANGED')
+        else: raise AssertionError('unreviewed digest')
+        publish_reviewed(db,uid,version,[sha256(objects[clean]).hexdigest()],rights=True,privacy=True,allow_ai=True)
+    check('synthetic test reward only',one(f"select reward from school_exam_versions where upload_id='{uid}'")=='test')
     check('one eligible contribution',one(f"select count(*) from school_exam_contribution_events where upload_id='{uid}' and event_type='eligible_question'")=='1')
     rows=json.loads(one(b+"select school_exam_search('{\"subject\":\"종합\"}',false)"))
     check('B finds A',rows[0]['id']==uid)

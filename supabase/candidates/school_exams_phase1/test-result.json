@@ -48,6 +48,8 @@
     "B cannot read private object",
     "scan not yet published",
     "original preserved",
+    "changed derivative denied",
+    "synthetic test reward only",
     "one eligible contribution",
     "B finds A",
     "B downloads verified PDF",
@@ -68,13 +70,17 @@
     "private source ids not displayed",
     "reuse only own verified material",
     "lesson consent required",
+    "lesson no contribution",
     "worker lesson",
     "worker combined",
     "worker exam",
+    "mock generation, blind solve, review once",
+    "two stored documents",
+    "analysis reuse",
     "withdraw revokes both jobs",
     "withdrawn unavailable"
   ],
-  "count": 73,
+  "count": 79,
   "status": "PASS",
   "scope": "local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED"
 }

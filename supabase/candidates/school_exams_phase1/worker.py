@@ -84,7 +84,7 @@ def prepare_generation(conn,job):
             digest=sha256(body.encode()).hexdigest()
             # No account ID, school name, filenames or storage keys in model input.
             source=dict(id=role,source_role=role,revision=version,subject_code=subject,
-                        subject=SUBJECTS[subject],scope=options['scope'],text=body,sha256=digest,
+                        subject=SUBJECTS[subject],scope=options['scope'],text=body,sha256=digest,segments=question_segments(body),
                         asset_ids=[],rights=dict(generation=True,public_release=False))
             if isinstance(analysis,dict) and analysis.get('digest')==digest and analysis.get('policy')=='lesson-v1':
                 source['analysis']=analysis['value']
@@ -108,3 +108,65 @@ def cache_verified_analysis(conn,job,claim,verified_paper):
         data=dict(policy='lesson-v1',digest=source['sha256'],value=verified_paper['analyses'][0])
         conn.execute("""update public.school_exam_versions set analysis=%s::jsonb
             where version=%s and analysis is null""",(json.dumps(data),source['revision']))
+
+def question_segments(text):
+    """Retain the full OCR text. Offsets are tentative boundaries, never answer keys."""
+    import re
+    starts=list(re.finditer(r'(?m)^\s*(?:문항\s*)?(\d{1,3})[.)번]\s+',text))
+    return [dict(number=int(m[1]),start=m.start(),end=starts[i+1].start() if i+1<len(starts) else len(text))
+            for i,m in enumerate(starts)]
+
+
+def deliver(conn,storage,job,*,permit,audit,transport=None):
+    """Run one pre-authorized queue item. Never retry unknown provider responses."""
+    import secrets
+    from tool.essay_lab.school_model_v2 import (
+        SchoolModelProvider,SchoolSemanticReview,SchoolBlindSolver,GENERATOR,REVIEWER)
+    from tool.essay_lab.school_quality_run import internal_lab_key
+    from tool.essay_lab.school_generation_v2 import SchoolContentWorker
+    from tool.essay_lab.school_pdf_v2 import ready,render_paper
+    if not ready() or not permit.approved: raise ValueError('NOT_AUTHORIZED')
+    with conn.transaction():
+        row=conn.execute("""select status,entitlement from public.school_exam_jobs
+            where id=%s for update""",(job,)).fetchone()
+        if not row: raise ValueError('NO_JOB')
+        if row[0]=='ready': return 'ready'
+        if row[0]!='queued' or row[1] not in ('fixture','subscription','points'):
+            raise ValueError('NO_ENTITLEMENT')
+        if (row[1]=='fixture')!=(transport is not None): raise ValueError('INVALID_TRANSPORT')
+        claim=prepare_generation(conn,job)
+        if {s['sha256'] for s in claim['spec']['sources']}!=set(permit.source_hashes):
+            raise ValueError('SOURCE_CHANGED')
+        args=dict(api_key=internal_lab_key() if transport is None else 'SYNTHETIC',permit=permit,transport=transport)
+        generator=SchoolModelProvider(model=GENERATOR,model_version=GENERATOR,**args)
+        blind=SchoolBlindSolver(SchoolModelProvider(model=REVIEWER,model_version=REVIEWER,review=True,blind=True,**args),audit)
+        reviewer=SchoolSemanticReview(SchoolModelProvider(model=REVIEWER,model_version=REVIEWER,review=True,**args),
+            generation_model=GENERATOR,signing_key=secrets.token_bytes(32),audit=audit,blind_solver=blind)
+        conn.execute("update public.school_exam_jobs set status='running' where id=%s",(job,))
+    bucket=storage.from_('school-exam-results')
+    written=[]
+    try:
+        envelope=dict(input=claim)
+        value=SchoolContentWorker.prepare_input(None,envelope)
+        paper=SchoolContentWorker.parse_output(None,generator.evaluate(value).raw,envelope)
+        receipt=reviewer(str(job),value,paper)
+        reviewer.verify(receipt,str(job),value,paper)
+        documents=[render_paper(paper,value['sources'],answers=a,validation_mode='model_reviewed') for a in (False,True)]
+        with conn.transaction():
+            if prepare_generation(conn,job)!=claim: raise ValueError('STALE_SOURCE')
+            cache_verified_analysis(conn,job,claim,paper)
+            for doc in documents:
+                name=f'{uuid4()}.pdf'
+                bucket.upload(name,doc['bytes'],file_options={'content-type':'application/pdf','upsert':'false'})
+                written.append(name)
+            saved=conn.execute("""update public.school_exam_jobs set questions=%s,solutions=%s,
+                status='ready' where id=%s and status='running' returning id""",(*written,job)).fetchone()
+            if not saved: raise ValueError('JOB_CANCELLED')
+        return 'ready'
+    except Exception:
+        with conn.transaction():
+            conn.execute("update public.school_exam_jobs set status='failed' where id=%s and status='running'",(job,))
+            for path in written:
+                conn.execute("""insert into public.school_exam_erasure_jobs(bucket,path)
+                    values ('school-exam-results',%s) on conflict do nothing""",(path,))
+        raise
