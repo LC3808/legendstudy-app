@@ -417,6 +417,35 @@ void main() {
       await t.pumpWidget(const SizedBox());
     },
   );
+  testWidgets('calendar icon, title and arrow share the same toggle', (
+    t,
+  ) async {
+    await mount(
+      t,
+      Schedules(),
+      Profiles(),
+      FakeDayEventRepository(() => review.user),
+      width: 360,
+    );
+    final calendar = find.byKey(const ValueKey('calendar-dot-2026-12-14'));
+    final icon = find.byIcon(Icons.event_outlined);
+    final title = find.text('D-Day · 학교 일정');
+    final arrow = find.byKey(const Key('day-school-expand'));
+    for (final target in [icon, title, arrow]) {
+      expect(calendar, findsNothing);
+      await t.tap(target);
+      await t.pumpAndSettle();
+      expect(calendar, findsOneWidget);
+      await t.tap(target);
+      await t.pumpAndSettle();
+    }
+    await t.tap(find.widgetWithText(TextButton, '일정 추가'));
+    await t.pumpAndSettle();
+    expect(find.byType(TextFormField), findsOneWidget);
+    expect(calendar, findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('API failure differs from empty and retry works', (t) async {
     final schools = Schedules()..fail = true;
     await mount(

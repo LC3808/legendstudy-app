@@ -46,6 +46,15 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
   }
 
   bool expanded = false;
+
+  void _toggleCalendar() {
+    if (!expanded) {
+      ref.invalidate(calendarPreferencesProvider);
+      ref.read(usageActionsProvider).feature(AnalyticsEvents.calendarExpand);
+    }
+    setState(() => expanded = !expanded);
+  }
+
   Future<void> pinSchedule(SchoolScheduleEvent event) => ref
       .read(calendarPreferencesProvider.notifier)
       .pin(event.calendarKey, event.raw);
@@ -128,22 +137,34 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.event_outlined,
-                  size: 18,
-                  color: AppTokens.info,
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    'D-Day · 학교 일정',
-                    style: Theme.of(context).textTheme.titleMedium,
+            Semantics(
+              button: true,
+              expanded: expanded,
+              child: InkWell(
+                onTap: _toggleCalendar,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: kMinInteractiveDimension,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.event_outlined,
+                        size: 18,
+                        color: AppTokens.info,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          'D-Day · 학교 일정',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -208,15 +229,7 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
                   visualDensity: VisualDensity.compact,
                   key: const Key('day-school-expand'),
                   tooltip: expanded ? '일정 접기' : '일정 펼치기',
-                  onPressed: () {
-                    if (!expanded) {
-                      ref.invalidate(calendarPreferencesProvider);
-                      ref
-                          .read(usageActionsProvider)
-                          .feature(AnalyticsEvents.calendarExpand);
-                    }
-                    setState(() => expanded = !expanded);
-                  },
+                  onPressed: _toggleCalendar,
                   icon: Icon(expanded ? Icons.expand_less : Icons.expand_more),
                 ),
               ],
