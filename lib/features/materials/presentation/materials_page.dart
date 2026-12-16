@@ -474,6 +474,8 @@ class SearchResultTile extends StatelessWidget {
                 materialDisplayTitle(
                   item.content.title,
                   item.content.contentType,
+                  list: true,
+                  exam: item.exam ?? item.content.exam,
                 ),
                 style: Theme.of(context).textTheme.titleMedium,
               ),

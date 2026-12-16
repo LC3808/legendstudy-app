@@ -1,3 +1,4 @@
+import 'package:legendstudy_app/features/exams/domain/exam_metadata.dart';
 import 'package:legendstudy_app/features/content/domain/content_item.dart';
 
 import 'study_core_test.dart' show TestClock, TestStore, TestRepo;
@@ -76,6 +77,80 @@ void main() {
     await tester.tap(tile);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('October mocks use list names and keep original keywords', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const raw =
+        '[2026년 10월 시행] 2026학년도 10월 고3 모의고사 기출 - 문제, 답, 해설, 등급컷, 영어듣기 등 : 국어/영어/수학/한국사/사탐/과탐/제2외국어';
+    final repo = FakeSearchRepository(
+      items: [
+        const ResourceSearchItem(
+          content: ContentItem(
+            id: '3',
+            slug: 'oct-3',
+            title: raw,
+            contentType: 'study_material',
+            sourceUrl: 'https://legendstudy.com/1757',
+            isActive: true,
+          ),
+          groups: [],
+        ),
+        for (final grade in [2, 1])
+          ResourceSearchItem(
+            content: ContentItem(
+              id: '$grade',
+              slug: 'oct-$grade',
+              title: '2026년 10월 고$grade 전국연합학력평가',
+              contentType: 'exam',
+              sourceUrl: 'https://legendstudy.com/',
+              isActive: true,
+            ),
+            exam: ExamMetadata(
+              contentItemId: '$grade',
+              year: 2026,
+              examMonth: 10,
+              gradeLevel: grade,
+              examType: 'national_mock',
+            ),
+            groups: const [],
+          ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [searchRepositoryProvider.overrideWithValue(repo)],
+        child: RepaintBoundary(
+          key: boundary,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: render
+                ? AppTheme.light.copyWith(
+                    textTheme: AppTheme.light.textTheme.apply(
+                      fontFamily: 'SearchPreview',
+                    ),
+                  )
+                : AppTheme.light,
+            home: const MaterialsPage(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await capture(tester, 'october-mocks');
+    for (final grade in [3, 2, 1]) {
+      expect(find.text('2026년 10월 고$grade 모의고사'), findsOneWidget);
+    }
+    expect(find.text(raw), findsNothing);
+    await tester.enterText(find.byType(TextField), '영어듣기');
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    expect(find.text('2026년 10월 고3 모의고사'), findsOneWidget);
+    expect(find.text('2026년 10월 고2 모의고사'), findsNothing);
+  });
 
   testWidgets(
     'search uses display title while preserving searchable source title',
