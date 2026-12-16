@@ -157,6 +157,9 @@ void main() {
             repo,
           ),
         );
+        expect(find.text('수업 자료 추가 (선택)'), findsOneWidget);
+        await shot('lesson-combined');
+        await reach(find.text('10문항'));
         expect(
           t
               .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '10문항'))
@@ -166,6 +169,18 @@ void main() {
         expect(find.text('실전'), findsOneWidget);
         expect(find.text('원본 시험 전체'), findsOneWidget);
         await shot('generation');
+        await mount(ExamSetup(null, repo));
+        expect(find.text('수업 자료 추가'), findsOneWidget);
+        expect(find.text('사진 촬영'), findsOneWidget);
+        await shot('lesson-only');
+        SchoolExamDraft(
+          metadata: {
+            'subject': '수학',
+            'kinds': ['print'],
+          },
+          role: 'lesson',
+          files: [files.first],
+        ).validate();
         await mount(SchoolExamUploadPage(repository: repo));
         final examName = find.ancestor(
           of: find.byWidgetPredicate(

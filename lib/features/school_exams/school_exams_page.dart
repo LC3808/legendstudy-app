@@ -610,34 +610,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
   Future<void> pick(String kind, [int? replace]) async {
     setState(() => busy = true);
     try {
-      List<XFile> selected = [];
-      if (kind == 'pdf') {
-        final f = await openFile(
-          acceptedTypeGroups: const [
-            XTypeGroup(
-              label: 'PDF',
-              extensions: ['pdf'],
-              mimeTypes: ['application/pdf'],
-              uniformTypeIdentifiers: ['com.adobe.pdf'],
-            ),
-          ],
-        );
-        if (f != null) selected = [f];
-      } else if (kind == 'camera') {
-        final f = await ImagePicker().pickImage(source: ImageSource.camera);
-        if (f != null) selected = [f];
-      } else {
-        selected = await ImagePicker().pickMultiImage();
-      }
-      final added = <SchoolExamFile>[];
-      for (final file in selected) {
-        if (await file.length() > 20 * 1024 * 1024) {
-          throw const FormatException('파일당 20MB 이하로 선택해 주세요.');
-        }
-        added.add(
-          await SchoolExamFile.inspect(file.name, await file.readAsBytes()),
-        );
-      }
+      final added = await _pickFiles(kind);
       if (!mounted || locked) return;
       if (added.isEmpty) return;
       final all = [...files];
@@ -1376,6 +1349,15 @@ class SchoolExamMenu extends ConsumerWidget {
             ),
           ],
         ),
+        TextButton.icon(
+          icon: const Icon(Icons.auto_awesome_outlined),
+          onPressed: client == null
+              ? null
+              : () => onOpen(
+                  ExamSetup(null, SupabaseSchoolExamRepository(client)),
+                ),
+          label: const Text('수업 자료로 응용 문제 만들기'),
+        ),
         TextButton(
           onPressed: () => onOpen(const SchoolExamsPage(uploadsOnly: true)),
           child: const Text('나의 자료 · 응용 문제'),
@@ -1398,7 +1380,8 @@ class _ExamActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final buttons = <Widget>[
       OutlinedButton(onPressed: view, child: const Text('시험지 보기')),
-      if (row.data['material_role'] == 'question')
+      if (row.data['material_role'] == 'question' &&
+          _enabledSubject(row.subject))
         FilledButton(
           onPressed: () => Navigator.push(
             context,
@@ -1439,20 +1422,140 @@ class _ExamActions extends StatelessWidget {
   }
 }
 
+bool _enabledSubject(String subject) =>
+    RegExp(r'^(공통)?(국어|영어|수학)[ⅠⅡ12]?$').hasMatch(subject.replaceAll(' ', ''));
+
 enum Difficulty { basic, standard, advanced }
 
-class ExamSetup extends StatefulWidget {
+class ExamSetup extends ConsumerStatefulWidget {
   const ExamSetup(this.exam, this.repository, {super.key});
-  final SchoolExamRecord exam;
+  final SchoolExamRecord? exam;
   final SchoolExamRepository repository;
   @override
-  State<ExamSetup> createState() => _SetupState();
+  ConsumerState<ExamSetup> createState() => _SetupState();
 }
 
-class _SetupState extends State<ExamSetup> {
+class _SetupState extends ConsumerState<ExamSetup> {
+  bool closed = false;
   Difficulty _difficulty = Difficulty.standard;
   int _count = 10;
   final TextEditingController _range = TextEditingController();
+  String _subject = '국어';
+  String _kind = 'print';
+  final _files = <SchoolExamFile>[];
+  final _types = <String>[];
+  SchoolExamDraft? _pending;
+  bool _picking = false;
+  Future<void> _attach(String source) async {
+    if (_picking || _starting) return;
+    setState(() => _picking = true);
+    try {
+      final files = await _pickFiles(source);
+      if (!mounted || closed || files.isEmpty) return;
+      final batch = SchoolExamDraft(
+        metadata: {
+          'subject': widget.exam?.subject ?? _subject,
+          'kinds': [..._types, for (final _ in files) _kind],
+        },
+        files: [..._files, ...files],
+        role: 'lesson',
+      );
+      batch.validate();
+      setState(() {
+        _pending = null;
+        _files.addAll(files);
+        _types.addAll(List.filled(files.length, _kind));
+      });
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e is FormatException ? e.message : '파일을 확인해 주세요.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
+  }
+
+  Widget attachments() => LabSurface(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          widget.exam == null ? '수업 자료 추가' : '수업 자료 추가 (선택)',
+          style: LabText.card,
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          '수업 프린트나 교과서 자료를 추가하면 시험 범위에 더 맞는 문제를 만들 수 있어요.',
+          style: AppTokens.secondary,
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          initialValue: _kind,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: '자료 유형'),
+          items: [
+            for (final k in lessonKinds.entries)
+              DropdownMenuItem(value: k.key, child: Text(k.value)),
+          ],
+          onChanged: (v) => setState(() => _kind = v!),
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () => _attach('camera'),
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: const Text('사진 촬영'),
+            ),
+            TextButton.icon(
+              onPressed: () => _attach('photos'),
+              icon: const Icon(Icons.photo_library_outlined),
+              label: const Text('사진 추가'),
+            ),
+            TextButton.icon(
+              onPressed: () => _attach('pdf'),
+              icon: const Icon(Icons.attach_file),
+              label: const Text('PDF 추가'),
+            ),
+          ],
+        ),
+        if (_picking) const LinearProgressIndicator(),
+        for (var i = 0; i < _files.length; i++)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text('${lessonKinds[_types[i]]} · ${_files[i].pageCount}쪽'),
+            subtitle: Text(
+              _files[i].name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => SchoolExamFilePreview(
+                  file: _files[i],
+                  repository: widget.repository,
+                ),
+              ),
+            ),
+            trailing: IconButton(
+              tooltip: '첨부 삭제',
+              icon: const Icon(Icons.close),
+              onPressed: () => setState(() {
+                _files.removeAt(i);
+                _types.removeAt(i);
+                _pending = null;
+              }),
+            ),
+          ),
+        const Text('첨부한 자료는 나만 볼 수 있어요.', style: AppTokens.caption),
+      ],
+    ),
+  );
   bool _starting = false;
 
   @override
@@ -1467,10 +1570,24 @@ class _SetupState extends State<ExamSetup> {
     setState(() => _starting = true);
     try {
       r.checkOwner();
+      String? lesson;
+      if (_files.isNotEmpty) {
+        _pending ??= SchoolExamDraft(
+          role: 'lesson',
+          metadata: {
+            'subject': widget.exam?.subject ?? _subject,
+            'kinds': List<String>.of(_types),
+          },
+          files: List.of(_files),
+        );
+        lesson = await r.upload(_pending!);
+      }
+      r.checkOwner();
       await r.client.rpc<dynamic>(
         'school_exam_request',
         params: {
-          'p_id': widget.exam.id,
+          'p_id': widget.exam?.id,
+          'p_lesson': lesson,
           'p_count': _count,
           'p_level': _difficulty.name,
           'p_scope': _range.text.trim(),
@@ -1489,79 +1606,130 @@ class _SetupState extends State<ExamSetup> {
   }
 
   @override
-  Widget build(BuildContext context) => _schoolPage(
-    appBar: AppBar(title: const Text('AI 응용 문제')),
-    body: ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text(widget.exam.title, style: LabText.card),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: _Pill(widget.exam.subject),
-        ),
-        const SizedBox(height: AppTokens.space12),
-        LabSurface(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('난이도', style: LabText.card),
-              const SizedBox(height: AppTokens.space8),
-              SegmentedButton<Difficulty>(
-                segments: const [
-                  ButtonSegment(value: Difficulty.basic, label: Text('기본')),
-                  ButtonSegment(value: Difficulty.standard, label: Text('실전')),
-                  ButtonSegment(value: Difficulty.advanced, label: Text('심화')),
+  Widget build(BuildContext context) {
+    if (!widget.repository.synthetic) {
+      final auth = ref.watch(authStateProvider);
+      if (auth.isLoading) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      if (auth.value?.userId != widget.repository.owner) {
+        closed = true;
+        _files.clear();
+        _types.clear();
+        _pending = null;
+      }
+      if (closed) {
+        return const Scaffold(body: Center(child: Text('계정이 변경되어 자료를 닫았어요.')));
+      }
+    }
+    return _schoolPage(
+      appBar: AppBar(title: const Text('AI 응용 문제')),
+      body: AbsorbPointer(
+        absorbing: _picking || _starting,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (widget.exam == null)
+              DropdownButtonFormField<String>(
+                initialValue: _subject,
+                decoration: const InputDecoration(labelText: '과목'),
+                items: [
+                  for (final name in const ['국어', '영어', '수학'])
+                    DropdownMenuItem(value: name, child: Text(name)),
                 ],
-                selected: {_difficulty},
-                onSelectionChanged: (s) =>
-                    setState(() => _difficulty = s.first),
-              ),
-              const SizedBox(height: AppTokens.space16),
-              Text('문항 수', style: LabText.card),
-              const SizedBox(height: AppTokens.space8),
-              Wrap(
-                spacing: AppTokens.space8,
-                children: [
-                  for (final n in const [5, 10, 20])
-                    ChoiceChip(
-                      label: Text(
-                        '$n문항',
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      selected: _count == n,
-                      onSelected: (_) => setState(() => _count = n),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AppTokens.space16),
-              TextField(
-                controller: _range,
-                maxLength: 200,
-                decoration: const InputDecoration(
-                  floatingLabelBehavior: FloatingLabelBehavior.always,
-                  labelText: '시험 범위',
-                  counterText: '',
-                  hintText: '원본 시험 전체',
-                  isDense: true,
-                ),
+                onChanged: (v) => setState(() {
+                  _subject = v!;
+                  _pending = null;
+                }),
+              )
+            else ...[
+              Text(widget.exam!.title, style: LabText.card),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: _Pill(widget.exam!.subject),
               ),
             ],
-          ),
+            const SizedBox(height: 12),
+            attachments(),
+            const SizedBox(height: AppTokens.space12),
+            LabSurface(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('난이도', style: LabText.card),
+                  const SizedBox(height: AppTokens.space8),
+                  SegmentedButton<Difficulty>(
+                    segments: const [
+                      ButtonSegment(value: Difficulty.basic, label: Text('기본')),
+                      ButtonSegment(
+                        value: Difficulty.standard,
+                        label: Text('실전'),
+                      ),
+                      ButtonSegment(
+                        value: Difficulty.advanced,
+                        label: Text('심화'),
+                      ),
+                    ],
+                    selected: {_difficulty},
+                    onSelectionChanged: (s) =>
+                        setState(() => _difficulty = s.first),
+                  ),
+                  const SizedBox(height: AppTokens.space16),
+                  Text('문항 수', style: LabText.card),
+                  const SizedBox(height: AppTokens.space8),
+                  Wrap(
+                    spacing: AppTokens.space8,
+                    children: [
+                      for (final n in const [5, 10, 20])
+                        ChoiceChip(
+                          label: Text(
+                            '$n문항',
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
+                          selected: _count == n,
+                          onSelected: (_) => setState(() => _count = n),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AppTokens.space16),
+                  TextField(
+                    controller: _range,
+                    maxLength: 200,
+                    decoration: InputDecoration(
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      labelText: '시험 범위',
+                      counterText: '',
+                      hintText: widget.exam == null ? '수업 자료 전체' : '원본 시험 전체',
+                      isDense: true,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if ((widget.exam == null ||
+                    _enabledSubject(widget.exam!.subject)) &&
+                (widget.exam == null ||
+                    widget.exam!.data['ai_allowed'] == true) &&
+                widget.repository.owner != null)
+              FilledButton(
+                onPressed:
+                    _starting ||
+                        _picking ||
+                        (widget.exam == null && _files.isEmpty)
+                    ? null
+                    : submit,
+                child: const Text('응용 문제 요청 저장'),
+              )
+            else
+              const Padding(
+                padding: EdgeInsets.only(top: 16),
+                child: Text('응용 문제 생성 준비 중', style: AppTokens.secondary),
+              ),
+          ],
         ),
-        if (widget.exam.data['ai_allowed'] == true &&
-            widget.repository.owner != null)
-          FilledButton(
-            onPressed: _starting ? null : submit,
-            child: const Text('응용 문제 요청 저장'),
-          )
-        else
-          const Padding(
-            padding: EdgeInsets.only(top: 16),
-            child: Text('응용 문제 생성 준비 중', style: AppTokens.secondary),
-          ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 class _Library extends StatefulWidget {
@@ -1690,4 +1858,36 @@ class _ScanThumbState extends State<_ScanThumb> {
       );
     },
   );
+}
+
+Future<List<SchoolExamFile>> _pickFiles(String kind) async {
+  List<XFile> selected = [];
+  if (kind == 'pdf') {
+    final f = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(
+          label: 'PDF',
+          extensions: ['pdf'],
+          mimeTypes: ['application/pdf'],
+          uniformTypeIdentifiers: ['com.adobe.pdf'],
+        ),
+      ],
+    );
+    if (f != null) selected = [f];
+  } else if (kind == 'camera') {
+    final f = await ImagePicker().pickImage(source: ImageSource.camera);
+    if (f != null) selected = [f];
+  } else {
+    selected = await ImagePicker().pickMultiImage();
+  }
+  final added = <SchoolExamFile>[];
+  for (final file in selected) {
+    if (await file.length() > 20 * 1024 * 1024) {
+      throw const FormatException('파일당 20MB 이하로 선택해 주세요.');
+    }
+    added.add(
+      await SchoolExamFile.inspect(file.name, await file.readAsBytes()),
+    );
+  }
+  return added;
 }

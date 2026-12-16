@@ -20,6 +20,7 @@ class SchoolExamFile {
   String get roleLabel =>
       const {
         'question': '문제지',
+        'lesson': '개인 수업 자료',
         'answer': '정답표',
         'explanation': '해설',
         'answer_explanation': '정답·해설',
@@ -73,6 +74,15 @@ class SchoolExamFile {
   }
 }
 
+const lessonKinds = {
+  'print': '유인물·프린트',
+  'textbook': '교과서',
+  'activity': '학습 활동지',
+  'supplement': '부교재',
+  'scope': '시험 범위 안내',
+  'answer': '정답지',
+};
+
 class SchoolExamDraft {
   SchoolExamDraft({
     required this.metadata,
@@ -84,27 +94,37 @@ class SchoolExamDraft {
   final List<SchoolExamFile> files;
   final String role, requestId;
   void validate() {
-    for (final key in [
-      'office_code',
-      'school_code',
-      'school_name',
-      'exam_name',
-      'subject',
-      'curriculum',
-    ]) {
-      if ((metadata[key]?.toString().trim() ?? '').isEmpty) {
-        throw const FormatException('시험 정보를 모두 확인해 주세요.');
+    if (role == 'lesson') {
+      final kinds = metadata['kinds'];
+      if ((metadata['subject']?.toString().trim() ?? '').isEmpty ||
+          kinds is! List<String> ||
+          kinds.length != files.length ||
+          kinds.any((kind) => !lessonKinds.containsKey(kind))) {
+        throw const FormatException('과목과 수업 자료 유형을 확인해 주세요.');
+      }
+    } else {
+      for (final key in [
+        'office_code',
+        'school_code',
+        'school_name',
+        'exam_name',
+        'subject',
+        'curriculum',
+      ]) {
+        if ((metadata[key]?.toString().trim() ?? '').isEmpty) {
+          throw const FormatException('시험 정보를 모두 확인해 주세요.');
+        }
+      }
+      if (![
+        'midterm',
+        'final',
+        'performance',
+        'other',
+      ].contains(metadata['exam_type'])) {
+        throw const FormatException('시험 유형을 확인해 주세요.');
       }
     }
-    if (![
-      'midterm',
-      'final',
-      'performance',
-      'other',
-    ].contains(metadata['exam_type'])) {
-      throw const FormatException('시험 유형을 확인해 주세요.');
-    }
-    if (!['question', 'answer', 'explanation'].contains(role) ||
+    if (!['question', 'answer', 'explanation', 'lesson'].contains(role) ||
         files.isEmpty ||
         files.length > 40 ||
         files.fold<int>(0, (s, f) => s + f.pageCount) > 40 ||
@@ -114,6 +134,7 @@ class SchoolExamDraft {
     if (files.map((f) => f.hash).toSet().length != files.length) {
       throw const FormatException('같은 파일이 중복되어 있어요.');
     }
+    if (role == 'lesson') return;
     final year = metadata['academic_year'],
         grade = metadata['grade'],
         semester = metadata['semester'];
@@ -143,6 +164,7 @@ class SchoolExamRecord {
   String get roleLabel =>
       const {
         'question': '문제지',
+        'lesson': '개인 수업 자료',
         'answer': '정답표',
         'explanation': '해설',
       }[data['material_role']] ??
@@ -203,6 +225,10 @@ class SupabaseSchoolExamRepository extends SchoolExamRepository {
 
   @override
   Future<void> submit(SchoolExamDraft draft) async {
+    await upload(draft);
+  }
+
+  Future<String> upload(SchoolExamDraft draft) async {
     checkOwner();
     draft.validate();
     final manifest = [
@@ -227,7 +253,7 @@ class SupabaseSchoolExamRepository extends SchoolExamRepository {
       ),
     );
     checkOwner();
-    if (result['complete'] == true) return;
+    if (result['complete'] == true) return result['id'] as String;
     final paths = (result['paths'] as List).cast<String>();
     for (var i = 0; i < paths.length; i++) {
       checkOwner();
@@ -253,6 +279,7 @@ class SupabaseSchoolExamRepository extends SchoolExamRepository {
       params: {'p_request': draft.requestId},
     );
     checkOwner();
+    return result['id'] as String;
   }
 
   @override
@@ -304,6 +331,7 @@ class SupabaseSchoolExamRepository extends SchoolExamRepository {
       final label =
           const {
             'question': '문제지',
+            'lesson': '개인 수업 자료',
             'answer': '정답표',
             'explanation': '해설',
           }[role] ??
