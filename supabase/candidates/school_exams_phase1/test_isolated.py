@@ -86,6 +86,49 @@ insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000
    from journey import journey
    sql(f"insert into auth.users values('{uid}') on conflict do nothing")
    journey(p,sql,prefix,student_b,check,denied,meta,port)
+  # Keep earlier assertions on the original exam independent of private uploads.
+  sql(f"insert into auth.users values('{uid}') on conflict do nothing")
+  def add_batch(owner,req,metadata,role):
+   record=json.loads(sql(owner+f"select school_exam_begin_upload('{req}','{json.dumps(metadata)}','{role}','{json.dumps(files)}');").strip().splitlines()[-1])
+   for path in record['paths']:
+    sql(owner+f"insert into storage.objects(bucket_id,name)values('school-exam-private','{path}');")
+   sql(owner+f"select school_exam_finish_upload('{req}')")
+   return record['id']
+  lid=add_batch(student_b,'40000000-0000-0000-0000-000000000001',dict(subject='수학',kinds=['textbook','scope']),'lesson')
+  exam=add_batch(prefix,'40000000-0000-0000-0000-000000000002',dict(meta,academic_year=2024),'question')
+  sql(f"update school_exam_versions set privacy_checked=true,ai_allowed=true where upload_id='{exam}';update school_exam_uploads set status='approved',technical_approved=true,rights_approved=true where id='{exam}'")
+  check('no lesson points or registry',sql(f"select count(*) from school_exam_versions where upload_id='{lid}' and registry_id is null and reward='void' and not exists(select 1 from school_exam_contribution_events where upload_id='{lid}')").strip()=='1')
+  denied('private upload cannot publish',f"update school_exam_versions set privacy_checked=true where upload_id='{lid}'; update school_exam_uploads set status='approved' where id='{lid}'")
+  denied('other student cannot download lesson',prefix+f"select school_exam_files('{lid}')")
+  lesson=f"select school_exam_request(null,10,'standard','','{lid}')"
+  combined=f"select school_exam_request('{exam}',10,'standard','','{lid}')"
+  denied('other student cannot attach',prefix+combined)
+  denied('no source',student_b+"select school_exam_request(null,10,'standard','')")
+  check('lesson only idempotent',sql(student_b+lesson)==sql(student_b+lesson))
+  check('combined distinct',sql(student_b+combined)!=sql(student_b+lesson))
+  library=sql(student_b+"select school_exam_library()")
+  check('private source ids not displayed','combined' in library and 'lesson' in library and lid not in library)
+  if '--journey' in __import__('sys').argv:
+   import psycopg
+   from worker import prepare_generation
+   from tool.essay_lab.school_generation_v2 import SchoolContentWorker
+   def job_id(q):return sql(student_b+q).strip().splitlines()[-1]
+   with psycopg.connect(host='127.0.0.1',port=port,user='postgres',dbname='postgres') as db:
+    sql(f"update school_exam_uploads set technical_approved=true,status='review_pending' where id='{lid}'")
+    again=begin.replace(rid,'40000000-0000-0000-0000-000000000003').replace(json.dumps(meta,ensure_ascii=False),json.dumps(dict(subject='수학',kinds=['textbook','scope']))).replace("'question'","'lesson'")
+    check('reuse only own verified material',json.loads(sql(student_b+again).strip().splitlines()[-1])==dict(id=lid,complete=True))
+    try:prepare_generation(db,job_id(lesson))
+    except ValueError as e:check('lesson consent required',str(e)=='SOURCE_NOT_READY')
+    else:raise AssertionError('missing permission')
+    pages=json.dumps([dict(ordinal=0,pages=[dict(page=1,ocr='x + 5 = 9')])])
+    sql(f"update school_exam_versions set pages='{pages}',privacy_checked=true,ai_allowed=true where upload_id in ('{lid}','{exam}')")
+    for query,roles in [(lesson,['lesson']),(combined,['exam','lesson']),(f"select school_exam_request('{exam}',10,'standard','')",['exam'])]:
+     spec=prepare_generation(db,job_id(query))
+     value=SchoolContentWorker.prepare_input(None,dict(input=spec))
+     check('worker '+spec['spec']['mode'],[s['source_role'] for s in value['sources']]==roles and lid not in str(value) and 'school-exam-private' not in str(value))
+  sql(student_b+f"select school_exam_withdraw('{lid}',1)")
+  check('withdraw revokes both jobs',sql(f"select count(*) from school_exam_jobs where lesson_id='{lid}'").strip()=='0')
+  denied('withdrawn unavailable',student_b+lesson)
   result=dict(checks=checks,count=len(checks),status='PASS',scope='local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED')
   (ROOT/'test-result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps(result,ensure_ascii=False))
  finally:run([BIN+'pg_ctl','-D',str(p/'db'),'stop','-m','immediate'])

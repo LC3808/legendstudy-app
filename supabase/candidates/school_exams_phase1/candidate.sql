@@ -4,11 +4,12 @@ do $$ begin if current_setting('legendstudy.isolated',true) is distinct from 'ye
 create table public.school_exam_uploads (
  id uuid primary key default gen_random_uuid(), owner_id uuid not null references auth.users(id) on delete cascade,
  request_id uuid not null, request_payload jsonb not null, metadata jsonb not null,
- material_role text not null check(material_role in ('question','answer','explanation')),
+ material_role text not null check(material_role in ('question','answer','explanation','lesson')),
  revision integer not null default 1, supersedes uuid references public.school_exam_uploads(id) on delete set null,
  status text not null default 'uploading' check(status in ('uploading','quarantined','review_pending','approved','withdrawn')),
  rights_approved boolean not null default false, technical_approved boolean not null default false,
  synthetic boolean not null default false, created_at timestamptz not null default now(),
+ check(material_role<>'lesson' or (status<>'approved' and not rights_approved)),
  unique(owner_id,request_id), check(jsonb_typeof(metadata)='object'),check(revision>0)
 );
 create table public.school_exam_assets (
@@ -59,20 +60,39 @@ begin
  if found then
   if u.request_payload<>payload then raise exception 'IDEMPOTENCY_CONFLICT';end if;
  else
-  if p_metadata is null or octet_length(p_metadata::text)>12000 or not(p_metadata ?& array['academic_year','grade','semester']) or p_request is null or jsonb_typeof(p_files) is distinct from 'array' or jsonb_array_length(p_files) not between 1 and 40 or p_role not in ('question','answer','explanation') then raise exception 'INVALID_INPUT';end if;
+  if p_metadata is null or octet_length(p_metadata::text)>12000 or (p_role<>'lesson' and not(p_metadata ?& array['academic_year','grade','semester'])) or p_request is null or jsonb_typeof(p_files) is distinct from 'array' or jsonb_array_length(p_files) not between 1 and 40 or p_role not in ('question','answer','explanation','lesson') then raise exception 'INVALID_INPUT';end if;
+  if p_role='lesson' then
+   if jsonb_typeof(p_metadata->'kinds') is distinct from 'array'
+    or length(trim(coalesce(p_metadata->>'subject',''))) not between 1 and 100
+    or p_metadata ? 'supersedes' then raise exception 'INVALID_LESSON';end if;
+   if jsonb_array_length(p_metadata->'kinds')<>jsonb_array_length(p_files)
+    or exists(select 1 from jsonb_array_elements_text(p_metadata->'kinds') k
+              where k is null or k not in ('print','textbook','activity','supplement','scope','answer'))
+    or exists(select 1 from jsonb_array_elements(p_files) with ordinality f(item,n)
+              where (item->>'ordinal')::int is distinct from n-1) then raise exception 'INVALID_LESSON';end if;
+   -- Reuse only this student's verified immutable batch, with identical order, types and subject.
+   select * into old from public.school_exam_uploads where owner_id=auth.uid() and material_role='lesson'
+    and status='review_pending' and technical_approved and request_payload=payload
+    order by created_at desc limit 1 for share;
+   if found then return jsonb_build_object('id',old.id,'complete',true); end if;
+   p_metadata=jsonb_build_object('exam_name','개인 수업 자료','subject',trim(p_metadata->>'subject'),'kinds',p_metadata->'kinds');
+  else
   if exists(select 1 from unnest(array['office_code','school_code','school_name','exam_name','subject','curriculum','exam_type']) k where length(trim(coalesce(p_metadata->>k,''))) not between 1 and 200) then raise exception 'INVALID_METADATA';end if;
   if coalesce((p_metadata->>'academic_year')::int,0) not between 2000 and 2200 or coalesce((p_metadata->>'grade')::int,0) not between 1 and 3 or coalesce((p_metadata->>'semester')::int,0) not between 1 and 2 or p_metadata->>'exam_type' not in ('midterm','final','performance','other') then raise exception 'INVALID_METADATA';end if;
+  end if;
   if (select sum((e->>'page_count')::int)>40 or sum((e->>'size')::bigint)>83886080 from jsonb_array_elements(p_files)e) then raise exception 'LIMIT';end if;
   if p_metadata ? 'supersedes' then
    select * into old from public.school_exam_uploads where id=(p_metadata->>'supersedes')::uuid and owner_id=auth.uid() for update;
-   if not found or old.status='withdrawn' or old.revision is distinct from (p_metadata->>'expected_revision')::int then raise exception 'REVISION_CONFLICT';end if;
+   if not found or old.material_role='lesson' or old.status='withdrawn' or old.revision is distinct from (p_metadata->>'expected_revision')::int then raise exception 'REVISION_CONFLICT';end if;
    if exists(select 1 from public.school_exam_uploads where supersedes=old.id)then raise exception 'REVISION_CONFLICT';end if;
   end if;
   insert into public.school_exam_uploads(id,owner_id,request_id,request_payload,metadata,material_role,supersedes,revision)values(v_id,auth.uid(),p_request,payload,p_metadata,p_role,old.id,coalesce(old.revision+1,1))returning * into u;
   for f in select * from jsonb_array_elements(p_files)loop
    insert into public.school_exam_assets(upload_id,ordinal,source_sha256,mime,byte_size,page_count,private_path)values(u.id,(f->>'ordinal')::int,f->>'hash',f->>'mime',(f->>'size')::int,(f->>'page_count')::int,auth.uid()::text||'/'||u.id::text||'/'||(f->>'hash'));
   end loop;
-  insert into public.school_exam_contribution_events(upload_id,actor_id,event_type,revision)values(u.id,auth.uid(),'submitted',u.revision);
+  if p_role<>'lesson' then
+   insert into public.school_exam_contribution_events(upload_id,actor_id,event_type,revision)values(u.id,auth.uid(),'submitted',u.revision);
+  end if;
  end if;
  select jsonb_agg(private_path order by ordinal)into paths from public.school_exam_assets where upload_id=u.id;
  return jsonb_build_object('id',u.id,'paths',paths,'complete',u.status<>'uploading');
@@ -112,7 +132,9 @@ begin
  if u.status='withdrawn'then return;end if;
  if u.revision is distinct from p_revision then raise exception 'REVISION_CONFLICT';end if;
  update public.school_exam_uploads set status='withdrawn',rights_approved=false,revision=revision+1 where id=p_id;
- insert into public.school_exam_contribution_events(upload_id,actor_id,event_type,revision)values(p_id,auth.uid(),'withdrawn',u.revision+1);
+ if u.material_role<>'lesson' then
+  insert into public.school_exam_contribution_events(upload_id,actor_id,event_type,revision)values(p_id,auth.uid(),'withdrawn',u.revision+1);
+ end if;
  insert into public.school_exam_erasure_jobs(bucket,path) select 'school-exam-private',private_path from public.school_exam_assets where upload_id=p_id on conflict do nothing;
  insert into public.school_exam_erasure_jobs(bucket,path) select 'school-exam-public',public_path from public.school_exam_assets where upload_id=p_id and public_path is not null on conflict do nothing;
 end $$;
@@ -136,7 +158,7 @@ create table public.school_exam_registry(
  id uuid primary key default gen_random_uuid(), context jsonb unique not null);
 create table public.school_exam_versions(
  upload_id uuid primary key references public.school_exam_uploads on delete cascade,
- registry_id uuid not null references public.school_exam_registry,
+ registry_id uuid references public.school_exam_registry,
  version bigint generated always as identity unique,
  fingerprint text not null, unique(registry_id,fingerprint),
  pages jsonb, analysis jsonb, ai_allowed boolean not null default false,
@@ -146,6 +168,7 @@ create table public.school_exam_versions(
 create table public.school_exam_jobs(
  id uuid primary key default gen_random_uuid(),
  upload_id uuid not null references public.school_exam_versions on delete cascade,
+ lesson_id uuid references public.school_exam_versions(upload_id) on delete cascade,
  student uuid not null references auth.users on delete cascade,
  options jsonb not null, entitlement text check(entitlement in ('fixture','subscription','points')),
  status text not null default 'hold' check(status in ('hold','queued','running','ready','failed')),
@@ -160,40 +183,54 @@ create function public.school_exam_index() returns trigger language plpgsql secu
 declare ctx jsonb; reg uuid; digest text;
 begin
  if new.status='quarantined' and old.status='uploading' then
+  if new.material_role<>'lesson' then
   select jsonb_object_agg(k,lower(trim(new.metadata->>k))) into ctx from unnest(array['office_code','school_code','academic_year','grade','semester','exam_type','subject','curriculum'])k;
   insert into public.school_exam_registry(context)values(ctx) on conflict do nothing;
   select id into strict reg from public.school_exam_registry where context=ctx;
+  end if;
   select encode(sha256(convert_to(string_agg(source_sha256,',' order by source_sha256),'UTF8')),'hex') into digest from public.school_exam_assets where upload_id=new.id;
-  insert into public.school_exam_versions(upload_id,registry_id,fingerprint) values(new.id,reg,digest);
+  insert into public.school_exam_versions(upload_id,registry_id,fingerprint,reward) values(new.id,reg,digest,case when reg is null then 'void' else 'pending' end);
  elsif new.status='withdrawn' then
   update public.school_exam_versions set ai_allowed=false,reward='void',pages=null,analysis=null where upload_id=new.id;
-  delete from public.school_exam_jobs where upload_id=new.id;
+  delete from public.school_exam_jobs where upload_id=new.id or lesson_id=new.id;
  end if;
  return new;
 end $$;
 create trigger school_exam_index after update of status on public.school_exam_uploads for each row execute function public.school_exam_index();
 
-create function public.school_exam_request(p_id uuid,p_count int,p_level text,p_scope text) returns uuid language plpgsql security definer set search_path='' as $$
-declare opts jsonb; result uuid;
+create function public.school_exam_request(p_id uuid,p_count int,p_level text,p_scope text,p_lesson uuid default null) returns uuid language plpgsql security definer set search_path='' as $$
+declare opts jsonb; result uuid; exam_subject text; lesson_subject text; anchor_id uuid:=coalesce(p_id,p_lesson);
 begin
  if auth.uid() is null or not public.account_service_allowed() or coalesce(p_count,0) not in (5,10,20) or coalesce(p_level,'') not in ('basic','standard','advanced') or length(coalesce(p_scope,''))>200 then raise exception 'INVALID_REQUEST'; end if;
- perform 1 from public.school_exam_versions v join public.school_exam_uploads u on u.id=v.upload_id
- where u.id=p_id and u.status='approved' and u.rights_approved and u.technical_approved and u.material_role='question' and v.privacy_checked and v.ai_allowed for share;
- if not found then raise exception 'UNAVAILABLE';end if;
- opts=jsonb_build_object('count',p_count,'level',p_level,'scope',coalesce(nullif(trim(p_scope),''),'전체'));
- insert into public.school_exam_jobs(student,upload_id,options) values(auth.uid(),p_id,opts)
+ if p_id is not null then
+  select u.metadata->>'subject' into exam_subject from public.school_exam_versions v join public.school_exam_uploads u on u.id=v.upload_id
+  where u.id=p_id and u.status='approved' and u.rights_approved and u.technical_approved and u.material_role='question' and v.privacy_checked and v.ai_allowed for share;
+  if not found then raise exception 'UNAVAILABLE';end if;
+ end if;
+ if p_lesson is not null then
+  select u.metadata->>'subject' into lesson_subject from public.school_exam_uploads u
+   where u.id=p_lesson and u.material_role='lesson' and u.owner_id=auth.uid()
+   and u.status in ('quarantined','review_pending') for share;
+  if not found or (p_id is not null and lesson_subject<>exam_subject) then raise exception 'UNAVAILABLE';end if;
+ end if;
+ if anchor_id is null then raise exception 'MISSING_SOURCE';end if;
+ opts=jsonb_build_object('mode',case when p_id is null then 'lesson' when p_lesson is null then 'exam' else 'combined' end,'lesson',p_lesson,'count',p_count,'level',p_level,'scope',coalesce(nullif(trim(p_scope),''),'전체'));
+ insert into public.school_exam_jobs(student,upload_id,lesson_id,options) values(auth.uid(),anchor_id,p_lesson,opts)
  on conflict(student,upload_id,options) do nothing;
- select id into strict result from public.school_exam_jobs where student=auth.uid() and upload_id=p_id and options=opts;
+ select id into strict result from public.school_exam_jobs where student=auth.uid() and upload_id=anchor_id and options=opts;
  return result;
 end $$;
 create function public.school_exam_library()returns jsonb language sql stable security definer set search_path='' as $$
- select coalesce(jsonb_agg(jsonb_build_object('title',u.metadata->>'exam_name','subject',u.metadata->>'subject','options',j.options,'status',j.status,
+ select coalesce(jsonb_agg(jsonb_build_object('title',u.metadata->>'exam_name','subject',u.metadata->>'subject','options',j.options-'lesson','status',j.status,
  'questions',case when j.status='ready' then j.questions end,'solutions',case when j.status='ready' then j.solutions end) order by j.created_at desc),'[]')
  from public.school_exam_jobs j join public.school_exam_uploads u on j.upload_id=u.id join public.school_exam_versions v on v.upload_id=u.id
- where j.student=auth.uid() and public.account_service_allowed() and u.status='approved' and u.rights_approved and u.technical_approved and v.privacy_checked and v.ai_allowed
+ where j.student=auth.uid() and public.account_service_allowed()
+ and (j.lesson_id is null or exists(select 1 from public.school_exam_uploads l join public.school_exam_versions lv on lv.upload_id=l.id where l.id=j.lesson_id and (j.status='hold' or (lv.ai_allowed and lv.privacy_checked and l.technical_approved))
+  and l.owner_id=j.student and l.material_role='lesson' and l.status in ('quarantined','review_pending')))
+ and (j.upload_id=j.lesson_id or (u.status='approved' and u.rights_approved and u.technical_approved and v.privacy_checked and v.ai_allowed))
 $$;
-revoke all on function public.school_exam_request(uuid,int,text,text),public.school_exam_library(),public.school_exam_index() from public;
-grant execute on function public.school_exam_request(uuid,int,text,text),public.school_exam_library() to authenticated;
+revoke all on function public.school_exam_request(uuid,int,text,text,uuid),public.school_exam_library(),public.school_exam_index() from public;
+grant execute on function public.school_exam_request(uuid,int,text,text,uuid),public.school_exam_library() to authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)values('school-exam-results','school-exam-results',false,20971520,array['application/pdf']);
 create policy school_exam_results on storage.objects for select to authenticated using(bucket_id='school-exam-results' and exists(select 1 from jsonb_array_elements(public.school_exam_library()) f where name in (f->>'questions',f->>'solutions')));
 create function public.school_result_cleanup() returns trigger language plpgsql security definer set search_path='' as $$

@@ -57,9 +57,24 @@
     "redownload no new job",
     "result access 0",
     "result access 2",
-    "withdraw revokes generated files"
+    "withdraw revokes generated files",
+    "no lesson points or registry",
+    "private upload cannot publish",
+    "other student cannot download lesson",
+    "other student cannot attach",
+    "no source",
+    "lesson only idempotent",
+    "combined distinct",
+    "private source ids not displayed",
+    "reuse only own verified material",
+    "lesson consent required",
+    "worker lesson",
+    "worker combined",
+    "worker exam",
+    "withdraw revokes both jobs",
+    "withdrawn unavailable"
   ],
-  "count": 58,
+  "count": 73,
   "status": "PASS",
   "scope": "local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED"
 }
