@@ -1,3 +1,7 @@
+## 2026-12-16 APP93 D-Day
+
+[달력 아이콘·제목 터치](home-personalization-and-events.md#app93-calendar-toggle) 26건 통과, APP93 통합 대기.
+
 ## 2026-12-16 APP93 공부 순위 PARTIAL
 
 [학습 하단 개인·학교 순위](app82-post-rc-ux-20261112.md#app93-공부-순위) 55건 통과. 출시 후보 통합 및 실기기 확인 대기.
