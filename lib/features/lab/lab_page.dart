@@ -38,8 +38,8 @@ class LabPage extends StatelessWidget {
       const _LabServiceCard(
         icon: Icons.assessment_outlined,
         title: '수능 LAB',
-        subtitle: '모의고사·수능 성적 기반 영역별 분석 (관심 대학 기준)',
-        available: false,
+        subtitle: '모의고사·수능 성적 기록·점수 입력·오답노트 (분석은 준비 중)',
+        available: true,
         route: '/lab/csat-mock',
       ),
     ],
