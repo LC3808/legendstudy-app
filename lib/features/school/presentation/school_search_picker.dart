@@ -162,6 +162,16 @@ class _SchoolSearchPickerState extends ConsumerState<SchoolSearchPicker> {
               : null,
           hint: ExcludeSemantics(
             child: AnimatedSwitcher(
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, .18),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
               duration: _touched || MediaQuery.disableAnimationsOf(context)
                   ? Duration.zero
                   : const Duration(milliseconds: 350),
@@ -218,7 +228,19 @@ class _SchoolSearchPickerState extends ConsumerState<SchoolSearchPicker> {
                 ),
               ),
               child: ListTile(
-                title: Text(school.name),
+                title: AnimatedScale(
+                  alignment: Alignment.centerLeft,
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 220),
+                  scale: school.identity == _selected?.identity ? 1 : .96,
+                  child: Text(
+                    school.name,
+                    style: school.identity == _selected?.identity
+                        ? const TextStyle(fontWeight: FontWeight.w700)
+                        : null,
+                  ),
+                ),
                 // Only duplicate names need a minimal location discriminator.
                 subtitle:
                     _schools.where((s) => s.name == school.name).length > 1

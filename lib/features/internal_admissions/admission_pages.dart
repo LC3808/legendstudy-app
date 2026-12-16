@@ -1,3 +1,5 @@
+import '../universities/presentation/university_mark.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -386,9 +388,13 @@ class _AdmissionGoalsState extends ConsumerState<AdmissionGoalsPage> {
                                   style: AppTokens.caption,
                                 ),
                                 const SizedBox(height: AppTokens.space8),
-                                Text(
-                                  goal.catalog.university,
-                                  style: LabText.section,
+                                universityLabel(
+                                  context,
+                                  goal.catalog.universityId,
+                                  Text(
+                                    goal.catalog.university,
+                                    style: LabText.section,
+                                  ),
                                 ),
                               ],
                             ),
@@ -632,7 +638,12 @@ class _AdmissionCatalogState extends State<AdmissionCatalogPage> {
                         style: AppTokens.caption,
                       ),
                       const SizedBox(height: AppTokens.space8),
-                      Text(choice.university, style: LabText.section),
+                      universityLabel(
+                        context,
+                        choice.universityId,
+                        Text(choice.university, style: LabText.section),
+                        selected: university == choice.universityId,
+                      ),
                       const SizedBox(height: AppTokens.space12),
                       Text(choice.unit, style: AppTokens.cardTitle),
                       const SizedBox(height: AppTokens.space8),

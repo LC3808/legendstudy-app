@@ -1,3 +1,5 @@
+import 'university_mark.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -207,20 +209,28 @@ class _InterestedUniversitiesFieldState
         if (!interested.isLoading && !interested.hasError && selected.isEmpty)
           const EmptyState('첫 번째 목표 대학을 찾아보세요.')
         else
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final uni in selected)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppTokens.space8),
-                  child: _SelectedUniversityCard(
-                    name: uni.displayLabel,
-                    priority: uni.priority,
-                    onEdit: _busy ? null : () => _edit(uni),
-                    onRemove: _busy ? null : () => _remove(uni.id),
+          AnimatedSize(
+            alignment: Alignment.topCenter,
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 250),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final uni in selected)
+                  Padding(
+                    key: ValueKey(uni.id),
+                    padding: const EdgeInsets.only(bottom: AppTokens.space8),
+                    child: _SelectedUniversityCard(
+                      universityId: uni.universityId,
+                      name: uni.displayLabel,
+                      priority: uni.priority,
+                      onEdit: _busy ? null : () => _edit(uni),
+                      onRemove: _busy ? null : () => _remove(uni.id),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         const SizedBox(height: AppTokens.space12),
         TextField(
@@ -279,11 +289,12 @@ class _InterestedUniversitiesFieldState
                   for (final uni in available)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: _UniversityAvatar(
-                        name: uni.name,
+                      title: universityLabel(
+                        context,
+                        uni.id,
+                        Text(uni.name),
                         selected: false,
                       ),
-                      title: Text(uni.name),
                       trailing: const Icon(Icons.add_circle_outline),
                       onTap: _busy ? null : () => _add(uni),
                     ),
@@ -297,39 +308,10 @@ class _InterestedUniversitiesFieldState
   }
 }
 
-/// School/university logo stand-in. No external logo source exists, so this is
-/// always a graceful fallback: the name's initial on a neutral surface. UX never
-/// depends on a real logo being present.
-class _UniversityAvatar extends StatelessWidget {
-  const _UniversityAvatar({required this.name, required this.selected});
-  final String name;
-  final bool selected;
-  @override
-  Widget build(BuildContext context) {
-    final trimmed = name.trim();
-    final initial = trimmed.isEmpty ? '대' : trimmed.substring(0, 1);
-    return Container(
-      width: 40,
-      height: 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: selected
-            ? AppTokens.primary.withValues(alpha: 0.14)
-            : AppTokens.primarySoft,
-        borderRadius: BorderRadius.circular(AppTokens.radiusSm),
-      ),
-      child: Text(
-        initial,
-        style: AppTokens.cardTitle.copyWith(
-          color: selected ? AppTokens.primaryInk : AppTokens.textSecondary,
-        ),
-      ),
-    );
-  }
-}
-
 class _SelectedUniversityCard extends StatelessWidget {
+  final String universityId;
   const _SelectedUniversityCard({
+    required this.universityId,
     required this.name,
     required this.onRemove,
     required this.onEdit,
@@ -358,14 +340,18 @@ class _SelectedUniversityCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _UniversityAvatar(name: name, selected: true),
-            const SizedBox(width: AppTokens.space12),
             Expanded(
-              child: Text(
-                name,
-                style: AppTokens.cardTitle.copyWith(
-                  color: AppTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
+              child: Center(
+                child: universityLabel(
+                  context,
+                  universityId,
+                  Text(
+                    name,
+                    style: AppTokens.cardTitle.copyWith(
+                      color: AppTokens.textPrimary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
               ),
             ),

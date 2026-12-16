@@ -242,13 +242,19 @@ void main() {
       await t.enterText(find.byType(TextField).first, '92.5');
       await tap(find.text('미적분'));
       await t.enterText(find.byType(TextField).at(1), '0');
-      await tap(find.byType(DropdownButtonFormField<int?>).at(2));
+      await tap(
+        find.descendant(
+          of: find.byKey(const ValueKey('subject-e:공통')),
+          matching: find.byType(DropdownButtonFormField<int?>),
+        ),
+      );
       await tap(find.text('3등급').last);
       expect(find.text('영어'), findsOneWidget);
       await preview.capture(t, 'app93-input-$width');
       await tap(find.text('저장'));
       expect(fake.sent!.subjects.map((s) => s.rawScore), [92.5, 0, null]);
       expect(fake.sent!.subjects.last.grade, 3);
+      expect(fake.sent!.subjects.last.examSubjectId, 'e');
       expect(fake.sent!.subjects.first.examSubjectId, 'k2');
       await t.pumpWidget(const SizedBox());
     });
