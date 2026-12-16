@@ -18,6 +18,17 @@ class QualityRunTests(unittest.TestCase):
             with patch.dict('os.environ', {'INTERNAL_LAB_OPENAI_API_KEY': 'dedicated'}):
                 self.assertEqual(internal_lab_key(), 'dedicated')
 
+    def test_bounded_remaining_subjects(self):
+        plan=execution_plan(['social','science'],2)
+        self.assertEqual((plan['max_calls'],plan['total_questions'],plan['budget_usd']),(6,4,2))
+        with self.assertRaises(Invalid):validate_approval(self.approval,plan)
+        for subjects in ([],['math','math'],['unlisted']):
+            with self.assertRaises(Invalid):execution_plan(subjects)
+        with self.assertRaises(Invalid):execution_plan(['math'],6)
+        plan=execution_plan(['math'],1)
+        report=execute_quality_run(dict(self.approval,plan_sha256=digest(plan)),self.path,api_key='SYNTHETIC',transport=self.transport,synthetic_transport=True,subjects=['math'],budget=1)
+        self.assertEqual((report['calls'],[x['subject'] for x in report['subjects']]),(3,['math']))
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.path=Path(self.temp.name)/'run';self.calls=[];self.fail=None
         self.approval=dict(approved=True,approved_by='Owner',approval_reference='SYNTHETIC UNIT TEST ONLY',plan_sha256=digest(execution_plan()),expires_at=time.time()+120)
