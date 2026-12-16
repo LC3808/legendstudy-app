@@ -6,6 +6,8 @@
 
 **내신 LAB PARTIAL:** APP92 출시 후 선택 UI 1.2. [입시확대·일정연결](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12). 모집10대학4204값·입결4대학13551지표·환산4대학6성분,공식일정6건/관심OFF후보. 입시149·SQL62·달력20. [전체전형UI](internal-lab-ui-spec.md#2026-12-12-일반-수험생-중심-입결-조회)·11PASS. AI승인1호출401중단. 실제Auth/Storage·총점·운영미완,APP91/HOLD보존.
 
+APP93 [공부 순위](app82-post-rc-ux-20261112.md#app93-공부-순위) 937c7a8d TESTED·미배포.
+
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
 **APP92 PARTIAL** [급식 운영·제출](app-release-89-preparation-20261125.md#app92-급식-최종-20261215). 서버 ON/알림 OFF. v4 사진·신고·차단 실검수. OFF 산출물 제출 금지.
