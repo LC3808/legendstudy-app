@@ -93,7 +93,7 @@ class ScoreOverviewPage extends ConsumerWidget {
     final study = ref.watch(studyControllerProvider);
     return ShellPage(
       children: [
-        const SectionHeader('모의고사'),
+        const SectionHeader('나의 성적 기록'),
         const Text('이 기기에서 확인한 채점 결과예요. 원점수와 등급 기준을 함께 확인해 주세요.'),
         if (!study.ready)
           const LinearProgressIndicator()
@@ -101,13 +101,6 @@ class ScoreOverviewPage extends ConsumerWidget {
           Text(mockScoreSummary(study.attempts)),
           ScoringHistory(study: study),
         ],
-        TextButton(
-          onPressed: () {
-            study.selectMock(true);
-            context.go('/study');
-          },
-          child: const Text('모의고사로 가기'),
-        ),
       ],
     );
   }

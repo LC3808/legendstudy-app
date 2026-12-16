@@ -8,6 +8,8 @@ import '../features/study/trends/study_trend_page.dart';
 import '../features/lab/score_summary.dart';
 import '../features/lab/lab_page.dart';
 import '../features/lab/lab_coming_soon_page.dart';
+import '../features/lab/suneung_lab_page.dart';
+import '../features/lab/manual_score/manual_score_entry_page.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
 import '../features/essay/essay_pages.dart';
 import '../features/profile/presentation/profile_edit_page.dart';
@@ -233,12 +235,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'csat-mock',
                     builder: (_, _) => const NestedPage(
                       title: '수능 LAB',
-                      child: LabComingSoonPage(
-                        title: '수능 LAB',
-                        lead: '모의고사·수능 성적을 입력하면 영역별 강점과 보완이 필요한 부분을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
-                        note: '성적 변화까지 한눈에 확인할 수 있도록 준비하고 있습니다.',
-                      ),
+                      child: SuneungLabPage(),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'score-input',
+                        builder: (_, _) => const ManualScoreEntryPage(),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'school-scores',
