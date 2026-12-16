@@ -57,6 +57,8 @@ void main() {
         final displayTitle = materialDisplayTitle(
           first.content.title,
           first.content.contentType,
+          exam: first.exam,
+          list: true,
         );
         final parents = Parents()..detail = () async => first.content;
         final resources = Resources()
@@ -146,7 +148,7 @@ void main() {
         await tester.tap(find.text('자료 더 보기'));
         await tester.pumpAndSettle();
         expect(container.read(searchControllerProvider).items.length, 3);
-        await tester.ensureVisible(find.text(displayTitle));
+        await tester.ensureVisible(find.text(displayTitle).last);
         await tester.pumpAndSettle();
         final materialScroll = find
             .descendant(
@@ -166,7 +168,7 @@ void main() {
             .state<ScrollableState>(scrollable)
             .position
             .pixels;
-        await tester.tap(find.text(displayTitle));
+        await tester.tap(find.text(displayTitle).last);
         await tester.pumpAndSettle();
         expect(find.byType(ContentDetailPage), findsOneWidget);
         expect(
@@ -249,7 +251,7 @@ void main() {
             1 + tester.view.viewPadding.bottom / tester.view.devicePixelRatio,
           ),
         );
-        expect(find.text(displayTitle).hitTestable(), findsOneWidget);
+        expect(find.text(displayTitle).last.hitTestable(), findsOneWidget);
         await capture(tester, 'delivery-$scale-return');
         await tester.pumpWidget(const SizedBox());
       },

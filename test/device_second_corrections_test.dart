@@ -1,3 +1,5 @@
+import 'package:legendstudy_app/features/lab/suneung_lab_page.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -355,7 +357,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('수능 LAB'));
       await t.pumpAndSettle();
-      expect(find.byType(ScoreOverviewPage), findsOneWidget);
+      expect(find.byType(SuneungLabPage), findsOneWidget);
       expect(find.byType(LabComingSoonPage), findsNothing);
       expect(find.text('수능 LAB'), findsOneWidget);
       expect(find.text('수능 LAB 성적 기록'), findsNothing);

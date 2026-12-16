@@ -178,6 +178,13 @@ class ServerAdmissionRepository extends AdmissionRepository {
     _check();
     final snapshot = admissionSnapshot(params);
     if (!preview && name != 'internal_admissions_analyze') {
+      if (name == 'internal_admissions_goal_save' &&
+          params['p_expected'] == 0) {
+        await _supabase!
+            .from('profiles')
+            .upsert({'id': owner}, onConflict: 'id', ignoreDuplicates: true);
+        _check();
+      }
       final result = await _supabase!.rpc<dynamic>(name, params: snapshot);
       _check();
       return result;

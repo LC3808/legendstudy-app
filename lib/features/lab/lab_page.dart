@@ -1,4 +1,6 @@
-import '../internal_grades/grade_pages.dart' show internalLabEnabled;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../internal_grades/grade_pages.dart' show internalCapabilitiesProvider;
 import '../feedback/essay_feedback.dart';
 
 import 'package:flutter/material.dart';
@@ -11,10 +13,10 @@ import '../../shared/widgets/legendstudy_lab_entry.dart';
 /// LegendStudy LAB home. LAB is the umbrella: 논술 LAB / 내신 LAB / 수능 LAB.
 /// 논술 LAB remains the primary CTA; 수능 LAB reuses the native scoring/results
 /// screen. 내신 LAB retains its coming-soon state.
-class LabPage extends StatelessWidget {
+class LabPage extends ConsumerWidget {
   const LabPage({super.key});
   @override
-  Widget build(BuildContext context) => ShellPage(
+  Widget build(BuildContext context, WidgetRef ref) => ShellPage(
     children: [
       const AppHeader(title: 'LAB'),
       const CreditBalanceCard(showTopUp: true, compact: true),
@@ -31,12 +33,13 @@ class LabPage extends StatelessWidget {
         route: '/lab/csat-mock',
       ),
       const SizedBox(height: 12),
-      const _LabServiceCard(
+      _LabServiceCard(
         icon: Icons.school_outlined,
         title: '내신 LAB',
         subtitle: '관심 대학을 기준으로 내신 성적의 강점과 보완점을 분석해요.',
         note: '내신 준비를 위한 나만의 학습 저장소',
-        available: internalLabEnabled,
+        available:
+            ref.watch(internalCapabilitiesProvider).value?['grades'] == true,
         route: '/lab/school-record',
       ),
     ],

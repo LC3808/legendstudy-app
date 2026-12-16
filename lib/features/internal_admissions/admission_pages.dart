@@ -181,9 +181,11 @@ class AdmissionGoalsPage extends ConsumerStatefulWidget {
     required this.repository,
     required this.grades,
     this.schoolExams,
+    this.analysisEnabled = true,
   });
   final AdmissionRepository repository;
   final GradeRepository grades;
+  final bool analysisEnabled;
   final Widget? schoolExams;
   @override
   ConsumerState<AdmissionGoalsPage> createState() => _AdmissionGoalsState();
@@ -417,17 +419,21 @@ class _AdmissionGoalsState extends ConsumerState<AdmissionGoalsPage> {
                             LabSpace.primaryButton,
                           ),
                         ),
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => AdmissionAnalysisPage(
-                              repository: widget.repository,
-                              grades: widget.grades,
-                              catalog: goal.catalog,
-                              schoolExams: widget.schoolExams,
-                            ),
-                          ),
+                        onPressed: !widget.analysisEnabled
+                            ? null
+                            : () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => AdmissionAnalysisPage(
+                                    repository: widget.repository,
+                                    grades: widget.grades,
+                                    catalog: goal.catalog,
+                                    schoolExams: widget.schoolExams,
+                                  ),
+                                ),
+                              ),
+                        child: Text(
+                          widget.analysisEnabled ? '환산점수 보기' : '환산점수 · 준비 중',
                         ),
-                        child: const Text('환산점수 보기'),
                       ),
                     ],
                   ),

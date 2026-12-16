@@ -195,8 +195,8 @@ void main() {
       isTrue,
     );
     expect(find.text('고3 · 9월 · 2026년 · 평가원'), findsOneWidget);
-    await tester.ensureVisible(find.text('검증용 콘텐츠'));
-    await tester.tap(find.text('검증용 콘텐츠'));
+    await tester.ensureVisible(find.text('2027학년도 9월 모의평가'));
+    await tester.tap(find.text('2027학년도 9월 모의평가'));
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.text('검증용 콘텐츠'), findsOneWidget);

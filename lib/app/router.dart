@@ -13,7 +13,7 @@ import '../features/lab/score_summary.dart';
 import '../features/lab/suneung_lab_page.dart';
 import '../features/lab/manual_score/manual_score_entry_page.dart';
 import '../features/internal_grades/grade_pages.dart'
-    show internalLabEnabled, InternalLabEntry;
+    show internalCapabilitiesProvider, InternalLabEntry;
 import '../features/lab/lab_page.dart';
 import '../features/lab/lab_coming_soon_page.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
@@ -253,15 +253,21 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'school-record',
-                    builder: (_, _) => const NestedPage(
-                      title: '내신 LAB',
-                      child: internalLabEnabled
-                          ? InternalLabEntry()
-                          : LabComingSoonPage(
-                              title: '내신 LAB',
-                              lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
-                              note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
-                            ),
+                    builder: (_, _) => Consumer(
+                      builder: (_, ref, _) => NestedPage(
+                        title: '내신 LAB',
+                        child:
+                            ref
+                                    .watch(internalCapabilitiesProvider)
+                                    .value?['grades'] ==
+                                true
+                            ? const InternalLabEntry()
+                            : const LabComingSoonPage(
+                                title: '내신 LAB',
+                                lead: '내신 성적을 입력하면 과목별 강점과 보완이 필요한 영역을 분석하고, 관심 대학을 기준으로 성적을 살펴볼 수 있어요.',
+                                note: '더 정교한 내신 분석 서비스를 준비하고 있습니다.',
+                              ),
+                      ),
                     ),
                   ),
                   GoRoute(
@@ -279,11 +285,17 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'school-scores',
-                    builder: (_, _) => const NestedPage(
-                      title: '내신 분석',
-                      child: internalLabEnabled
-                          ? InternalLabEntry()
-                          : SchoolScorePage(),
+                    builder: (_, _) => Consumer(
+                      builder: (_, ref, _) => NestedPage(
+                        title: '내신 분석',
+                        child:
+                            ref
+                                    .watch(internalCapabilitiesProvider)
+                                    .value?['grades'] ==
+                                true
+                            ? const InternalLabEntry()
+                            : const SchoolScorePage(),
+                      ),
                     ),
                   ),
                   GoRoute(

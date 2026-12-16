@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../personal/personal_providers.dart';
-import '../school_exams/school_exams_page.dart';
+
 import 'internal_grades.dart';
 import 'grade_pages.dart'
     show GradeAnalysis, GradeRecordsPage, gradeSchemeLabel;
@@ -390,18 +390,21 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
             else
               const Text('목표 대학 분석을 준비하고 있어요.', style: AppTokens.secondary),
             const SizedBox(height: LabSpace.section),
-            feature(
-              '우리 학교 시험 대비',
-              '문제지 · 정답과 해설',
-              Icons.menu_book_outlined,
-              () => open(widget.schoolExams ?? const SchoolExamsPage()),
-            ),
+            if (widget.schoolExams == null)
+              const Text('우리 학교 시험 대비 · 준비 중', style: AppTokens.secondary)
+            else
+              feature(
+                '우리 학교 시험 대비',
+                '문제지 · 정답과 해설',
+                Icons.menu_book_outlined,
+                () => open(widget.schoolExams!),
+              ),
             const SizedBox(height: LabSpace.section),
             LabSectionHeader('나의 학습 인사이트'),
             if (widget.learningSummary != null)
               widget.learningSummary!
             else
-              const Text('학습 기록을 모아 볼 수 있어요.', style: AppTokens.secondary),
+              const Text('학습 인사이트를 준비하고 있어요.', style: AppTokens.secondary),
             if (widget.studyInsights != null) ...[
               const SizedBox(height: 16),
               OutlinedButton(

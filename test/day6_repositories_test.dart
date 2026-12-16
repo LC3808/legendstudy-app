@@ -66,7 +66,7 @@ void main() {
         expect(
           p['select'],
           '${SupabaseContentRepository.projection},'
-          'discovery_exam:exams!exams_content_type(content_item_id)',
+          'discovery_exam:exams!exams_content_type(content_item_id,year,academic_year,exam_month,grade_level,exam_type)',
         );
         // Oct09 policy includes all active years and unclassified exams.
         expect(p.containsKey('discovery_exam.year'), isFalse);

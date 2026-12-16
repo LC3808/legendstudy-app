@@ -101,8 +101,16 @@ List<OfficialCalendarEvent> selectOfficialExams(
 final calendarExplicitYearsProvider = FutureProvider.autoDispose<Set<int>>((
   ref,
 ) async {
-  final targets = await ref.watch(interestedUniversitiesProvider.future);
-  final applications = await ref.watch(applicationsProvider.future);
+  // Returning to Home resumes paused subscriptions during TickerMode.build.
+  // Defer invalidation until the current widget build has finished.
+  void refresh() => Future<void>.microtask(() {
+    if (ref.mounted) ref.invalidateSelf();
+  });
+  ref.listen(interestedUniversitiesProvider.future, (_, _) => refresh());
+  ref.listen(applicationsProvider.future, (_, _) => refresh());
+  final targets = await ref.read(interestedUniversitiesProvider.future);
+  if (!ref.mounted) return {};
+  final applications = await ref.read(applicationsProvider.future);
   return {
     for (final u in targets)
       if (u.admissionYear != null) u.admissionYear!,

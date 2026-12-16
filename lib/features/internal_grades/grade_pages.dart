@@ -5,7 +5,9 @@ import 'package:uuid/uuid.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../school/presentation/school_search_picker.dart';
-import '../school_exams/school_exams_page.dart';
+
+import 'package:go_router/go_router.dart';
+
 import 'internal_grades.dart';
 import 'grade_home_page.dart';
 import 'lab_presentation.dart';
@@ -18,6 +20,17 @@ import 'learning_overview_card.dart';
 export 'grade_home_page.dart' show GradeHome;
 
 const internalLabEnabled = bool.fromEnvironment('INTERNAL_LAB_ENABLED');
+
+final internalCapabilitiesProvider =
+    FutureProvider.autoDispose<Map<String, dynamic>>((ref) async {
+      if (!internalLabEnabled) return {};
+      final client = ref.watch(supabaseClientProvider);
+      if (client == null) return {};
+      final result = await client.rpc<Map<String, dynamic>>(
+        'internal_lab_capabilities',
+      );
+      return result;
+    });
 
 final internalGradeRepositoryProvider = Provider.autoDispose<GradeRepository>((
   ref,
@@ -91,7 +104,10 @@ class InternalLabEntry extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authStateProvider);
     final client = ref.watch(supabaseClientProvider);
-    if (!internalLabEnabled) {
+    final caps = ref.watch(internalCapabilitiesProvider);
+    if (caps.isLoading) return const Center(child: CircularProgressIndicator());
+    final enabled = caps.value ?? const <String, dynamic>{};
+    if (!internalLabEnabled || enabled['grades'] != true) {
       return const Center(child: Text('내신 LAB 서비스를 준비하고 있어요.'));
     }
     if (auth.isLoading) return const Center(child: CircularProgressIndicator());
@@ -105,12 +121,8 @@ class InternalLabEntry extends ConsumerWidget {
           children: [
             const Text('개인 성적을 관리하려면 로그인해 주세요.'),
             TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SchoolExamsPage(),
-                ),
-              ),
-              child: const Text('무료 학교 기출문제 보기'),
+              onPressed: () => context.go('/my'),
+              child: const Text('MY에서 로그인'),
             ),
           ],
         ),
@@ -125,19 +137,29 @@ class InternalLabEntry extends ConsumerWidget {
           : targets.value?.isNotEmpty == true
           ? targets.value!.map((item) => item.displayLabel).join(' · ')
           : null,
-      targetPage: AdmissionGoalsPage(
-        repository: ref.watch(internalAdmissionRepositoryProvider),
-        grades: ref.watch(internalGradeRepositoryProvider),
-      ),
-      learningSummary: LearningOverviewCard(
-        compact: true,
-        repository: ref.watch(internalGradeRepositoryProvider),
-      ),
+      targetPage: enabled['targets'] != true
+          ? null
+          : AdmissionGoalsPage(
+              analysisEnabled:
+                  enabled['admissions_analysis'] == true &&
+                  const String.fromEnvironment('INTERNAL_ADMISSIONS_API_URL')
+                      .startsWith('https://'),
+              repository: ref.watch(internalAdmissionRepositoryProvider),
+              grades: ref.watch(internalGradeRepositoryProvider),
+            ),
+      learningSummary: enabled['personal_insights'] != true
+          ? null
+          : LearningOverviewCard(
+              compact: true,
+              repository: ref.watch(internalGradeRepositoryProvider),
+            ),
       key: ValueKey(auth.value!.userId),
       repository: ref.watch(internalGradeRepositoryProvider),
-      studyInsights: LearningInsightsPage(
-        repository: ref.watch(internalGradeRepositoryProvider),
-      ),
+      studyInsights: enabled['personal_insights'] != true
+          ? null
+          : LearningInsightsPage(
+              repository: ref.watch(internalGradeRepositoryProvider),
+            ),
     );
   }
 }
@@ -271,12 +293,18 @@ class _GradeRecordsState extends ConsumerState<GradeRecordsPage> {
           ),
           const SizedBox(height: 12),
           OutlinedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => widget.schoolExams ?? const SchoolExamsPage(),
-              ),
+            onPressed: widget.schoolExams == null
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => widget.schoolExams!,
+                    ),
+                  ),
+            child: Text(
+              widget.schoolExams == null
+                  ? '우리 학교 기출문제 · 준비 중'
+                  : '우리 학교 기출문제 · 업로드',
             ),
-            child: const Text('우리 학교 기출문제 · 업로드'),
           ),
           const SizedBox(height: 20),
           Row(

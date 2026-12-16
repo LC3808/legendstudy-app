@@ -148,7 +148,7 @@ void main() {
     final q = requests.single.url.queryParameters;
     expect(
       q['select'],
-      '${SupabaseContentRepository.projection},discovery_exam:exams!exams_content_type(content_item_id)',
+      '${SupabaseContentRepository.projection},discovery_exam:exams!exams_content_type(content_item_id,year,academic_year,exam_month,grade_level,exam_type)',
     );
     // Oct09 policy keeps historical and unclassified active materials visible.
     expect(q.containsKey('discovery_exam.year'), isFalse);
@@ -223,7 +223,7 @@ void main() {
       expect(
         requests.single.url.queryParameters['select'],
         '${SupabaseContentRepository.projection},'
-        'discovery_exam:exams!exams_content_type(content_item_id)',
+        'discovery_exam:exams!exams_content_type(content_item_id,year,academic_year,exam_month,grade_level,exam_type)',
       );
       await expectLater(repo.searchContent('*'), throwsFormatException);
       await expectLater(
