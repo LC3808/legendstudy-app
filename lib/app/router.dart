@@ -10,11 +10,13 @@ import '../features/lab/lab_page.dart';
 import '../features/lab/lab_coming_soon_page.dart';
 import '../features/internal_lab/internal_lab.dart';
 import '../features/internal_lab/domain/models.dart';
+import '../features/internal_lab/domain/exam_bank.dart';
 import '../features/internal_lab/presentation/internal_lab_home_page.dart';
 import '../features/internal_lab/presentation/grades_page.dart';
 import '../features/internal_lab/presentation/grade_edit_page.dart';
 import '../features/internal_lab/presentation/analysis_page.dart';
 import '../features/internal_lab/presentation/scaffolds.dart';
+import '../features/internal_lab/presentation/exam_bank_pages.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
 import '../features/essay/essay_pages.dart';
 import '../features/profile/presentation/profile_edit_page.dart';
@@ -277,10 +279,65 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ),
                       GoRoute(
                         path: 'exams',
-                        builder: (_, _) => const NestedPage(
-                          title: '우리 학교 기출',
-                          child: SchoolExamsScaffoldPage(),
+                        builder: (_, _) => NestedPage(
+                          title: '학교별 기출문제',
+                          // production은 준비 중 scaffold, 검수판만 실제 화면.
+                          child: kInternalLabPreview
+                              ? const SchoolExamsPage()
+                              : const SchoolExamsScaffoldPage(),
                         ),
+                        routes: [
+                          GoRoute(
+                            path: 'upload',
+                            builder: (_, _) => const NestedPage(
+                              title: '시험지 등록',
+                              child: ExamUploadFlowPage(),
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'complete',
+                            builder: (_, state) => NestedPage(
+                              title: '등록 완료',
+                              child: state.extra is Upload
+                                  ? UploadCompletePage(upload: state.extra as Upload)
+                                  : const SchoolExamsScaffoldPage(),
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'mine',
+                            builder: (_, _) => const NestedPage(
+                              title: '나의 자료 · 응용 문제',
+                              child: MyContributionsPage(),
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'detail',
+                            builder: (_, state) => NestedPage(
+                              title: '시험지 상세',
+                              child: state.extra is Exam
+                                  ? ExamDetailPage(exam: state.extra as Exam)
+                                  : const SchoolExamsScaffoldPage(),
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'generate',
+                            builder: (_, state) => NestedPage(
+                              title: 'AI 응용 문제',
+                              child: state.extra is Exam
+                                  ? GenerationSetupPage(exam: state.extra as Exam)
+                                  : const SchoolExamsScaffoldPage(),
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'result',
+                            builder: (_, state) => NestedPage(
+                              title: 'AI 응용 문제',
+                              child: state.extra is Job
+                                  ? GenerationResultPage(job: state.extra as Job)
+                                  : const SchoolExamsScaffoldPage(),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
