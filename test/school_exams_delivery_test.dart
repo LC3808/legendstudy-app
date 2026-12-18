@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi' show Abi;
 import 'dart:io';
 
@@ -9,6 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
+import 'package:legendstudy_app/features/school_exams/exam_header.dart';
+import 'package:legendstudy_app/features/internal_grades/transcript_draft.dart';
+import 'package:legendstudy_app/features/internal_grades/transcript_table.dart';
 import 'package:legendstudy_app/features/school/domain/school.dart';
 import 'package:legendstudy_app/features/school_exams/school_exam_download.dart';
 import 'package:legendstudy_app/features/school_exams/school_exam_generation.dart';
@@ -48,6 +52,269 @@ void main() {
     await pdfrxFlutterInitialize();
   });
 
+  test(
+    'scanned image uses device geometry and never submits OCR text',
+    () async {
+      const channel = MethodChannel('com.legendstudy.app/answer-ocr');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'recognizeTable');
+        return {
+          'engine': 'test',
+          'coordinateSpace': 'upright-png-top-left',
+          'width': 2,
+          'height': 3,
+          'cells': [
+            {
+              'text': '과목명: 기술·가정 성명: 비공개',
+              'top': .1,
+              'left': .05,
+              'right': .9,
+              'bottom': .13,
+            },
+          ],
+        };
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final bytes = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAADklEQVR4nGP4DwYMKBQAvFgR71PJ/rgAAAAASUVORK5CYII=',
+      );
+      final photo = SchoolExamFile('photo.png', bytes, 'image/png', 1);
+      expect(await readExamHeader(photo, [], () async => bytes), {
+        'subject': '기술·가정',
+      });
+    },
+  );
+  group('first page exam header', () {
+    for (final subject in [
+      '국어',
+      '영어',
+      '수학',
+      '일본어Ⅰ',
+      '정보',
+      '기술·가정',
+      '미래 로봇 설계',
+    ]) {
+      test('extracts $subject and independent date fields', () {
+        final result = parseExamHeader(
+          '합성고등학교 2025학년도 2학년 2학기 기말고사\n2026. 1. 3. 2022 개정 교육과정\n과목명: $subject 성명: 비공개',
+        );
+        expect(result, {
+          'school_name': '합성고등학교',
+          'academic_year': '2025',
+          'execution_year': '2026',
+          'curriculum': '2022',
+          'grade': '2',
+          'semester': '2',
+          'exam_name': '기말고사',
+          'exam_type': 'final',
+          'subject': subject,
+        });
+      });
+    }
+    test('does not infer a date, grade, type or ambiguous subject', () {
+      expect(parseExamHeader('2022 개정 교육과정\n과목: 일본어\n과목: 영어'), {
+        'curriculum': '2022',
+      });
+      expect(parseExamHeader('성명: 비공개 2반 4번'), isEmpty);
+      expect(parseExamHeader('2026학년도 1학기 공통수학 1 중간고사')['subject'], '공통수학 1');
+      expect(parseExamHeader('1차 지필평가')['exam_type'], isNull);
+      expect(parseExamHeader('교과군: 사회\n과목명: 사회·문화')['subject_group'], '사회');
+    });
+    test('ID assignment requires an unambiguous alias and curriculum', () {
+      final catalog = <Map<String, dynamic>>[
+        {'name': '물리학Ⅰ', 'id': 'a', 'curriculum_version': '2015'},
+        {'name': '물리학Ⅱ', 'id': 'b', 'curriculum_version': '2015'},
+        {'name': '물리학Ⅰ', 'id': 'c', 'curriculum_version': '2022'},
+      ];
+      expect(subjectMatches('물리학 1', '2015', catalog).single['id'], 'a');
+      expect(subjectMatches('물리학', '2015', catalog, suggest: true).length, 2);
+      expect(subjectMatches('물리학', '2015', catalog), isEmpty);
+      expect(subjectMatches('미래 로봇 설계', '2022', catalog), isEmpty);
+    });
+  });
+  test('geometry keeps only confident cells at the top', () {
+    TranscriptCell cell(String text, double y, {double score = 1}) =>
+        TranscriptCell(
+          text: text,
+          confidence: score,
+          region: TranscriptRegion(
+            page: 0,
+            left: .1,
+            right: .9,
+            top: y,
+            bottom: y + .02,
+          ),
+        );
+    expect(
+      headerFromCells([
+        cell('과목: 일본어', .08),
+        cell('과목: 수학', .5),
+        cell('영어', .1, score: .1),
+      ]),
+      {'subject': '일본어'},
+    );
+  });
+  testWidgets('changing first page invalidates old OCR but keeps edits', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(820, 4600);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final repo = SyntheticSchoolExamRepository();
+    final files = await repo.read(repo.records.single);
+    final lateRead = Completer<Map<String, String>>();
+    await t.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: SchoolExamUploadPage(
+            repository: repo,
+            pickFiles: (_) async => files,
+            headerReader: (file) => file == files.first
+                ? lateRead.future
+                : Future.value({'subject': '정보', 'exam_name': '기말고사'}),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('PDF 선택'));
+    await t.pump();
+    await t.pump();
+    Finder input(String label) => find.byWidgetPredicate(
+      (w) => w is TextField && w.decoration?.labelText == label,
+    );
+    await t.enterText(input('시험명'), '직접 입력');
+    await t.pump();
+    await t.tap(find.byTooltip('뒤로').first);
+    await t.pump();
+    await t.pump();
+    lateRead.complete({'subject': '국어', 'exam_name': '중간고사'});
+    await t.pump();
+    expect(t.widget<TextField>(input('과목')).controller!.text, '정보');
+    expect(t.widget<TextField>(input('시험명')).controller!.text, '직접 입력');
+    await t.tap(find.byTooltip('페이지 삭제').last);
+    await t.pump();
+    await t.tap(find.byTooltip('페이지 삭제').first);
+    await t.pump();
+    expect(t.widget<TextField>(input('과목')).controller!.text, isEmpty);
+    expect(t.widget<TextField>(input('시험명')).controller!.text, '직접 입력');
+  });
+  for (final scenario in ['camera', 'manual', 'failure']) {
+    testWidgets('registration $scenario preserves sources and confirmation', (
+      t,
+    ) async {
+      t.view.physicalSize = const Size(820, 3600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      final repo = SyntheticSchoolExamRepository();
+      final file = (await repo.read(repo.records.single)).first;
+      final read = Completer<Map<String, String>>();
+      await t.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: SchoolExamUploadPage(
+              repository: repo,
+              pickFiles: (kind) async => [file],
+              headerReader: (_) => read.future,
+            ),
+          ),
+        ),
+      );
+      await t.pump();
+      Finder input(String label) => find.byWidgetPredicate(
+        (w) => w is TextField && w.decoration?.labelText == label,
+      );
+      String value(String label) =>
+          t.widget<TextField>(input(label)).controller!.text;
+      expect(value('학년도'), isEmpty);
+      if (scenario == 'manual') await t.enterText(input('과목'), '정보');
+      await t.tap(find.text('카메라 촬영'));
+      await t.pump();
+      await t.pump();
+      if (scenario == 'failure') {
+        read.completeError(const FormatException());
+      } else {
+        read.complete(
+          parseExamHeader('2026학년도 2학년 1학기 중간고사\n2022 개정 교육과정\n과목명: 미래 로봇 설계'),
+        );
+      }
+      await t.pump();
+      await t.pump();
+      expect(find.text('스캔 확인 · 총 1쪽'), findsOneWidget);
+      if (scenario == 'failure') {
+        expect(value('과목'), isEmpty);
+        for (final entry in {
+          '과목': '기술가정',
+          '시험명': '기말고사',
+          '학년도': '2026',
+          '교육과정': '2022',
+        }.entries) {
+          await t.enterText(input(entry.key), entry.value);
+        }
+        for (final pair in {
+          '학년': '2학년',
+          '학기': '1학기',
+          '시험 유형': '기말고사',
+        }.entries) {
+          await t.tap(find.byKey(ValueKey('${pair.key}-null')));
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 450));
+          await t.tap(find.text(pair.value).last);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 450));
+        }
+      } else {
+        expect(value('과목'), scenario == 'manual' ? '정보' : '미래 로봇 설계');
+        if (scenario == 'manual') {
+          expect(find.text('과목 · 미래 로봇 설계'), findsOneWidget);
+        }
+        expect(value('시험명'), '중간고사');
+      }
+      await t.tap(find.text('합성 학교 선택'));
+      await t.pump();
+      await t.tap(find.byType(Checkbox));
+      await t.pump();
+      await t.tap(find.text('비공개 업로드'));
+      await t.pump();
+      await t.pump();
+      final saved = repo.records.last.data;
+      expect(
+        saved['subject'],
+        scenario == 'failure'
+            ? '기술가정'
+            : scenario == 'manual'
+            ? '정보'
+            : '미래 로봇 설계',
+      );
+      expect(saved['subject_ocr'], scenario == 'failure' ? null : '미래 로봇 설계');
+      expect(saved['subject_original'], saved['subject_ocr']);
+      expect(saved['standard_subject_id'], isNull);
+      expect(saved['page_count'], 1);
+      expect(saved['school_code'], '001');
+      expect(saved['grade'], 2);
+      expect(saved['semester'], 1);
+      expect(saved['academic_year'], 2026);
+    });
+  }
+  test(
+    'digital PDF header excludes the question body without platform OCR',
+    () async {
+      final bytes = await File('test/fixtures/school_exam_header.pdf')
+          .readAsBytes();
+      final file = await SchoolExamFile.inspect('header.pdf', bytes);
+      final header = await readExamHeader(
+        file,
+        [],
+        () async => throw StateError('unexpected raster fallback'),
+      );
+      expect(header['subject'], '정보');
+      expect(header['school_name'], '합성고등학교');
+      expect(header['grade'], '2');
+    },
+  );
   test('synthetic question and explanation PDFs parse render and contain separate text', () async {
     final repo = SyntheticSchoolExamRepository();
     final files = await repo.read((await repo.search({})).single);

@@ -21,6 +21,7 @@ import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../internal_grades/lab_presentation.dart';
 import 'school_exams.dart';
+import 'exam_header.dart';
 import 'school_exam_download.dart';
 import '../school/domain/school.dart';
 import '../school/presentation/school_search_picker.dart';
@@ -105,7 +106,7 @@ final _examCatalog = FutureProvider.autoDispose((ref) async {
   if (client == null) return <Map<String, dynamic>>[];
   return await client
       .from('subjects')
-      .select('name,curriculum_version')
+      .select('id,name,category,curriculum_version')
       .eq('is_active', true)
       .order('sort_order');
 });
@@ -574,7 +575,14 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
 }
 
 class SchoolExamUploadPage extends ConsumerStatefulWidget {
-  const SchoolExamUploadPage({super.key, required this.repository});
+  const SchoolExamUploadPage({
+    super.key,
+    required this.repository,
+    this.pickFiles,
+    this.headerReader,
+  });
+  final Future<List<SchoolExamFile>> Function(String)? pickFiles;
+  final Future<Map<String, String>> Function(SchoolExamFile)? headerReader;
   final SchoolExamRepository repository;
   @override
   ConsumerState<SchoolExamUploadPage> createState() =>
@@ -591,6 +599,9 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
       'exam_name',
       'subject',
       'curriculum',
+      'subject_original',
+      'subject_group',
+      'execution_year',
       'publisher',
       'textbook',
       'scope',
@@ -598,13 +609,9 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     ])
       k: TextEditingController(),
   };
-  final year = TextEditingController(
-    text: DateTime.now().toUtc().add(const Duration(hours: 9)).year.toString(),
-  );
+  final year = TextEditingController();
   final files = <SchoolExamFile>[];
-  int grade = 1,
-      semester = DateTime.now().month >= 8 || DateTime.now().month <= 2 ? 2 : 1;
-  bool editedGrade = false;
+  int? grade, semester;
   final subjectFocus = FocusNode();
   final recent = <String, Set<String>>{};
   Future<void> loadSubjects() async {
@@ -623,12 +630,13 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     }
   }
 
-  String type = 'midterm', role = 'question';
+  String? type;
+  String role = 'question';
   bool confirmed = false, busy = false, locked = false;
   @override
   void initState() {
     super.initState();
-    fields['curriculum']!.text = '2022';
+
     if (!widget.repository.synthetic) {
       Future.microtask(loadSubjects);
       Future.microtask(() async {
@@ -638,25 +646,260 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           final level = (await ref.read(currentProfileProvider.future))
               ?.gradeLevel;
           if (!mounted || locked) return;
-          if (!editedGrade && level != null && level >= 1 && level <= 3) {
-            setState(() => grade = level);
-          }
-          if (!mounted ||
-              locked ||
-              fields['school_code']!.text.isNotEmpty ||
-              school == null) {
-            return;
-          }
           setState(() {
-            fields['school_name']!.text = school.name;
-            fields['office_code']!.text = school.officeCode;
-            fields['school_code']!.text = school.schoolCode;
+            profileSchool = school;
+            if (level != null && level >= 1 && level <= 3) {
+              profileGrade = level;
+              if (grade == null && !edited.contains('grade')) grade = level;
+            }
+            if (school != null &&
+                valueOf('school_name').isEmpty &&
+                !edited.contains('school_name')) {
+              fill('school_name', school.name, school: school);
+            }
           });
         } catch (_) {
           /* Manual NEIS selection remains available. */
         }
       });
     }
+  }
+
+  Map<String, String> detected = {};
+  final automatic = <String>{}, edited = <String>{};
+  List<School> foundSchools = [];
+  School? profileSchool;
+  int? profileGrade;
+  String? scannedHash;
+  bool reading = false;
+  int sequence = 0;
+  String valueOf(String key) => switch (key) {
+    'grade' => grade?.toString() ?? '',
+    'semester' => semester?.toString() ?? '',
+    'exam_type' => type ?? '',
+    'academic_year' => year.text.trim(),
+    _ => fields[key]?.text.trim() ?? '',
+  };
+  void change(String key) {
+    edited.add(key);
+    automatic.remove(key);
+    pending = null;
+    confirmed = false;
+    if (key == 'subject' && automatic.remove('subject_group')) {
+      fields['subject_group']!.clear();
+    }
+  }
+
+  void suggestGroup() {
+    if (edited.contains('subject_group') ||
+        valueOf('subject_group').isNotEmpty) {
+      return;
+    }
+    final group = examGroup(valueOf('subject'), standard);
+    if (group != null) {
+      fill('subject_group', group);
+      automatic.add('subject_group');
+    }
+  }
+
+  void fill(String key, String value, {School? school}) {
+    switch (key) {
+      case 'grade':
+        grade = int.tryParse(value);
+      case 'semester':
+        semester = int.tryParse(value);
+      case 'exam_type':
+        type = value.isEmpty ? null : value;
+      case 'academic_year':
+        year.text = value;
+      case 'school_name':
+        fields['school_name']!.text = school?.name ?? '';
+        fields['office_code']!.text = school?.officeCode ?? '';
+        fields['school_code']!.text = school?.schoolCode ?? '';
+      default:
+        fields[key]?.text = value;
+    }
+  }
+
+  ExamCatalog get catalogRows => ref.read(_examCatalog).value ?? [];
+  Map<String, dynamic>? get standard {
+    final matches = subjectMatches(
+      valueOf('subject'),
+      valueOf('curriculum'),
+      catalogRows,
+    );
+    return matches.length == 1 ? matches.single : null;
+  }
+
+  void refreshFirst() {
+    confirmed = false;
+    pending = null;
+    final first = files.firstOrNull;
+    if (first?.hash == scannedHash) return;
+    final run = ++sequence;
+    scannedHash = first?.hash;
+    for (final k in automatic) {
+      fill(k, '');
+    }
+    automatic.clear();
+    if (!edited.contains('grade')) grade = profileGrade;
+    if (!edited.contains('school_name')) {
+      fill('school_name', '', school: profileSchool);
+    }
+    detected = {};
+    foundSchools = [];
+    reading = first != null;
+    if (first != null) recognize(first, run);
+  }
+
+  Future<void> recognize(SchoolExamFile file, int run) async {
+    var result = <String, String>{};
+    var schools = <School>[];
+    try {
+      result =
+          await (widget.headerReader?.call(file) ??
+                  readExamHeader(
+                    file,
+                    catalogRows.map((e) => e['name'] as String),
+                    () => file.isPdf
+                        ? firstPagePreview(file, size: 2200)
+                        : compute(_recognitionBytes, file.bytes),
+                  ))
+              .timeout(const Duration(seconds: 20));
+      if (!mounted || locked || run != sequence) return;
+      final name = result['school_name'];
+      if (name != null &&
+          name != valueOf('school_name') &&
+          !widget.repository.synthetic) {
+        final rows = await ref
+            .read(schoolRepositoryProvider)
+            .search(name)
+            .timeout(const Duration(seconds: 5));
+        schools = rows.where((s) => s.name == name).toList();
+      }
+    } catch (_) {
+      /* Manual entry stays available, including on OCR timeout. */
+    }
+    if (!mounted || locked || run != sequence) return;
+    setState(() {
+      reading = false;
+      detected = {...result};
+      foundSchools = schools;
+      for (final e in detected.entries) {
+        if (valueOf(e.key).isNotEmpty || edited.contains(e.key)) continue;
+        if (e.key == 'school_name' && schools.length != 1) continue;
+        if (e.key == 'subject_group' &&
+            valueOf('subject').isNotEmpty &&
+            examSubjectKey(valueOf('subject')) !=
+                examSubjectKey(result['subject'] ?? '')) {
+          continue;
+        }
+        fill(e.key, e.value, school: schools.firstOrNull);
+        automatic.add(e.key);
+      }
+      if (!edited.contains('subject_original') && result['subject'] != null) {
+        fill('subject_original', result['subject']!);
+        automatic.add('subject_original');
+      }
+      suggestGroup();
+      pending = null;
+      confirmed = false;
+    });
+  }
+
+  static const labels = {
+    'grade': '학년',
+    'semester': '학기',
+    'academic_year': '학년도',
+    'exam_type': '시험 유형',
+    'exam_name': '시험명',
+    'curriculum': '교육과정',
+    'execution_year': '시행 연도',
+    'subject_group': '교과군',
+    'subject': '과목',
+  };
+  List<Widget> suggestions() {
+    final chips = <Widget>[];
+    void offer(String k, String v, {School? school, String? caption}) {
+      if (v == valueOf(k) &&
+          (school == null ||
+              school.schoolCode == valueOf('school_code') &&
+                  school.officeCode == valueOf('office_code'))) {
+        return;
+      }
+      chips.add(
+        ActionChip(
+          label: Text(
+            caption ?? '${labels[k]} · ${examTypeNames[v] ?? v}',
+            softWrap: true,
+          ),
+          onPressed: busy
+              ? null
+              : () => setState(() {
+                  change(k);
+                  fill(k, v, school: school);
+                  if (k == 'subject') suggestGroup();
+                }),
+        ),
+      );
+    }
+
+    for (final e in detected.entries) {
+      if (labels.containsKey(e.key)) offer(e.key, e.value);
+    }
+    for (final s in foundSchools) {
+      offer(
+        'school_name',
+        s.name,
+        school: s,
+        caption: '${s.name} · ${s.address}',
+      );
+    }
+    if (profileSchool != null &&
+        detected['school_name'] != null &&
+        !foundSchools.any((s) => s.identity == profileSchool!.identity)) {
+      offer(
+        'school_name',
+        profileSchool!.name,
+        school: profileSchool,
+        caption: '내 학교 · ${profileSchool!.name}',
+      );
+    }
+    if (profileGrade != null &&
+        detected['grade'] != null &&
+        detected['grade'] != '$profileGrade') {
+      offer('grade', '$profileGrade', caption: '내 학년 · $profileGrade학년');
+    }
+    final query = valueOf('subject');
+    if (standard == null && query.isNotEmpty) {
+      for (final r in subjectMatches(
+        query,
+        valueOf('curriculum'),
+        catalogRows,
+        suggest: true,
+      ).take(5)) {
+        offer('subject', r['name'] as String, caption: '과목 · ${r['name']}');
+      }
+    }
+    return [
+      if (reading) ...[
+        const LinearProgressIndicator(),
+        const Text('첫 페이지에서 시험 정보를 읽고 있어요.'),
+      ],
+      if (!reading && files.isNotEmpty)
+        Text(
+          detected.isEmpty ? '빈 항목만 직접 입력해 주세요.' : '인식한 항목을 확인하고 빈칸을 채워 주세요.',
+          style: AppTokens.secondary,
+        ),
+      if (detected['school_name'] != null &&
+          foundSchools.isEmpty &&
+          detected['school_name'] != valueOf('school_name'))
+        Text('시험지의 ${detected['school_name']}을 학교 검색에서 확인해 주세요.'),
+      if (chips.isNotEmpty) ...[
+        const Text('바꿀 항목만 선택하세요.', style: AppTokens.secondary),
+        Wrap(spacing: 6, runSpacing: 4, children: chips),
+      ],
+    ];
   }
 
   String? error;
@@ -674,7 +917,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
   Future<void> pick(String kind, [int? replace]) async {
     setState(() => busy = true);
     try {
-      final added = await _pickFiles(kind);
+      final added = await (widget.pickFiles ?? _pickFiles)(kind);
       if (!mounted || locked) return;
       if (added.isEmpty) return;
       final all = [...files];
@@ -694,8 +937,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
         files
           ..clear()
           ..addAll(all);
-        confirmed = false;
-        pending = null;
+        refreshFirst();
         error = null;
       });
     } catch (e) {
@@ -712,13 +954,36 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
   }
 
   Future<void> save() async {
-    if (!form.currentState!.validate() || !confirmed) return;
+    if (reading || !confirmed || !form.currentState!.validate()) return;
+    if (valueOf('execution_year').isNotEmpty &&
+        !RegExp(r'^20[0-9]{2}$').hasMatch(valueOf('execution_year'))) {
+      setState(() => error = '추가 정보의 시행 연도를 네 자리로 입력해 주세요.');
+      return;
+    }
+    if (grade == null ||
+        semester == null ||
+        type == null ||
+        valueOf('school_code').isEmpty ||
+        valueOf('exam_name').isEmpty ||
+        valueOf('subject').isEmpty ||
+        valueOf('curriculum').isEmpty ||
+        int.tryParse(year.text) == null) {
+      setState(() => error = '학교와 시험 정보의 빈 항목을 확인해 주세요.');
+      return;
+    }
     setState(() => busy = true);
     try {
       pending ??= SchoolExamDraft(
         metadata: {
-          for (final e in fields.entries) e.key: e.value.text.trim(),
+          for (final e in fields.entries)
+            if (e.key != 'subject_original') e.key: e.value.text.trim(),
           if (role == 'missing_page') 'contribution': 'missing_page',
+          'subject_ocr': detected['subject'],
+          'subject_original': valueOf('subject_original').isEmpty
+              ? null
+              : valueOf('subject_original'),
+          'standard_subject_id': standard?['id'],
+          'page_count': files.fold<int>(0, (n, f) => n + f.pageCount),
           'academic_year': int.tryParse(year.text),
           'grade': grade,
           'semester': semester,
@@ -757,6 +1022,11 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           next.value?.userId != widget.repository.owner) {
         setState(() {
           locked = true;
+          detected.clear();
+          foundSchools.clear();
+          profileSchool = null;
+          year.clear();
+          recent.clear();
           files.clear();
           for (final field in fields.values) {
             field.clear();
@@ -775,8 +1045,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           enabled: !busy,
           textInputAction: TextInputAction.next,
           onChanged: (_) {
-            pending = null;
-            if (key == 'curriculum') setState(() {});
+            setState(() => change(key));
           },
           decoration: InputDecoration(labelText: label),
           validator: (v) =>
@@ -784,13 +1053,14 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
         );
     Widget choice<T>(
       String label,
-      T value,
+      T? value,
       Map<T, String> values,
       ValueChanged<T?> change,
     ) => DropdownButtonFormField<T>(
       key: ValueKey('$label-$value'),
       initialValue: value,
       isExpanded: true,
+      validator: (v) => v == null ? '선택해 주세요.' : null,
       decoration: InputDecoration(labelText: label),
       items: [
         for (final e in values.entries)
@@ -808,19 +1078,9 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           children: [
             if (widget.repository.synthetic) _schoolFixture,
             const LabSectionHeader('촬영 · 파일 선택'),
-            choice<String>(
-              '자료 유형',
-              role,
-              const {
-                'question': '문제지',
-                'missing_page': '누락 페이지',
-                'answer': '정답지',
-                'explanation': '해설',
-              },
-              (v) {
-                role = v!;
-                pending = null;
-              },
+            const Text(
+              '시험지의 과목명과 시험 정보를 자동으로 인식해 드려요.',
+              style: AppTokens.secondary,
             ),
             const SizedBox(height: LabSpace.field),
             _SchoolFieldPair(
@@ -844,7 +1104,10 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
             const SizedBox(height: LabSpace.caption),
             const Text('파일당 20MB · 총 40쪽 / 80MB', style: AppTokens.caption),
             const SizedBox(height: LabSpace.gap),
-            if (files.isNotEmpty) const LabSectionHeader('스캔 확인'),
+            if (files.isNotEmpty)
+              LabSectionHeader(
+                '스캔 확인 · 총 ${files.fold<int>(0, (n, f) => n + f.pageCount)}쪽',
+              ),
             for (var i = 0; i < files.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: LabSpace.gap),
@@ -887,7 +1150,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                                 : () => setState(() {
                                     final f = files.removeAt(i);
                                     files.insert(i - 1, f);
-                                    pending = null;
+                                    refreshFirst();
                                   }),
                             icon: const Icon(Icons.arrow_upward),
                           ),
@@ -898,7 +1161,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                                 : () => setState(() {
                                     final f = files.removeAt(i);
                                     files.insert(i + 1, f);
-                                    pending = null;
+                                    refreshFirst();
                                   }),
                             icon: const Icon(Icons.arrow_downward),
                           ),
@@ -908,7 +1171,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                                 ? null
                                 : () => setState(() {
                                     files.removeAt(i);
-                                    pending = null;
+                                    refreshFirst();
                                   }),
                             icon: const Icon(Icons.delete_outline),
                           ),
@@ -920,6 +1183,25 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
               ),
             const SizedBox(height: LabSpace.section),
             const LabSectionHeader('시험 정보'),
+            ...suggestions(),
+            choice<String>(
+              '자료 유형',
+              role,
+              const {
+                'question': '문제지',
+                'missing_page': '누락 페이지',
+                'answer': '정답지',
+                'explanation': '해설',
+              },
+              (v) {
+                setState(() {
+                  role = v!;
+                  change('role');
+                });
+              },
+            ),
+            const SizedBox(height: LabSpace.field),
+
             if (widget.repository.synthetic)
               OutlinedButton(
                 onPressed: busy
@@ -928,7 +1210,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                         fields['school_name']!.text = '합성 검수학교';
                         fields['office_code']!.text = 'SYNTH';
                         fields['school_code']!.text = '001';
-                        pending = null;
+                        change('school_name');
                       }),
                 child: const Text('합성 학교 선택'),
               )
@@ -937,10 +1219,8 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                 enabled: !busy,
                 inlineSearch: true,
                 onChanged: (school) => setState(() {
-                  fields['school_name']!.text = school?.name ?? '';
-                  fields['office_code']!.text = school?.officeCode ?? '';
-                  fields['school_code']!.text = school?.schoolCode ?? '';
-                  pending = null;
+                  change('school_name');
+                  fill('school_name', school?.name ?? '', school: school);
                 }),
               ),
             if (fields['school_name']!.text.isNotEmpty) ...[
@@ -959,13 +1239,19 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                   ...?recent[fields['curriculum']!.text.trim()],
                   ...?recent[''],
                 ]),
-                onSelected: (_) => pending = null,
+                onSelected: (_) => setState(() {
+                  change('subject');
+                  suggestGroup();
+                }),
                 fieldViewBuilder: (_, controller, focus, submit) =>
                     TextFormField(
                       controller: controller,
                       focusNode: focus,
                       enabled: !busy,
-                      onChanged: (_) => pending = null,
+                      onChanged: (_) => setState(() {
+                        change('subject');
+                        suggestGroup();
+                      }),
                       validator: (s) =>
                           s == null || s.trim().isEmpty ? '과목을 입력해 주세요.' : null,
                       decoration: const InputDecoration(
@@ -999,7 +1285,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                 enabled: !busy,
                 keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.next,
-                onChanged: (_) => pending = null,
+                onChanged: (_) => setState(() => change('academic_year')),
                 decoration: const InputDecoration(labelText: '학년도'),
                 validator: (s) =>
                     int.tryParse(s ?? '') == null ? '학년도를 확인해 주세요.' : null,
@@ -1009,7 +1295,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                 grade,
                 const {1: '1학년', 2: '2학년', 3: '3학년'},
                 (v) => setState(() {
-                  editedGrade = true;
+                  change('grade');
                   grade = v!;
                   pending = null;
                 }),
@@ -1022,31 +1308,48 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                 semester,
                 const {1: '1학기', 2: '2학기'},
                 (v) => setState(() {
+                  change('semester');
                   semester = v!;
                   pending = null;
                 }),
               ),
-              choice<String>(
-                '시험 유형',
-                type,
-                const {
-                  'midterm': '중간고사',
-                  'final': '기말고사',
-                  'performance': '수행평가',
-                  'other': '기타',
-                },
-                (v) {
+              choice<String>('시험 유형', type, examTypeNames, (v) {
+                setState(() {
+                  change('exam_type');
                   type = v!;
-                  pending = null;
-                },
-              ),
+                });
+                pending = null;
+              }),
             ),
             const SizedBox(height: LabSpace.field),
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
-              title: const Text('교과서 · 범위 등 추가 정보', style: AppTokens.secondary),
+              subtitle:
+                  [
+                    valueOf('execution_year'),
+                    valueOf('subject_group'),
+                    valueOf('subject_original'),
+                  ].every((s) => s.isEmpty)
+                  ? null
+                  : Text(
+                      [
+                        if (valueOf('execution_year').isNotEmpty)
+                          '시행 ${valueOf('execution_year')}년',
+                        if (valueOf('subject_group').isNotEmpty)
+                          valueOf('subject_group'),
+                        if (valueOf('subject_original').isNotEmpty)
+                          '원본 ${valueOf('subject_original')}',
+                      ].join(' · '),
+                    ),
+              title: const Text(
+                '원본 과목명 · 교과군 · 추가 정보',
+                style: AppTokens.secondary,
+              ),
               children: [
                 for (final entry in {
+                  'subject_original': '시험지에 적힌 과목명',
+                  'subject_group': '교과군',
+                  'execution_year': '시행 연도',
                   'publisher': '출판사',
                   'textbook': '교과서',
                   'scope': '시험 범위',
@@ -1078,7 +1381,9 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               value: confirmed,
-              onChanged: busy ? null : (v) => setState(() => confirmed = v!),
+              onChanged: busy || reading
+                  ? null
+                  : (v) => setState(() => confirmed = v!),
               title: const Text(
                 '시험 정보와 파일 순서를 확인했어요. 공개 전 별도 검수가 필요함을 이해했어요.',
                 style: AppTokens.body,
@@ -1094,7 +1399,9 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
               const SizedBox(height: LabSpace.button),
             ],
             FilledButton(
-              onPressed: busy || !confirmed || files.isEmpty ? null : save,
+              onPressed: busy || reading || !confirmed || files.isEmpty
+                  ? null
+                  : save,
               child: const Text('비공개 업로드'),
             ),
           ],
@@ -1918,13 +2225,15 @@ class _LibraryState extends State<_Library> {
 }
 
 // Local preview only. Keep the unmodified encoded source for private upload.
-Uint8List _previewBytes(Uint8List raw) {
+Uint8List _recognitionBytes(Uint8List raw) => _adjustPage(raw, 2200);
+Uint8List _previewBytes(Uint8List raw) => _adjustPage(raw, 900);
+Uint8List _adjustPage(Uint8List raw, int size) {
   final decoded = img.decodeImage(raw);
   if (decoded == null) throw const FormatException();
   final frame = img.bakeOrientation(decoded);
   final preview = frame.width > frame.height
-      ? img.copyResize(frame, width: 900)
-      : img.copyResize(frame, height: 900);
+      ? img.copyResize(frame, width: size)
+      : img.copyResize(frame, height: size);
   return img.encodeJpg(
     img.adjustColor(preview, contrast: 1.08, brightness: 1.035),
     quality: 92,
@@ -1988,15 +2297,18 @@ Future<List<SchoolExamFile>> _pickFiles(String kind) async {
   return added;
 }
 
-Future<Uint8List> firstPagePreview(SchoolExamFile file) async {
+Future<Uint8List> firstPagePreview(
+  SchoolExamFile file, {
+  int size = 900,
+}) async {
   final doc = await PdfDocument.openData(file.bytes, sourceName: file.hash);
   try {
     final page = doc.pages.first;
     final longest = page.width > page.height ? page.width : page.height;
     if (!longest.isFinite || longest <= 0) throw const FormatException();
     final raster = await page.render(
-      fullWidth: page.width * 900 / longest,
-      fullHeight: page.height * 900 / longest,
+      fullWidth: page.width * size / longest,
+      fullHeight: page.height * size / longest,
     );
     if (raster == null) throw const FormatException();
     ui.Image? image;

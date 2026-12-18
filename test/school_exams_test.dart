@@ -186,6 +186,11 @@ void main() {
       );
       await tester.tap(find.text('시험지 업로드'));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('합성 학교 선택'),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('합성 학교 선택'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
