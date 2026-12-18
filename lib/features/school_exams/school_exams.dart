@@ -216,7 +216,110 @@ abstract class SchoolExamRepository {
   Future<List<SchoolExamFile>> read(SchoolExamRecord record);
 }
 
-class SupabaseSchoolExamRepository extends SchoolExamRepository {
+class SchoolExamVersion {
+  SchoolExamVersion(
+    this.kind,
+    this.bucket,
+    this.path,
+    this.hash,
+    this.pages,
+    this.ordinal,
+  );
+  final String kind, bucket, path, hash;
+  final int pages;
+  final int? ordinal;
+  static const labels = {
+    'scanned': '스캔 보정본',
+    'clean': '자동 정제본',
+    'digital2': '디지털 시험지 · 2단',
+    'digital1': '학습용 시험지 · 1단',
+  };
+  String get label =>
+      labels[kind]! + (ordinal == null ? '' : ' · ${ordinal! + 1}번째 파일');
+  factory SchoolExamVersion.fromMap(Map<String, dynamic> row) {
+    final value = SchoolExamVersion(
+      row['kind'] as String,
+      row['bucket'] as String,
+      row['path'] as String,
+      row['sha256'] as String,
+      row['page_count'] as int,
+      row['ordinal'] as int?,
+    );
+    if (!labels.containsKey(value.kind) ||
+        value.pages < 1 ||
+        value.pages > 40 ||
+        value.bucket !=
+            (value.kind == 'clean'
+                ? 'school-exam-public'
+                : 'school-exam-private') ||
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(value.hash) ||
+        !RegExp(r'^[A-Za-z0-9/_-]+\.pdf$').hasMatch(value.path)) {
+      throw const FormatException('자료 정보를 확인할 수 없어요.');
+    }
+    return value;
+  }
+  Future<SchoolExamFile> verify(Uint8List bytes) async {
+    if (sha256.convert(bytes).toString() != hash) {
+      throw StateError('SOURCE_HASH_MISMATCH');
+    }
+    final file = await SchoolExamFile.inspect(label, bytes);
+    if (!file.isPdf || file.pageCount != pages) {
+      throw StateError('INVALID_MANIFEST');
+    }
+    return file;
+  }
+}
+
+abstract interface class SchoolVersionReader {
+  Future<List<SchoolExamVersion>> versions(SchoolExamRecord record);
+  Future<SchoolExamFile> fetchVersion(
+    SchoolExamRecord record,
+    SchoolExamVersion file,
+  );
+}
+
+class SupabaseSchoolExamRepository extends SchoolExamRepository
+    implements SchoolVersionReader {
+  @override
+  Future<List<SchoolExamVersion>> versions(SchoolExamRecord record) async {
+    if (!record.canWithdraw || record.status == 'withdrawn') return [];
+    checkOwner();
+    final rows = await client.rpc<dynamic>(
+      'school_exam_private_versions',
+      params: {'p_id': record.id},
+    );
+    checkOwner();
+    final result = [
+      for (final row in rows as List)
+        SchoolExamVersion.fromMap(row as Map<String, dynamic>),
+    ];
+    const order = ['digital2', 'digital1', 'scanned', 'clean'];
+    result.sort((a, b) {
+      final cmp = order.indexOf(a.kind).compareTo(order.indexOf(b.kind));
+      return cmp != 0 ? cmp : (a.ordinal ?? 0).compareTo(b.ordinal ?? 0);
+    });
+    return result;
+  }
+
+  @override
+  Future<SchoolExamFile> fetchVersion(
+    SchoolExamRecord record,
+    SchoolExamVersion file,
+  ) async {
+    final fresh = await versions(record);
+    final current = fresh.singleWhere(
+      (v) => v.path == file.path && v.hash == file.hash && v.kind == file.kind,
+    );
+    checkOwner();
+    final bytes = await client.storage
+        .from(current.bucket)
+        .download(current.path);
+    checkOwner();
+    final result = await current.verify(bytes);
+    checkOwner();
+    return result;
+  }
+
   SupabaseSchoolExamRepository(this.client)
     : _owner = client.auth.currentUser?.id;
   final SupabaseClient client;

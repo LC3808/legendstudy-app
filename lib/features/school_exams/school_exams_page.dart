@@ -1585,6 +1585,46 @@ class SchoolExamReadPage extends ConsumerStatefulWidget {
 class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
   late final downloader = widget.downloadService ?? SchoolExamDownloadService();
   bool busy = false, locked = false;
+  late Future<List<SchoolExamVersion>> versions = readVersions();
+  Future<List<SchoolExamVersion>> readVersions() async {
+    final repo = widget.repository;
+    if (repo is SchoolVersionReader && widget.record.canWithdraw) {
+      return (repo as SchoolVersionReader).versions(widget.record);
+    }
+    return [];
+  }
+
+  Future<void> openVersion(
+    SchoolExamVersion version, {
+    bool save = false,
+  }) async {
+    if (busy || !active) return;
+    setState(() => busy = true);
+    try {
+      final file = await (widget.repository as SchoolVersionReader)
+          .fetchVersion(widget.record, version);
+      if (!active) return;
+      if (save) {
+        final status = await downloader.saveFreshPdf(file);
+        if (active) notice(_saveMessage(status));
+      } else {
+        if (!mounted) return;
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SchoolExamFilePreview(
+              file: file,
+              repository: widget.repository,
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (active) notice('자료를 열 수 없어요. 새로고침 후 다시 시도해 주세요.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   bool get active =>
       mounted &&
       !locked &&
@@ -1698,6 +1738,57 @@ class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
             ],
           ),
           const SizedBox(height: LabSpace.section),
+          if (record.canWithdraw &&
+              widget.repository is SchoolVersionReader &&
+              record.status != 'withdrawn') ...[
+            FutureBuilder<List<SchoolExamVersion>>(
+              future: versions,
+              builder: (context, snapshot) {
+                final files = snapshot.data ?? const <SchoolExamVersion>[];
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: Text('내 시험지', style: LabText.card)),
+                        IconButton(
+                          tooltip: '새로고침',
+                          onPressed: busy
+                              ? null
+                              : () => setState(() => versions = readVersions()),
+                          icon: const Icon(Icons.refresh),
+                        ),
+                      ],
+                    ),
+                    if (snapshot.hasError)
+                      const Text('다른 버전을 불러오지 못했어요. 원본은 아래에서 확인하세요.'),
+                    if (files.isNotEmpty)
+                      const Text(
+                        '검토용 자료예요. 수식과 그림은 원본도 함께 확인하세요.',
+                        style: AppTokens.caption,
+                      ),
+                    for (final version in files)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(version.label),
+                        subtitle: Text('${version.pages}쪽 · 미리보기'),
+                        onTap: busy ? null : () => openVersion(version),
+                        trailing: IconButton(
+                          tooltip: '${version.label} 다운로드',
+                          icon: const Icon(Icons.download_outlined),
+                          onPressed: busy
+                              ? null
+                              : () => openVersion(version, save: true),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: LabSpace.gap),
+            Text('원본', style: LabText.card),
+            const SizedBox(height: LabSpace.gap),
+          ],
           if (widget.files.isEmpty)
             const Text(
               '열람할 파일이 없어요. 검수 상태를 확인해 주세요.',
