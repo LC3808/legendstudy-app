@@ -203,3 +203,7 @@ process_scan.py --check에서 현재 로컬 PDF와 Worker 로딩은 PASS. DATABA
 [전 과목](#전-과목-20261218) 기존 school_exam_begin_upload의 metadata 사용. subject_original은 확인·수정 가능한 인쇄 과목명, subject_ocr는 최초 인식 후보, subject는 최종 확인명이다. 원본 파일은 별도 보존한다. standard_subject_id는 교육과정과 이름·표기 변형으로 한 과목만 일치할 때 저장하는 클라이언트 매핑이며 미분류는 null이다. 공식 검증된 분류로 간주하지 않는다. subject_group, curriculum, office_code와 school_code, execution_year와 academic_year, grade, semester, exam_name, exam_type, page_count를 구분한다. 시행 연도와 학년도를 서로 추정하지 않는다.
 
 보존 검토. 등록·정정·철회 시점과 원본 해시, 요청·버전 보존. 기존 이력 덮어쓰기 없음. 동일 회원과 당시 학교 문맥 유지. 학업 성과와 분리된 자료 기여다. 전체 인식 텍스트·학생 식별 행을 새 메타데이터에 저장하지 않는다. 공개 검색에는 기존 허용 필드만 반환한다. OCR은 원본에서 재산출 가능한 후보이며 Registry 중복 판정은 기존 최종 과목명 기준을 유지한다. 신규 테이블·RPC·권한 변경 없음.
+
+## 보정본 보존 20261218
+
+기존 업로드 시각·소유자·학교 식별·원본 해시와 확인 메타데이터를 유지한다. 시험 자료 기여 이력은 성적·진학 기록과 구분한다. remove_ink 옵션은 시험지만 기본 true다. 기존 버전 pages에 보정본 경로와 해시, 쪽별 정제 상태를 담고 개인 수업 자료는 제외한다. 원본은 그대로 두고 검수 전 서비스 작업으로 보정본의 해시를 대조한 뒤 공개 후보를 교체한다. 승인 후 정정은 기존 버전 교체 정책을 따른다. 개인정보·권리 검수와 AI 동의는 각각 별도다. 철회·탈퇴 시 기존 삭제 대기열에 비공개 보정본도 포함한다. 신규 테이블 없음. scan_upgrade.sql은 운영 미적용. 적용 전에는 새 Worker를 운영하지 않는다.
