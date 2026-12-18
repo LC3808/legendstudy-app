@@ -46,6 +46,9 @@
     "perspective and Vision",
     "second request duplicate",
     "B cannot read private object",
+    "rollback scan private",
+    "reject altered scan",
+    "restore scanned copy",
     "scan not yet published",
     "original preserved",
     "changed derivative denied",
@@ -53,6 +56,7 @@
     "one eligible contribution",
     "B finds A",
     "B downloads verified PDF",
+    "cleanup off",
     "일본어Ⅰ private header preserved",
     "일본어Ⅰ searchable",
     "일본어Ⅰ PDF download",
@@ -80,6 +84,7 @@
     "redownload no new job",
     "result access 0",
     "result access 2",
+    "rollback copy queued for erasure",
     "withdraw revokes generated files",
     "no lesson points or registry",
     "private upload cannot publish",
@@ -101,7 +106,7 @@
     "withdraw revokes both jobs",
     "withdrawn unavailable"
   ],
-  "count": 100,
+  "count": 105,
   "status": "PASS",
   "scope": "local PostgreSQL RLS/RPC only; hosted storage/JWT/native picking NOT_TESTED"
 }

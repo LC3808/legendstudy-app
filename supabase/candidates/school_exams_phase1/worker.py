@@ -11,7 +11,7 @@ from scan import scan,vision
 def prepare(conn,storage,upload,ocr=vision):
     """psycopg transaction plus Supabase storage client. Never approve a scan."""
     with conn.transaction(), TemporaryDirectory() as tmp:
-        row=conn.execute("""select u.status,v.version,u.material_role from public.school_exam_uploads u
+        row=conn.execute("""select u.status,v.version,u.material_role,u.metadata->'remove_ink' from public.school_exam_uploads u
             join public.school_exam_versions v on v.upload_id=u.id
             where u.id=%s for update""",(upload,)).fetchone()
         if not row or row[0]!='quarantined':
@@ -26,13 +26,19 @@ def prepare(conn,storage,upload,ocr=vision):
                 src=Path(tmp)/f'{i}.bin'
                 src.write_bytes(storage.from_('school-exam-private').download(key))
                 out=Path(tmp)/str(i)
-                result=scan(src,dict(sha256=digest,size=size,mime=mime,page_count=count),out,ocr)
+                result=scan(src,dict(sha256=digest,size=size,mime=mime,page_count=count),out,ocr,remove_ink=row[2]!='lesson' and row[3] is not False)
                 if row[2]!='lesson':
+                    # Only the service can read these private rollback objects.
+                    backup=f'scanned/{uuid4()}.pdf'
+                    storage.from_('school-exam-private').upload(backup,(out/'scanned.pdf').read_bytes(),
+                        file_options={'content-type':'application/pdf','upsert':'false'})
+                    uploaded.append(('school-exam-private',backup))
+                    result['scanned']['path']=backup
                     target=f'{uuid4()}.pdf'
                     pdf=result['derivative']
                     storage.from_('school-exam-public').upload(target,(out/'clean.pdf').read_bytes(),
                         file_options={'content-type':'application/pdf','upsert':'false'})
-                    uploaded.append(target)
+                    uploaded.append(('school-exam-public',target))
                     conn.execute("""update public.school_exam_assets set validated=true,
                         public_path=%s,public_sha256=%s,public_page_count=%s,public_mime='application/pdf'
                         where id=%s""",(target,pdf['sha256'],pdf['page_count'],asset))
@@ -42,7 +48,7 @@ def prepare(conn,storage,upload,ocr=vision):
             conn.execute("""update public.school_exam_uploads set technical_approved=true,
                 status='review_pending' where id=%s""",(upload,))
         except Exception:
-            if uploaded: storage.from_('school-exam-public').remove(uploaded)
+            for bucket,key in uploaded: storage.from_(bucket).remove([key])
             raise
         return row[1]
 
@@ -169,4 +175,38 @@ def deliver(conn,storage,job,*,permit,audit,transport=None):
             for path in written:
                 conn.execute("""insert into public.school_exam_erasure_jobs(bucket,path)
                     values ('school-exam-results',%s) on conflict do nothing""",(path,))
+        raise
+
+
+def restore_scanned(conn,storage,upload,version):
+    """Replace only an unpublished candidate. Recheck private scans before review."""
+    from hashlib import sha256
+    created=[]
+    try:
+        with conn.transaction():
+            row=conn.execute("""select v.pages from public.school_exam_versions v
+                join public.school_exam_uploads u on u.id=v.upload_id
+                where u.id=%s and v.version=%s and u.status='review_pending'
+                and u.material_role<>'lesson' and not v.privacy_checked for update""",(upload,version)).fetchone()
+            if not row or not row[0]: raise ValueError('NOT_REVIEWABLE')
+            assets=conn.execute('select ordinal,public_path from public.school_exam_assets where upload_id=%s order by ordinal for update',(upload,)).fetchall()
+            if len(assets)!=len(row[0]): raise ValueError('MISSING_SCAN')
+            for (i,old),asset in zip(assets,row[0]):
+                scan=asset['scanned']
+                if i!=asset['ordinal'] or not scan['path'].startswith('scanned/'): raise ValueError('INVALID_SCAN')
+                data=storage.from_('school-exam-private').download(scan['path'])
+                if sha256(data).hexdigest()!=scan['sha256']: raise ValueError('SCAN_CHANGED')
+                target=f'{uuid4()}.pdf'
+                storage.from_('school-exam-public').upload(target,data,file_options={'content-type':'application/pdf','upsert':'false'})
+                created.append(target)
+                conn.execute('update public.school_exam_assets set public_path=%s,public_sha256=%s where upload_id=%s and ordinal=%s',
+                             (target,scan['sha256'],upload,i))
+                conn.execute("insert into public.school_exam_erasure_jobs(bucket,path) values('school-exam-public',%s) on conflict do nothing",(old,))
+                asset['derivative']={**scan,'restored':True}
+                del asset['derivative']['path']
+                for page in asset['pages']:
+                    page.update(hash=page['scan_hash'],cleanup=dict(state='restored',changed=0))
+            conn.execute('update public.school_exam_versions set pages=%s::jsonb where upload_id=%s',(json.dumps(row[0]),upload))
+    except Exception:
+        if created: storage.from_('school-exam-public').remove(created)
         raise

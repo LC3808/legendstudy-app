@@ -17,7 +17,7 @@ def inspect(path):
   from PIL import Image
   with Image.open(p) as image:
    if image.width*image.height>40000000:raise ValueError('PIXEL_LIMIT')
-   mime=Image.MIME[image.format];image.verify()
+   mime='image/jpeg' if image.format=='MPO' and b.startswith(b'\xff\xd8\xff') else Image.MIME[image.format];image.verify()
   pages=1
  else: raise ValueError('UNSUPPORTED_CONTENT')
  return dict(sha256=digest,size=size,mime=mime,page_count=pages,byte_validation='PASS',privacy_review='PENDING',rights_review='PENDING',publication_allowed=False)

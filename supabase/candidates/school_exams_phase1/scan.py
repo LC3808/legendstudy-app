@@ -7,6 +7,7 @@ import numpy as np
 import fitz
 from PIL import Image, ImageOps
 from validate_source import inspect
+from ink import VERSION, clean_page, guard_ocr
 
 
 def correct(src):
@@ -58,20 +59,29 @@ def redact(img,lines):
     return '\n'.join(visible),hidden
 
 
-def scan(path,expected,out,ocr=None):
+def _write_page(doc,img):
+    h,w=img.shape[:2]
+    ok,buf=cv.imencode('.jpg',img,[cv.IMWRITE_JPEG_QUALITY,95])
+    if not ok: raise IOError()
+    p=doc.new_page(width=595,height=842) if w<=h else doc.new_page(width=842,height=595)
+    p.insert_image(p.rect,stream=buf.tobytes(),keep_proportion=True)
+    return sha256(buf).hexdigest()
+
+
+def scan(path,expected,out,ocr=None,*,remove_ink=True):
     meta=inspect(path)
     for k in ('sha256','size','mime','page_count'):
         if expected[k]!=meta[k]: raise ValueError('MANIFEST_MISMATCH')
     out=Path(out)
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
     pages=[]
-    with fitz.open() as pdf:
+    with fitz.open() as pdf, fitz.open() as scanned:
         def append(img,photo):
             if photo: img,warp=correct(img)
             else: warp=False
             h,w=img.shape[:2]
             thumb=out/f'{len(pages)+1}.jpg'
-            scale=min(1,900/max(h,w))
+            scale=min(1,2200/max(h,w))
             if not cv.imwrite(str(thumb),cv.resize(img,None,fx=scale,fy=scale)): raise IOError()
             # A missing OCR engine must not discard a usable scan. This is
             # still a private derivative until explicit human privacy review.
@@ -79,13 +89,28 @@ def scan(path,expected,out,ocr=None):
                 lines=ocr(thumb) if ocr else None
             except (OSError,subprocess.SubprocessError,ValueError,NotImplementedError):
                 lines=None
+            candidate,review=img,dict(state='off',changed=0)
+            if remove_ink:
+                try:
+                    candidate,review=clean_page(img,lines or [])
+                    if review['changed'] and lines:
+                        check=out/'compare.jpg'
+                        if not cv.imwrite(str(check),cv.resize(candidate,None,fx=scale,fy=scale)): raise IOError()
+                        try:
+                            candidate,review=guard_ocr(img,candidate,lines,ocr(check))
+                        finally:
+                            check.unlink(missing_ok=True)
+                except (cv.error,OSError,subprocess.SubprocessError,ValueError,NotImplementedError,TypeError):
+                    candidate,review=img,dict(state='processing-fallback',changed=0)
+            # Same privacy gate for all modes, including fallback and rollback.
             text,hidden=redact(img,lines) if lines else (None,0)
-            if hidden and not cv.imwrite(str(thumb),cv.resize(img,None,fx=scale,fy=scale)): raise IOError()
-            ok,buf=cv.imencode('.jpg',img,[cv.IMWRITE_JPEG_QUALITY,95])
-            if not ok: raise IOError()
-            p=pdf.new_page(width=595,height=842) if w<=h else pdf.new_page(width=842,height=595)
-            p.insert_image(p.rect,stream=buf.tobytes(),keep_proportion=True)
-            pages.append(dict(page=len(pages)+1,warp=warp,masked_lines=hidden,ocr=text,ocr_available=bool(lines),hash=sha256(buf).hexdigest()))
+            if hidden:
+                if candidate is not img: redact(candidate,lines)
+                if not cv.imwrite(str(thumb),cv.resize(img,None,fx=scale,fy=scale)): raise IOError()
+            original_hash=_write_page(scanned,img)
+            cleaned_hash=_write_page(pdf,candidate)
+            pages.append(dict(page=len(pages)+1,warp=warp,masked_lines=hidden,ocr=text,ocr_available=bool(lines),
+                              scan_hash=original_hash,hash=cleaned_hash,cleanup=review))
         if meta['mime']=='application/pdf':
             with fitz.open(path) as src:
                 for p in src:
@@ -95,9 +120,10 @@ def scan(path,expected,out,ocr=None):
         else:
             with Image.open(path) as im:
                 append(cv.cvtColor(np.asarray(ImageOps.exif_transpose(im).convert('RGB')),cv.COLOR_RGB2BGR),True)
+        scanned.save(out/'scanned.pdf',garbage=4,deflate=True)
         pdf.save(out/'clean.pdf',garbage=4,deflate=True)
     clean=inspect(out/'clean.pdf')
-    return dict(source=meta,derivative=clean,pages=pages,processor='scan-v1')
+    return dict(source=meta,scanned=inspect(out/'scanned.pdf'),derivative=clean,pages=pages,processor=VERSION)
 
 
 def vision(path):

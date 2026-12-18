@@ -51,7 +51,7 @@ def journey(root,sql,a,b,check,denied,meta,port):
     sql(a+f"insert into storage.objects(bucket_id,name)values('school-exam-private','{dup['paths'][0]}');")
     denied('second request duplicate',a+f"select school_exam_finish_upload('{duplicate}');")
     check('B cannot read private object',one(b+f"select count(*) from storage.objects where name='{path}'")=='0')
-    from worker import prepare
+    from worker import prepare,restore_scanned
     import psycopg
     class LocalStore:
         def from_(self,bucket):
@@ -65,7 +65,20 @@ def journey(root,sql,a,b,check,denied,meta,port):
             for key in keys: objects.pop(key)
     with psycopg.connect(host='127.0.0.1',port=port,user='postgres',dbname='postgres') as db:
         version=prepare(db,LocalStore(),uid)
+        backup=json.loads(one(f"select pages from school_exam_versions where upload_id='{uid}'"))[0]['scanned']
+        key=backup['path']
+        sql(f"insert into storage.objects(bucket_id,name)values('school-exam-private','{key}');")
+        check('rollback scan private',one(b+f"select count(*) from storage.objects where name='{key}'")=='0')
+        original=objects[key]
+        objects[key]=b'corrupted'
+        try: restore_scanned(db,LocalStore(),uid,version)
+        except ValueError as e: check('reject altered scan',str(e)=='SCAN_CHANGED')
+        else: raise AssertionError('accepted altered scan')
+        objects[key]=original
+        restore_scanned(db,LocalStore(),uid,version)
+        db.commit()
     clean=one(f"select public_path from school_exam_assets where upload_id='{uid}'")
+    check('restore scanned copy',objects[clean]==original and backup['sha256']==sha256(original).hexdigest())
     check('scan not yet published',one(b+"select school_exam_search('{}',false)")=='[]')
     check('original preserved',objects[path]==source.read_bytes() and objects[clean]!=objects[path])
     # Explicit test-only rights and privacy attestation for this authored corpus.
@@ -94,7 +107,7 @@ def journey(root,sql,a,b,check,denied,meta,port):
     for label,query,role in [('일본어Ⅰ','일본어 1','question'),('정보','정보','answer'),
                              ('기술·가정','기술가정','question'),('로봇 설계 실습','로봇설계','question')]:
         rid=str(uuid4())
-        metadata=dict(meta,subject=label,subject_original=label,subject_ocr='기술 가정' if label=='기술·가정' else None,
+        metadata=dict(meta,remove_ink=label!='일본어Ⅰ',subject=label,subject_original=label,subject_ocr='기술 가정' if label=='기술·가정' else None,
                       standard_subject_id=None,subject_group='기술·가정' if label=='기술·가정' else '',execution_year='2026',page_count=1)
         if label=='로봇 설계 실습':
             metadata['contribution']='missing_page'
@@ -105,6 +118,8 @@ def journey(root,sql,a,b,check,denied,meta,port):
         sql(a+f"insert into storage.objects(bucket_id,name)values('school-exam-private','{key}');select school_exam_finish_upload('{rid}');")
         with psycopg.connect(host='127.0.0.1',port=port,user='postgres',dbname='postgres') as db:
             version=prepare(db,LocalStore(),tid,ocr=unavailable)
+            if label=='일본어Ⅰ':
+                check('cleanup off',json.loads(one(f"select pages from school_exam_versions where upload_id='{tid}'"))[0]['pages'][0]['cleanup']['state']=='off')
             clean=one(f"select public_path from school_exam_assets where upload_id='{tid}'")
             sql(f"insert into storage.objects(bucket_id,name)values('school-exam-public','{clean}');update school_exam_uploads set synthetic=true where id='{tid}'")
             publish_reviewed(db,tid,version,[sha256(objects[clean]).hexdigest()],rights=True,privacy=True)
@@ -149,4 +164,5 @@ def journey(root,sql,a,b,check,denied,meta,port):
     for who,count in [(a,'0'),(b,'2')]:
         check('result access '+count,one(who+"select count(*) from storage.objects where bucket_id='school-exam-results'")==count)
     sql(a+f"select school_exam_withdraw('{uid}',1)")
+    check('rollback copy queued for erasure',one(f"select count(*) from school_exam_erasure_jobs where path='{backup['path']}'")=='1')
     check('withdraw revokes generated files',one(b+"select count(*) from storage.objects where bucket_id='school-exam-results'")=='0')
