@@ -73,13 +73,19 @@ def scan(path,expected,out,ocr=None):
             thumb=out/f'{len(pages)+1}.jpg'
             scale=min(1,900/max(h,w))
             if not cv.imwrite(str(thumb),cv.resize(img,None,fx=scale,fy=scale)): raise IOError()
-            text,hidden=redact(img,ocr(thumb)) if ocr else (None,0)
+            # A missing OCR engine must not discard a usable scan. This is
+            # still a private derivative until explicit human privacy review.
+            try:
+                lines=ocr(thumb) if ocr else None
+            except (OSError,subprocess.SubprocessError,ValueError,NotImplementedError):
+                lines=None
+            text,hidden=redact(img,lines) if lines else (None,0)
             if hidden and not cv.imwrite(str(thumb),cv.resize(img,None,fx=scale,fy=scale)): raise IOError()
             ok,buf=cv.imencode('.jpg',img,[cv.IMWRITE_JPEG_QUALITY,95])
             if not ok: raise IOError()
             p=pdf.new_page(width=595,height=842) if w<=h else pdf.new_page(width=842,height=595)
             p.insert_image(p.rect,stream=buf.tobytes(),keep_proportion=True)
-            pages.append(dict(page=len(pages)+1,warp=warp,masked_lines=hidden,ocr=text,hash=sha256(buf).hexdigest()))
+            pages.append(dict(page=len(pages)+1,warp=warp,masked_lines=hidden,ocr=text,ocr_available=bool(lines),hash=sha256(buf).hexdigest()))
         if meta['mime']=='application/pdf':
             with fitz.open(path) as src:
                 for p in src:

@@ -107,13 +107,21 @@ begin
  -- Untrusted client hashes/page count are not technical approval. Trusted byte validator must attest.
  update public.school_exam_uploads set status='quarantined' where id=u.id and status='uploading';
 end $$;
+-- Comparison only. Keep the exact submitted display name on each upload.
+create function public.school_exam_subject_key(label text) returns text
+language sql immutable strict set search_path='' as $$
+ select translate(lower(regexp_replace(normalize(label,NFC),'[[:space:]·ㆍ・]+','','g')),'ⅰⅱⅠⅡ','1212')
+$$;
+revoke all on function public.school_exam_subject_key(text) from public,anon,authenticated;
 create function public.school_exam_search(p_filters jsonb default '{}',p_own boolean default false)returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin
  if p_filters is null or jsonb_typeof(p_filters)<>'object' or exists(select 1 from jsonb_object_keys(p_filters)k where k not in ('office_code','school_code','school_name','academic_year','grade','semester','exam_type','subject')) then raise exception 'INVALID_FILTER';end if;
  if p_own and (auth.uid() is null or not public.account_service_allowed())then raise exception 'AUTH_REQUIRED';end if;
- return(select coalesce(jsonb_agg(x.row),'[]')from(select (select jsonb_object_agg(k,u.metadata->k) from unnest(array['office_code','school_code','school_name','academic_year','grade','semester','exam_type','exam_name','subject','curriculum','exam_date'])k)||jsonb_build_object('id',u.id,'revision',u.revision,'status',u.status,'synthetic',u.synthetic,'material_role',u.material_role,'can_withdraw',p_own,'ai_allowed',coalesce((select v.ai_allowed from public.school_exam_versions v where v.upload_id=u.id),false))row from public.school_exam_uploads u where
+ return(select coalesce(jsonb_agg(x.row),'[]')from(select (select jsonb_object_agg(k,u.metadata->k) from unnest(array['office_code','school_code','school_name','academic_year','grade','semester','exam_type','exam_name','subject','curriculum','exam_date'])k)||jsonb_build_object('id',u.id,'revision',u.revision,'status',u.status,'synthetic',u.synthetic,'material_role',u.material_role,'missing_page',u.material_role='question' and coalesce(u.metadata->>'contribution','')='missing_page','can_withdraw',p_own,'ai_allowed',coalesce((select v.ai_allowed from public.school_exam_versions v where v.upload_id=u.id),false))row from public.school_exam_uploads u where
  (case when p_own then u.owner_id=auth.uid() else u.status='approved' and u.rights_approved and u.technical_approved and exists(select 1 from public.school_exam_assets a where a.upload_id=u.id and a.validated and a.public_path is not null and a.public_sha256 is not null and a.public_mime is not null and a.public_page_count is not null) end)
- and not exists(select 1 from jsonb_each_text(p_filters)f where f.value is not null and f.value<>'' and (case when f.key in ('school_name','subject') then position(lower(f.value) in lower(coalesce(u.metadata->>f.key,'')))=0 else (u.metadata->>f.key)is distinct from f.value end)) order by u.created_at desc,u.id limit 50)x);
+ and not exists(select 1 from jsonb_each_text(p_filters)f where f.value is not null and f.value<>'' and (case when f.key='subject' then
+ position(public.school_exam_subject_key(f.value) in public.school_exam_subject_key(coalesce(u.metadata->>'subject','')))=0
+ when f.key='school_name' then position(lower(f.value) in lower(coalesce(u.metadata->>f.key,'')))=0 else (u.metadata->>f.key)is distinct from f.value end)) order by u.created_at desc,u.id limit 50)x);
 end $$;
 create function public.school_exam_files(p_id uuid)returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare u public.school_exam_uploads; own boolean;
@@ -184,7 +192,8 @@ declare ctx jsonb; reg uuid; digest text;
 begin
  if new.status='quarantined' and old.status='uploading' then
   if new.material_role<>'lesson' then
-  select jsonb_object_agg(k,lower(trim(new.metadata->>k))) into ctx from unnest(array['office_code','school_code','academic_year','grade','semester','exam_type','subject','curriculum'])k;
+  select jsonb_object_agg(k,case when k='subject' then public.school_exam_subject_key(new.metadata->>k)
+   else lower(trim(new.metadata->>k)) end) into ctx from unnest(array['office_code','school_code','academic_year','grade','semester','exam_type','subject','curriculum'])k;
   insert into public.school_exam_registry(context)values(ctx) on conflict do nothing;
   select id into strict reg from public.school_exam_registry where context=ctx;
   end if;
@@ -211,9 +220,12 @@ begin
   select u.metadata->>'subject' into lesson_subject from public.school_exam_uploads u
    where u.id=p_lesson and u.material_role='lesson' and u.owner_id=auth.uid()
    and u.status in ('quarantined','review_pending') for share;
-  if not found or (p_id is not null and lesson_subject<>exam_subject) then raise exception 'UNAVAILABLE';end if;
+  if not found or (p_id is not null and public.school_exam_subject_key(lesson_subject)<>public.school_exam_subject_key(exam_subject)) then raise exception 'UNAVAILABLE';end if;
  end if;
  if anchor_id is null then raise exception 'MISSING_SOURCE';end if;
+ -- Phase 1 gates generation only. Never gate uploads, review, files or rewards.
+ if regexp_replace(coalesce(exam_subject,lesson_subject,''),'[[:space:]]','','g')
+    !~ '^(공통)?(국어|영어|수학)[ⅠⅡ12]?$' then raise exception 'SUBJECT_NOT_ENABLED';end if;
  opts=jsonb_build_object('mode',case when p_id is null then 'lesson' when p_lesson is null then 'exam' else 'combined' end,'lesson',p_lesson,'count',p_count,'level',p_level,'scope',coalesce(nullif(trim(p_scope),''),'전체'));
  insert into public.school_exam_jobs(student,upload_id,lesson_id,options) values(auth.uid(),anchor_id,p_lesson,opts)
  on conflict(student,upload_id,options) do nothing;

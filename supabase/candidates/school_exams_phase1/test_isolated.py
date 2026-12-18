@@ -20,7 +20,14 @@ create table storage.objects(id uuid primary key default gen_random_uuid(),bucke
 grant usage on schema auth,storage to anon,authenticated;grant select,insert on storage.objects to anon,authenticated;
 insert into auth.users values('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002');''')
   from member_release import build as member_sql
-  sql("begin;"+member_sql()+"""
+  from subject_upgrade import build as subject_sql
+  sql("begin;"+member_sql()+"drop function public.school_exam_subject_key(text);"+subject_sql()+"""
+select public.school_exam_subject_key('일본어Ⅰ');
+do $$ begin
+ if public.school_exam_subject_key('기술·가정')<>public.school_exam_subject_key('기술 가정')
+ or public.school_exam_subject_key('일본어Ⅰ')<>'일본어1'
+ or has_function_privilege('authenticated','public.school_exam_subject_key(text)','execute') then raise exception 'SUBJECT_RULE';end if;
+end $$;
 set local role authenticated;
 set local request.uid='00000000-0000-0000-0000-000000000001';
 select school_exam_search();

@@ -67,7 +67,7 @@ def prepare_generation(conn,job):
                 for share""",(upload,student)).fetchone()
             if not row: raise ValueError('SOURCE_NOT_READY')
             meta,assets,version,analysis=row
-            name=meta['subject'].replace(' ','')
+            name=''.join(meta['subject'].split())
             subject=next((code for code in ('korean','english','math')
                          if re.fullmatch(r'(공통)?'+SUBJECTS[code]+r'[ⅠⅡ12]?',name)),None)
             if subject is None: raise ValueError('SUBJECT_NOT_ENABLED')

@@ -37,7 +37,7 @@ def journey(root,sql,a,b,check,denied,meta,port):
     check('perspective and Vision',photographed['pages'][0]['warp'] and 'APP94' in photographed['pages'][0]['ocr'])
     actual=inspect(source)
     files=[dict(hash=actual['sha256'],size=actual['size'],page_count=1,mime='application/pdf',ordinal=0)]
-    metadata=dict(meta,subject='종합',exam_name='APP94 QA')
+    metadata=dict(meta,subject='수학',exam_name='APP94 QA')
     def begin(request):
         return json.loads(one(a+f"select school_exam_begin_upload('{request}',{quote(metadata)},'question',{quote(files)});"))
     rid='30000000-0000-0000-0000-000000000001'
@@ -81,12 +81,50 @@ def journey(root,sql,a,b,check,denied,meta,port):
         publish_reviewed(db,uid,version,[sha256(objects[clean]).hexdigest()],rights=True,privacy=True,allow_ai=True)
     check('synthetic test reward only',one(f"select reward from school_exam_versions where upload_id='{uid}'")=='test')
     check('one eligible contribution',one(f"select count(*) from school_exam_contribution_events where upload_id='{uid}' and event_type='eligible_question'")=='1')
-    rows=json.loads(one(b+"select school_exam_search('{\"subject\":\"종합\"}',false)"))
+    rows=json.loads(one(b+"select school_exam_search('{\"subject\":\"수학\"}',false)"))
     check('B finds A',rows[0]['id']==uid)
     f=json.loads(one(b+f"select school_exam_files('{uid}')"))[0]
     check('B downloads verified PDF',one(b+f"select count(*) from storage.objects where name='{clean}'")=='1' and sha256(objects[f['path']]).hexdigest()==f['sha256'])
     request=b+f"select school_exam_request('{uid}',10,'standard','')"
     job=one(request)
+    # Same registration and approval path without OCR or generation rights.
+    from uuid import uuid4
+    def unavailable(_):
+        raise NotImplementedError('OCR unsupported')
+    for label,query,role in [('일본어Ⅰ','일본어 1','question'),('정보','정보','answer'),
+                             ('기술·가정','기술가정','question'),('로봇 설계 실습','로봇설계','question')]:
+        rid=str(uuid4())
+        metadata=dict(meta,subject=label)
+        if label=='로봇 설계 실습':
+            metadata['contribution']='missing_page'
+        item=json.loads(one(a+f"select school_exam_begin_upload('{rid}',{quote(metadata)},'{role}',{quote(files)})"))
+        key=item['paths'][0]
+        objects[key]=source.read_bytes()
+        tid=item['id']
+        sql(a+f"insert into storage.objects(bucket_id,name)values('school-exam-private','{key}');select school_exam_finish_upload('{rid}');")
+        with psycopg.connect(host='127.0.0.1',port=port,user='postgres',dbname='postgres') as db:
+            version=prepare(db,LocalStore(),tid,ocr=unavailable)
+            clean=one(f"select public_path from school_exam_assets where upload_id='{tid}'")
+            sql(f"insert into storage.objects(bucket_id,name)values('school-exam-public','{clean}');update school_exam_uploads set synthetic=true where id='{tid}'")
+            publish_reviewed(db,tid,version,[sha256(objects[clean]).hexdigest()],rights=True,privacy=True)
+        result=json.loads(one(b+f"select school_exam_search({quote(dict(subject=query))},false)"))
+        check(label+' searchable',len(result)==1 and result[0]['id']==tid and not result[0]['ai_allowed'])
+        if label=='로봇 설계 실습':
+            check('missing page retained on question contribution',result[0]['missing_page'] is True)
+        file=json.loads(one(b+f"select school_exam_files('{tid}')"))[0]
+        check(label+' PDF download',one(b+f"select count(*) from storage.objects where name='{clean}'")=='1'
+              and objects[key]==source.read_bytes() and objects[file['path']].startswith(b'%PDF')
+              and sha256(objects[file['path']]).hexdigest()==file['sha256'])
+        check(label+' eligible once',one(f"select count(*) from school_exam_contribution_events where upload_id='{tid}' and event_type='eligible_{role}'")=='1')
+        if role=='question':
+            sql(f"update school_exam_versions set ai_allowed=true where upload_id='{tid}'")
+            denied(label+' no generation even with rights',b+f"select school_exam_request('{tid}',10,'standard','')")
+        if label=='기술·가정':
+            metadata=dict(meta,subject='기술 가정')
+            retry=str(uuid4())
+            alt=begin(retry)
+            sql(a+f"insert into storage.objects(bucket_id,name)values('school-exam-private','{alt['paths'][0]}');")
+            denied('alternate spelling duplicate',a+f"select school_exam_finish_upload('{retry}')")
     # Only a known source digest can resolve the synthetic reference texts.
     known={actual['sha256']:sources}
     digest=one(f"select source_sha256 from school_exam_assets where upload_id='{uid}'")
