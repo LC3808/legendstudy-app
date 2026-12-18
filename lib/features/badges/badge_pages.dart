@@ -555,40 +555,29 @@ class HomeBadgeSummary extends ConsumerWidget {
           a.awardedAt ?? DateTime(1970),
         ),
       );
-    final next =
-        feed.eligible
-            .where((b) => !b.earned && !b.revoked && b.progress != null)
-            .toList()
-          ..sort((a, b) => (b.progress ?? 0).compareTo(a.progress ?? 0));
-    if (earned.isEmpty && next.isEmpty) return const SizedBox.shrink();
-    final badge = earned.isNotEmpty ? earned.first : next.first;
-    return Column(
-      children: [
-        const SizedBox(height: 4),
-        Row(
+    if (earned.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, box) {
+        const size = 24.0;
+        const gap = 4.0;
+        final count = box.maxWidth.isFinite
+            ? ((box.maxWidth - 4) / (size + gap)).floor().clamp(0, 3)
+            : 3;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            BadgeView(
-              badge: badge.definition,
-              state: badgeVisualState(badge),
-              progress: badge.progress ?? 0,
-              size: 40,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                earned.isNotEmpty
-                    ? badge.definition.name
-                    : '다음 목표 · ${badge.definition.name}',
-                style: AppTokens.secondary,
+            for (final badge in earned.take(count))
+              Padding(
+                padding: EdgeInsets.only(left: badge == earned.first ? 8 : gap),
+                child: BadgeView(
+                  badge: badge.definition,
+                  state: badgeVisualState(badge),
+                  size: size,
+                ),
               ),
-            ),
-            TextButton(
-              onPressed: () => context.push('/badges'),
-              child: const Text('배지 보기'),
-            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }

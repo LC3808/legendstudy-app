@@ -142,7 +142,7 @@ void main() {
         // Actual dashboard extent; long meal data and accessibility text may scroll.
         // ignore: avoid_print
         print(
-          'Home $state ${scale}x study bottom: ${tester.getBottomLeft(find.text("오늘 공부 기록이 아직 없어요.")).dy}',
+          'Home $state ${scale}x study bottom: ${tester.getBottomLeft(find.text("오늘 공부")).dy}',
         );
         await tester.ensureVisible(find.widgetWithText(TextButton, '일정 추가'));
         await tester.tap(find.widgetWithText(TextButton, '일정 추가'));

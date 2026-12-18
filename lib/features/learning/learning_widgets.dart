@@ -26,6 +26,35 @@ class LearningError extends StatelessWidget {
   );
 }
 
+class HomeStudyMetric extends StatelessWidget {
+  const HomeStudyMetric({required this.label, required this.value, super.key});
+  final String label;
+  final Widget value;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(label, style: AppTokens.secondary),
+      ),
+      const SizedBox(height: 4),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: DefaultTextStyle.merge(
+          style: AppTokens.hero.copyWith(
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+            color: AppTokens.primary,
+          ),
+          child: value,
+        ),
+      ),
+    ],
+  );
+}
+
 class ConfirmedStudySummary extends ConsumerWidget {
   const ConfirmedStudySummary({this.home = false, super.key});
   final bool home;
@@ -72,9 +101,9 @@ class ConfirmedStudySummary extends ConsumerWidget {
       },
     );
     if (home) {
-      return const Padding(
-        padding: EdgeInsets.only(top: 8),
-        child: StudyPercentileCard(home: true),
+      return const HomeStudyMetric(
+        label: '개인 공부 순위',
+        value: StudyPercentileValue(period: 'all', style: null),
       );
     }
     return LearningCard(
