@@ -2,7 +2,7 @@
 
 APP93 [수능 LAB 직접 입력·통합 성적 기록·내신 연동·검증](suneung-lab-manual-score-input-ui-2026-12-16.md)
 
-공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 [APP93 양 OS](app-release-89-preparation-20261125.md#app93-출시-확인-20261218). [6개년 채점](task03-result-ux-20261111.md#6개년-20261218) · [Student 360 및 CSV](admin-data-task11.md#학습성적-20261218) · [홀수형 정책](decisions.md#수능-시험지-20261218). APP94 내신 시험지·AI 보류. 과거 문서는 당시 이력입니다.
+공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 [APP93 양 OS](app-release-89-preparation-20261125.md#app93-출시-확인-20261218). [6개년 채점·등급 보완](task03-result-ux-20261111.md#6개년-20261218) · [데이터별 조회·CSV](admin-data-task11.md#데이터별-조회-20261218) · [교차 분석](admin-integrated-analytics-task10.md#집단-분석-20261218) · [자체 자료 우선](decisions.md#등급컷-조사-20261218) · [홀수형 정책](decisions.md#수능-시험지-20261218). APP94 내신 시험지·AI 보류. 과거 문서는 당시 이력입니다.
 
 This directory is the canonical long-term development knowledge base for LegendStudy.
 

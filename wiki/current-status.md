@@ -8,7 +8,7 @@
 
 APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
 
-12/18 PARTIAL [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 1913조합 채점·1870등급. [Student 360](admin-data-task11.md#학습성적-20261218) DB·WEB 배포. 잔여 등급43·관리자 로그인 CSV·앱 양형 UI 배포.
+12/18 PARTIAL [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 1913조합 채점·1873등급. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. 등급40 APPROVAL_PENDING.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
@@ -22,7 +22,7 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md): 45시험932조합·등급914/E18 보존. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): 30명82개/기간48보존. [22:48 활성화](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화):H·2분cron·G알림ON,24h720회성공·신규0·지급E2E미검증. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신11/ACK11/pending0;15분/1h/24h PASS·23514/ACK실패0. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 당시 앱배포/Store제출0(현재APP91출시는아래확인). [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA/정식서명BUILT·시각승인PASS·업데이트잔여·Claude2종료. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
+**PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md): 90시험1913조합. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): 30명82개/기간48보존. [22:48 활성화](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화):H·2분cron·G알림ON,24h720회성공·신규0·지급E2E미검증. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신11/ACK11/pending0;15분/1h/24h PASS·23514/ACK실패0. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 당시 앱배포/Store제출0(현재APP91출시는아래확인). [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA/정식서명BUILT·시각승인PASS·업데이트잔여·Claude2종료. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
 
 ## 2026-12-02 학생 활성화 제품 검수
 
@@ -38,11 +38,11 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 ## APP 실제 출시와 다음 후보
 
-[APP93 1.0.11(93)](app-release-89-preparation-20261125.md#app93-2026-12-16) Android/iOS RELEASED (12/18 Owner 확인). 양형 입력 d0e7cc64 TESTED·미빌드.
+[APP93 1.0.11(93)](app-release-89-preparation-20261125.md#app93-2026-12-16) Android/iOS RELEASED (12/18 Owner 확인). APP94 양형 입력 5103cf83 TESTED·미빌드.
 
 ## 운영 상태와 DB
 
-- WEB 049e228 Pages dd33f99b 배포. [무료 정책](signup-credit-policy-two-20261125.md).
+- WEB 7a611ea Pages 1f0386bd 배포. [무료 정책](signup-credit-policy-two-20261125.md).
 - Essay Worker: `29f4f6cc-433f-4e8e-8da4-9ca5710f2e71`,11/22 배포·11/25 확인. 관리자 복구/정확 인용 보정 운영, 부분 재생성·신규 상한은 비활성. [런타임](admin-recovery-runtime-fix-20261122.md).
 - DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은12/7 APPLIED. WEB2 일치확인. 모든 migration이 적용됐다는 뜻은 아니다.
 - 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
@@ -54,7 +54,7 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 1. q1 요청03629605…는 reserved,완료1/2. 복구 연결 수정과 실제 완료는 다르다. Owner 승인 후 직전 잠금·완료문항 해시·이용권0 재확인→기존 복구1회. 이번 실행 없음.
 2. **Registry 장애 복구 DONE(Owner 확인)**. 후속: 영향 로그 분석·자격증명 만료 감시/자동 갱신 검토. 운영 적용은 별도 승인.
 3. APP91출시DONE. 별도운영: 배포후외부E2E·실사용·업데이트검증. 기존미검증QA·삭제전로컬복원한계는PASS로바꾸지않는다.
-4. [무료2 CLOSED](signup-credit-policy-two-20261125.md): SQL재실행·반복조사 금지, 표시 실기기QA만 이관. 배지확정/지급/활성화·삭제ACK전환 완료. 남은 관측·E18·실기기QA는 구분.
+4. [무료2 CLOSED](signup-credit-policy-two-20261125.md): SQL재실행·반복조사 금지, 표시 실기기QA만 이관. 배지확정/지급/활성화·삭제ACK전환 완료. 남은 관측·실기기QA는 구분.
 5. [품질V1](quality-console-v1-20261125.md) PARTIAL:70요청118문항 대조,내용20요청38문항 검토. Q15 개별 저장·Owner 집계·나머지 내용/Claude 검토 미완료. 새 DB는 exact SQL 준비 후 별도 승인.
 6. 아주·인하 자료의 부족 범위와 [통합 후속](integrated-followup-20261125.md) QA. 배지·OCR·수리 확장·Evidence ID는 구현/설계/활성화를 각각 구분한다.
 
@@ -85,18 +85,18 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
   "wiki_branch": "main",
   "last_verified": "2026-12-18",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"d0e7cc64eea580c83b9c407f5b3bbfd056e57ca9","branch":"codex/six-year-csat-20261218","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","state":"TESTED","release_state":"UNRELEASED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
+  "candidate": {"source":"5103cf83bb514056a202f08c48139d452c1b4657","branch":"codex/app94-school-exams-20261216","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","state":"TESTED","release_state":"UNRELEASED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
   "unreleased": ["수능 양형 선택 UI 미빌드","시험지·AI·프리미엄 HOLD"],
-  "web": {"source":"049e228d03c4c4a6de30761e34ea0312f9d38cc3","deployment":"dd33f99b-6f5a-4de8-82b8-08db33594253","state":"DEPLOYED","evidence":"admin-data-task11.md"},
+  "web": {"source":"7a611eae2134eb508a784021f0ecbe46a672cbba","deployment":"1f0386bd-79b2-4399-a15d-6e74cc6bb35a","state":"DEPLOYED","evidence":"admin-data-task11.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
   "development": {"app":"codex/app94-school-exams-20261216","backend":"codex/app94-exam-backend","web":"codex/app94-exams-web"},
-  "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계·E18 별도 보완"],
+  "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계"],
   "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["등급43 근거·CSV 로그인·양형UI 통합","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
+  "next": ["등급40 운영 승인·APP94 기기 QA","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
   "release_record_scope": "APP88 historical source baseline for existing checker; latest public release is current_store_release",
   "current_store_release": {"version":"1.0.11","build":93,"source":"74326bb05827236dccef02a7870cc5c83e068608","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-18","date_basis":"Owner confirmed both releases on Dec 18, exact store dates unknown","evidence":"app-release-89-preparation-20261125.md"}
 }
