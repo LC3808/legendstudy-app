@@ -94,7 +94,8 @@ def journey(root,sql,a,b,check,denied,meta,port):
     for label,query,role in [('일본어Ⅰ','일본어 1','question'),('정보','정보','answer'),
                              ('기술·가정','기술가정','question'),('로봇 설계 실습','로봇설계','question')]:
         rid=str(uuid4())
-        metadata=dict(meta,subject=label)
+        metadata=dict(meta,subject=label,subject_original=label,subject_ocr='기술 가정' if label=='기술·가정' else None,
+                      standard_subject_id=None,subject_group='기술·가정' if label=='기술·가정' else '',execution_year='2026',page_count=1)
         if label=='로봇 설계 실습':
             metadata['contribution']='missing_page'
         item=json.loads(one(a+f"select school_exam_begin_upload('{rid}',{quote(metadata)},'{role}',{quote(files)})"))
@@ -108,6 +109,9 @@ def journey(root,sql,a,b,check,denied,meta,port):
             sql(f"insert into storage.objects(bucket_id,name)values('school-exam-public','{clean}');update school_exam_uploads set synthetic=true where id='{tid}'")
             publish_reviewed(db,tid,version,[sha256(objects[clean]).hexdigest()],rights=True,privacy=True)
         result=json.loads(one(b+f"select school_exam_search({quote(dict(subject=query))},false)"))
+        captured=json.loads(one(f"select metadata from school_exam_uploads where id='{tid}'"))
+        check(label+' private header preserved',captured==metadata and
+              not {'subject_original','subject_ocr','standard_subject_id'}.intersection(result[0]))
         check(label+' searchable',len(result)==1 and result[0]['id']==tid and not result[0]['ai_allowed'])
         if label=='로봇 설계 실습':
             check('missing page retained on question contribution',result[0]['missing_page'] is True)
