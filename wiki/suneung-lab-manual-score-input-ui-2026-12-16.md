@@ -51,3 +51,7 @@ APP92 3a37851b 이후 시험명 2c2b1d28, 공부 순위 937c7a8d, D-Day 887285f9
 ## APP93 정식 빌드
 
 이전 검수 이후 [내신 운영 연결](internal-lab-phase0-20261212.md#app93-2026-12-16)과 [서명 빌드](app-release-89-preparation-20261125.md#app93-2026-12-16)를 완료했다. 수능 LAB 분석·대학 조회는 준비 중이다.
+
+## 수능 양형 20261218
+
+[APP93 기반 후보 d0e7cc64](https://github.com/LC3808/legendstudy-app/commit/d0e7cc64eea580c83b9c407f5b3bbfd056e57ca9) IMPLEMENTED·TESTED(Flutter 21건 및 analyze, 격리 PostgreSQL), 양 OS 미빌드·미배포. csat_forms.sql 운영 적용, 동일 선택 홀수/공통 키로 참조하고 실제 입력 형식 보존. 원복은 rollback_csat_forms.sql. APP93에서 [6개년 신규 시험](task03-result-ux-20261111.md#6개년-20261218)은 서버로 제공되지만 직접 입력의 홀수 우선 중복 제거와 자동채점 기존 짝수형 노출을 바꾸려면 후보 통합·빌드·출시 필요.
