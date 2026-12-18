@@ -10,6 +10,8 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 
+[급식 자랑 작성 수정](roadmap-monetization-and-in-app-learning.md#급식-사진과-키보드-20261218) 14f9eeb2 TESTED · 실기기 및 배포 대기.
+
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
 [급식](app-release-89-preparation-20261125.md#app92-급식-최종-20261215) ON, 알림 OFF.

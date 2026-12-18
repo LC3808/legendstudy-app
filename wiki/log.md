@@ -1,3 +1,7 @@
+## 2026-12-18 급식 자랑 PARTIAL
+
+[급식 자랑 작성 수정](roadmap-monetization-and-in-app-learning.md#급식-사진과-키보드-20261218) 14f9eeb2. 큰 PNG 자동 축소, 글상자 아래 게시, 키보드 닫기. Flutter 20 PASS.
+
 ## 2026-12-18 내신 LAB 콘텐츠 확보 설계 DONE
 
 [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218)와 공통 Registry 기여 귀속·보상·확보 지표를 연결했다. 기관 기능과 지급은 HOLD. APP94 실물 정제 PARTIAL 유지.
