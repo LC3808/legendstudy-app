@@ -1,3 +1,7 @@
+## 2026-12-18 APP94 실물 분할·재조판 PARTIAL
+
+[정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 실물 8쪽과 23문항 검수 전사 재사용. 인쇄선 손실과 수식 오독 확인. 외부 API 0회, 운영 변경 없음.
+
 ## 2026-12-18 급식 자랑 PARTIAL
 
 [급식 자랑 작성 수정](roadmap-monetization-and-in-app-learning.md#급식-사진과-키보드-20261218) 14f9eeb2. 큰 PNG 자동 축소, 글상자 아래 게시, 키보드 닫기. Flutter 20 PASS.

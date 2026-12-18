@@ -4,7 +4,7 @@
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
-**내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [제2판 검증](internal-lab-phase0-20261212.md#실물-정제-제2판-20261218). 기존 DB 적용·증분 배포 대기. 메뉴·유료 AI OFF.
+**내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 기존 DB 적용·증분 배포 대기. 메뉴·유료 AI OFF.
 
 APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
 
