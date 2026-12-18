@@ -1,3 +1,7 @@
+## 2026-12-18 1.0.12(94) PARTIAL
+
+[급식·수능·홈 cb0d9adb 양 OS 서명 빌드](app-release-89-preparation-20261125.md#1012-94-20261218). Analyze·Flutter·격리 SQL·서명·체크섬 PASS. 내신 개발 브랜치 홈 7a914cb9 반영. 실기기·비공개 번호 확인 대기, Owner 미제출.
+
 ## 2026-12-18 APP94 문항 판독 PARTIAL
 
 [실물 AI 판독 v3](internal-lab-phase0-20261212.md#실물-ai-판독-v3-20261218). 앱 c68c86a4, Worker 781b7b0d. 비공개 1회 한정. 재판독 후 23문항 텍스트 일치, 그래프 잔획과 무인 운영 보류.

@@ -59,3 +59,8 @@ APP92 3a37851b 이후 시험명 2c2b1d28, 공부 순위 937c7a8d, D-Day 887285f9
 ## APP94 통합 20261218
 
 codex/app94-school-exams-20261216 81d785e0 위에 d0e7cc64를 81b25370으로 통합. [5103cf83](https://github.com/LC3808/legendstudy-app/commit/5103cf83bb514056a202f08c48139d452c1b4657)에서 비동기 미리보기 중 무한 대기를 피하도록 테스트 대기만 수정. [수능 정책](decisions.md#수능-시험지-20261218) 자동 홀수형, 직접 양형. app93_manual_score, task03_mixed_scoring, school_exams, school_exams_delivery 38 PASS. IMPLEMENTED·TESTED. 양 OS 미빌드·UNRELEASED. APP93 출시 유지.
+
+
+## 1.0.12 후보 20261218
+
+자동채점 홀수형과 직접 입력 양형 변경을 afa718c4로 통합했다. 실제 저장한 형식과 등급 우선순위를 유지한다. [검증 범위](app-release-89-preparation-20261125.md#1012-94-20261218).

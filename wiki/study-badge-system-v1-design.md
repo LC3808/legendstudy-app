@@ -624,3 +624,8 @@ Owner가 최신 UI 검수 기간의 OFF 유지 지시를 해제하고 H 실행�
 현재30명82개·기간48보존, jobs complete32/attempt0/last_errorNULL, 대기·실패·중복·미전달·소진0. 활성화부터현재신규award/period/celebration/전달0. reviewACKNULL 유지. 현재H/G조회/G알림ON·단일cron3/2분, DB Lock대기0/active1(관측쿼리포함). 현시점queue0을과거모든순간queue0으로확대하지않는다. 고정창Supabase edge19286건/function_edge4746건·HTTP5xx0. 별도Cloudflare Worker CPU/메모리·장기/고부하검증은 NOT_TESTED.
 
 **24시간 cron/실행오류·기록보존 관측PASS**,실제조건충족지급E2E는미검증. 중대한중단조건미발견으로운영ON유지,추가운영쓰기0. 기존15분/1h/삭제ACK24h결과보존. 24h1회예약808b9e92-d6e9-43f1-8ef9-a978402d5d4d는완료후삭제하며자동재예약하지않는다. 제품/빌드/배포/Store변경0.
+
+
+## 1.0.12 후보 20261218
+
+홈 인사 바로 뒤에 획득한 배지를 awarded_at 내림차순으로 최대 3개 표시한다. 크기 24dp, 간격 4dp. 공간이 부족하면 개수를 줄인다. 전체 조회는 기존 상단 아이콘을 사용한다. 지급·달성 기록은 변경하지 않는다. [검증 범위](app-release-89-preparation-20261125.md#1012-94-20261218).

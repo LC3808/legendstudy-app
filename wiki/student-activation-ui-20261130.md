@@ -1068,3 +1068,8 @@ Flutter `drive --profile`의 기본 종료 정리가 앱을 uninstall하는 동�
 Android Galaxy S8 실제 Profile·합성24개 모두 획득 상태 스크롤: 최초 tube raster 평균43.916ms → bitmap11.925ms, p90 17.284ms. 최신 동일 실행의 vivid는 평균17.457ms/p90 34.728ms. tube missed budget71/431으로 0-jank PASS는 아니다. 실제 GPU 전력/장시간 열부하 미측정. iPhone 12 Pro Max 캐시 전 tube198.839ms로 성능 결함 확인 후 최신 bitmap **평균1.492ms/p90 1.712ms/최악5.11ms, missed0/458**. 동일 실행 vivid 평균24.934ms/p90 28.563ms. Profile 스크롤·상세·합성축하ACK·MY밝은복귀 통과. `--keep-app-running` 종료로 앱 유지 확인. [수치 근거](student-activation-ui-20261130/final-neon-20261208/device-performance.json). 실제 운영 계정/ACK 데이터는 사용하지 않았다.
 
 실제 기기 합성 화면: [iOS 컬렉션](student-activation-ui-20261130/final-neon-20261208/ios-collection.png) · [iOS 상세](student-activation-ui-20261130/final-neon-20261208/ios-detail.png) · [iOS MY 복귀](student-activation-ui-20261130/final-neon-20261208/ios-my-light-restored.png) · [Android 컬렉션](student-activation-ui-20261130/final-neon-20261208/android-collection.png) · [Android 상세](student-activation-ui-20261130/final-neon-20261208/android-detail.png) · [Android MY 복귀](student-activation-ui-20261130/final-neon-20261208/android-my-light-restored.png). 테스트 harness SafeArea는 밝은 바깥 여백이며 실제 독립 배지 페이지의 차콜 화면과 구분한다.
+
+
+## 1.0.12 후보 20261218
+
+공부 카드에 오늘 공부와 전체 기간 상위 비율을 같은 크기로 표시한다. 기록이 없는 날만 0분을 표시하며 실패·로딩은 기존 안내를 유지한다. 배지는 인사 옆으로 옮겼다. [검증 범위](app-release-89-preparation-20261125.md#1012-94-20261218).

@@ -1,6 +1,6 @@
 # APP 1.0.7+89 출시 준비 — 2026-11-25
 
-**최신: [APP91 1.0.9(91) 양OS RELEASED — 2026-12-12 Owner 확인](#2026-12-12-app91-정식-출시-완료). 배포 후 검증은 별도 운영 PARTIAL.** 아래 APP89/90/91 후보 문단은 해당 시점의 이력이다.
+**현재 공개 1.0.11(93) 양 OS RELEASED · [1.0.12(94) 후보](#1012-94-20261218)**. 이전 후보의 상태는 각 검증일 기준이다.
 
 **2026-11-25 당시 PARTIAL / 스토어 제출 전 QA 필요.** 양 스토어 최신1.0.6+88을 실제 콘솔에서 확인,89미등록. 기준08345b69의 PDF수정·기존출시기능을 보존했다. main을강제reset하거나운영DB를변경하지않았다.
 
@@ -612,3 +612,21 @@ APP93 제품 `74326bb05827236dccef02a7870cc5c83e068608` (codex/app93-lab-integra
 ## APP93 출시 확인 20261218
 
 Android와 iOS 모두 1.0.11(93) RELEASED. Owner가 2026-12-18 지시서에서 양대 스토어 정식 배포 완료를 확인했다. 출시일은 이날까지로 확인되며 정확한 플랫폼별 최초 공개 시각은 미확인. 최종 확인 12/18. 앞 절의 IMPLEMENTED·TESTED·BUILT 소스 74326bb05827236dccef02a7870cc5c83e068608, 내신·수능 LAB 직접 입력과 통합 기록, 순위·달력·시험명 개선. UPLOADED·SUBMITTED·APPROVED는 출시 확인에 포함되며 별도 콘솔 영수증 미열람. 이후 [양형 선택 후보](suneung-lab-manual-score-input-ui-2026-12-16.md)는 미출시.
+
+## 1.0.12 (94) 20261218
+
+2026-12-18 PARTIAL. 공개 1.0.11(93) 74326bb0 기반 [제품 cb0d9adb](https://github.com/LC3808/legendstudy-app/commit/cb0d9adbc7ae82df39c1b3cfef96ef78011abe1d) · codex/release-1.0.12. main에는 Wiki만 반영.
+
+- [급식](roadmap-monetization-and-in-app-learning.md#급식-사진과-키보드-20261218) 14f9eeb2 → e29c59a0. 촬영·앨범 변환 후 5 MiB 이하로 비율 유지 축소. 완료·외부 탭·스크롤로 키보드 닫기, 글 바로 아래 게시. 기존 즉시 게시·신고 정책 유지.
+- [수능](suneung-lab-manual-score-input-ui-2026-12-16.md) d0e7cc64 → afa718c4. 자동채점 홀수형, 직접 입력 양형. 운영 [6개년](task03-result-ux-20261111.md#6개년-20261218) 90회 채점·등급 각 1913/1913 및 기존 짝수형 35개 유지. 2021~2023년 운영 REST 과목별 채점 가능 자료 표본 확인. 격리 PostgreSQL 17 isolated_csat_forms.sql 저장·재조회·학생 등급 보존·재시도·삭제 PASS. 운영 쓰기 없음.
+- 홈 f94ab876. 오늘 공부와 전체 기간 개인 순위를 2열로 묶고 정상 조회 시에만 0분 표시. 인사 옆 최근 획득 배지 0~3개, 기존 상단 아이콘과 학습 이동 유지. 시험명 수정 2c2b1d28은 APP93에 이미 포함.
+- 내신 별도 브랜치 codex/app94-school-exams-20261216은 급식 14f9eeb2·양형 81b25370 유지, 홈만 7a914cb9로 동기화. 5103cf83은 시험지 테스트라 제외. 기존 내신 성적·목표 유지, 시험지 디지털화·AI·B2B·신규 포인트·결제 제외. 내신 출시 번호는 추후 별도 확인.
+- Flutter 3.47.6. 짧은 경로에서 기존 통합 테스트의 폐기된 인자와 테스트 의존성 선언을 수정해 analyze PASS. 급식·수능 41, 홈·배지·학습·검색 등 94, 신규 홈 6건 PASS. Flutter 위젯 검수 데이터 화면 screens/A~D는 빌드 전 인사·공부 카드 확인 후 전체 홈으로 추가 캡처한 화면, E는 급식 작성, F는 짝수형 선택. 320dp 긴 이름과 배지 수, 상단 배지와 학습 이동 포함. 실기기 촬영물 아님.
+
+### 서명 및 전달 결과
+
+Android·iOS 각각 1.0.12(94) IMPLEMENTED, TESTED(위 범위), BUILT, UNRELEASED. UPLOADED·SUBMITTED·APPROVED·RELEASED 미확인. DEPLOYMENT_PENDING / RELEASE_CONFIRMATION_PENDING. 최종 확인 2026-12-18. 스토어 제출은 Owner 담당. 양대 콘솔 인증 세션이 없어 비공개 94 중복 여부 NOT_TESTED. 공개 93과 별도 번호를 적용했다.
+
+- Android `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.aab` SHA256 `254c619b025e8c197dc89af1779a358b2585c09defecca3f2ece0829e31bbfa3`. 최초 --no-pub 사용 시 integration_test 등록 오류. 동일 커밋 git archive에서 표준 의존성 준비 후 성공. 패키지·버전·기존 업로드 인증서 일치, jarsigner verified. 자체 서명 체인·타임스탬프 없음 경고 유지.
+- iOS `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.ipa` SHA256 `4d4470475c9e4ef43a846373dbc08af54d51f824c2cf37895184ce3739981d76`. Apple Distribution, codesign deep strict, 배포 프로필·버전·Google 콜백 PASS. 양 OS com.legendstudy.app, 플랫폼별 Firebase 앱 ID 일치. 같은 폴더 SHA256SUMS 검증 9/9 PASS (두 파일·SOURCE.txt·화면 6장).
+- 실기기 NOT_TESTED. iPhone 최초 인식 후 Xcode unavailable, ADB 연결 없음. 실제 촬영·앨범 게시 및 목록 갱신, 운영 계정 홀수 자동채점과 양형 저장·재조회, 홈 기기 동선은 미검증. 이전 운영 RPC 롤백 검증과 이번 검수는 구분한다. 제출 전 비공개 빌드 번호와 기기 동선 확인 권장.
