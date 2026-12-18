@@ -1,3 +1,7 @@
+## 2026-12-18 내신 LAB 콘텐츠 확보 설계 DONE
+
+[학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218)와 공통 Registry 기여 귀속·보상·확보 지표를 연결했다. 기관 기능과 지급은 HOLD. APP94 실물 정제 PARTIAL 유지.
+
 ## 2026-12-18 APP94 공통 문항 설계 · 실물 정제 PARTIAL
 
 [학원 확장 설계](internal-lab-system-spec.md#학원-교재-확장-20261218) 반영. [실물 제2판](internal-lab-phase0-20261212.md#실물-정제-제2판-20261218) 두 줄 선지 포함 115개 위치 확인. 겹친 획 검수 잔여. 기관·결제 HOLD.
