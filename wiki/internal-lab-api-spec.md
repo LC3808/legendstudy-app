@@ -191,3 +191,9 @@ school_exam_request는 p_id 또는 p_lesson 중 하나 이상 필요하다. 기�
 [member_release.py](https://github.com/LC3808/legendstudy-app/blob/932ce62d/supabase/candidates/school_exams_phase1/member_release.py) 출력으로 app94_school_exam_members 적용 완료. 재적용 금지. RLS 테이블 7개, 비공개 버킷 3개, 익명 검색 불가, 별도 pilot 함수 없음. 기존 회원 접근 정책을 사용한다. 합성 자료 공개를 차단한다. [검증과 한계](internal-lab-phase0-20261212.md#app94-회원-연결-20261216).
 
 process_scan.py --check에서 현재 로컬 PDF와 Worker 로딩은 PASS. DATABASE_URL, SUPABASE_SERVICE_ROLE_KEY, INTERNAL_LAB_OPENAI_API_KEY는 해당 프로세스에 미주입. 기존 키 변경 없음. 서버 전용 generate는 기존 권한과 승인된 비용·기간·자료 해시, 대기열을 확인한다. 상시 Worker DEPLOYMENT_PENDING. 사용 중단 시 [패키지 안내](https://github.com/LC3808/legendstudy-app/tree/932ce62d/supabase/candidates/school_exams_phase1)를 따른다.
+
+## 전 과목 20261218
+
+운영 읽기 확인. 학교 시험지 전용 테이블 7개, 비공개 버킷 3개, Registry 1건, 승인·생성 작업 0건. 기존 subjects v1 활성 23개는 curriculum_version이 모두 비어 있어 공통 추천으로 활용한다. 기존 자료명 그대로 저장하고 비교할 때 공백·가운뎃점·Ⅰ/Ⅱ 표기를 정규화한다. 학년도·학교·교육과정 등 Registry 문맥과 원본 fingerprint 중복 방지 유지. 누락 페이지는 question과 contribution=missing_page로 기존 eligible_question 이력을 사용한다. 별도 지급 없음.
+
+[서버 소스](https://github.com/LC3808/legendstudy-app/tree/68ce71893f93295c4dd49ff2c7e20dc3d4779063/supabase/candidates/school_exams_phase1). 해당 폴더에서 python3 subject_upgrade.py 출력이 운영 승인 후 적용할 증분 SQL이다. 기존 member_release 전체 재실행 금지. 비교 함수는 앱 호출 불가. 검색·Registry·생성 요청 함수 3개 기존 본문 해시 확인, 별칭 충돌 검토 및 권한 검사 실패 시 중단. 932ce62d 회원 스키마에서 로컬 증분 적용과 인증 검색 PASS. 적용 전 세 함수 정의를 보관하고 적용 후 test_isolated.py --journey와 회원 검색·권한을 대조한다. 회수 시 기능을 닫고 원본 정의 3개 복원 후 비교 함수를 제거한다. 신규 Registry 문맥은 삭제하지 않고 별칭 일치 여부를 재검토한다. 운영 적용 전이다.

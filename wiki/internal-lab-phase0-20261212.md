@@ -960,3 +960,15 @@ Owner가5과목10문항/최대15호출/예상$2.72/로컬상한$5를승인했다
 ## APP94 보존 20261218
 
 [홀짝형 통합](suneung-lab-manual-score-input-ui-2026-12-16.md#app94-통합-20261218) 후 내신 시험지 구현·운영 DB·Storage 유지. 실제 시험지는 Owner 확보 중. 유료 AI·신규 지급·구독 HOLD 유지.
+
+## APP94 전 과목 20261218
+
+[Owner 결정](decisions.md#app94-전-과목-기출-20261218) · [회원 기준선](#app94-회원-연결-20261216) · [화면](internal-lab-ui-spec.md#전-과목-20261218) · [증분 SQL](internal-lab-api-spec.md#전-과목-20261218).
+
+PARTIAL. [APP 53af1a5e](https://github.com/LC3808/legendstudy-app/commit/53af1a5ed1ba49871b7cda8402641a4b6e04ec3e) 양형 통합 5103cf83 계승. [Backend 68ce7189](https://github.com/LC3808/legendstudy-app/commit/68ce71893f93295c4dd49ff2c7e20dc3d4779063) · [WEB 4bb5bb3](https://github.com/LC3808/legendstudy-lab/commit/4bb5bb3a161edbbaea3c328113ee6774b0027094). 개발 브랜치 push. APP94 양 OS IMPLEMENTED·TESTED, 미빌드 UNRELEASED. 운영 변경·유료 AI·신규 결제·실제 포인트 지급 0.
+
+보존 검토. 등록·승인·철회 시점과 원본 해시·제출 명칭 보존. 과거 버전을 덮어쓰지 않고 기존 계정·학교·학년도에 귀속한다. 기여는 콘텐츠 이력이며 학생 성적·지원 결과와 분리한다. 원본 본인 전용, 정리본 공개 전 권리·개인정보 검수, 삭제 흐름 유지. OCR과 비교용 명칭은 파생값이다.
+
+PostgreSQL 17·모의 Storage 합성 검사 96 PASS. 일본어Ⅰ 문제지, 정보 정답지, 기술·가정 문제지, 학교 개설 예시 로봇 설계 실습 누락 페이지를 OCR 불가 조건에서 등록·검수 후 다른 회원이 검색하고 내려받은 PDF 해시와 기여 자격 1건씩 확인. 표기 차이 중복 차단, 개인 자료 제외, 기존 세 생성 방식 모의 검사. Flutter 19 PASS 및 프로젝트 SDK 분석 이상 없음. WEB 6 PASS, TypeScript·lint 통과.
+
+DEPLOYMENT_PENDING. 실제 학교 자료 확보 후 실기기 촬영과 PDF, 상시 Worker, 회원 A 등록과 B 열람·다운로드, 기여와 철회까지 운영 검증 필요. 실제 학교 자료와 AI 품질은 NOT_TESTED. 시험지 메뉴 및 AI OFF 유지.

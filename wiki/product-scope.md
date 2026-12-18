@@ -172,3 +172,7 @@ features and meaningful Guest/free access remain. This update implements nothing
 ## 2026-12-12 Meal community parallel delivery
 
 Owner는 급식 자랑을 무료 사용자 참여 기능으로 승격해 내신 LAB 개선과 병행 구현하도록 지시했다. [현재 구현·검수·운영 경계](roadmap-monetization-and-in-app-learning.md#meal-community-20261212)와 [결정](decisions.md#2026-12-12--급식-자랑-무료-커뮤니티-격리-구현-승인)을 따른다. 사진 피드·작성·댓글·좋아요·소유자 관리·신고/차단/관리자까지 초기 범위이며 하단 탭/새 상품/대댓글/개인메시지는 추가하지 않는다. 운영 Migration/배포·스토어는 별도 절차, APP91과 내신 진행은 보존한다.
+
+## 학교 기출 지원 범위 20261218
+
+[모든 교과의 학교 기출은 무료](decisions.md#app94-전-과목-기출-20261218). 교과별 단계 제한은 AI 응용 문제에만 적용한다. [검증 범위](internal-lab-phase0-20261212.md#app94-전-과목-20261218).
