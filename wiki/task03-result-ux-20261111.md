@@ -782,4 +782,8 @@ APP93 공개 REST 20페이지·과목 48묶음 전부 확인. 2000유형 도달 
 
 [2025년 9월 수학](https://legendstudy.com/1686) 선택별 문제·해설 PDF 6개에 등급표 없음. 종로도 8등급 공란, 평가원 표준 70은 원점수가 아님. [크럭스 N2509](https://orbi.kr/00074869045) III-2와 IV-3~5 대조 후 원점수 최저와 다음 등급 최고+1로 범위 제공. 3건 APPLIED, APP93 제출·조회 RPC 예상 범위 PASS 후 QA ROLLBACK.
 
-40건 generate.py --smoke 만점·재시도·조회 PASS 후 ROLLBACK. 자동 승인 검토에서 운영 추가 거절, APPROVAL_PENDING. 승인 후 --apply, postflight.sql 및 verify43.sql 확인. 운영 채점 1913·등급 1873.
+DONE. generate.py --smoke 만점·재시도·조회 PASS 후 ROLLBACK. Owner 추가 승인 후 검증본과 동일한 SQL로 40건 신규 등록 APPLIED. postflight.sql 공개·채점·유효 40/40. 재실행 금지. 필요 시 insert.sql의 six-year-ties-v1 한정 회수문 사용. 보완분 43건 전부 외부 예상 C.
+
+[최종 과목별](https://github.com/LC3808/legendstudy-app/blob/5fdbbe0690d46ab05968974ae9c5416217b1ad5a/data/six_year/coverage.csv) · [시험별](https://github.com/LC3808/legendstudy-app/blob/5fdbbe0690d46ab05968974ae9c5416217b1ad5a/data/six_year/exams.csv). 운영 v3 채점키 1948개 대조. 기존 짝수형 35개 보존·분모 제외. 90회 채점 및 등급 각 1913/1913, 2021~2025 각 327개, 2026년 278개. 최초 대비 조사 대상 43개만 tier 변경. 미완료 0.
+
+APP93 74326bb0 scoring_repository.dart의 submit_mock_attempt 및 list_own_mock_results 경로로 verify43.sql 운영 authenticated QA 실행. 보완 43개 모두 부분 응답 원점수, 예상 구분, 등급 상하한 일치. QA ROLLBACK 후 응시 40·답안 1205·Snapshot 10 유지. 실기기 화면 NOT_TESTED. 신규 빌드 없음.

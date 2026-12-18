@@ -8,7 +8,7 @@
 
 APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
 
-12/18 PARTIAL [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 1913조합 채점·1873등급. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. 등급40 APPROVAL_PENDING.
+12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
@@ -96,7 +96,7 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
   "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계"],
   "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["등급40 운영 승인·APP94 기기 QA","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
+  "next": ["APP94 기기 QA","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
   "release_record_scope": "APP88 historical source baseline for existing checker; latest public release is current_store_release",
   "current_store_release": {"version":"1.0.11","build":93,"source":"74326bb05827236dccef02a7870cc5c83e068608","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-18","date_basis":"Owner confirmed both releases on Dec 18, exact store dates unknown","evidence":"app-release-89-preparation-20261125.md"}
 }
