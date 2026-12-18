@@ -445,6 +445,7 @@ void main() {
     await t.pumpAndSettle();
     final post = find.text('게시하기');
     await t.ensureVisible(post);
+    expect(t.getSize(find.widgetWithText(FilledButton, '게시하기')).height, 48);
     await t.pumpAndSettle();
     expect(t.getTopLeft(post).dy, greaterThan(t.getBottomLeft(field).dy));
     expect(t.getBottomLeft(post).dy, lessThan(524));
