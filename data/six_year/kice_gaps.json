@@ -1,0 +1,147 @@
+[
+  {
+    "year": 2021,
+    "m": 9,
+    "subject": "윤리와사상",
+    "unassigned": [
+      8
+    ],
+    "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=5a172d98287fbe1cdcb3dd4355eee404",
+    "sha256": "b65464d96e1d6753233021316094bbc99337487dffabe70d6fcbb03f01cecc69",
+    "location": "등급구분점수 E43"
+  },
+  {
+    "year": 2021,
+    "m": 6,
+    "subject": "농업 기초 기술",
+    "unassigned": [
+      8
+    ],
+    "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=2c164782a017d2daa0e1e6ffc9032309",
+    "sha256": "ff01c1652f215b0daf09cad3d9eb9ff3d97c37ccd2a9f95baed04d21d83e3138",
+    "location": "등급구분점수 E106"
+  },
+  {
+    "year": 2021,
+    "m": 6,
+    "subject": "윤리와사상",
+    "unassigned": [
+      8
+    ],
+    "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=2c164782a017d2daa0e1e6ffc9032309",
+    "sha256": "ff01c1652f215b0daf09cad3d9eb9ff3d97c37ccd2a9f95baed04d21d83e3138",
+    "location": "등급구분점수 E43"
+  },
+  {
+    "year": 2022,
+    "m": 9,
+    "subject": "윤리와사상",
+    "unassigned": [
+      8
+    ],
+    "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=53621343fa43b7b293ad1f04b0a77372",
+    "sha256": "fc73853940bea255cce8c7326840a401c6cc7bf8081e2e82b8849d8986dbcaf1",
+    "location": "등급구분점수 E43"
+  },
+  {
+    "year": 2022,
+    "m": 6,
+    "subject": "공업 일반",
+    "unassigned": [
+      7
+    ],
+    "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=677848f0eafa70050e9810a91fb9c1d3",
+    "sha256": "bd16c3b0d7cbebc4dce8f55dad11e7f69b91e8cd72ff3f98d63cb755179068c0",
+    "location": "등급구분점수 H105"
+  },
+  {
+    "year": 2022,
+    "m": 6,
+    "subject": "수산·해운 산업 기초",
+    "unassigned": [
+      8
+    ],
+    "url": "https://www.suneung.re.kr/boardCnts/fileDown.do?fileSeq=677848f0eafa70050e9810a91fb9c1d3",
+    "sha256": "bd16c3b0d7cbebc4dce8f55dad11e7f69b91e8cd72ff3f98d63cb755179068c0",
+    "location": "등급구분점수 B118"
+  },
+  {
+    "year": 2023,
+    "m": 9,
+    "subject": "농업 기초 기술",
+    "unassigned": [
+      6
+    ],
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=243312&filenum=1",
+    "sha256": "05701aee3fd2b79a90b51274771587f993f58d5e1a909dc9c9291f46f78fea71",
+    "location": "PDF p.14 표Ⅱ-6"
+  },
+  {
+    "year": 2023,
+    "m": 9,
+    "subject": "수산·해운 산업 기초",
+    "unassigned": [
+      6
+    ],
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=243312&filenum=1",
+    "sha256": "05701aee3fd2b79a90b51274771587f993f58d5e1a909dc9c9291f46f78fea71",
+    "location": "PDF p.14 표Ⅱ-6"
+  },
+  {
+    "year": 2023,
+    "m": 11,
+    "subject": "수산·해운 산업 기초",
+    "unassigned": [
+      2,
+      7,
+      9
+    ],
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=245700&filenum=1",
+    "sha256": "121607d68e30ce9356d94d893a35074697b2ba2b318a6af9eeba44dfcf1ca416",
+    "location": "PDF p.14 표Ⅱ-6"
+  },
+  {
+    "year": 2025,
+    "m": 11,
+    "subject": "수산·해운 산업 기초",
+    "unassigned": [
+      2,
+      8,
+      9
+    ],
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=1",
+    "sha256": "740b293b83fc6ff217339ac2a04b8a98f5859327d235764db45f903322327436",
+    "location": "PDF p.7 표Ⅱ-6"
+  },
+  {
+    "year": 2025,
+    "m": 9,
+    "subject": "수학",
+    "unassigned": [],
+    "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=271782&filenum=1",
+    "sha256": "57993756cda7417d1e336bfb5288f5f0581c7940d8b928408468a788bbcb442f",
+    "location": "PDF p.5 표Ⅱ-2"
+  },
+  {
+    "year": 2024,
+    "m": 9,
+    "subject": "공업 일반",
+    "unassigned": [
+      8
+    ],
+    "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=793481&q_fileId=34a85963-4558-4684-97c4-5ef06855ed7d",
+    "sha256": "0e4f02369f7469cd02bff2723130ab17512e020d6193952547ea9a04e0e176ff",
+    "location": "HWP 표Ⅱ-6"
+  },
+  {
+    "year": 2024,
+    "m": 9,
+    "subject": "수산·해운 산업 기초",
+    "unassigned": [
+      5
+    ],
+    "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=793481&q_fileId=34a85963-4558-4684-97c4-5ef06855ed7d",
+    "sha256": "0e4f02369f7469cd02bff2723130ab17512e020d6193952547ea9a04e0e176ff",
+    "location": "HWP 표Ⅱ-6"
+  }
+]
