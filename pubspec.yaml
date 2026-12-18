@@ -1,7 +1,7 @@
 name: legendstudy_app
 description: Native LegendStudy mobile application scaffold.
 publish_to: 'none'
-version: 1.0.6+88
+version: 1.0.12+94
 
 environment:
   sdk: ^3.13.3
@@ -39,6 +39,7 @@ dependencies:
   flutter_math_fork: 0.7.4
 
 dev_dependencies:
+  image: ^4.10.1
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0

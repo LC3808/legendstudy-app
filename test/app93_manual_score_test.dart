@@ -247,6 +247,7 @@ void main() {
       }
       expect(find.text('응시한 과목의 점수나 등급을 입력하세요.'), findsOneWidget);
       if (width == 360) await tap(find.text('짝수형'));
+      await preview.capture(t, 'form-$width');
       await tap(find.text('언어와 매체'));
       await t.enterText(find.byType(TextField).first, '92.5');
       await tap(find.text('미적분'));

@@ -90,7 +90,7 @@ void main() {
                               allTime: 36000000,
                             ),
                             const SizedBox(height: 16),
-                            const StudyPercentileCard(week: 36000000),
+                            const StudyPercentileCard(),
                           ],
                         ],
                       ),
@@ -125,7 +125,7 @@ void main() {
             }),
           ),
           studyPercentileProvider.overrideWith(
-            (_) async => StudyPercentile.parse(percentile()),
+            (_, period) async => StudyPercentile.parse({...percentile(), 'period': period}, period: period),
           ),
           homeGuideStoreProvider.overrideWithValue(store),
           homeGuideEligibleProvider.overrideWith(
