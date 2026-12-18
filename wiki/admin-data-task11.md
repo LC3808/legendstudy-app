@@ -355,3 +355,11 @@ PARTIAL. Owner 승인으로 [DB](https://github.com/LC3808/legendstudy-app/tree/
 [보존 검토](longitudinal-learning-admissions-data-strategy.md). ① 응시·기록·수정 시각 유지 ② 답안·Snapshot 원본 불변 ③ 직접 입력과 내신 최신 revision만 조회하고 과거 보존 ④ 동일 auth UUID 연결 ⑤ 공부·목표·지원·결과 구분 ⑥ admin_operator와 allowed 검사, CSV HMAC 가명, 삭제 정책 유지, 학교 조합 재식별 주의 ⑦ 실제 등급 우선, 파생 등급과 구분. 학생 저장소 추가 없음. 분석용 비공개 키만 별도 보관.
 
 기존 admin_student360(uuid) 유지, WEB은 2인자 확장으로 academic_performance 요청. admin_academic_report는 답안 제외. 운영 관리자 역할 SQL 확인. 전체 허용 회원 1165명, 공부 53명 136세션 168구간(원장 146, 완료·포함 필터 및 시간 중복 제거), 모의 9명 40건(스냅샷 10 + 구형 30, 고아 0), 완료·비숨김 논술 13명 60건, 목표 393명 659건, 지원 8명 18건. 운영자와 확인된 논술 검수 제외 시 각 1164/52/8/12/392/8명. 미분류 검수 가능. 직접 입력·활성 내신 현재 0건. 별도 수리 및 레거시 논술 미통합, 학교명은 현재 캐시 기준. 관리자 실제 로그인과 브라우저 다운로드 및 내신 실자료 검증 NOT_TESTED.
+
+## 데이터별 조회 20261218
+
+[운영 분석](https://lab.legendstudy.com/admin/data/scores/) · [회원](https://lab.legendstudy.com/admin/members/) · [WEB 7a611ea](https://github.com/LC3808/legendstudy-lab/commit/7a611eae2134eb508a784021f0ecbe46a672cbba) · Pages 1f0386bd-79b2-4399-a15d-6e74cc6bb35a DEPLOYED. [운영 SQL](https://github.com/LC3808/legendstudy-app/tree/732eecd5dfca9fe310bc767c4dc193a6b59453bc/supabase/candidates/admin_academic) install.sql 후 cohort.sql 적용. 위 보존 검토와 이중 권한 검사 유지. 새 원장 없음. 실명 10명과 필터 전체 가명 자료를 같은 조회로 제공. 상세는 기존 Student 360을 펼쳐 페이지·필터 유지.
+
+일반 / 전체 허용 계정 1164 / 1165. 공부 52명 130세션 / 53명 136세션. 모의 8명 36건 / 9명 40건(구형 30 포함, 직접 0). 내신 양쪽 0. 논술 12명 46건 / 13명 62건(회차 60·수리 2·레거시 0, 출처별 완료 평가 구분). 대학 392명 658건 / 393명 659건 모두 관심. 실제 지원 8명 18건 양쪽 동일. 미표시 검수 계정 혼입 가능. 학교별 집계는 학교명 캐시 제한, 목록은 NEIS 보완.
+
+WEB 27 tests 및 타입·lint·build PASS. 운영 관리자 SQL 공부·목표 페이지 간 전체 불변, 검색·정렬·학교코드·학년·기간·대학 필터 및 일반 회원 차단 PASS. Chrome 관리자 로그인으로 공부 KPI → 10명씩 2/6페이지 → 공부 전체 52명 162행 가명 CSV 다운로드 이벤트와 Student 360 열림 확인. 행은 일자별 활동 구간이며 세션 수와 구별한다. 파일 본문은 재열람하지 않음. 비관리자 파일 1233개 유지 및 내신·계정 HTTP 200.
