@@ -83,6 +83,54 @@ void main() {
       }
     }
   });
+  test('catalog aliases deduplicate without merging levels or restricting custom labels', () {
+    expect(examSubjects('기술가정', ['기술·가정', '기술 가정']), ['기술·가정']);
+    expect(examSubjects('일본어1', ['일본어Ⅰ', '일본어Ⅱ']), ['일본어Ⅰ']);
+    expect(examSubjects('로봇설계', ['로봇 설계 실습']), ['로봇 설계 실습']);
+    for (final name in ['국어', '영어Ⅰ', '공통 수학 2']) {
+      expect(supportsExamGeneration(name), isTrue);
+    }
+    for (final name in ['과학', '사회', '일본어', '정보', '기술·가정', '음악', '로봇 설계 실습']) {
+      expect(supportsExamGeneration(name), isFalse);
+    }
+  });
+  testWidgets('non-AI papers offer free view and direct PDF download', (
+    t,
+  ) async {
+    final repo = SyntheticSchoolExamRepository();
+    final row = repo.records.single;
+    row.data.addAll({
+      'subject': '기술·가정',
+      'ai_allowed': true,
+      'material_role': 'question',
+    });
+    expect((await repo.search({'subject': '기술가정'})).single, row);
+    repo.files[row.id] = [(await repo.read(row)).first];
+    var saved = false;
+    await t.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: SchoolExamsPage(
+            repository: repo,
+            downloadService: SchoolExamDownloadService(
+              save: (bytes, name) async {
+                saved = bytes.isNotEmpty;
+                return SchoolExamSaveResult.saved;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('시험지 보기'), findsOneWidget);
+    expect(find.text('응용 문제 만들기'), findsNothing);
+    await t.ensureVisible(find.text('다운로드'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('다운로드'));
+    await t.pumpAndSettle();
+    expect(saved, isTrue);
+  });
   test(
     'all school metadata filters narrow exact identity except text fields',
     () async {

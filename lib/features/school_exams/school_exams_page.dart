@@ -99,6 +99,29 @@ String _schoolTerm(SchoolExamRecord row) => [
   if (row.data['semester'] != null) '${row.data['semester']}학기',
 ].join(' · ');
 
+// Active taxonomy is a suggestion source, never a registration allowlist.
+final _examCatalog = FutureProvider.autoDispose((ref) async {
+  final client = ref.watch(supabaseClientProvider);
+  if (client == null) return <Map<String, dynamic>>[];
+  return await client
+      .from('subjects')
+      .select('name,curriculum_version')
+      .eq('is_active', true)
+      .order('sort_order');
+});
+
+Iterable<String> _catalogNames(WidgetRef ref, {String? curriculum}) {
+  final entries = ref.watch(_examCatalog).value ?? [];
+  return entries
+      .where(
+        (x) =>
+            curriculum == null ||
+            x['curriculum_version'] == null ||
+            x['curriculum_version'].toString() == curriculum,
+      )
+      .map((x) => x['name'] as String);
+}
+
 class SchoolExamsPage extends ConsumerStatefulWidget {
   const SchoolExamsPage({
     super.key,
@@ -122,6 +145,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
   List<SchoolExamRecord> rows = [];
   bool loading = true;
   String? error;
+  final filterFocus = FocusNode();
   final school = TextEditingController(),
       subject = TextEditingController(),
       year = TextEditingController();
@@ -142,6 +166,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
   @override
   void dispose() {
     school.dispose();
+    filterFocus.dispose();
     subject.dispose();
     year.dispose();
     super.dispose();
@@ -201,6 +226,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final catalog = _catalogNames(ref);
     if (widget.uploadsOnly && repo != null && !repo!.synthetic) {
       final auth = ref.watch(authStateProvider);
       if (auth.isLoading) {
@@ -300,17 +326,30 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
               }, (v) => setState(() => grade = v)),
             ),
             const SizedBox(height: LabSpace.field),
-            TextField(
-              controller: subject,
-              textInputAction: TextInputAction.search,
-              decoration: const InputDecoration(
-                labelText: '과목',
-                hintText: '예: 국어, 수학',
-              ),
-              onSubmitted: (_) {
-                FocusManager.instance.primaryFocus?.unfocus();
+            Autocomplete<String>(
+              textEditingController: subject,
+              focusNode: filterFocus,
+              optionsBuilder: (value) => examSubjects(value.text, [
+                ...catalog,
+                ...rows.map((r) => r.subject),
+              ]),
+              onSelected: (_) {
+                filterFocus.unfocus();
                 load();
               },
+              fieldViewBuilder: (_, controller, focus, submit) => TextField(
+                controller: controller,
+                focusNode: focus,
+                textInputAction: TextInputAction.search,
+                decoration: const InputDecoration(
+                  labelText: '과목',
+                  hintText: '전체 과목 · 과목명 검색',
+                ),
+                onSubmitted: (_) {
+                  focus.unfocus();
+                  load();
+                },
+              ),
             ),
             const SizedBox(height: LabSpace.field),
             ExpansionTile(
@@ -406,7 +445,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                         ),
                         const SizedBox(height: LabSpace.caption),
                         Text(
-                          '${row.subject} · ${_schoolTerm(row)}',
+                          '${row.subject} · ${_schoolTerm(row)} · ${row.roleLabel}',
                           style: AppTokens.secondary,
                         ),
                         if (!widget.uploadsOnly) ...[
@@ -415,6 +454,7 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
                             row: row,
                             repository: repo!,
                             view: () => open(row),
+                            download: () => open(row, download: true),
                           ),
                         ],
                         if (widget.uploadsOnly) ...[
@@ -431,7 +471,9 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
               ),
             ),
           const SizedBox(height: LabSpace.section),
-          if (!widget.uploadsOnly && widget.generationPage != null) ...[
+          if (!widget.uploadsOnly &&
+              widget.generationPage != null &&
+              rows.any((r) => supportsExamGeneration(r.subject))) ...[
             OutlinedButton.icon(
               onPressed: () => Navigator.push(
                 context,
@@ -484,11 +526,23 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
     );
   }
 
-  Future<void> open(SchoolExamRecord row) async {
+  bool _saving = false;
+  Future<void> open(SchoolExamRecord row, {bool download = false}) async {
+    if (_saving) return;
+    _saving = download;
     try {
       final capturedRepo = repo!;
+      final downloader = widget.downloadService ?? SchoolExamDownloadService();
       final files = await capturedRepo.read(row);
       if (repo != capturedRepo || !mounted) return;
+      if (download && files.length == 1 && files.single.isPdf) {
+        final result = await downloader.saveFreshPdf(files.single);
+        if (mounted && repo == capturedRepo) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(_saveMessage(result))));
+        }
+        return;
+      }
       UsageActions.recordLab(context, AnalyticsEvents.schoolExamOpen);
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -500,13 +554,21 @@ class _SchoolExamsPageState extends ConsumerState<SchoolExamsPage> {
           ),
         ),
       );
-      load();
+      if (mounted) await load();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('접근 권한이 없거나 철회된 자료예요.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              download
+                  ? '파일을 저장하지 못했어요. 자료 권한과 연결을 확인해 주세요.'
+                  : '접근 권한이 없거나 철회된 자료예요.',
+            ),
+          ),
+        );
       }
+    } finally {
+      _saving = false;
     }
   }
 }
@@ -544,18 +606,18 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
       semester = DateTime.now().month >= 8 || DateTime.now().month <= 2 ? 2 : 1;
   bool editedGrade = false;
   final subjectFocus = FocusNode();
-  final recent = <String>{};
+  final recent = <String, Set<String>>{};
   Future<void> loadSubjects() async {
     try {
       final rows = await ref.read(internalGradeRepositoryProvider).list();
       if (!mounted || locked) return;
-      setState(
-        () => recent.addAll(
-          rows
-              .map((r) => r.values['subject_name']?.toString() ?? '')
-              .where((s) => s.isNotEmpty),
-        ),
-      );
+      setState(() {
+        for (final row in rows) {
+          final name = row.values['subject_name']?.toString().trim() ?? '';
+          final version = row.context['curriculum']?.toString().trim() ?? '';
+          if (name.isNotEmpty) (recent[version] ??= <String>{}).add(name);
+        }
+      });
     } catch (_) {
       /* Manual entry remains available. */
     }
@@ -656,13 +718,14 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
       pending ??= SchoolExamDraft(
         metadata: {
           for (final e in fields.entries) e.key: e.value.text.trim(),
+          if (role == 'missing_page') 'contribution': 'missing_page',
           'academic_year': int.tryParse(year.text),
           'grade': grade,
           'semester': semester,
           'exam_type': type,
         },
         files: List.of(files),
-        role: role,
+        role: role == 'missing_page' ? 'question' : role,
       );
       await widget.repository.submit(pending!);
       if (mounted) {
@@ -685,6 +748,10 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
 
   @override
   Widget build(BuildContext context) {
+    final catalog = _catalogNames(
+      ref,
+      curriculum: fields['curriculum']!.text.trim(),
+    );
     ref.listen(authStateProvider, (_, next) {
       if (!widget.repository.synthetic &&
           next.value?.userId != widget.repository.owner) {
@@ -707,7 +774,10 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           controller: fields[key],
           enabled: !busy,
           textInputAction: TextInputAction.next,
-          onChanged: (_) => pending = null,
+          onChanged: (_) {
+            pending = null;
+            if (key == 'curriculum') setState(() {});
+          },
           decoration: InputDecoration(labelText: label),
           validator: (v) =>
               required && (v?.trim().isEmpty ?? true) ? '입력해 주세요.' : null,
@@ -741,7 +811,12 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
             choice<String>(
               '자료 유형',
               role,
-              const {'question': '문제지', 'answer': '정답표', 'explanation': '해설'},
+              const {
+                'question': '문제지',
+                'missing_page': '누락 페이지',
+                'answer': '정답지',
+                'explanation': '해설',
+              },
               (v) {
                 role = v!;
                 pending = null;
@@ -879,8 +954,11 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
               RawAutocomplete<String>(
                 textEditingController: fields['subject'],
                 focusNode: subjectFocus,
-                optionsBuilder: (value) =>
-                    recent.where((s) => s.contains(value.text)),
+                optionsBuilder: (value) => examSubjects(value.text, [
+                  ...catalog,
+                  ...?recent[fields['curriculum']!.text.trim()],
+                  ...?recent[''],
+                ]),
                 onSelected: (_) => pending = null,
                 fieldViewBuilder: (_, controller, focus, submit) =>
                     TextFormField(
@@ -890,7 +968,10 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                       onChanged: (_) => pending = null,
                       validator: (s) =>
                           s == null || s.trim().isEmpty ? '과목을 입력해 주세요.' : null,
-                      decoration: const InputDecoration(labelText: '과목'),
+                      decoration: const InputDecoration(
+                        labelText: '과목',
+                        hintText: '검색 또는 직접 입력',
+                      ),
                     ),
                 optionsViewBuilder: (context, select, options) => Align(
                   alignment: Alignment.topLeft,
@@ -1062,6 +1143,13 @@ class _SchoolExamFilePreviewState extends ConsumerState<SchoolExamFilePreview> {
   }
 }
 
+String _saveMessage(SchoolExamSaveResult result) => switch (result) {
+  SchoolExamSaveResult.saved => 'PDF를 저장했어요.',
+  SchoolExamSaveResult.browserRequested =>
+    '브라우저에 다운로드를 요청했어요. 다운로드 목록을 확인해 주세요.',
+  SchoolExamSaveResult.cancelled => '저장을 취소했어요.',
+};
+
 class SchoolExamReadPage extends ConsumerStatefulWidget {
   const SchoolExamReadPage({
     super.key,
@@ -1104,12 +1192,7 @@ class _SchoolExamReadPageState extends ConsumerState<SchoolExamReadPage> {
         active: () => active,
       );
       if (!active) return;
-      notice(switch (result) {
-        SchoolExamSaveResult.saved => 'PDF를 저장했어요.',
-        SchoolExamSaveResult.browserRequested =>
-          '브라우저에 다운로드를 요청했어요. 다운로드 목록을 확인해 주세요.',
-        SchoolExamSaveResult.cancelled => '저장을 취소했어요.',
-      });
+      notice(_saveMessage(result));
     } catch (_) {
       if (active) notice('파일을 저장하지 못했어요. 자료 권한과 연결을 확인하고 다시 시도해 주세요.');
     } finally {
@@ -1380,16 +1463,19 @@ class _ExamActions extends StatelessWidget {
     required this.row,
     required this.repository,
     required this.view,
+    required this.download,
   });
   final SchoolExamRecord row;
   final SchoolExamRepository repository;
-  final VoidCallback view;
+  final VoidCallback view, download;
   @override
   Widget build(BuildContext context) {
     final buttons = <Widget>[
       OutlinedButton(onPressed: view, child: const Text('시험지 보기')),
-      if (row.data['material_role'] == 'question' &&
-          _enabledSubject(row.subject))
+      OutlinedButton(onPressed: download, child: const Text('다운로드')),
+      if (row.data['ai_allowed'] == true &&
+          row.data['material_role'] == 'question' &&
+          supportsExamGeneration(row.subject))
         FilledButton(
           onPressed: () => Navigator.push(
             context,
@@ -1400,7 +1486,10 @@ class _ExamActions extends StatelessWidget {
     ];
     return LayoutBuilder(
       builder: (context, c) {
-        final stack = c.maxWidth < MediaQuery.textScalerOf(context).scale(315);
+        final stack =
+            c.maxWidth <
+            MediaQuery.textScalerOf(context)
+                .scale(buttons.length == 3 ? 435 : 280);
         final h = MediaQuery.textScalerOf(context).scale(50);
         if (stack) {
           return Column(
@@ -1429,9 +1518,6 @@ class _ExamActions extends StatelessWidget {
     );
   }
 }
-
-bool _enabledSubject(String subject) =>
-    RegExp(r'^(공통)?(국어|영어|수학)[ⅠⅡ12]?$').hasMatch(subject.replaceAll(' ', ''));
 
 enum Difficulty { basic, standard, advanced }
 
@@ -1715,7 +1801,7 @@ class _SetupState extends ConsumerState<ExamSetup> {
               ),
             ),
             if ((widget.exam == null ||
-                    _enabledSubject(widget.exam!.subject)) &&
+                    supportsExamGeneration(widget.exam!.subject)) &&
                 (widget.exam == null ||
                     widget.exam!.data['ai_allowed'] == true) &&
                 widget.repository.owner != null)

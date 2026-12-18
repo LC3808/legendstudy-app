@@ -8,6 +8,26 @@ import 'package:uuid/uuid.dart';
 
 import 'school_exam_synthetic_pdf.dart';
 
+// Comparison keys never replace the original subject on a submission.
+String examSubjectKey(String label) => label
+    .toLowerCase()
+    .replaceAll(RegExp(r'[\s·ㆍ・]+'), '')
+    .replaceAll(RegExp('[Ⅰⅰ]'), '1')
+    .replaceAll(RegExp('[Ⅱⅱ]'), '2');
+
+bool supportsExamGeneration(String label) =>
+    RegExp(r'^(공통)?(국어|영어|수학)[ⅠⅡ12]?$')
+        .hasMatch(label.replaceAll(RegExp(r'\s+'), ''));
+
+Iterable<String> examSubjects(String query, Iterable<String> names) sync* {
+  final seen = <String>{};
+  final filter = examSubjectKey(query);
+  for (final name in names) {
+    final k = examSubjectKey(name);
+    if (k.isNotEmpty && k.contains(filter) && seen.add(k)) yield name.trim();
+  }
+}
+
 class SchoolExamFile {
   SchoolExamFile(
     this.name,
@@ -162,13 +182,15 @@ class SchoolExamRecord {
   String get subject => data['subject'] as String? ?? '';
   bool get synthetic => data['synthetic'] == true;
   String get roleLabel =>
-      const {
-        'question': '문제지',
-        'lesson': '개인 수업 자료',
-        'answer': '정답표',
-        'explanation': '해설',
-      }[data['material_role']] ??
-      '시험 자료';
+      data['missing_page'] == true || data['contribution'] == 'missing_page'
+      ? '누락 페이지'
+      : const {
+              'question': '문제지',
+              'lesson': '개인 수업 자료',
+              'answer': '정답표',
+              'explanation': '해설',
+            }[data['material_role']] ??
+            '시험 자료';
   String get status => data['status'] as String? ?? 'quarantined';
   bool get canWithdraw => data['can_withdraw'] == true;
   String get statusLabel =>
@@ -394,7 +416,10 @@ class SyntheticSchoolExamRepository extends SchoolExamRepository {
               (e) =>
                   e.value == null ||
                   e.value == '' ||
-                  (['school_name', 'subject'].contains(e.key)
+                  (e.key == 'subject'
+                      ? examSubjectKey(r.subject)
+                            .contains(examSubjectKey(e.value.toString()))
+                      : e.key == 'school_name'
                       ? (r.data[e.key]?.toString().toLowerCase() ?? '')
                             .contains(e.value.toString().toLowerCase())
                       : r.data[e.key]?.toString() == e.value.toString()),
