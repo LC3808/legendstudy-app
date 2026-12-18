@@ -197,3 +197,9 @@ process_scan.py --check에서 현재 로컬 PDF와 Worker 로딩은 PASS. DATABA
 운영 읽기 확인. 학교 시험지 전용 테이블 7개, 비공개 버킷 3개, Registry 1건, 승인·생성 작업 0건. 기존 subjects v1 활성 23개는 curriculum_version이 모두 비어 있어 공통 추천으로 활용한다. 기존 자료명 그대로 저장하고 비교할 때 공백·가운뎃점·Ⅰ/Ⅱ 표기를 정규화한다. 학년도·학교·교육과정 등 Registry 문맥과 원본 fingerprint 중복 방지 유지. 누락 페이지는 question과 contribution=missing_page로 기존 eligible_question 이력을 사용한다. 별도 지급 없음.
 
 [서버 소스](https://github.com/LC3808/legendstudy-app/tree/68ce71893f93295c4dd49ff2c7e20dc3d4779063/supabase/candidates/school_exams_phase1). 해당 폴더에서 python3 subject_upgrade.py 출력이 운영 승인 후 적용할 증분 SQL이다. 기존 member_release 전체 재실행 금지. 비교 함수는 앱 호출 불가. 검색·Registry·생성 요청 함수 3개 기존 본문 해시 확인, 별칭 충돌 검토 및 권한 검사 실패 시 중단. 932ce62d 회원 스키마에서 로컬 증분 적용과 인증 검색 PASS. 적용 전 세 함수 정의를 보관하고 적용 후 test_isolated.py --journey와 회원 검색·권한을 대조한다. 회수 시 기능을 닫고 원본 정의 3개 복원 후 비교 함수를 제거한다. 신규 Registry 문맥은 삭제하지 않고 별칭 일치 여부를 재검토한다. 운영 적용 전이다.
+
+## 시험지 인식 20261218
+
+[전 과목](#전-과목-20261218) 기존 school_exam_begin_upload의 metadata 사용. subject_original은 확인·수정 가능한 인쇄 과목명, subject_ocr는 최초 인식 후보, subject는 최종 확인명이다. 원본 파일은 별도 보존한다. standard_subject_id는 교육과정과 이름·표기 변형으로 한 과목만 일치할 때 저장하는 클라이언트 매핑이며 미분류는 null이다. 공식 검증된 분류로 간주하지 않는다. subject_group, curriculum, office_code와 school_code, execution_year와 academic_year, grade, semester, exam_name, exam_type, page_count를 구분한다. 시행 연도와 학년도를 서로 추정하지 않는다.
+
+보존 검토. 등록·정정·철회 시점과 원본 해시, 요청·버전 보존. 기존 이력 덮어쓰기 없음. 동일 회원과 당시 학교 문맥 유지. 학업 성과와 분리된 자료 기여다. 전체 인식 텍스트·학생 식별 행을 새 메타데이터에 저장하지 않는다. 공개 검색에는 기존 허용 필드만 반환한다. OCR은 원본에서 재산출 가능한 후보이며 Registry 중복 판정은 기존 최종 과목명 기준을 유지한다. 신규 테이블·RPC·권한 변경 없음.
