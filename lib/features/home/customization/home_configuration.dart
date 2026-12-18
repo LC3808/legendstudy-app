@@ -16,6 +16,7 @@ const defaultHomeVisibility = <String, bool>{
   'school_ranking': false,
   'essay_lab': false,
   'university_news': false,
+  'csat_lab': false,
 };
 
 class HomeCardChoice {

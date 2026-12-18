@@ -32,6 +32,19 @@ class _OfficialMockSelectorState extends State<OfficialMockSelector> {
     await widget.onExam('timer-only');
   }
 
+  String paperLabel(ScoringPaper paper) {
+    final variant = switch (paper.availability.paperVariant) {
+      null || 'common' || '공통' => '',
+      'odd' => '홀수형',
+      'even' => '짝수형',
+      final value => value,
+    };
+    return [
+      paper.subjectLabel ?? paper.group,
+      if (variant.isNotEmpty) variant,
+    ].join(' · ');
+  }
+
   Widget picker<T>(
     String key,
     String label,
@@ -198,19 +211,10 @@ class _OfficialMockSelectorState extends State<OfficialMockSelector> {
               'official-subject-$exam-$group',
               '세부 과목 · 선택과목',
               widget.selectedPaper,
-              [
-                for (final o in options)
-                  (
-                    o.$1,
-                    '${o.$2.subjectLabel} · ${o.$2.availability.paperVariant}',
-                  ),
-              ],
+              [for (final o in options) (o.$1, paperLabel(o.$2))],
               widget.onPaper,
             ),
-          if (options.length == 1)
-            Text(
-              '${options.single.$2.subjectLabel} · ${options.single.$2.availability.paperVariant}',
-            ),
+          if (options.length == 1) Text(paperLabel(options.single.$2)),
         ],
       ],
     );

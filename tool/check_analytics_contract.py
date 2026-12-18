@@ -18,7 +18,7 @@ web_params = set(json.loads(re.search(r'analyticsParamKeys = (\[.*?\]) as const'
 native_pdf = {'pdfDownloadClick', 'pdfDownloadSuccess', 'pdfDownloadFailure', 'pdfDownloadCancel'}
 native_only = native_pdf | {'gradeCutoffView', 'menuView', 'materialOpen',
     'menuClick', 'materialSearch', 'pdfView', 'bookmarkAdd', 'bookmarkRemove',
-    'studyTimerStart', 'studyTimerComplete'}
+    'studyTimerStart', 'studyTimerComplete','mealExpand','mealBoardView','mealPostCreate','mealCommentCreate','mealLike','calendarExpand','schoolSchedulePin','calendarMore','mockExamSelect','wrongNoteView','wrongNoteDetail','wrongNotePaperView','mockScoresView','resultCutoffView'}
 web_only = {'schoolInviteClick', 'schoolInviteShare', 'schoolInviteLinkOpen',
     'schoolInviteSignup', 'schoolInviteSchoolConfirmed', 'schoolInviteFirstStudy',
     'schoolInviteD7Retained'}

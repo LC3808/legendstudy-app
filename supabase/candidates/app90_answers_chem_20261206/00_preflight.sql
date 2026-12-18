@@ -1,0 +1,7 @@
+-- Read-only. Require2 exact scopes and no keys. B numeric migration + separate activation required.
+begin read only;
+select (select count(*)from jsonb_to_recordset('[{"exam_subject_id": "1a11e271-7629-5fcf-867a-9a5b7fbc46f0", "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb", "subject_id": "2710d864-2933-55d0-8bb0-67b02a2d95b8", "year": 2026, "month": 7, "grade": 3, "exam_type": "national_mock"}, {"exam_subject_id": "75062f5b-ee0d-582b-80fb-68ab5aabfa14", "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb", "subject_id": "19055543-21ed-5bc9-ba48-c5b05ad4695e", "year": 2026, "month": 7, "grade": 3, "exam_type": "national_mock"}]'::jsonb)as t(exam_subject_id uuid,exam_id uuid,subject_id uuid,year integer,month integer,grade integer,exam_type text)join exam_subjects s on s.id=t.exam_subject_id and s.content_item_id=t.exam_id and s.subject_id is not distinct from t.subject_id and s.is_active join content_items c on c.id=t.exam_id and c.is_active join exams e on e.content_item_id=t.exam_id and e.year=t.year and e.exam_month=t.month and e.grade_level=t.grade and e.exam_type=t.exam_type)exact_scopes;
+select id,exam_subject_id,status,is_current from answer_key_versions where exam_subject_id in('1a11e271-7629-5fcf-867a-9a5b7fbc46f0','75062f5b-ee0d-582b-80fb-68ab5aabfa14')or id in('626e57ca-f17b-5c1e-b9e7-6c661b0b8936','9ccb27f9-b63c-528e-8b3e-a1bd7631394a');
+select to_regprocedure('public.scoring_mixed_v3_decimal(jsonb,jsonb,smallint[],text)')numeric_engine;
+select count(*)existing_attempts from mock_exam_attempts;
+commit;

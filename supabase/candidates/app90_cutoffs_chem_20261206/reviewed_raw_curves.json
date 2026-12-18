@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "1a11e271-7629-5fcf-867a-9a5b7fbc46f0",
+      "subject_label": "화학1",
+      "lower_bounds": [
+        44,
+        39,
+        31,
+        24,
+        18,
+        14,
+        11,
+        9
+      ],
+      "upper_bounds": [
+        44,
+        39,
+        31,
+        24,
+        18,
+        14,
+        11,
+        9
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/btXTgA/dJMcahZBViE/AAAAAAAAAAAAAAAAAAAAALkacaX-Enf9uiDli0l676rOlnsEX_bseRhlB7YHdw6f/img.png",
+        "sha256": "0c1d9b4d9f9d85193dd1c630e899f21927eea8c62d9f3045ddf1efa93fd4cce9",
+        "post_url": "https://legendstudy.com/1708",
+        "file": "1708_17.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "574b3a54-a393-5e9e-bbfc-be4024168dbb",
+      "exam_subject_id": "75062f5b-ee0d-582b-80fb-68ab5aabfa14",
+      "subject_label": "화학2",
+      "lower_bounds": [
+        34,
+        25,
+        19,
+        15,
+        11,
+        10,
+        7,
+        5
+      ],
+      "upper_bounds": [
+        34,
+        25,
+        19,
+        15,
+        11,
+        10,
+        7,
+        5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/cN6g8v/dJMcai5fB9d/AAAAAAAAAAAAAAAAAAAAAGwZ-A6Dh5EIMyxk00UKB3zhmWsRk2XIk0wjijNzWb8D/img.png",
+        "sha256": "66d248cdae18364fbc93e4dc724e61b4954a620f69d42355f8dc7800700ba359",
+        "post_url": "https://legendstudy.com/1708",
+        "file": "1708_18.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    }
+  ],
+  "count": 2
+}

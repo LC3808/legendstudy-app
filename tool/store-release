@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build either Store artifact from one local production config; never upload."""
 import argparse
+from prepare_analytics_config import FIELDS, merge
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,8 @@ REQUIRED = {
     'ACCOUNT_DELETION_ENABLED': True,
     'ESSAY_LIVE_WRITES_ENABLED': True,
     'ESSAY_EVALUATION_REQUESTS_ENABLED': True,
+    'MOCK_DECIMAL_SCORING': True,
+    'BADGES_RELEASE_ENABLED': True,
 }
 
 
@@ -20,6 +23,7 @@ def main():
     parser.add_argument('platform', choices=['android', 'ios'])
     parser.add_argument('--config', type=Path, default=ROOT / 'config/store-rc.local.json')
     parser.add_argument('--check', action='store_true', help='Validate config without building')
+    parser.add_argument('--analytics-config', type=Path)
     args, extra = parser.parse_known_args()
     if any(x.startswith(('--dart-define', '--debug', '--profile', '--flavor', '--config')) for x in extra):
         parser.error('Use the shared production config; define/build-mode overrides are not allowed.')
@@ -42,9 +46,16 @@ def main():
     public_key = config.get('SUPABASE_PUBLISHABLE_KEY')
     if not isinstance(public_key, str) or not public_key.startswith('sb_publishable_'):
         parser.error('Existing public Supabase publishable key is required; secrets are forbidden.')
+    if args.analytics_config or str(config.get('ANALYTICS_ENABLED')).lower() == 'true':
+        try:
+            analytics = (json.loads(args.analytics_config.read_text()) if args.analytics_config
+                         else {k: config[k] for k in FIELDS})
+            config = merge(config, analytics, args.platform)
+        except (ValueError, TypeError, KeyError, OSError):
+            parser.error('Invalid Firebase config for target platform. Check --analytics-config.')
     config.update(REQUIRED)  # Preserve every other existing production define.
     if args.check:
-        print('PRODUCTION_CONFIG_PASS: existing defines preserved; all three release flags true.')
+        print('PRODUCTION_CONFIG_PASS: existing defines preserved; required release flags true; MOCK_DECIMAL_SCORING=true; BADGES_RELEASE_ENABLED=true.')
         return 0
     if args.platform == 'android' and not (ROOT / 'android/key.properties').is_file():
         parser.error('Android upload signing required: configure ignored android/key.properties first.')

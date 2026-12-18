@@ -1,0 +1,82 @@
+{
+  "status": "PRODUCTION_INSTALLED_OFF_20261208",
+  "install_off": true,
+  "policy_approved": true,
+  "production_grants": 0,
+  "sequence": [
+    "00_preflight.sql",
+    "01_install_off.sql",
+    "02_verify.sql",
+    "06_dry_run_five.sql",
+    "07_dry_run_page.sql",
+    "03_enable_after_approval.sql"
+  ],
+  "rollback": "04_disable_preserve.sql",
+  "reapply": "05_reapply_off.sql",
+  "dependencies": [
+    "G installed OFF",
+    "existing pg_cron; no extension installed by candidate",
+    "Owner policy approval and G activation separately required before H enable",
+    "G notification-extension required before notifications_enabled"
+  ],
+  "schedule_candidate": "*/2 * * * *; batch10; timeout45s; maximum720 idle queries/day; no external request or AI",
+  "owner_approval_required": [
+    "G payout/version activation",
+    "H execution and notification activation",
+    "historical award/backfill execution"
+  ],
+  "limitations": [
+    "dry_run cross-page source snapshot not guaranteed; fixed cutoff and source digests required",
+    "actual cron runtime must be tested separately from manually invoking tick",
+    "threshold historical achieved_at remains null where existing engine cannot reconstruct; never invent date"
+  ],
+  "files": {
+    "00_preflight.sql": "e0031c967883771b630904e2e72f0763cb8feadb3e98cd7f837f477efcb473df",
+    "01_install_off.sql": "90ccb268d5d271df8d166b4085f299b4d369275b4abd960d79f041a73c342093",
+    "02_verify.sql": "f68b646499fe96f3e6333645540232c40127541e550cbcd0b483a6deefd3a0a3",
+    "03_enable_after_approval.sql": "f221ba2fe97debac7681fdb12852b99c8d619cee38927edbc3c97f470ececf5a",
+    "04_disable_preserve.sql": "6eec8463547d7a0f6dc22783cbade4ec1ead7f289fedfd7f06e6176bc10449c8",
+    "05_reapply_off.sql": "e8f9be9dfdfeec2294a117308757a05dafdd36bb91546cdacc65fcb39e4ae48d",
+    "06_dry_run_five.sql": "87619890978d179034ed8b8bbbfdf42250e9c68dc4f09e8cf9b040955606e19a",
+    "07_dry_run_page.sql": "3805681ca9caec90ee85b44e153be06522be69d7c8d4bb384916a9787c5c0c36",
+    "08_monitor_readonly.sql": "14ee6377062b852bc0d76bd9023f640fce7cafa7bdbefe997114d8f1c210e4c5"
+  },
+  "monitor": "08_monitor_readonly.sql",
+  "cron_docs": [
+    "https://supabase.com/docs/guides/cron/quickstart",
+    "https://github.com/citusdata/pg_cron"
+  ],
+  "source_contract": "G final Owner-approved P01 5min policy installed OFF; H uses invoking cron owner (NULL username), no role or payout expansion.",
+  "tests": {
+    "scenario_count": 26,
+    "modes": [
+      "libpq",
+      "background worker"
+    ],
+    "results": [
+      "isolation-results-off.json",
+      "isolation-results-on.json"
+    ],
+    "production_runtime": "Installed OFF verified; active scheduler NOT_TESTED",
+    "local_upstream_cron_sha": "5cedfa472ccc83567aa23ec645925ed8489a7797",
+    "production_cron_version_observed": "1.6.4",
+    "candidate_sql_changed_after_test": false,
+    "per_mode": {
+      "libpq": 25,
+      "background_worker": 26
+    }
+  },
+  "reproduce": {
+    "command": "python3 supabase/candidates/study_badge_executor_20261206/isolation_test.py --extension-staging <official-pg_cron-DESTDIR> --pg-cron-source <pinned-official-source> --background-workers on",
+    "second_mode": "Repeat with --background-workers off; no host/DSN arguments accepted",
+    "prerequisites": "Local PostgreSQL17, compiled official pg_cron staging. Runner refuses to overwrite any existing host extension file and removes only its own temporary files in finally."
+  },
+  "known_limits": [
+    "P01–P18 approved 2026-12-07; P04/P05 period achievement ledger gap must be resolved before production payout.",
+    "Actual production role/cron owner must match preflight; pause if any unexpected grants or namespace/job/role collision.",
+    "Dry-run pages use stable cutoff but separate source snapshots; late corrections need rerun before grants.",
+    "Historical cumulative crossing timestamp unknown remains NULL.",
+    "Cron run-detail retention remains existing administrator responsibility; no automatic log deletion.",
+    "Source-trigger failure reconciliation/manual failed-queue review required; no blanket retry count reset."
+  ]
+}

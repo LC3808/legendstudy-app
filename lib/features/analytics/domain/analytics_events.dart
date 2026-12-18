@@ -18,6 +18,20 @@ String analyticsPlatform() {
 /// platform is a parameter. These are behaviour events — official completion,
 /// credit and revenue counts come from PostgreSQL, not from these.
 abstract final class AnalyticsEvents {
+  static const mealExpand = 'meal_expand';
+  static const mealBoardView = 'meal_board_view';
+  static const mealPostCreate = 'meal_post_create';
+  static const mealCommentCreate = 'meal_comment_create';
+  static const mealLike = 'meal_like';
+  static const calendarExpand = 'calendar_expand';
+  static const schoolSchedulePin = 'school_schedule_pin';
+  static const calendarMore = 'calendar_more';
+  static const mockExamSelect = 'mock_exam_select';
+  static const wrongNoteView = 'wrong_note_view';
+  static const wrongNoteDetail = 'wrong_note_detail';
+  static const wrongNotePaperView = 'wrong_note_paper_view';
+  static const mockScoresView = 'mock_scores_view';
+  static const resultCutoffView = 'result_cutoff_view';
   static const menuView = 'menu_view';
   static const menuClick = 'menu_click';
   static const materialSearch = 'material_search';

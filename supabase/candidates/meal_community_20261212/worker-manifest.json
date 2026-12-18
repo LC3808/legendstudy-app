@@ -1,0 +1,55 @@
+{
+  "project": "stlhijzpjfgwwdgunlsd",
+  "function": "account-deletion-worker",
+  "before_version": 39,
+  "verified_on": "2026-12-12",
+  "changed_files": [
+    "storage.ts"
+  ],
+  "files": {
+    "apple-client-secret.ts": {
+      "before": "c16a1683aba383088ed493b158bd196e120985b043f1572ad2714e4ee1e6e2ef",
+      "after": "c16a1683aba383088ed493b158bd196e120985b043f1572ad2714e4ee1e6e2ef"
+    },
+    "apple-revoke.ts": {
+      "before": "67db714b1726901f891bdfc9d697260ae557017525bec8a67f964de5f7ba0d9d",
+      "after": "67db714b1726901f891bdfc9d697260ae557017525bec8a67f964de5f7ba0d9d"
+    },
+    "http.ts": {
+      "before": "484d4a135e4f19e3adeb1b726cf70462102a5d00425248c2a0cd502736af2dc7",
+      "after": "484d4a135e4f19e3adeb1b726cf70462102a5d00425248c2a0cd502736af2dc7"
+    },
+    "storage.ts": {
+      "before": "0df0edfb36137ce94bd190f658993e7c02583430cb1462744c1cc99a8cb43402",
+      "after": "73bc5718b61125ef365ab3161fb443f9292fca7756a05b5849e5c900088ff985"
+    },
+    "apple-token-exchange.ts": {
+      "before": "f3dd2ea41c4d9d2b1f1bf1e7d140db372690ba925e9053eb75fe75253e365263",
+      "after": "f3dd2ea41c4d9d2b1f1bf1e7d140db372690ba925e9053eb75fe75253e365263"
+    },
+    "benefit-diagnostics.ts": {
+      "before": "54b45a1fdecb5b84211fd057b1e9fc38694a40b2b45a64fac39ba93f9c92c344",
+      "after": "54b45a1fdecb5b84211fd057b1e9fc38694a40b2b45a64fac39ba93f9c92c344"
+    },
+    "index.ts": {
+      "before": "f5a1479b4a7a814a350dad6c66afe56d1ca7926cfac1706ae4a66d8a20352da6",
+      "after": "f5a1479b4a7a814a350dad6c66afe56d1ca7926cfac1706ae4a66d8a20352da6"
+    },
+    "auth-boundaries.ts": {
+      "before": "c365157e90c892c8aeba286f6f7391dcd92519dd99c2ded7a32edb483dc7e7c9",
+      "after": "c365157e90c892c8aeba286f6f7391dcd92519dd99c2ded7a32edb483dc7e7c9"
+    },
+    "apple-provider.ts": {
+      "before": "2bef4ec94d28e7a7552365160d053f0e0a1cd3c3dc200942996e57e7b58c3256",
+      "after": "2bef4ec94d28e7a7552365160d053f0e0a1cd3c3dc200942996e57e7b58c3256"
+    },
+    "server.ts": {
+      "before": "de0303df8b2501a0b482a663ac1afd0c7780293dce70f39014ccb8a0ed727456",
+      "after": "de0303df8b2501a0b482a663ac1afd0c7780293dce70f39014ccb8a0ed727456"
+    },
+    "worker.ts": {
+      "before": "d0408e2084c2a0fca228bb3c13890e482bc49e036b3ed9fd2275713ca49ccb4e",
+      "after": "d0408e2084c2a0fca228bb3c13890e482bc49e036b3ed9fd2275713ca49ccb4e"
+    }
+  }
+}

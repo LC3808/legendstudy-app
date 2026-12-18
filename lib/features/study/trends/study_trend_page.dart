@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/widgets/shell_widgets.dart';
+import '../../../core/theme/app_theme.dart';
 import '../study_providers.dart';
 import '../domain/study_models.dart';
 import 'study_trends.dart';
@@ -28,13 +29,18 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
     if (!study.ready) return const Center(child: CircularProgressIndicator());
     return ShellPage(
       children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: IconButton(
-            tooltip: '공부 추이 새로고침',
-            onPressed: () => ref.invalidate(trendRemoteProvider(range)),
-            icon: const Icon(Icons.refresh),
-          ),
+        Row(
+          children: [
+            const Expanded(child: AppHeader(title: '학습 통계')),
+            Align(
+              alignment: Alignment.centerRight,
+              child: IconButton(
+                tooltip: '공부 추이 새로고침',
+                onPressed: () => ref.invalidate(trendRemoteProvider(range)),
+                icon: const Icon(Icons.refresh),
+              ),
+            ),
+          ],
         ),
         Wrap(
           spacing: 8,
@@ -102,56 +108,237 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  '${switch (period) {
-                    TrendPeriod.daily => '오늘',
-                    TrendPeriod.weekly => '이번 주',
-                    TrendPeriod.monthly => '이번 달',
-                  }} ${studyDuration(totals.last)}',
-                  style: Theme.of(context).textTheme.titleLarge,
+                LsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('공부시간 합계', topPadding: 0),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final stacked =
+                              constraints.maxWidth < 290 ||
+                              MediaQuery.textScalerOf(context).scale(16) > 22;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              for (final entry in [
+                                ('오늘', summary[0], const Color(0xFF1D4ED8)),
+                                ('이번 주', summary[1], const Color(0xFF0F766E)),
+                                ('이번 달', summary[2], const Color(0xFF6D28D9)),
+                              ].indexed)
+                                SizedBox(
+                                  width: entry.$1 == 0 || stacked
+                                      ? constraints.maxWidth
+                                      : (constraints.maxWidth - 12) / 2,
+                                  child: Semantics(
+                                    container: true,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        color: entry.$2.$3.withValues(
+                                          alpha: .06,
+                                        ),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            entry.$2.$1,
+                                            style: AppTokens.secondary,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            studyDuration(entry.$2.$2),
+                                            style:
+                                                (entry.$1 == 0
+                                                        ? AppTokens.hero
+                                                        : AppTokens
+                                                              .sectionTitle)
+                                                    .copyWith(
+                                                      color: entry.$2.$3,
+                                                    ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '현재까지 누적된 공부시간이에요.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
                 ),
-                const Text('현재 기간은 진행 중이에요.'),
-                Text(
-                  '오늘 ${studyDuration(summary[0])} · 이번 주 ${studyDuration(summary[1])} · 이번 달 ${studyDuration(summary[2])}',
-                ),
-                Text(
-                  '이번 주 하루 평균 ${studyDuration(summary[1] ~/ day.weekday)} (월요일~오늘)',
-                ),
-                Text(
-                  '지난주 전체 ${studyDuration(summary[3])} · 현재까지 ${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
-                ),
-                const Text('진행 중인 이번 주와 완료된 지난주를 비교해요.'),
-                const SizedBox(height: 12),
-                StudyGoals(study: study, today: summary[0], week: summary[1]),
-                const Divider(),
-                const Text('선택한 현재 기간의 과목별 공부시간'),
-                for (final entry in subjects.entries)
-                  Text('${entry.key} · ${studyDuration(entry.value)}'),
-                if (subjects.containsKey('과목 겹침'))
-                  const Text('다른 기기의 서로 다른 과목이 겹친 시간은 한 번만 별도로 계산해요.'),
-                if (subjects.isEmpty) const Text('아직 과목별 공부 기록이 없어요.'),
                 const SizedBox(height: 16),
-                Text(
-                  '${dates.first.month}.${dates.first.day} ~ ${day.month}.${day.day}',
+                LsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('학습 추이', topPadding: 0),
+                      Text(
+                        '${dates.first.month}.${dates.first.day} ~ ${day.month}.${day.day}',
+                      ),
+                      StudyBarChart(
+                        dailyDetails: period == TrendPeriod.daily,
+                        labels: trendLabels(period, dates),
+                        descriptions: dates
+                            .map((d) => '${d.year}.${d.month}.${d.day}')
+                            .toList(),
+                        totals: totals,
+                      ),
+                      if (max == 0) const Text('아직 공부 기록이 없어요.'),
+                      const Divider(),
+                      Text(trendComment(records, day, period)),
+                      const SizedBox(height: 8),
+                      const Text(
+                        '완료된 기간의 총 공부시간을 비교해요. 이번 기간과 진행 중인 기록은 비교에서 제외해요.',
+                      ),
+                    ],
+                  ),
                 ),
-                StudyBarChart(
-                  dailyDetails: period == TrendPeriod.daily,
-                  labels: trendLabels(period, dates),
-                  descriptions: dates
-                      .map((d) => '${d.year}.${d.month}.${d.day}')
-                      .toList(),
-                  totals: totals,
+                const SizedBox(height: 16),
+                LsCard(
+                  level: LsSurfaceLevel.flat,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('이번 주 살펴보기', topPadding: 0),
+                      _TimeRow(
+                        label: '하루 평균',
+                        value: studyDuration(summary[1] ~/ day.weekday),
+                        detail: '월요일~오늘 기준',
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '지난주 전체',
+                        value: studyDuration(summary[3]),
+                        detail: '지난 월요일~일요일',
+                      ),
+                      const Divider(height: 1),
+                      _TimeRow(
+                        label: '지난주 전체 대비',
+                        value:
+                            '${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
+                        detail: '이번 주 현재까지',
+                        accent: const Color(0xFF1D4ED8),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '진행 중인 이번 주와 완료된 지난주를 비교해요.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
                 ),
-                if (max == 0) const Text('아직 공부 기록이 없어요.'),
-                const Divider(),
-                Text(trendComment(records, day, period)),
-                const SizedBox(height: 8),
-                const Text('완료된 기간의 총 공부시간을 비교해요. 이번 기간과 진행 중인 기록은 비교에서 제외해요.'),
+                const SizedBox(height: 16),
+                LsCard(
+                  child: StudyGoals(
+                    study: study,
+                    today: summary[0],
+                    week: summary[1],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                LsCard(
+                  level: LsSurfaceLevel.flat,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SectionHeader('과목별 공부시간', topPadding: 0),
+                      const Text('선택한 현재 기간의 과목별 공부시간'),
+                      for (final entry in subjects.entries)
+                        Text('${entry.key} · ${studyDuration(entry.value)}'),
+                      if (subjects.containsKey('과목 겹침'))
+                        const Text('다른 기기의 서로 다른 과목이 겹친 시간은 한 번만 별도로 계산해요.'),
+                      if (subjects.isEmpty) const Text('아직 과목별 공부 기록이 없어요.'),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
               ],
             );
           },
         ),
       ],
+    );
+  }
+}
+
+/// Labels and values remain paired even at large accessibility text sizes.
+class _TimeRow extends StatelessWidget {
+  const _TimeRow({
+    required this.label,
+    required this.value,
+    this.detail,
+    this.accent,
+  });
+  final String label;
+  final String value;
+  final String? detail;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = accent ?? theme.colorScheme.onSurface;
+    return Semantics(
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final stacked =
+                constraints.maxWidth < 250 ||
+                MediaQuery.textScalerOf(context).scale(16) > 22;
+            final caption = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (detail != null) ...[
+                  const SizedBox(height: 4),
+                  Text(detail!, style: theme.textTheme.bodySmall),
+                ],
+              ],
+            );
+            final amount = Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
+            );
+            if (stacked) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [caption, const SizedBox(height: 8), amount],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(child: caption),
+                const SizedBox(width: 12),
+                Flexible(child: amount),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

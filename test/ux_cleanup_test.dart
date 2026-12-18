@@ -42,8 +42,9 @@ void main() {
           child: MaterialApp(
             theme: AppTheme.light,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(scale)),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(scale)),
               child: child!,
             ),
             home: Scaffold(body: child),
@@ -77,11 +78,11 @@ void main() {
       });
     }
   }
-  test('primary and secondary use existing navy and neutral tokens', () {
+  test('primary blue action and neutral secondary use shared tokens', () {
     final theme = AppTheme.light;
     expect(
       theme.filledButtonTheme.style!.backgroundColor!.resolve({}),
-      AppTokens.textPrimary,
+      AppTokens.primary,
     );
     expect(
       theme.filledButtonTheme.style!.foregroundColor!.resolve({}),

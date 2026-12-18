@@ -240,7 +240,13 @@ void main() {
       expect(c.mockSetup!.title, '2026학년도 모의고사');
       expect(c.mockSetup!.subject, '영어');
       expect(papers.prepared.single, 'exam-a-영어');
-      await tap(find.byKey(const Key('mock-duration')));
+      await tap(
+        find.byWidgetPredicate(
+          (w) =>
+              w is DropdownButtonFormField<String> &&
+              w.key.toString().contains('mock-duration-'),
+        ),
+      );
       await tap(find.text('수학 100분').last);
       expect(c.mockSetup!.subject, '영어');
       await tap(find.text('시험 시작'));

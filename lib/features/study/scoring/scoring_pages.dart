@@ -1,3 +1,6 @@
+import 'mock_result_history.dart';
+import '../../lab/mock_results_panel.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -96,9 +99,14 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                   children: [
                     Semantics(
                       label: '남은 시간',
-                      child: Text(
-                        timerDigits(c.remainingMs.clamp(0, 43200000)),
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      value:
+                          '${(c.remainingMs.clamp(0, 43200000) / 60000).ceil()}분',
+                      liveRegion: false,
+                      child: ExcludeSemantics(
+                        child: Text(
+                          timerDigits(c.remainingMs.clamp(0, 43200000)),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
                     Text('답안 ${draft.answered} / ${draft.answers.length}'),
@@ -108,6 +116,14 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                       const Text('일시정지 중'),
                     if (d.frozen) Text('미응답 ${draft.unanswered}문항'),
                   ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: LinearProgressIndicator(
+                  value: draft.answered / draft.answers.length,
+                  semanticsLabel:
+                      '답안 입력 ${draft.answered} / ${draft.answers.length}문항',
                 ),
               ),
               TextButton(
@@ -219,22 +235,10 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                                             style: TextButton.styleFrom(
                                               minimumSize: const Size(48, 48),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? const Color(0xFF161616)
-                                                  : null,
-                                              disabledForegroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? Colors.white
-                                                  : null,
-                                              disabledBackgroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? const Color(0xFF161616)
-                                                  : null,
                                               foregroundColor:
-                                                  draft.answers[n - 1] == choice
-                                                  ? Colors.white
-                                                  : AppTokens.textPrimary,
+                                                  AppTokens.textPrimary,
+                                              disabledForegroundColor:
+                                                  AppTokens.textSecondary,
                                             ),
                                             onPressed: enabled
                                                 ? () => c.selectAnswer(
@@ -245,11 +249,54 @@ class _AnswerEntryPageState extends State<AnswerEntryPage> {
                                                         : choice,
                                                   )
                                                 : null,
-                                            child: Text(
-                                              ['①', '②', '③', '④', '⑤'][choice -
-                                                  1],
-                                              style: const TextStyle(
-                                                fontSize: 18,
+                                            child: Container(
+                                              key: ValueKey(
+                                                'answer-mark-$n-$choice',
+                                              ),
+                                              alignment: Alignment.center,
+                                              width:
+                                                  (32 *
+                                                          MediaQuery.textScalerOf(
+                                                            context,
+                                                          ).scale(1))
+                                                      .clamp(32, 44),
+                                              height:
+                                                  (32 *
+                                                          MediaQuery.textScalerOf(
+                                                            context,
+                                                          ).scale(1))
+                                                      .clamp(32, 44),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color:
+                                                    draft.answers[n - 1] ==
+                                                        choice
+                                                    ? AppTokens.primary
+                                                    : null,
+                                                border: Border.all(
+                                                  color:
+                                                      draft.answers[n - 1] ==
+                                                          choice
+                                                      ? AppTokens.primary
+                                                      : AppTokens.cardBorder,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                '$choice',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  height: 1.1,
+                                                  fontWeight:
+                                                      draft.answers[n - 1] ==
+                                                          choice
+                                                      ? FontWeight.w700
+                                                      : FontWeight.w400,
+                                                  color:
+                                                      draft.answers[n - 1] ==
+                                                          choice
+                                                      ? Colors.white
+                                                      : AppTokens.textPrimary,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -344,13 +391,23 @@ class ScoringAttemptView extends StatelessWidget {
       );
     }
     final epoch = study.viewGeneration;
-    return ScoringResultView(
-      attempt: a,
-      guest: study.guest,
-      sessionChanges: study,
-      canReadResult: () =>
-          study.viewGeneration == epoch &&
-          study.attempts.any((row) => row.id == a.id),
+    Widget result(MockResultRecord? stored, String? gradeMessage) =>
+        ScoringResultView(
+          attempt: a,
+          guest: study.guest,
+          storedResult: stored,
+          gradeMessage: gradeMessage,
+          sessionChanges: study,
+          canReadResult: () =>
+              study.viewGeneration == epoch &&
+              study.attempts.any((row) => row.id == a.id),
+        );
+    if (study.signedInOwner == null) return result(null, null);
+    return MockResultSyncNotice(
+      key: ValueKey(a.id),
+      attemptId: a.id,
+      owner: study.signedInOwner!,
+      resultBuilder: result,
     );
   }
 }

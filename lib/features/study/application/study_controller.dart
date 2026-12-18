@@ -211,6 +211,7 @@ class StudyController extends ChangeNotifier with WidgetsBindingObserver {
       offset = 0,
       lastCompletedMs = 0;
   String? _identity;
+  String? get signedInOwner => ready ? _identity : null;
   String _owner = 'guest';
   int _epoch = 0;
   bool _alive = true, _loaded = false, _tickInFlight = false;

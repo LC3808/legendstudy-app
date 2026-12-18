@@ -90,10 +90,12 @@ class SourceCatalogPage extends ConsumerWidget {
   const SourceCatalogPage({
     super.key,
     this.catalog,
+    this.initialUniversity,
     this.rewriteRun,
     this.rewriteOwner,
   });
   final String? rewriteOwner;
+  final String? initialUniversity;
   final Future<SourceCatalog>? catalog;
   final Map<String, dynamic>? rewriteRun;
   @override
@@ -121,6 +123,7 @@ class SourceCatalogPage extends ConsumerWidget {
     return _SourceSelection(
       key: ValueKey(owner),
       owner: owner,
+      initialUniversity: rewriteRun == null ? initialUniversity : null,
       catalog: catalog,
       rewriteRun: rewriteRun,
       loadCatalog: (university) async {
@@ -439,6 +442,16 @@ class _SourceSelectionState extends ConsumerState<_SourceSelection>
               controller: catalogScroll,
               padding: const EdgeInsets.all(20),
               children: [
+                const Text(
+                  '대학별 평가 기준에 맞춰, 내 답안을 점검하고 다시 고쳐써 보세요.',
+                  style: AppTokens.body,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  '긴 답안을 작성하거나 결과를 자세히 살펴볼 때는 웹에서 더 편리하게 이용할 수 있어요.',
+                  style: AppTokens.secondary,
+                ),
+                const SizedBox(height: 16),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -456,7 +469,7 @@ class _SourceSelectionState extends ConsumerState<_SourceSelection>
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: AppTokens.space8,
                                     ),
-                                    minimumSize: const Size(0, 44),
+                                    minimumSize: const Size(48, 48),
                                     tapTargetSize:
                                         MaterialTapTargetSize.shrinkWrap,
                                     foregroundColor: AppTokens.textPrimary,
@@ -586,9 +599,9 @@ class _SourceSelectionState extends ConsumerState<_SourceSelection>
                                 children: [
                                   Text(
                                     u['name'] as String,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
                                   ),
                                   const SizedBox(height: 4),
                                   if (service.isLoading ||
@@ -1716,7 +1729,7 @@ class _SourceWriterState extends ConsumerState<_SourceWriter> {
                               style: FilledButton.styleFrom(
                                 backgroundColor: AppTokens.textPrimary,
                                 foregroundColor: Colors.white,
-                                minimumSize: const Size(0, 44),
+                                minimumSize: const Size(48, 48),
                               ),
                               onPressed: null,
                               icon: const SizedBox(
@@ -1735,7 +1748,7 @@ class _SourceWriterState extends ConsumerState<_SourceWriter> {
                                 side: const BorderSide(
                                   color: AppTokens.majorSurfaceBorder,
                                 ),
-                                minimumSize: const Size(0, 44),
+                                minimumSize: const Size(48, 48),
                               ),
                               onPressed:
                                   syncBusy ||

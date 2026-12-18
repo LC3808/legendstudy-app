@@ -1,3 +1,4 @@
+import '../../meal_community/meal_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -49,6 +50,7 @@ class _AdminFeedbackPageState extends ConsumerState<AdminFeedbackPage> {
     final state = ref.watch(adminFeedbackListProvider(_filter));
     return ShellPage(
       children: [
+        if (mealCommunityEnabled) ListTile(title: const Text('급식 자랑 관리'), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/my/admin/meals')),
         const AppHeader(title: '문의 관리', subtitle: '최신 문의부터 확인하고 상태를 관리해요.'),
         Card(
           margin: const EdgeInsets.only(bottom: 12),

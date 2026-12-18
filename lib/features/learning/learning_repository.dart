@@ -221,10 +221,14 @@ final learningRpcProvider = Provider<LearningRpc>((ref) {
 final learningRepositoryProvider = Provider(
   (ref) => LearningRepository(ref.watch(learningRpcProvider)),
 );
-final learningSummaryProvider = FutureProvider.autoDispose(
-  (ref) => ref.watch(learningRepositoryProvider).summary(),
-  retry: (_, _) => null,
-);
+final learningSummaryProvider = FutureProvider.autoDispose((ref) async {
+  // Drop the previous account immediately. Resolve the shared RPC dependency
+  // after the auth-driven widget build, when its listeners can be notified.
+  ref.watch(authStateProvider.select((a) => a.asData?.value.userId));
+  await Future<void>.value();
+  if (!ref.mounted) throw const LearningFailure();
+  return ref.watch(learningRepositoryProvider).summary();
+}, retry: (_, _) => null);
 final schoolRanksProvider = FutureProvider.autoDispose
     .family<SchoolRanks, RankQuery>((ref, query) async {
       // Clear cached ranks on profile/identity changes. Never request rankings for an unset school.

@@ -27,15 +27,29 @@ class LearningError extends StatelessWidget {
 }
 
 class ConfirmedStudySummary extends ConsumerWidget {
-  const ConfirmedStudySummary({super.key});
+  const ConfirmedStudySummary({this.home = false, super.key});
+  final bool home;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authStateProvider);
+    if (home && (auth.isLoading || auth.hasError)) {
+      return const SizedBox.shrink();
+    }
     if (auth.isLoading) return const LinearProgressIndicator();
     if (auth.hasError) {
       return LearningError(retry: () => ref.invalidate(authStateProvider));
     }
     if (auth.value?.isAuthenticated != true) return const SizedBox.shrink();
+    // Wait for the account's study history before mounting the home summary.
+    if (home &&
+        ref.watch(
+              studyControllerProvider.select(
+                (s) => s.ready && s.signedInOwner == auth.value?.userId,
+              ),
+            ) ==
+            false) {
+      return const SizedBox.shrink();
+    }
     ref.listen(
       studyControllerProvider.select(
         (s) => s.records.where((r) => r.synced).map((r) => r.id).join(','),
@@ -47,40 +61,53 @@ class ConfirmedStudySummary extends ConsumerWidget {
         ref.invalidate(schoolRankFeedProvider);
       },
     );
-    ref.listen(studyControllerProvider.select((s) => s.nowMs ~/ 60000), (_, _) {
-      // Keep day/week current; lifetime percentile refreshes on sync or explicit retry.
-      ref.invalidate(learningSummaryProvider);
-    });
-    final summary = ref.watch(learningSummaryProvider);
+    ref.listen(
+      studyControllerProvider.select(
+        (s) => (s.nowMs + 9 * 3600000) ~/ 86400000,
+      ),
+      (_, _) {
+        // Refresh once at the KST date boundary, never on timer ticks.
+        ref.invalidate(studyPercentileProvider);
+        ref.invalidate(learningSummaryProvider);
+      },
+    );
+    if (home) {
+      return const Padding(
+        padding: EdgeInsets.only(top: 8),
+        child: StudyPercentileCard(home: true),
+      );
+    }
     return LearningCard(
-      child: summary.when(
-        skipLoadingOnRefresh: false,
-        data: (s) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            StudySummaryMetrics(
-              today: s.today,
-              allTime: s.allTime,
-              week: s.week,
-            ),
-            const SizedBox(height: 16),
-            StudyPercentileCard(allTime: s.allTime),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () {
-                  ref.invalidate(learningSummaryProvider);
-                  ref.invalidate(studyPercentileProvider);
-                },
-                child: const Text('학습 현황 새로고침'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ref
+              .watch(learningSummaryProvider)
+              .when(
+                skipLoadingOnRefresh: false,
+                data: (s) => StudySummaryMetrics(
+                  today: s.today,
+                  allTime: s.allTime,
+                  week: s.week,
+                ),
+                error: (_, _) => LearningError(
+                  retry: () => ref.invalidate(learningSummaryProvider),
+                ),
+                loading: () => const LinearProgressIndicator(),
               ),
+          const SizedBox(height: 12),
+          const StudyPercentileCard(),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () {
+                ref.invalidate(learningSummaryProvider);
+                ref.invalidate(studyPercentileProvider);
+              },
+              child: const Text('학습 현황 새로고침'),
             ),
-          ],
-        ),
-        error: (_, _) =>
-            LearningError(retry: () => ref.invalidate(learningSummaryProvider)),
-        loading: () => const LinearProgressIndicator(),
+          ),
+        ],
       ),
     );
   }
@@ -117,7 +144,29 @@ class StudySummaryMetrics extends StatelessWidget {
               for (final value in values)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: value,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        value.label,
+                        style: TextStyle(
+                          color: value.color,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        value.value,
+                        style: TextStyle(
+                          color: value.color,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           );

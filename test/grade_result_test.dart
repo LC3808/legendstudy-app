@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/features/study/scoring/scoring_models.dart';
 import 'package:legendstudy_app/features/study/scoring/scoring_result_view.dart';
@@ -26,7 +27,7 @@ void main() {
       expect(
         result.gradeLabel,
         scenario.$1 == 'unavailable'
-            ? '등급 산출 불가'
+            ? '등급 산출 준비 중'
             : '${scenario.$1 == 'estimated' ? '예상 ' : ''}${scenario.$3}등급',
       );
       final restored = ScoreResult.fromJson(
@@ -73,7 +74,7 @@ void main() {
       j.remove('cutoff_source');
       final old = ScoreResult.fromJson(j);
       expect(old.grade, 1);
-      expect(old.gradeLabel, '등급 산출 불가');
+      expect(old.gradeLabel, '등급 산출 준비 중');
       expect(old.keySource, isNull);
     },
   );
@@ -151,41 +152,43 @@ void main() {
         final result = gradeResult('unavailable', choices);
         final before = jsonEncode(result.toJson());
         await t.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.light,
-            home: Scaffold(
-              body: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: ScoringResultView(
-                  attempt: ScoringAttempt(
-                    id: 'done',
-                    title: '[2024년 11월 시행] 2025학년도 수능 기출 - 문제, 답, 해설, 등급컷, 영어듣기 : 국어/수학',
-                    draft: gradeDraft('unavailable', choices),
-                    result: result,
-                    outcome: ScoringOutcome.complete,
+          ProviderScope(
+            child: MaterialApp(
+              theme: AppTheme.light,
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: ScoringResultView(
+                    attempt: ScoringAttempt(
+                      id: 'done',
+                      title: '[2024년 11월 시행] 2025학년도 수능 기출 - 문제, 답, 해설, 등급컷, 영어듣기 : 국어/수학',
+                      draft: gradeDraft('unavailable', choices),
+                      result: result,
+                      outcome: ScoringOutcome.complete,
+                    ),
+                    guest: false,
+                    sessionChanges: session,
+                    canReadResult: () => session.value,
                   ),
-                  guest: false,
-                  sessionChanges: session,
-                  canReadResult: () => session.value,
                 ),
               ),
             ),
           ),
         );
         expect(find.text('2025학년도 수능 기출'), findsOneWidget);
-        expect(find.text('등급 산출 불가'), findsNothing);
+        expect(find.text('등급 산출 준비 중'), findsOneWidget);
         expect(find.text('서버에서 채점한 결과'), findsNothing);
         expect(find.text('정답·등급 기준 출처'), findsNothing);
         expect(find.text('다시 학습으로'), findsNothing);
         expect(find.text('홈으로'), findsNothing);
-        expect(find.text('7번 · 오답'), findsNothing);
+        expect(find.text('7번 ×'), findsNothing);
         final button = find.widgetWithText(FilledButton, '답안 확인');
         await t.ensureVisible(button);
         await t.tap(button);
         await t.pumpAndSettle();
         expect(find.byType(ScoringAnswersPage), findsOneWidget);
         expect(find.text('98 / 100점'), findsNothing);
-        expect(find.text('1번 · 정답'), findsOneWidget);
+        expect(find.text('1번 ○'), findsOneWidget);
         expect(t.takeException(), isNull);
         await t.pageBack();
         await t.pumpAndSettle();
@@ -195,24 +198,21 @@ void main() {
         expect(find.text('100번'), findsOneWidget);
         await t.tap(jump);
         await t.pumpAndSettle();
-        expect(find.text('100번 · 미응답').hitTestable(), findsOneWidget);
+        expect(find.text('100번 –').hitTestable(), findsOneWidget);
         expect(
           find.bySemanticsLabel('100번, 내 답 미응답, 정답 ①, 미응답, 배점 1점'),
           findsOneWidget,
         );
-        await t.ensureVisible(find.text('7번 · 오답'));
+        await t.ensureVisible(find.text('7번 ×'));
         expect(
-          t.widget<Text>(find.text('7번 · 오답')).style!.color,
+          t.widget<Text>(find.text('7번 ×')).style!.color,
           AppTokens.dangerInk,
         );
-        expect(
-          t.widget<Text>(find.text('1번 · 정답')).style!.color,
-          AppTokens.info,
-        );
+        expect(t.widget<Text>(find.text('1번 ○')).style!.color, AppTokens.info);
         expect(t.takeException(), isNull);
         session.value = false;
         await t.pumpAndSettle();
-        expect(find.text('7번 · 오답'), findsNothing);
+        expect(find.text('7번 ×'), findsNothing);
         expect(find.text('이 계정의 결과를 확인할 수 없어요.'), findsOneWidget);
         expect(jsonEncode(result.toJson()), before);
         sem.dispose();

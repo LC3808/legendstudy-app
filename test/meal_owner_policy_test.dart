@@ -58,6 +58,9 @@ void main() {
       await t.pump(const Duration(milliseconds: 20));
       expect(find.text('예정된 급식이 없어요.'), findsNothing);
       expect(find.text('오늘 급식'), findsNothing);
+      if (const bool.fromEnvironment('MEAL_COMMUNITY_ENABLED')) {
+        expect(find.byKey(const Key('meal-community-entry')), findsOneWidget);
+      }
       if (failure) {
         expect(find.text('급식 정보를 불러오지 못했어요.'), findsOneWidget);
       } else {
@@ -147,7 +150,7 @@ void main() {
       now = at(14);
       await t.pump(const Duration(minutes: 1));
       await t.pumpAndSettle();
-      expect(find.text('다음 급식'), findsOneWidget);
+      expect(find.text('내일 급식'), findsOneWidget);
       expect(find.text('9월 22일'), findsOneWidget);
       now = at(24);
       t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -200,7 +203,7 @@ void main() {
       expect(find.text('20260921 석식 메뉴'), findsOneWidget);
       await t.tap(find.byKey(const Key('meal-expand')));
       await t.pumpAndSettle();
-      expect(find.text('다음 급식'), findsOneWidget);
+      expect(find.text('내일 급식'), findsOneWidget);
       expect(find.text('20260921 석식 메뉴'), findsNothing);
       semantics.dispose();
       expect(t.takeException(), isNull);
@@ -240,7 +243,7 @@ void main() {
       now = at(19);
       active.value = true;
       await t.pumpAndSettle();
-      expect(find.text('다음 급식'), findsOneWidget);
+      expect(find.text('내일 급식'), findsOneWidget);
       now = at(24);
       await t.pump(const Duration(hours: 5));
       await t.pumpAndSettle();

@@ -75,13 +75,16 @@ void main() {
           appBar: AppBar(title: const Text('시험 결과')),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
-            child: ScoringResultView(attempt: sampleAttempt(), guest: true),
+            child: ScoringResultView(
+              attempt: sampleAttempt(sameExam: true),
+              guest: true,
+            ),
           ),
         ),
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('추정 등급 · 1등급'), findsOneWidget);
+    expect(find.bySemanticsLabel('예상 등급, 예상 1등급'), findsOneWidget);
     expect(t.takeException(), isNull);
     await capture(t, 'estimated-grade');
   });
@@ -147,7 +150,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text('88 / 100점'), findsOneWidget);
+      expect(find.text('88 / 100점', findRichText: true), findsOneWidget);
       expect(find.text('2025학년도 수능 기출 · 수학 · 기하'), findsOneWidget);
       expect(find.text('수학 · 기하'), findsNothing);
       expect(t.takeException(), isNull);
@@ -157,7 +160,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       if (scale == 1) await capture(t, 'answers');
-      await t.ensureVisible(find.text('30번 · 오답'));
+      await t.ensureVisible(find.text('30번 ×'));
       await t.pumpAndSettle();
       expect(find.text('315'), findsOneWidget);
       expect(find.text('316'), findsOneWidget);

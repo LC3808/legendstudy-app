@@ -262,7 +262,7 @@ void main() {
       await tester.tap(find.text('${schoolA.name}로 설정하기'));
       await tester.pumpAndSettle();
       expect(c.read(schoolSelectionProvider).value?.identity, schoolA.identity);
-      expect(find.text('D-DAY'), findsOneWidget);
+      expect(find.text('D-Day · 학교 일정'), findsOneWidget);
       expect(find.textContaining('쌀밥'), findsOneWidget);
       expect(
         c.read(routerProvider).routeInformationProvider.value.uri.path,
@@ -299,7 +299,7 @@ void main() {
       c.invalidate(todayMealsProvider);
       await tester.pumpAndSettle();
       expect(find.text('급식 정보를 불러오지 못했어요.'), findsOneWidget);
-      expect(find.text('D-DAY'), findsOneWidget);
+      expect(find.text('D-Day · 학교 일정'), findsOneWidget);
       repo.failMeals = false;
       await tester.tap(find.text('다시 시도'));
       await tester.pumpAndSettle();

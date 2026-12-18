@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_config.dart';
 import 'scoring_models.dart';
+import 'mock_result_history.dart';
 
 class ScoringFailure implements Exception {
   const ScoringFailure();
@@ -58,12 +59,14 @@ abstract interface class ScoringRepository {
   Future<ScoreResult> submit(ScoringAttempt attempt);
 }
 
-class SupabaseScoringRepository implements ScoringRepository {
+class SupabaseScoringRepository
+    implements ScoringRepository, MockResultHistoryRepository {
   SupabaseScoringRepository(
     this.config,
     this.transport, {
     this.owner,
     String? token,
+    this.decimalScoring = const bool.fromEnvironment('MOCK_DECIMAL_SCORING'),
   }) : _token = token;
   factory SupabaseScoringRepository.bind(
     SupabaseClient? client,
@@ -83,6 +86,10 @@ class SupabaseScoringRepository implements ScoringRepository {
   @override
   final String? owner;
   final String? _token;
+  final bool decimalScoring;
+  String get _availabilityPath => decimalScoring
+      ? 'mock_exam_scoring_availability_v3'
+      : 'mock_exam_scoring_availability';
   Future<dynamic> _request(
     String path, {
     Map<String, String>? query,
@@ -126,7 +133,7 @@ class SupabaseScoringRepository implements ScoringRepository {
       .map((v) => Map<String, dynamic>.from(v as Map))
       .toList();
   Future<void> _current(MockScoringAvailability a) async {
-    final rows = await _rows('mock_exam_scoring_availability', {
+    final rows = await _rows(_availabilityPath, {
       'select': '*',
       'exam_subject_id': 'eq.${a.examSubjectId}',
       'paper_variant': 'eq.${a.paperVariant}',
@@ -137,7 +144,7 @@ class SupabaseScoringRepository implements ScoringRepository {
         rows.single['grade_cutoff_version_id'] != a.gradeCutoffVersionId ||
         rows.single['availability'] != 'scoring_available' ||
         rows.single['scoring_version'] != a.scoringVersion ||
-        (a.scoringVersion == 'mixed-v2' &&
+        (a.scoringVersion != 'mcq5-v1' &&
             rows.single['verification_status'] != 'READY')) {
       throw const ScoringStale();
     }
@@ -153,7 +160,7 @@ class SupabaseScoringRepository implements ScoringRepository {
     final seen = <String>{};
     for (var page = 0; ; page++) {
       if (page == maxPages) throw const ScoringFailure();
-      final batch = await _rows('mock_exam_scoring_availability', {
+      final batch = await _rows(_availabilityPath, {
         'select': '*',
         'availability': 'eq.scoring_available',
         'order': 'exam_subject_id,paper_variant',
@@ -248,7 +255,7 @@ class SupabaseScoringRepository implements ScoringRepository {
     if (owner == null) {
       await _current(a);
       final questions = await _rows('exam_questions', {
-        'select': a.scoringVersion == 'mixed-v2'
+        'select': a.scoringVersion != 'mcq5-v1'
             ? 'question_number,answer_type,accepted_answers,all_credit,points,question_id,unit,domain,item_type'
             : 'question_number,correct_answer,points',
         'answer_key_version_id': 'eq.${a.answerKeyVersionId}',
@@ -264,7 +271,7 @@ class SupabaseScoringRepository implements ScoringRepository {
       final keySource = ScoringSource.fromJson(keys.single);
       scoringCheck(keySource.version == a.answerKeyVersion);
       ScoringSource? cutoffSource;
-      List<int>? cutoffs;
+      List<num>? cutoffs;
       var certainty = 'unavailable';
       if (a.gradeCutoffVersionId != null) {
         final rows = await _rows('grade_cutoff_versions', {
@@ -273,16 +280,17 @@ class SupabaseScoringRepository implements ScoringRepository {
           'limit': '2',
         });
         scoringCheck(rows.length == 1);
-        cutoffs = (rows.single['minimum_scores'] as List).cast<int>();
+        cutoffs = (rows.single['minimum_scores'] as List).cast<num>();
         certainty = rows.single['certainty'] as String;
         cutoffSource = ScoringSource.fromJson(rows.single);
       }
-      final score = a.scoringVersion == 'mixed-v2'
+      final score = a.scoringVersion != 'mcq5-v1'
           ? scoreMixed(
               questions,
               attempt.draft.answers,
               minimumScores: cutoffs,
               certainty: certainty,
+              scoringVersion: a.scoringVersion,
             )
           : scoreMcq5(
               questions
@@ -295,7 +303,7 @@ class SupabaseScoringRepository implements ScoringRepository {
                   )
                   .toList(),
               attempt.draft.answers,
-              minimumScores: cutoffs,
+              minimumScores: cutoffs?.map(integralScore).toList(),
               certainty: certainty,
             );
       scoringCheck(
@@ -317,6 +325,111 @@ class SupabaseScoringRepository implements ScoringRepository {
         confirmed = _validate(fetched, attempt);
     scoringCheck(jsonEncode(first.toJson()) == jsonEncode(confirmed.toJson()));
     return confirmed;
+  }
+
+  @override
+  Future<MockResultFilters> filters() async {
+    if (owner == null) throw const ScoringFailure();
+    return MockResultFilters.fromJson(
+      Map<String, dynamic>.from(
+        await _request('rpc/own_mock_result_filters', body: {}) as Map,
+      ),
+    );
+  }
+
+  @override
+  Future<List<MockResultRecord>> results(MockResultQuery query) async {
+    if (owner == null) throw const ScoringFailure();
+    final data = await _request(
+      'rpc/list_own_mock_results',
+      body: query.payload(),
+    );
+    if (data is! List || data.length > 21) throw const ScoringFailure();
+    final rows = data
+        .map(
+          (v) => MockResultRecord.fromJson(Map<String, dynamic>.from(v as Map)),
+        )
+        .toList();
+    final ids = <String>{};
+    for (var i = 0; i < rows.length; i++) {
+      final r = rows[i];
+      scoringCheck(
+        ids.add(r.id) &&
+            (query.year == null || r.year == query.year) &&
+            (query.gradeLevel == null || r.gradeLevel == query.gradeLevel) &&
+            (query.subjectId == null || r.subjectId == query.subjectId) &&
+            (query.attemptId == null || r.id == query.attemptId),
+      );
+      final at = i == 0 ? query.beforeAt : rows[i - 1].submittedAt;
+      final id = i == 0 ? query.beforeId : rows[i - 1].id;
+      if (at != null && id != null) {
+        scoringCheck(
+          r.submittedAt.isBefore(at) ||
+              (r.submittedAt == at && r.id.compareTo(id) < 0),
+        );
+      }
+    }
+    return rows;
+  }
+
+  @override
+  Future<ScoringAttempt> resultDetail(MockResultRecord record) async {
+    if (owner == null) throw const ScoringFailure();
+    final row = Map<String, dynamic>.from(
+      await _request(
+        'rpc/fetch_own_mock_attempt',
+        body: {'p_attempt_id': record.id},
+      ) as Map,
+    );
+    final score = ScoreResult.fromJson(row);
+    scoringCheck(
+      row['id'] == record.id &&
+          row['user_id'] == owner &&
+          row['answer_key_version_id'] == record.keyId &&
+          row['exam_subject_id'] == record.examSubjectId &&
+          row['paper_variant'] == record.variant &&
+          score.rawScore == record.rawScore &&
+          score.maxScore == record.maxScore &&
+          score.submittedAt == record.submittedAt &&
+          score.keySource != null,
+    );
+    final draft = AnswerDraft(
+      MockScoringAvailability.fromJson({
+        'exam_subject_id': record.examSubjectId,
+        'paper_variant': record.variant,
+        'answer_key_version_id': record.keyId,
+        'answer_key_version': score.keySource!.version,
+        'question_count': score.answers.length,
+        'max_score': score.maxScore,
+        'grade_cutoff_version_id': row['grade_cutoff_version_id'],
+        'grade_status': score.gradeStatus,
+        'scoring_version': row['scoring_version'],
+        'verification_status': 'READY',
+        'availability': 'scoring_available',
+      }),
+      score.answers
+          .map(
+            (a) => AnswerEntryQuestion(
+              a.number,
+              a.points,
+              answerType: a.answerType,
+            ),
+          )
+          .toList(),
+      score.answers.map((a) => a.submitted).toList(),
+    );
+    final attempt = ScoringAttempt(
+      id: record.id,
+      title: record.title,
+      subject: record.subject,
+      studyId: row['study_session_id'] as String?,
+      completedAt: record.submittedAt,
+      draft: draft,
+      result: score,
+      outcome: ScoringOutcome.complete,
+    );
+    _validate(row, attempt);
+    return attempt;
   }
 
   ScoreResult _validate(Map<String, dynamic> row, ScoringAttempt attempt) {
@@ -352,7 +465,7 @@ class SupabaseScoringRepository implements ScoringRepository {
             score.answers[i].answerType ==
                 attempt.draft.questions[i].answerType &&
             score.answers[i].points == attempt.draft.questions[i].points &&
-            (a.scoringVersion == 'mixed-v2'
+            (a.scoringVersion != 'mcq5-v1'
                 ? score.answers[i].questionId != null
                 : score.answers[i].questionId == null),
       );

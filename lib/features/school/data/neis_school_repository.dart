@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../../../core/config/app_config.dart';
 import '../domain/school.dart';
+import '../domain/school_schedule.dart';
 import '../domain/school_search_policy.dart';
 
 class SchoolServiceException implements Exception {
@@ -11,7 +12,8 @@ class SchoolServiceException implements Exception {
 }
 
 /// NEIS key remains server-side. Only the dedicated project's bounded proxy is used.
-class NeisSchoolRepository implements SchoolRepository {
+class NeisSchoolRepository
+    implements SchoolRepository, SchoolScheduleRepository {
   NeisSchoolRepository(this.client, this.config);
   final http.Client client;
   final AppConfig config;
@@ -97,5 +99,29 @@ class NeisSchoolRepository implements SchoolRepository {
           ),
         )
         .toList(growable: false);
+  }
+
+  @override
+  Future<List<SchoolScheduleEvent>> schedule(
+    String office,
+    String school,
+    String month,
+  ) async {
+    final rows = await _rows({
+      'action': 'schedule',
+      'office': office,
+      'school': school,
+      'month': month,
+    });
+    if (rows.any(
+      (r) =>
+          r['ATPT_OFCDC_SC_CODE'] != office ||
+          r['SD_SCHUL_CODE'] != school ||
+          !(r['AA_YMD'] as String).startsWith(month),
+    )) {
+      throw const SchoolServiceException();
+    }
+    return rows.map(SchoolScheduleEvent.new).toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
   }
 }

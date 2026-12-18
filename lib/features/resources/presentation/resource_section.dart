@@ -84,11 +84,8 @@ class ResourceSection extends ConsumerWidget {
                           margin: const EdgeInsets.only(bottom: 10),
                           elevation: 0,
                           color: AppTokens.background,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              AppTokens.cardRadius,
-                            ),
-                            side: const BorderSide(color: AppTokens.cardBorder),
+                          shape: const Border(
+                            bottom: BorderSide(color: AppTokens.divider),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(14),

@@ -1,3 +1,5 @@
+import '../../exams/domain/exam_metadata.dart';
+
 class ContentItem {
   const ContentItem({
     required this.id,
@@ -11,13 +13,23 @@ class ContentItem {
     this.sourceUpdatedAt,
     this.feedUpdatedAt,
     this.thumbnailUrl,
+    this.exam,
   });
   final String id, slug, contentType, title, sourceUrl;
   final String? summary, thumbnailUrl;
   final DateTime? publishedAt, sourceUpdatedAt, feedUpdatedAt;
   final bool isActive;
+  final ExamMetadata? exam;
+  static ExamMetadata? _exam(dynamic raw) {
+    if (raw is List) raw = raw.length == 1 ? raw.first : null;
+    return raw is Map<String, dynamic> && raw['content_item_id'] is String
+        ? ExamMetadata.fromJson(raw)
+        : null;
+  }
+
   factory ContentItem.fromJson(Map<String, dynamic> json) => ContentItem(
     id: json['id'] as String,
+    exam: _exam(json['discovery_exam']),
     slug: json['slug'] as String,
     contentType: json['content_type'] as String,
     title: json['title'] as String,

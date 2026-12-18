@@ -1,3 +1,8 @@
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
+import '../../meal_community/meal_repository.dart';
+import '../../meal_community/meal_pages.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -96,7 +101,7 @@ class _HomeMealCardState extends ConsumerState<HomeMealCard>
       _boundaryTimer = null;
     }
     Widget body;
-    String title = '우리 학교 · 오늘 급식';
+    String title = '오늘 급식';
     if (school.isLoading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (school.hasError) {
@@ -142,7 +147,31 @@ class _HomeMealCardState extends ConsumerState<HomeMealCard>
             );
     }
     if (school.value != null && !school.isLoading && !school.hasError) {
+      if (mealCommunityEnabled && body is! MealSummary) {
+        return LsCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _MealCommunityHeader(title: '급식', schoolName: school.value!.name),
+              const SizedBox(height: 12),
+              body,
+            ],
+          ),
+        );
+      }
       return LsCard(child: body);
+    }
+    if (mealCommunityEnabled && !school.isLoading && !school.hasError) {
+      return LsCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _MealCommunityHeader(title: title),
+            const SizedBox(height: 12),
+            body,
+          ],
+        ),
+      );
     }
     return DailyUtilityCard(
       icon: Icons.restaurant_outlined,
@@ -234,6 +263,8 @@ class _MealSummaryState extends State<MealSummary> {
         ? '오늘 급식'
         : date.compareTo(today) < 0
         ? '지난 급식'
+        : date == koreanDateOffset(widget.now, 1)
+        ? '내일 급식'
         : '다음 급식';
     final meals = all.where((m) => m.date == date).toList();
     void toggle() {
@@ -246,42 +277,46 @@ class _MealSummaryState extends State<MealSummary> {
                     dates.lastOrNull;
         }
       });
+      if (expanded) UsageActions.record(context, AnalyticsEvents.mealExpand);
       if (expanded && contextMeals == null) loadDates();
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(
-              Icons.restaurant_outlined,
-              size: 20,
-              color: AppTokens.success,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.titleMedium,
+        if (mealCommunityEnabled)
+          _MealCommunityHeader(title: label, schoolName: widget.schoolName)
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.restaurant_outlined,
+                size: 20,
+                color: AppTokens.success,
               ),
-            ),
-            if (widget.schoolName != null) ...[
-              const SizedBox(width: 12),
-              Flexible(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    widget.schoolName!,
-                    textAlign: TextAlign.right,
-                    style: AppTokens.secondary,
-                  ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
+              if (widget.schoolName != null) ...[
+                const SizedBox(width: 12),
+                Flexible(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      widget.schoolName!,
+                      textAlign: TextAlign.right,
+                      style: AppTokens.secondary,
+                    ),
+                  ),
+                ),
+              ],
             ],
-          ],
-        ),
+          ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -308,8 +343,8 @@ class _MealSummaryState extends State<MealSummary> {
           ),
         if (expanded) ...[
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: 12,
+            runSpacing: 12,
             children: [
               for (final option in dates.take(3))
                 ChoiceChip(
@@ -337,6 +372,30 @@ class _MealSummaryState extends State<MealSummary> {
               Text(meal.menuItems.join('\n')),
             ],
         ],
+        if (expanded && mealCommunityEnabled)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Consumer(
+              builder: (context, ref, _) => OutlinedButton.icon(
+                onPressed: () async {
+                  try {
+                    if (await mealReady(context, ref) && context.mounted) {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const MealComposePage(),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (context.mounted) mealSnack(context, e);
+                  }
+                },
+                icon: const Icon(Icons.add_a_photo_outlined),
+                label: const Text('급식 자랑하기'),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -348,4 +407,61 @@ String mealDateLabel(String date) =>
 String mealChipLabel(String date) {
   final day = DateTime.parse(date);
   return '${mealDateLabel(date)}(${const ['월', '화', '수', '목', '금', '토', '일'][day.weekday - 1]})';
+}
+
+class _MealCommunityHeader extends StatelessWidget {
+  const _MealCommunityHeader({required this.title, this.schoolName});
+  final String title;
+  final String? schoolName;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 4,
+      children: [
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            TextButton(
+              key: const Key('meal-community-entry'),
+              style: TextButton.styleFrom(
+                foregroundColor: const Color(0xFF176B4A),
+                padding: const EdgeInsets.only(right: 8),
+              ),
+              onPressed: () => context.push('/meals/community'),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const ExcludeSemantics(
+                    child: Text('·', style: AppTokens.secondary),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      '급식 자랑',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: const Color(0xFF176B4A),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        TextButton(
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.zero,
+            alignment: Alignment.centerLeft,
+          ),
+          onPressed: () => context.push('/my/school'),
+          child: Text(schoolName ?? '학교 설정', style: AppTokens.secondary),
+        ),
+      ],
+    ),
+  );
 }

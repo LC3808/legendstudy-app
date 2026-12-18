@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "tests_run": 20,
+  "source_commit": "64460758af9a70be5c84e93006113aef6ea29345",
+  "original_source_sha256": {
+    "supabase/validation/admissions_dday/fixture.sql": "348a178e35380aa7946c500242c7da4c22a2ffd90a7e3d8632ff5bc7df241f3a",
+    "supabase/migrations/20260926000100_day_targets.sql": "5bfd34f8c4f2a452e0c3cf6cdf47916c155f675a2c117229f1a2f1f2224ba7ba",
+    "supabase/migrations/20260930000100_day_targets_least_privilege.sql": "ea060b70b73c53be1c8f346496b5dc03ecb634eaab9f194d5e7f5d5d65ba56c5",
+    "supabase/migrations/20261008000600_student_application_foundation.sql": "92a8cfd6a235564609fd171a9ada4a17451d49bb2f3c931083ef1d044e6ba7b5",
+    "supabase/validation/admissions_dday/lifecycle_fixture.sql": "2af2bce7d2d116139cd32658f420347cb8843f4ecd00648da7332c37ca716d85",
+    "supabase/candidates/admissions_dday_20261120/preimage_my_application_save.sql": "715083246cc00ae5299c452910ff385ac44918b6834fcb55fc6e837a2a2d00b0",
+    "supabase/candidates/admissions_dday_20261120/install.sql": "f56ac57b9644d9487a25d49ed71c3ffa80b90df5b9ccde50fcf91a1f5d482e11",
+    "supabase/candidates/internal_admissions_phase1/fixture.sql": "f487501b1a131a8b36a5b099a3b5fba881fdded26ab9adfd7ef4e54b6a97866d",
+    "supabase/candidates/internal_grades_phase1/candidate.sql": "3fd220387d0f25c69990bf2ee46600a5cf25bb806024975d7cf9c588d98f2c3f",
+    "supabase/candidates/internal_admissions_phase1/candidate.sql": "36894b2badea5ea0a8c7b050b4d82d3fd91da680cd6ff5d6dbc9b67bad18743c",
+    "supabase/candidates/internal_admissions_phase1/catalog_seed.sql": "946b412809636dc5e47cbca411d6258dcf501234497eee281ca69afb2cc5b23e"
+  },
+  "official_public_events": 6,
+  "production_writes": 0,
+  "verified_at": "2026-12-12T13:47:37.290949+00:00",
+  "scope": "Pure adapter + existing deployed-equivalent SQL/RLS/lifecycle on disposable PG17; synthetic users, real official event facts; positive Auth/Storage/APPWEB not tested",
+  "interest_manifest": {
+    "status": "CANDIDATE_OFF_NOT_DEPLOYED",
+    "source_commit": "64460758af9a70be5c84e93006113aef6ea29345",
+    "existing_calendar_source_sha256": "f56ac57b9644d9487a25d49ed71c3ffa80b90df5b9ccde50fcf91a1f5d482e11",
+    "files": {
+      "interest-install.sql": "2b65bd6f86b7b305eef061e0bc69f75ea38647883df87abe8da49d2cf4a5d2ce",
+      "interest-connect-lab.sql": "9f561b7c798eb5c76b82122ad440926af2704753cfccfd69a7f41b5a4f845d4e",
+      "interest-preflight.sql": "45ff67803772f313d61e17a672de0fc71deb48edee44b4ddce5a89af010514b6",
+      "interest-off.sql": "1a6ada5e04adfbbabea8b583e0a59d2f88bc52e8c2207c4d319167c6d3bdcab1",
+      "interest-enable.sql": "91903f0c4fbb594ac3f5471c32cfc33a251b43e101ecbd38209db7c4df96662a"
+    },
+    "adapter_sha256": "a48c1d7ec7ada29adc66579ce4292a2aee1fdfd6ecef8c5a17081e3dfb5d544c",
+    "generator_sha256": "8fa26a96274a8b31e5bac46b3f7833957a65df6678d165d20d5a97d59339d741",
+    "official_records_sha256": "57673f6118707153a323b27c789af4e6d876d41c30850f30afb9d0f659318694"
+  },
+  "test_sha256": "d41e0a6489305835f5a8acf7b3d5f5c4437636ecd9058e8f66c57f36624f623c"
+}

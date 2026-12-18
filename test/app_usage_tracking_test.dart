@@ -24,6 +24,25 @@ class Recording implements AnalyticsService {
 }
 
 void main() {
+  test('only committed feature entries without identity or query data', () {
+    final sink = Recording(), tracker = UsageTracker(sink);
+    for (final path in [
+      '/lab',
+      '/lab/essay',
+      '/lab/essay?q=private',
+      '/meals/community',
+      '/meals/community',
+      '/lab/scores',
+    ]) {
+      tracker.routeChanged(Uri.parse(path));
+    }
+    expect(sink.events.where((e) => e.name != 'menu_view').map((e) => e.name), [
+      'essay_lab_view',
+      'meal_board_view',
+      'mock_scores_view',
+    ]);
+    expect(sink.events.toString(), isNot(contains('private')));
+  });
   testWidgets(
     'detail success logs Registry once, refresh does not log, failure does not log',
     (tester) async {

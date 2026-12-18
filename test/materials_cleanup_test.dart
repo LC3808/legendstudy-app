@@ -7,6 +7,17 @@ import 'package:legendstudy_app/features/resources/resource_providers.dart';
 import 'package:legendstudy_app/features/resources/presentation/resource_section.dart';
 
 void main() {
+  test('list titles use explicit sitting date while preserving source and unrelated material', () {
+    const raw = '[2026년 10월 시행] 2027학년도 10월 고3 모의고사 기출 - 문제, 답, 해설';
+    expect(
+      materialDisplayTitle(raw, 'study_material', list: true),
+      '2026년 10월 고3 모의고사',
+    );
+    expect(materialDisplayTitle(raw, 'study_material'), raw);
+    const guide = '2026년 10월 고2 모의고사 대비 방법';
+    expect(materialDisplayTitle(guide, 'study_material', list: true), guide);
+  });
+
   test('conservative display-only exam SEO suffix', () {
     const prefix = '[2026년 7월 시행] 2026학년도 7월 고3 모의고사';
     const original = '$prefix 기출 - 문제, 답, 해설, 등급컷, 영어듣기 : 국어/영어/수학/사탐/과탐';

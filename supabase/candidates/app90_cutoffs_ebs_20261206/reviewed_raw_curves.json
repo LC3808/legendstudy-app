@@ -1,0 +1,332 @@
+{
+  "rows": [
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "1c339830-6a76-5c82-b27f-2fa9dfa6d5c1",
+      "subject_label": "과학",
+      "lower_bounds": [
+        47.5,
+        43.5,
+        35.5,
+        26,
+        16.5,
+        11,
+        8.5,
+        6
+      ],
+      "upper_bounds": [
+        47.5,
+        43.5,
+        35.5,
+        26,
+        16.5,
+        11,
+        8.5,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/y4ggs/btsOx6jx4Ej/AAAAAAAAAAAAAAAAAAAAAJcX1Y-MEtzPttSw8tnxopn5Gg815B8S-UFJcFRizQbt/img.png",
+        "sha256": "6e7453cca23f5f85fb62c26b44712611401eea59f4bbd5075a2e288fd8c2c85b",
+        "post_url": "https://legendstudy.com/1666",
+        "file": "1666_4.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "d869bb34-72cc-5d88-a974-f756682c4558",
+      "exam_subject_id": "c458d262-cebb-54bd-b196-d2c9042dd696",
+      "subject_label": "사회",
+      "lower_bounds": [
+        47.5,
+        44,
+        36,
+        27,
+        18,
+        13,
+        9,
+        6.5
+      ],
+      "upper_bounds": [
+        47.5,
+        44,
+        36,
+        27,
+        18,
+        13,
+        9,
+        6.5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/WqbC9/btsOx2aGwwS/AAAAAAAAAAAAAAAAAAAAALJPJ83exLprNdRpTDZhQqvpJELiOAvcLJAZHNZuBuy5/img.png",
+        "sha256": "93bc2bcd68d8937f8a01a634489e22b39b19a418f388b96b05266adf58c9d9d7",
+        "post_url": "https://legendstudy.com/1666",
+        "file": "1666_3.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "22ff4bfb-347e-59e2-860d-69f76a12e2bb",
+      "exam_subject_id": "36145f00-efe9-5fba-ae3b-4b2bd14aa5b8",
+      "subject_label": "과학탐구",
+      "lower_bounds": [
+        47.5,
+        45,
+        38,
+        31,
+        20,
+        12,
+        9,
+        6.5
+      ],
+      "upper_bounds": [
+        47.5,
+        45,
+        38,
+        31,
+        20,
+        12,
+        9,
+        6.5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/nGKYx/btsQr7hSybj/AAAAAAAAAAAAAAAAAAAAABqMcXt7iyqZrt6B16Q0XqCHjwX10t5H3Y39t4fm35WA/img.png",
+        "sha256": "9d98a6a0628c4b86b1f443887f006fa5493814c9389644bef1ae4c5b93b88480",
+        "post_url": "https://legendstudy.com/1684",
+        "file": "1684_4.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "exam_subject_id": "a2a3a96b-02ce-5eca-9593-62e6da188d1e",
+      "subject_id": "d43cb47a-683d-57f2-9629-1988772afe74",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        47,
+        42.5,
+        34.5,
+        27.5,
+        21,
+        15,
+        10.5,
+        8
+      ],
+      "upper_bounds": [
+        47,
+        42.5,
+        34.5,
+        27.5,
+        21,
+        15,
+        10.5,
+        8
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 47,
+          "standard_score": 68,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 42.5,
+          "standard_score": 64,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 34.5,
+          "standard_score": 58,
+          "percentile": 76
+        },
+        {
+          "grade": 4,
+          "raw_score": 27.5,
+          "standard_score": 52,
+          "percentile": 60
+        },
+        {
+          "grade": 5,
+          "raw_score": 21,
+          "standard_score": 46,
+          "percentile": 39
+        },
+        {
+          "grade": 6,
+          "raw_score": 15,
+          "standard_score": 41,
+          "percentile": 23
+        },
+        {
+          "grade": 7,
+          "raw_score": 10.5,
+          "standard_score": 37,
+          "percentile": 9
+        },
+        {
+          "grade": 8,
+          "raw_score": 8,
+          "standard_score": 35,
+          "percentile": 3
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://b.jongro.co.kr/exam/ex251014/go1_cut.asp",
+        "sha256": "46b40f4a2334b772dd2094b056de5e9eae20644f3459de9ccad96da3778b9b0b",
+        "score_kind": "raw_estimate",
+        "table_title": "통합과학",
+        "assessment_context": {
+          "execution_year": 2025,
+          "exam_date": "2025-10-14",
+          "grade_level": 1
+        },
+        "verified_on": "2026-12-06",
+        "limitation": "Publisher explicitly describes raw-score reverse estimation; not official actual grade."
+      },
+      "verification": "EXACT_TITLE_AND_RAW_HEADER_CHECKED_FULL_8_ROWS",
+      "status": "PUBLISHER_EXACT_RAW_TABLE_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "36c688ae-ac69-53c6-9555-ffa35f0da03e",
+      "exam_subject_id": "8d7d7b55-d88d-50a6-853c-29123ed63f12",
+      "subject_id": "9258263d-e6ec-5e6a-a6bb-d71fc4d2b3e8",
+      "paper_variant": "공통",
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "lower_bounds": [
+        44.5,
+        41,
+        37,
+        31,
+        22,
+        15,
+        9,
+        7.5
+      ],
+      "upper_bounds": [
+        44.5,
+        41,
+        37,
+        31,
+        22,
+        15,
+        9,
+        7.5
+      ],
+      "table_rows": [
+        {
+          "grade": 1,
+          "raw_score": 44.5,
+          "standard_score": 66,
+          "percentile": 96
+        },
+        {
+          "grade": 2,
+          "raw_score": 41,
+          "standard_score": 63,
+          "percentile": 89
+        },
+        {
+          "grade": 3,
+          "raw_score": 37,
+          "standard_score": 59,
+          "percentile": 78
+        },
+        {
+          "grade": 4,
+          "raw_score": 31,
+          "standard_score": 54,
+          "percentile": 61
+        },
+        {
+          "grade": 5,
+          "raw_score": 22,
+          "standard_score": 47,
+          "percentile": 39
+        },
+        {
+          "grade": 6,
+          "raw_score": 15,
+          "standard_score": 41,
+          "percentile": 24
+        },
+        {
+          "grade": 7,
+          "raw_score": 9,
+          "standard_score": 36,
+          "percentile": 10
+        },
+        {
+          "grade": 8,
+          "raw_score": 7.5,
+          "standard_score": 34,
+          "percentile": 5
+        }
+      ],
+      "source": {
+        "name": "종로학원 동일 시험 원점수 참고",
+        "original_publisher": "종로학원",
+        "url": "https://b.jongro.co.kr/exam/ex251014/go1_cut.asp",
+        "sha256": "46b40f4a2334b772dd2094b056de5e9eae20644f3459de9ccad96da3778b9b0b",
+        "score_kind": "raw_estimate",
+        "table_title": "통합사회",
+        "assessment_context": {
+          "execution_year": 2025,
+          "exam_date": "2025-10-14",
+          "grade_level": 1
+        },
+        "verified_on": "2026-12-06",
+        "limitation": "Publisher explicitly describes raw-score reverse estimation; not official actual grade."
+      },
+      "verification": "EXACT_TITLE_AND_RAW_HEADER_CHECKED_FULL_8_ROWS",
+      "status": "PUBLISHER_EXACT_RAW_TABLE_VERIFIED_CANDIDATE"
+    }
+  ],
+  "count": 5
+}
