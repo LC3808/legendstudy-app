@@ -91,6 +91,7 @@ class _ManualScoreEntryPageState extends ConsumerState<ManualScoreEntryPage> {
   late final editing = widget.edit?.input.copy();
   int? year, grade, month;
   String? examId;
+  String csatForm = '홀수형';
   bool saving = false;
 
   // 선택 상태: 국어/수학은 단일 선택과목, 탐구는 최대 2개(examSubjectId 집합).
@@ -132,12 +133,19 @@ class _ManualScoreEntryPageState extends ConsumerState<ManualScoreEntryPage> {
 
   void _resetExam() {
     examId = null;
+    csatForm = '홀수형';
     _singleElective.clear();
     _inquiry.clear();
   }
 
   Future<void> _save(List<ScoringPaper> subjects) async {
-    final active = _activeSubjects(subjects).map((p) => _inputFor(p)).toList();
+    final active = _activeSubjects(subjects)
+        .map(
+          (p) =>
+              _inputFor(p)
+                  .copy(csatForm: p.examType == 'csat' ? csatForm : null),
+        )
+        .toList();
     await _submit(active);
   }
 
@@ -191,7 +199,7 @@ class _ManualScoreEntryPageState extends ConsumerState<ManualScoreEntryPage> {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('직접 입력한 성적을 삭제할까요?'),
-        content: Text('${widget.edit!.title} · ${editing!.subjectLabel}'),
+        content: Text('${widget.edit!.title} · ${editing!.displayLabel}'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c),
@@ -247,7 +255,7 @@ class _ManualScoreEntryPageState extends ConsumerState<ManualScoreEntryPage> {
                           Text(edit.title, style: AppTokens.sectionTitle),
                           const SizedBox(height: 16),
                           Text(
-                            editing!.subjectLabel,
+                            editing!.displayLabel,
                             style: AppTokens.cardTitle,
                           ),
                           if (edit.grade.visible) Text(edit.grade.valueLabel),
@@ -309,6 +317,19 @@ class _ManualScoreEntryPageState extends ConsumerState<ManualScoreEntryPage> {
                 const SizedBox(height: AppTokens.space4),
                 Text('응시한 과목의 점수나 등급을 입력하세요.', style: AppTokens.secondary),
                 const SizedBox(height: AppTokens.space16),
+                if (subjects.any((p) => p.examType == 'csat')) ...[
+                  SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(value: '홀수형', label: Text('홀수형')),
+                      ButtonSegment(value: '짝수형', label: Text('짝수형')),
+                    ],
+                    selected: {csatForm},
+                    onSelectionChanged: saving
+                        ? null
+                        : (forms) => setState(() => csatForm = forms.single),
+                  ),
+                  const SizedBox(height: AppTokens.space16),
+                ],
                 ..._subjectGroups(subjects),
               ],
             ],

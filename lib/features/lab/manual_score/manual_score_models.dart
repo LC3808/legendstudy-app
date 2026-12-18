@@ -50,12 +50,28 @@ class ManualSubjectInput {
   bool get rawInRange =>
       rawScore == null || (rawScore! >= 0 && rawScore! <= maxScore);
 
-  ManualSubjectInput copy() => ManualSubjectInput(
+  String get displayLabel {
+    final form = paperVariant?.split(' · ').last;
+    return form == '홀수형' || form == '짝수형'
+        ? '$subjectLabel · $form'
+        : subjectLabel;
+  }
+
+  ManualSubjectInput copy({String? csatForm}) => ManualSubjectInput(
     examSubjectId: examSubjectId,
     subjectLabel: subjectLabel,
     group: group,
     maxScore: maxScore,
-    paperVariant: paperVariant,
+    paperVariant: csatForm == null
+        ? paperVariant
+        : [
+            ...?paperVariant
+                ?.split(' · ')
+                .takeWhile(
+                  (part) => !const {'공통', '홀수형', '짝수형'}.contains(part),
+                ),
+            csatForm,
+          ].join(' · '),
     rawScore: rawScore,
     grade: grade,
   );

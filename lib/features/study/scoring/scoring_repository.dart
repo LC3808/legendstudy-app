@@ -38,6 +38,13 @@ class ScoringPaper {
   final String title;
   final String? examId, subjectLabel;
   final int? year, grade, month, academicYear;
+  bool get forAutomaticScoring =>
+      examType != 'csat' ||
+      !const {
+        '짝수형',
+        'even',
+      }.contains(availability.paperVariant?.split(' · ').last);
+
   final String? examType,
       subjectCode,
       subjectCategory,
@@ -153,7 +160,7 @@ class SupabaseScoringRepository
 
   @override
   Future<List<ScoringPaper>> availablePapers() async {
-    // A five-year catalogue exceeds one PostgREST page. Never silently return
+    // The six-year catalogue exceeds one PostgREST page. Never silently return
     // only its first 100 papers or a partially failed multi-page result.
     const pageSize = 100;
     const maxPages = 20;
