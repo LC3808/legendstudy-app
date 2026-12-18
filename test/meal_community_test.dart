@@ -422,6 +422,37 @@ void main() {
     expect(find.text('12'), findsOneWidget);
     expect(find.textContaining('완료하지 못했어요'), findsOneWidget);
   });
+  testWidgets('compose keyboard dismisses and button stays reachable', (t) async {
+    final api = FakeMeals()..fail = true;
+    await mount(t, const MealComposePage(), api);
+    await t.tap(find.text('촬영'));
+    await t.pumpAndSettle();
+    final field = find.byType(TextField);
+    await t.enterText(field, '맛있다~');
+    t.view.viewInsets = const FakeViewPadding(bottom: 320);
+    addTearDown(t.view.resetViewInsets);
+    await t.pumpAndSettle();
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isFalse);
+    await t.tap(field);
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isTrue);
+    await t.tapAt(const Offset(6, 160));
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isFalse);
+    await t.tap(field);
+    await t.pumpAndSettle();
+    final post = find.text('게시하기');
+    await t.ensureVisible(post);
+    await t.pumpAndSettle();
+    expect(t.getTopLeft(post).dy, greaterThan(t.getBottomLeft(field).dy));
+    expect(t.getBottomLeft(post).dy, lessThan(524));
+    await t.tap(post);
+    await t.pumpAndSettle();
+    expect(api.calls.where((a) => a == 'create').length, 1);
+    expect(find.text('맛있다~'), findsOneWidget);
+  });
   testWidgets('compose selection and failed submit preserve draft', (t) async {
     final api = FakeMeals()..fail = true;
     await mount(t, const MealComposePage(), api);

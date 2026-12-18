@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -130,18 +131,25 @@ class NativeMealPhotoPicker implements MealPhotoPicker {
     );
     if (file == null) return null;
     if (await file.length() > 20 * 1024 * 1024) throw const FormatException();
-    final buffer = await ui.ImmutableBuffer.fromUint8List(
-      await file.readAsBytes(),
-    );
-    final descriptor = await ui.ImageDescriptor.encoded(buffer);
-    try {
-      final maxSide = descriptor.width > descriptor.height
-          ? descriptor.width
-          : descriptor.height;
-      final ratio = maxSide > 1600 ? 1600 / maxSide : 1.0;
+    return prepareMealPhoto(await file.readAsBytes());
+  }
+}
+
+// Camera JPEG/HEIC sizes do not predict the size of the sanitized PNG.
+Future<Uint8List> prepareMealPhoto(Uint8List bytes) async {
+  final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+  ui.ImageDescriptor? descriptor;
+  try {
+    descriptor = await ui.ImageDescriptor.encoded(buffer);
+    final w = descriptor.width, h = descriptor.height;
+    final scale = math.min(1.0, 1600 / math.max(w, h));
+    // Leave headroom for server re-encoding. On retry bound even raw RGBA
+    // to 4.8 MB and always decode from the original, never the first PNG.
+    final fallback = math.sqrt(1200000 / (w * h));
+    for (final ratio in [scale, if (fallback < scale) fallback]) {
       final codec = await descriptor.instantiateCodec(
-        targetWidth: (descriptor.width * ratio).round(),
-        targetHeight: (descriptor.height * ratio).round(),
+        targetWidth: math.max(1, (w * ratio).round()),
+        targetHeight: math.max(1, (h * ratio).round()),
       );
       try {
         final frame = await codec.getNextFrame();
@@ -149,23 +157,26 @@ class NativeMealPhotoPicker implements MealPhotoPicker {
           final data = await frame.image.toByteData(
             format: ui.ImageByteFormat.png,
           );
-          if (data == null || data.lengthInBytes > 5 * 1024 * 1024) {
-            throw const FormatException();
+          if (data != null &&
+              data.lengthInBytes <= 5 * 1024 * 1024 &&
+              (data.lengthInBytes <= 4 * 1024 * 1024 ||
+                  ratio <= fallback)) {
+            return data.buffer.asUint8List(
+              data.offsetInBytes,
+              data.lengthInBytes,
+            );
           }
-          return data.buffer.asUint8List(
-            data.offsetInBytes,
-            data.lengthInBytes,
-          );
         } finally {
           frame.image.dispose();
         }
       } finally {
         codec.dispose();
       }
-    } finally {
-      descriptor.dispose();
-      buffer.dispose();
     }
+    throw const FormatException();
+  } finally {
+    descriptor?.dispose();
+    buffer.dispose();
   }
 }
 
