@@ -623,10 +623,20 @@ Android와 iOS 모두 1.0.11(93) RELEASED. Owner가 2026-12-18 지시서에서 �
 - 내신 별도 브랜치 codex/app94-school-exams-20261216은 급식 14f9eeb2·양형 81b25370 유지, 홈만 7a914cb9로 동기화. 5103cf83은 시험지 테스트라 제외. 기존 내신 성적·목표 유지, 시험지 디지털화·AI·B2B·신규 포인트·결제 제외. 내신 출시 번호는 추후 별도 확인.
 - Flutter 3.47.6. 짧은 경로에서 기존 통합 테스트의 폐기된 인자와 테스트 의존성 선언을 수정해 analyze PASS. 급식·수능 41, 홈·배지·학습·검색 등 94, 신규 홈 6건 PASS. Flutter 위젯 검수 데이터 화면 screens/A~D는 빌드 전 인사·공부 카드 확인 후 전체 홈으로 추가 캡처한 화면, E는 급식 작성, F는 짝수형 선택. 320dp 긴 이름과 배지 수, 상단 배지와 학습 이동 포함. 실기기 촬영물 아님.
 
-### 서명 및 전달 결과
+### 서명 및 전달 결과 (이전본 cb0d9adb · 아래 수정본으로 대체)
 
 Android·iOS 각각 1.0.12(94) IMPLEMENTED, TESTED(위 범위), BUILT, UNRELEASED. UPLOADED·SUBMITTED·APPROVED·RELEASED 미확인. DEPLOYMENT_PENDING / RELEASE_CONFIRMATION_PENDING. 최종 확인 2026-12-18. 스토어 제출은 Owner 담당. 양대 콘솔 인증 세션이 없어 비공개 94 중복 여부 NOT_TESTED. 공개 93과 별도 번호를 적용했다.
 
 - Android `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.aab` SHA256 `254c619b025e8c197dc89af1779a358b2585c09defecca3f2ece0829e31bbfa3`. 최초 --no-pub 사용 시 integration_test 등록 오류. 동일 커밋 git archive에서 표준 의존성 준비 후 성공. 패키지·버전·기존 업로드 인증서 일치, jarsigner verified. 자체 서명 체인·타임스탬프 없음 경고 유지.
 - iOS `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.ipa` SHA256 `4d4470475c9e4ef43a846373dbc08af54d51f824c2cf37895184ce3739981d76`. Apple Distribution, codesign deep strict, 배포 프로필·버전·Google 콜백 PASS. 양 OS com.legendstudy.app, 플랫폼별 Firebase 앱 ID 일치. 같은 폴더 SHA256SUMS 검증 9/9 PASS (두 파일·SOURCE.txt·화면 6장).
 - 실기기 NOT_TESTED. iPhone 최초 인식 후 Xcode unavailable, ADB 연결 없음. 실제 촬영·앨범 게시 및 목록 갱신, 운영 계정 홀수 자동채점과 양형 저장·재조회, 홈 기기 동선은 미검증. 이전 운영 RPC 롤백 검증과 이번 검수는 구분한다. 제출 전 비공개 빌드 번호와 기기 동선 확인 권장.
+
+### 94 게시 버튼 수정 및 iPhone 검수 20261218
+
+최종 [d20d06ea](https://github.com/LC3808/legendstudy-app/commit/d20d06ea69f00daf60e0e14ea06f3875a196243a) codex/release-1.0.12. Android·iOS 1.0.12(94) IMPLEMENTED, TESTED(부분), BUILT, UNRELEASED. 2026-12-18 확인. Owner 제출 전, 비공개 번호 NOT_TESTED. 이전 파일은 Downloads의 별도 _cb0d9adb_이전본 폴더에 보존. 내신 개발 브랜치 b26c3d66 동기화.
+
+- iPhone 12 Pro Max 분리 앱에서 기존 아카이브로 홈 1분·상위 36%·배지 3개 및 배지·학습 이동 확인. 급식 작성 완료키·외부 터치·스크롤 닫기와 입력 보존 PASS. 촬영·앨범·업로드·게시·피드 갱신은 Owner 요청으로 생략. Android 기기 및 Store 설치 NOT_TESTED.
+- 2024학년도 수능 한국사 짝수형 37.5점 저장. 첫 조회 재시도 안내 후 재조회·새로고침·상세 37.5점 2등급 PASS. 첫 실패 원인 미확정. 해당 검수 성적만 삭제 후 목록 확인. 수능 코드 변경 없음.
+- 실기기에서 확인한 게시 버튼 중복 여백만 제거(기본 72→48dp). 관련 테스트 3 PASS, 변경 파일 analyze PASS. 재빌드 후 동일 기기 분리 서명으로 버튼 높이·키보드 표시 및 닫기 확인. 기기 화면은 전달 폴더 iPhone에만 보관.
+- Android `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.aab` SHA256 `bece20493dc8cfe00d74514e180aa1f541906971707568cce43c0c84a9430b88`. jarsigner verified, 기존 자체서명·타임스탬프 경고 유지.
+- iOS `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.ipa` SHA256 `4522393ed9c868683ca15107249d382782269dbf9b6fad5fefdcdde794fef51f`. Apple Distribution·codesign·프로필·Google scheme PASS. 양 OS 버전·식별자·Firebase 및 SHA256SUMS PASS.

@@ -10,7 +10,7 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 
-[1.0.12(94) 급식·수능·홈](app-release-89-preparation-20261125.md#1012-94-20261218) cb0d9adb 양OS BUILT·미제출.
+[1.0.12(94) 급식·수능·홈](app-release-89-preparation-20261125.md#1012-94-20261218) d20d06ea 양OS BUILT·미제출.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 APP93 포함.
 
@@ -87,8 +87,8 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
   "wiki_branch": "main",
   "last_verified": "2026-12-18",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"cb0d9adbc7ae82df39c1b3cfef96ef78011abe1d","branch":"codex/release-1.0.12","version":"1.0.12","build":94,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
-  "unreleased": ["94 실기기·콘솔 확인 후 Owner 제출","시험지·AI·프리미엄 HOLD"],
+  "candidate": {"source":"d20d06ea69f00daf60e0e14ea06f3875a196243a","branch":"codex/release-1.0.12","version":"1.0.12","build":94,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "unreleased": ["94 iPhone 부분 검수·급식 게시 생략·콘솔 미확인","시험지·AI·프리미엄 HOLD"],
   "web": {"source":"7a611eae2134eb508a784021f0ecbe46a672cbba","deployment":"1f0386bd-79b2-4399-a15d-6e74cc6bb35a","state":"DEPLOYED","evidence":"admin-data-task11.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
