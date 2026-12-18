@@ -6,7 +6,9 @@
 
 **내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 시험지·개인 수업 자료 PARTIAL](internal-lab-phase0-20261212.md#app94-회원-연결-20261216). DB 적용. 메뉴·유료 AI OFF.
 
-APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 제품 74326bb0 BUILT.
+APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
+
+12/18 PARTIAL [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 1913조합 채점·1870등급. [Student 360](admin-data-task11.md#학습성적-20261218) DB·WEB 배포. 잔여 등급43·관리자 로그인 CSV·앱 양형 UI 배포.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 TESTED·미배포.
 
@@ -36,11 +38,11 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 ## APP 실제 출시와 다음 후보
 
-APP92 1.0.10(92) RELEASED. [APP93 1.0.11(93)](app-release-89-preparation-20261125.md#app93-2026-12-16) Android/iOS BUILT. Owner 제출 대기.
+[APP93 1.0.11(93)](app-release-89-preparation-20261125.md#app93-2026-12-16) Android/iOS RELEASED (12/18 Owner 확인). 양형 입력 d0e7cc64 TESTED·미빌드.
 
 ## 운영 상태와 DB
 
-- WEB 42031ec Pages 0d932e91 배포. [무료 정책](signup-credit-policy-two-20261125.md).
+- WEB 049e228 Pages dd33f99b 배포. [무료 정책](signup-credit-policy-two-20261125.md).
 - Essay Worker: `29f4f6cc-433f-4e8e-8da4-9ca5710f2e71`,11/22 배포·11/25 확인. 관리자 복구/정확 인용 보정 운영, 부분 재생성·신규 상한은 비활성. [런타임](admin-recovery-runtime-fix-20261122.md).
 - DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은12/7 APPLIED. WEB2 일치확인. 모든 migration이 적용됐다는 뜻은 아니다.
 - 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
@@ -81,11 +83,11 @@ APP92 1.0.10(92) RELEASED. [APP93 1.0.11(93)](app-release-89-preparation-2026112
 ```json
 {
   "wiki_branch": "main",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-18",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"74326bb05827236dccef02a7870cc5c83e068608","branch":"codex/app93-lab-integration-20261216","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","artifact_version":"1.0.11","artifact_build":93,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
-  "unreleased": ["APP93 1.0.11(93) 양 OS BUILT, Owner RELEASE_CONFIRMATION_PENDING","시험지·AI·프리미엄 HOLD"],
-  "web": {"source":"42031eca9eb322f87eb58691625e71e3435ff01f","deployment":"0d932e91-2e34-45b0-b3d1-eb64fce61e5a","state":"DEPLOYED","evidence":"internal-lab-phase0-20261212.md"},
+  "candidate": {"source":"d0e7cc64eea580c83b9c407f5b3bbfd056e57ca9","branch":"codex/six-year-csat-20261218","version":"1.0.6","build":88,"version_scope":"pubspec source defaults only","state":"TESTED","release_state":"UNRELEASED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
+  "unreleased": ["수능 양형 선택 UI 미빌드","시험지·AI·프리미엄 HOLD"],
+  "web": {"source":"049e228d03c4c4a6de30761e34ea0312f9d38cc3","deployment":"dd33f99b-6f5a-4de8-82b8-08db33594253","state":"DEPLOYED","evidence":"admin-data-task11.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
@@ -94,8 +96,8 @@ APP92 1.0.10(92) RELEASED. [APP93 1.0.11(93)](app-release-89-preparation-2026112
   "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계·E18 별도 보완"],
   "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["Owner 제출","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
+  "next": ["등급43 근거·CSV 로그인·양형UI 통합","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
   "release_record_scope": "APP88 historical source baseline for existing checker; latest public release is current_store_release",
-  "current_store_release": {"version":"1.0.10","build":92,"source":"3a37851b288a857ffee75e171fa8f0330a02c991","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-16","date_basis":"Public versions observed 2026-12-16, exact publication dates unverified","evidence":"app-release-89-preparation-20261125.md"}
+  "current_store_release": {"version":"1.0.11","build":93,"source":"74326bb05827236dccef02a7870cc5c83e068608","platforms":{"android":"RELEASED","ios":"RELEASED"},"owner_confirmed":"2026-12-18","date_basis":"Owner confirmed both releases on Dec 18, exact store dates unknown","evidence":"app-release-89-preparation-20261125.md"}
 }
 ```

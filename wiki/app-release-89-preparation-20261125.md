@@ -608,3 +608,7 @@ APP93 제품 `74326bb05827236dccef02a7870cc5c83e068608` (codex/app93-lab-integra
 - 전달 경로 `~/Downloads/LegendStudy_APP93_1.0.11_93_74326bb0/`. SHA256SUMS, Runner.xcarchive와 QA 화면 포함. 두 바이너리에서 플랫폼별 Firebase 공개 구성, 성적·목표 RPC, 오답노트·급식 경로 확인.
 - Android `app93.aab` SHA256 `8365dac770346ceed9bb8302e27ea814de0d6cf96d1821edad8ec1bf401d74ee`. Manifest com.legendstudy.app 1.0.11(93), jarsigner 검증 및 기존 업로드 인증서 일치. 최초 개발용 플러그인 참조로 실패하여 Flutter 등록 목록 재생성 후 성공.
 - iOS `legendstudy_app.ipa` SHA256 `9232599825a024d949e64df1f0a8257b3ac8f2a5eb0c822ccd7e78916a025318`. Info.plist com.legendstudy.app 1.0.11(93), Apple Distribution, codesign strict 통과.
+
+## APP93 출시 확인 20261218
+
+Android와 iOS 모두 1.0.11(93) RELEASED. Owner가 2026-12-18 지시서에서 양대 스토어 정식 배포 완료를 확인했다. 출시일은 이날까지로 확인되며 정확한 플랫폼별 최초 공개 시각은 미확인. 최종 확인 12/18. 앞 절의 IMPLEMENTED·TESTED·BUILT 소스 74326bb05827236dccef02a7870cc5c83e068608, 내신·수능 LAB 직접 입력과 통합 기록, 순위·달력·시험명 개선. UPLOADED·SUBMITTED·APPROVED는 출시 확인에 포함되며 별도 콘솔 영수증 미열람. 이후 [양형 선택 후보](suneung-lab-manual-score-input-ui-2026-12-16.md)는 미출시.

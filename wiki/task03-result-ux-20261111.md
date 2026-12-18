@@ -765,3 +765,13 @@ Flutter 합성 응시 45문항(정답 4, 오답 40, 미응답 1). 실제 학생 
 ## APP93 수능 LAB 통합
 
 [직접 입력·등급 우선순위·자동채점 회차 보존·운영 절차](suneung-lab-manual-score-input-ui-2026-12-16.md) · 2026-12-16 PARTIAL.
+
+## 6개년 20261218
+
+PARTIAL. [운영 적용 소스와 동결 근거](https://github.com/LC3808/legendstudy-app/tree/9ab4b2fd1559e08dae935a56ebdb427843c4ab19/data/six_year) · [시험별](https://github.com/LC3808/legendstudy-app/blob/9ab4b2fd1559e08dae935a56ebdb427843c4ab19/data/six_year/exams.csv) · [과목별 및 결측](https://github.com/LC3808/legendstudy-app/blob/9ab4b2fd1559e08dae935a56ebdb427843c4ab19/data/six_year/coverage.csv).
+
+EBSi 공개 시행·과목 목록을 Registry와 대조했다. 시행년별 고1·고2 각 4회, 고3 7회로 총 90회. 2022년 8월→9월, 2023년 5월→4월·12월→11월은 시행월과 회차월 분리. 수능 학년도는 시행년+1. 시험별 국수 선택을 묶으면 1787과목, 국수 선택 210개를 풀면 1913조합이다. 운영 과목 ID 1883개, 기존 짝수형 35개 포함 시험지 유형 1948개. [홀수형 기준](decisions.md#수능-시험지-20261218) 채점/등급은 2021부터 순서대로 327/320, 327/319, 327/317, 327/322, 327/321, 278/271. 원점수 경계 미완 43개(최근 18개 포함)는 표준점수 대입 없이 보류. 2025년 9월 고3 수학 세 선택은 종로학원도 8등급 값이 없다.
+
+운영 APPLIED. 기존 1148조합 재사용. 과목 연결 258개 추가, EBSi 문항표 765개 19230문항(단답 540, 모두정답 3)과 정책 781개 + 8등급 경계 0점 명시 3개. 0점 결측 대체 없음. 절대 207, 외부 예상 577(EBSi·종로). 공통문항·순번·범위·만점 검사, 기존 mixed-v2 사용, 새 소수 배점 없음. 기존 소수 채점 유지. 각 원본의 독립 PDF 재대조는 NOT_TESTED. build.py는 동결된 prepared/pol/refs에서 dry·apply·zero·withdraw SQL 재생성. 운영 재실행 금지. 중단 시 withdraw로 추가 키·정책만 회수하고 응시 원장은 유지. report.py는 사후 final.json과 대조한다.
+
+APP93 공개 REST 20페이지·과목 48묶음 전부 확인. 2000유형 도달 전 앱 페이지 상한 개선 필요. 운영 smoke.sql QA 역할 53개 만점·재시도·상세·저장·목록과 짝수형 직접 1개 PASS 후 ROLLBACK. 사후 응시40·답안1205·Snapshot10·직접0·공부146·활성내신0. 실기기 E2E 미검증. 오답 콘텐츠·결제·APP94 변경 없음.

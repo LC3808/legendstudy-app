@@ -347,3 +347,11 @@ The following PASS is UI click→route→render only, not all unavailable data s
 | 피드백·오류 신고 | /admin/essay-feedback/ | PASS | Existing source screen rendered; not an all-metric PASS |
 | 공지사항 관리 | /admin/notices/ | PASS | Existing source screen rendered; not an all-metric PASS |
 | 평가 실패·복구 내역 | /admin/beta/failures/ | PASS | Existing source screen rendered; not an all-metric PASS |
+
+## 학습성적 20261218
+
+PARTIAL. Owner 승인으로 [DB](https://github.com/LC3808/legendstudy-app/tree/9ab4b2fd1559e08dae935a56ebdb427843c4ab19/supabase/candidates/admin_academic) 운영 적용. [WEB 049e228](https://github.com/LC3808/legendstudy-lab/commit/049e228d03c4c4a6de30761e34ea0312f9d38cc3) Pages dd33f99b-6f5a-4de8-82b8-08db33594253 DEPLOYED. [회원](https://lab.legendstudy.com/admin/members/) · [분석](https://lab.legendstudy.com/admin/data/scores/) 빌드 HTML 일치, 비로그인 차단, 비관리자 파일 1151개 변경 없음. 타입·lint·빌드 및 9 tests PASS. 이전 WEB으로 복구 후 필요 시 rollback.sql로 신규 함수만 제거한다.
+
+[보존 검토](longitudinal-learning-admissions-data-strategy.md). ① 응시·기록·수정 시각 유지 ② 답안·Snapshot 원본 불변 ③ 직접 입력과 내신 최신 revision만 조회하고 과거 보존 ④ 동일 auth UUID 연결 ⑤ 공부·목표·지원·결과 구분 ⑥ admin_operator와 allowed 검사, CSV HMAC 가명, 삭제 정책 유지, 학교 조합 재식별 주의 ⑦ 실제 등급 우선, 파생 등급과 구분. 학생 저장소 추가 없음. 분석용 비공개 키만 별도 보관.
+
+기존 admin_student360(uuid) 유지, WEB은 2인자 확장으로 academic_performance 요청. admin_academic_report는 답안 제외. 운영 관리자 역할 SQL 확인. 전체 허용 회원 1165명, 공부 53명 136세션 168구간(원장 146, 완료·포함 필터 및 시간 중복 제거), 모의 9명 40건(스냅샷 10 + 구형 30, 고아 0), 완료·비숨김 논술 13명 60건, 목표 393명 659건, 지원 8명 18건. 운영자와 확인된 논술 검수 제외 시 각 1164/52/8/12/392/8명. 미분류 검수 가능. 직접 입력·활성 내신 현재 0건. 별도 수리 및 레거시 논술 미통합, 학교명은 현재 캐시 기준. 관리자 실제 로그인과 브라우저 다운로드 및 내신 실자료 검증 NOT_TESTED.
