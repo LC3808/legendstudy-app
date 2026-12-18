@@ -86,7 +86,8 @@ class _MockExamPanelState extends State<MockExamPanel> {
           .availablePapers();
       if (mounted) {
         setState(() {
-          papers = list ?? [];
+          papers =
+              list?.where((paper) => paper.forAutomaticScoring).toList() ?? [];
           papersLoading = false;
         });
       }

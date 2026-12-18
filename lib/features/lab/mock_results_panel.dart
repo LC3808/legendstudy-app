@@ -353,7 +353,7 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  r.input.subjectLabel,
+                                  r.input.displayLabel,
                                   style: AppTokens.cardTitle,
                                 ),
                               ),

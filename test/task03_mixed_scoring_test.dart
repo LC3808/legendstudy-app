@@ -372,7 +372,7 @@ void main() {
     'missing_metadata',
     'duplicate',
   ]) {
-    test('catalogue 201 papers pagination $mode', () async {
+    test('catalogue 1999 papers pagination $mode', () async {
       final offsets = <int>[];
       final batches = <int>[];
       final repo = SupabaseScoringRepository(
@@ -386,7 +386,7 @@ void main() {
             }
             return http.Response(
               jsonEncode([
-                for (var i = offset; i < offset + 100 && i < 201; i++)
+                for (var i = offset; i < offset + 100 && i < 1999; i++)
                   {
                     ...availability(),
                     'exam_subject_id': mode == 'duplicate' && i == 100
@@ -428,9 +428,9 @@ void main() {
         );
         return;
       }
-      expect((await repo.availablePapers()).length, 201);
-      expect(offsets, [0, 100, 200]);
-      expect(batches, [40, 40, 40, 40, 40, 1]);
+      expect((await repo.availablePapers()).length, 1999);
+      expect(offsets, List.generate(20, (i) => i * 100));
+      expect(batches, [...List.filled(49, 40), 39]);
     });
   }
 }

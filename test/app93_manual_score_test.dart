@@ -94,6 +94,14 @@ void main() {
   });
   test('preserve manual overrides, blank, zero and exact catalog', () {
     expect(papers.length, 7);
+    expect(
+      paper('k2', 'korean', '국어', '언어와 매체 · 짝수형').forAutomaticScoring,
+      isFalse,
+    );
+    expect(
+      paper('k2', 'korean', '국어', '언어와 매체 · 홀수형').forAutomaticScoring,
+      isTrue,
+    );
     expect(papers.first.title, '2026학년도 수능');
     final r = ManualRecord.fromJson({
       ...resultRow(),
@@ -238,6 +246,7 @@ void main() {
         await tap(find.text(item).last);
       }
       expect(find.text('응시한 과목의 점수나 등급을 입력하세요.'), findsOneWidget);
+      if (width == 360) await tap(find.text('짝수형'));
       await tap(find.text('언어와 매체'));
       await t.enterText(find.byType(TextField).first, '92.5');
       await tap(find.text('미적분'));
@@ -256,6 +265,12 @@ void main() {
       expect(fake.sent!.subjects.last.grade, 3);
       expect(fake.sent!.subjects.last.examSubjectId, 'e');
       expect(fake.sent!.subjects.first.examSubjectId, 'k2');
+      final form = width == 360 ? '짝수형' : '홀수형';
+      expect(fake.sent!.subjects.map((s) => s.toJson()['paper_variant']), [
+        '언어와 매체 · $form',
+        '미적분 · $form',
+        form,
+      ]);
       await t.pumpWidget(const SizedBox());
     });
   }
