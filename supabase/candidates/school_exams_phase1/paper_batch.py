@@ -92,7 +92,7 @@ def choice_rows(gray):
     h,w=gray.shape
     thumb=cv.resize(gray,(1512,2016))
     circles=cv.HoughCircles(thumb,cv.HOUGH_GRADIENT,1,24,param1=70,param2=16,minRadius=8,maxRadius=12)
-    if circles is None:return []
+    if circles is None:return paired_choices(thumb,w,h)
     points=sorted((float(x),float(y)) for x,y,r in circles[0])
     rows=[]
     for x,y in points:
@@ -104,7 +104,31 @@ def choice_rows(gray):
             matches.extend(near)
         if len(matches)==5 and max(abs(t) for t in np.diff([u for u,v in matches],2))<13:
             rows.append([(round(u*w/1512),round(v*h/2016)) for u,v in matches])
+    return rows+paired_choices(thumb,w,h)
+
+
+def paired_choices(thumb,w,h):
+    """Find three circles above two in the same column, preserving reading order."""
+    circles=cv.HoughCircles(thumb,cv.HOUGH_GRADIENT,1,24,param1=70,param2=14,minRadius=8,maxRadius=12)
+    if circles is None:return []
+    points=[(float(x),float(y)) for x,y,_ in circles[0]]
+    rows=[]
+    for x,y in points:
+        if not (x<170 or 750<x<875):continue
+        def near(u,v,dx,dy):
+            return [(a,b) for a,b in points if abs(a-u)<dx and abs(b-v)<dy]
+        mid=near(x+218,y,24,13)
+        below=near(x,y+36,14,12)
+        if len(mid)!=1 or len(below)!=1:continue
+        u,v=mid[0]
+        a,b=below[0]
+        last=near(2*u-x,2*v-y,15,10)
+        lower=near(a+u-x,b+v-y,14,9)
+        if len(last)!=1 or len(lower)!=1 or near(a+2*(u-x),b+2*(v-y),25,12):continue
+        if (x<750)!=(last[0][0]<750):continue
+        rows.append([(round(i*w/1512),round(j*h/2016)) for i,j in [(x,y),mid[0],last[0],below[0],lower[0]]])
     return rows
+
 
 def propose_margins(gray,items,transform):
     """Two-column review preview only. Preserve a band after answers and before the next prompt."""
