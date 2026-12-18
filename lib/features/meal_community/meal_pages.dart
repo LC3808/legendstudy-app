@@ -1166,13 +1166,24 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
         });
       }
     } catch (e) {
-      if (mounted) mealSnack(context, e);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              e is FormatException
+                  ? '사진을 처리할 수 없어요. 다른 사진을 선택해 주세요.'
+                  : '사진을 불러올 수 없어요. 사진 접근 권한을 확인해 주세요.',
+            ),
+          ),
+        );
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
   }
 
   Future<void> save() async {
+    FocusScope.of(context).unfocus();
     if (busy) return;
     if (existing.isEmpty && photos.isEmpty) return;
     setState(() => busy = true);
@@ -1206,8 +1217,9 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
         if (widget.post == null) {
           UsageActions.record(context, AnalyticsEvents.mealPostCreate);
         }
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('등록했어요.')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('등록했어요.')));
         Navigator.pop(context, true);
       }
     } catch (e) {
@@ -1240,50 +1252,9 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
           ),
           title: Text(widget.post == null ? '급식 자랑하기' : '게시글 수정'),
         ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (needsRules) _mealRules,
-                FilledButton(
-                  onPressed: busy || existing.isEmpty && photos.isEmpty
-                      ? null
-                      : save,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (busy) ...[
-                          const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                        ],
-                        Text(
-                          busy
-                              ? '사진을 올리는 중…'
-                              : needsRules
-                              ? '동의하고 게시하기'
-                              : '게시하기',
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
         body: SafeArea(
           child: ListView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.all(20),
             children: [
               Text(
@@ -1347,6 +1318,10 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
               const SizedBox(height: 32),
               TextField(
                 controller: text,
+                textInputAction: TextInputAction.done,
+                onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                onSubmitted: (_) => FocusScope.of(context).unfocus(),
+                scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 112),
                 enabled: !busy,
                 maxLength: 200,
                 minLines: 3,
@@ -1356,6 +1331,39 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                 ),
               ),
               const SizedBox(height: 16),
+              if (needsRules) _mealRules,
+              FilledButton(
+                onPressed: busy || existing.isEmpty && photos.isEmpty
+                    ? null
+                    : save,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (busy) ...[
+                        const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Text(
+                        busy
+                            ? '사진을 올리는 중…'
+                            : needsRules
+                            ? '동의하고 게시하기'
+                            : '게시하기',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               Text('얼굴·개인정보가 없는 급식 사진을 올려 주세요.', style: AppTokens.caption),
               const SizedBox(height: 32),
             ],
