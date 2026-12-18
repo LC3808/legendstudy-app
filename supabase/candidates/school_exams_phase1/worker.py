@@ -276,3 +276,53 @@ def private_review_manifest(root, original_hashes, registry_id=None):
         files[role] = dict(path=name, sha256=sha256(path.read_bytes()).hexdigest())
     return dict(source_id=source, registry_id=registry_id, revision=3, Original=original_hashes,
                 files=files, publishable=False, status="review_required")
+
+
+def digital_review_upload(conn, storage, upload, work, ocr, provider, detail, stage):
+    """Private follow-up after prepare commits. Never block intake or modify pages.
+    stage must atomically verify the active version and store only private artifacts.
+    """
+    from hashlib import sha256
+    from exam_auto import process_upload
+    with conn.transaction():
+        row = conn.execute("""select v.registry_id,v.version from public.school_exam_versions v
+            join public.school_exam_uploads u on v.upload_id=u.id
+            where u.id=%s and u.status='review_pending' and u.material_role='question'
+            and u.technical_approved and v.pages is not null""",(upload,)).fetchone()
+        if not row or not row[0]:
+            raise ValueError('NO_REVIEW_UPLOAD')
+        assets = conn.execute("""select private_path,source_sha256,byte_size,mime
+            from public.school_exam_assets where upload_id=%s and validated order by ordinal""",
+            (upload,)).fetchall()
+    if not assets:
+        raise ValueError('EMPTY')
+    with TemporaryDirectory() as tmp:
+        paths = []
+        for i,(path,expected,size,mime) in enumerate(assets):
+            data = storage.from_('school-exam-private').download(path)
+            if len(data)!=size or sha256(data).hexdigest()!=expected:
+                raise ValueError('SOURCE_CHANGED')
+            src = Path(tmp)/str(i)
+            src.write_bytes(data)
+            paths.append(src)
+        if len(paths)==1 and assets[0][3]=='application/pdf':
+            return inspect_text_layer(paths[0])
+        root,record = process_upload(paths,work,ocr,provider,detail,str(row[0]))
+        return stage(upload,row[1],root,record)
+
+
+def inspect_text_layer(path):
+    """Retain the PDF as vector authority. Text offsets are not verified formulas."""
+    import fitz
+    from validate_source import inspect
+    info = inspect(path)
+    if info['mime']!='application/pdf':
+        raise ValueError('PDF_REQUIRED')
+    pages = []
+    with fitz.open(str(path)) as doc:
+        for page in doc:
+            text = page.get_text('text',sort=True)
+            pages.append(dict(page=page.number+1, text=text,items=question_segments(text),
+                              drawings=len(page.get_drawings()),images=len(page.get_images()),
+                              source_sha256=info['sha256'],verification='review_required'))
+    return dict(pages=pages,publication=False,status='review_pending')

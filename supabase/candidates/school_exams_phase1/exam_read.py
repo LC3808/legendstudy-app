@@ -34,11 +34,11 @@ def crops(page, transform, scan):
         yield number,[left,top,right,bottom],scan[top:bottom,left:right]
 
 
-def read_once(png, model, cache, limit, key):
+def read_once(png, model, cache, limit, key, *, prompt=PROMPT):
     if model not in RATES or not 0<limit<=5:raise ValueError('scope')
     im=cv.imdecode(np.frombuffer(png,np.uint8),cv.IMREAD_GRAYSCALE)
     if im is None or max(im.shape)>2304 or len(png)>6000000:raise ValueError('image size')
-    fingerprint=sha256(png+model.encode()+PROMPT.encode()+json.dumps(SCHEMA).encode()).hexdigest()
+    fingerprint=sha256(png+model.encode()+prompt.encode()+json.dumps(SCHEMA).encode()).hexdigest()
     record=cache/(fingerprint+'.json')
     # Single-writer cache. Reserve before dispatch, retain uncertain attempts.
     with (cache/'lock').open('a') as lock:
@@ -50,7 +50,7 @@ def read_once(png, model, cache, limit, key):
         if spent+cap>limit:raise ValueError('budget')
         row=dict(model=model,reserved=cap,status='unknown',hash=fingerprint)
         record.write_text(json.dumps(row))
-    engine=OpenAIResponses(key,model,SCHEMA,instructions=PROMPT,prompt_version='printed-v3',schema_name='printed',max_output_tokens=3000,reasoning_effort='low')
+    engine=OpenAIResponses(key,model,SCHEMA,instructions=prompt,prompt_version='printed-v3',schema_name='printed',max_output_tokens=3000,reasoning_effort='low')
     res=engine.evaluate(dict(official_images=[dict(data=base64.b64encode(png).decode())]))
     if not res.input_tokens or not res.output_tokens:raise ValueError('usage')
     amount=(rate*res.input_tokens+out*res.output_tokens)/1e6
@@ -61,3 +61,20 @@ def read_once(png, model, cache, limit, key):
     tmp.write_text(json.dumps(row,ensure_ascii=False))
     tmp.replace(record)
     return row
+
+
+def scoped_readers(cache, limit, key):
+    """Only construct after the source and dedicated total budget are authorized."""
+    cache = Path(cache)
+    cache.mkdir(mode=0o700, exist_ok=True, parents=True)
+
+    def provider(png, strong):
+        return read_once(png, 'gpt-5.4' if strong else 'gpt-5.4-mini', cache, limit, key)
+
+    def detail(png, kind):
+        if kind not in ('stem','statements'):
+            raise ValueError('region')
+        prompt = PROMPT + """ Only transcribe the visible """ + kind + """ region. For statements, EACH entry starts with its printed Korean label (ㄱ. etc.) outside math. Use empty arrays for other fields, number 0 if cropped. For all formulas write @ in place of the LaTeX backslash, e.g. @int_{a}^{b}, @frac{1}{2}, @leq. No actual backslashes or control characters."""
+        return read_once(png, 'gpt-5.4', cache, limit, key, prompt=prompt)
+
+    return provider, detail
