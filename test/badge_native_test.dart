@@ -367,13 +367,14 @@ void main() {
     expect(c.feed!.enabled, true);
     c.dispose();
   });
-  testWidgets('compact home badge keeps collection access', (t) async {
+  testWidgets('home shows only three recent earned badges', (t) async {
     final c = BadgeController('a', FakeBadgeApi(), released: true)
       ..feed = fixture();
     await mount(t, const HomeBadgeSummary(), c);
-    expect(t.widget<BadgeView>(find.byType(BadgeView)).size, 40);
+    expect(find.byType(BadgeView), findsNWidgets(3));
+    expect(t.widget<BadgeView>(find.byType(BadgeView).first).size, 24);
     expect(find.textContaining('최근 획득'), findsNothing);
-    expect(find.text('배지 보기'), findsOneWidget);
+    expect(find.text('배지 보기'), findsNothing);
   });
 
   testWidgets('unreleased route and entries hide functionality', (t) async {

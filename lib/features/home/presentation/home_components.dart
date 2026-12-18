@@ -28,17 +28,15 @@ class HomeGreeting extends ConsumerWidget {
     final name = owner != null && profile?.id == owner
         ? profile?.displayName?.trim()
         : null;
-    final greeting = Semantics(
-      header: true,
-      child: Text(
-        name?.isNotEmpty == true
-            ? '$name님, 반가워요'
-            : owner != null
-            ? '오늘도 반가워요'
-            : '오늘도 공부를 시작해 볼까요?',
-        style: AppTokens.cardTitle,
-      ),
+    final label = Text(
+      name?.isNotEmpty == true
+          ? '$name님, 반가워요'
+          : owner != null
+          ? '오늘도 반가워요'
+          : '오늘도 공부를 시작해 볼까요?',
+      style: AppTokens.cardTitle,
     );
+    final greeting = Semantics(header: true, child: label);
     final actions = Row(
       key: const ValueKey('home-header-actions'),
       mainAxisSize: MainAxisSize.min,
@@ -61,7 +59,10 @@ class HomeGreeting extends ConsumerWidget {
               );
               final title = Text('LegendStudy+', style: titleStyle);
               final measurement = TextPainter(
-                text: TextSpan(text: 'LegendStudy+', style: titleStyle),
+                text: TextSpan(
+                  text: 'LegendStudy+',
+                  style: DefaultTextStyle.of(context).style.merge(titleStyle),
+                ),
                 textDirection: Directionality.of(context),
                 textScaler: MediaQuery.textScalerOf(context),
               )..layout();
@@ -85,7 +86,27 @@ class HomeGreeting extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 16),
-          greeting,
+          LayoutBuilder(
+            builder: (context, box) {
+              final measure = TextPainter(
+                text: TextSpan(
+                  text: label.data,
+                  style: DefaultTextStyle.of(context).style.merge(label.style),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+              )..layout();
+              final fits = measure.width + 32 <= box.maxWidth;
+              measure.dispose();
+              if (owner == null || !fits) return greeting;
+              return Row(
+                children: [
+                  greeting,
+                  const Flexible(child: HomeBadgeSummary()),
+                ],
+              );
+            },
+          ),
           const SizedBox(height: 6),
           const Text(
             '기출부터 성적 관리까지, 오늘의 학습을 이어가세요.',
@@ -115,35 +136,35 @@ class HomeStudyCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final study = ref.watch(studyControllerProvider);
-    final hasToday =
-        study.ready &&
-        !study.historyError &&
-        !study.historyLimit &&
-        study.week.last > 0;
-    final body = hasToday
-        ? Wrap(
-            spacing: 12,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const Text('오늘 공부', style: AppTokens.secondary),
-              Text(
-                studyDuration(study.week.last),
-                style: AppTokens.hero.copyWith(color: AppTokens.primary),
-              ),
-            ],
-          )
-        : Text(study.summary);
+    final auth = ref.watch(authStateProvider);
+    final owner = auth.asData?.value.userId;
+    final showRank =
+        owner != null && study.ready && study.signedInOwner == owner;
+    final time = study.summaryComplete && !study.historyStale
+        ? studyDuration(study.week.last)
+        : null;
     return DailyUtilityCard(
       title: '나의 공부 시간',
       accentColor: AppTokens.info,
       icon: Icons.timer_outlined,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          body,
-          const ConfirmedStudySummary(home: true),
-          const HomeBadgeSummary(),
-        ],
+      body: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: HomeStudyMetric(
+                label: '오늘 공부',
+                value: time == null
+                    ? Text(study.summary, style: AppTokens.secondary)
+                    : Text(time),
+              ),
+            ),
+            if (showRank) ...[
+              const VerticalDivider(width: 28, thickness: 1),
+              const Expanded(child: ConfirmedStudySummary(home: true)),
+            ],
+          ],
+        ),
       ),
       action: TextButton(
         onPressed: () => context.go('/study'),
