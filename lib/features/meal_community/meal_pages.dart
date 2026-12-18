@@ -1336,31 +1336,28 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                 onPressed: busy || existing.isEmpty && photos.isEmpty
                     ? null
                     : save,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (busy) ...[
-                        const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (busy) ...[
+                      const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
                         ),
-                        const SizedBox(width: 10),
-                      ],
-                      Text(
-                        busy
-                            ? '사진을 올리는 중…'
-                            : needsRules
-                            ? '동의하고 게시하기'
-                            : '게시하기',
                       ),
+                      const SizedBox(width: 10),
                     ],
-                  ),
+                    Text(
+                      busy
+                          ? '사진을 올리는 중…'
+                          : needsRules
+                          ? '동의하고 게시하기'
+                          : '게시하기',
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 12),
