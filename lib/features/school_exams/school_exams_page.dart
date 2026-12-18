@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import '../feedback/presentation/feedback_page.dart';
 
-import 'package:flutter/foundation.dart' show compute, Uint8List;
+import 'package:flutter/foundation.dart' show compute, Uint8List, listEquals;
 import 'package:image/image.dart' as img;
 
 import '../internal_grades/grade_pages.dart'
@@ -26,6 +26,7 @@ import 'school_exam_download.dart';
 import '../school/domain/school.dart';
 import '../school/presentation/school_search_picker.dart';
 import '../school/school_providers.dart';
+part 'ink_preview.dart';
 
 Widget _schoolPage({
   required PreferredSizeWidget appBar,
@@ -611,6 +612,24 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
   };
   final year = TextEditingController();
   final files = <SchoolExamFile>[];
+  bool removeInk = true;
+  final headers = <String, Map<String, String>>{};
+  Future<Map<String, String>> readOne(SchoolExamFile file) async {
+    if (headers.containsKey(file.hash)) return headers[file.hash]!;
+    final result =
+        await (widget.headerReader?.call(file) ??
+                readExamHeader(
+                  file,
+                  catalogRows.map((e) => e['name'] as String),
+                  () => file.isPdf
+                      ? firstPagePreview(file, size: 2200)
+                      : compute(_recognitionBytes, file.bytes),
+                ))
+            .timeout(const Duration(seconds: 20));
+    if (mounted && !locked) headers[file.hash] = result;
+    return result;
+  }
+
   int? grade, semester;
   final subjectFocus = FocusNode();
   final recent = <String, Set<String>>{};
@@ -731,7 +750,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     return matches.length == 1 ? matches.single : null;
   }
 
-  void refreshFirst() {
+  void refreshFirst({bool sortPhotos = false}) {
     confirmed = false;
     pending = null;
     final first = files.firstOrNull;
@@ -749,23 +768,43 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     detected = {};
     foundSchools = [];
     reading = first != null;
-    if (first != null) recognize(first, run);
+    if (first != null) recognize(first, run, sortPhotos);
   }
 
-  Future<void> recognize(SchoolExamFile file, int run) async {
+  Future<void> recognize(SchoolExamFile file, int run, bool sortPhotos) async {
     var result = <String, String>{};
     var schools = <School>[];
     try {
-      result =
-          await (widget.headerReader?.call(file) ??
-                  readExamHeader(
-                    file,
-                    catalogRows.map((e) => e['name'] as String),
-                    () => file.isPdf
-                        ? firstPagePreview(file, size: 2200)
-                        : compute(_recognitionBytes, file.bytes),
-                  ))
-              .timeout(const Duration(seconds: 20));
+      result = Map.of(await readOne(file))
+        ..removeWhere((k, _) => k.startsWith('_'));
+      if (sortPhotos && files.length > 1 && files.every((f) => !f.isPdf)) {
+        final batch = List.of(files);
+        final readings = <Map<String, String>>[];
+        for (final item in batch) {
+          if (!mounted || locked || run != sequence) return;
+          final row = await readOne(item);
+          if (row['_page'] == null) break;
+          readings.add(row);
+        }
+        final order = readings.length == batch.length
+            ? printedOrder(readings)
+            : null;
+        if (order != null &&
+            mounted &&
+            !locked &&
+            run == sequence &&
+            listEquals(files, batch)) {
+          final sorted = order.map((i) => batch[i]).toList();
+          files
+            ..clear()
+            ..addAll(sorted);
+          scannedHash = files.first.hash;
+          result = Map.of(readings[order.first])
+            ..removeWhere((k, _) => k.startsWith('_'));
+          final school = readings[order.last]['school_name'];
+          if (school != null) result.putIfAbsent('school_name', () => school);
+        }
+      }
       if (!mounted || locked || run != sequence) return;
       final name = result['school_name'];
       if (name != null &&
@@ -914,6 +953,44 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
     super.dispose();
   }
 
+  Future<void> dropPage(int i, int page) async {
+    final f = files[i];
+    setState(() => busy = true);
+    try {
+      final src = await PdfDocument.openData(f.bytes, sourceName: f.hash);
+      try {
+        final dst = await PdfDocument.createNew(sourceName: '${f.hash}-$page');
+        try {
+          dst.pages = List.of(src.pages)..removeAt(page);
+          final data = await dst.encodePdf();
+          if (!mounted || locked) return;
+          final next = SchoolExamFile(
+            f.name,
+            data,
+            f.mime,
+            f.pageCount - 1,
+            role: f.role,
+          );
+          if (files.any((x) => x.hash == next.hash)) {
+            throw const FormatException();
+          }
+          setState(() {
+            files[i] = next;
+            refreshFirst();
+          });
+        } finally {
+          await dst.dispose();
+        }
+      } finally {
+        await src.dispose();
+      }
+    } catch (_) {
+      if (mounted) setState(() => error = '이 쪽을 삭제하지 못했어요. 원본을 유지했어요.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   Future<void> pick(String kind, [int? replace]) async {
     setState(() => busy = true);
     try {
@@ -937,7 +1014,8 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
         files
           ..clear()
           ..addAll(all);
-        refreshFirst();
+        if (all.length > 1 || replace != null) scannedHash = null;
+        refreshFirst(sortPhotos: true);
         error = null;
       });
     } catch (e) {
@@ -978,6 +1056,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
           for (final e in fields.entries)
             if (e.key != 'subject_original') e.key: e.value.text.trim(),
           if (role == 'missing_page') 'contribution': 'missing_page',
+          'remove_ink': removeInk,
           'subject_ocr': detected['subject'],
           'subject_original': valueOf('subject_original').isEmpty
               ? null
@@ -1108,6 +1187,22 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
               LabSectionHeader(
                 '스캔 확인 · 총 ${files.fold<int>(0, (n, f) => n + f.pageCount)}쪽',
               ),
+            if (files.isNotEmpty)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('자동 필기 제거'),
+                subtitle: const Text(
+                  '색상 보정 미리보기예요. 최종 PDF에는 글자와 겹친 필기가 남을 수 있어요.',
+                ),
+                value: removeInk,
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        removeInk = v;
+                        confirmed = false;
+                        pending = null;
+                      }),
+              ),
             for (var i = 0; i < files.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: LabSpace.gap),
@@ -1115,7 +1210,12 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _ScanThumb(files[i], key: ObjectKey(files[i])),
+                      _InkPreview(
+                        files[i],
+                        removeInk,
+                        key: ObjectKey(files[i]),
+                        onDelete: busy ? null : (page) => dropPage(i, page),
+                      ),
                       Text('자료 ${i + 1}', style: LabText.card),
                       if (!files[i].isPdf)
                         TextButton(
@@ -2300,10 +2400,11 @@ Future<List<SchoolExamFile>> _pickFiles(String kind) async {
 Future<Uint8List> firstPagePreview(
   SchoolExamFile file, {
   int size = 900,
+  int pageIndex = 0,
 }) async {
   final doc = await PdfDocument.openData(file.bytes, sourceName: file.hash);
   try {
-    final page = doc.pages.first;
+    final page = doc.pages[pageIndex];
     final longest = page.width > page.height ? page.width : page.height;
     if (!longest.isFinite || longest <= 0) throw const FormatException();
     final raster = await page.render(

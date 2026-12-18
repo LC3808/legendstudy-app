@@ -244,6 +244,11 @@ void main() {
       await t.pump();
       await t.pump();
       expect(find.text('스캔 확인 · 총 1쪽'), findsOneWidget);
+      expect(find.text('필기 제거'), findsOneWidget);
+      if (scenario == 'manual') {
+        await t.tap(find.text('자동 필기 제거'));
+        await t.pump();
+      }
       if (scenario == 'failure') {
         expect(value('과목'), isEmpty);
         for (final entry in {
@@ -290,6 +295,7 @@ void main() {
             : '미래 로봇 설계',
       );
       expect(saved['subject_ocr'], scenario == 'failure' ? null : '미래 로봇 설계');
+      expect(saved['remove_ink'], scenario != 'manual');
       expect(saved['subject_original'], saved['subject_ocr']);
       expect(saved['standard_subject_id'], isNull);
       expect(saved['page_count'], 1);

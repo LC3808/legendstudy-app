@@ -22,6 +22,8 @@ const _commonSubjects = [
   '통합과학',
   '통합사회',
   '미적분',
+  '미적분Ⅰ',
+  '미적분Ⅱ',
   '기하',
   '확률과 통계',
   '문학',
@@ -198,7 +200,7 @@ Map<String, String> headerFromCells(
     }
     rows.last.add(cell);
   }
-  return parseExamHeader(
+  final parsed = parseExamHeader(
     rows
         .map((r) {
           r.sort((a, b) => a.centerX.compareTo(b.centerX));
@@ -207,6 +209,67 @@ Map<String, String> headerFromCells(
         .join('\n'),
     subjects: subjects,
   );
+  final lower =
+      cells.where((c) => c.centerY > .74 && (c.confidence ?? 1) >= .55).toList()
+        ..sort((a, b) => a.centerY.compareTo(b.centerY));
+  final bottom = lower.map((c) => c.text).join(' ');
+  final rights = RegExp(r'저작권은\s*([가-힣]{1,18}(?:중학교|고등학교))에')
+      .firstMatch(bottom);
+  if (rights != null) parsed.putIfAbsent('school_name', () => rights[1]!);
+  final footer = lower.where((c) => c.centerY > .9).toList()
+    ..sort((a, b) => a.centerX.compareTo(b.centerX));
+  return withPrintedFooter(parsed, footer.map((c) => c.text).join(' '));
+}
+
+Map<String, String> withPrintedFooter(
+  Map<String, String> header,
+  String footer,
+) {
+  final m = RegExp(
+    r'(20\d\d학년도)\s*([1-3]학년)\s*([12]학기)\s*((?:제?\d+차\s*)?(?:정기|지필|중간|기말)(?:시험|평가|고사))\s*([가-힣A-Za-z0-9·ⅠⅡⅢ |]{1,40}?)\s*총\s*(\d{1,2})\s*쪽\s*중\s*(\d{1,2})\s*[면쪽]',
+  ).firstMatch(footer);
+  if (m == null) return header;
+  final name = m[5]!.trim();
+  final normalized = name.endsWith('|')
+      ? '${name.substring(0, name.length - 1).trim()}Ⅰ'
+      : name;
+  final out = {
+    ...parseExamHeader('${m[1]} ${m[2]} ${m[3]} ${m[4]}'),
+    ...header,
+  };
+  if (!name.endsWith('|') || _commonSubjects.contains(normalized)) {
+    out.putIfAbsent('subject', () => normalized);
+  }
+  return {
+    ...out,
+    '_total': m[6]!,
+    '_page': m[7]!,
+    '_series': m[0]!
+        .split('총')
+        .first
+        .replaceAll(RegExp(r'\s+'), '')
+        .replaceAll(RegExp('[I|]'), 'Ⅰ'),
+  };
+}
+
+List<int>? printedOrder(List<Map<String, String>> pages) {
+  if (pages.isEmpty ||
+      pages.map((p) => p['_series']).toSet().length != 1 ||
+      pages.first['_series'] == null) {
+    return null;
+  }
+  final result = List.filled(pages.length, -1);
+  for (final (i, p) in pages.indexed) {
+    final n = int.tryParse(p['_page'] ?? '') ?? 0;
+    if (p['_total'] != pages.length.toString() ||
+        n < 1 ||
+        n > pages.length ||
+        result[n - 1] != -1) {
+      return null;
+    }
+    result[n - 1] = i;
+  }
+  return result;
 }
 
 Future<Map<String, String>> readExamHeader(
