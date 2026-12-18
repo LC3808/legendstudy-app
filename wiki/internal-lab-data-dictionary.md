@@ -1355,3 +1355,21 @@ erDiagram
 ## 2026-12-12 입시 확대 연결
 
 원본공개입결과개인성적은분리유지,comparison_contract의population/grade_regime/rule_revision과PDFpage를DTO에보존한다. 캠퍼스null은확정identity가아니다. 일정은기존event/revision/preferences/day_targets를재사용한다. [구현·검증·미완료](internal-lab-phase0-20261212.md#admissions-expansion--2026-12-12).
+
+## 문항 판과 출처 20261218
+
+[공통 설계](internal-lab-system-spec.md#학원-교재-확장-20261218)를 위한 매핑이다. 운영 스키마 변경은 없다.
+
+후보 SQL의 school_exam_registry.id가 시험을 식별한다. school_exam_versions의 registry_id와 upload_id, version, fingerprint로 원본 판을 찾는다. pages·analysis와 ai_allowed·privacy_checked를 활용한다. 철회 시 내용이 지워지는 필드이므로 문제은행에 원문을 복사해 우회하지 않는다. school_exam_jobs의 upload_id·lesson_id·options, questions·solutions는 현재 개인 작업 기준이다. 학생·업로드·옵션 중복 키만으로 복수 원천과 기관을 구별할 수 없다. 향후 영역·원천 판 목록·옵션·요청 식별자로 재시도를 구분한다.
+
+| 논리 단위 | 보존할 값과 처리 |
+|---|---|
+| 식별과 계보 | 문항 ID와 판 ID, 원본 기출 또는 생성 응용 구분, 원본 시험 ID·판·쪽·번호·좌표계와 영역, 생성 시 입력 문항 판 및 수업 자료 목록, 수정 전 판 |
+| 분류 | 교육과정과 교과·과목, 단원·핵심 개념, 유형, 난이도, 평가 요소. 원문·추정·확인 상태와 근거를 구분 |
+| 내용 | 공통 지문 ID, 발문과 조건, 순서 있는 텍스트·수식·그래프·표 블록, 자산 참조와 해시, 선지 ID·표시 순서·내용, 배점 원문과 정확한 십진값 |
+| 풀이 | 정답 선지 ID 또는 서술형 기준, 해설, 근거, 생성 모델·버전, 독립 풀이와 대조 결과, 검수 상태. 미확인은 비워 둔다. 학생 체크를 정답으로 채우지 않는다. |
+| 사용 | 자료 출처와 권한 근거·범위·만료, 관리 주체와 접근 영역, 철회 상태. 개인 및 기관 문제은행은 검색 가능한 문항 판 참조와 순서만 관리 |
+
+tool/essay_lab/school_content_v2.py의 SchoolQuestion은 id·number·source_id·subject·objective·passage_id·stem·choices·points·answer·explanation·evidence를 제공한다. 현행 검증기는 정수 1~10점과 정답·근거를 요구한다. 원문 추출 단계에서 소수 배점을 반올림하거나 정답을 만들어 통과시키지 않는다. 변환 가능한 검증 문항만 현행 생성 경로에 연결한다.
+
+school_pdf_v2.py의 render_paper와 answers 분리, A4 지문·수식·표 배치를 재사용한다. 현재 승인 도식과 검수용 표기는 임의 그래프·기관 브랜딩을 지원하지 않는다. 발행 시 문항 판·순서·선지 배열·자산·서식 판을 고정하고 같은 목록에서 문제지와 해설지를 만든다. 편집·교체 시 영향받는 지문과 문항의 검증을 무효화하고 제시 답을 가린 독립 풀이와 대조를 다시 통과해야 발행한다. 순서만 바뀌면 번호와 해설 대응 및 쪽 나눔을 재검사한다.
