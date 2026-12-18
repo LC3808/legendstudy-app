@@ -972,3 +972,11 @@ PARTIAL. [APP 53af1a5e](https://github.com/LC3808/legendstudy-app/commit/53af1a5
 PostgreSQL 17·모의 Storage 합성 검사 96 PASS. 일본어Ⅰ 문제지, 정보 정답지, 기술·가정 문제지, 학교 개설 예시 로봇 설계 실습 누락 페이지를 OCR 불가 조건에서 등록·검수 후 다른 회원이 검색하고 내려받은 PDF 해시와 기여 자격 1건씩 확인. 표기 차이 중복 차단, 개인 자료 제외, 기존 세 생성 방식 모의 검사. Flutter 19 PASS 및 프로젝트 SDK 분석 이상 없음. WEB 6 PASS, TypeScript·lint 통과.
 
 DEPLOYMENT_PENDING. 실제 학교 자료 확보 후 실기기 촬영과 PDF, 상시 Worker, 회원 A 등록과 B 열람·다운로드, 기여와 철회까지 운영 검증 필요. 실제 학교 자료와 AI 품질은 NOT_TESTED. 시험지 메뉴 및 AI OFF 유지.
+
+## APP94 첫 장 인식 20261218
+
+[자동 입력 결정](decisions.md#app94-시험지-자동-입력-20261218) · [화면](internal-lab-ui-spec.md#촬영-우선-20261218) · [저장과 보존](internal-lab-api-spec.md#시험지-인식-20261218). [앱 c6cca8ad](https://github.com/LC3808/legendstudy-app/commit/c6cca8adc1efbfa5b45b6ca8a062028748bde078)와 [서버 검증 df4ddd34](https://github.com/LC3808/legendstudy-app/commit/df4ddd3447d270ae90d090f1868f440bf2306a76) 기존 개발 브랜치에 push. APP94 양 OS IMPLEMENTED, 합성 TESTED. 미빌드 UNRELEASED. WEB은 이전 4bb5bb3 유지.
+
+Flutter 47 PASS. 국어·영어·수학·일본어Ⅰ·정보·기술가정·임의 선택과목 합성 문구, 한글 PDF 상단과 본문 분리, 모의 기기 채널, 입력 전 촬영·직접 입력 보존·인식 실패 후 수동 등록·첫 장 교체 및 삭제·200% 확대 확인. 프로젝트 Dart 분석 이상 없음. 격리 PostgreSQL 17·모의 Storage 100 PASS. 미분류 기여·검색·다른 회원 PDF 해시 및 원본 메타데이터 비노출 확인.
+
+PARTIAL. 실제 시험지 확보 뒤 Android·iOS 카메라와 스캔 PDF에서 위 과목 인식 정확도, 동명 학교 및 프로필 차이 선택, 등록 후 다른 회원 검색·다운로드·기여를 검증한다. 현재 NOT_TESTED. [기존 배포 대기](#app94-전-과목-20261218) 유지. 운영 변경·유료 모델·신규 결제·포인트 지급 0.
