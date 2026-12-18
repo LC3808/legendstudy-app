@@ -1,3 +1,7 @@
+## 2026-12-18 APP94 전 과목 기출 PARTIAL
+
+[무료 기출과 AI 범위 분리](internal-lab-phase0-20261212.md#app94-전-과목-20261218). 합성 백엔드 96·APP 19·WEB 6 PASS. 실자료·운영 적용 대기, 지급 HOLD.
+
 ## 2026-12-18 6개년 등급 DONE
 
 Owner 승인 후 40건 추가 APPLIED. [채점·등급 각 1913/1913](task03-result-ux-20261111.md#후속-등급-보완-20261218). APP93 운영 RPC 43건 PASS, QA ROLLBACK. 신규 빌드 없음.
