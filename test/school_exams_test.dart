@@ -56,7 +56,10 @@ void main() {
           ),
         );
         auth.add(AuthStatus(repo.owner));
-        await tester.pumpAndSettle();
+        // Deliver the auth event and rebuild. A reader thumbnail may still
+        // be decoding on an isolate when the user signs out.
+        await tester.pump();
+        await tester.pump();
         if (preview) {
           expect(find.byType(Image), findsOneWidget);
         } else {
