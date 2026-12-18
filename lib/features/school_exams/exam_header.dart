@@ -252,6 +252,39 @@ Map<String, String> withPrintedFooter(
   };
 }
 
+String? printedPageWarning(List<Map<String, String>> pages) {
+  if (pages.isEmpty) return null;
+  if (pages.any(
+    (p) => p['_page'] == null || p['_total'] == null || p['_series'] == null,
+  )) {
+    return '쪽 번호를 모두 읽지 못했어요. 사진 순서를 확인해 주세요.';
+  }
+  if (pages.map((p) => p['_series']).toSet().length != 1) {
+    return '시험 정보가 다른 사진이 있어요. 같은 시험지인지 확인해 주세요.';
+  }
+  final totals = pages.map((p) => int.tryParse(p['_total']!)).toSet();
+  final total = totals.first ?? 0;
+  if (totals.length != 1 || total < 1 || total > 40) {
+    return '전체 쪽수가 일치하지 않아요. 사진을 확인해 주세요.';
+  }
+  final seen = <int>{};
+  final duplicates = <int>{};
+  for (final p in pages) {
+    final n = int.tryParse(p['_page']!) ?? 0;
+    if (n < 1 || n > total) return '쪽 번호가 범위를 벗어났어요. 사진을 확인해 주세요.';
+    if (!seen.add(n)) duplicates.add(n);
+  }
+  final missing = [
+    for (var n = 1; n <= total; n++)
+      if (!seen.contains(n)) n,
+  ];
+  final issues = [
+    if (duplicates.isNotEmpty) '중복 ${duplicates.join(', ')}쪽',
+    if (missing.isNotEmpty) '누락 ${missing.join(', ')}쪽',
+  ];
+  return issues.isEmpty ? null : '${issues.join(' · ')} — 사진을 확인해 주세요.';
+}
+
 List<int>? printedOrder(List<Map<String, String>> pages) {
   if (pages.isEmpty ||
       pages.map((p) => p['_series']).toSet().length != 1 ||

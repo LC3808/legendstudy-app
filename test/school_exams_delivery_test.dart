@@ -32,6 +32,25 @@ class FilterRepository extends SyntheticSchoolExamRepository {
 }
 
 void main() {
+  test(
+    'printed page diagnostics leave incomplete batches in capture order',
+    () {
+      Map<String, String> page(int n, [int total = 3]) => {
+        '_series': 'A',
+        '_page': '$n',
+        '_total': '$total',
+      };
+      final complete = [page(3), page(1), page(2)];
+      expect(printedOrder(complete), [1, 2, 0]);
+      expect(printedPageWarning(complete), isNull);
+      final partial = [page(1), page(3), page(3)];
+      expect(printedOrder(partial), isNull);
+      expect(printedPageWarning(partial), contains('누락 2쪽'));
+      expect(printedPageWarning(partial), contains('중복 3쪽'));
+      expect(printedPageWarning([page(1), page(2, 4)]), contains('전체 쪽수'));
+      expect(printedPageWarning([page(1), {}]), contains('읽지 못했어요'));
+    },
+  );
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     Pdfrx.cacheDirectoryPath = Directory.systemTemp.path;

@@ -783,7 +783,7 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
         for (final item in batch) {
           if (!mounted || locked || run != sequence) return;
           final row = await readOne(item);
-          if (row['_page'] == null) break;
+          // Continue so a missing footer does not hide later page diagnostics.
           readings.add(row);
         }
         final order = readings.length == batch.length
@@ -909,6 +909,11 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
         detected['grade'] != '$profileGrade') {
       offer('grade', '$profileGrade', caption: '내 학년 · $profileGrade학년');
     }
+    final pageWarning =
+        files.length > 1 &&
+            files.every((f) => !f.isPdf && headers.containsKey(f.hash))
+        ? printedPageWarning([for (final file in files) headers[file.hash]!])
+        : null;
     final query = valueOf('subject');
     if (standard == null && query.isNotEmpty) {
       for (final r in subjectMatches(
@@ -921,9 +926,13 @@ class _SchoolExamUploadPageState extends ConsumerState<SchoolExamUploadPage> {
       }
     }
     return [
+      if (!reading && pageWarning != null && role != 'missing_page')
+        Text(pageWarning, style: AppTokens.secondary),
       if (reading) ...[
         const LinearProgressIndicator(),
-        const Text('첫 페이지에서 시험 정보를 읽고 있어요.'),
+        Text(
+          files.length > 1 ? '시험 정보와 쪽 번호를 읽고 있어요.' : '첫 페이지에서 시험 정보를 읽고 있어요.',
+        ),
       ],
       if (!reading && files.isNotEmpty)
         Text(
