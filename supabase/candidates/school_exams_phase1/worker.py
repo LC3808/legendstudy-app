@@ -210,3 +210,69 @@ def restore_scanned(conn,storage,upload,version):
     except Exception:
         if created: storage.from_('school-exam-public').remove(created)
         raise
+
+
+def private_review_items(page, transform, image, recognize, ocr):
+    """Offline candidate. Caller supplies scoped cache reader and existing OCR.
+    Yield failures separately so a retry can address just one crop.
+    """
+    import cv2
+    from exam_read import crops
+    from exam_structure import structure
+    for number, box, crop in crops(page, transform, image):
+        try:
+            ok, encoded = cv2.imencode(".png", crop)
+            if not ok:
+                raise ValueError("crop encoding")
+            response = recognize(encoded.tobytes())
+            if response.get("status") != "received":
+                raise ValueError("unconfirmed request")
+            item = structure(response, ocr(number))
+            if item["number"] != number or len(item["choices"]) != 5:
+                raise ValueError("unexpected item layout")
+            item.update(page=page["page"], box=box, source_sha256=page["key"],
+                        verification="pending", history=[response["hash"]])
+            yield number, item
+        except (ValueError, KeyError):
+            yield number, None
+
+
+def private_review_manifest(root, original_hashes, registry_id=None):
+    """Bind private review artifacts to one source. Does not publish or write DB."""
+    from hashlib import sha256
+    import re
+    import fitz
+    root = Path(root)
+    if not original_hashes or any(not re.fullmatch("[0-9a-f]{64}", h) for h in original_hashes):
+        raise ValueError("missing source")
+    source = "local-" + sha256("".join(original_hashes).encode()).hexdigest()
+    data = json.loads((root / "AI_Questions.json").read_text())
+    if (data["source_id"] != source or data["registry_id"] != registry_id
+            or data["rights"] != "private_only" or len(original_hashes) != data["source"]["pages"]):
+        raise ValueError("source mismatch")
+    items = data["questions"]
+    if [q["number"] for q in items] != list(range(1, int(data["source"]["count"]) + 1)):
+        raise ValueError("item order")
+    for q in items:
+        if (not 1 <= q["page"] <= len(original_hashes)
+                or q["source_sha256"] != original_hashes[q["page"]-1]
+                or q["source_id"] != source or q["registry_id"] != registry_id
+                or len(q["choices"]) != 5 or q["revision"] != 3):
+            raise ValueError("item mismatch")
+        if q.get("graph"):
+            graph = q["graph"]
+            name = f"assets/plot{q['number']}.png"
+            if graph["asset_id"] != name or sha256((root/name).read_bytes()).hexdigest() != graph["sha256"]:
+                raise ValueError("diagram mismatch")
+    files = {}
+    for role, name in (("Scanned","Scanned_v3.pdf"), ("Clean","Automatic_v3.pdf"),
+                       ("Digital","AI_Digital.pdf"), ("Hybrid","Hybrid_Clean.pdf"),
+                       ("Questions","AI_Questions.json")):
+        path = root / name
+        if name.endswith(".pdf"):
+            with fitz.open(str(path)) as doc:
+                if len(doc) != len(original_hashes):
+                    raise ValueError("page mismatch")
+        files[role] = dict(path=name, sha256=sha256(path.read_bytes()).hexdigest())
+    return dict(source_id=source, registry_id=registry_id, revision=3, Original=original_hashes,
+                files=files, publishable=False, status="review_required")
