@@ -762,7 +762,9 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
+              const SizedBox(height: LabSpace.caption),
               const Text('성적표의 교육과정·평가체계를 선택하세요.'),
+              const SizedBox(height: LabSpace.field),
               DropdownButtonFormField<String>(
                 initialValue: group,
                 isExpanded: true,
@@ -786,6 +788,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
+              const SizedBox(height: LabSpace.field),
               DropdownButtonFormField<String>(
                 initialValue: category,
                 isExpanded: true,
@@ -802,12 +805,15 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
+              const SizedBox(height: LabSpace.field),
               field('subject_name', required: true, numeric: false),
               const Text('학점 또는 이수단위 중 성적표에 있는 한 항목만 입력하세요.'),
+              const SizedBox(height: LabSpace.field),
               field('credits'),
               field('units'),
               if (scheme == 'rank5' || scheme == 'rank9') ...[
                 Text(scheme == 'rank5' ? '5등급제 · 1~5등급' : '9등급제 · 1~9등급'),
+                const SizedBox(height: LabSpace.field),
                 field('rank_grade'),
               ],
               if (!['pass', 'ungraded'].contains(scheme))
@@ -838,6 +844,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
+              const SizedBox(height: LabSpace.field),
               DropdownButtonFormField<String>(
                 key: const ValueKey('completion_status'),
                 initialValue: completionStatus,
@@ -867,7 +874,8 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         }
                       }),
               ),
-              if (['retaken', 'substituted'].contains(completionStatus))
+              if (['retaken', 'substituted'].contains(completionStatus)) ...[
+                const SizedBox(height: LabSpace.field),
                 FutureBuilder<List<GradeCourse>>(
                   future: replacementChoices,
                   builder: (context, snapshot) {
@@ -916,7 +924,9 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                     );
                   },
                 ),
-              if (scheme == 'pass')
+              ],
+              if (scheme == 'pass') ...[
+                const SizedBox(height: LabSpace.field),
                 DropdownButtonFormField<String>(
                   initialValue: completionMark,
                   isExpanded: true,
@@ -932,12 +942,15 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
+              ],
+              const SizedBox(height: LabSpace.caption),
               const Text('성적표의 이수 상태 선택 · 미기재 점수는 빈칸'),
               SwitchListTile(
                 title: const Text('상세 입력'),
                 value: detail,
                 onChanged: busy ? null : (v) => setState(() => detail = v),
               ),
+              const SizedBox(height: LabSpace.field),
               if (detail)
                 for (final k in [
                   'earned_credits',
@@ -973,6 +986,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
+                const SizedBox(height: LabSpace.field),
                 DropdownButtonFormField<String>(
                   initialValue: delivery,
                   isExpanded: true,
@@ -990,9 +1004,12 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
+                const SizedBox(height: LabSpace.caption),
                 const Text('예외 기재: 학교 확인 근거 입력'),
+                const SizedBox(height: LabSpace.field),
                 field('exception_evidence', numeric: false),
                 const Text('성적표에 기재된 성취도 분포를 그대로 입력하세요. 없는 항목은 비워 두세요.'),
+                const SizedBox(height: LabSpace.field),
                 for (final label in ['A', 'B', 'C', 'D', 'E'])
                   field('distribution_$label'),
               ],

@@ -187,6 +187,34 @@ void main() {
     expect(t.takeException(), isNull);
     await capture(t, 'input-200');
   });
+  testWidgets('grade editor separates adjacent input fields', (t) async {
+    final r = await repo();
+    await mount(t, GradeEditor(repository: r, course: (await r.list()).single));
+    Finder input(String label) => find.byWidgetPredicate(
+      (w) => w is InputDecorator && w.decoration.labelText == label,
+    );
+    Future<void> checkGap(String upper, String lower) async {
+      await t.scrollUntilVisible(
+        input(lower),
+        160,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final gap = t.getTopLeft(input(lower)).dy - t.getBottomLeft(input(upper)).dy;
+      expect(gap, greaterThanOrEqualTo(16), reason: '$upper / $lower');
+    }
+
+    await checkGap('교과', '과목 구분');
+    await checkGap('과목 기재 유형', '이수 상태 (선택)');
+    final toggle = find.text('상세 입력');
+    await t.scrollUntilVisible(toggle, 160, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(toggle);
+    await t.pumpAndSettle();
+    await t.tap(toggle);
+    await t.pumpAndSettle();
+    await checkGap('원점수', '만점');
+    await checkGap('확인한 자료', '수업 운영 방식');
+    expect(t.takeException(), isNull);
+  });
   testWidgets('native home opens actual input route', (t) async {
     await mount(
       t,
