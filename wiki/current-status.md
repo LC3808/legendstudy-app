@@ -1,6 +1,6 @@
 # Current Status
 
-12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE · APP 간격 미출시.
+12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE · APP 간격 20dp 미출시.
 
 공식 **origin/main:wiki/**. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 

@@ -1047,6 +1047,6 @@ PARTIAL · 2026-12-18. [공통 디지털화 결정](decisions.md#app94-기출-�
 
 ## APP 내신 성적 정정 간격 20261222
 
-Owner 실기기 피드백에 따라 교과·과목 구분, 이수 상태, 자료·운영 방식 등 붙어 있던 입력칸에 기존 LabSpace.field 16dp를 적용했다. 숫자 입력과 저장 규칙은 유지한다. 이미 저장한 과목은 학기별 성적 관리에서 행 선택 후 상세 입력 스위치, 일괄 등록은 교과 · 상세 항목에서 원점수와 만점을 입력한다.
+Owner 실기기 피드백에 따라 교과·과목 구분, 이수 상태, 자료·운영 방식 등 붙어 있던 입력칸에 처음 16dp를 적용했다. 실기기 화면 후속 요청으로 [be86b5f0](https://github.com/LC3808/legendstudy-app/commit/be86b5f00c9973582133e988e6983e5b485539d0)에서 연속 입력칸은 20dp로 넓히고 선택칸 아래 설명은 12dp, 설명에서 다음 칸까지는 16dp를 뒀다. 360dp 폭에서 입력칸 9쌍의 간격을 측정하고 430dp 폭의 [9등급제 합성 화면](evidence/grade-editor-20261222.png)을 확인했다. 숫자 입력과 저장 규칙은 유지한다. 이미 저장한 과목은 학기별 성적 관리에서 행 선택 후 상세 입력 스위치, 일괄 등록은 교과 · 상세 항목에서 원점수와 만점을 입력한다.
 
 [78e05867](https://github.com/LC3808/legendstudy-app/commit/78e05867c7bb39ae123305b1a975474a7d66b2a8) · codex/grade-field-spacing-20261222, APP94 후보 d20d06ea 기반. IMPLEMENTED·TESTED. Flutter 360dp 간격 검사 및 정정·큰 글자 3 PASS, 변경 파일 Dart analyze PASS. 별도 브랜치에 push. 이번 변경의 Android·iOS 빌드와 실기기 확인 NOT_TESTED, 미병합·UNRELEASED. 기존 출시본과 빌드 유지.
