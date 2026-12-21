@@ -76,3 +76,12 @@ codex/app94-school-exams-20261216 81d785e0 위에 d0e7cc64를 81b25370으로 통
 - 운영 비로그인 Chromium 1440/375 각각 홈·수능·내신·점수입력·로그인·논술·공지·이용안내·관리자 성적·환불 200, 가로 넘침 및 JS 예외 0. [운영 홈](evidence/web-lab-20261221/live-1440-home.png) · [수능](evidence/web-lab-20261221/live-375-exam.png) · [메뉴](evidence/web-lab-20261221/live-menu.png). 격리 화면 [점수 입력](evidence/web-lab-20261221/1440input.png) · [답안](evidence/web-lab-20261221/375play.png) · [내신](evidence/web-lab-20261221/375grades.png).
 - [논술 대학 카드](evidence/web-lab-20261221/live-1440-essay.png) 비로그인 오류는 배포 전부터 재현. useEssayServiceStatus에서 owner 부재 시 요청 없이 error 반환. 별도 복구 대상. 로그인 후 상태·기존 결제·관리자 실제 처리 NOT_TESTED.
 - Owner 결정으로 격리 검증 후 운영 배포, 공식 도메인 직접 로그인 순서. 남은 검증은 QA 계정의 실제 RPC 저장·정정·삭제, PDF·오답, APP↔WEB 양방향 확인, 계정 전환 및 신규 테스트 기록 정리. 운영 계정 데이터 작성 0.
+
+## WEB 실계정 검증 20261222
+
+PARTIAL · [WEB 7012e3f7696ef94d207093b1bf099260ddd69160](https://github.com/LC3808/legendstudy-lab/commit/7012e3f7696ef94d207093b1bf099260ddd69160) · legendstudy-lab Production 88646993-8da1-43cd-bea0-11815cca615d DEPLOYED. 6666d15의 검증 결과를 유지하고 수정부 위주로 확인했다.
+
+- 비로그인 논술 대학 카드에서 로그인 사용자 ID 부재를 서비스 오류로 처리해 재시도해도 대학 자료 진입이 막혔다. 실제 공개 동선 장애였다. 로그인 상태에서는 첨삭 시작 카드가 표시됐다. guest 상태를 구분해 공개 자료 링크를 제공하고 실제 조회 실패의 재시도와 첨삭 인증은 유지했다. 배포 후 공식 도메인에서 [자료 링크 12개](evidence/web-lab-20261221/essay-guest.png), 오류 문구와 인증 상태 요청 각 0건, [서강대 모바일 상세](evidence/web-lab-20261221/essay-guest-detail.png)의 학년도와 계열 목록을 확인했다.
+- 경계 검사 3건은 정적 검사 오탐이었다. payment-checkout의 테스트 안내는 로그인 및 이용 가능 조건과 TEST 또는 REVIEW에서만 표시된다. LIVE에서는 숨김을 확인했다. academic-panel의 kind 삭제는 URL 필터 해제, admin-members-view의 member 삭제는 상세 닫기다. 두 호출 모두 URLSearchParams 조작이다. 해당 조건과 호출만 구분하도록 검사기를 수정했다. 결제·관리자 제품 코드 변경 없음. 실제 결제·회원 변경 미실행. 관련 Vitest, TypeScript, BOUNDARY_AUDIT PASS.
+- 로그인 화면 조회만 진행했다. 수능 90회, 2024학년도 수능 수학 기하 홀수형 30문항, 직접 입력, 내신 입력·빈 분석·목표 대학 선택 화면을 확인했다. v2 대비 시험은 선택 상자, 좁은 화면에서는 입력 카드로 제공한다. 관리자 계정에 테스트 기록을 생성하지 않았다. 로그인 화면 캡처는 Owner 로컬에만 보관한다.
+- NOT_TESTED · 별도 QA 계정 직접 로그인 후 PDF·답안·자동채점·등급·오답과 직접 성적 변경, 내신 일괄·복원·5/9등급·분석·목표 관리, Owner 실기기 APP 양방향 대조와 테스트 자료 정리가 남았다. 입시 환산·학교별 기출·AI 응용 제외. APP·DB·Worker 변경 없음.

@@ -1,3 +1,7 @@
+## 2026-12-22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) PARTIAL
+
+7012e3f 운영 배포. 비로그인 논술 자료 진입 복구, 경계 검사 오탐 3건 수정. 별도 QA 계정 및 Owner APP 실기기 대조 대기.
+
 ## 2026-12-21 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-lab-20261221) PARTIAL
 
 6666d15 Pages 726a43d6 운영 배포. 95 PASS, PC·모바일 비로그인 점검. 운영 QA 계정과 APP 동기화 대기.
