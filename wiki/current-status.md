@@ -1,6 +1,6 @@
 # Current Status
 
-12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) 7012e3f 배포 · QA 대기.
+12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) 8ba1ef7 배포 · APP 대조·정리 대기.
 
 공식 **origin/main:wiki/**. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
@@ -91,7 +91,7 @@ APP93 [수능·내신](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": {"source":"d20d06ea69f00daf60e0e14ea06f3875a196243a","branch":"codex/release-1.0.12","version":"1.0.12","build":94,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
   "unreleased": ["94 iPhone 부분 검수·급식 게시 생략·콘솔 미확인","시험지·AI·프리미엄 HOLD"],
-  "web": {"source":"7012e3f7696ef94d207093b1bf099260ddd69160","deployment":"88646993-8da1-43cd-bea0-11815cca615d","state":"DEPLOYED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
+  "web": {"source":"8ba1ef7ea0976539c0bf3223a68b4302669fdffd","deployment":"52886728-57a7-4c80-9115-61cf287a9b1d","state":"DEPLOYED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
