@@ -1,12 +1,14 @@
 # Current Status
 
-공식 **LC3808/legendstudy-app origin/main:wiki/**. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
+12/21 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-lab-20261221) 6666d15 배포 · 계정 QA 대기.
+
+공식 **origin/main:wiki/**. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
 **내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [실물 서비스 v5](internal-lab-phase0-20261212.md#실물-서비스-v5-20261218) → [실물 무인 처리 v4](internal-lab-phase0-20261212.md#실물-무인-처리-v4-20261218) → [실물 AI 판독 v3](internal-lab-phase0-20261212.md#실물-ai-판독-v3-20261218) → [정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 기존 DB 적용·증분 배포 대기. 운영 메뉴·유료 AI OFF.
 
-APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
+APP93 [수능·내신](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
 
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 
@@ -44,7 +46,7 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
 
 ## 운영 상태와 DB
 
-- WEB 7a611ea Pages 1f0386bd 배포. [무료 정책](signup-credit-policy-two-20261125.md).
+- [무료 정책](signup-credit-policy-two-20261125.md).
 - Essay Worker: `29f4f6cc-433f-4e8e-8da4-9ca5710f2e71`,11/22 배포·11/25 확인. 관리자 복구/정확 인용 보정 운영, 부분 재생성·신규 상한은 비활성. [런타임](admin-recovery-runtime-fix-20261122.md).
 - DB: 프로젝트 stlhijzpjfgwwdgunlsd. [D-Day 설치](admissions-dday-implementation-20261120.md)와 [복구 설치](admin-run-recovery-deployment-20261122.md) 확인. [무료2 SQL](signup-credit-policy-two-20261125.md)은12/7 APPLIED. WEB2 일치확인. 모든 migration이 적용됐다는 뜻은 아니다.
 - 결제: Toss LIVE 유지. Finance Worker `d14a757e-5b46-448c-8b66-325d181c2a9f` **11/29 01:00:35 자연주기 새 인증 전환**,active 만료12/6 01:00:35 KST를 Supabase 로그에서 확인(11/30). Worker 버전은11/25 마지막관리확인값이다. [P0 교차검증](finance-auth-renewal-20261117.md). 별도 Pages Registry JWT 만료 장애는 Secret 저장·보존 재배포 후 **Owner 정상 작동 확인으로 복구 DONE**.
@@ -89,12 +91,12 @@ APP93 [수능 LAB·내신·순위·달력·시험명 통합](suneung-lab-manual-
   "release_record": "pdf-white-screen-hotfix-20261117.md",
   "candidate": {"source":"d20d06ea69f00daf60e0e14ea06f3875a196243a","branch":"codex/release-1.0.12","version":"1.0.12","build":94,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
   "unreleased": ["94 iPhone 부분 검수·급식 게시 생략·콘솔 미확인","시험지·AI·프리미엄 HOLD"],
-  "web": {"source":"7a611eae2134eb508a784021f0ecbe46a672cbba","deployment":"1f0386bd-79b2-4399-a15d-6e74cc6bb35a","state":"DEPLOYED","evidence":"admin-data-task11.md"},
+  "web": {"source":"6666d15369a230fcac97eeee77fd9a069fdbe2f0","deployment":"726a43d6-433a-45b9-b307-cd3c5335ff13","state":"DEPLOYED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED",
   "payment": "Toss LIVE 유지,이번 변경0",
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
-  "development": {"app":"codex/app94-school-exams-20261216","backend":"codex/app94-exam-backend","web":"codex/app94-exams-web"},
+  "development": {"app":"codex/app94-school-exams-20261216","backend":"codex/app94-exam-backend","web":"codex/web-lab-integration-20261221"},
   "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계"],
   "blocked": ["현재 무료오답 DB/서명빌드 차단0; 실제실기기/외부E2E NOT_TESTED 배포후","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],

@@ -64,3 +64,15 @@ codex/app94-school-exams-20261216 81d785e0 위에 d0e7cc64를 81b25370으로 통
 ## 1.0.12 후보 20261218
 
 자동채점 홀수형과 직접 입력 양형 변경을 afa718c4로 통합했다. 실제 저장한 형식과 등급 우선순위를 유지한다. [검증 범위](app-release-89-preparation-20261125.md#1012-94-20261218).
+
+## WEB LAB 20261221
+
+**PARTIAL · 운영 배포 2026-12-21**. [WEB 6666d15](https://github.com/LC3808/legendstudy-lab/commit/6666d15369a230fcac97eeee77fd9a069fdbe2f0) codex/web-lab-integration-20261221. 기존 Pages 1f0386bd-79b2-4399-a15d-6e74cc6bb35a 운영 7a611ea에서 시작해 공통 42031ec 이후 내신 4bb5bb3 병합 d36fb79. WEB main 8991b51은 기준에서 제외. Cloudflare Pages legendstudy-lab Production **726a43d6-433a-45b9-b307-cd3c5335ff13** 소스 일치. APP93 출시본과 APP94 미출시 후보, DB, 기존 채점·AI Worker 변경 없음.
+
+- [홈](https://lab.legendstudy.com/)과 [수능](https://lab.legendstudy.com/exam-analysis/), [내신](https://lab.legendstudy.com/score-analysis/)을 기존 인증과 SiteShell에 연결. 고정 경로와 ID 쿼리, 반응형 입력·메뉴, 환불 링크. 자료는 기존 resource-resolver와 MaterialPdfViewer 사용. 원본의 CORS 제한으로 로그인과 활성 자료 ID를 확인하는 동일 출처 Pages Function을 추가했다.
+- 기존 [홀짝 정책](decisions.md#수능-시험지-20261218) 적용. 운영 공개 카탈로그 90회, 1948개 중 짝수형 제외 1913개. 객관식·단답형·답안 복원·타이머, 결과 필터, 직접 입력·정정·삭제, 시험별 통합 기록, 오답·복습 상태. 기존 과거 성적과 revision, request ID, 계정 소유권 유지. 초안은 브라우저 계정별, 서버 성적·내신 임시저장은 동일 계정 RPC로 재조회. 등급 출처와 추정 구분. 파생값 별도 저장 없음.
+- 내신 일괄 등록·임시저장·5/9등급·성취도·지표·목표 대학. 운영 capability grades/targets ON, admissions_analysis/school_exams/ai_generation OFF. 전형 출처 링크만 제공, Gateway WEB Origin 미확인, 환산·상세 입결과 지원 조건 연동 보류. 시험지·생성 기능 운영 노출 없음.
+- 변경·주변 회귀 Vitest 19개 파일 95 PASS, 변경 lint, TS, webpack export 183, Functions 컴파일 PASS. 격리 Chromium에서 공개 카탈로그와 합성 계정·응답으로 답안 복원, 채점 화면 이동, 직접 0점·등급 단독, 내신 복원·일괄 저장, 목표 등록·삭제 확인. 합성 응답은 운영 저장 증거가 아니다. 기존 verify-boundaries 3건 FAIL은 7a611ea에서도 동일하게 재현했다. 결제 문구와 관리자 academic-panel, admin-members-view 검사다.
+- 운영 비로그인 Chromium 1440/375 각각 홈·수능·내신·점수입력·로그인·논술·공지·이용안내·관리자 성적·환불 200, 가로 넘침 및 JS 예외 0. [운영 홈](evidence/web-lab-20261221/live-1440-home.png) · [수능](evidence/web-lab-20261221/live-375-exam.png) · [메뉴](evidence/web-lab-20261221/live-menu.png). 격리 화면 [점수 입력](evidence/web-lab-20261221/1440input.png) · [답안](evidence/web-lab-20261221/375play.png) · [내신](evidence/web-lab-20261221/375grades.png).
+- [논술 대학 카드](evidence/web-lab-20261221/live-1440-essay.png) 비로그인 오류는 배포 전부터 재현. useEssayServiceStatus에서 owner 부재 시 요청 없이 error 반환. 별도 복구 대상. 로그인 후 상태·기존 결제·관리자 실제 처리 NOT_TESTED.
+- Owner 결정으로 격리 검증 후 운영 배포, 공식 도메인 직접 로그인 순서. 남은 검증은 QA 계정의 실제 RPC 저장·정정·삭제, PDF·오답, APP↔WEB 양방향 확인, 계정 전환 및 신규 테스트 기록 정리. 운영 계정 데이터 작성 0.

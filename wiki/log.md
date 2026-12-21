@@ -1,3 +1,7 @@
+## 2026-12-21 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-lab-20261221) PARTIAL
+
+6666d15 Pages 726a43d6 운영 배포. 95 PASS, PC·모바일 비로그인 점검. 운영 QA 계정과 APP 동기화 대기.
+
 ## 2026-12-18 APP94 격리 연결 v5 PARTIAL
 
 [실물 서비스 v5](internal-lab-phase0-20261212.md#실물-서비스-v5-20261218). 앱 35f85c99, Worker ab5fa0ee. 실물 23문항 저장·재시작·소유자 조회·철회 확인. 실기기와 운영 연결 대기.
