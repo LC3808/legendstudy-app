@@ -389,6 +389,8 @@ class GradeEditor extends ConsumerStatefulWidget {
 }
 
 class _GradeEditorState extends ConsumerState<GradeEditor> {
+  static const _fieldGap = AppTokens.space20;
+
   final form = GlobalKey<FormState>();
   final fields = <String, TextEditingController>{};
   late String id;
@@ -483,7 +485,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
 
   Widget field(String key, {bool required = false, bool numeric = true}) =>
       Padding(
-        padding: const EdgeInsets.only(bottom: LabSpace.field),
+        padding: const EdgeInsets.only(bottom: _fieldGap),
         child: TextFormField(
           key: ValueKey(key),
           controller: fields[key],
@@ -701,7 +703,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                 field(k, required: true),
               for (final k in ['grade', 'semester'])
                 Padding(
-                  padding: const EdgeInsets.only(bottom: LabSpace.field),
+                  padding: const EdgeInsets.only(bottom: _fieldGap),
                   child: DropdownButtonFormField<String>(
                     key: ValueKey(k),
                     initialValue: fields[k]!.text.isEmpty
@@ -762,7 +764,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
-              const SizedBox(height: LabSpace.caption),
+              const SizedBox(height: AppTokens.space12),
               const Text('성적표의 교육과정·평가체계를 선택하세요.'),
               const SizedBox(height: LabSpace.field),
               DropdownButtonFormField<String>(
@@ -788,7 +790,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
-              const SizedBox(height: LabSpace.field),
+              const SizedBox(height: _fieldGap),
               DropdownButtonFormField<String>(
                 initialValue: category,
                 isExpanded: true,
@@ -805,7 +807,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
-              const SizedBox(height: LabSpace.field),
+              const SizedBox(height: _fieldGap),
               field('subject_name', required: true, numeric: false),
               const Text('학점 또는 이수단위 중 성적표에 있는 한 항목만 입력하세요.'),
               const SizedBox(height: LabSpace.field),
@@ -844,7 +846,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         changed();
                       }),
               ),
-              const SizedBox(height: LabSpace.field),
+              const SizedBox(height: _fieldGap),
               DropdownButtonFormField<String>(
                 key: const ValueKey('completion_status'),
                 initialValue: completionStatus,
@@ -875,7 +877,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                       }),
               ),
               if (['retaken', 'substituted'].contains(completionStatus)) ...[
-                const SizedBox(height: LabSpace.field),
+                const SizedBox(height: _fieldGap),
                 FutureBuilder<List<GradeCourse>>(
                   future: replacementChoices,
                   builder: (context, snapshot) {
@@ -926,7 +928,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                 ),
               ],
               if (scheme == 'pass') ...[
-                const SizedBox(height: LabSpace.field),
+                const SizedBox(height: _fieldGap),
                 DropdownButtonFormField<String>(
                   initialValue: completionMark,
                   isExpanded: true,
@@ -943,7 +945,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                         }),
                 ),
               ],
-              const SizedBox(height: LabSpace.caption),
+              const SizedBox(height: AppTokens.space12),
               const Text('성적표의 이수 상태 선택 · 미기재 점수는 빈칸'),
               SwitchListTile(
                 title: const Text('상세 입력'),
@@ -986,7 +988,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
-                const SizedBox(height: LabSpace.field),
+                const SizedBox(height: _fieldGap),
                 DropdownButtonFormField<String>(
                   initialValue: delivery,
                   isExpanded: true,
@@ -1004,7 +1006,7 @@ class _GradeEditorState extends ConsumerState<GradeEditor> {
                           changed();
                         }),
                 ),
-                const SizedBox(height: LabSpace.caption),
+                const SizedBox(height: AppTokens.space12),
                 const Text('예외 기재: 학교 확인 근거 입력'),
                 const SizedBox(height: LabSpace.field),
                 field('exception_evidence', numeric: false),

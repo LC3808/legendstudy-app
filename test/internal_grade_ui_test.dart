@@ -199,14 +199,23 @@ void main() {
         160,
         scrollable: find.byType(Scrollable).first,
       );
-      final gap = t.getTopLeft(input(lower)).dy - t.getBottomLeft(input(upper)).dy;
-      expect(gap, greaterThanOrEqualTo(16), reason: '$upper / $lower');
+      final gap =
+          t.getTopLeft(input(lower)).dy - t.getBottomLeft(input(upper)).dy;
+      expect(gap, greaterThanOrEqualTo(20), reason: '$upper / $lower');
     }
 
     await checkGap('교과', '과목 구분');
+    await checkGap('과목 구분', '과목명');
+    await checkGap('학점', '이수단위');
+    await checkGap('석차등급', '성취도');
+    await checkGap('성취도', '과목 기재 유형');
     await checkGap('과목 기재 유형', '이수 상태 (선택)');
     final toggle = find.text('상세 입력');
-    await t.scrollUntilVisible(toggle, 160, scrollable: find.byType(Scrollable).first);
+    await t.scrollUntilVisible(
+      toggle,
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
     await t.ensureVisible(toggle);
     await t.pumpAndSettle();
     await t.tap(toggle);
