@@ -1,6 +1,6 @@
 ## 2026-12-22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) PARTIAL
 
-8ba1ef7 운영 배포. 논술 공개 자료·시험지 PDF·성적 정정 반영 복구, 경계 검사 오탐 3건 수정. QA 실채점·내신 저장·분석·목표 등록 및 APP→WEB 수능 확인. 역방향·내신 실기기 대조와 정리 대기.
+d492001 운영 배포. 수능 등급·점수 오른쪽 정렬, 논술 공개 자료·시험지 PDF·성적 정정 반영 복구, 경계 검사 오탐 3건 수정. QA 실채점·내신 저장·분석·목표 등록 및 APP↔WEB 수능 확인. 내신 실기기 대조와 정리 대기.
 
 ## 2026-12-21 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-lab-20261221) PARTIAL
 
