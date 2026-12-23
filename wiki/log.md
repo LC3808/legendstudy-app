@@ -1,3 +1,26 @@
+## 12/23 [APP96 3차](app67-learning-integration-20261111.md#app96-3차-20261223) · PARTIAL
+
+APP 74de19ed와 WEB 99502ad 후보를 푸시했다. 홈·LAB 그래프와 학생 용어, 목표와 오답 흐름을 개선했다. 경희대 정시 53개 경로는 격리 조회에만 연결했다. 실계정과 운영은 보류 중이다. 기기 잠금과 연결 중단으로 3차 iPhone 미검증, Claude 검토 미완료.
+
+## 12/23 [APP96 2차 통합](app67-learning-integration-20261111.md#app96-2차-통합-20261223) · PARTIAL
+
+APP·Backend 816e4e34, WEB a8231a0 후보. 32개 계약 대조, 학기·학습 그래프와 목표 revision, 반복 손실·논술 집계, 입결 표시 보완. 격리 통합 설치·철회 및 iPhone QA 목표 조작 PASS. 실계정 보류. 추가 운영 설치·일반 공개·스토어 제출 없음.
+
+## 12/23 [Track C 다년도 이력·반입 후보](internal-lab-phase0-20261212.md#track-c-v2-20261223) · [APP96](app67-learning-integration-20261111.md#app96-20261223)
+
+APP·Backend ae18462a 및 WEB a774b43 후보. 이화여대와 경희대 1,129항목 추가. 208시리즈·67일정 후보, 이월 가능 7,921값 분류. 격리 설치·조회·철회 PASS. 운영 미반입, 실계정 보류.
+
+## 12/23 [Track C 공식 발표 이력](internal-lab-phase0-20261212.md#track-c-v2-20261223)
+
+APP 813217fb · WEB 3ff4aa2 후보. 경희대 2026년 2,726항목, 양년 106시리즈, 연세대 일정 19건 추가. 시행계획 288값 해소. 격리 검증만 완료. 개인 비교 0건, 운영 반입·공개 없음.
+
+## 12/23 [APP96 개인화 QA](app67-learning-integration-20261111.md#app96-20261223)
+
+APP 7cd34760 및 검사 ef7c3a89, Backend 후보 3052fe9a, WEB a59bff6. iPhone 격리 6건 통과. Android NOT_TESTED. 성적 시뮬레이션·문항 손실·재풀이·논술·학습·목표 비교 연결. 실계정 보류, 운영 변경과 배포 없음. 이전 [WEB LAB 실계정](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001은 별도 이력.
+
+## 12/23 [Track C 입결 후보](internal-lab-phase0-20261212.md#track-c-v2-20261223)
+
+3132a9f1 정시 5개교와 경북대 보류분에서 비공개 후보 375묶음 3,884항목 추가. 격리 DB 검사·롤백 PASS. 운영 반입·공개 0건.
 ## 2026-12-23 [APP96 사전 구조 검증](app96-structure-review-claude-20261223.md) Claude UI/UX
 
 개인화 종합 입시 관리 개편의 구조·동선·시각화만 검증. **「직전 APP96 통합 지시서」를 Wiki 335문서·main·대화 어디에서도 찾지 못해** 이 지시서 §6 항목을 개발 범위로 삼았다고 명시. 기준 코드는 `app-next-20261223`(**1.0.13+95**)과 `track-c-v2-20261223`(admissions 3파일 1,344줄) — `origin/main`의 lib는 **1.0.6+88**이고 internal_grades·internal_admissions·admissions 디렉터리 자체가 없어 기준으로 못 쓴다. 결론: **신규 분석 메뉴 불필요**, 분석은 각 LAB 안·종합은 입시 LAB `나의 입시`·진입은 홈 인사이트 카드 1장, 신규 화면 2개(수능 영역별 분석 탭, 홈 인사이트). 실측 중복 4건 — `school-record`와 `school-scores`가 **같은 위젯 렌더**, `csat-mock`과 `scores` 분리, `/my/trends`가 학습 탭과 분리, `/wrong-notes` 최상위. 기존 시각화 자산 11종 확인(StudyBarChart 평균선·포인트 선택, LearningSubjectDonut, LearningMockGraph, AdmissionComparisonChart, AdmissionImprovementBar, AdmissionPublishedTrend, GrowthTimeline, AcademicInsightChange·LearningRecommendation 모델) — **차트 패키지 0개, 전부 CustomPainter**라 라이브러리 신규 도입 반대. 신규 시각화는 히트맵·누적 막대·등급 밴드 3종뿐. 여정 끊김 4곳(기록→그래프 위치, 추이→강약점, 강약점→목표 대학, 비교→학습) 보완안 제시. 그래프 인터랙션 계약 12항(선택 1개·색만으로 알리지 않음·말풍선 금지·확대 없음·표 전환 필수·모션 180ms·disableAnimations 전면 해제·포인트 Semantics·48dp). 목업 대상 APP20·WEB8 지정, 기록 부족·표 전환 상태 포함. 필수 결정 7건. 구현·DB·RPC·수집 0.

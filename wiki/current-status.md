@@ -2,9 +2,9 @@
 
 12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) Android 출시·iOS 심사 대기 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
 
-12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 공개·환산 OFF.
+12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 후보 53,357항목·208시리즈. 공개·환산 OFF.
 
-12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE.
+[APP96 3차](app67-learning-integration-20261111.md#app96-3차-20261223) PARTIAL · 실계정·운영 보류.
 
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
