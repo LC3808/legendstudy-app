@@ -141,9 +141,12 @@ class _GoalState extends ConsumerState<_Goal> {
           message = '이미 등록한 목표예요.';
           return;
         }
-        if (goals.length >= 40 ||
+        final unitCount = goals
+            .where((g) => g['unit_id'] != null || g['manual_unit'] != null)
+            .length;
+        if (unitCount >= 40 && (unit != null || text.isNotEmpty) ||
             schools.length >= 20 && !schools.contains(university)) {
-          message = '최대 20개 대학, 목표 40건까지 등록할 수 있어요. 기존 목표를 관리해 주세요.';
+          message = '최대 20개 대학, 모집단위 40개까지 등록할 수 있어요. 기존 목표를 관리해 주세요.';
           return;
         }
       }
@@ -171,7 +174,7 @@ class _GoalState extends ConsumerState<_Goal> {
       message = msg.contains('REVISION_CONFLICT')
           ? '다른 화면에서 변경됐어요. 닫고 최신 목표를 열어 주세요.'
           : msg.contains('GOAL_LIMIT')
-          ? '목표 한도에 도달했어요. 최대 20개 대학, 목표 40건입니다.'
+          ? '목표 한도에 도달했어요. 최대 20개 대학, 모집단위 40개입니다.'
           : msg.contains('GOAL_DUPLICATE')
           ? '이미 등록한 목표예요. 나의 입시에서 편집해 주세요.'
           : msg.contains('INVALID_SCOPE')

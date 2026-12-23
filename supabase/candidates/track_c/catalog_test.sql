@@ -10,7 +10,10 @@ begin
  assert public.admissions_search('없는대학교테스트',2028,false)='[]';
  assert public.admissions_search('%',2028,false)='[]';
  assert public.admissions_search('연대 미래',2028,false)->0->>'campus'='미래';
+ assert public.admissions_search('카이스트',2028,false)->0->>'name' like '한국과학기술원%';
  assert public.admissions_search('연대 원주',2028,false)->0->>'campus'='미래';
+ assert exists(select from jsonb_array_elements(public.admissions_search('건국',2028,false)) r
+   where r->>'campus_state'='unspecified');
  assert public.admissions_search('글로컬',2028,false)->0->>'campus'='GLOCAL';
  assert jsonb_array_length(public.admissions_search('',2028,true))=20;
  assert not exists(select from jsonb_array_elements(public.admissions_search('',2028,true)) a

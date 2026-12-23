@@ -56,7 +56,10 @@ language sql stable set search_path='' as $$
  select u.id,u.name,coalesce(c.region,u.region),u.aliases,u.website,u.admission_url,
   c.id,c.name,case when c.id is null then 'unspecified' else 'verified' end,
   null::uuid,null::text,p_year,null::text,null::text
- from universities u left join public.admission_campuses c on c.university_id=u.id
+ from universities u cross join lateral (
+  select null::uuid id,null::text name,null::text region
+  union all select id,name,region from public.admission_campuses where university_id=u.id
+ ) c
  union all
  select u.id,u.name,coalesce(c.region,m.region,u.region),u.aliases,u.website,u.admission_url,
   c.id,c.name,m.campus_state,m.id,m.name,m.year,m.field,m.scope_label

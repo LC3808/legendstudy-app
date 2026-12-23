@@ -74,7 +74,7 @@ def generate(root):
         assert "'" not in name + payload
         print(f"""insert into public.admission_university_info as i(university_id,aliases)
 select id,array(select jsonb_array_elements_text('{payload}'::jsonb))
-from public.universities where name='{name}' and is_active
+from public.universities where split_part(name,'(',1)='{name}' and is_active
 on conflict(university_id) do update set aliases=array(select distinct a from unnest(i.aliases||excluded.aliases) a order by a);""")
 
     # Only campuses independently identified in archived official records.
