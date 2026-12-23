@@ -305,3 +305,11 @@ MY 완료목록은 미배포 새 앱 변경이다. 다음 단계는 대표 PDF �
 기존 845 권한은 유지한다. 신규 범위는 KST 시행연도 기준으로 매년 이동하며 새 자료는 원본·해시 확인과 권한 등록 후에만 허용한다. 기존 파일·MY 저장 이력 변경 없음. 정책 재확인, 요청 한도, 파일 크기·해시 검증 유지. 격리 PostgreSQL 845+1423, 주소 변경 차단, 재실행 거부, 만료·추가 revision 원복 PASS. Deno 48 PASS. 운영 적용 및 기기 저장·재열람 NOT_TESTED.
 
 APPROVAL_PENDING / DEPLOYMENT_PENDING. Owner 승인 시 resource-download 함수와 신규 APP의 EBSi 지원을 먼저 준비하고 구버전에서 다운로드 불가 버튼이 표시될 위험 검수 후 Owner가 apply.sql 전체 실행, postcheck.sql의 added/allowed 각 487·498·438 확인. 2027년 이후 스냅샷 재생성 필요. 권한 철회는 rollback.sql로 현행 신규 승인만 VIEW_ONLY 추가 후 재검사. 함수·테이블은 남으며 이전 앱 파일은 삭제하지 않는다.
+
+## PDF 1425 20261223
+
+앞선 적용 순서·수치 갱신. [fed9e8d7 SQL과 검증 목록](https://github.com/LC3808/legendstudy-app/tree/fed9e8d78be2828ca2f60c628db3e57bef9754d9/supabase/candidates/pdf_rolling_20261223). 45회 908문제+902정답·해설=1810. 차이 6은 2024년 9월 및 2026년 3월 고3 각각 국어 두 선택지에 정답 한 파일, 수학 세 선택지에 한 파일. 별도로 2026 고3 5월 언매 문제 누락 및 6월 영어 정답의 듣기 링크를 확인해 EBSi와 로컬 SHA가 일치한 PDF 두 건 보완. 3월 고3 언매 문제·국어 정답·수학 정답·확통 문제 네 연결을 ID 유지한 채 정정. 기존 검증 1423 재수집 없음.
+
+기존 845 유지(최근 범위 내 385). 추가 후보 1425=487+498+440, 운영 신규 0. v1은 기존 권한만, v2 공개 응답에서 원본 경로 제거, Edge 전용 target RPC로 EBSi 524개 처리. 격리 PG 기존 허용·만료·중복·철회 PASS, Edge Deno 10 PASS. APP93·94 다운로드 코드 동일, 기존 한도·검증·로컬 관리 유지. 실제 바이너리·로그인·오프라인 NOT_TESTED. 2027-01-01 KST 첫 시험 전에도 2024년 신규 487 만료, 기존 승인·파일 불변. 첫 시험 자료 확보 시점으로 전환하면 공백은 줄지만 Owner 결정 전 현행 유지. 다음 연도 신규 원본·해시·권한 재검사 필요.
+
+APPROVAL_PENDING / DEPLOYMENT_PENDING. 2026 스냅샷 기준 승인 시 Owner apply.sql 전체 → resource-download Edge 배포 → postcheck.sql 연도별 added/allowed 487·498·440 → 실계정 점검. SQL 전 새 Edge 단독 배포 금지. 장애 시 rollback.sql로 신규 승인만 VIEW_ONLY 추가 후 allowed 0 확인. 필요시 이전 Edge 복귀. 정정 연결·추가 자료·정책 구조·이력과 사용자 파일 유지.

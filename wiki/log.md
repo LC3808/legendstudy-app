@@ -1,3 +1,7 @@
+## 12/23 [APP95](app-release-89-preparation-20261125.md#app95-20261223) PARTIAL
+
+스토어 1.0.12 확인. c38e21b5 양 OS BUILT, fed9e8d7 PDF 추가 후보 1425, ed83b645 2015~20 채점 후보 2039·등급 1896. 기기·구버전 보호·운영·제출 대기. 2014 이전 보존.
+
 ## 12/23 [차기 APP](app-release-89-preparation-20261125.md#차기-확장-20261223) 90d59c9c PARTIAL · 홈 내신, PDF 승인 대기, 과거 채점 검증 중.
 
 Flutter 61, Deno 48, 격리 PostgreSQL, 과거 추출 2 PASS. 운영 변경 없음.

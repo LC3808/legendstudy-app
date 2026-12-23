@@ -198,3 +198,5 @@ APP75 대비 Auth·학습·자동채점·논술·PDF·플랫폼 설정·pubspec 
 [차기 후보 90d59c9c](https://github.com/LC3808/legendstudy-app/commit/90d59c9c706ca34774cb523ff9993c957a4d2dba) · 기본 숨김 school_grades. 기존 카드 표시·순서·초기화·기존 사용자 설정 보존. 등록 안내, 로그인·권한·오류 분리. 누적과 최근 학년도/학기 평균, 비교 가능한 두 학기 변화만 표시한다. 5·9등급은 따로 보여준다. /lab/school-record 복귀 시 갱신한다.
 보존 검토 7항목 — 이번 열람은 신규 사건 없음, 원본 revision 보존, 정정·삭제 이력 변경 없음, 같은 로그인 계정, Learning 표시, 본인 권한·기존 보존 기간 유지, 내신 RPC 파생치 재사용·저장 없음. 운영 internal_grade_metrics의 latest_term/change 확인.
 [360dp Flutter 렌더링](evidence/home-grades-20261223.png)은 합성 데이터와 테스트 테마 사용. 320dp 빈 상태·두 체계, 이동·복귀 검사 PASS. 실계정 기기 검증 NOT_TESTED.
+
+12/23 APP95 c38e21b5 통합. 신규·기존 모두 기본 숨김 유지. 앞선 360dp 합성 화면 및 Flutter 검증 재사용. 표시·정렬·복원·등급제·LAB 복귀 갱신의 실제 로그인 휴대폰 검증은 [APP95](app-release-89-preparation-20261125.md#app95-20261223) NOT_TESTED.
