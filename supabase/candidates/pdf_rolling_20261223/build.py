@@ -5,7 +5,7 @@ from pathlib import Path
 root = Path(__file__).parent
 old = root.parent / 'pdf_activation_20261113'
 rows = list(csv.DictReader((root/'verified.csv').open()))
-assert len(rows) == len({r['id'] for r in rows}) == 1423
+assert len(rows) == len({r['id'] for r in rows}) == 1425
 def literal(s):
     return "'" + s.replace("'", "''") + "'"
 
@@ -31,6 +31,7 @@ do $$ begin
  if exists(select from batch join material_download_private.permissions using(resource_id))
  then raise exception 'Existing permission or replay'; end if;
 end $$;
+""" + (root/'registry.sql').read_text() + """
 alter table material_download_private.permissions drop constraint permissions_check;
 alter table material_download_private.permissions add constraint permissions_check check(
  state not in ('ALLOWED','OFFICIAL_LINK') or
@@ -41,7 +42,7 @@ alter table material_download_private.permissions add constraint permissions_che
 insert into material_download_private.permissions(resource_id,source_resource_key,state,filename,sha256,evidence_url,owner_decision)
 select resource_id,sk,'ALLOWED',filename,digest,url,'owner_pdf_rolling_20261223' from batch;
 do $$ begin
- if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1423
+ if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1425
  then raise exception 'Source, scope or policy mismatch'; end if;
 end $$;
 commit;

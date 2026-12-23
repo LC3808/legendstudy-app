@@ -1111,20 +1111,20 @@ insert into batch values
 ('3483aa15-05cb-540f-b606-14bab1bfe76f','sfCGU/dJMcacv7fxO','2026년 3월 고3_한국사 정답 해설_3483aa15.pdf','dd476dab4ba33570fd251074a20e25bbfb3471c879b4deed7ed41df1d5490511','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('3fa6dca0-a0db-508e-b7f0-19ebbd83e4e1','cmjz8Q/dJMcaiXkCYw','2026년 3월 고3_수학(미적) 문제_3fa6dca0.pdf','d85d0a5396656715310c0702d3c101ac06464cbc4e22c57ade53c0989c69e87e','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('47d2eab0-dd6a-5ca3-9146-160ca37a5132','bpKf1f/dJMcagFh1Fg','2026년 3월 고3_s_정치와법 정답 해설_47d2eab0.pdf','8c7e1d11fd2bbe2db105b2aba184db02bd48d74bc473b252543124a856192ca0','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
-('49905562-5732-5282-887c-c3a41dab1c1b','06KG3/dJMcahRGyZj','2026년 3월 고3_수학 정답 해설_49905562.pdf','cca4b316a31f7f26f371c9eb6198e6199e84e9f1e490715c4409333a0c5942a5','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
+('49905562-5732-5282-887c-c3a41dab1c1b','yEyVJ/dJMcahRGyZh','2026년 3월 고3_수학 정답 해설_49905562.pdf','15684d2b390ae13b2cf5dc07f4faf13b088900a0295e75494055361e9c1079bf','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('4b2d406a-61f7-512c-915f-a7ea1da03a1e','dtGbtr/dJMcaiiLplQ','2026년 3월 고3_영어 정답 해설_4b2d406a.pdf','1773c18846b08a9d04fa805be04767ea2842485720f6a34f78057ad98e9e1f36','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
-('4f28b4eb-88b7-509b-9e9b-58cfc988f1e3','yEyVJ/dJMcahRGyZh','2026년 3월 고3_국어 정답 해설_4f28b4eb.pdf','15684d2b390ae13b2cf5dc07f4faf13b088900a0295e75494055361e9c1079bf','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
+('4f28b4eb-88b7-509b-9e9b-58cfc988f1e3','nfEnQ/dJMcahc5YAy','2026년 3월 고3_국어 정답 해설_4f28b4eb.pdf','b5ac7396920e86425e8cc0ff3eda23e8a08c1ee09b3178c652cd222b021d2782','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('52ad018c-9f64-56b1-82cd-817dfbec2138','yhaV9/dJMb99MRYOZ','2026년 3월 고3_k_물리학1 문제_52ad018c.pdf','37f8eb0a9a63c0a38cf562f0f932736e6c96951d03abf9c42d6a4e23835c4241','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('56528cae-f66e-54a4-9f4f-ee5175bcf949','bRkMEe/dJMcafTTLb6','2026년 3월 고3_s_동아시아사 문제_56528cae.pdf','90a1f7d13f1bc732b4d5967fbbfaa4cf325dc2206a020b6468c7957d5869352c','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('56cd79f3-97d3-5151-85d5-c32097b3b777','cKpEMj/dJMcagFh1Dx','2026년 3월 고3_s_경제 정답 해설_56cd79f3.pdf','a1fdb5c9549c0065c9e8e19c2b8f6edbbb474a1461e9d25dc64773afdc045dca','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
-('5e4afbb8-7948-5dc0-976e-185442e45d94','nfEnQ/dJMcahc5YAy','2026년 3월 고3_국어(언매) 문제_5e4afbb8.pdf','b5ac7396920e86425e8cc0ff3eda23e8a08c1ee09b3178c652cd222b021d2782','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
+('5e4afbb8-7948-5dc0-976e-185442e45d94','wReeb/dJMcaiXkCYz','2026년 3월 고3_국어(언매) 문제_5e4afbb8.pdf','e3727ba8b94f4f96a9eb32fc3366a21c0f0ae6a8451f0cd3762c60d4a9fc2fe0','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('61b49ecf-3030-56f4-a8e5-d8848fc5a7e2','b31DTm/dJMcaiXkCYy','2026년 3월 고3_국어(화작) 문제_61b49ecf.pdf','1932fa8fd191b1765f9d64aab399e0cb93ae4d5b2b7c354db6404c10027d7e07','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('7042e9b0-3666-527d-b938-8b69408ea18c','bjZuJT/dJMcagFh1Dz','2026년 3월 고3_s_세계사 정답 해설_7042e9b0.pdf','bf75d08b5452596223add8df4d885634c160b7c2c27bd7c870212e6cb140207f','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('7754503c-f99e-55f8-8b23-61ae61fc9496','dyRXwx/dJMb99MRYOV','2026년 3월 고3_k_물리학1 정답 해설_7754503c.pdf','39028303232b2972194efe9fb55c0b5fe6660834eec0e1f349d3ec0cb00aa63e','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('8eb779cf-c8da-53ce-b31c-aac2750f3712','mUrNt/dJMcaiXkDqz','2026년 3월 고3_s_사회문화 정답 해설_8eb779cf.pdf','2757b9dc8437db4a412adf1a2c64ed5c0e7b160fe04b25a9fb2b1d704c610e14','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('974ab18d-d7f4-5ce4-a93e-11b304105f94','byNPYV/dJMcaiXkDqE','2026년 3월 고3_s_생활과윤리 문제_974ab18d.pdf','dd5ec7eec3bd3d11d9128b80c2823f872eee922d2eb6cd92b584b19857561f51','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('977c8fc6-e5dc-594a-82a8-648fdf122123','q63IL/dJMcaadZl1p','2026년 3월 고3_k_화학1 문제_977c8fc6.pdf','3a1442902525673de7d31a7d6fbeb672eee57edbe20c5515780738995cc21004','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
-('98214037-82c7-5e5b-8105-ae279a0c8fd3','wReeb/dJMcaiXkCYz','2026년 3월 고3_수학(확통) 문제_98214037.pdf','e3727ba8b94f4f96a9eb32fc3366a21c0f0ae6a8451f0cd3762c60d4a9fc2fe0','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
+('98214037-82c7-5e5b-8105-ae279a0c8fd3','06KG3/dJMcahRGyZj','2026년 3월 고3_수학(확통) 문제_98214037.pdf','cca4b316a31f7f26f371c9eb6198e6199e84e9f1e490715c4409333a0c5942a5','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
 ('a6b74ec8-63d1-59c4-97e4-0d67a97b232c','Fi7uW/dJMb99MRYOW','2026년 3월 고3_k_생명과학1 정답 해설_a6b74ec8.pdf','98a6c09ecfb9a2a49260c96f39c8986cab3a6e201d2eb0b87f05b77ef5ef30dd','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('b233f65b-596e-5fce-97f1-bef47ffeddf1','bzK3U0/dJMcagFh1Dy','2026년 3월 고3_s_동아시아사 정답 해설_b233f65b.pdf','43716b7e06407b9290c44c46b95f2726220623696f010dbc75def4076c0f06d1','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','answer_explanation','2026','3'),
 ('b823fe53-b629-5a79-ac2c-13dfa911b8e4','3YdAt/dJMcacv7fxP','2026년 3월 고3_영어 문제_b823fe53.pdf','518ef1dd38265b3fe073fef94f47871035053b3ff5bc30d12a24322d46d09e42','https://legendstudy.com/1702','d8090b0b-6d41-5a55-805f-2e7f6a424b6e','','legendstudy','','question','2026','3'),
@@ -1426,11 +1426,45 @@ insert into batch values
 ('eba1473e-1a13-5f7b-b3e1-6a56a853363e','ebs-27903602-question','미적분 홀수형 문제_eba1473e.pdf','c5e0938d6de60d4f6bf8bb656490ffdb8968192beb8980747dd97479c6e66ab3','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792','58dc0fa6-7e7c-580b-85dc-1d24c2575fd7','6294201c-3034-531b-a18e-5403d335ee16','korea_official','https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/mathB_1_mun_VKI3F2V9.pdf','question','2026','3'),
 ('f5e0cc54-5264-51d8-9204-23e5e596e494','ebs-27903620-question','생명과학  문제_f5e0cc54.pdf','b5a8be5c2f96f6f8a915389304805d60b9a2d10af40576a0cf0b2acd85ded899','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792','58dc0fa6-7e7c-580b-85dc-1d24c2575fd7','6294201c-3034-531b-a18e-5403d335ee16','korea_official','https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/g_bio2_mun_6221Y89I.pdf','question','2026','3'),
 ('f764c208-efbc-5477-8dbc-74dc4360d693','ebs-27903627-answer_explanation','인간 발달 정답 및 해설_f764c208.pdf','217bfe56e6d0300724fb24fc3d40bf4c7adebecbe3df5df9dbfc1afdc48e4efb','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792','58dc0fa6-7e7c-580b-85dc-1d24c2575fd7','6294201c-3034-531b-a18e-5403d335ee16','korea_official','https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/J_inkan_hsj_P7QJJ5WL.pdf','answer_explanation','2026','3'),
-('f8d7e7d3-6c0e-5f35-978f-4bad5db4cdcd','ebs-27903605-question','한국사 문제_f8d7e7d3.pdf','9da5ad2e65a6b769a32ab7c34538686c2e2f9b1ab4f01a7824db089baaa7e862','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792','58dc0fa6-7e7c-580b-85dc-1d24c2575fd7','6294201c-3034-531b-a18e-5403d335ee16','korea_official','https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/s_his_1_mun_G8Q63C47.pdf','question','2026','3');
+('f8d7e7d3-6c0e-5f35-978f-4bad5db4cdcd','ebs-27903605-question','한국사 문제_f8d7e7d3.pdf','9da5ad2e65a6b769a32ab7c34538686c2e2f9b1ab4f01a7824db089baaa7e862','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792','58dc0fa6-7e7c-580b-85dc-1d24c2575fd7','6294201c-3034-531b-a18e-5403d335ee16','korea_official','https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/s_his_1_mun_G8Q63C47.pdf','question','2026','3'),
+('d32df9dc-43eb-50bc-a96d-6af9b98b4ca7','ebs-26791412-question','국어(언매) 문제_d32df9dc.pdf','ced9414602e4d1d47f6e511c232e9361929848eb162afd992d5a0767ba96dfea','https://legendstudy.com/1705','a970aa45-0bc5-5a24-9dca-c78f8f3d4037','07a4096c-3683-5067-b144-400f285c11d4','EBSi','https://wdown.ebsi.co.kr/W61001/01exam/20260507/go3/korB_mun_L475QB46.pdf','question','2026','3'),
+('97e1a8ac-f282-547c-884c-0499401da1de','ebs-27037323-answer_explanation','영어 정답 및 해설_97e1a8ac.pdf','5412a7741405fdfef66ee30b9e4a79415b5e17010a9897bcedd516fffcc1478c','https://legendstudy.com/1706','68b84ef6-0d12-54dc-9dd6-9aea50f58a79','71d303a3-672e-595c-88a4-3f3fe718268d','EBSi','https://wdown.ebsi.co.kr/W61001/01exam/20260604/go3/eng_1_hsj_7712E7U1_2.pdf','answer_explanation','2026','3');
 do $$ begin
  if exists(select from batch join material_download_private.permissions using(resource_id))
  then raise exception 'Existing permission or replay'; end if;
 end $$;
+-- Fix four rotated attachments by confirmed local SHA, preserving document IDs.
+create temp table swaps on commit drop as
+select r.id,r.source_resource_key old_key,r.source_url old_url,b.sk new_key,src.source_url new_url
+from batch b join public.resources r on r.id=b.resource_id and r.content_item_id=b.post
+join public.resources src on src.content_item_id=b.post and src.source_post_id=r.source_post_id and src.source_resource_key=b.sk
+where r.source_resource_key<>b.sk and b.post='d8090b0b-6d41-5a55-805f-2e7f6a424b6e'
+and (r.source_resource_key,b.sk) in (
+ ('06KG3/dJMcahRGyZj','yEyVJ/dJMcahRGyZh'),
+ ('yEyVJ/dJMcahRGyZh','nfEnQ/dJMcahc5YAy'),
+ ('nfEnQ/dJMcahc5YAy','wReeb/dJMcaiXkCYz'),
+ ('wReeb/dJMcaiXkCYz','06KG3/dJMcahRGyZj'));
+do $$begin
+ if (select count(*) from swaps)<>4 then raise exception 'March source drift';end if;
+end$$;
+update public.resources r set source_resource_key='pending-rotation-'||r.id
+ from swaps s where s.id=r.id and s.old_key=r.source_resource_key and s.old_url=r.source_url;
+update public.resources r set source_resource_key=s.new_key,source_url=s.new_url
+ from swaps s where s.id=r.id and r.source_resource_key='pending-rotation-'||r.id;
+
+insert into public.source_posts(id,source,external_post_id,url,title,source_status)
+values ('07a4096c-3683-5067-b144-400f285c11d4','EBSi','previous-paper-202605073',
+ 'https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperListAjax.ajax?targetCd=D300&yearList=2026&monthList=05',
+ '2026년 5월 고3 전국연합학력평가','available');
+insert into public.resources(id,content_item_id,exam_subject_id,source_post_id,source_resource_key,
+ resource_type,title,source_url,file_url,mime_type,file_extension,link_kind,link_status,is_active,display_order)
+select b.resource_id,b.post,s.id,b.source_id::uuid,b.sk,b.kind,
+ case b.sk when 'ebs-26791412-question' then '국어(언매) 문제' else '영어 정답 및 해설' end,
+ b.file_url,b.file_url,'application/pdf','pdf','file','available',true,100
+from batch b join public.exam_subjects s on s.content_item_id=b.post and s.is_active and
+ s.id=case b.sk when 'ebs-26791412-question' then '6eca0afb-8ee0-5c9b-acba-aef9108beb1e'::uuid
+ when 'ebs-27037323-answer_explanation' then '9bb078ef-97b1-5b01-b175-a0a53e251648'::uuid end;
+
 alter table material_download_private.permissions drop constraint permissions_check;
 alter table material_download_private.permissions add constraint permissions_check check(
  state not in ('ALLOWED','OFFICIAL_LINK') or
@@ -1505,7 +1539,7 @@ grant execute on function public.resource_download_policy_v2(uuid) to anon,authe
 insert into material_download_private.permissions(resource_id,source_resource_key,state,filename,sha256,evidence_url,owner_decision)
 select resource_id,sk,'ALLOWED',filename,digest,url,'owner_pdf_rolling_20261223' from batch;
 do $$ begin
- if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1423
+ if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1425
  then raise exception 'Source, scope or policy mismatch'; end if;
 end $$;
 commit;
