@@ -10,7 +10,7 @@
 
 **내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [실물 서비스 v5](internal-lab-phase0-20261212.md#실물-서비스-v5-20261218) → [실물 무인 처리 v4](internal-lab-phase0-20261212.md#실물-무인-처리-v4-20261218) → [실물 AI 판독 v3](internal-lab-phase0-20261212.md#실물-ai-판독-v3-20261218) → [정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 기존 DB 적용·증분 배포 대기. 운영 메뉴·유료 AI OFF.
 
-**입시 TRACK C 기본 설계 DRAFT** [자산 실측·구조·화면·데이터](admissions-service-design-20261223.md). 구현·DB·수집 0. 입결13,551·모집4,204는 main 미포함, `internal_admissions_analyze` 운영 미설치, 환산 OFF 유지.
+**입시 LAB TRACK C 기본 설계 DRAFT** [자산 commit·구조·와이어프레임](admissions-service-design-20261223.md). 구현·DB·수집 0. 보존 기준 `e782a722`(입결13,551·모집4,204·도구28·후보SQL16), main 미포함 → **C0 선별 편입 Codex 대기**. `internal_admissions_analyze` 미설치 유지·환산 OFF, 공개 입결은 분리 RPC 설계.
 
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 
