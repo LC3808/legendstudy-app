@@ -264,7 +264,14 @@
       "website_as_listed": "http://www.police.ac.kr",
       "kind": "국립",
       "region": "충청남도",
-      "portal_labels": {}
+      "portal_labels": {},
+      "review_20261223": {
+        "kind": "특수대학 별도 선발",
+        "location_label": "충남 아산",
+        "source": "https://www.police.ac.kr/pds/1776229824677.pdf",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "경희대학교": {
       "id": "b401cc24-dd17-575e-8ac6-0fd8c9c8405d",
@@ -318,7 +325,14 @@
       "website_as_listed": "http://www.afa.ac.kr",
       "kind": "국립",
       "region": "충청북도",
-      "portal_labels": {}
+      "portal_labels": {},
+      "review_20261223": {
+        "kind": "사관학교 별도 선발",
+        "location_label": "충북 청주",
+        "source": "https://rokaf.airforce.mil.kr/bbs/afaadmission/2089/61455/download.do",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "공주교육대학교": {
       "id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
@@ -404,7 +418,14 @@
       "website_as_listed": "https://www.kafna.ac.kr/",
       "kind": "국립",
       "region": "대전광역시",
-      "portal_labels": {}
+      "portal_labels": {},
+      "review_20261223": {
+        "kind": "사관학교 별도 선발",
+        "location_label": "대전",
+        "source": "https://www.ice.go.kr/upload/ice/na/bbs_2090/2026/02/1cdf8137ad36d6e27cc8ef3a0e977004.pdf#page=125",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "국립경국대학교": {
       "id": "e6c7bc21-a6e9-5e0e-aedd-204add0dd3e7",
@@ -415,6 +436,15 @@
       "region": "경상북도",
       "portal_labels": {
         "0000021": "국립경국대학교[본교]"
+      },
+      "admission_url_candidate": "https://ipsi.gknu.ac.kr/admission/intro.htm",
+      "admission_page_sha256": "23ae875fba3cfc8e579a386759581e0e46d4228be387763f6b9310d9ce930931",
+      "review_20261223": {
+        "kind": "국립안동대·경북도립대 통합 · 이전 학교 이력 별도 대조",
+        "location_label": "경북 안동·예천",
+        "source": "https://www.gknu.ac.kr/main/board/view.do?board_idx=221237&manage_idx=1&menu_idx=72",
+        "search_candidate": true,
+        "analysis_allowed": false
       }
     },
     "국립공주대학교": {
@@ -1070,7 +1100,8 @@
       "region": "서울특별시",
       "portal_labels": {
         "0000040": "서울시립대학교[본교]"
-      }
+      },
+      "admission_url_candidate": "https://admission.uos.ac.kr/admissionNew/main.do"
     },
     "서울신학대학교": {
       "id": "ea3108f4-68ba-53ed-81b8-2af6187f0b57",
@@ -1092,6 +1123,14 @@
       "region": "서울특별시",
       "portal_labels": {
         "0000126": "서울여자대학교[본교]"
+      },
+      "admission_url_candidate": "https://admission.swu.ac.kr/main.php",
+      "review_20261223": {
+        "kind": "일반 모집 · 기존 UUID 활성화 후보",
+        "location_label": "서울 노원",
+        "source": "https://admission.swu.ac.kr/",
+        "search_candidate": true,
+        "analysis_allowed": false
       }
     },
     "서울장신대학교": {
@@ -1513,7 +1552,14 @@
       "website_as_listed": "http://www.kma.ac.kr",
       "kind": "국립",
       "region": "서울특별시",
-      "portal_labels": {}
+      "portal_labels": {},
+      "review_20261223": {
+        "kind": "사관학교 별도 선발",
+        "location_label": "서울",
+        "source": "https://news.kma.ac.kr/news/articleView.html?idxno=10268",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "을지대학교": {
       "id": "8540780d-01e6-4361-8190-1768cf4cdbca",
@@ -1934,7 +1980,16 @@
       "website_as_listed": "http://www.knou.ac.kr",
       "kind": "국립",
       "region": "서울특별시",
-      "portal_labels": {}
+      "portal_labels": {},
+      "admission_url_candidate": "https://admission.knou.ac.kr/index.jsp",
+      "admission_page_sha256": "d43ae1766fdcf2e6abe33b86d16944a4f3eb82ed7c859b3a2a9c1e9ddd13b774",
+      "review_20261223": {
+        "kind": "원격대학 별도 모집",
+        "location_label": "서울 본부 · 지역대학 별도",
+        "source": "https://www.knou.ac.kr/bbs/regional/2062/283978/download.do",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "한국성서대학교": {
       "id": "abf5f0cc-23af-531b-8dbd-f9ba055b7d14",
@@ -1974,7 +2029,14 @@
       "website_as_listed": "http://www.nuch.ac.kr",
       "kind": "국립",
       "region": "충청남도",
-      "portal_labels": {}
+      "portal_labels": {},
+      "review_20261223": {
+        "kind": "특별법 별도 모집",
+        "location_label": "충남 부여",
+        "source": "https://www.knuh.ac.kr/weblink/download/viewer/1775114981883/index.html",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "한국체육대학교": {
       "id": "2068064d-cbe9-537c-bd6a-9153ff0358fa",
@@ -2007,6 +2069,13 @@
       "region": "경기도",
       "portal_labels": {
         "0000194": "한국항공대학교[본교]"
+      },
+      "review_20261223": {
+        "kind": "일반 모집 · 기존 UUID 활성화 후보",
+        "location_label": "경기 고양",
+        "source": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2027&unvCd=0000194",
+        "search_candidate": true,
+        "analysis_allowed": false
       }
     },
     "한남대학교": {
@@ -2127,7 +2196,14 @@
       "website_as_listed": "http://www.navy.ac.kr",
       "kind": "국립",
       "region": "경상남도",
-      "portal_labels": {}
+      "portal_labels": {},
+      "review_20261223": {
+        "kind": "사관학교 별도 선발",
+        "location_label": "경남 창원 진해",
+        "source": "https://www.ice.go.kr/upload/ice/na/bbs_2090/2026/02/1cdf8137ad36d6e27cc8ef3a0e977004.pdf#page=125",
+        "search_candidate": true,
+        "analysis_allowed": false
+      }
     },
     "협성대학교": {
       "id": "ec1325bf-bf08-51a1-ab9b-fc893e28a0d5",

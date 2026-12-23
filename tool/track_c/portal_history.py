@@ -42,7 +42,7 @@ def knu_2025(raw, source):
                            row_index=i,column_index=col,header=grid[0][col]+'|'+grid[1][col]))
 
 
-def build(root, archive, output):
+def build(root, archive, output, portal_year=None):
     sys.path.insert(0, str(root/'tool/internal_admissions'))
     from official_data import extract_outcomes
     registry = Path('supabase/candidates/track_c/registry.sql').read_text()
@@ -50,7 +50,8 @@ def build(root, archive, output):
     menu = (archive/'univ.html').read_text()
     codes = dict(re.findall(r'<label for="UNI_(\d+)">\s*([^<\s]+)',menu))
     sources, facts, headers = [], {}, {}
-    for path in sorted(archive.glob('???????-202[456].html')):
+    pattern = '202[456]' if portal_year is None else str(int(portal_year))
+    for path in sorted(archive.glob(f'???????-{pattern}.html')):
         code, year = path.stem.split('-')
         raw = path.read_bytes()
         page = raw.decode()
@@ -94,4 +95,4 @@ def build(root, archive, output):
 
 
 if __name__ == '__main__':
-    build(*map(Path,sys.argv[1:]))
+    build(*map(Path, sys.argv[1:4]), *sys.argv[4:])

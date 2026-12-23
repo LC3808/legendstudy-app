@@ -10,7 +10,8 @@
       "university_id": "a93ec9df-2096-4550-801f-07a25b9a437b",
       "source_url": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1806&FILE_SEQ=2",
       "pdf_pages": [
-        6
+        6,
+        8
       ],
       "sha256": "15e46ab74a185154d912b6aaf616037b61729ca49f81b8571894e925c62702dc",
       "events": [
@@ -18,13 +19,106 @@
           "event_type": "APPLICATION_PERIOD",
           "start": "2027-01-04T10:00:00+09:00",
           "end": "2027-01-06T18:00:00+09:00",
-          "scope": "서울캠퍼스 정시"
+          "scope": "서울캠퍼스 정시",
+          "pdf_pages": [
+            6
+          ]
         },
         {
           "event_type": "DOCUMENT_SUBMISSION",
           "start": "2027-01-04T10:00:00+09:00",
           "end": "2027-01-06T18:00:00+09:00",
-          "scope": "서울캠퍼스 정시 온라인 제출 해당자"
+          "scope": "서울캠퍼스 정시 온라인 제출 해당자",
+          "pdf_pages": [
+            6
+          ]
+        },
+        {
+          "event_type": "PRACTICAL",
+          "scope": "서울 체육교육과 양일 중 1일",
+          "pdf_page": 8,
+          "start": "2027-01-13",
+          "end": "2027-01-14"
+        },
+        {
+          "event_type": "PRACTICAL",
+          "scope": "서울 디자인조형학부 입실 시각",
+          "pdf_page": 8,
+          "arrival": "2027-01-15T08:30:00+09:00"
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "서울 의학과 입실 마감",
+          "pdf_page": 8,
+          "arrival_deadline": "2027-01-15T08:30:00+09:00"
+        },
+        {
+          "event_type": "INITIAL_RESULT",
+          "scope": "서울 정시 최초 발표",
+          "pdf_page": 8,
+          "at": "2027-02-05T17:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "서울 정시 최초 합격자",
+          "pdf_page": 8,
+          "start": "2027-02-10T10:00:00+09:00",
+          "end": "2027-02-12T14:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "서울 정시 1차 충원",
+          "pdf_page": 8,
+          "at": "2027-02-13T10:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "서울 정시 1차 충원",
+          "pdf_page": 8,
+          "end": "2027-02-15T10:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "서울 정시 2차 충원",
+          "pdf_page": 8,
+          "at": "2027-02-15T14:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "서울 정시 2차 충원",
+          "pdf_page": 8,
+          "end": "2027-02-16T10:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "서울 정시 3차 충원",
+          "pdf_page": 8,
+          "at": "2027-02-16T14:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "서울 정시 3차 충원",
+          "pdf_page": 8,
+          "end": "2027-02-16T17:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "서울 정시 4차 충원",
+          "pdf_page": 8,
+          "at": "2027-02-16T20:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "서울 정시 4차 충원",
+          "pdf_page": 8,
+          "end": "2027-02-17T10:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "서울 정시 일반·교과우수 5차 이후 전화 통보",
+          "pdf_page": 8,
+          "start": "2027-02-17T14:00:00+09:00",
+          "end": "2027-02-17T18:00:00+09:00"
         }
       ]
     },
@@ -48,15 +142,146 @@
           "event_type": "APPLICATION_PERIOD",
           "start": "2027-01-04T10:00:00+09:00",
           "end": "2027-01-06T18:00:00+09:00",
-          "scope": "정시 지역균형·일반·기회균형"
+          "scope": "정시 지역균형·일반·기회균형",
+          "pdf_pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
         },
         {
           "event_type": "DOCUMENT_SUBMISSION",
           "start": "2027-01-04T10:00:00+09:00",
           "end": "2027-01-07T18:00:00+09:00",
-          "scope": "정시 지역균형·일반·기회균형, 해당자 온라인 서류만. 포트폴리오 별도"
+          "scope": "정시 지역균형·일반·기회균형, 해당자 온라인 서류만. 포트폴리오 별도",
+          "pdf_pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "지역균형 의과대학 적성·인성면접",
+          "pdf_page": 5,
+          "date": "2027-01-23"
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "지역균형 치의학과 적성·인성면접 오전",
+          "pdf_page": 5,
+          "date": "2027-01-23"
+        },
+        {
+          "event_type": "PRACTICAL",
+          "scope": "일반전형 미술대학",
+          "pdf_page": 6,
+          "start": "2027-01-19",
+          "end": "2027-01-21"
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "일반전형 미술대학",
+          "pdf_page": 6,
+          "start": "2027-01-22",
+          "end": "2027-01-24"
+        },
+        {
+          "event_type": "PRACTICAL",
+          "scope": "일반전형 사범대학 체육교육과",
+          "pdf_page": 6,
+          "start": "2027-01-20",
+          "end": "2027-01-21"
+        },
+        {
+          "event_type": "INITIAL_RESULT",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외)",
+          "not_before": "2027-02-05T18:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 최초합격자",
+          "start": "2027-02-10T09:00:00+09:00",
+          "end": "2027-02-12T16:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 1차 충원",
+          "not_before": "2027-02-13T12:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 1차 충원",
+          "start": "2027-02-14T09:00:00+09:00",
+          "end": "2027-02-15T14:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 2차 충원",
+          "not_before": "2027-02-15T18:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 2차 충원",
+          "start": "2027-02-16T09:00:00+09:00",
+          "end": "2027-02-16T16:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 3차 충원",
+          "end": "2027-02-17T18:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "수능위주 지역균형 및 일반전형(음악대학 제외) 3차 충원",
+          "start": "2027-02-18T09:00:00+09:00",
+          "end": "2027-02-18T16:00:00+09:00",
+          "pdf_pages": [
+            5,
+            6
+          ]
         }
       ]
     }
-  ]
+  ],
+  "approval_candidate": true,
+  "timezone": "Asia/Seoul"
 }

@@ -1,0 +1,45 @@
+{
+  "year": 2026,
+  "phase": "정시",
+  "checked_on": "2026-12-23",
+  "public": false,
+  "comparison_allowed": false,
+  "stage": "SOURCE_ONLY",
+  "sources": [
+    {
+      "url": "https://admission.sookmyung.ac.kr/upload/BBS0021/20260901143304EF2RTS.PDF",
+      "sha256": "16a7d1dc301452229ac717626781814f80c07b9982b7de0101acf35721c6329c",
+      "name": "숙명여자대학교",
+      "university_id": "c4fa65ac-bbc6-5897-b4d8-f12f5a8f222b",
+      "sample_pdf_page": 57
+    },
+    {
+      "url": "https://support.tu.ac.kr/cms/etcResourceDown.do?key=%24cms%24JYBwFghg1g+gTABjgNgQTgIzJgKwKYD2AdgOYDOwAdCACYBmQA&site=%24cms%24JYBwFghg1kA",
+      "sha256": "4cb00b5079bd9bde62d6ed3c9ee71de0c3659d8c4399bcfe32ebe79b9013d3f8",
+      "name": "동명대학교",
+      "university_id": "2f2f50b1-a162-5cae-a16e-cce390fa28c8",
+      "sample_pdf_page": 27
+    },
+    {
+      "url": "https://www.cju.ac.kr/pdfView/ipsi/36/71/fileDownload.do",
+      "sha256": "ee9febaccd7184001c73df93342282267f72ad966e702c6a350f7ebf51be59a8",
+      "name": "청주대학교",
+      "university_id": "813996bc-33dd-59e3-9717-85f85bb9f6f0",
+      "sample_pdf_page": 16
+    },
+    {
+      "url": "https://ent.donga.ac.kr/upload/BBS0011/20260519095526B2CMQC.PDF",
+      "sha256": "881fe17d3f5fcac0cded9c4776ee78bce994037bc04ef55feee4b4729dbcb9f5",
+      "name": "동아대학교",
+      "university_id": "48c9bab6-a34e-47b0-b7c1-cd529876ede1",
+      "sample_pdf_page": 1
+    },
+    {
+      "url": "https://www.jj.ac.kr/app/board/attach/file/264622.do",
+      "sha256": "95e0c4bd802a7f165315f1f1af9bc5f5a1c424477ab0267497e34ff5fab00fad",
+      "name": "전주대학교",
+      "university_id": "48f1dc2c-3c5b-5a5c-a480-c2b1b2672c9a",
+      "sample_pdf_page": 92
+    }
+  ]
+}

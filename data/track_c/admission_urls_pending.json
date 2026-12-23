@@ -54,5 +54,19 @@
     "admission_url": "https://ent.hs.ac.kr/",
     "checked_on": "2026-12-23",
     "page_sha256": "2f830c3c8d6b898a4a88c90b6bdcb988ae646eb0a79e03927b5c1c4ef6c0e6d6"
+  },
+  {
+    "university_id": "eba1d65c-5bb6-5454-afd4-82a18c57262a",
+    "name": "서울여자대학교",
+    "admission_url": "https://admission.swu.ac.kr/main.php",
+    "checked_on": "2026-12-23",
+    "page_sha256": "05682ab3f28a2c610533f59f9011b32310814b4645b652988cf6f75567940902"
+  },
+  {
+    "university_id": "0598e08a-20d6-4814-9511-6abe22814355",
+    "name": "서울시립대학교",
+    "admission_url": "https://admission.uos.ac.kr/admissionNew/main.do",
+    "checked_on": "2026-12-23",
+    "page_sha256": "fba52d78c83d5d63061b6579f9e1283527055ad706a89135be401896fe14e15e"
   }
 ]
