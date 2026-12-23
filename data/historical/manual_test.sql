@@ -5,10 +5,10 @@ do $$declare h record; req uuid; mode int; form text; r manual_mock_scores;
 begin
  for h in select distinct on (e.year,e.grade_level,e.exam_type,v.paper_variant,p.evidence_tier)
  e.content_item_id eid, v.exam_subject_id sid, v.paper_variant, p.evidence_tier, v.max_score
- from mock_exam_scoring_availability_v3 v join exam_subjects s on s.id=v.exam_subject_id
+ from mock_exam_scoring_availability_v4 v join exam_subjects s on s.id=v.exam_subject_id
  join exams e on e.content_item_id=s.content_item_id
  left join mock_grade_policies p on p.answer_key_version_id=v.answer_key_version_id and p.is_current
- where v.availability='scoring_available' loop
+ where e.year between 2015 and 2020 and v.availability='scoring_available' loop
  for mode in 1..4 loop
   req:=gen_random_uuid();
   form:=case when mode in(1,3) and h.paper_variant='홀수형' then '짝수형' else h.paper_variant end;

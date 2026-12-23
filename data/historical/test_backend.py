@@ -26,7 +26,9 @@ def setup(file):
         yield next(r['def'] for r in ddl if r['typ']=='func' and r['name']==name)
     yield from (r['def'] for r in ddl if r['typ']=='constraint' and r['name'] in tables)
     yield from (r['def'] for r in ddl if r['typ']=='trigger' and (r['name'].startswith('scoring_') or r['name']=='mock_grade_policy_guard'))
-    yield 'create view mock_exam_scoring_availability_v3 as '+next(r['def'] for r in ddl if r['typ']=='view')
+    yield 'create role service_role;'
+    yield (ROOT/'legacy_fixture.sql').read_text()
+    yield 'create view mock_exam_scoring_availability_v3 with (security_invoker=true) as '+next(r['def'] for r in ddl if r['typ']=='view' and r['name'].endswith('_v3'))
     yield """create temp table registry(y int,ay text,g int,m int,t text,d text,eid uuid,sid uuid,label text,grades int,keys int,current_keys int);
 copy registry from stdin csv header;
 """ + ''.join(line for line in (ROOT/'registry.csv').read_text().splitlines(True) if line.startswith('year,') or '2015'<=line[:4]<='2020') + """\\.
@@ -56,19 +58,27 @@ def run(file):
             return r.stdout.strip()
         try:
             sql('\n'.join(setup(file)))
-            count="select count(*) from mock_exam_scoring_availability_v3 where availability='scoring_available'"
+            sql((ROOT/'legacy_rows.sql').read_text())
+            sql(render('catalog'))
+            print(sql((ROOT/'catalog_check.sql').read_text()))
+            count="select count(*) from mock_exam_scoring_availability_v4 where availability='scoring_available'"
             print(sql(render()))
-            assert sql(count)=='0'
+            assert sql(count)=='1948'
             sql(render('apply'),'legacy APP')
             apply="set legendstudy.legacy_catalog_ready='yes';"+render('apply')
             sql(apply)
-            assert sql(count)==str(len(build()[0]))
+            print(sql((ROOT/'catalog_check.sql').read_text()))
+            assert sql(count)==str(1948+len(build()[0]))
             assert len(sql((ROOT/'postcheck.sql').read_text()).splitlines())==18
+            assert sql(count.replace('_v4','_v3'))=='1948'
+            assert sql(count.replace('_v4',''))=='1925'
+            assert sql(count+" and paper_variant not like '%짝수형'")=='3952'
             sql(apply,'existing versions')
             print(sql((ROOT/'manual_test.sql').read_text()))
             saved=sql('select count(*) from manual_mock_scores')
             sql(render('withdraw'))
-            assert sql(count)=='0'
+            print(sql((ROOT/'catalog_check.sql').read_text()))
+            assert sql(count)=='1948'
             assert saved==sql('select count(*) from manual_mock_scores') and int(saved)>0
             print('PASS trial, full and blank scores, legacy gate, publication, replay, withdrawal')
         finally:

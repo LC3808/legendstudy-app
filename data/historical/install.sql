@@ -53,7 +53,7 @@ from hist cross join lateral jsonb_array_elements(qs) with ordinality x(q,n);
 insert into public.mock_grade_policies(id,answer_key_version_id,version,evidence_tier,grade_count,
  lower_bounds,upper_bounds,method_version,source,scope,verified_at,status,is_current)
 select h.cut_id,h.k,1,case h.certainty when 'confirmed' then 'A' else 'C' end,9,
- h.bounds[1:8],h.bounds[1:8],case h.certainty when 'confirmed' then 'ebsi-fixed-absolute-v1' else 'ebsi-historical-raw-v1' end,
+ h.bounds[1:8],h.bounds[1:8],case when h.certainty='confirmed' then 'ebsi-fixed-absolute-v1' when cut_url like 'https://www.namuacademy.com/%' then 'historical-raw-v1' else 'ebsi-historical-raw-v1' end,
  jsonb_build_object('url',cut_url,'sha256',cut_hash,'paper_id',paper_id),
  jsonb_build_object('exam_id',e.content_item_id,'exam_subject_id',s.id,'subject_id',s.subject_id,
  'execution_year',e.year,'exam_date',e.exam_date,'grade_level',e.grade_level,'curriculum',e.curriculum_version,
@@ -63,7 +63,7 @@ where bounds is not null;
 update public.answer_key_versions set status='published',is_current=true,verified_at=statement_timestamp()
  where id in(select k from hist);
 do $$begin
- if (select count(*) from hist h join public.mock_exam_scoring_availability_v3 v
+ if (select count(*) from hist h join public.mock_exam_scoring_availability_v4 v
  on v.answer_key_version_id=h.k and v.exam_subject_id=h.sid and v.paper_variant=h.variant
  and v.availability='scoring_available' and v.max_score=h.total and v.question_count=jsonb_array_length(h.qs)
 )<>PAPER_COUNT
@@ -73,3 +73,12 @@ do $$begin
 end$$;
 select yr,g,count(*) as keys,sum(jsonb_array_length(qs)) as questions,
  count(bounds) as grades,count(*) filter(where certainty='confirmed') as absolute from hist group by 1,2 order by 1 desc,2;
+do $$begin
+ if exists((table before_legacy except all select * from public.mock_exam_scoring_availability_v3 where availability='scoring_available')
+ union all (select * from public.mock_exam_scoring_availability_v3 where availability='scoring_available' except all table before_legacy)
+ union all (table before_v1 except all select * from public.mock_exam_scoring_availability where availability='scoring_available')
+ union all (select * from public.mock_exam_scoring_availability where availability='scoring_available' except all table before_v1))
+ or (select count(*) from public.mock_exam_scoring_availability_v4 where availability='scoring_available')
+   <> (select count(*) from before_legacy)+PAPER_COUNT
+ then raise exception 'legacy APP rows changed or extended catalog incomplete'; end if;
+end$$;

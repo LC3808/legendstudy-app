@@ -214,6 +214,28 @@ def build():
             row[7:9]=['subject_collision','unavailable']
             row[-1]='subject_collision'
     ready=[r for r in ready if counts[r['sid']]==1]
+    # Additional review applies only to the 143 originally unsupported papers.
+    with (ROOT/'gap_review.csv').open() as f:
+        review={x['paper_id']:x for x in csv.DictReader(f)}
+    if len(review)!=143 or set(review)!={r[4] for r in audit if r[8]=='unavailable'}:
+        raise ValueError('review scope changed')
+    by_id={r['paper_id']:r for r in ready}
+    for row in audit:
+        if row[4] not in review:
+            continue
+        x=review[row[4]]
+        if (x['exam'],x['subject'])!=(row[2],row[3]):
+            raise ValueError('review identity mismatch')
+        row[-1]=x['outcome']
+        if not x['bounds']:
+            continue
+        bounds=list(map(int,x['bounds'].split()))
+        if (x['outcome'] not in ('ebsi_round','secondary_raw') or row[9]=='2020-04-24'
+                or len(bounds)!=8 or not row[14]>=bounds[0] or not all(a>b for a,b in zip(bounds,bounds[1:]+[0]))
+                or not re.fullmatch('[a-f0-9]{64}',x['sha256'])):
+            raise ValueError('invalid supplementary thresholds')
+        by_id[row[4]].update(bounds=bounds+[0],certainty='estimated',cut_url=x['url'],cut_hash=x['sha256'])
+        row[8],row[-1]='estimated',''
     return ready,audit
 
 

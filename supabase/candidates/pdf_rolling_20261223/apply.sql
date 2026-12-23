@@ -2,6 +2,15 @@
 begin;
 set local lock_timeout='3s';
 lock table material_download_private.permissions in share row exclusive mode;
+do $$begin
+ if (select md5(prosrc) from pg_proc where oid='public.resource_download_policy(uuid)'::regprocedure)
+    is distinct from '701002dc275c7f8aac3a7d45886074c0'
+ then raise exception 'Legacy policy drift'; end if;
+end$$;
+create temp table prior_grants on commit drop as
+ select resource_id,public.resource_download_policy(resource_id) policy
+ from (select distinct on(resource_id) resource_id,state from material_download_private.permissions
+       order by resource_id,revision desc) p where state='ALLOWED';
 create temp table batch(resource_id uuid primary key, sk text, filename text, digest text, url text, post uuid, source_id text, source text, file_url text, kind text, yr int, grade int) on commit drop;
 insert into batch values
 ('01ed0f03-469c-5b0a-b102-99e1b35201dd','bfj3bq/btsGabtSVtJ','2024_3월_과학 정답 해설_01ed0f03.pdf','567d9227927a1bd014a3b6123476bd1c40eec78c3c1e22852d9e601a7a749a4e','https://legendstudy.com/1616','fb9ae133-860e-547f-a99d-f49ab2081068','','legendstudy','','answer_explanation','2024','1'),
@@ -1541,5 +1550,11 @@ select resource_id,sk,'ALLOWED',filename,digest,url,'owner_pdf_rolling_20261223'
 do $$ begin
  if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1425
  then raise exception 'Source, scope or policy mismatch'; end if;
+ if (select count(*) from prior_grants)<>845
+ or exists(select from prior_grants where public.resource_download_policy(resource_id) is distinct from policy
+    or public.resource_download_policy_v2(resource_id) is distinct from policy)
+ or exists(select from batch where public.resource_download_policy(resource_id)->>'state'='ALLOWED'
+    or public.resource_download_policy_v2(resource_id)?'verified_pdf')
+ then raise exception 'Legacy grants or public URL exposure changed'; end if;
 end $$;
 commit;

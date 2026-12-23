@@ -3,11 +3,11 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,1,201603101,사회·과학탐구,5299184,87567f6b-4556-56ca-9bad-a3cec7f17250,no_comparison,candidate,unavailable,2016-03-10,고1 3월 학평(서울),공통,40,40,100,0,combined_areas
 2016,1,201603101,수학,5299181,530fd57e-4e6b-5c0d-82d1-fd2924a35ac8,no_comparison,candidate,estimated,2016-03-10,고1 3월 학평(서울),공통,30,30,100,0,
 2016,1,201603101,영어,5299182,fba85030-fab7-51f3-8437-fab82eb441a7,no_comparison,candidate,confirmed,2016-03-10,고1 3월 학평(서울),공통,45,45,100,0,
-2016,1,201603101,한국사,5299183,0fbfb76b-73f5-5ac1-a67d-0087c701e067,no_comparison,candidate,unavailable,2016-03-10,고1 3월 학평(서울),공통,20,20,50,0,threshold_review
+2016,1,201603101,한국사,5299183,0fbfb76b-73f5-5ac1-a67d-0087c701e067,no_comparison,candidate,estimated,2016-03-10,고1 3월 학평(서울),공통,20,20,50,0,
 2016,1,201606021,국어,5391897,2a2d764b-7250-5831-82d5-8a82139c7742,no_comparison,candidate,estimated,2016-06-02,고1 6월 학평(부산),공통,45,45,100,0,
 2016,1,201606021,물리,5391904,f251793f-ad13-5d27-864e-604c29f45e90,no_comparison,candidate,estimated,2016-06-02,고1 6월 학평(부산),공통,20,20,50,0,
 2016,1,201606021,생명과학,5391906,ac164827-3a6e-59a3-8556-27d89aca21d9,no_comparison,candidate,estimated,2016-06-02,고1 6월 학평(부산),공통,20,20,50,0,
-2016,1,201606021,생활과 윤리,5391903,17fb73ae-0a36-56d0-acd4-0cfc1556be9c,no_comparison,candidate,unavailable,2016-06-02,고1 6월 학평(부산),공통,20,20,50,0,no_complete_raw_table
+2016,1,201606021,생활과 윤리,5391903,17fb73ae-0a36-56d0-acd4-0cfc1556be9c,no_comparison,candidate,estimated,2016-06-02,고1 6월 학평(부산),공통,20,20,50,0,
 2016,1,201606021,수학,5391898,0086fab2-66ea-58ab-8e36-16147e6b4d0d,no_comparison,candidate,estimated,2016-06-02,고1 6월 학평(부산),공통,30,30,100,0,
 2016,1,201606021,영어,5391899,fffc56ac-d7ce-5bc5-ad65-e6de6dba6219,no_comparison,candidate,confirmed,2016-06-02,고1 6월 학평(부산),공통,45,45,100,0,
 2016,1,201606021,일반사회,5391902,8737fb3c-c42c-5788-8e51-35a213fe7527,no_comparison,candidate,estimated,2016-06-02,고1 6월 학평(부산),공통,20,20,50,0,
@@ -18,7 +18,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,1,201609011,국어,5458598,709bb56e-17a3-515c-a907-a4c109347ce2,no_comparison,candidate,estimated,2016-09-01,고1 9월 학평(인천),공통,45,45,100,0,
 2016,1,201609011,물리,5458605,440cb32e-181f-539a-8ad1-c7b568dd6556,no_comparison,candidate,estimated,2016-09-01,고1 9월 학평(인천),공통,20,20,50,0,
 2016,1,201609011,생명과학,5458607,1434fc0d-ebe0-57ea-8448-156f7a70b5df,no_comparison,candidate,estimated,2016-09-01,고1 9월 학평(인천),공통,20,20,50,0,
-2016,1,201609011,생활과 윤리,5458604,b1ea3d29-6e2b-5a4a-8cb9-58b7018637d7,no_comparison,candidate,unavailable,2016-09-01,고1 9월 학평(인천),공통,20,20,50,0,no_complete_raw_table
+2016,1,201609011,생활과 윤리,5458604,b1ea3d29-6e2b-5a4a-8cb9-58b7018637d7,no_comparison,candidate,estimated,2016-09-01,고1 9월 학평(인천),공통,20,20,50,0,
 2016,1,201609011,수학,5458599,b0a9e15d-5a8b-5598-80c3-17ace6a77387,no_comparison,candidate,estimated,2016-09-01,고1 9월 학평(인천),공통,30,30,100,0,
 2016,1,201609011,영어,5458600,3751cda0-8308-52d6-9b58-fe6c854c32e3,no_comparison,candidate,confirmed,2016-09-01,고1 9월 학평(인천),공통,45,45,100,0,
 2016,1,201609011,일반사회,5458603,def104cd-1bb7-5f1f-8c73-c2a67e299896,no_comparison,candidate,estimated,2016-09-01,고1 9월 학평(인천),공통,20,20,50,0,
@@ -29,7 +29,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,1,201611231,국어,5531841,567fdf62-3c2a-5c54-9f70-8f3b195ee1b2,no_comparison,candidate,estimated,2016-11-23,고1 11월 학평(경기),공통,45,45,100,0,
 2016,1,201611231,물리,5531848,1693c17d-6925-50d1-a109-19ae42aa40eb,no_comparison,candidate,estimated,2016-11-23,고1 11월 학평(경기),공통,20,20,50,0,
 2016,1,201611231,생명과학,5531850,3f18515f-229b-55be-bc55-6ce7ceb690a9,no_comparison,candidate,estimated,2016-11-23,고1 11월 학평(경기),공통,20,20,50,0,
-2016,1,201611231,생활과 윤리,5531847,9df8f08d-d3e0-52c3-bc21-d410d1750cbf,no_comparison,candidate,unavailable,2016-11-23,고1 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2016,1,201611231,생활과 윤리,5531847,9df8f08d-d3e0-52c3-bc21-d410d1750cbf,no_comparison,candidate,estimated,2016-11-23,고1 11월 학평(경기),공통,20,20,50,0,
 2016,1,201611231,수학,5531842,c3497d40-0ec7-5196-9a1a-7815fc7f81cd,no_comparison,candidate,estimated,2016-11-23,고1 11월 학평(경기),공통,30,30,100,0,
 2016,1,201611231,영어,5531843,71ae7e24-ec39-5912-a218-5b46c58240aa,no_comparison,candidate,confirmed,2016-11-23,고1 11월 학평(경기),공통,45,45,100,0,
 2016,1,201611231,일반사회,5531846,eb31ddcf-191f-5f66-b37a-2350ae512405,no_comparison,candidate,estimated,2016-11-23,고1 11월 학평(경기),공통,20,20,50,0,
@@ -52,10 +52,10 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,2,201603102,영어,5299045,1a8947b7-af9b-5c0f-bce9-e5667b4a1905,no_comparison,candidate,confirmed,2016-03-10,고2 3월 학평(서울),공통,45,45,100,0,
 2016,2,201603102,윤리와사상,5299048,73358143-d99e-5bc2-8b16-a775b972db0a,no_comparison,candidate,estimated,2016-03-10,고2 3월 학평(서울),공통,20,20,50,0,
 2016,2,201603102,지구과학Ⅰ,5299159,cd733fd4-1596-5926-ba46-66c46f53ec34,no_comparison,candidate,estimated,2016-03-10,고2 3월 학평(서울),공통,20,20,50,0,
-2016,2,201603102,한국사,5299046,3dd58505-48cc-5ea1-b13c-50f303e144e8,no_comparison,candidate,unavailable,2016-03-10,고2 3월 학평(서울),공통,20,20,50,0,threshold_review
+2016,2,201603102,한국사,5299046,3dd58505-48cc-5ea1-b13c-50f303e144e8,no_comparison,candidate,estimated,2016-03-10,고2 3월 학평(서울),공통,20,20,50,0,
 2016,2,201603102,한국지리,5299049,4a75ec8b-1ad3-5c7b-8c90-7780a679424e,no_comparison,candidate,estimated,2016-03-10,고2 3월 학평(서울),공통,20,20,50,0,
 2016,2,201603102,화학Ⅰ,5299157,2f304eed-dc36-576e-a57a-5c37a857c537,no_comparison,candidate,estimated,2016-03-10,고2 3월 학평(서울),공통,20,20,50,0,
-2016,2,201606022,경제,5391891,dd814185-d704-56cb-86cb-a550d9815e38,no_comparison,candidate,unavailable,2016-06-02,고2 6월 학평(부산),공통,20,20,50,0,no_complete_raw_table
+2016,2,201606022,경제,5391891,dd814185-d704-56cb-86cb-a550d9815e38,no_comparison,candidate,unavailable,2016-06-02,고2 6월 학평(부산),공통,20,20,50,0,missing_grade
 2016,2,201606022,국어,5391879,087607dc-1260-54a6-9391-7750869702eb,no_comparison,candidate,estimated,2016-06-02,고2 6월 학평(부산),공통,45,45,100,0,
 2016,2,201606022,동아시아사,5391888,ed8a20c3-e2b2-5edb-ba40-58b7c86fe49a,no_comparison,candidate,estimated,2016-06-02,고2 6월 학평(부산),공통,20,20,50,0,
 2016,2,201606022,물리Ⅰ,5391893,d5f21caa-559e-595a-ba58-20555cefbdef,no_comparison,candidate,estimated,2016-06-02,고2 6월 학평(부산),공통,20,20,50,0,
@@ -103,13 +103,13 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,2,201611232,물리Ⅰ,5530287,6bb3a7e2-c763-58f0-8960-62c97410c23b,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,법과정치,5530284,3eac07f9-7885-5f72-98e8-92c61d3ec44b,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,사회·문화,5530286,479f58ce-2fca-5497-a484-b70ae0ead137,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
-2016,2,201611232,상업 경제,5530299,71ca9191-57e6-57c8-aca5-9dfe6e349921,no_comparison,candidate,unavailable,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2016,2,201611232,상업 경제,5530299,71ca9191-57e6-57c8-aca5-9dfe6e349921,no_comparison,candidate,unavailable,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,missing_grade
 2016,2,201611232,생명과학Ⅰ,5530291,e72c4f8e-3a19-51e0-bfe7-3755502d29ea,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,생활 서비스 산업의 이해,5530304,97699a0d-97dd-54ba-8f44-ef819f7a2ced,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,생활과윤리,5530278,0640e614-4d1c-5083-a9ba-c44ac10691cc,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,세계사,5530283,a972b695-ccf5-5ca0-a7d4-802e91fb5199,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,세계지리,5530281,aa45881b-b28f-5de8-bc66-2d7579764349,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
-2016,2,201611232,수산·해운 산업 기초,5530302,d53af164-6a95-5ee2-b7fc-eccade311abe,no_comparison,candidate,unavailable,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2016,2,201611232,수산·해운 산업 기초,5530302,d53af164-6a95-5ee2-b7fc-eccade311abe,no_comparison,candidate,unavailable,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,missing_grade
 2016,2,201611232,수학가형,5530274,cdda3753-f853-563a-97e4-22dfc72c697a,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,30,30,100,0,
 2016,2,201611232,수학나형,5530275,decf0438-1f19-5bd8-833c-ddf587f1769a,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,30,30,100,0,
 2016,2,201611232,스페인어Ⅰ,5530307,1ead1fc9-3e1f-5559-9f53-1ae44a130da9,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,30,30,50,0,
@@ -123,7 +123,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,2,201611232,한국사,5530277,b1373666-fb3e-5dd0-9915-1d85a334cbe6,no_comparison,candidate,confirmed,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,한국지리,5530280,1710f279-6e45-50c1-bda7-7235b0b63d7d,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,한문Ⅰ,5530311,5fa25dd4-766a-57cc-95ce-d03f3ac597c3,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,30,30,50,0,
-2016,2,201611232,해양의 이해,5530301,3758fc47-f1e0-53c1-876e-2e1bcbd434f1,no_comparison,candidate,unavailable,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2016,2,201611232,해양의 이해,5530301,3758fc47-f1e0-53c1-876e-2e1bcbd434f1,no_comparison,candidate,unavailable,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,missing_grade
 2016,2,201611232,화학Ⅰ,5530289,e8b49afb-1b88-57ce-acaa-eeee6858f3e1,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,2,201611232,회계 원리,5530300,94b34ad2-2e4d-5c1c-be89-fd73802f03ff,no_comparison,candidate,estimated,2016-11-23,고2 11월 학평(경기),공통,20,20,50,0,
 2016,3,201603103,경제,5299010,354a34be-afd9-5ad0-b20c-8abf12e5fddc,no_comparison,candidate,estimated,2016-03-10,고3 3월 학평(서울),공통,20,20,50,0,
@@ -149,7 +149,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,3,201604063,동아시아사,5325845,b2d498a8-323b-52fd-8653-afcd0a3f4efc,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
 2016,3,201604063,물리Ⅰ,5325850,e4588ba5-d7df-58dc-abe2-926f210b9343,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
 2016,3,201604063,물리Ⅱ,5325851,95ce78c8-75c5-588b-83f0-cd898a09f105,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
-2016,3,201604063,법과정치,5325847,7d8c43a1-4129-5a91-a541-f07eca74c536,no_comparison,candidate,unavailable,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2016,3,201604063,법과정치,5325847,7d8c43a1-4129-5a91-a541-f07eca74c536,no_comparison,candidate,unavailable,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,missing_grade
 2016,3,201604063,사회·문화,5325849,9d5527a3-bc5c-5dcf-9b71-f61946401ea3,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
 2016,3,201604063,생명과학Ⅰ,5325854,abc0e45e-0806-5d53-900b-760f434ffe80,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
 2016,3,201604063,생명과학Ⅱ,5325855,d5a7b91f-b98b-566f-bc79-207fee70d2d9,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
@@ -167,10 +167,10 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,3,201604063,화학Ⅰ,5325852,18bfca63-c63a-5729-ac74-c1c5fd9ca763,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
 2016,3,201604063,화학Ⅱ,5325853,9b0fc4be-811c-55f8-9fd4-1335bf3a7df1,no_comparison,candidate,estimated,2016-04-06,고3 4월 학평(경기),공통,20,20,50,0,
 2016,3,201606023,경제,5395259,c178d7c1-54ee-582c-b5bd-e04395c932b8,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,
-2016,3,201606023,공업 일반,5395271,09762530-9bc5-516a-9eaf-d9f52debf534,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2016,3,201606023,공업 일반,5395271,09762530-9bc5-516a-9eaf-d9f52debf534,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
 2016,3,201606023,국어,5395247,86705a0a-ce6d-5451-b0bc-bf96aef70b2d,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,45,45,100,0,
 2016,3,201606023,기초 제도,5395272,cd63ae68-5a2f-5af8-a447-30e4fb1ee0ec,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,
-2016,3,201606023,농업 기초 기술,5395270,aba61f29-cd07-512b-b6c9-76e6db26abf4,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2016,3,201606023,농업 기초 기술,5395270,aba61f29-cd07-512b-b6c9-76e6db26abf4,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
 2016,3,201606023,농업 이해,5395269,3364fad9-0a13-54e4-a1ac-25ebbbc1fa05,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,
 2016,3,201606023,독일어Ⅰ,5395279,9714e238-3c59-5324-b8c2-43217ac0b075,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,30,30,50,0,
 2016,3,201606023,동아시아사,5395256,a8a3b71a-dfc3-5e84-9e71-999331a2efca,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,
@@ -193,8 +193,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,3,201606023,스페인어Ⅰ,5395281,49c7f739-198a-556b-afbf-1c3e2c1c93c3,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,30,30,50,0,
 2016,3,201606023,아랍어Ⅰ,5395285,15a40e56-d4cb-5792-bd45-6b055b707833,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,30,30,50,0,
 2016,3,201606023,영어,5395250,ee082236-5801-5201-8bb2-894a5df8c867,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,45,45,100,0,
-2016,3,201606023,윤리와사상,5395253,cc590abd-d0b0-5c72-9eb2-0862a1a9463c,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
-2016,3,201606023,인간 발달,5395277,dee25871-39e1-5409-9708-d805a494ece0,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2016,3,201606023,윤리와사상,5395253,cc590abd-d0b0-5c72-9eb2-0862a1a9463c,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
+2016,3,201606023,인간 발달,5395277,dee25871-39e1-5409-9708-d805a494ece0,identical,candidate,unavailable,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
 2016,3,201606023,일본어Ⅰ,5395283,043e2d6d-0ae8-57af-b587-7bd2114ff41d,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,30,30,50,0,
 2016,3,201606023,중국어Ⅰ,5395282,e638ec01-a62a-524c-a5ff-400d2e7741b0,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,30,30,50,0,
 2016,3,201606023,지구과학Ⅰ,5395267,a1d2e158-385b-5772-85fd-b22e049ee293,identical,candidate,estimated,2016-06-02,고3 6월 모평(평가원),공통,20,20,50,0,
@@ -250,7 +250,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,3,201609013,생활과윤리,5458541,69552ec7-dda5-5e73-8676-9e439df41997,identical,candidate,estimated,2016-09-01,고3 9월 모평(평가원),공통,20,20,50,0,
 2016,3,201609013,세계사,5458546,8da393fa-a7a7-5f35-8262-d21528fbafc6,identical,candidate,estimated,2016-09-01,고3 9월 모평(평가원),공통,20,20,50,0,
 2016,3,201609013,세계지리,5458544,194c9531-1a01-502b-a4d0-df6c9e76a6db,identical,candidate,estimated,2016-09-01,고3 9월 모평(평가원),공통,20,20,50,0,
-2016,3,201609013,수산·해운 산업 기초,5458565,50b1edca-9f37-5f2b-950d-89f0a854e171,identical,candidate,unavailable,2016-09-01,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2016,3,201609013,수산·해운 산업 기초,5458565,50b1edca-9f37-5f2b-950d-89f0a854e171,identical,candidate,unavailable,2016-09-01,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2016,3,201609013,수학가형,5458537,1e65496e-4a2b-5b90-8ea7-ee45bc255d8f,identical,candidate,estimated,2016-09-01,고3 9월 모평(평가원),공통,30,30,100,0,
 2016,3,201609013,수학나형,5458538,46b49b28-c50c-506b-b0a7-ac4b266976af,identical,candidate,estimated,2016-09-01,고3 9월 모평(평가원),공통,30,30,100,0,
 2016,3,201609013,스페인어Ⅰ,5458570,adffc60e-efcf-5ffd-84fc-fa0ec0354916,identical,candidate,estimated,2016-09-01,고3 9월 모평(평가원),공통,30,30,50,0,
@@ -277,7 +277,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2016,3,201610113,농업 기초 기술,5503407,6eb6e31d-f67c-50d6-937d-4de1514aa9c8,no_comparison,candidate,estimated,2016-10-11,고3 10월 학평(서울),공통,20,20,50,0,
 2016,3,201610113,농업 이해,5503406,19020f94-5c6e-5980-b5e7-8ee05de934ff,no_comparison,candidate,estimated,2016-10-11,고3 10월 학평(서울),공통,20,20,50,0,
 2016,3,201610113,독일어Ⅰ,5503416,198ba990-98cb-516a-9027-5905e8160849,no_comparison,candidate,estimated,2016-10-11,고3 10월 학평(서울),공통,30,30,50,0,
-2016,3,201610113,동아시아사,5503393,30d24761-7ef2-531d-a43b-2b7c831c607f,no_comparison,candidate,unavailable,2016-10-11,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2016,3,201610113,동아시아사,5503393,30d24761-7ef2-531d-a43b-2b7c831c607f,no_comparison,candidate,unavailable,2016-10-11,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2016,3,201610113,러시아어Ⅰ,5503421,f4a154dc-abfc-56b4-aeec-d2bfcfc606d5,no_comparison,candidate,estimated,2016-10-11,고3 10월 학평(서울),공통,30,30,50,0,
 2016,3,201610113,물리Ⅰ,5503398,71ce0e32-a5aa-5420-846b-7fb76f3ec666,no_comparison,candidate,estimated,2016-10-11,고3 10월 학평(서울),공통,20,20,50,0,
 2016,3,201610113,물리Ⅱ,5503399,87128d55-4ea2-5cda-ae41-addf30831763,no_comparison,candidate,estimated,2016-10-11,고3 10월 학평(서울),공통,20,20,50,0,
@@ -359,7 +359,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,1,201706011,국어,5646849,c74cac11-43e7-5d29-84d5-c73b842d75b2,no_comparison,candidate,estimated,2017-06-01,고1 6월 학평(부산),공통,45,45,100,0,
 2017,1,201706011,물리,5646956,8b75e64d-f005-5e73-b643-782f1e9ba286,no_comparison,candidate,estimated,2017-06-01,고1 6월 학평(부산),공통,20,20,50,0,
 2017,1,201706011,생명과학,5646958,7c32708e-8ad7-5b74-bd8b-4f994db40ebf,no_comparison,candidate,estimated,2017-06-01,고1 6월 학평(부산),공통,20,20,50,0,
-2017,1,201706011,생활과 윤리,5646955,815f7a5b-4a19-556c-bc86-0a0c72cc306a,no_comparison,candidate,unavailable,2017-06-01,고1 6월 학평(부산),공통,20,20,50,0,no_complete_raw_table
+2017,1,201706011,생활과 윤리,5646955,815f7a5b-4a19-556c-bc86-0a0c72cc306a,no_comparison,candidate,estimated,2017-06-01,고1 6월 학평(부산),공통,20,20,50,0,
 2017,1,201706011,수학,5646850,2a9adc0a-ef48-596f-9804-6f4b637dfa47,no_comparison,candidate,estimated,2017-06-01,고1 6월 학평(부산),공통,30,30,100,0,
 2017,1,201706011,영어,5646851,6d5582cd-9c9c-5422-b07e-b6d04b5113b8,no_comparison,candidate,confirmed,2017-06-01,고1 6월 학평(부산),공통,45,45,100,0,
 2017,1,201706011,일반사회,5646954,ab4c968d-30c3-58c0-b4e9-ce507f05d622,no_comparison,candidate,estimated,2017-06-01,고1 6월 학평(부산),공통,20,20,50,0,
@@ -370,7 +370,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,1,201709061,국어,5704861,6ba14311-b38b-5350-aed9-5fea93cdabde,no_comparison,candidate,estimated,2017-09-06,고1 9월 학평(인천),공통,45,45,100,0,
 2017,1,201709061,물리,5704869,915096be-6b0f-5892-914b-93fdd333b858,no_comparison,candidate,estimated,2017-09-06,고1 9월 학평(인천),공통,20,20,50,0,
 2017,1,201709061,생명과학,5704872,0823be6b-1549-5837-860d-0eb09e3dfda9,no_comparison,candidate,estimated,2017-09-06,고1 9월 학평(인천),공통,20,20,50,0,
-2017,1,201709061,생활과 윤리,5704868,1e1558b7-1e96-5f10-a8ce-edd809e36973,no_comparison,candidate,unavailable,2017-09-06,고1 9월 학평(인천),공통,20,20,50,0,no_complete_raw_table
+2017,1,201709061,생활과 윤리,5704868,1e1558b7-1e96-5f10-a8ce-edd809e36973,no_comparison,candidate,estimated,2017-09-06,고1 9월 학평(인천),공통,20,20,50,0,
 2017,1,201709061,수학,5704862,2fc728cc-df9b-5e8c-9e7a-1801090a1c04,no_comparison,candidate,estimated,2017-09-06,고1 9월 학평(인천),공통,30,30,100,0,
 2017,1,201709061,영어,5704863,d8bebb22-e8ad-5362-96e9-0eeba7ec2d90,no_comparison,candidate,confirmed,2017-09-06,고1 9월 학평(인천),공통,45,45,100,0,
 2017,1,201709061,일반사회,5704867,e703ff64-f99b-55cd-8237-b042c88eda96,no_comparison,candidate,estimated,2017-09-06,고1 9월 학평(인천),공통,20,20,50,0,
@@ -381,7 +381,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,1,201711221,국어,5772957,fef0c68e-9026-51a9-a98a-0a740abf02a8,no_comparison,candidate,estimated,2017-11-29,고1 11월 학평(경기),공통,45,45,100,0,
 2017,1,201711221,물리,5772964,689fbf7c-feaf-55ad-83a1-48d636ef35b4,no_comparison,candidate,estimated,2017-11-29,고1 11월 학평(경기),공통,20,20,50,0,
 2017,1,201711221,생명과학,5772966,d090ae11-7316-53fa-bd29-2763411080da,no_comparison,candidate,estimated,2017-11-29,고1 11월 학평(경기),공통,20,20,50,0,
-2017,1,201711221,생활과 윤리,5772963,992725eb-ff6d-5354-bc1c-0022e40aaf88,no_comparison,candidate,unavailable,2017-11-29,고1 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2017,1,201711221,생활과 윤리,5772963,992725eb-ff6d-5354-bc1c-0022e40aaf88,no_comparison,candidate,estimated,2017-11-29,고1 11월 학평(경기),공통,20,20,50,0,
 2017,1,201711221,수학,5772958,763e4629-0330-520e-b279-f2bcda8bc427,no_comparison,candidate,estimated,2017-11-29,고1 11월 학평(경기),공통,30,30,100,0,
 2017,1,201711221,영어,5772959,3c4215fc-3133-542b-bc52-e8cde5ea9b17,no_comparison,candidate,confirmed,2017-11-29,고1 11월 학평(경기),공통,45,45,100,0,
 2017,1,201711221,일반사회,5772962,68dbc552-3051-50e0-930d-0e026f0fd96f,no_comparison,candidate,estimated,2017-11-29,고1 11월 학평(경기),공통,20,20,50,0,
@@ -407,7 +407,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,2,201703092,한국사,5578425,7617d233-9b90-55d8-b609-a55f03c5d00a,no_comparison,candidate,confirmed,2017-03-09,고2 3월 학평(서울),공통,20,20,50,0,
 2017,2,201703092,한국지리,5578428,d4572a15-bc43-5d9f-aec2-be91d6b564c6,no_comparison,candidate,estimated,2017-03-09,고2 3월 학평(서울),공통,20,20,50,0,
 2017,2,201703092,화학Ⅰ,5578436,6fae48af-dd72-50d4-90a9-7ebec6ba0ea6,no_comparison,candidate,estimated,2017-03-09,고2 3월 학평(서울),공통,20,20,50,0,
-2017,2,201706012,경제,5643112,c601d332-6158-56b2-bdba-a9ab6ecf8b56,no_comparison,candidate,unavailable,2017-06-01,고2 6월 학평(부산),공통,20,20,50,0,no_complete_raw_table
+2017,2,201706012,경제,5643112,c601d332-6158-56b2-bdba-a9ab6ecf8b56,no_comparison,candidate,unavailable,2017-06-01,고2 6월 학평(부산),공통,20,20,50,0,missing_grade
 2017,2,201706012,국어,5643100,6c1012e6-d033-5426-ae98-8c80a3a73101,no_comparison,candidate,estimated,2017-06-01,고2 6월 학평(부산),공통,45,45,100,0,
 2017,2,201706012,동아시아사,5643109,ccff70e2-b035-578a-b875-0e13571bc247,no_comparison,candidate,estimated,2017-06-01,고2 6월 학평(부산),공통,20,20,50,0,
 2017,2,201706012,물리Ⅰ,5643114,f6852893-26ce-55d9-98e3-f23012943376,no_comparison,candidate,estimated,2017-06-01,고2 6월 학평(부산),공통,20,20,50,0,
@@ -457,7 +457,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,2,201711222,사회·문화,5772834,1658489e-0cc7-5cf7-bc15-e278be738342,no_comparison,candidate,estimated,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,
 2017,2,201711222,상업 경제,5772843,4315545e-a8d5-5665-b031-7cf18cf38592,no_comparison,candidate,estimated,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,
 2017,2,201711222,생명과학Ⅰ,5772837,33c30416-4fb2-5dbe-9145-b69926e97336,no_comparison,candidate,estimated,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,
-2017,2,201711222,생활 서비스 산업의 이해,5772848,3eb043f5-10a5-552d-839a-93e16ce4246f,no_comparison,candidate,unavailable,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2017,2,201711222,생활 서비스 산업의 이해,5772848,3eb043f5-10a5-552d-839a-93e16ce4246f,no_comparison,candidate,unavailable,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,nonpositive_or_tied
 2017,2,201711222,생활과윤리,5772826,90e76305-91d9-5ea1-a5f9-a6669fc6b7f0,no_comparison,candidate,estimated,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,
 2017,2,201711222,세계사,5772831,72a26ef0-c4ff-5689-a6be-b3a885ac91af,no_comparison,candidate,estimated,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,
 2017,2,201711222,세계지리,5772829,4dbe8116-a0c5-5adb-88e4-217d982302f9,no_comparison,candidate,estimated,2017-11-29,고2 11월 학평(경기),공통,20,20,50,0,
@@ -496,7 +496,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201703093,한국사,5577058,40ca9997-8d7d-5cde-983a-0abd9535067d,no_comparison,candidate,confirmed,2017-03-09,고3 3월 학평(서울),공통,20,20,50,0,
 2017,3,201703093,한국지리,5577061,b44351fd-2048-594c-a32d-ead80a1b561a,no_comparison,candidate,estimated,2017-03-09,고3 3월 학평(서울),공통,20,20,50,0,
 2017,3,201703093,화학Ⅰ,5577069,09fb8f2f-aa70-5022-b08d-70a03dbc45a0,no_comparison,candidate,estimated,2017-03-09,고3 3월 학평(서울),공통,20,20,50,0,
-2017,3,201704123,경제,5594511,4e60ac39-c5fb-5bab-abb3-3d0f65f988ee,no_comparison,candidate,unavailable,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2017,3,201704123,경제,5594511,4e60ac39-c5fb-5bab-abb3-3d0f65f988ee,no_comparison,candidate,unavailable,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,missing_grade
 2017,3,201704123,국어,5594499,991db5f6-2282-5fc8-832b-c96709bf1e72,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,45,45,100,0,
 2017,3,201704123,동아시아사,5594508,98850eb8-d60d-5146-840a-aef68468d7db,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,
 2017,3,201704123,물리Ⅰ,5594513,2c93b8e3-e0fa-5975-b51d-e05bb8132676,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,
@@ -511,7 +511,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201704123,수학가형,5594500,73075bbd-8d0a-53a2-ba36-72933b85550b,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,30,30,100,0,
 2017,3,201704123,수학나형,5594501,33f65bbb-90ad-5e1f-9df8-6f2a7cf7a76d,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,30,30,100,0,
 2017,3,201704123,영어,5594502,a996485a-38c6-5ecc-b4e1-a95f745379cb,no_comparison,candidate,confirmed,2017-04-12,고3 4월 학평(경기),공통,45,45,100,0,
-2017,3,201704123,윤리와사상,5594505,0e42df00-95aa-55f0-a0be-d441e82eec15,no_comparison,candidate,unavailable,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2017,3,201704123,윤리와사상,5594505,0e42df00-95aa-55f0-a0be-d441e82eec15,no_comparison,candidate,unavailable,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,missing_grade
 2017,3,201704123,지구과학Ⅰ,5594519,463b3f67-329b-5880-8e5c-b3f05a9c5d97,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,
 2017,3,201704123,지구과학Ⅱ,5594520,1d0e843a-94a2-5d65-ab42-b20b85d7a720,no_comparison,candidate,estimated,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,
 2017,3,201704123,한국사,5594503,efa6357b-c4bb-5ee4-bef8-32527028c952,no_comparison,candidate,confirmed,2017-04-12,고3 4월 학평(경기),공통,20,20,50,0,
@@ -602,10 +602,10 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201709063,생활과윤리,5695031,08bc3409-d718-56bb-8233-92cdbf75bcbc,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,20,20,50,0,
 2017,3,201709063,세계사,5695036,6cfa4c16-803d-56d5-aca5-af7e763d5c57,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,20,20,50,0,
 2017,3,201709063,세계지리,5695034,41c42dab-f916-549b-88f8-cd59beeb38b2,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,20,20,50,0,
-2017,3,201709063,수산·해운 산업 기초,5695055,b00c0bf6-4175-5d1c-8383-fab18d15c7c4,identical,candidate,unavailable,2017-09-06,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2017,3,201709063,수산·해운 산업 기초,5695055,b00c0bf6-4175-5d1c-8383-fab18d15c7c4,identical,candidate,unavailable,2017-09-06,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2017,3,201709063,수학가형,5695027,7761c596-8529-54d1-ac1e-a1998b932c9a,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,30,30,100,0,
 2017,3,201709063,수학나형,5695028,77414523-cbd0-5940-b1e8-18ff7ec1b22b,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,30,30,100,0,
-2017,3,201709063,스페인어Ⅰ,5695060,91f042e3-07c0-51a3-ad4c-fa04f906b6fc,identical,candidate,unavailable,2017-09-06,고3 9월 모평(평가원),공통,30,30,50,0,no_complete_raw_table
+2017,3,201709063,스페인어Ⅰ,5695060,91f042e3-07c0-51a3-ad4c-fa04f906b6fc,identical,candidate,unavailable,2017-09-06,고3 9월 모평(평가원),공통,30,30,50,0,missing_grade
 2017,3,201709063,아랍어Ⅰ,5695064,1ffd58bb-712d-55c6-97ba-dc1566372871,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,30,30,50,0,
 2017,3,201709063,영어,5695029,61579a3f-cca6-5ffb-8664-f07606c0751a,identical,candidate,confirmed,2017-09-06,고3 9월 모평(평가원),공통,45,45,100,0,
 2017,3,201709063,윤리와사상,5695032,6f620ce1-9bbb-5d6c-8440-6da889dc37c0,identical,candidate,estimated,2017-09-06,고3 9월 모평(평가원),공통,20,20,50,0,
@@ -626,10 +626,10 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201710173,공업 일반,5734435,22f75f40-9445-5367-a508-e3b779dad2c7,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,국어,5734411,fd4f6ac9-dd03-5e29-b6f1-daed30ec78cd,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,45,45,100,0,
 2017,3,201710173,기초 제도,5734436,94307a89-e897-5d3e-8609-a4535b807d10,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
-2017,3,201710173,농업 기초 기술,5734434,952b8834-8fdd-575e-986e-0240bb2a8dfd,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2017,3,201710173,농업 기초 기술,5734434,952b8834-8fdd-575e-986e-0240bb2a8dfd,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2017,3,201710173,농업 이해,5734433,14c34723-e54b-514f-9a9b-d793f26f4d1c,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,독일어Ⅰ,5734443,690884e7-63b3-520b-8ce3-e672b54dc805,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,30,30,50,0,
-2017,3,201710173,동아시아사,5734420,449b5cd1-3f2b-533f-b079-cb145b7e606c,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2017,3,201710173,동아시아사,5734420,449b5cd1-3f2b-533f-b079-cb145b7e606c,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2017,3,201710173,러시아어Ⅰ,5734448,c4dab879-3111-5ff5-bd78-e7a0478fade8,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,30,30,50,0,
 2017,3,201710173,물리Ⅰ,5734425,96ad4dfb-099b-5386-9a95-1fb6eed0393b,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,물리Ⅱ,5734426,5025f094-2ba2-5054-8fab-5b3828c44a4d,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
@@ -639,13 +639,13 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201710173,생명과학Ⅰ,5734429,6d23b07b-f594-577e-9495-ca7cb6a98cbc,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,생명과학Ⅱ,5734430,d82c1dbc-ad05-5a6a-a5b3-78a1d452c96e,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,생활 서비스 산업의 이해,5734442,34bd4715-9900-5109-b6c8-ea1a073184ca,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
-2017,3,201710173,생활과윤리,5734416,a02fa0be-85b8-563b-b55a-098e736a8221,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2017,3,201710173,생활과윤리,5734416,a02fa0be-85b8-563b-b55a-098e736a8221,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2017,3,201710173,세계사,5734421,21fc898e-6a17-5e51-9d92-9e57ce977789,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,세계지리,5734419,5fed99a0-6f82-5c37-a222-59c7def33d24,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,수산·해운 산업 기초,5734440,38b4d82e-bf9f-55e9-a81f-bce06ee592c9,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,수학가형,5734412,445a90a8-dbe9-5b66-91c8-ce440ef98e07,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,30,30,100,0,
 2017,3,201710173,수학나형,5734413,1790c05b-1424-55c9-b2c4-f9b8c11a118f,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,30,30,100,0,
-2017,3,201710173,스페인어Ⅰ,5734445,4ec2cc53-3f4f-5566-8978-d9a83448a2cd,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,30,30,50,0,no_complete_raw_table
+2017,3,201710173,스페인어Ⅰ,5734445,4ec2cc53-3f4f-5566-8978-d9a83448a2cd,no_comparison,candidate,unavailable,2017-10-17,고3 10월 학평(서울),공통,30,30,50,0,missing_grade
 2017,3,201710173,영어,5734414,8a69f331-cbcf-5654-b739-3b55d28e6174,no_comparison,candidate,confirmed,2017-10-17,고3 10월 학평(서울),공통,45,45,100,0,
 2017,3,201710173,윤리와사상,5734417,4e769183-e194-51a7-b8e0-d3936332bd5e,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,인간 발달,5734441,027e863c-00c0-577c-bbc5-d007cb3675d4,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
@@ -661,7 +661,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201710173,화학Ⅰ,5734427,58cd6df3-65cd-5adf-a02a-64726989b785,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,화학Ⅱ,5734428,324c66da-ccdd-51e0-9ae1-8dd0370a5fe7,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
 2017,3,201710173,회계 원리,5734438,4e1d2dc5-a5b6-5592-ac65-40ee06e38bfe,no_comparison,candidate,estimated,2017-10-17,고3 10월 학평(서울),공통,20,20,50,0,
-2017,3,201711163,경제,5769278,5b8aebb4-b8c1-5f53-9021-d121db7b293b,identical,candidate,unavailable,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2017,3,201711163,경제,5769278,5b8aebb4-b8c1-5f53-9021-d121db7b293b,identical,candidate,unavailable,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,missing_grade
 2017,3,201711163,공업 일반,5769290,7587732a-f072-54c5-9453-a5854629640b,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2017,3,201711163,국어,5769266,8319e323-afa6-530e-8fff-9b70740f6ba3,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,홀수형,45,45,100,0,
 2017,3,201711163,기초 제도,5769291,cc56159e-3595-5113-97d7-a350c1662dc0,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
@@ -682,7 +682,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201711163,생활과윤리,5769271,8572a3f3-d78f-59f6-b273-90124005fd7d,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2017,3,201711163,세계사,5769276,9cca7e7f-a654-5d01-9bc2-41faca4b980d,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2017,3,201711163,세계지리,5769274,d05fa2d1-ae63-5751-803a-65bc3365b0d5,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
-2017,3,201711163,수산·해운 산업 기초,5769295,5bdf55d9-2fa3-53c0-86bd-35537d3c5b34,identical,candidate,unavailable,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2017,3,201711163,수산·해운 산업 기초,5769295,5bdf55d9-2fa3-53c0-86bd-35537d3c5b34,identical,candidate,unavailable,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,nonpositive_or_tied
 2017,3,201711163,수학가형,5769267,29b454b6-d7b4-5efc-911b-869de62ba0df,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,홀수형,30,30,100,0,
 2017,3,201711163,수학나형,5769268,18a7b458-c812-5b1c-9e11-70f5c40dbb28,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,홀수형,30,30,100,0,
 2017,3,201711163,스페인어Ⅰ,5769300,941a1929-b8aa-5db2-ad26-9f19b8a0af1e,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,30,30,50,0,
@@ -698,15 +698,15 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2017,3,201711163,한국사,5769270,819530b8-466b-5201-82cb-a38dedd68984,identical,candidate,confirmed,2017-11-23,2018학년도 대학수학능력시험,홀수형,20,20,50,0,
 2017,3,201711163,한국지리,5769273,f22c052e-2aab-5417-b1e1-c3f87b42062c,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2017,3,201711163,한문Ⅰ,5769306,90f1b49f-9ff6-5256-96c7-de8cabf1fa99,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,30,30,50,0,
-2017,3,201711163,해양의 이해,5769294,13e94976-0c72-5195-926e-d260a2acf918,identical,candidate,unavailable,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2017,3,201711163,해양의 이해,5769294,13e94976-0c72-5195-926e-d260a2acf918,identical,candidate,unavailable,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,nonpositive_or_tied
 2017,3,201711163,화학Ⅰ,5769282,f1935541-6aa6-5814-970e-37aa7dc46c57,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2017,3,201711163,화학Ⅱ,5769283,c7910cc2-ff9f-5216-be68-398b0d62e6ec,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2017,3,201711163,회계 원리,5769293,1ff6f54e-9fc3-504d-b47f-d325ac4f4aae,identical,candidate,estimated,2017-11-23,2018학년도 대학수학능력시험,공통,20,20,50,0,
 2018,1,201803081,국어,5854867,0b16bdbb-2598-55a4-9549-c8745377de98,no_comparison,candidate,estimated,2018-03-08,고1 3월 학평(서울),공통,45,45,100,0,
 2018,1,201803081,수학,5854868,2112bdaa-4746-5f38-9f2f-3539a321395a,no_comparison,candidate,estimated,2018-03-08,고1 3월 학평(서울),공통,30,30,100,0,
 2018,1,201803081,영어,5854869,cee9c2ef-6f33-5f5e-a1de-cd0ef1845453,no_comparison,candidate,confirmed,2018-03-08,고1 3월 학평(서울),공통,45,45,100,0,
-2018,1,201803081,통합과학,5854872,771e517c-441e-5bb1-8a93-2f97d3690445,no_comparison,candidate,unavailable,2018-03-08,고1 3월 학평(서울),공통,20,20,50,0,threshold_review
-2018,1,201803081,통합사회,5854871,1bdf93f4-5b0b-5741-8c50-4ab74f676778,no_comparison,candidate,unavailable,2018-03-08,고1 3월 학평(서울),공통,20,20,50,0,threshold_review
+2018,1,201803081,통합과학,5854872,771e517c-441e-5bb1-8a93-2f97d3690445,no_comparison,candidate,estimated,2018-03-08,고1 3월 학평(서울),공통,20,20,50,0,
+2018,1,201803081,통합사회,5854871,1bdf93f4-5b0b-5741-8c50-4ab74f676778,no_comparison,candidate,estimated,2018-03-08,고1 3월 학평(서울),공통,20,20,50,0,
 2018,1,201803081,한국사,5854870,67efee34-ed37-5665-bf11-45b7d3586646,no_comparison,candidate,confirmed,2018-03-08,고1 3월 학평(서울),공통,20,20,50,0,
 2018,1,201806071,국어,5909824,4b1a10cb-86ef-5367-999e-8290bc9f5e01,no_comparison,candidate,estimated,2018-06-07,고1 6월 학평(부산),공통,45,45,100,0,
 2018,1,201806071,수학,5909825,cd7ba756-92c0-591c-a2fb-7c1a64ce7e2d,no_comparison,candidate,estimated,2018-06-07,고1 6월 학평(부산),공통,30,30,100,0,
@@ -879,7 +879,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2018,3,201806073,수산·해운 산업 기초,5909793,661abdcf-cc14-56d0-97a5-ca3a0f66868f,identical,candidate,estimated,2018-06-07,고3 6월 모평(평가원),공통,20,20,50,0,
 2018,3,201806073,수학가형,5909765,1304807b-85dc-5e7c-8e5a-dfac183deec8,identical,candidate,estimated,2018-06-07,고3 6월 모평(평가원),공통,30,30,100,0,
 2018,3,201806073,수학나형,5909766,3b9f4ebd-b29d-5817-983a-901b8fb75c97,identical,candidate,estimated,2018-06-07,고3 6월 모평(평가원),공통,30,30,100,0,
-2018,3,201806073,스페인어Ⅰ,5909798,6725c9aa-d104-542c-8f9b-76f4287c0a80,identical,candidate,unavailable,2018-06-07,고3 6월 모평(평가원),공통,30,30,50,0,no_complete_raw_table
+2018,3,201806073,스페인어Ⅰ,5909798,6725c9aa-d104-542c-8f9b-76f4287c0a80,identical,candidate,unavailable,2018-06-07,고3 6월 모평(평가원),공통,30,30,50,0,nonpositive_or_tied
 2018,3,201806073,아랍어Ⅰ,5909802,7e5671a8-5ced-5d72-b92c-1a77b1628957,identical,candidate,estimated,2018-06-07,고3 6월 모평(평가원),공통,30,30,50,0,
 2018,3,201806073,영어,5909767,67112d4d-ab68-519f-a832-2fa1d62ed7c9,identical,candidate,confirmed,2018-06-07,고3 6월 모평(평가원),공통,45,45,100,0,
 2018,3,201806073,윤리와사상,5909770,e3f1d471-ae05-5305-8475-2cd186e0204f,identical,candidate,estimated,2018-06-07,고3 6월 모평(평가원),공통,20,20,50,0,
@@ -918,7 +918,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2018,3,201807113,한국지리,11053766,0e887659-f36b-53c9-9f5d-f77a5bc9f322,no_comparison,candidate,estimated,2018-07-11,고3 7월 학평(인천),공통,20,20,50,0,
 2018,3,201807113,화학Ⅰ,11053775,d4f8fa95-3cc5-5caa-a331-831f0a849be5,no_comparison,candidate,estimated,2018-07-11,고3 7월 학평(인천),공통,20,20,50,0,
 2018,3,201807113,화학Ⅱ,11053776,37cd19b0-de39-5566-bce7-769631393416,no_comparison,candidate,estimated,2018-07-11,고3 7월 학평(인천),공통,20,20,50,0,
-2018,3,201809053,경제,12137493,fb33dbc2-effc-533b-88ba-6ab7ced11b81,identical,candidate,unavailable,2018-09-05,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2018,3,201809053,경제,12137493,fb33dbc2-effc-533b-88ba-6ab7ced11b81,identical,candidate,unavailable,2018-09-05,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2018,3,201809053,공업 일반,12137505,c21c052c-3e27-5554-915f-c7a5436bffa0,identical,candidate,estimated,2018-09-05,고3 9월 모평(평가원),공통,20,20,50,0,
 2018,3,201809053,국어,12137481,c597a5f7-5cf4-54ef-b9f3-8028201eb557,identical,candidate,estimated,2018-09-05,고3 9월 모평(평가원),공통,45,45,100,0,
 2018,3,201809053,기초 제도,12137506,b36c63b0-c61d-578a-826c-52607917c584,identical,candidate,estimated,2018-09-05,고3 9월 모평(평가원),공통,20,20,50,0,
@@ -962,24 +962,24 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2018,3,201810163,경제,12196675,124ed3b0-27cc-5612-8c27-5779c5273406,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,공업 일반,12196688,3981b1ad-4b11-5bd1-8ac9-887177b62230,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,국어,12196663,32e7d713-18a2-5f25-9e12-33f59d30fe9e,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,45,45,100,0,
-2018,3,201810163,기초 제도,12196689,aaf8c0c7-4d93-5738-836e-74e192bc65d7,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2018,3,201810163,기초 제도,12196689,aaf8c0c7-4d93-5738-836e-74e192bc65d7,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2018,3,201810163,농업 기초 기술,12196686,d2fd58bc-66c5-5c61-aca6-32bd85022b2a,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
-2018,3,201810163,농업 이해,12196685,08aedc6e-277d-5884-af92-b4017d3c7d61,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2018,3,201810163,농업 이해,12196685,08aedc6e-277d-5884-af92-b4017d3c7d61,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,nonpositive_or_tied
 2018,3,201810163,독일어Ⅰ,12196699,c0f7b97b-c1e2-5110-a51a-ecb96b19fe37,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,30,30,50,0,
 2018,3,201810163,동아시아사,12196672,39ca7dc9-6780-5e74-a6ab-1c9b85321816,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,러시아어Ⅰ,12196704,408a7937-3e71-5d59-9aa9-6d6194bec635,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,30,30,50,0,
 2018,3,201810163,물리Ⅰ,12196677,3561b347-ca92-5129-8a90-466c05599a63,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
-2018,3,201810163,물리Ⅱ,12196678,7aa4c2e3-1e38-523c-9471-49beedefc35e,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2018,3,201810163,물리Ⅱ,12196678,7aa4c2e3-1e38-523c-9471-49beedefc35e,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2018,3,201810163,법과정치,12196674,9d91ceb9-0101-5d4b-8273-5e6d9b8d4cc2,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,사회·문화,12196676,b27e0c76-4559-5527-87b1-cdf3a8953a7c,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,상업 경제,12196690,63e5d445-aa69-53b2-ad4d-bb2500b3e046,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,생명과학Ⅰ,12196681,0e0b4567-919c-532b-8027-586b0a8eb7a7,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,생명과학Ⅱ,12196682,dfc5721f-f8d4-5816-a881-c0ffa46ffacd,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
-2018,3,201810163,생활 서비스 산업의 이해,12196698,668eadcb-f695-587c-8512-6378d8514381,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
-2018,3,201810163,생활과윤리,12196668,a8434686-8047-5b21-9d98-6311bd5c4041,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2018,3,201810163,생활 서비스 산업의 이해,12196698,668eadcb-f695-587c-8512-6378d8514381,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
+2018,3,201810163,생활과윤리,12196668,a8434686-8047-5b21-9d98-6311bd5c4041,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2018,3,201810163,세계사,12196673,c40c61d3-6a98-5e1a-b5c3-ad5598a3228d,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,세계지리,12196671,ec3dc65d-ba99-5f8d-90ae-ad0843372e1f,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
-2018,3,201810163,수산·해운 산업 기초,12196694,94b01540-79b0-5a66-affe-e9337442177e,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2018,3,201810163,수산·해운 산업 기초,12196694,94b01540-79b0-5a66-affe-e9337442177e,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,nonpositive_or_tied
 2018,3,201810163,수학가형,12196664,7995ada5-f8bc-5800-9812-377fd8002551,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,30,30,100,0,
 2018,3,201810163,수학나형,12196665,32bbef5d-38a6-53cd-8687-9a447da2e714,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,30,30,100,0,
 2018,3,201810163,스페인어Ⅰ,12196701,47196f46-1c61-5e33-828f-79e7194e6dc6,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,30,30,50,0,
@@ -993,8 +993,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2018,3,201810163,프랑스어Ⅰ,12196700,aef66ed3-572e-5248-b49d-b023ad19232f,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,30,30,50,0,
 2018,3,201810163,한국사,12196667,a6553289-561e-5a54-a99f-082f1f4d579e,no_comparison,candidate,confirmed,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,한국지리,12196670,d6934aee-17c7-5ecc-8f72-022850acb696,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
-2018,3,201810163,한문Ⅰ,12196708,4ce48980-0c5e-51d6-85da-7823157d5654,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,30,30,50,0,no_complete_raw_table
-2018,3,201810163,해양의 이해,12196693,980b4566-1f27-5450-a83a-1f06e9f7d760,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2018,3,201810163,한문Ⅰ,12196708,4ce48980-0c5e-51d6-85da-7823157d5654,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,30,30,50,0,missing_grade
+2018,3,201810163,해양의 이해,12196693,980b4566-1f27-5450-a83a-1f06e9f7d760,no_comparison,candidate,unavailable,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2018,3,201810163,화학Ⅰ,12196679,6f99fc95-4812-585c-93b1-8a472c917ef1,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,화학Ⅱ,12196680,a326592b-1e16-5a9e-b7f0-8d03d08a0dba,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
 2018,3,201810163,회계 원리,12196691,d839993c-83d1-5c16-846c-afe266a77dd1,no_comparison,candidate,estimated,2018-10-16,고3 10월 학평(서울),공통,20,20,50,0,
@@ -1019,7 +1019,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2018,3,201811153,생활과윤리,12260319,1f4de5c1-1b4e-54bb-b9e1-41ebee2ef23c,identical,candidate,estimated,2018-11-15,2019학년도 대학수학능력시험,공통,20,20,50,0,
 2018,3,201811153,세계사,12260324,0d2be8dd-c1ee-5fd8-b6b3-00febe115f88,identical,candidate,estimated,2018-11-15,2019학년도 대학수학능력시험,공통,20,20,50,0,
 2018,3,201811153,세계지리,12260322,295a3021-1413-57d4-ad90-8a0b6d657f73,identical,candidate,estimated,2018-11-15,2019학년도 대학수학능력시험,공통,20,20,50,0,
-2018,3,201811153,수산·해운 산업 기초,12260343,76d3c288-c060-5912-abab-64ed8aef7c9c,identical,candidate,unavailable,2018-11-15,2019학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2018,3,201811153,수산·해운 산업 기초,12260343,76d3c288-c060-5912-abab-64ed8aef7c9c,identical,candidate,unavailable,2018-11-15,2019학년도 대학수학능력시험,공통,20,20,50,0,nonpositive_or_tied
 2018,3,201811153,수학가형,12260315,a842234e-3e4a-57b0-ad9c-6053d3fe7921,identical,candidate,estimated,2018-11-15,2019학년도 대학수학능력시험,홀수형,30,30,100,0,
 2018,3,201811153,수학나형,12260316,4b48d133-e845-531c-a42f-3951256cd378,identical,candidate,estimated,2018-11-15,2019학년도 대학수학능력시험,홀수형,30,30,100,0,
 2018,3,201811153,스페인어Ⅰ,12260348,3506d670-b634-5ce7-812c-9f057cef6f01,identical,candidate,estimated,2018-11-15,2019학년도 대학수학능력시험,공통,30,30,50,0,
@@ -1122,7 +1122,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,2,201911202,국어,12976657,9977ec8a-7798-558a-9f0f-4f9f034687a8,no_comparison,candidate,estimated,2019-11-20,고2 11월 학평(경기),공통,45,45,100,0,
 2019,2,201911202,기초 제도,12976678,bd4ced55-fce3-5388-885a-ae42222cc4e4,no_comparison,candidate,estimated,2019-11-20,고2 11월 학평(경기),공통,20,20,50,0,
 2019,2,201911202,농업 기초 기술,12976676,d18b4d25-0cf4-527a-afbf-4a9c9624a3c2,no_comparison,candidate,estimated,2019-11-20,고2 11월 학평(경기),공통,20,20,50,0,
-2019,2,201911202,농업 이해,12976675,b88ee36a-f1f6-5ea1-8d94-29a4c25896bc,no_comparison,candidate,unavailable,2019-11-20,고2 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2019,2,201911202,농업 이해,12976675,b88ee36a-f1f6-5ea1-8d94-29a4c25896bc,no_comparison,candidate,unavailable,2019-11-20,고2 11월 학평(경기),공통,20,20,50,0,missing_grade
 2019,2,201911202,독일어Ⅰ,12976685,6c86780a-f779-54bd-b889-967ba4ac5fa6,no_comparison,candidate,estimated,2019-11-20,고2 11월 학평(경기),공통,30,30,50,0,
 2019,2,201911202,동아시아사,12976666,712f8c35-d1f0-55a7-8a4a-b3883ba25d94,no_comparison,candidate,estimated,2019-11-20,고2 11월 학평(경기),공통,20,20,50,0,
 2019,2,201911202,러시아어Ⅰ,12976690,e2a1f879-ed44-583e-87e7-8ccd827dbe70,no_comparison,candidate,estimated,2019-11-20,고2 11월 학평(경기),공통,30,30,50,0,
@@ -1233,7 +1233,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201906043,화학Ⅰ,12523040,868bdb6c-6a12-509a-8b27-97f3d1b7e99c,identical,candidate,estimated,2019-06-04,고3 6월 모평(평가원),공통,20,20,50,0,
 2019,3,201906043,화학Ⅱ,12523041,5f31ea7d-55d5-5c3c-a4e2-da36694629ba,identical,candidate,estimated,2019-06-04,고3 6월 모평(평가원),공통,20,20,50,0,
 2019,3,201906043,회계 원리,12523151,be69c70a-4342-5edd-8896-c2454f113240,identical,candidate,estimated,2019-06-04,고3 6월 모평(평가원),공통,20,20,50,0,
-2019,3,201907103,경제,12593573,d1a44db2-3b4c-5589-afd2-3fab0e7861f3,no_comparison,candidate,unavailable,2019-07-10,고3 7월 학평(인천),공통,20,20,50,0,no_complete_raw_table
+2019,3,201907103,경제,12593573,d1a44db2-3b4c-5589-afd2-3fab0e7861f3,no_comparison,candidate,unavailable,2019-07-10,고3 7월 학평(인천),공통,20,20,50,0,missing_grade
 2019,3,201907103,국어,12593561,928469a2-1671-55a6-9a0b-2e06161db7a6,no_comparison,candidate,estimated,2019-07-10,고3 7월 학평(인천),공통,45,45,100,0,
 2019,3,201907103,동아시아사,12593570,69bc2a6a-1858-5341-afe1-f970cdf0ee79,no_comparison,candidate,estimated,2019-07-10,고3 7월 학평(인천),공통,20,20,50,0,
 2019,3,201907103,물리Ⅰ,12593575,b31e48f1-d37d-5fd3-aea9-1b24310f9442,no_comparison,candidate,estimated,2019-07-10,고3 7월 학평(인천),공통,20,20,50,0,
@@ -1274,7 +1274,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201909043,생명과학Ⅱ,12700977,f4f8eb28-0a34-525f-9f98-28056cf092b7,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
 2019,3,201909043,생활 서비스 산업의 이해,12700989,d2d8397a-4826-59b2-9734-4a0e6d88c593,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
 2019,3,201909043,생활과윤리,12700963,844caeda-5a7a-5f4b-bd9d-61dd037e9a27,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
-2019,3,201909043,세계사,12700968,85ef3edc-8019-5182-852f-bd102143ae73,identical,candidate,unavailable,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2019,3,201909043,세계사,12700968,85ef3edc-8019-5182-852f-bd102143ae73,identical,candidate,unavailable,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2019,3,201909043,세계지리,12700966,f2a72087-a026-5a73-a323-8d5cf84d82ee,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
 2019,3,201909043,수산·해운 산업 기초,12700987,d00a50e9-bcc5-552b-b2de-2289ebd858a6,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
 2019,3,201909043,수학가형,12700959,920722b3-03c6-5732-86c2-39c8a9ccd51d,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,30,30,100,0,
@@ -1296,22 +1296,22 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201909043,화학Ⅰ,12700974,e474911f-c0ae-5b9b-b206-6d384b53ed33,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
 2019,3,201909043,화학Ⅱ,12700975,a590c1d2-234d-5a3c-bc50-06322edd67ba,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
 2019,3,201909043,회계 원리,12700985,a26b89be-7778-51d5-a3dd-a1bd5082b787,identical,candidate,estimated,2019-09-04,고3 9월 모평(평가원),공통,20,20,50,0,
-2019,3,201910153,경제,12785327,e6d2d855-36a8-5e55-a7c0-116be51f3fb3,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2019,3,201910153,경제,12785327,e6d2d855-36a8-5e55-a7c0-116be51f3fb3,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2019,3,201910153,공업 일반,12785339,563a6c76-ea45-5db6-8d13-057d68eb5645,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,국어,12785315,aef3e5cd-9600-500e-a080-b3f18b2ea78a,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,45,45,100,0,
-2019,3,201910153,기초 제도,12785340,518185c8-8415-51f7-ad80-eb072b0c62bb,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
-2019,3,201910153,농업 기초 기술,12785338,ba3848c1-cd6f-5ba5-8126-edd29230c5f0,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
-2019,3,201910153,농업 이해,12785337,72c91c8e-abf2-5f9e-b775-d80a1b2048ca,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2019,3,201910153,기초 제도,12785340,518185c8-8415-51f7-ad80-eb072b0c62bb,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
+2019,3,201910153,농업 기초 기술,12785338,ba3848c1-cd6f-5ba5-8126-edd29230c5f0,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
+2019,3,201910153,농업 이해,12785337,72c91c8e-abf2-5f9e-b775-d80a1b2048ca,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2019,3,201910153,독일어Ⅰ,12785347,31bede79-d051-5fab-89fa-0298b6dedfd8,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,
 2019,3,201910153,동아시아사,12785324,8ede8355-4bf9-584c-89f6-1c81f56f6964,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,러시아어Ⅰ,12785452,0c1573c1-f9a2-560b-a2b5-9fdcd40dd9cf,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,
 2019,3,201910153,물리Ⅰ,12785329,3fc4b266-8a86-5515-9a0f-84af91bcc882,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
-2019,3,201910153,물리Ⅱ,12785330,8e20b467-ab3a-5cd6-97bb-e53e72aafc9c,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2019,3,201910153,물리Ⅱ,12785330,8e20b467-ab3a-5cd6-97bb-e53e72aafc9c,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2019,3,201910153,법과정치,12785326,e7b2a2cb-99f8-5170-b811-940906ad57e3,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,사회·문화,12785328,2fdface3-3958-598d-81d1-0ae353937e7e,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,상업 경제,12785341,700a0111-c4e8-5fcf-8545-3502107112ee,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,생명과학Ⅰ,12785333,58b1d710-597b-5bf3-9318-8924b2ca97af,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
-2019,3,201910153,생명과학Ⅱ,12785334,2cbe0cab-600a-5b6a-b408-deee316d3f8e,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2019,3,201910153,생명과학Ⅱ,12785334,2cbe0cab-600a-5b6a-b408-deee316d3f8e,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2019,3,201910153,생활 서비스 산업의 이해,12785346,8d4448bc-1994-5385-a77f-103dcfd5a1ba,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,생활과윤리,12785320,b48ecae1-0004-55ee-9dc9-772475f619b9,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,세계사,12785325,7e61f77e-b232-5dbb-a7b4-753722c991e7,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
@@ -1321,7 +1321,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201910153,수학나형,12785317,d3a0d762-31ad-57cf-af5d-13d5ccd43fa1,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,100,0,
 2019,3,201910153,스페인어Ⅰ,12785349,d57076b1-9272-5cdb-9441-952d56d77c6b,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,
 2019,3,201910153,영어,12785318,6fe89723-0de7-5f03-9334-b4ccf8ba361d,no_comparison,candidate,confirmed,2019-10-15,고3 10월 학평(서울),공통,45,45,100,0,
-2019,3,201910153,윤리와사상,12785321,55f38d4c-ce6a-5f5d-933f-3d31edf2ee7b,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2019,3,201910153,윤리와사상,12785321,55f38d4c-ce6a-5f5d-933f-3d31edf2ee7b,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2019,3,201910153,인간 발달,12785345,bc2bc43f-1a32-5cba-81e9-cb6e392716be,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,일본어Ⅰ,12785451,80b0ff7a-e0f4-573a-a728-0ee91fd505ac,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,
 2019,3,201910153,중국어Ⅰ,12785350,d37436a1-ad14-5d7a-8172-617295b03eb6,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,
@@ -1330,20 +1330,20 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201910153,프랑스어Ⅰ,12785348,d5b51387-01c9-5648-a741-89e91e03b076,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,
 2019,3,201910153,한국사,12785319,1fc5ae5a-2bfb-5c0f-a042-2719c939848e,no_comparison,candidate,confirmed,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,한국지리,12785322,8d786af6-601b-5b89-8eb5-22db23851fde,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
-2019,3,201910153,한문Ⅰ,12785453,55b7fa29-98bf-5369-b829-344a2479cd3c,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,no_complete_raw_table
-2019,3,201910153,해양의 이해,12785343,85f4a8b9-dda8-5499-ba86-2313565f86fa,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2019,3,201910153,한문Ⅰ,12785453,55b7fa29-98bf-5369-b829-344a2479cd3c,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,30,30,50,0,missing_grade
+2019,3,201910153,해양의 이해,12785343,85f4a8b9-dda8-5499-ba86-2313565f86fa,no_comparison,candidate,unavailable,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2019,3,201910153,화학Ⅰ,12785331,c68fd038-5dfe-51e7-8632-b3474cbc547f,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,화학Ⅱ,12785332,ad34706e-edda-544f-887b-72d4b73892cb,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201910153,회계 원리,12785342,d83d544e-531d-5a35-be1a-87c7cc44d8f2,no_comparison,candidate,estimated,2019-10-15,고3 10월 학평(서울),공통,20,20,50,0,
 2019,3,201911143,경제,12976515,7e1266bb-9b8c-5b0e-939d-0798b6485f23,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
-2019,3,201911143,공업 일반,12976527,98da2058-02f9-55fa-bdbb-6858c9eca464,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2019,3,201911143,공업 일반,12976527,98da2058-02f9-55fa-bdbb-6858c9eca464,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,missing_grade
 2019,3,201911143,국어,12976503,4196b58a-55c3-5f64-b9fd-20f549247bdf,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,홀수형,45,45,100,0,
 2019,3,201911143,기초 제도,12976528,94f66ff4-2e1d-5ad2-876c-0d1972e9b775,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,농업 기초 기술,12976526,50d5a043-3247-544c-a517-e7a6d227b1e9,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,농업 이해,12976525,51f4c7a5-dafb-59c0-a382-30315b38e7a2,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,독일어Ⅰ,12976535,249e1058-67d2-56f4-8575-c02949e06096,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,
 2019,3,201911143,동아시아사,12976512,b658e7da-c5ad-5e60-be55-cd230b94b2a4,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
-2019,3,201911143,러시아어Ⅰ,12976540,1867775d-2d73-5750-8a1d-4ba660ec0dad,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,no_complete_raw_table
+2019,3,201911143,러시아어Ⅰ,12976540,1867775d-2d73-5750-8a1d-4ba660ec0dad,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,missing_grade
 2019,3,201911143,물리Ⅰ,12976517,5f5dbef7-1547-5b8d-8889-628d429ddc13,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,물리Ⅱ,12976518,7de01d1f-ba1e-561d-bf47-186d5d543c83,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,법과정치,12976514,dc7a7a94-5af0-5d96-bb68-ad2e854e5df7,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
@@ -1354,7 +1354,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201911143,생명과학Ⅱ,12976522,f822f489-36a8-5371-9cad-45800ae08e4a,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,생활 서비스 산업의 이해,12976534,956d890c-77d1-51bd-a789-975a05364499,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,생활과윤리,12976508,1a456ea6-3cf7-5648-9cc6-9d233b92f275,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
-2019,3,201911143,세계사,12976513,515a0b64-d1d6-55a5-a9f5-92e76a682a39,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2019,3,201911143,세계사,12976513,515a0b64-d1d6-55a5-a9f5-92e76a682a39,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,missing_grade
 2019,3,201911143,세계지리,12976511,e3c13fe2-1c10-5512-8b00-1521598b2173,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,수산·해운 산업 기초,12976532,3b290916-3cc3-57f0-bbb4-807d637c7537,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,수학가형,12976504,5819c5d2-fba3-552c-875d-0d505df4832a,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,홀수형,30,30,100,0,
@@ -1362,7 +1362,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201911143,스페인어Ⅰ,12976537,65759a85-d8bd-5f65-a1bf-ffdbdf46d692,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,
 2019,3,201911143,아랍어Ⅰ,12976541,9e834e3d-c4d8-51c1-8765-e6493b98304b,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,
 2019,3,201911143,영어,12976506,cdb6b762-30c1-5590-b36c-9eb1b173e307,identical,candidate,confirmed,2019-11-14,2020학년도 대학수학능력시험,홀수형,45,45,100,0,
-2019,3,201911143,윤리와사상,12976509,6a150ca2-e45a-5afe-a3e6-ad655cd3aba1,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2019,3,201911143,윤리와사상,12976509,6a150ca2-e45a-5afe-a3e6-ad655cd3aba1,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,missing_grade
 2019,3,201911143,인간 발달,12976533,91638346-7838-5f91-9ba6-04b95c17a2bb,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,일본어Ⅰ,12976539,016b5a4b-8541-5915-b3b4-04f346694bc4,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,
 2019,3,201911143,중국어Ⅰ,12976538,c6dea072-f041-5329-ac81-49e1d9b0a052,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,
@@ -1372,7 +1372,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2019,3,201911143,한국사,12976507,c603db4c-028e-5e7c-89a1-78f1473abfb1,identical,candidate,confirmed,2019-11-14,2020학년도 대학수학능력시험,홀수형,20,20,50,0,
 2019,3,201911143,한국지리,12976510,385a73c7-3aae-5f0e-8529-11526708413b,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,한문Ⅰ,12976543,e8c560f3-db9e-58aa-ac1c-9ccfc7fe1db0,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,30,30,50,0,
-2019,3,201911143,해양의 이해,12976531,90dcea54-e845-5213-8bdd-ec39262bebbd,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2019,3,201911143,해양의 이해,12976531,90dcea54-e845-5213-8bdd-ec39262bebbd,identical,candidate,unavailable,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,nonpositive_or_tied
 2019,3,201911143,화학Ⅰ,12976519,abb96bcf-780f-5705-b0e7-b7b1929a48ca,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,화학Ⅱ,12976520,4e1e60ab-4060-59ba-b000-5af58e93a377,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
 2019,3,201911143,회계 원리,12976530,5f58b353-7e90-5006-8f43-d65cbdbe948c,identical,candidate,estimated,2019-11-14,2020학년도 대학수학능력시험,공통,20,20,50,0,
@@ -1514,7 +1514,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202005123,수학나형,13323016,b334d7d5-5dc9-5ece-8049-185e919b8870,no_comparison,candidate,estimated,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,30,30,100,0,
 2020,3,202005123,영어,13323017,afe12bc6-667a-5777-9210-08f930bc0529,no_comparison,candidate,confirmed,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,45,45,100,0,
 2020,3,202005123,윤리와사상,13323020,0f5c3f01-fe9f-5b6c-8f00-3ddb1e8f2511,no_comparison,candidate,estimated,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,20,20,50,0,
-2020,3,202005123,정치와 법,13323025,01791379-aec3-5835-b77b-2ef8f4532a49,no_comparison,candidate,unavailable,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,20,20,50,0,no_complete_raw_table
+2020,3,202005123,정치와 법,13323025,01791379-aec3-5835-b77b-2ef8f4532a49,no_comparison,candidate,estimated,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,20,20,50,0,
 2020,3,202005123,지구과학Ⅰ,13323034,d12528a8-f521-5f81-9eae-ba8985b541a8,no_comparison,candidate,estimated,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,20,20,50,0,
 2020,3,202005123,지구과학Ⅱ,13323035,256a7738-d5c6-519d-a520-6b76a821d6a7,no_comparison,candidate,estimated,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,20,20,50,0,
 2020,3,202005123,한국사,13323018,82bd4d06-66aa-5c3a-a7a2-dde69a267620,no_comparison,candidate,confirmed,2020-05-21,고3 4월 학평(경기)_5.21 시행,공통,20,20,50,0,
@@ -1525,7 +1525,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202006183,공업 일반,13395822,def289d1-8554-5254-95b7-0bffe1ad29bc,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
 2020,3,202006183,국어,13395798,d471e6f0-9d5d-515a-ac05-522e7badfb1c,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,45,45,100,0,
 2020,3,202006183,기초 제도,13395823,0786b232-b9b9-51d4-badb-72f2786f5e35,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
-2020,3,202006183,농업 기초 기술,13395821,861f46cc-70dc-50af-8144-c10f035ffa9c,identical,candidate,unavailable,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2020,3,202006183,농업 기초 기술,13395821,861f46cc-70dc-50af-8144-c10f035ffa9c,identical,candidate,unavailable,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
 2020,3,202006183,농업 이해,13395820,2e41f9b2-af4f-5bbd-87a4-8670722f1648,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
 2020,3,202006183,독일어Ⅰ,13395830,96a0291e-3037-5d03-ac27-2d415c1a1929,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,30,30,50,0,
 2020,3,202006183,동아시아사,13395807,2aa111dd-9e59-526a-a516-0c9913c1433b,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
@@ -1541,13 +1541,13 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202006183,생활과윤리,13395803,e4984a35-de12-5c2d-a18e-df00caa67b05,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
 2020,3,202006183,세계사,13395808,c5afe867-f785-59de-8eb3-f1bdb5fdec9e,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
 2020,3,202006183,세계지리,13395806,b02b19a1-0c90-533f-8b78-d55693c0e471,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
-2020,3,202006183,수산·해운 산업 기초,13395827,5075ebc3-6e9c-519d-8576-6194405c5f53,identical,candidate,unavailable,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2020,3,202006183,수산·해운 산업 기초,13395827,5075ebc3-6e9c-519d-8576-6194405c5f53,identical,candidate,unavailable,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
 2020,3,202006183,수학가형,13395799,e8c29e0b-30c8-5807-b8c5-88fe805a4644,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,30,30,100,0,
 2020,3,202006183,수학나형,13395800,caf0a84e-6c4c-5236-8385-c05980ad041b,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,30,30,100,0,
 2020,3,202006183,스페인어Ⅰ,13395832,2f01bab8-dceb-5094-8f7f-21429021bf21,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,30,30,50,0,
 2020,3,202006183,아랍어Ⅰ,13395836,e9d76d5b-c2cc-5e42-8a7d-ffd5db2c2828,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,30,30,50,0,
 2020,3,202006183,영어,13395801,0e800629-69d4-5ff8-bef7-4fea484f7b56,identical,candidate,confirmed,2020-06-18,고3 6월 모평(평가원),공통,45,45,100,0,
-2020,3,202006183,윤리와사상,13395804,34cf4694-9f16-54d1-941a-4b17088add04,identical,candidate,unavailable,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2020,3,202006183,윤리와사상,13395804,34cf4694-9f16-54d1-941a-4b17088add04,identical,candidate,unavailable,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,missing_grade
 2020,3,202006183,인간 발달,13395828,eb9f77a0-1cb3-506c-a629-9fe06047f229,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
 2020,3,202006183,일본어Ⅰ,13395834,d9ccf402-e8c0-5e71-8de3-7e2032e334f4,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,30,30,50,0,
 2020,3,202006183,정치와 법,13395809,dd2022c2-7b5a-5bb9-bb43-c51b19864a01,identical,candidate,estimated,2020-06-18,고3 6월 모평(평가원),공통,20,20,50,0,
@@ -1591,7 +1591,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202009163,농업 기초 기술,13755804,380fa7ee-db11-5466-8cdd-50837457a27f,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,농업 이해,13755803,bdb4fcd6-097b-5767-b3c5-d4def3e1c179,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,독일어Ⅰ,13755813,6f5a79b0-f3db-54d2-8c24-c6ce9db05063,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,30,30,50,0,
-2020,3,202009163,동아시아사,13755790,3e7f37f0-a56a-5710-9ba0-175136f2ebcf,identical,candidate,unavailable,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2020,3,202009163,동아시아사,13755790,3e7f37f0-a56a-5710-9ba0-175136f2ebcf,identical,candidate,unavailable,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2020,3,202009163,러시아어Ⅰ,13755818,a72a92e3-30e1-5477-9612-2b815574a81d,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,30,30,50,0,
 2020,3,202009163,물리학Ⅰ,13755795,8f03a304-06ea-54a4-af9b-c404aa4fbd9f,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,물리학Ⅱ,13755796,088d5c96-31b8-5c42-a47a-a41d43603adc,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
@@ -1599,7 +1599,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202009163,사회·문화,13755794,97f87603-01aa-5013-b6dd-fe51fc3537f6,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,상업 경제,13755807,bf5cc85d-1789-5b70-a840-3d4e269feda7,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,생명과학Ⅰ,13755799,0eae9225-984d-5c0e-87a1-d72f2544c056,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
-2020,3,202009163,생명과학Ⅱ,13755800,ce1a0688-8b8c-5b53-bd5b-55537e25c805,identical,candidate,unavailable,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2020,3,202009163,생명과학Ⅱ,13755800,ce1a0688-8b8c-5b53-bd5b-55537e25c805,identical,candidate,unavailable,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2020,3,202009163,생활 서비스 산업의 이해,13755812,e6d8955f-fe29-5bfc-af47-0c789960cafd,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,생활과윤리,13755786,18e275e9-4417-5bf8-aab7-bf542606e808,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,세계사,13755791,8a0c1df3-6541-56a8-99dd-a13240031ed5,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
@@ -1621,16 +1621,16 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202009163,한국사,13755785,eb7cbeb9-fa4f-5471-8939-48c5343a374c,identical,candidate,confirmed,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,한국지리,13755788,2deaa036-7215-5bbb-9c2c-277a0fd3b9c0,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,한문Ⅰ,13755821,2084470f-1650-56f4-80d2-b47a1a1e7f57,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,30,30,50,0,
-2020,3,202009163,해양의 이해,13755809,ef40c923-4cb7-5729-a8c7-952cc1236bb2,identical,candidate,unavailable,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2020,3,202009163,해양의 이해,13755809,ef40c923-4cb7-5729-a8c7-952cc1236bb2,identical,candidate,unavailable,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2020,3,202009163,화학Ⅰ,13755797,f09e6fa1-fce5-514f-ac39-f930f4ce5e42,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,화학Ⅱ,13755798,ff1cea38-5cc8-5616-aad0-460fd46cae91,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202009163,회계 원리,13755808,55a545f3-988d-5f7f-986e-5be5cee7db95,identical,candidate,estimated,2020-09-16,고3 9월 모평(평가원),공통,20,20,50,0,
 2020,3,202010273,경제,13892970,0324d21a-b229-52c7-87d4-3cb1b5c0eb0b,no_comparison,candidate,estimated,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,
-2020,3,202010273,공업 일반,13892982,8e21aed4-f1b1-58a7-ba9b-1e856ac58a9d,no_comparison,candidate,unavailable,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2020,3,202010273,공업 일반,13892982,8e21aed4-f1b1-58a7-ba9b-1e856ac58a9d,no_comparison,candidate,unavailable,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2020,3,202010273,국어,13892858,da740219-ce84-58de-8a44-3bff0aa11ef1,no_comparison,candidate,estimated,2020-10-27,고3 10월 학평(서울),공통,45,45,100,0,
 2020,3,202010273,기초 제도,13892983,d5209b10-e001-5957-a150-10663e72c5f2,no_comparison,candidate,estimated,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,
-2020,3,202010273,농업 기초 기술,13892981,32aab3fc-4c8a-537f-90b9-2c95a41f8c0a,no_comparison,candidate,unavailable,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
-2020,3,202010273,농업 이해,13892980,054c2918-57e7-5fc0-9f99-61fe9bf11561,no_comparison,candidate,unavailable,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2020,3,202010273,농업 기초 기술,13892981,32aab3fc-4c8a-537f-90b9-2c95a41f8c0a,no_comparison,candidate,unavailable,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
+2020,3,202010273,농업 이해,13892980,054c2918-57e7-5fc0-9f99-61fe9bf11561,no_comparison,candidate,unavailable,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2020,3,202010273,독일어Ⅰ,13892990,8857b1e9-dcdf-5667-8520-4986faebc5a7,no_comparison,candidate,estimated,2020-10-27,고3 10월 학평(서울),공통,30,30,50,0,
 2020,3,202010273,동아시아사,13892867,2d67b6ec-4b72-5250-900a-22cff49c8e37,no_comparison,candidate,estimated,2020-10-27,고3 10월 학평(서울),공통,20,20,50,0,
 2020,3,202010273,러시아어Ⅰ,13892995,4a25a3c9-84bc-5efb-8151-5f70bfe79473,no_comparison,candidate,estimated,2020-10-27,고3 10월 학평(서울),공통,30,30,50,0,
@@ -1674,7 +1674,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202012033,동아시아사,14043695,8b1a3363-a8f2-5318-8067-22841b0b5c2d,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,러시아어Ⅰ,14043723,5975c9d3-1ad3-5109-a7f9-e4f58227ccd6,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,30,30,50,0,
 2020,3,202012033,물리학Ⅰ,14043700,87f95a12-32ff-55d5-a883-08c493fb9374,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
-2020,3,202012033,물리학Ⅱ,14043701,f91e07b2-301e-5bff-8a47-5c59437e8156,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,no_complete_raw_table
+2020,3,202012033,물리학Ⅱ,14043701,f91e07b2-301e-5bff-8a47-5c59437e8156,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,missing_grade
 2020,3,202012033,베트남어Ⅰ,14043725,d644c39c-3052-5dc2-882a-192d60d5ffbd,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,30,30,50,0,
 2020,3,202012033,사회·문화,14043699,f5ae66e9-d50f-5217-aa9a-2c2739b7db58,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,상업 경제,14043712,bcbbe321-5373-5033-a3e8-73f0abddcc1e,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
@@ -1683,8 +1683,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202012033,생활 서비스 산업의 이해,14043717,59bfba46-04ef-50b3-9cd4-d9bb9357bc9e,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,생활과윤리,14043691,6255e5f5-920d-5b8e-82bb-330bac3bc1a3,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,세계사,14043696,2e8a02e5-6feb-513d-bdaa-52fba13add79,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
-2020,3,202012033,세계지리,14043694,3e103958-70fb-5153-b711-d9e9c376a534,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,no_complete_raw_table
-2020,3,202012033,수산·해운 산업 기초,14043715,5dbbef3d-6204-5f51-966b-b110a6d2af24,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,no_complete_raw_table
+2020,3,202012033,세계지리,14043694,3e103958-70fb-5153-b711-d9e9c376a534,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,missing_grade
+2020,3,202012033,수산·해운 산업 기초,14043715,5dbbef3d-6204-5f51-966b-b110a6d2af24,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,nonpositive_or_tied
 2020,3,202012033,수학가형,14043687,ff4e1750-0240-5bb0-b64a-6ec0d7b756da,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,홀수형,30,30,100,0,
 2020,3,202012033,수학나형,14043688,01064fbb-2eaf-528d-9b3c-d858d48a968f,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,홀수형,30,30,100,0,
 2020,3,202012033,스페인어Ⅰ,14043720,d890aa1e-044e-5788-b071-4cb03ef6fc80,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,30,30,50,0,
@@ -1701,50 +1701,50 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2020,3,202012033,한국사,14043690,b2da2280-c92c-5c5f-803c-59175440301e,identical,candidate,confirmed,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,홀수형,20,20,50,0,
 2020,3,202012033,한국지리,14043693,26cb276d-905b-538a-a681-e75737368f98,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,한문Ⅰ,14043726,c868c30f-71b1-5999-9b98-3c34b17fce1a,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,30,30,50,0,
-2020,3,202012033,해양의 이해,14043714,91475040-d435-5fd4-812c-5c1e581dd45d,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,no_complete_raw_table
+2020,3,202012033,해양의 이해,14043714,91475040-d435-5fd4-812c-5c1e581dd45d,identical,candidate,unavailable,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,missing_grade
 2020,3,202012033,화학Ⅰ,14043702,1c26fb78-bd81-5658-b42b-f025c8ff8538,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,화학Ⅱ,14043703,d624b29a-c579-59e2-93d8-5a19030f9236,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2020,3,202012033,회계 원리,14043713,073f2484-4343-5509-ad70-8d7af6107dfe,identical,candidate,estimated,2020-12-03,2021학년도 대학수학능력시험_12.3 시행,공통,20,20,50,0,
 2015,1,201503111,국어,4644685,3a7f39a0-9c56-5a76-9613-1a1f96a10b6b,no_comparison,candidate,estimated,2015-03-11,고1 3월 학평(서울),공통,45,45,100,0,
 2015,1,201503111,사회·과학탐구,4644689,fd3d7287-1ffe-56a5-8195-7d8ef4a4a2e6,no_comparison,candidate,unavailable,2015-03-11,고1 3월 학평(서울),공통,40,40,100,0,combined_areas
 2015,1,201503111,수학,4644686,4ae8fc61-6c5c-55a9-a482-a362942fb40f,no_comparison,candidate,estimated,2015-03-11,고1 3월 학평(서울),공통,30,30,100,0,
-2015,1,201503111,영어,4644687,a8004931-0ebd-5589-a8b9-fc79f54f0862,no_comparison,candidate,unavailable,2015-03-11,고1 3월 학평(서울),공통,45,45,100,0,no_complete_raw_table
+2015,1,201503111,영어,4644687,a8004931-0ebd-5589-a8b9-fc79f54f0862,no_comparison,candidate,estimated,2015-03-11,고1 3월 학평(서울),공통,45,45,100,0,
 2015,1,201503111,한국사,4644688,85787d6b-bb8f-534f-a0f8-696212f234f3,no_comparison,candidate,estimated,2015-03-11,고1 3월 학평(서울),공통,20,20,50,0,
 2015,1,201506041,국어,4847407,191fdaf1-f5d3-50f3-9727-89788fcaea4c,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,45,45,100,0,
-2015,1,201506041,도덕,4847411,ac1cf133-1594-5a13-8a36-bc62fc7ff338,no_comparison,candidate,unavailable,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,no_complete_raw_table
+2015,1,201506041,도덕,4847411,ac1cf133-1594-5a13-8a36-bc62fc7ff338,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,물리,4847414,c0a04cab-2d12-5b0e-b59f-91e6ecd12c21,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,생명과학,4847416,2b0f4c01-0de9-5c22-be80-6a67666f8e57,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,수학,4847408,f40b5492-c344-5bb9-8346-3d002d7e68f9,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,30,30,100,0,
-2015,1,201506041,영어,4847409,0afbec14-b63a-5d16-be6f-980a089914d5,no_comparison,candidate,unavailable,2015-06-04,고1 6월 학평(부산),공통,45,45,100,0,no_complete_raw_table
+2015,1,201506041,영어,4847409,0afbec14-b63a-5d16-be6f-980a089914d5,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,45,45,100,0,
 2015,1,201506041,일반사회,4847412,f474fae4-5b43-551c-a500-70d539c9aeee,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,지구과학,4847417,b6ff32f0-4b22-5314-8f57-a1086ae5da3c,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,지리,4847413,47e689ab-5c4d-506d-a6b9-c181ad33b274,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,한국사,4847410,0dc67bd5-c34d-5698-8fd6-b5b739df6f95,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201506041,화학,4847415,ec73eb25-3ead-5578-b213-465a5276009a,no_comparison,candidate,estimated,2015-06-04,고1 6월 학평(부산),공통,20,20,50,0,
 2015,1,201509021,국어,5020590,6319ebf4-649a-5a04-92e2-279600d4562a,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,45,45,100,0,
-2015,1,201509021,도덕,5020594,45fd2021-7d39-5bb3-a96a-51afc41b0f11,no_comparison,candidate,unavailable,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,no_complete_raw_table
+2015,1,201509021,도덕,5020594,45fd2021-7d39-5bb3-a96a-51afc41b0f11,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,물리,5020597,0afd06f2-c995-5f1c-b845-330ac66f323f,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,생명과학,5020599,d156bac1-b8ec-5634-98af-e5b3f4c89a57,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,수학,5020591,758f7ca4-9781-5825-95ff-fb76e334bd25,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,30,30,100,0,
-2015,1,201509021,영어,5020592,e2a22ad0-4eb0-5e50-a93f-791f92c6444d,no_comparison,candidate,unavailable,2015-09-02,고1 9월 학평(인천),공통,45,45,100,0,no_complete_raw_table
+2015,1,201509021,영어,5020592,e2a22ad0-4eb0-5e50-a93f-791f92c6444d,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,45,45,100,0,
 2015,1,201509021,일반사회,5020595,8d287275-0763-54f7-a7ae-48f199e3d0b3,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,지구과학,5020600,e5ffc951-d3c7-576f-b0d8-a452a0445172,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,지리,5020596,b2404d3f-1873-5539-a09e-1a36509d39c8,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,한국사,5020593,bcc04256-a4ac-5227-9bdf-68dd8db615f0,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201509021,화학,5020598,b792ed00-660d-5f19-a815-f40a59519a44,no_comparison,candidate,estimated,2015-09-02,고1 9월 학평(인천),공통,20,20,50,0,
 2015,1,201511171,국어,5196595,8a69dc90-f814-5933-b8a0-b8368a5a07b8,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,45,45,100,0,
-2015,1,201511171,도덕,5196599,ba7c4292-9ff3-5283-b8ba-45e4df809d36,no_comparison,candidate,unavailable,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2015,1,201511171,도덕,5196599,ba7c4292-9ff3-5283-b8ba-45e4df809d36,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
 2015,1,201511171,물리,5196602,69da2271-8f55-576e-92d9-dc5ef231c759,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
 2015,1,201511171,생명과학,5196604,f878667e-064a-57d0-979b-c94b855b4242,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
 2015,1,201511171,수학,5196596,f8d47dd1-5721-5266-b53f-f9fe33a88c66,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,30,30,100,0,
 2015,1,201511171,영어,5196597,561ca626-5bac-521a-ae3f-36aa6aef0f0a,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,45,45,100,0,
 2015,1,201511171,일반사회,5196600,380dfc8d-fefb-57a1-a3ec-8b927e09131b,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
 2015,1,201511171,지구과학,5196605,14bc59f0-a9b5-5317-9e36-389a1ce748f7,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
-2015,1,201511171,지리,5196601,23918223-2cba-5d68-8aab-95e95596f9fa,no_comparison,candidate,unavailable,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,no_complete_raw_table
+2015,1,201511171,지리,5196601,23918223-2cba-5d68-8aab-95e95596f9fa,no_comparison,candidate,unavailable,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,missing_grade
 2015,1,201511171,한국사,5196598,d24ea35a-5cf4-5d87-ad4e-d565d1173414,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
 2015,1,201511171,화학,5196603,dde21d2c-159c-57cb-aabc-98a58e21d445,no_comparison,candidate,estimated,2015-11-17,고1 11월 학평(경기),공통,20,20,50,0,
 2015,2,201503112,경제,4600481,7c941316-266b-54e3-ba42-ecbd2501eb59,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
-2015,2,201503112,국어A형,4600475,27c0e5cc-bb0c-5bf9-a4c4-4db5eeedba8d,no_comparison,candidate,unavailable,2015-03-11,고2 3월 학평(서울),공통,45,45,100,0,no_complete_raw_table
+2015,2,201503112,국어A형,4600475,27c0e5cc-bb0c-5bf9-a4c4-4db5eeedba8d,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,45,45,100,0,
 2015,2,201503112,동아시아사,4600479,ff42f1d7-c344-5a5c-af8c-0eb86582aff8,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201503112,물리Ⅰ,4600489,44f6aa07-f4f9-5d7b-bb9f-9b8ebf317b49,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201503112,법과정치,4600480,20e474ba-bb31-5f8d-b24d-617808005da3,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
@@ -1753,8 +1753,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201503112,생활과 윤리,4600484,eb15d9aa-7651-5223-b625-5a4337560aa1,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201503112,세계사,4600485,caca58dd-c238-557d-816b-bad99336deeb,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201503112,세계지리,4600486,cff0c10d-e974-5dc1-8543-163640b6baf2,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
-2015,2,201503112,수학A,4600476,dbfcb0ad-aef8-5272-a9a6-41bd8544ce40,no_comparison,candidate,unavailable,2015-03-11,고2 3월 학평(서울),공통,30,30,100,0,no_complete_raw_table
-2015,2,201503112,수학B,4600477,29300078-cd6d-5a06-8732-7177116db1c0,no_comparison,candidate,unavailable,2015-03-11,고2 3월 학평(서울),공통,30,30,100,0,no_complete_raw_table
+2015,2,201503112,수학A,4600476,dbfcb0ad-aef8-5272-a9a6-41bd8544ce40,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,30,30,100,0,
+2015,2,201503112,수학B,4600477,29300078-cd6d-5a06-8732-7177116db1c0,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,30,30,100,0,
 2015,2,201503112,영어,4600478,bd4d37b4-05a0-5e73-9acb-e301564a73bc,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,45,45,100,0,
 2015,2,201503112,윤리와 사상,4600487,53ab3734-b3a7-575b-98a3-1e6d64b3ad3b,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201503112,지구과학Ⅰ,4600492,8dc3451f-1acd-5c0a-96f9-5fbde0050554,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
@@ -1762,7 +1762,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201503112,한국지리,4600483,e296e13d-f215-5090-98e1-45532abb12de,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201503112,화학Ⅰ,4600490,e7e87d81-3286-522e-8c85-bb66c59bd84f,no_comparison,candidate,estimated,2015-03-11,고2 3월 학평(서울),공통,20,20,50,0,
 2015,2,201506042,경제,4759454,7998f0b2-4fca-58f9-b2a0-06ec0f091a62,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
-2015,2,201506042,국어A형,4759441,fe15b60f-1f3a-5e21-8302-7395fc8c8175,no_comparison,candidate,unavailable,2015-06-04,고2 6월 학평(부산),공통,45,45,100,0,no_complete_raw_table
+2015,2,201506042,국어A형,4759441,fe15b60f-1f3a-5e21-8302-7395fc8c8175,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,45,45,100,0,
 2015,2,201506042,동아시아사,4759451,03f7045f-2706-5716-9fb1-4aff607ff33b,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201506042,물리Ⅰ,4759456,9a635e15-64c1-59bc-a4ff-e846b62e04c8,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201506042,법과정치,4759453,df103111-4500-536c-892b-e2245792597b,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
@@ -1771,8 +1771,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201506042,생활과 윤리,4759447,50d8eae0-58cd-55cc-b510-01171cd6f4b1,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201506042,세계사,4759452,7b75877f-15d2-5889-8cdc-9edb14c8b99a,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201506042,세계지리,4759450,5940a456-9779-5292-b82e-e71a48179f3f,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
-2015,2,201506042,수학A,4759443,56514141-af13-53aa-a1b6-248d6ac79340,no_comparison,candidate,unavailable,2015-06-04,고2 6월 학평(부산),공통,30,30,100,0,no_complete_raw_table
-2015,2,201506042,수학B,4759444,b77f6c55-b986-5860-8ee2-e2a61585e825,no_comparison,candidate,unavailable,2015-06-04,고2 6월 학평(부산),공통,30,30,100,0,no_complete_raw_table
+2015,2,201506042,수학A,4759443,56514141-af13-53aa-a1b6-248d6ac79340,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,30,30,100,0,
+2015,2,201506042,수학B,4759444,b77f6c55-b986-5860-8ee2-e2a61585e825,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,30,30,100,0,
 2015,2,201506042,영어,4759445,f57b7416-d67e-5282-b732-f23bd177e162,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,45,45,100,0,
 2015,2,201506042,윤리와 사상,4759448,98356e4b-8877-54f4-a2e2-5d379144f0fc,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201506042,지구과학Ⅰ,4759459,617c93bf-c10c-5a67-8be3-0eaca736f7b3,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
@@ -1780,7 +1780,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201506042,한국지리,4759449,744ba237-4362-54ba-add2-5388239e717c,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201506042,화학Ⅰ,4759457,34b9224a-43ef-5f4b-bb21-4fd584d97196,no_comparison,candidate,estimated,2015-06-04,고2 6월 학평(부산),공통,20,20,50,0,
 2015,2,201509022,경제,5020579,e509b3ca-e6b0-5df4-8a82-87461fb68d2e,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
-2015,2,201509022,국어A형,5020566,91d8a2f5-21de-5eab-af43-bb3ce7f8cbd3,no_comparison,candidate,unavailable,2015-09-02,고2 9월 학평(인천),공통,45,45,100,0,no_complete_raw_table
+2015,2,201509022,국어A형,5020566,91d8a2f5-21de-5eab-af43-bb3ce7f8cbd3,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,45,45,100,0,
 2015,2,201509022,동아시아사,5020576,186d5760-5130-5dba-8c82-e1ecb25b28b6,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
 2015,2,201509022,물리Ⅰ,5020581,7b8dafea-a6d3-5b84-a64d-e583d3a52232,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
 2015,2,201509022,법과정치,5020578,3cbd5270-28c3-5a31-a85f-ea3d1e14ae4b,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
@@ -1789,8 +1789,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201509022,생활과 윤리,5020572,0d6d4ea5-ec60-5232-bd9c-11fb38b94236,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
 2015,2,201509022,세계사,5020577,a38e9966-981d-52ff-b4d9-87c451bb33d6,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
 2015,2,201509022,세계지리,5020575,46abc376-fd1d-50b9-972d-4e671b1df6df,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
-2015,2,201509022,수학A,5020568,5302b143-f97f-54d3-9208-5caabe4fe88e,no_comparison,candidate,unavailable,2015-09-02,고2 9월 학평(인천),공통,30,30,100,0,no_complete_raw_table
-2015,2,201509022,수학B,5020569,30bce52c-3227-5099-8ec4-e79dd18dfff6,no_comparison,candidate,unavailable,2015-09-02,고2 9월 학평(인천),공통,30,30,100,0,no_complete_raw_table
+2015,2,201509022,수학A,5020568,5302b143-f97f-54d3-9208-5caabe4fe88e,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,30,30,100,0,
+2015,2,201509022,수학B,5020569,30bce52c-3227-5099-8ec4-e79dd18dfff6,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,30,30,100,0,
 2015,2,201509022,영어,5020570,a29d11a1-0833-57e1-8ac6-890c674a26fa,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,45,45,100,0,
 2015,2,201509022,윤리와 사상,5020573,465bd819-0364-5265-8005-8e8a881e5681,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
 2015,2,201509022,지구과학Ⅰ,5020584,fc37ae9d-01a0-56ac-b9fe-dd84eef3ac8e,no_comparison,candidate,estimated,2015-09-02,고2 9월 학평(인천),공통,20,20,50,0,
@@ -1800,8 +1800,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201511172,가사실업,5196132,a496be98-b0a5-576a-98a7-ef3d22e2ecb3,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,40,40,100,0,
 2015,2,201511172,경제,5196122,d3a3d5d4-934e-54ce-9f68-3dd80951b752,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,20,20,50,0,
 2015,2,201511172,공업,5196129,18766ea2-1b1f-5b20-83b3-b37c363e2063,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,40,40,100,0,
-2015,2,201511172,국어A형,5196110,da86925f-67fe-5861-9c3a-01d2692ef92f,no_comparison,candidate,unavailable,2015-11-17,고2 11월 학평(경기),공통,45,45,100,0,no_complete_raw_table
-2015,2,201511172,농생명산업,5196128,ae07ff9a-8a0f-5795-af69-219e1b97cd81,no_comparison,candidate,unavailable,2015-11-17,고2 11월 학평(경기),공통,40,40,100,0,no_complete_raw_table
+2015,2,201511172,국어A형,5196110,da86925f-67fe-5861-9c3a-01d2692ef92f,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,45,45,100,0,
+2015,2,201511172,농생명산업,5196128,ae07ff9a-8a0f-5795-af69-219e1b97cd81,no_comparison,candidate,unavailable,2015-11-17,고2 11월 학평(경기),공통,40,40,100,0,missing_grade
 2015,2,201511172,독일어Ⅰ,5196133,0fdddf26-f522-5ccd-a58f-35dd1db3e7af,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,30,30,50,0,
 2015,2,201511172,동아시아사,5196119,e7ac246a-d466-5c13-8c82-181f6cc5119b,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,20,20,50,0,
 2015,2,201511172,러시아어Ⅰ,5196238,c4663732-d3c7-58af-9ffa-31b0959a0714,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,30,30,50,0,
@@ -1814,8 +1814,8 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,2,201511172,세계사,5196120,153348de-034a-5eeb-baf4-a856a27af5f5,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,20,20,50,0,
 2015,2,201511172,세계지리,5196118,ec8910f8-4a92-55ac-9c18-c8401e6ad91b,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,20,20,50,0,
 2015,2,201511172,수산해운,5196131,95a6b2ae-6358-5340-8c30-8bfd65acec65,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,40,40,100,0,
-2015,2,201511172,수학A,5196111,09f936c1-a136-5b2f-9a33-a7a3b542c485,no_comparison,candidate,unavailable,2015-11-17,고2 11월 학평(경기),공통,30,30,100,0,no_complete_raw_table
-2015,2,201511172,수학B,5196112,143f12ca-65db-5d6f-ac8e-1c7376ec70e2,no_comparison,candidate,unavailable,2015-11-17,고2 11월 학평(경기),공통,30,30,100,0,no_complete_raw_table
+2015,2,201511172,수학A,5196111,09f936c1-a136-5b2f-9a33-a7a3b542c485,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,30,30,100,0,
+2015,2,201511172,수학B,5196112,143f12ca-65db-5d6f-ac8e-1c7376ec70e2,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,30,30,100,0,
 2015,2,201511172,스페인어Ⅰ,5196135,1f220787-9af6-5e64-a5c9-68398285fd93,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,30,30,50,0,
 2015,2,201511172,영어,5196113,71fbb8e6-e603-5abf-be98-338abb3686d2,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,45,45,100,0,
 2015,2,201511172,윤리와 사상,5196116,fd7949f7-3582-55ea-b3fe-e985a038b83c,no_comparison,candidate,estimated,2015-11-17,고2 11월 학평(경기),공통,20,20,50,0,
@@ -1940,7 +1940,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,3,201509023,동아시아사,5020539,434d31a0-4ef5-5f96-a637-adb12b6e3974,identical,candidate,estimated,2015-09-02,고3 9월 모평(평가원),공통,20,20,50,0,
 2015,3,201509023,러시아어Ⅰ,5020562,52794c58-a3d4-55d6-ae05-7afbd273c5e9,identical,candidate,estimated,2015-09-02,고3 9월 모평(평가원),공통,30,30,50,0,
 2015,3,201509023,물리Ⅰ,5020544,b3dc1c90-2930-5d7b-83a9-6fc9d73de395,identical,candidate,estimated,2015-09-02,고3 9월 모평(평가원),공통,20,20,50,0,
-2015,3,201509023,물리Ⅱ,5020545,68fd1bc3-3c53-5af1-af29-3bc37c316f9a,identical,candidate,unavailable,2015-09-02,고3 9월 모평(평가원),공통,20,20,50,0,no_complete_raw_table
+2015,3,201509023,물리Ⅱ,5020545,68fd1bc3-3c53-5af1-af29-3bc37c316f9a,identical,candidate,unavailable,2015-09-02,고3 9월 모평(평가원),공통,20,20,50,0,missing_grade
 2015,3,201509023,법과정치,5020541,6b60d333-b468-5301-a430-35c8a1f18b97,identical,candidate,estimated,2015-09-02,고3 9월 모평(평가원),공통,20,20,50,0,
 2015,3,201509023,사회문화,5020543,dc93116e-b5eb-56f8-b7cd-4e56cd2f787c,identical,candidate,estimated,2015-09-02,고3 9월 모평(평가원),공통,20,20,50,0,
 2015,3,201509023,상업정보,5020554,e3293738-a2fe-53d9-838a-842269f3bde9,identical,candidate,estimated,2015-09-02,고3 9월 모평(평가원),공통,40,40,100,0,
@@ -1982,10 +1982,10 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,3,201510133,상업정보,5122593,8557e6fb-d367-5a2c-80f1-9beb219445b9,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,40,40,100,0,
 2015,3,201510133,생명과학Ⅰ,5122587,034f66b0-56a7-53a1-9928-43add43c0d71,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,20,20,50,0,
 2015,3,201510133,생명과학Ⅱ,5122588,3ef3ebf4-16de-5a5f-9909-7f32409a4a6e,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,20,20,50,0,
-2015,3,201510133,생활과 윤리,5122573,e8ce16b6-6867-5f00-b460-cb0d1999ea95,no_comparison,candidate,unavailable,2015-10-13,고3 10월 학평(서울),공통,20,20,50,0,no_complete_raw_table
+2015,3,201510133,생활과 윤리,5122573,e8ce16b6-6867-5f00-b460-cb0d1999ea95,no_comparison,candidate,unavailable,2015-10-13,고3 10월 학평(서울),공통,20,20,50,0,missing_grade
 2015,3,201510133,세계사,5122579,5add86b3-27da-523d-82ce-d71f5f420c77,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,20,20,50,0,
 2015,3,201510133,세계지리,5122577,cac20a8e-7a77-5d89-8d31-1792c306cb98,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,20,20,50,0,
-2015,3,201510133,수산해운,5122594,4b42dbd0-c0a5-5e9d-85d2-27edd47e1d3b,no_comparison,candidate,unavailable,2015-10-13,고3 10월 학평(서울),공통,40,40,100,0,no_complete_raw_table
+2015,3,201510133,수산해운,5122594,4b42dbd0-c0a5-5e9d-85d2-27edd47e1d3b,no_comparison,candidate,unavailable,2015-10-13,고3 10월 학평(서울),공통,40,40,100,0,missing_grade
 2015,3,201510133,수학A,5122570,189b0408-7a4c-5269-9f80-bc4c81d67f3b,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,30,30,100,0,
 2015,3,201510133,수학B,5122571,924590f5-1083-50c7-9f38-3e0b5e6fdf2d,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,30,30,100,0,
 2015,3,201510133,스페인어Ⅰ,5122598,0b874664-b85a-51ce-853f-c9c17c546162,no_comparison,candidate,estimated,2015-10-13,고3 10월 학평(서울),공통,30,30,50,0,
@@ -2012,7 +2012,7 @@ year,grade,exam,subject,evidence_id,registry_subject,comparison,scoring,cutoff,d
 2015,3,201511123,동아시아사,5194384,27aa0dc7-89ad-5949-acd9-f5ef47c728d1,identical,candidate,estimated,2015-11-12,2016학년도 대학수학능력시험,공통,20,20,50,0,
 2015,3,201511123,러시아어Ⅰ,5194407,d614a2c7-992e-5759-a9c2-bc04f3b4dcf7,identical,candidate,estimated,2015-11-12,2016학년도 대학수학능력시험,공통,30,30,50,0,
 2015,3,201511123,물리Ⅰ,5194389,7edfcbc0-b162-5479-8fe6-df92b43a1061,identical,candidate,estimated,2015-11-12,2016학년도 대학수학능력시험,공통,20,20,50,0,
-2015,3,201511123,물리Ⅱ,5194390,8b2fdff6-ba61-57f0-a59a-d72dd8523983,identical,candidate,unavailable,2015-11-12,2016학년도 대학수학능력시험,공통,20,20,50,0,no_complete_raw_table
+2015,3,201511123,물리Ⅱ,5194390,8b2fdff6-ba61-57f0-a59a-d72dd8523983,identical,candidate,unavailable,2015-11-12,2016학년도 대학수학능력시험,공통,20,20,50,0,missing_grade
 2015,3,201511123,법과정치,5194386,67f5e954-15ef-59c2-b1b0-9e80df206032,identical,candidate,estimated,2015-11-12,2016학년도 대학수학능력시험,공통,20,20,50,0,
 2015,3,201511123,사회문화,5194388,12c1ccb6-5f48-5936-919c-fbe746f25fc3,identical,candidate,estimated,2015-11-12,2016학년도 대학수학능력시험,공통,20,20,50,0,
 2015,3,201511123,상업정보,5194399,7b7851a5-a21f-50e1-8263-781c85db81b3,identical,candidate,estimated,2015-11-12,2016학년도 대학수학능력시험,공통,40,40,100,0,
