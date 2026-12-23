@@ -1,0 +1,1106 @@
+{
+  "000ef139-4d11-574b-bca9-28b2545cb816": {
+    "english_evidence_sha256": "693bfd744fc63a26e63ca7b17593c29ce1a65e77f7def803ded266bd7feb7a6b",
+    "fields": [
+      "문화"
+    ]
+  },
+  "00733d8f-0275-56f4-a17f-768033629e5a": {
+    "english_evidence_sha256": "d48edd287ed44e36398bf0ed2e70b2fcc47f230365a8253f105413bfa2f1acf3",
+    "fields": [
+      "경제"
+    ]
+  },
+  "0109b8c8-6035-519b-a316-355a0162d3b2": {
+    "english_evidence_sha256": "3f34cd61272df658b9333af5835647a8ba6dfb75d6200b65bb59d2e50eba9b3b",
+    "fields": [
+      "경제"
+    ],
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "013d85db-a96e-5c7f-abfd-be522f9d7c60": {
+    "english_evidence_sha256": "5a5006ea83377b1d69488564a78f3bac32120cb3ca086fb2568d31e5d74741d1",
+    "fields": [
+      "예술"
+    ]
+  },
+  "01d8533f-8371-51b6-a8d3-d8b3c838e56c": {
+    "english_evidence_sha256": "885c29bb820cf9e525d5dea2cd28b79b299d2c8dd9a1799f0fc03d10b4cd5a82",
+    "fields": [
+      "건강"
+    ]
+  },
+  "01e2dfc5-bf08-59f8-8857-b804faf5305a": {
+    "english_evidence_sha256": "4b4fe3453a494713749e01af1e57fcbe086b9259d30227cb586140c99a60d4e5",
+    "fields": [
+      "환경"
+    ]
+  },
+  "02747725-36d8-5767-814a-ddc218f6eeb6": {
+    "english_evidence_sha256": "0ec71c2887e623f5d52ac963239bd9ff6e592be23790a12c0eb3d200fbe9cb23",
+    "fields": [
+      "철학"
+    ]
+  },
+  "055ee94d-032f-56fe-9853-c3035520fda0": {
+    "english_evidence_sha256": "276c87da95e116b8b00d8d75293ff4a4d9c1a125ef57b9fd898e8385533ea4c7",
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "05845d3d-e4a2-5181-b169-35871556be0c": {
+    "english_evidence_sha256": "f9a9844d0fd82672fa69efb2d39c74de311ccef2c16402f8cff4b5bb2e5cd38c",
+    "fields": [
+      "인문"
+    ]
+  },
+  "0a50fde1-0fe9-5bf6-a9ee-10d6b1d61bea": {
+    "english_evidence_sha256": "fbb13141b47b857ed25f44f7d3e8795b55d059c5a0237dc570fc8a121f88c5a5",
+    "fields": [
+      "예술"
+    ]
+  },
+  "0c8440b4-e040-50c7-9545-5a8ef553f858": {
+    "english_evidence_sha256": "0398488adec6e8af041cca4153b1035d3031ca3b4aab11af947c91105a9f2ad5",
+    "grammar_concepts": [
+      "수일치"
+    ]
+  },
+  "0caf41a7-588a-59c5-8cde-41fa194de728": {
+    "english_evidence_sha256": "38c668ed822d150f14593f547fd0d1081eaff9b6c76a672bc465867741e2631e",
+    "fields": [
+      "건강"
+    ]
+  },
+  "0d168ba4-0e9a-57cb-abdb-100e7a38965f": {
+    "english_evidence_sha256": "ba937bd11eb5f7ec5303e200289b53c62b43f4f7973e78110bd40bb8e5fe1ff9",
+    "fields": [
+      "과학"
+    ]
+  },
+  "0d4b0058-4d38-4df4-35df-4266bef7b63a": {
+    "english_evidence_sha256": "05f89487bd0c6da45aeb090bef13e3fb2f70b47e711876c4dd2bb660a69ea70f",
+    "fields": [
+      "예술"
+    ]
+  },
+  "0f05cacf-922d-5129-ac1e-9124946a54ea": {
+    "english_evidence_sha256": "2320056b04224184ba646a9613b748b2da7851b740f7541a6287ae3154efc838",
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "10e298be-9564-5e20-8464-ab8171bee771": {
+    "english_evidence_sha256": "102e04469041e6d9e8b755d4e872e91f06a24ac7a4e132172b0985f6f41c7ba7",
+    "fields": [
+      "예술"
+    ]
+  },
+  "110a256f-4067-5bd3-a831-8001e9d39d67": {
+    "english_evidence_sha256": "1a3f4ae1c592fa43abfb77e1975d75251ef13aec403d07eb1b6c0dad7921d539",
+    "grammar_concepts": [
+      "수일치",
+      "준동사"
+    ]
+  },
+  "153490f1-ad8c-531d-b265-e5016863e0d4": {
+    "english_evidence_sha256": "0f94635a696e8162cedc98a18e249180ac17f4acf56e679c1bdad920ee19ec94",
+    "fields": [
+      "건강"
+    ]
+  },
+  "1a25a0c8-0b5a-5207-b445-778afb57cb0a": {
+    "english_evidence_sha256": "943f84ff81f25e1a2cba2e097130718780ce4f559036ea0118bc31fc75b33340",
+    "fields": [
+      "교육"
+    ]
+  },
+  "1be2c9a7-c75e-5e31-940d-026d4fb19c51": {
+    "english_evidence_sha256": "87491366f221196efe9990b1344850967c19c203a2afc0d0f41d475535777876",
+    "fields": [
+      "경제"
+    ]
+  },
+  "1d63ff2b-b5fc-583b-84d7-8aaba119706f": {
+    "english_evidence_sha256": "fe4b0129c4a07ca15a102099bc99d3b0685fdcd39fd4cb990ca2a60d19a60691",
+    "fields": [
+      "과학"
+    ]
+  },
+  "21aac246-9a69-5354-8be2-bb69ecf2a164": {
+    "english_evidence_sha256": "7aa296090c2d7d4c0e831c65963f8d105fb78f1adb4a5b09be2b5fee85cb2795",
+    "fields": [
+      "과학"
+    ]
+  },
+  "24eb2771-dbf2-5f7f-9b55-47fa0fd8ebbc": {
+    "english_evidence_sha256": "d094407c19913b261426c2b1095a1450bde82295545e95e4ef2945857d3ee922",
+    "fields": [
+      "예술"
+    ]
+  },
+  "26726eb5-ab39-5db2-833d-28020487defe": {
+    "english_evidence_sha256": "53fcf69523e60106bba2813e59d740e7a6320b03bfed202bac7f087c45ef72e1",
+    "fields": [
+      "경제"
+    ]
+  },
+  "27d59686-4b4c-5922-a8c5-a3c866f50a26": {
+    "english_evidence_sha256": "c69be78e40a74a732bb0833e86423953427803372d6229fb7f07db4f8c375976",
+    "fields": [
+      "교육"
+    ]
+  },
+  "28c0e08a-52b2-5e3d-9336-f82765e4bb42": {
+    "english_evidence_sha256": "8e3679cc9d0c55b1ae3f6c884735d8e1aa9747999052edd0d30ae89fe7255832",
+    "fields": [
+      "기술"
+    ]
+  },
+  "29e52453-edfa-56f0-a7c3-312d6c2ecab2": {
+    "english_evidence_sha256": "e2504e91abc78765578281c93dad4c2ce3053e0058919711e1ebc94a50e883ef",
+    "fields": [
+      "교육"
+    ]
+  },
+  "2a2d7379-14b9-581d-a8dd-30edba891e9c": {
+    "english_evidence_sha256": "00d7dbc750ab30bcf08c5539d97f09bb88adb7a8c0bfcf7798a5eff310967c9c",
+    "fields": [
+      "경제"
+    ]
+  },
+  "2be79bed-b40e-5833-a34a-c98565067de1": {
+    "english_evidence_sha256": "f2e1c301a9dd2dc410b84ac01755b85d0decece328ad4eadbce5e7fac7029e7b",
+    "grammar_concepts": [
+      "접속사"
+    ]
+  },
+  "2d5a72ef-854c-5485-8493-f5d0ebea027d": {
+    "english_evidence_sha256": "292435572e84bb87da4ce7ee0b90f1531d5a204c9f25cc2140276de433c3fcd2",
+    "fields": [
+      "예술"
+    ]
+  },
+  "2f2aae88-9ccf-5245-96dd-91b3a31e69c7": {
+    "english_evidence_sha256": "026f8c930e0de4d488dd5f609ebca76b96bfc08baaaa2bee3a4b9e10fe1e93f1",
+    "fields": [
+      "예술"
+    ]
+  },
+  "315e1d27-46d6-5931-a8fe-fadd07c74d21": {
+    "english_evidence_sha256": "05e1fb42667529bc47cf0d67ac7043d41d80293668038381f300ea5e866138ab",
+    "fields": [
+      "교육"
+    ]
+  },
+  "352d9052-6643-54ea-a71a-5c4fe16e808e": {
+    "english_evidence_sha256": "d3e64fa8c6837d7301560543fe63a4872d78bd440824e00ac1943f4843ddcbf8",
+    "fields": [
+      "기술"
+    ]
+  },
+  "37311d63-c4a2-54e6-b554-897e1b0a88e9": {
+    "english_evidence_sha256": "b30cb3c6835dc7262f94b842a52b51372c6d091379889d9335169fb48486fa95",
+    "grammar_concepts": [
+      "시제"
+    ]
+  },
+  "374efefc-e7f3-5259-97cf-8bb8cba38606": {
+    "english_evidence_sha256": "58b14a2e6a3c0d5faaae58e7e2ab1fdc74876d3beb38bedf48890d2ed17d883c",
+    "fields": [
+      "환경"
+    ]
+  },
+  "38f309dc-6216-9af1-b4cc-203ab34479b7": {
+    "english_evidence_sha256": "68aab7b6602e4dac461850eaeece8acb0ea78920de47f197f799613958690648",
+    "fields": [
+      "교육"
+    ]
+  },
+  "3b713b88-9c6b-5905-b633-2c7666c3f2fe": {
+    "english_evidence_sha256": "ba9686634a3aac8a023c51fbb9c6def5e37a8a85c6f66db6c5b4d344a5e56b89",
+    "fields": [
+      "심리"
+    ]
+  },
+  "3db413d1-c14f-58f2-89ed-a94c9a7f423f": {
+    "english_evidence_sha256": "4d9d2b81585e8cdb96e6cde7d1422a2750869d0bfa4ed1231ba7230c7c086e71",
+    "fields": [
+      "기술"
+    ]
+  },
+  "3e6696bb-5490-5cae-bcde-52ae30b4970b": {
+    "english_evidence_sha256": "86558874fb0cc24503702d3b3d25ea44ec06aaad85834f1fe5f4312bb3114020",
+    "fields": [
+      "건강"
+    ]
+  },
+  "3ee53dfe-10c4-59d0-9664-6e6135a23cf0": {
+    "english_evidence_sha256": "932bf280fb3dc7d069c8df72005c31ad025903e6dee6c8106083762c3883cc7e",
+    "fields": [
+      "경제"
+    ]
+  },
+  "42c378f5-2ebb-571e-a731-0afd59a5bd91": {
+    "english_evidence_sha256": "07250d4e22fa20ef1caccaa44d6e29ee276736d45ebd9668c14a9fb49dea27e6",
+    "fields": [
+      "경제"
+    ]
+  },
+  "4417ec7d-0173-5a47-b67a-3a9ce09208c7": {
+    "english_evidence_sha256": "4e7cc4dd34249916793571dac6ad5e649855fa28b006629429b6406c2e4584e2",
+    "fields": [
+      "언어"
+    ]
+  },
+  "47ca9d1d-ecfe-5360-b813-d509a2937641": {
+    "english_evidence_sha256": "dded333c7c0e609b9f10de47709e2ccb6df257b2a439207ab37a2ca82a28a51c",
+    "fields": [
+      "교육"
+    ]
+  },
+  "4835a6ad-b514-5841-bb6c-0233f4d89394": {
+    "english_evidence_sha256": "78b242a758a67155a62e1cfbbc6a9734edfb646cefaba2590434c51464842992",
+    "fields": [
+      "과학"
+    ]
+  },
+  "487da465-2066-52be-9fdd-392fbc64e78a": {
+    "english_evidence_sha256": "e8f756e2d6199a41e5e2a68bac6dc136e8732a6e819c96b174df5ca3051a02ee",
+    "fields": [
+      "환경"
+    ]
+  },
+  "48e3c124-f71f-51ee-ab3d-3fb5c59d134e": {
+    "english_evidence_sha256": "0b1f831d95612ff0765948b42cbbd01e313a5fa56111b55217c6d30f8776f02e",
+    "fields": [
+      "교육"
+    ]
+  },
+  "4982281e-2462-5d5c-a827-e3280ea6ce95": {
+    "english_evidence_sha256": "8595dc088171e959f0d738f14500a3bc833beec2eb9206e4411ca6c75f549db3",
+    "fields": [
+      "심리"
+    ]
+  },
+  "4b8244fe-deb0-58e7-9da7-5ee04b5502d5": {
+    "english_evidence_sha256": "401d31b2def5d35a106bced73a4a1e880c4a639f5bf896ca35c700676c294ada",
+    "fields": [
+      "경제"
+    ]
+  },
+  "4c9230e9-3483-5936-83a4-acbaab62f7d2": {
+    "english_evidence_sha256": "5be17412a397f68ccf55d8f1478c264296643160a2494051d9d1b0439844ae21",
+    "fields": [
+      "경제"
+    ]
+  },
+  "4d214b83-52f5-5f07-855e-125fcd21890c": {
+    "english_evidence_sha256": "8e5196614ae7026d2d6c10ab134fe6abd45417e81c7cac7c4983c86845c56afb",
+    "fields": [
+      "과학"
+    ]
+  },
+  "4f447014-5949-5550-bf31-3a6d4a112645": {
+    "english_evidence_sha256": "bc4a0ad9c92f5159a8bf3b5246fcef1991746bb9c15efe175d2915b13c5020a1",
+    "fields": [
+      "교육"
+    ]
+  },
+  "50f1ca57-a590-5db2-9d3e-b9544a4e0b79": {
+    "english_evidence_sha256": "a98633f88a9101771c021716192f9adcb62beadf89e9e54af8b8781cf144f7fa",
+    "fields": [
+      "교육"
+    ]
+  },
+  "50f9a988-6cac-58b8-b392-7189a941db46": {
+    "english_evidence_sha256": "c94f721a8750a20ebfa316f8bcb7f4f6d197f357176561fb24154e278fb5617d",
+    "fields": [
+      "교육"
+    ]
+  },
+  "5455d698-76eb-5cad-9fa2-cb7385a06523": {
+    "english_evidence_sha256": "6d6c42f0392fcbb4a32eee58e4c93db17d0ae95842ec795aac510ceceda9e325",
+    "fields": [
+      "교육"
+    ]
+  },
+  "57cff909-e4b7-594a-8e2b-a5bf9fe7ab24": {
+    "english_evidence_sha256": "e747f854f800dcda8497df8d06f5291933e1ed09309c3aa1752e617a014e4259",
+    "fields": [
+      "문화"
+    ]
+  },
+  "58b5e3ac-4b1c-5e92-ae15-f2d0ddbc9887": {
+    "english_evidence_sha256": "0c4fb6b9e72e79e37cc9f302f2526dfd6ae096c10d92c0cf8aa361fd025383d7",
+    "fields": [
+      "교육"
+    ]
+  },
+  "5a7678c6-636c-51fa-a2f9-b78a2b6bdd27": {
+    "english_evidence_sha256": "4bbce9f281a8678ebd3675cc6170656532179c4c1a1f5898cb946fb2da331eba",
+    "fields": [
+      "과학"
+    ]
+  },
+  "5aa22538-8681-5182-944f-3068e6da7525": {
+    "english_evidence_sha256": "5f999c68d407547e9d601ec303c4f0b700353bb81e9a83898f4d576c56cd7dd2",
+    "fields": [
+      "교육"
+    ]
+  },
+  "5ad6f530-f74e-56d2-9b10-832fd41293cf": {
+    "english_evidence_sha256": "5396e0edfbdc666e40f29cff70805372547e48536e10cd276eba30aa30632273",
+    "fields": [
+      "과학"
+    ]
+  },
+  "5e93819d-23b7-5c2a-8e78-75647198b46f": {
+    "english_evidence_sha256": "b620281dea6cc80c79b149214fbf32e3c42d4f57e0abc9c9626d78314de0b8b0",
+    "fields": [
+      "경제"
+    ]
+  },
+  "5fb97842-f4c4-5183-88b4-e60799a6be6b": {
+    "english_evidence_sha256": "5b85d320514a90cd42053dc3dc9ee300bad01640666ad05ef81900702832ea38",
+    "fields": [
+      "경제"
+    ]
+  },
+  "5fd60129-0fd2-59a7-9325-b9b44ac4de01": {
+    "english_evidence_sha256": "e94c3efe754fc26521dac1b95e8a9d0eccfab0e68a4745f77f30acc9b297654e",
+    "fields": [
+      "경제"
+    ]
+  },
+  "60d98968-e116-52af-9574-0d79fca9feda": {
+    "english_evidence_sha256": "8e9132e7c2b029fe672d4ac624ca614ef23218d7823c557535df483bf13028c0",
+    "fields": [
+      "철학"
+    ]
+  },
+  "61997f09-c8ed-5280-87ea-fa027c0202ed": {
+    "english_evidence_sha256": "10e3131ecaf87141c07fbb80f4f5bc740b74a38f506a65826adaced22d3d80d4",
+    "fields": [
+      "예술"
+    ]
+  },
+  "620d9433-ca10-5f41-a74b-adec964a3e45": {
+    "english_evidence_sha256": "20b18220d46a2ddacf82e1b07a58b99d1377c43261716b05e5343dd00b6ee0fb",
+    "fields": [
+      "철학"
+    ]
+  },
+  "64db10c9-192e-531f-97ba-6c66e6b3ba24": {
+    "english_evidence_sha256": "2721db17b755a20feb91ea0dadde1db26817e0b3f9f1cb8b57d3517dca03eec5",
+    "fields": [
+      "과학"
+    ]
+  },
+  "65a24798-8558-5920-95e6-437a9234704f": {
+    "english_evidence_sha256": "5c03d51c50cf14bce97e06a1c78e784682786c77c13159e1dde86b00cf487f02",
+    "fields": [
+      "교육"
+    ]
+  },
+  "668c6bea-ce80-5f99-82fb-a5763c58921a": {
+    "english_evidence_sha256": "209c684dce4a631634ac5cf0e19ddfb29208bf988cc284687fa5c2782904381a",
+    "fields": [
+      "심리"
+    ]
+  },
+  "669b32c2-a828-53ba-988b-d32448dee37b": {
+    "english_evidence_sha256": "c37b8310c9a2aa1298e1e6f9313f9c91ea97d0994d7625bffd3efbb0f4fb3411",
+    "fields": [
+      "과학"
+    ]
+  },
+  "68c55d0d-97ec-55f2-bfd8-fa07da20bc61": {
+    "english_evidence_sha256": "e3e672680914dc7174e25d55acaec8bd76fe2f3ec275fd924cbb229a04094ffc",
+    "fields": [
+      "문화"
+    ]
+  },
+  "6a2d7528-f9cf-56e2-b4e0-bee8cbf98950": {
+    "english_evidence_sha256": "99af682a34613bb44bdcdb396cfa10f33998065ff68223a17494caa59d92c743",
+    "fields": [
+      "교육"
+    ]
+  },
+  "6a5d8b28-c866-53eb-826c-b7e2841228c0": {
+    "english_evidence_sha256": "de4ca8ae3cf6f2111e898c9c180715a6f15b18add6e328f6d701f6bdddd6fcf7",
+    "fields": [
+      "환경"
+    ]
+  },
+  "6b186d76-cb95-5910-b050-8130cd2aa899": {
+    "english_evidence_sha256": "19429691b49df97a1443f9e592c4283ad46c4b97c58f8b576fbcdbcae69c4360",
+    "fields": [
+      "건강"
+    ]
+  },
+  "6b472d85-e046-55e5-b847-88835bc18b58": {
+    "english_evidence_sha256": "26b6d30dbd8051ed6cf4e29b83818f46708f40698219d7b95d709ce2e952c78d",
+    "fields": [
+      "과학"
+    ]
+  },
+  "6cb78bc5-8e77-5bd6-8b4e-9e40417cd4cf": {
+    "english_evidence_sha256": "4106b8d7b3f20f76599ea0174df0f7bd87ab49dc9dfacf66b546da0c604d0ef0",
+    "fields": [
+      "교육"
+    ]
+  },
+  "6cd3b278-3548-56a5-8095-ae00b26ff72a": {
+    "english_evidence_sha256": "36ffcd184969c35483e586e53c1ef0af4d333640aa9413a4df61d2dd227eacff",
+    "fields": [
+      "교육"
+    ]
+  },
+  "72d0f2c8-9fe5-534d-973a-5045eae10498": {
+    "english_evidence_sha256": "edc0802f1090841d4f928959efefd973ab97ed45cf6b462e4e7e827369433ddd",
+    "grammar_concepts": [
+      "수일치"
+    ]
+  },
+  "7350269b-f8c2-51fb-ad46-e4cb3b797c8c": {
+    "english_evidence_sha256": "34d0b4fd8bbcbd5b301ecd587edcaa87ccd2aebda8b1ef9e28934b8891dcdebe",
+    "fields": [
+      "경제"
+    ]
+  },
+  "75f95c49-af2b-5787-b1a3-84e4c75aaaad": {
+    "english_evidence_sha256": "f60cbde753c80c63f7a3b64bdedda19ff8defd02ced785d7b5e050fa62358384",
+    "fields": [
+      "예술"
+    ]
+  },
+  "76f23a58-7450-548e-8b65-3be035ffac12": {
+    "english_evidence_sha256": "f0896f6b953c6c6a37dbc394d9be7b82937c8a8cd80f7a4881cf102d296ed29e",
+    "fields": [
+      "과학"
+    ]
+  },
+  "79e6974f-7219-50da-9dcf-ad7499811ec3": {
+    "english_evidence_sha256": "44c552b91b2f1bec2ded796e7d4f4e7a6813fec00ded4159a80912ef8964577f",
+    "fields": [
+      "경제"
+    ]
+  },
+  "7be9cf13-ca9d-5b60-bafa-2ae52e994f78": {
+    "english_evidence_sha256": "89836a4102738349ee90f59c093694092434376d1cccb7a981ec7d6f197999b5",
+    "fields": [
+      "예술"
+    ]
+  },
+  "7c598140-9a4d-ef65-a5ce-e22837691658": {
+    "english_evidence_sha256": "09031b48c45fb1b87a0b26760f7b74c6a2e6304858d5e4a8aa9ceff6374e70cd",
+    "fields": [
+      "문화"
+    ]
+  },
+  "7d4f4189-2471-56a3-96a4-8de9d512e8c0": {
+    "english_evidence_sha256": "c6988b709ab167ae09c39b7dec5228f9bf1307418e94bca4090d7a1812a7c64d",
+    "fields": [
+      "교육"
+    ]
+  },
+  "7d5a9fbe-bfdd-516d-89ac-0fbe0a1d7b51": {
+    "english_evidence_sha256": "6905936f30078564b21cfb87156f5f56da3a85118e4c1387fbc46790a9ccec87",
+    "fields": [
+      "경제"
+    ]
+  },
+  "7ea71020-bfbf-528b-afd9-47dab09782af": {
+    "english_evidence_sha256": "816ac4fba3bdf082f9263a83d75bb2a4bbcf8bc5756697beca0478f576102bf9",
+    "fields": [
+      "심리"
+    ]
+  },
+  "7f597b90-a554-587c-8773-c521c3c53b86": {
+    "english_evidence_sha256": "2fe57d4ef22a2db4290f7ef9bcaf48724eb2e603593296daef7aaafcfd23ea1d",
+    "fields": [
+      "기술"
+    ]
+  },
+  "8597d76a-7421-502d-b26d-8765696134bc": {
+    "english_evidence_sha256": "a931452ca043d6247c58cb81a185eb6525cae84c4c8f72e44a3ed955f1e2bbea",
+    "fields": [
+      "철학"
+    ]
+  },
+  "86e67e5e-310f-578a-a530-9ab951f3a9b1": {
+    "english_evidence_sha256": "063328c3ba3cfc41633481bd2cd5ca45fc9d7476849fa8a53ab172bac1398c77",
+    "fields": [
+      "경제"
+    ]
+  },
+  "87e9ad2b-60f0-5080-9d63-ac1434325d83": {
+    "english_evidence_sha256": "5152a7e1831f27612babc6184d138eb2c6adae1b385bf9ef4b36692706668718",
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "8a207324-e8d2-51ca-b152-ea003267ce32": {
+    "english_evidence_sha256": "20708d9fde2777c2ae09e265537b4f21e0bc02e40bb1322d8c8a8157d17d4341",
+    "fields": [
+      "예술"
+    ]
+  },
+  "8ca18727-ba21-50d7-96df-d0d73f56b4cb": {
+    "english_evidence_sha256": "2e53270a2cdc0ee0336af06baf75f9e7b71193ec8923c2c1ac2bfacc70fdc659",
+    "fields": [
+      "교육"
+    ]
+  },
+  "8d28a7f1-4de4-592a-a02f-93f48a658798": {
+    "english_evidence_sha256": "db83e5ada51e25aa995e13e0dc8865b7295cd8e57229959351a88eee79380307",
+    "fields": [
+      "교육"
+    ]
+  },
+  "8dc594c6-93cd-5fcd-8db2-d19694ad6235": {
+    "english_evidence_sha256": "387b7bac2c3c2f4654d789058491e3fec8776292ddb400f833c7cd61f74e9847",
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "8f5a5146-cb54-541f-8210-8382704083cf": {
+    "english_evidence_sha256": "9cd50ce6f43fb6dcc825c0d90db752b6a3a928c3638ad2a2fd55b6c3ca07fdb2",
+    "fields": [
+      "건강"
+    ]
+  },
+  "915ddfa8-7cd0-5d08-ad80-5765f08793cd": {
+    "english_evidence_sha256": "b665380f7359656a961767625df4d0253a6172eab29d432d16cb56366a027b6f",
+    "fields": [
+      "교육"
+    ]
+  },
+  "9167775f-4141-5297-bfc7-8eaa9e2faaf7": {
+    "english_evidence_sha256": "011c3b1c96a36b226372d7fb29bd39445399c5b3bf27b0a08313e9bab9384a28",
+    "fields": [
+      "교육"
+    ]
+  },
+  "932194c5-e981-52c2-bcb5-11731a64475f": {
+    "english_evidence_sha256": "ebb406e0b90cb2c5500903476f95433cdb6a61ac8373d49757d3e7fa301af35c",
+    "fields": [
+      "과학"
+    ]
+  },
+  "961abb83-56b3-5cb4-a308-266650217d5b": {
+    "english_evidence_sha256": "fc436278bb8f9fb3e436d4331c81184b5ab52a35e5d6d07ee53073c74805b69e",
+    "fields": [
+      "기술"
+    ]
+  },
+  "96353bc0-5d40-5b93-8fa7-dd25e9c04cdd": {
+    "english_evidence_sha256": "073195993cfb4564b5529335d51c226ee6c323e15f40191e5e909816589ce64b",
+    "fields": [
+      "경제"
+    ]
+  },
+  "9945021a-fb47-53cd-bdf9-7d3495916cd5": {
+    "english_evidence_sha256": "54d2db320abf1df284e7964cca563a41d0b708055cc264add3835ab3ed59a503",
+    "fields": [
+      "교육"
+    ]
+  },
+  "9a39e65a-75cb-5832-babc-4c3f6939e754": {
+    "english_evidence_sha256": "3e75f52784956e8bfb6ae77e85bda38ecd0e05ceefd83777b6e76ed925d17d74",
+    "fields": [
+      "건강"
+    ],
+    "grammar_concepts": [
+      "수일치"
+    ]
+  },
+  "9aaeba8b-c695-58fd-b042-cfac2bde4416": {
+    "english_evidence_sha256": "0467b79ade80a93bee034ad19e118c5657d154c4dd2ea32e1fb504a61055b0f8",
+    "fields": [
+      "교육"
+    ]
+  },
+  "9b7f454c-5ac2-5b2e-af09-5a5250281420": {
+    "english_evidence_sha256": "c5c07394830102d578193d394e45fc0551151639eb7896ab8a574ae8be762ece",
+    "fields": [
+      "교육"
+    ]
+  },
+  "9c55945a-1250-5644-a9e6-ac616eb4357b": {
+    "english_evidence_sha256": "3b7d8ad09251094ebff4de16230a4c2b82bec787194f84069af02bde7db36eca",
+    "grammar_concepts": [
+      "동사"
+    ]
+  },
+  "9e529ae4-05c3-53d6-9719-9f9f3d20350c": {
+    "english_evidence_sha256": "c1ceebe1d9eb3148b05e2449727172973c06928e87f7587736194a54107719be",
+    "fields": [
+      "환경"
+    ]
+  },
+  "9eb1a63c-65be-5fa8-81b6-621623ca97e5": {
+    "english_evidence_sha256": "42dcca547e0c70ddb75bf4f6b004d4a0505fd90ae1e260cef6fc324c85acaaf3",
+    "fields": [
+      "경제"
+    ]
+  },
+  "a21f7f34-4976-5098-8a73-900245beb974": {
+    "english_evidence_sha256": "f416d0eccfc9a8a93807e8bf2261b9c34ba2061e91b064452e2fc3a5dd01643f",
+    "fields": [
+      "교육"
+    ]
+  },
+  "a48013aa-907b-5502-a34f-a34d9cb6374a": {
+    "english_evidence_sha256": "07847e5497b9593869fe351241f055ea2dffb217d13f9e456fcc9b5dafd1c095",
+    "grammar_concepts": [
+      "동사"
+    ]
+  },
+  "a5a87f81-8b42-5bf2-87f2-23c4f55d8460": {
+    "english_evidence_sha256": "7530941911b0a961ddad7fb2d7cc45e211894567ffa7a3eb31bc75c463d47576",
+    "fields": [
+      "심리"
+    ]
+  },
+  "a7b16bd1-4790-5591-80d8-7f2361f21a25": {
+    "english_evidence_sha256": "d504d7f72a0c3db892ec1fe68c6974651874b798a0a355283affdf495600d752",
+    "fields": [
+      "교육"
+    ]
+  },
+  "a7c3fbf4-74f7-5e67-81bb-686f9000983d": {
+    "english_evidence_sha256": "9173d38aec095d7d7197ff4303b17df0dcc7c549cd631bcf602ab1e7bc76efd4",
+    "fields": [
+      "문화"
+    ]
+  },
+  "a8d960e5-babf-5d4d-a8b6-350d3ca58cd7": {
+    "english_evidence_sha256": "9d3869af25e23e017a7950e59f403a5668212e4111806dd2bd7f9c5f957528a0",
+    "fields": [
+      "문화"
+    ]
+  },
+  "abb1375c-68df-5c14-a155-abba4cfe6292": {
+    "english_evidence_sha256": "4baa0dbea6a652a1540ad66b7b423b6ca3949e0808a45df7591ab4b7416c9719",
+    "fields": [
+      "기술"
+    ]
+  },
+  "abe2df5f-62ea-5da6-8793-361241942fcd": {
+    "english_evidence_sha256": "9d67c8404d9b7e51a7ce28bd5f0e57557ed756b92c31ee87688c05ea0de4aebf",
+    "fields": [
+      "경제"
+    ]
+  },
+  "ac49d847-4088-5db5-8f88-d73ea9c19ab6": {
+    "english_evidence_sha256": "b4489aeb808fb25d6c713748e0154496a1ead80b1d8df1278529b47bf547159d",
+    "fields": [
+      "기술"
+    ]
+  },
+  "ad543cda-0ca0-5932-9ec2-51904c74304a": {
+    "english_evidence_sha256": "43c8747fd2a8778c43168800cbdfaf04f1c781230e548a070f49b381e57a351f",
+    "fields": [
+      "건강"
+    ]
+  },
+  "ada2fe3f-61bc-51d0-97dc-5b51b03ebec6": {
+    "english_evidence_sha256": "8d0f8c79585c57ab3823bb8c9cf20c60091f53a02fbce6bbeecee8b81c5b3fe2",
+    "fields": [
+      "교육"
+    ]
+  },
+  "ae9afc46-0c7d-595a-afa7-298c8239a43c": {
+    "english_evidence_sha256": "ea20d8187a78202f7efda22f0220059c62000f14c64d5ac5f1cc825b5ef5d48a",
+    "fields": [
+      "예술"
+    ]
+  },
+  "b08eaa79-23fb-52b3-ba3b-b55ff0009778": {
+    "english_evidence_sha256": "3e19794c7b4f6999856da55a7ce6fd8815a45d3f01bb26f5ec9daa25fefabc9f",
+    "fields": [
+      "과학"
+    ]
+  },
+  "b0a1f324-01cd-5532-a1d0-1ff03c964c36": {
+    "english_evidence_sha256": "9126ed14cef34ddee9dfb8a2baabf37e4d52b9fc39744a4c5d92347614b410a6",
+    "fields": [
+      "건강"
+    ]
+  },
+  "b0e282cf-0398-5eb5-a323-940b1c3a08cf": {
+    "english_evidence_sha256": "93d0ff377d7eca406d34390b7d47e28f8e7d1b05ede620a34109b1805eb92353",
+    "fields": [
+      "건강"
+    ]
+  },
+  "b1aa82e3-c2b1-54ac-b77c-279ae00fbd09": {
+    "english_evidence_sha256": "3bfd12200c8f72a4661d8f9076331e8a850e8c73092adc8926f646abb5641103",
+    "fields": [
+      "경제"
+    ]
+  },
+  "b2f722f9-18b2-58ad-8dee-9e9513079a15": {
+    "english_evidence_sha256": "1caa3271cf7ee04d913f1cae36b737c550d0ad3c27385e9e397fb9be8ce2aa2c",
+    "fields": [
+      "철학"
+    ]
+  },
+  "b391b063-898b-5b55-9cc5-0659de2e9626": {
+    "english_evidence_sha256": "f7678f6250d8982aea6f2749507a574e3b2b8fd84083ca5788442303653afb30",
+    "fields": [
+      "과학"
+    ]
+  },
+  "b6bc4dd2-2ba1-536c-8b01-39fa17e0b9d1": {
+    "english_evidence_sha256": "a45953798673dcc5193fcc496605df753ccca4849eaf2fece32d4e94afe8308d",
+    "fields": [
+      "예술"
+    ]
+  },
+  "b7421e92-3fef-513f-8f6e-d24e95a52396": {
+    "english_evidence_sha256": "de42a0d3e12163cce5d09288028d56b6c88bcc44abb3e0afe8ff95b2b9a7286c",
+    "fields": [
+      "예술"
+    ]
+  },
+  "bb14cbd3-c8ff-57d2-b378-2ed2efbd885f": {
+    "english_evidence_sha256": "a674fb9db3ccc97913ab26977ac9e38c74fd3a74a8627adbbd7840a2b68f68f7",
+    "fields": [
+      "기술"
+    ]
+  },
+  "bb72684b-181a-5396-977d-94e0309fe930": {
+    "english_evidence_sha256": "27392199b131d8133330bceab8d1979efb721da6b28193a009d1280234d063ea",
+    "fields": [
+      "과학"
+    ]
+  },
+  "bb8818d9-37f3-52a8-bb8f-a030143095b1": {
+    "english_evidence_sha256": "096c18518632d6b7b84b8ee589e46ba5ca41c9c4a6ed0bf6bd5991771711691a",
+    "fields": [
+      "경제"
+    ]
+  },
+  "bd644a57-9ff3-5bf2-b9cf-a76cdcee85af": {
+    "english_evidence_sha256": "b137ea9f3a363e1d5ffb1e59c4bce084316b363aefaaa56adf83577724952bc1",
+    "fields": [
+      "과학"
+    ]
+  },
+  "bed02993-c5e6-5ea1-ad4a-005a2f0ccb55": {
+    "english_evidence_sha256": "7a36771d67a1c3c23ccfd1b606dbf2a7f32dc83a32805d3d7c277765018012ab",
+    "fields": [
+      "환경"
+    ]
+  },
+  "c0834037-b7f7-596b-8d31-285b626df1bf": {
+    "english_evidence_sha256": "e381bbebfbdb65b522341f747d31139819bf0fe0779d88f3bf907a44ff9d7068",
+    "fields": [
+      "언어"
+    ]
+  },
+  "c1da9fae-46f3-5aef-b043-f40378d75ebe": {
+    "english_evidence_sha256": "b4075f43447366b43e1478d2737666b17f56470c7524667fd33f5f139688c5ba",
+    "fields": [
+      "과학"
+    ],
+    "grammar_concepts": [
+      "분사"
+    ]
+  },
+  "c3767d84-f4a7-59dd-b091-f635426b30c6": {
+    "english_evidence_sha256": "bba36973d64bb4851e45872c399b1a50eb849f61d88bb728ff1766ec5c2f88d8",
+    "fields": [
+      "교육"
+    ]
+  },
+  "c3b6f8fe-e9f9-52ad-81a5-217cd9e43256": {
+    "english_evidence_sha256": "5be3fc547a097916c767a197f02426ac7ba5e7cd9d02903de546386aae942abd",
+    "fields": [
+      "교육"
+    ]
+  },
+  "c5679bd3-ffc7-56ab-8c08-3bcb1ef03965": {
+    "english_evidence_sha256": "1e9c73f2c3c997984e3d6c93af5dbfeafaa84650043986b400f18a84bbc50905",
+    "grammar_concepts": [
+      "태"
+    ]
+  },
+  "c897f48d-2359-52e4-9b1c-3abb6895a4c8": {
+    "english_evidence_sha256": "1826463f01a630a5eec2630fecd818c8ac4ebd1d8806e8b2b794e5304c6dac23",
+    "fields": [
+      "교육"
+    ]
+  },
+  "c908bf29-e706-514c-ab2f-4050c14503ff": {
+    "english_evidence_sha256": "fd76e4beef1ed632e9de0095cd1243212c1f019ca04c91a1067aff22071b258f",
+    "fields": [
+      "건강"
+    ]
+  },
+  "cd9c125e-2979-51d5-8200-48aeae287466": {
+    "english_evidence_sha256": "d6035cbad18333dababc4002766f84b6f27d766c2eea4e8ec408121547ff704d",
+    "fields": [
+      "인문"
+    ]
+  },
+  "cda60eab-f3c0-5070-b082-9705913e874a": {
+    "english_evidence_sha256": "86c8700b93e4472abaec49340403d758b5a1921d57cdc26723137e311055688a",
+    "grammar_concepts": [
+      "접속사"
+    ]
+  },
+  "ce1ba21e-f520-5631-81d1-cca9f1c7b8c7": {
+    "english_evidence_sha256": "02ad99592c7b8e5fc2d739cb332d12e89e536a2cd9bac1920733fbaf98c95f7c",
+    "fields": [
+      "과학"
+    ]
+  },
+  "ce3304d6-b815-5c34-b1be-b78e2b5712aa": {
+    "english_evidence_sha256": "879ac3f3ebd0cc81f0d8c806978d9a116b2b53803d493915799707f545ca2207",
+    "fields": [
+      "기술"
+    ]
+  },
+  "cfa42d92-27f2-5924-97c2-6b303f7a7887": {
+    "english_evidence_sha256": "ec3a8770dc6913087acb78d4fb40c484c07a6702bfc32a3a861505ea782df4ec",
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "cfe4ff3e-4934-55bf-bb3b-860d1ffa4963": {
+    "english_evidence_sha256": "824aaf3f5d77eac545a64b9c97e9ac377bceb0a28aca31dab59a9266183398f0",
+    "grammar_concepts": [
+      "접속사"
+    ]
+  },
+  "cfe6f7c8-e0a8-5fdf-a4e6-a5dbd21c4c56": {
+    "english_evidence_sha256": "e8fe91aec84e18d848ef51fc4ccb2c7d28d7db4da09abc968443d6740d185823",
+    "fields": [
+      "경제"
+    ]
+  },
+  "d0419eb3-67fd-5d81-ac28-fa9abaafc4a1": {
+    "english_evidence_sha256": "7ebc07f145ed9630dbac21bf964c5289a8f1285f83d05062cbfd43588f8bf2bf",
+    "fields": [
+      "건강"
+    ]
+  },
+  "d1d98a7e-32d8-55ee-b7a1-dc429ceec51c": {
+    "english_evidence_sha256": "bc93c7f88bc41b5fc3808c2dbbdf0563dffe2fbc9ee6cb324692e25f7aae33ca",
+    "grammar_concepts": [
+      "준동사"
+    ]
+  },
+  "d261f83c-f784-5467-aa02-2c98a202b97c": {
+    "english_evidence_sha256": "ed8f103cbf41dd5eb408f14cf1ea6875f51407a8e596f6db076382b1221cabcf",
+    "fields": [
+      "교육"
+    ]
+  },
+  "d2922ff2-c54b-5919-8b89-8efe28e1845f": {
+    "english_evidence_sha256": "bbef6f3a361233062ae746a8aa1b9360150bc031a9cce4fff6865792fd690733",
+    "fields": [
+      "경제"
+    ]
+  },
+  "d5258ea0-d4ca-5e75-8669-40018abcae9d": {
+    "english_evidence_sha256": "fea9d71fd701e3290d9c70fcf08395ce19024008fd379d1b59dcf296904bd348",
+    "fields": [
+      "경제"
+    ]
+  },
+  "d5e6e7d4-6ecd-5433-85bc-74f878489021": {
+    "english_evidence_sha256": "cc75d02413ea2bdac3a7d8e227539599eb6c46b3e1ae18d7e2ceb04ff20aa971",
+    "grammar_concepts": [
+      "준동사"
+    ]
+  },
+  "d648776a-e8cf-556a-ad91-bcf09d53bb1b": {
+    "english_evidence_sha256": "30a62ddde870544561ca1b6e65c3922a58c8019db8ceb68f99eaa50e2fdbc7b6",
+    "fields": [
+      "과학"
+    ]
+  },
+  "dd2813b2-a667-5eda-869e-fee44967c929": {
+    "english_evidence_sha256": "90eceaf3c973721dc990c85390a258a1e7557bf9c4de972e6de4807277824e76",
+    "fields": [
+      "과학"
+    ]
+  },
+  "df8f6f33-3edf-fce8-cafa-b08e1911c8b9": {
+    "english_evidence_sha256": "f88f631d8c95e4da1f73dd05dc5ec5be0f32a405f46e673fc6b46254379b2bc6",
+    "fields": [
+      "예술"
+    ]
+  },
+  "e0eb509f-f9fd-5025-b6f2-07870f400fef": {
+    "english_evidence_sha256": "c501f89c1c860341e437942e021628e8b8cb855fbd7824c723644136067b23a1",
+    "fields": [
+      "언어"
+    ]
+  },
+  "e1620d21-c546-57b8-865b-1c6662722062": {
+    "english_evidence_sha256": "f5c186395265fbed4d06e8fed7cc67c46166a1d0b255e22f0dfb807224d92306",
+    "fields": [
+      "경제"
+    ]
+  },
+  "e47c3eab-4fb6-5682-8db9-75c6c5453834": {
+    "english_evidence_sha256": "97db5ef27bbc28ef60a897d3d54f3b9a70fd3f6ec59a2e58095da0cf39158a5e",
+    "grammar_concepts": [
+      "동사",
+      "태"
+    ]
+  },
+  "e51983d8-c721-5360-99df-c4da3d979086": {
+    "english_evidence_sha256": "06b244f15dc02549bd80dc9f63e51914c85ab88e995ee80470a06019ec46413b",
+    "fields": [
+      "예술"
+    ]
+  },
+  "e53f2b99-6265-58f5-a879-63facc1362c7": {
+    "english_evidence_sha256": "cb3453a2184a82cd79dd2044aa3c9adfbdb3a6b94a41f7a8cdaf52a48cf903e4",
+    "grammar_concepts": [
+      "관계사"
+    ]
+  },
+  "ecd358af-9952-56eb-946e-7d3bbcb85649": {
+    "english_evidence_sha256": "34158db27b28c36db53ee42c03af59074495b690c66ff345e5ab5f8b296cbe39",
+    "fields": [
+      "심리"
+    ]
+  },
+  "f00c3e0f-673e-5197-841d-7d73854737b2": {
+    "english_evidence_sha256": "e7a0f5e3902df3c860bc969e93c01def4ae7930234db6d7dac0d5cab021f5f64",
+    "fields": [
+      "과학"
+    ]
+  },
+  "f19ef420-43a4-ae0d-3490-002be3d43c1d": {
+    "english_evidence_sha256": "79e11a31172b6c802f369b34b7f31fc2318dd743faa9fb3588c6cbe7db4aedc9",
+    "grammar_concepts": [
+      "관계사",
+      "태"
+    ]
+  },
+  "f3c5dbeb-ca57-5ae0-acff-e15637a8c9ed": {
+    "english_evidence_sha256": "dfbc017e5a6b4bb263359d24d361e5020c094784fcf99aaae8316e6cfbea2618",
+    "fields": [
+      "교육"
+    ]
+  },
+  "f48a3824-74d2-5282-92c7-7a93a802f320": {
+    "english_evidence_sha256": "c2f72a6f2e2ee2922fa0487d23ffe94eb87c00442355caa23b6ab4cd9bb569f4",
+    "fields": [
+      "교육"
+    ]
+  },
+  "f48ee5dc-cd83-56c1-8312-77815ca80f42": {
+    "english_evidence_sha256": "60201c3a70bcfaf3a8fa5d9e104815eb8fbb7d9a2bf5588a27c60935840d1bcc",
+    "fields": [
+      "교육"
+    ]
+  },
+  "f5d08e6a-8ab0-5d85-a08c-e859b1e8f891": {
+    "english_evidence_sha256": "dcdb7444bd7521aeec1233cd89225bce90dfc39545b5eafa122766aaf95e48b6",
+    "fields": [
+      "교육"
+    ]
+  },
+  "f5f4eba4-11ff-f619-89ed-3f863d44dbd7": {
+    "english_evidence_sha256": "713e285565e0b4f7177cc1c362e23d05ff7d4f080f06828c8fa8b255c4608c04",
+    "fields": [
+      "환경"
+    ]
+  },
+  "f601e3b4-c5be-5db7-b985-c79effdc75a1": {
+    "english_evidence_sha256": "4d07701f0c136ae8fdce5ae77fc63630c7e5fe0790a823cf1dbcfecdadeea1a6",
+    "fields": [
+      "심리"
+    ]
+  },
+  "f676b3c8-ed39-5759-af68-6bd144d49fe3": {
+    "english_evidence_sha256": "1f9a681c0cc9d86f8f10b1ff000d4b8b3983f985eae723cb96d06c28f9459202",
+    "fields": [
+      "환경"
+    ]
+  },
+  "f67ee864-10c6-52ea-8608-476309652387": {
+    "english_evidence_sha256": "ab9c2db18c9603fd619e32553021ce793720cdb5da0b4158d928306dff4a11c1",
+    "fields": [
+      "교육"
+    ]
+  },
+  "f8793a3b-69e5-5c61-a6ba-bdd3e123c15e": {
+    "english_evidence_sha256": "938b0c6ca9c69aafe9827081fc408cf7cf8defc3d6ad833931c96bff9f9410f2",
+    "fields": [
+      "과학"
+    ]
+  },
+  "f969af79-f613-54a4-8d5f-54efe8628672": {
+    "english_evidence_sha256": "4ee5ad5d2d1d84768487040f49713315ed31b116fe39e2112dff1be7820808b3",
+    "fields": [
+      "건강"
+    ]
+  },
+  "f99ae3dc-2348-5d3e-9cca-ff2b15464979": {
+    "english_evidence_sha256": "8a41d42f317f9bd2f33c69cd56bc7974c27a82b320b7b370ffd699a00e69e8d0",
+    "fields": [
+      "교육"
+    ]
+  },
+  "fb28dff0-2b30-5903-a586-64dd108460c9": {
+    "english_evidence_sha256": "6d4821e6da4631fefa736203a5b9ff9de9a36de5eeccc65dd7b5f452a7a4ec12",
+    "fields": [
+      "예술"
+    ]
+  },
+  "fb7f150a-5149-5d56-9e5c-e5456bd66516": {
+    "english_evidence_sha256": "f2b93ec1fd58e4d8f58a1f46401bdf939c00a654709ccbc74f7023cde07187ec",
+    "grammar_concepts": [
+      "수일치"
+    ]
+  },
+  "fb9354de-966a-5a4a-880e-858938402e08": {
+    "english_evidence_sha256": "a8f0efc95d83ef58b8c0571a63fd2767622fd2b13321b724858c314710e9c4d5",
+    "fields": [
+      "예술"
+    ]
+  },
+  "fcc57a09-9404-5525-9cda-c3349f3483a3": {
+    "english_evidence_sha256": "64b5b984e663274241a1d39fe37b9edaaaac2bfa34a865803262ed6b013c6a8d",
+    "grammar_concepts": [
+      "준동사"
+    ]
+  },
+  "fd3ebc7d-a3f2-5c16-a4a8-f0f501f1cf8f": {
+    "english_evidence_sha256": "10d4366aa2467633a85d7c665aa83a29d4afd11318dd93a82af3cc4ea6f07f56",
+    "fields": [
+      "문화"
+    ]
+  },
+  "ff58c92f-080d-5d58-bbb2-b064400a388c": {
+    "english_evidence_sha256": "7eca30b15917daf04cd1703d40dd29bc24f1e495eb3b096ca64a663697ead849",
+    "fields": [
+      "심리"
+    ]
+  },
+  "ff6cf858-9d2e-5dc4-a8b7-57687d342d25": {
+    "english_evidence_sha256": "94bac7d4ce596758d9c31697f3b3ab1d9a584e4b687f364b9cf51c992b263730",
+    "fields": [
+      "교육"
+    ]
+  },
+  "fff2d8ad-ffbf-5fb0-a04d-7568ee1989ef": {
+    "english_evidence_sha256": "fce2c184e20ca45fc297167c71b6fe6379aefc82f0ec682c48a197c1c8475bc0",
+    "fields": [
+      "교육"
+    ]
+  }
+}

@@ -88,6 +88,33 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
   int _attempt = 0;
   bool _viewRecorded = false;
   PdfViewerController? _controller;
+  // Coordinates describe only the number, never the extent of a question.
+  // Keep the complete document pannable, including adjacent works and figures.
+  void _focusNumber() {
+    final controller = _controller;
+    if (controller == null || !controller.isReady) return;
+    final box = widget.args?.numberBox;
+    if (box == null) {
+      controller.goToPage(pageNumber: _initialPage);
+      return;
+    }
+    final page = controller.layout.pageLayouts[_initialPage - 1];
+    final width = controller.viewSize.width;
+    final factor = width < 600 ? 1.5 : 1.2;
+    final zoom = (width / page.width * factor)
+        .clamp(controller.minScale, controller.maxScale)
+        .toDouble();
+    controller.goToPosition(
+      documentOffset:
+          page.topLeft +
+          Offset(
+            box.left * page.width - 28 / zoom,
+            box.top * page.height - 40 / zoom,
+          ),
+      zoom: zoom,
+    );
+  }
+
   void _recordView(PdfDocument document, PdfViewerController controller) {
     if (!mounted || _viewRecorded) return;
     final args = widget.args;
@@ -102,6 +129,11 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
         return;
       }
       _controller = controller;
+      if (args.numberBox != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _controller == controller) _focusNumber();
+        });
+      }
       args.onVerified!();
     }
     _viewRecorded = true;
@@ -184,30 +216,6 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
           overflow: TextOverflow.ellipsis,
         ),
       ),
-      floatingActionButton:
-          args?.passagePage == null || args!.passagePage == args.pageHint?.$2
-          ? null
-          : SafeArea(
-              child: Material(
-                elevation: 3,
-                color: AppTokens.surface,
-                borderRadius: BorderRadius.circular(12),
-                child: Wrap(
-                  children: [
-                    TextButton(
-                      onPressed: () =>
-                          _controller?.goToPage(pageNumber: args.passagePage!),
-                      child: Text('공통 지문 ${args.passagePage}쪽'),
-                    ),
-                    TextButton(
-                      onPressed: () =>
-                          _controller?.goToPage(pageNumber: _initialPage),
-                      child: const Text('문항으로'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
       bottomNavigationBar: args?.resourceId == null
           ? null
           : SafeArea(
@@ -221,12 +229,45 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                     horizontal: 16,
                     vertical: 4,
                   ),
-                  child: PdfDownloadAction(
-                    resourceId: args!.resourceId!,
-                    postId: sourceFallback?.path.replaceAll('/', '') ?? '',
-                    resourceType: args.resourceType,
-                    screen: 'pdf_viewer',
-                    contentSlug: args.contentSlug,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (args!.onVerified != null &&
+                          (args.numberBox != null || args.passagePage != null))
+                        Wrap(
+                          children: [
+                            if (args.passagePage != null)
+                              TextButton(
+                                onPressed: () => _controller?.goToPage(
+                                  pageNumber: args.passagePage!,
+                                ),
+                                child: Text('공통 지문 ${args.passagePage}쪽'),
+                              )
+                            else
+                              TextButton(
+                                onPressed: () => _controller?.goToPage(
+                                  pageNumber: _initialPage,
+                                ),
+                                child: const Text('전체 쪽 보기'),
+                              ),
+                            TextButton(
+                              onPressed: _focusNumber,
+                              child: Text(
+                                args.resourceType == 'answer_explanation'
+                                    ? '해설로'
+                                    : '문항으로',
+                              ),
+                            ),
+                          ],
+                        ),
+                      PdfDownloadAction(
+                        resourceId: args.resourceId!,
+                        postId: sourceFallback?.path.replaceAll('/', '') ?? '',
+                        resourceType: args.resourceType,
+                        screen: 'pdf_viewer',
+                        contentSlug: args.contentSlug,
+                      ),
+                    ],
                   ),
                 ),
               ),

@@ -37,6 +37,7 @@ bool _pinned(_Row q, String key) =>
 
 bool _verified(_Row q, _Row context) =>
     q['verified'] == true &&
+    !q['variant'].toString().contains('짝수형') &&
     q['curriculum'] == context['curriculum'] &&
     q['subject'] == context['subject'] &&
     const ['numeric', 'multiple_choice'].contains(q['answer_type']) &&
@@ -49,30 +50,82 @@ bool _verified(_Row q, _Row context) =>
     _pinned(q, 'paper') &&
     _pinned(q, 'solution');
 
-bool _related(_Row q, _Row origin) =>
-    _verified(q, origin) &&
-    q['answer_key_version_id'] != origin['answer_key_version_id'] &&
-    q['question_id'] != origin['question_id'] &&
-    q['item_type'] != null &&
-    origin['item_type'] == q['item_type'] &&
-    ((q['reason'] is String && (q['reason'] as String).trim().isNotEmpty) ||
-        (q['unit'] != null &&
-            origin['unit'] == q['unit'] &&
-            _words(q['concepts']).any(_words(origin['concepts']).contains)));
+const _actions = {'A': 'start', 'B': 'start_b', 'C': 'start_c'};
+String _purpose(_Row q) {
+  final label = q['purpose'];
+  return label is String && label.trim().isNotEmpty
+      ? label.trim()
+      : '같은 유형 더 풀기';
+}
+
+bool _playable(_Row q) =>
+    q['playable'] != false &&
+    q['requires_audio'] != true &&
+    !(q['subject'] == '영어' && q['domain'].toString().contains('듣기'));
+
+bool _related(_Row q, _Row origin, String tier) {
+  if (!_verified(q, origin) ||
+      !_playable(origin) ||
+      !_playable(q) ||
+      (q['tier'] ?? 'A') != tier ||
+      q['answer_key_version_id'] == origin['answer_key_version_id'] ||
+      q['question_id'] == origin['question_id'] ||
+      q['item_type'] == null) {
+    return false;
+  }
+  final explained =
+      q['reason'] is String && (q['reason'] as String).trim().isNotEmpty;
+  if (tier != 'A') {
+    return _actions.containsKey(tier) &&
+        explained &&
+        q['exam_id'] != origin['exam_id'] &&
+        q['purpose'] is String &&
+        (q['purpose'] as String).trim().isNotEmpty;
+  }
+  return origin['item_type'] == q['item_type'] &&
+      (explained ||
+          (q['unit'] != null &&
+              origin['unit'] == q['unit'] &&
+              _words(q['concepts']).any(_words(origin['concepts']).contains)));
+}
+
+Map<String, List<_Row>> _options(_Row i) {
+  final choices = <String, List<_Row>>{};
+  final seen = <String>{};
+  for (final tier in _actions.keys) {
+    final source = tier == 'A' ? i['related'] : i['alternatives']?[tier];
+    final items = _rows(source)
+        .where(
+          (q) => _related(q, i, tier) && seen.add(q['question_id'] as String),
+        )
+        .take(5)
+        .toList();
+    if (items.isNotEmpty) choices[tier] = items;
+  }
+  return choices;
+}
 
 bool _validSet(_Row batch, _Row origin) {
   final qs = _rows(batch['questions']);
-  return batch['id'] is String &&
+  final tier = batch['tier'] ?? 'A';
+  return tier is String &&
+      _actions.containsKey(tier) &&
+      batch['id'] is String &&
       batch['origin'] == origin['question_id'] &&
       (qs.length == 3 || qs.length == 5) &&
       batch['done'] is int &&
       (batch['done'] as int) >= 0 &&
       (batch['done'] as int) <= qs.length &&
       qs.map((i) => i['question_id']).toSet().length == qs.length &&
-      qs.every((q) => _related(q, origin));
+      qs.every(
+        (q) =>
+            _related(q, origin, tier) &&
+            (tier == 'A' || q['purpose'] == batch['purpose']),
+      );
 }
 
 String _details(_Row q) => <String>{
+  if (q['variant'] case final String variant when variant.isNotEmpty) variant,
   ..._words(q['fields']),
   ..._words(q['genres']),
   if (q['unit'] case final String unit) unit,
@@ -196,7 +249,9 @@ final classifiedPaperProvider =
           final file = files.singleWhere(
             (r) =>
                 r.id == i['${prefix}_id'] &&
-                r.examSubjectId == i['exam_subject_id'] &&
+                r.examSubjectId ==
+                    (i['${prefix}_subject_id'] ?? i['exam_subject_id']) &&
+                !r.title.contains('짝수형') &&
                 r.resourceType == type,
           );
           final ephemeral = resolverCapable(file);
@@ -252,7 +307,8 @@ final classifiedPaperProvider =
 class _PanelState extends ConsumerState<_Panel> {
   String? selectedAxis, label;
   bool details = false, allGroups = false;
-  final _requests = <(String, int), String>{};
+  final _requests = <(String, String, int), String>{};
+  final _choice = <String, String>{};
   bool starting = false;
   String get revision => widget.data['revision'] as String;
   bool _current() =>
@@ -269,24 +325,29 @@ class _PanelState extends ConsumerState<_Panel> {
   Future<bool> _open(_Row i, bool solution) =>
       ref.read(classifiedPaperProvider)(context, widget.owner, i, solution);
 
-  Future<void> _start(_Row origin, int size) async {
+  Future<void> _start(_Row origin, String tier, int size) async {
     if (starting || !_current()) return;
     setState(() => starting = true);
     final id = origin['question_id'] as String;
-    final request = _requests.putIfAbsent((id, size), () => const Uuid().v4());
+    final request = _requests.putIfAbsent((
+      id,
+      tier,
+      size,
+    ), () => const Uuid().v4());
     try {
       final batch = await ref.read(classifiedRpcProvider)({
         ..._params(id),
         'p_request': request,
-        'p_action': 'start',
+        'p_action': _actions[tier],
         'p_size': size,
       });
       if (!_current()) return;
       if (!_validSet(batch, origin) ||
+          (batch['tier'] ?? 'A') != tier ||
           _rows(batch['questions']).length != size) {
         throw StateError('set');
       }
-      _requests.remove((id, size));
+      _requests.remove((id, tier, size));
       await _resume(batch, origin);
     } catch (_) {
       if (mounted && _current()) {
@@ -326,8 +387,12 @@ class _PanelState extends ConsumerState<_Panel> {
 
   Widget _question(_Row i) {
     final practice = _rows(i['practice']);
-    final related = _rows(i['related']).where((q) => _related(q, i)).toList();
-    final sizes = related.map((q) => q['question_id']).toSet().length;
+    final choices = _options(i);
+    final id = i['question_id'] as String;
+    final tier = choices.containsKey(_choice[id])
+        ? _choice[id]!
+        : choices.keys.firstOrNull;
+    final related = choices[tier] ?? const <_Row>[];
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       title: Text('${i["title"]} · ${i["number"]}번'),
@@ -352,21 +417,46 @@ class _PanelState extends ConsumerState<_Panel> {
             ),
           ],
         ),
-        if (i['current'] == false) ...[
+        if (i['current'] == false && !_playable(i))
+          const Text('이 문제에 필요한 자료를 확인하고 있어요. 아직 연습을 시작할 수 없어요.'),
+        if (i['current'] == false && _playable(i)) ...[
           FilledButton(
             onPressed: () => _practice(i, i),
             child: const Text('틀린 문제 다시 풀기'),
           ),
-          if (sizes >= 3) ...[
+          if (tier != null) ...[
+            const SizedBox(height: 12),
+            const Text('연습 목적', style: AppTokens.cardTitle),
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final entry in choices.entries)
+                  ChoiceChip(
+                    labelStyle: AppTokens.secondary.copyWith(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w600,
+                    ),
+                    label: Text(
+                      '${_purpose(entry.value.first)} · ${entry.value.length}문항',
+                    ),
+                    selected: tier == entry.key,
+                    onSelected: starting
+                        ? null
+                        : (_) => setState(() => _choice[id] = entry.key),
+                  ),
+              ],
+            ),
+          ],
+          if (tier != null && related.length >= 3) ...[
             const SizedBox(height: 12),
             const Text('맞춤 문제 세트', style: AppTokens.cardTitle),
             Wrap(
               spacing: 8,
               children: [
                 for (final size in [3, 5])
-                  if (sizes >= size)
+                  if (related.length >= size)
                     OutlinedButton(
-                      onPressed: starting ? null : () => _start(i, size),
+                      onPressed: starting ? null : () => _start(i, tier, size),
                       child: Text('$size문항 시작'),
                     ),
               ],
@@ -411,13 +501,13 @@ class _PanelState extends ConsumerState<_Panel> {
               OutlinedButton.icon(
                 icon: const Icon(Icons.play_arrow),
                 label: Text(
-                  '${origin["number"]}번 연계 · ${batch["done"]}/${_rows(batch["questions"]).length}문항 이어 풀기',
+                  '${origin["number"]}번 연계 · ${batch["done"]}/${_rows(batch["questions"]).length}문항 이어 풀기 · ${_purpose(batch)}',
                 ),
                 onPressed: () => _resume(batch, origin),
               )
             else
               Text(
-                '${origin["number"]}번 연계 완료 · ${batch["done"]}문항 중 ${batch["hits"]}문항 정답 · 감점 ${batch["loss"]}점',
+                '${origin["number"]}번 연계 완료 · ${_purpose(batch)} · ${batch["done"]}문항 중 ${batch["hits"]}문항 정답 · 감점 ${batch["loss"]}점',
                 style: AppTokens.secondary,
               ),
       ],
@@ -783,6 +873,7 @@ class _SolveState extends ConsumerState<_Solve> {
         final updated = data['set'] as _Row;
         if (!_validSet(updated, widget.origin) ||
             updated['id'] != current['id'] ||
+            (updated['tier'] ?? 'A') != (current['tier'] ?? 'A') ||
             updated['done'] != current['done'] + 1 ||
             _rows(updated['questions']).length !=
                 _rows(current['questions']).length ||
@@ -853,6 +944,11 @@ class _SolveState extends ConsumerState<_Solve> {
                   style: AppTokens.sectionTitle,
                 ),
                 Text(_details(item)),
+                if (related) ...[
+                  Text(_purpose(item), style: AppTokens.cardTitle),
+                  if (item['reason'] case final String reason)
+                    Text(reason, style: AppTokens.secondary),
+                ],
                 if (item['passage_group'] != null)
                   Text(
                     '공통 지문과 보기를 함께 확인하세요.${item["passage_page"] == null ? "" : " · ${item["passage_page"]}쪽"}',

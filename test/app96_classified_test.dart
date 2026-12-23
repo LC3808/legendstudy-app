@@ -75,10 +75,21 @@ void main() {
     'M9 cross analysis, save, resume, shared sheet and numeric answers',
     (t) => _exercise(t, render: render, live: false),
   );
+  for (final tier in ['B', 'C']) {
+    testWidgets(
+      'M9 selects and resumes only purpose $tier',
+      (t) => _exercise(t, render: false, live: false, tier: tier),
+    );
+  }
   if (const bool.fromEnvironment('M9_LOCAL_SQL')) {
     testWidgets(
       'M9 isolated PG grading and persisted set',
-      (t) => _exercise(t, render: render, live: true),
+      (t) => _exercise(
+        t,
+        render: render,
+        live: true,
+        tier: const String.fromEnvironment('M9_TIER', defaultValue: 'A'),
+      ),
     );
   }
   if (const bool.fromEnvironment('M9_LOCAL_PDF')) {
@@ -227,6 +238,25 @@ _Row _localSql(_Row args) {
 class _SyntheticSet {
   int done = 0;
   bool started = false;
+  String selected = 'A';
+  String purpose(String tier) => tier == 'B' ? '같은 개념 더 연습하기' : '관련 단원 연습하기';
+  List<_Row> pool(String tier) => [
+    for (int i = 1; i <= (tier == 'B' ? 3 : 5); i++)
+      if (tier == 'A')
+        question(i)
+      else
+        {
+          ...question(i),
+          'question_id': '$tier-$i',
+          'exam_id': 'other',
+          'item_type': '추론',
+          'tier': tier,
+          'purpose': purpose(tier),
+          'reason': tier == 'B'
+              ? '직선의 방정식을 다른 유형으로 풀어요.'
+              : '도형의 방정식에서 원의 방정식을 연습해요.',
+        },
+  ];
   _Row question(int n) => {
     'question_id': 'q$n',
     'exam_subject_id': 's',
@@ -254,7 +284,8 @@ class _SyntheticSet {
   _Row get batch => {
     'id': 'set',
     'origin': 'q0',
-    'questions': [for (int i = 1; i <= 5; i++) question(i)],
+    if (selected != 'A') ...{'tier': selected, 'purpose': purpose(selected)},
+    'questions': pool(selected),
     'done': done,
     'hits': done,
     'loss': 0,
@@ -263,13 +294,20 @@ class _SyntheticSet {
   _Row response(_Row args) {
     switch (args['p_action']) {
       case 'start':
-        expect(args['p_size'], 5);
+      case 'start_b':
+      case 'start_c':
+        selected = {
+          'start': 'A',
+          'start_b': 'B',
+          'start_c': 'C',
+        }[args['p_action']]!;
+        expect(args['p_size'], pool(selected).length);
         started = true;
         return batch;
       case 'submit':
         expect(args['p_set'], 'set');
         expect(args['p_answer'], 0);
-        expect(args['p_question'], 'q${done + 1}');
+        expect(args['p_question'], pool(selected)[done]['question_id']);
         done++;
         return {
           'state': 'graded',
@@ -291,6 +329,20 @@ class _SyntheticSet {
             {
               ...question(0),
               'current': false,
+              'alternatives': {
+                'B': [
+                  ...pool('B'),
+                  ...pool('C'),
+                  ...pool('B'),
+                  {...pool('B').first, 'question_id': 'blocked', 'reason': ''},
+                  {
+                    ...pool('B').first,
+                    'question_id': 'variant',
+                    'variant': '짝수형',
+                  },
+                ],
+                'C': pool('C'),
+              },
               'related': [
                 for (int n = 1; n <= 5; n++) question(n),
                 {...question(6), 'curriculum': '2022'},
@@ -343,6 +395,7 @@ Future<void> _exercise(
   WidgetTester t, {
   required bool render,
   required bool live,
+  String tier = 'A',
 }) async {
   _Row file(String name) =>
       jsonDecode(File('$_dir/$name.json').readAsStringSync()) as _Row;
@@ -428,7 +481,9 @@ Future<void> _exercise(
   final item = (data['items'] as List).cast<_Row>().firstWhere(
     (q) => q['question_id'] == config['origin'],
   );
-  final size = (item['related'] as List).length >= 5 ? 5 : 3;
+  final pool =
+      (tier == 'A' ? item['related'] : item['alternatives'][tier]) as List;
+  final size = (live ? pool.length : mock.pool(tier).length) >= 5 ? 5 : 3;
   if (live) await shot('overview');
   if (find.text('세부 분류').evaluate().isNotEmpty) await tap(find.text('세부 분류'));
   if (find.text('교차').evaluate().isNotEmpty) {
@@ -438,7 +493,27 @@ Future<void> _exercise(
   }
   await tap(find.text('${item["title"]} · ${item["number"]}번'));
   if (!live) expect(find.textContaining('연계 문제 더 풀기 ·'), findsNWidgets(5));
+  if (tier != 'A') {
+    final purpose = pool.first['purpose'] as String;
+    await tap(find.textContaining('$purpose · '));
+    await shot('choice-$tier');
+    if (!live) {
+      expect(find.textContaining('연계 문제 더 풀기 ·'), findsNWidgets(size));
+      if (tier == 'B') expect(find.text('5문항 시작'), findsNothing);
+    }
+  }
   await tap(find.text('$size문항 시작'));
+  expect(
+    requests.any(
+      (r) =>
+          r['p_action'] ==
+          (tier == 'A' ? 'start' : 'start_${tier.toLowerCase()}'),
+    ),
+    isTrue,
+  );
+  if (tier != 'A') {
+    expect(find.text(pool.first['purpose'] as String), findsOneWidget);
+  }
   for (int n = 0; n < size; n++) {
     expect(find.textContaining('해설 보기'), findsNothing);
     await tap(find.textContaining('문제지 열기'));
@@ -518,7 +593,8 @@ Future<void> _viewer(WidgetTester t) async {
       onVerified: () => verified = true,
       numberBox: Rect.fromLTRB(box[0], box[1], box[2], box[3]),
       resourceId: id,
-      resourceType: kind,
+      passagePage: kind == 'paper' ? 1 : null,
+      resourceType: kind == 'paper' ? 'question' : 'answer_explanation',
       pageHint: (item['${kind}_sha256'] as String, page),
       delivery: ResourceDelivery(
         kind: ResourceDeliveryKind.externalFile,
@@ -579,6 +655,12 @@ Future<void> _viewer(WidgetTester t) async {
       });
     }
     expect(painted, isTrue);
+    await t.tap(find.text(kind == 'paper' ? '공통 지문 1쪽' : '전체 쪽 보기'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text(kind == 'paper' ? '문항으로' : '해설로'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
     expect(t.takeException(), isNull);
   }
   await t.pumpWidget(const SizedBox.shrink());

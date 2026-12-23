@@ -27,7 +27,7 @@ TABLE = re.compile(r"(?<!\d)(\d{1,2})\s*([①②③④⑤]|(?<=\s)[\d\ue034-\ue0
 DIGITS = str.maketrans("".join(chr(0xE034 + i) for i in range(10)), "1234567890")
 
 
-def key_rows():
+def key_rows(first_year=2024):
     """Read the audited key sources without changing them or copying answers into the overlay."""
     cat = inventory()[0]
     keys, questions = {}, defaultdict(list)
@@ -38,7 +38,7 @@ def key_rows():
         raw = read(path)
         for k in raw.get("keys", raw.get("answer_key_versions")):
             c = cat.get(k["id"])
-            if not c or int(c["year"]) < 2024:
+            if not c or int(c["year"]) < max(first_year, 2015):
                 continue
             require(
                 k["verification_status"] == "READY"
