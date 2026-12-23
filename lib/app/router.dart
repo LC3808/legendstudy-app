@@ -18,6 +18,7 @@ import '../features/lab/lab_page.dart';
 import '../features/lab/lab_coming_soon_page.dart';
 import '../features/billing/presentation/credit_purchase_page.dart';
 import '../features/essay/essay_pages.dart';
+import '../features/admissions/admissions.dart';
 import '../features/profile/presentation/profile_edit_page.dart';
 
 import 'package:flutter/material.dart';
@@ -244,6 +245,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const LabPage(),
                 routes: [
                   ...essayRoutes,
+                  GoRoute(
+                    path: 'admissions',
+                    builder: (_, _) => const NestedPage(title: '입시 LAB', child: AdmissionsPage()),
+                  ),
                   GoRoute(
                     path: 'credits',
                     builder: (_, _) => const NestedPage(

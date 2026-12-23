@@ -144,8 +144,8 @@ final homeCards = <HomeCardDefinition>[
   ),
   HomeCardDefinition(
     'university_news',
-    '나의 대학 소식',
-    '희망·지원 대학의 공식 일정과 소식',
+    '나의 입시',
+    '목표 대학과 공식 일정, 입시 정보 변경',
     Icons.school_outlined,
     (_) => const UniversityNewsCard(),
     ['interestedUniversities', 'applications', 'verifiedUniversityNews'],

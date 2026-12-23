@@ -221,7 +221,7 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
                     visualDensity: VisualDensity.compact,
                     tooltip: '일정 관리',
                     onPressed: ready
-                        ? () => _openManageSheet(context, ref, now)
+                        ? () => openDayManagementSheet(context, ref, now)
                         : null,
                     icon: const Icon(Icons.more_horiz),
                   ),
@@ -259,7 +259,7 @@ class _DayTargetCardState extends ConsumerState<DayTargetCard>
   }
 }
 
-Future<void> _openManageSheet(
+Future<void> openDayManagementSheet(
   BuildContext context,
   WidgetRef ref,
   DateTime now,

@@ -8,6 +8,8 @@ import '../../../core/links/external_link.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../shared/widgets/shell_widgets.dart';
 import '../../applications/application_repository.dart';
+import '../../admissions/admissions.dart'
+    show admissionsOverviewProvider, rows, unitLabel, deadline;
 import '../../applications/applications_page.dart';
 import '../../personal/personal_providers.dart';
 import 'university_news.dart';
@@ -23,7 +25,7 @@ class UniversityNewsPage extends StatelessWidget {
   const UniversityNewsPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('나의 대학 소식')),
+    appBar: AppBar(title: const Text('나의 입시')),
     body: const SingleChildScrollView(
       padding: EdgeInsets.all(20),
       child: _NewsBody(home: false),
@@ -67,6 +69,7 @@ class _NewsBodyState extends ConsumerState<_NewsBody>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.invalidate(universityNewsProvider);
+      if (widget.home) ref.invalidate(admissionsOverviewProvider);
       setState(() {});
     }
   }
@@ -81,9 +84,45 @@ class _NewsBodyState extends ConsumerState<_NewsBody>
       children: [
         if (widget.home)
           const Text(
-            '나의 대학 소식',
+            '나의 입시',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
+        if (widget.home) ...[
+          if (auth.asData?.value.userId != null)
+            ref
+                .watch(admissionsOverviewProvider)
+                .maybeWhen(
+                  data: (data) {
+                    final goals = rows(data['goals']);
+                    final changes = rows(data['changes']);
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (goals.isNotEmpty) ...[
+                          Text(
+                            '${goals.first['name']} · ${unitLabel(goals.first)}',
+                          ),
+                          if (goals.length > 1)
+                            Text('외 목표 ${goals.length - 1}건'),
+                          if (goals.first['next_date'] != null)
+                            Text(
+                              '가까운 공식 일정 · ${deadline(goals.first['next_date'])}',
+                            ),
+                        ],
+                        if (changes.isNotEmpty)
+                          Text(
+                            '최근 변경 · ${changes.first['name']} · ${changes.first['title']}',
+                          ),
+                      ],
+                    );
+                  },
+                  orElse: () => const SizedBox.shrink(),
+                ),
+          TextButton(
+            onPressed: () => context.push('/lab/admissions'),
+            child: const Text('입시 LAB 열기'),
+          ),
+        ],
         if (auth.isLoading)
           const LinearProgressIndicator()
         else if (auth.asData?.value.userId == null) ...[

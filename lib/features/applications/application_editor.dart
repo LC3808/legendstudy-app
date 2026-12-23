@@ -9,9 +9,19 @@ class ApplicationEditor extends ConsumerStatefulWidget {
   const ApplicationEditor({
     super.key,
     this.record,
+    this.prefill,
     this.embedded = false,
     this.onSaved,
   });
+  final ({
+    University university,
+    int year,
+    String division,
+    String track,
+    String phase,
+    String owner,
+  })?
+  prefill;
   final bool embedded;
   final VoidCallback? onSaved;
   final ApplicationRecord? record;
@@ -36,13 +46,18 @@ class ApplicationEditorState extends ConsumerState<ApplicationEditor> {
   void initState() {
     super.initState();
     final a = widget.record;
+    final seed = widget.prefill;
+    if (seed != null && a == null) {
+      owner = seed.owner;
+      university = seed.university;
+    }
     year = TextEditingController(
       text:
-          '${a?.year ?? DateTime.now().toUtc().add(const Duration(hours: 9)).year + 1}',
+          '${a?.year ?? seed?.year ?? DateTime.now().toUtc().add(const Duration(hours: 9)).year + 1}',
     );
-    division = TextEditingController(text: a?.division);
-    track = TextEditingController(text: a?.track);
-    type = a?.type ?? '수시';
+    division = TextEditingController(text: a?.division ?? seed?.division);
+    track = TextEditingController(text: a?.track ?? seed?.track);
+    type = a?.type ?? seed?.phase ?? '수시';
     initialStatus = a?.data['latest_event']?['kind'] as String? ?? 'submitted';
     status = applicationStates.containsKey(initialStatus)
         ? initialStatus

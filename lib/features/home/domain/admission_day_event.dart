@@ -12,6 +12,7 @@ class AdmissionDayEvent {
     this.dayTargetId,
     this.date,
     this.eventTime,
+    this.stage,
     this.sourceUrl,
     this.sourceNote,
     this.unavailableReason,
@@ -27,6 +28,7 @@ class AdmissionDayEvent {
   final String eventType;
   final DateTime? date;
   final String? eventTime;
+  final int? stage;
   final String status;
   final String? sourceUrl;
   final String? sourceNote;
@@ -48,10 +50,13 @@ class AdmissionDayEvent {
   bool get isDismissed => status == 'DISMISSED';
 
   String get typeLabel => switch (eventType.toUpperCase()) {
+    'APPLICATION_PERIOD' => '원서접수',
+    'DOCUMENT_SUBMISSION' => '서류 제출',
+    'ADDITIONAL_RESULT' => '충원 합격자 발표',
     'ESSAY' => '논술고사',
     'INTERVIEW' => '면접고사',
     'PRACTICAL' => '실기고사',
-    'STAGE_RESULT' => '1단계 합격자 발표',
+    'STAGE_RESULT' => stage == null ? '단계별 합격자 발표' : '$stage단계 합격자 발표',
     'INITIAL_RESULT' => '최초 합격자 발표',
     'REGISTRATION_DEADLINE' => '등록 마감',
     _ => '공식 일정',
@@ -117,6 +122,7 @@ class AdmissionDayEvent {
       universityName: requiredText('university_name'),
       eventType: requiredText('event_type'),
       date: date,
+      stage: row['stage'] as int?,
       eventTime: row['event_time'] as String?,
       status: status,
       sourceUrl: row['source_url'] as String?,

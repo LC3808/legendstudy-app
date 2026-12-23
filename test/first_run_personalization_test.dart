@@ -344,7 +344,7 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.textContaining('최대 5개'), findsWidgets);
-      expect(find.text('첫 번째 목표 대학을 찾아보세요.'), findsOneWidget);
+      expect(find.text('첫 번째 관심 대학을 찾아보세요.'), findsOneWidget);
     });
 
     testWidgets('major field marks undecided when unset', (t) async {

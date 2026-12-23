@@ -42,6 +42,15 @@ class LabPage extends ConsumerWidget {
             ref.watch(internalCapabilitiesProvider).value?['grades'] == true,
         route: '/lab/school-record',
       ),
+      const SizedBox(height: 12),
+      const _LabServiceCard(
+        icon: Icons.account_balance_outlined,
+        title: '입시 LAB',
+        subtitle: '대학과 학과를 찾고, 공식 모집 정보와 입결을 확인해요.',
+        note: '관심 대학부터 목표, 실제 지원과 입시 일정까지',
+        available: true,
+        route: '/lab/admissions',
+      ),
     ],
   );
 }

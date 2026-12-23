@@ -196,7 +196,7 @@ class _InterestedUniversitiesFieldState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '목표 대학은 최대 $maxInterested개 · $recommendedInterested개부터 시작해 보세요',
+          '관심 대학은 최대 $maxInterested개 · $recommendedInterested개부터 시작해 보세요',
           style: AppTokens.caption.copyWith(color: AppTokens.textTertiary),
         ),
         const SizedBox(height: AppTokens.space8),
@@ -211,7 +211,7 @@ class _InterestedUniversitiesFieldState
             children: [
               if (_query.isEmpty && _input.text.isEmpty)
                 const UniversityExamples(),
-              const EmptyState('첫 번째 목표 대학을 찾아보세요.'),
+              const EmptyState('첫 번째 관심 대학을 찾아보세요.'),
             ],
           )
         else

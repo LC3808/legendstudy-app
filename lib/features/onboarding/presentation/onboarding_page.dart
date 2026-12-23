@@ -47,7 +47,7 @@ const _statusOptions = <(String, String, String, IconData, Color)>[
   (
     'retaker',
     'N수생 · 검정고시 등',
-    '목표 대학과 지원 기록, D-Day로 다음 도전을 준비해요.',
+    '관심 대학과 지원 기록, D-Day로 다음 도전을 준비해요.',
     Icons.autorenew_rounded,
     _accent,
   ),
@@ -601,7 +601,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   List<Widget> _universitiesStep() => [
     _header(
       '꿈꾸는 대학, 이제 목표로 만들어 볼까요? 🎓',
-      '마음에 두고 있는 대학을 모아보세요. 나의 목표 대학과 관심 학과를 한곳에서 관리할 수 있어요.',
+      '마음에 두고 있는 대학을 모아보세요. 나의 관심 대학과 관심 학과를 한곳에서 관리할 수 있어요.',
     ),
     InterestedUniversitiesField(
       source: 'onboarding',
