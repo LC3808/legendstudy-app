@@ -697,3 +697,26 @@ Owner 지시로 351d08d1 그대로 양 OS 1.0.13(95) 재빌드. 출시 입력 �
 
 - Android IMPLEMENTED · TESTED 부분 · BUILT · UPLOADED · SUBMITTED · APPROVED · RELEASED. [Play Console 제출 활동 16](https://play.google.com/console/u/6/developers/6807727077532562397/app/4972317086113621808/publishing/submission-activity/16/details)에서 프로덕션 1.0.13(95) 전체 출시 시작, 13:13 제출 및 13:40 출시됨 확인. 실기기 설치 확인은 별도다.
 - iOS IMPLEMENTED · TESTED 부분 · BUILT · UPLOADED · SUBMITTED · APPROVAL_PENDING. [App Store Connect](https://appstoreconnect.apple.com/apps/6820826957/distribution/ios/version/inflight)에서 1.0.13(95) 심사 대기 중 확인. 95 승인·정식 출시 미확인, 직전 공개 1.0.12(94) 유지. 콘솔 조회만 수행했다.
+
+## APP96 QA 20261223
+
+[구현·검사 범위](app67-learning-integration-20261111.md#app96-m9-20261223) · 1.0.14(96) 후보 APP 0dfd31c3, WEB 1778b9f. 양 플랫폼 IMPLEMENTED, TESTED는 격리 범위만 해당한다. 이 소스의 서명 빌드·업로드·제출·승인·출시 이력 없음. APP95와 배포 설정은 유지한다. 신규 기능의 기본값은 OFF이며 release-hold 상태다.
+
+다음은 기존 비공개 QA 설정에 더할 조합이다. QA 계정·운영 URL·개인 키를 명령이나 저장소에 넣지 않는다. APP95와 식별자가 겹치는 기기에는 설치하지 않는다. 아래 명령은 재현용이며 이번 회차에 정식 빌드는 실행하지 않았다.
+
+```sh
+./tool/flutterw run --dart-define-from-file="$APP96_QA_CONFIG" --dart-define=INTERNAL_LAB_ENABLED=true --dart-define=WRONG_NOTE_ENABLED=true --dart-define=MOCK_DECIMAL_SCORING=true --dart-define=APP96_QA=true --dart-define=APP96_GOALS=true --dart-define=APP96_M9=true
+NEXT_PUBLIC_WRONG_NOTE_ENABLED=true NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_GOALS=true NEXT_PUBLIC_APP96_M9=true corepack pnpm build
+```
+
+- APP96_QA는 개인화 화면, APP96_GOALS는 공유 목표, APP96_M9는 분류·연습을 제어한다. 목표와 M9에는 상위 QA 플래그가 함께 필요하다. WEB은 각각 NEXT_PUBLIC_ 접두사를 붙여 빌드 시 설정한다. WEB의 기존 공개 클라이언트 설정과 PDF Worker 복사 단계는 유지한다. 기존 오답노트·내신 기능의 승인 상태는 변경하지 않는다.
+- 서버에서는 기존 Track C 접근 보호와 목표 허용 목록을 별도로 유지한다. M9에는 app96_private.qa 본인 허용, 정상 계정, 본인 시험, 설치한 후보 RPC와 활성 분류가 필요하다. 클라이언트 설정으로 이를 해제할 수 없다. 운영 설치와 허용 목록 변경은 이번 범위에 없다.
+- 향후 출시 승인 범위별로 기존 APP96 로컬 출시 JSON에 위 dart-define 키를 같은 이름의 boolean으로 넣는다. 개인화 승인 시 APP96_QA=true, 목표 승인 시에만 APP96_GOALS=true, 연계 분석 별도 승인 전 APP96_M9=false를 사용한다. 기존 LAB·오답노트 설정과 필수 운영 설정을 보존한다. WEB은 위 빌드 줄의 대응 플래그에 같은 true/false를 지정하고 다시 빌드한다. 현재 서버는 QA만 허용하므로 일반 권한 계약, 실계정·기기 검증과 공개 승인 전 배포하지 않는다.
+- 스토어는 기존 tool/store-release가 --dart-define-from-file을 생성하므로 개별 override를 넘기지 않는다. APP95 원본 설정과 분리한 APP96_STORE_CONFIG를 사용한다. 아래는 승인 이후의 절차이며 제출은 별도다.
+
+```sh
+./tool/store-release android --config "$APP96_STORE_CONFIG" --check
+./tool/store-release ios --config "$APP96_STORE_CONFIG" --check
+./tool/store-release android --config "$APP96_STORE_CONFIG"
+./tool/store-release ios --config "$APP96_STORE_CONFIG"
+```

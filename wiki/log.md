@@ -1,3 +1,7 @@
+## 12/23 [APP96 최종 UI 개선과 M9 표본](app67-learning-integration-20261111.md#app96-m9-20261223) · PARTIAL
+
+[구조 검토](app96-structure-review-claude-20261223.md)와 [제품 리뷰](app96-product-review-claude-20261223.md) 전문을 보존했다. APP·Backend 0dfd31c3, WEB 1778b9f 후보에 오답·미응답 구분, 입시 한글, 분석 화면과 연계 풀이를 반영했다. 540문항 중 96문항에 근거가 확인됐다. 격리 검증만 진행했다. 기기와 원격 연동은 NOT_TESTED, 실계정과 공개는 HOLD.
+
 ## 12/23 [APP96 3차](app67-learning-integration-20261111.md#app96-3차-20261223) · PARTIAL
 
 APP 74de19ed와 WEB 99502ad 후보를 푸시했다. 홈·LAB 그래프와 학생 용어, 목표와 오답 흐름을 개선했다. 경희대 정시 53개 경로는 격리 조회에만 연결했다. 실계정과 운영은 보류 중이다. 기기 잠금과 연결 중단으로 3차 iPhone 미검증, Claude 검토 미완료.
