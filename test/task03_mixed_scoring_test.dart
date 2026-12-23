@@ -372,13 +372,13 @@ void main() {
     'missing_metadata',
     'duplicate',
   ]) {
-    test('catalogue 3756 papers pagination $mode', () async {
+    test('catalogue 3987 papers pagination $mode', () async {
       final offsets = <int>[];
       final batches = <int>[];
       final repo = SupabaseScoringRepository(
         config,
         MockClient((r) async {
-          if (r.url.path.endsWith('mock_exam_scoring_availability')) {
+          if (r.url.path.endsWith('mock_exam_scoring_availability_v3')) {
             final offset = int.parse(r.url.queryParameters['offset']!);
             offsets.add(offset);
             if (mode == 'page_error' && offset == 100) {
@@ -386,7 +386,7 @@ void main() {
             }
             return http.Response(
               jsonEncode([
-                for (var i = offset; i < offset + 100 && i < 3756; i++)
+                for (var i = offset; i < offset + 100 && i < 3987; i++)
                   {
                     ...availability(),
                     'exam_subject_id': mode == 'duplicate' && i == 100
@@ -411,7 +411,7 @@ void main() {
                     'content_item_id': 'exam',
                     'raw_subject_label': 'Math',
                     'exams': {
-                      'year': 2021,
+                      'year': id == 's3986' ? 2015 : 2026,
                       'exam_type': 'evaluation_mock',
                       'content_items': {'title': 'Synthetic'},
                     },
@@ -420,6 +420,7 @@ void main() {
             200,
           );
         }),
+        decimalScoring: true,
       );
       if (mode != 'success') {
         await expectLater(
@@ -428,9 +429,11 @@ void main() {
         );
         return;
       }
-      expect((await repo.availablePapers()).length, 3756);
-      expect(offsets, List.generate(38, (i) => i * 100));
-      expect(batches, [...List.filled(93, 40), 36]);
+      final result = await repo.availablePapers();
+      expect(result.length, 3987);
+      expect(result.last.year, 2015);
+      expect(offsets, List.generate(40, (i) => i * 100));
+      expect(batches, [...List.filled(99, 40), 27]);
     });
   }
 }

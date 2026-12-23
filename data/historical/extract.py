@@ -55,9 +55,9 @@ def export(name,header,rows):
         writer.writerow(header.split())
         writer.writerows(rows)
 
-def archive():
+def archive(folder='past', filename='legacy.csv'):
     rows=[]
-    for p in sorted((cache/'past').iterdir()):
+    for p in sorted((cache/folder).iterdir()):
         b=p.read_bytes()
         s=b.decode()
         h=re.search('<h1>([^<]+)',s)[1].strip()
@@ -79,7 +79,7 @@ def archive():
             ' '.join(answers) if all(re.fullmatch(r'[①②③④⑤0-9.,/]+',v) for v in answers) else '',
             ' '.join(points) if good else '',sum(map(Decimal,points)) if points and good else '',
             'UNKNOWN',hashlib.sha256(b).hexdigest(),'https://koreancsat.com/exam/'+p.name+'/'])
-    export('legacy.csv','year academic_year target_grade source_date title table_rows answers points points_sum variant sha256 url',rows)
+    export(filename,'year academic_year target_grade source_date title table_rows answers points points_sum variant sha256 url',rows)
     return rows
 
 def main():
