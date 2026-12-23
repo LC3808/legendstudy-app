@@ -1073,3 +1073,26 @@ Mac 휴지통 23항목, 로컬·OneDrive 동기화 경로와 Google Drive 검색
 ### 12/23 Owner 종료 결정
 
 C0 저장소 보존 DONE. eb62cf6c 편입 56파일, 66cfdb87 기록 및 이후 검증 증거 유지. 당시 원문 archive 2개 미확인. 반복 검색·재수집 종료. 원문 확인은 추후 별도 지시한 Track C 구현에서 필요한 건만 처리. 환산 OFF.
+
+## Track C V2 20261223
+
+**PARTIAL · IMPLEMENTED (후보) · DEPLOYMENT_PENDING.** [Owner 결정](decisions.md#2026-12-23-입시-lab-v2-목표와-공개-정보)과 [단일 명세 PR #15](https://github.com/LC3808/legendstudy-app/pull/15)를 따른다. 두 저장소의 작업 브랜치는 `codex/track-c-v2-20261223`. 공식 main에는 Wiki만 반영한다.
+
+- [APP·Backend 450da223 → 013b75f1](https://github.com/LC3808/legendstudy-app/compare/450da223...013b75f1) · e873a1d7 자료, c64ffc54 Flutter, 013b75f1 SQL 및 상한 보정. APP95 서명본 351d08d1과 별개다. 기존 LAB 4번째 카드, 나의 입시·대학 검색·입시 일정, 학년도 선택, 대학·모집단위 상세, 관심/목표 관리와 대표 3개, 기존 입결 표·그래프, LAB 연결, 고3·N수생 지원 편집·결과 이력 및 D-Day 관리 재사용. 홈 university_news 명칭은 나의 입시로 변경하고 기본 숨김·출시 보류와 기존 설정 revision을 유지한다.
+- [WEB fa96a06 → a025c8e](https://github.com/LC3808/legendstudy-lab/compare/fa96a06...a025c8e) · 0b24959 정적 화면 및 a025c8e 상한 보정. 공통 메뉴·기존 레이아웃과 지원 기록을 재사용한다. /admissions/ 및 search, university, unit, my, calendar 정적 경로에서 UUID·학년도를 조회한다. Track A·B의 2015~2026 채점·최근 3개년 PDF, 내신 v5, 기존 홈 설정 및 WEB 통합은 변경하지 않았다.
+- [SQL 후보](https://github.com/LC3808/legendstudy-app/tree/013b75f1/supabase/candidates/track_c) · universities UUID 유지, admission_university_info / admission_campuses / admission_units / admission_tracks / admissions_history와 별도 admissions_goals. 공개 RPC admissions_search, admissions_university_detail, admissions_unit_detail, admissions_public_outcomes, admissions_calendar. 인증 RPC admissions_my_overview, admissions_goal_save, admissions_goal_delete. 일정 관리자 RPC는 기존 본문 검사 후 기간·단계·서류 및 추가 발표 유형을 확장한다. 기존 권한과 요청 기록을 유지한다.
+- 운영 읽기 기준 관심 665행/398명, 삭제 상태 내신 목표 7행(활성 0), 지원 19행, D-Day 171행. 기존 관심 CRUD·RLS·UNIQUE와 삭제 트리거를 유지하고 한도 검사를 추가한다. 미지정은 모집단위 수에서 제외하고 직접 입력은 공백·대소문자 정규화 후 별도 집계한다. 공개 자료는 사용자 성적과 분리한다. 운영 데이터 변환·복원·쓰기 없음.
+
+### 자료와 검증 범위
+
+| 구분 | 확인한 후보 범위 | 남은 범위 |
+|---|---|---|
+| 대학 | 대교협 시행계획 지역 자료 188개교, 신규 57곳으로 활성 135→192. 기존 별칭 20개 이관 및 fallback. 수요 상위 20곳 중 홈페이지 16곳·입학처 17곳 응답 확인 | 전국 전수 미확정. 통폐합·판독 불명·전문대·계열 및 누락 URL 추가 확인 |
+| 모집 | 연세 서울·미래, 건국 GLOCAL, 단국 죽전·천안, 중앙 서울 6개 캠퍼스. 학년도별 범위 1,537건(시행계획 875, 과거 661, 미래 간호 1). 2028 10개교 4,204값과 별도 확인한 미래 간호 수시 교과우수자 일반형 5명·정시 일반 10명, 지원 자격·최저·반영 요소 | 범위 수는 고유 학과 수와 다르다. 미확인 캠퍼스를 임의 연결하지 않는다. 확정 요강·다른 대학 전형 상세 보강 |
+| 공개 입결 | 4개교 2,668 routes, 13,551지표를 661개 범위의 compact v3로 분할. 2023~2025 미래 간호 114지표로 화면 확인 | 원문 Git 외부·재배포 제한 유지. 5/9 단순 비교·가짜 확률·환산 없음. 운영 RPC 미설치 |
+| 일정 | 기존 9개교 15건 중 검증 공개 10건, PENDING 5건 제외. [대교협 2028 공통 일정 10건](https://www.kcue.or.kr/_upload/news/2026/10/20/application_ab1942705812e69b5fd5bd8277987ab3.pdf#page=51)은 대학별 마감 및 자동 D-Day 대상에서 분리 | 대학별 확정일 추가 대조. [변경 감지 도구](https://github.com/LC3808/legendstudy-app/tree/013b75f1/tool/track_c)는 로컬 SHA·revision·예외 기록만 검증(2건). 운영 Worker 연동 대기 |
+
+- APP 분석 및 9개 파일 86건 통과. 360dp 글자 200%·390dp, 저장 재시도·삭제 확인, 고3 정시 사전 입력·고2 제외. WEB TypeScript·ESLint·52건 및 export 189/189 통과. Chromium 360/390/1440에서 격리 자료와 모의 인증 응답으로 목표 CRUD·충돌 재시도·지원 연결 확인. 마지막 상한 수정 후 APP 위젯 2건, WEB 모델 3건과 타입·린트 재통과.
+- PostgreSQL 17 격리 환경에서 인증·기존 계약 시험용 스키마로 사전 검사→적용→사후 검사→카탈로그·목표·동시성 시험→원복 확인. 타인 차단, 중복·재시도·revision, 상한, 개인 삭제 및 탈퇴, 일정 비공개, 관리자 중복 차단, 활성 135 복귀 및 관리자 본문 일치. 실제 운영 복제본 검증은 아님.
+- Owner 승인 순서. PR #15 설계 병합 별도 결정. 제품 브랜치에서 eb62cf6c의 data/internal_admissions 및 tool/internal_admissions를 임시 추출하고 `python3 -B tool/track_c/package.py --source 추출루트 --out 외부새폴더`로 생성. 최신 백업 및 01_preflight 집계·기존 계약 확인 후 승인 시 02_install 전체 단일 트랜잭션, 03_postflight 대조. 04_rollback은 신규 사용·변경 전 전용이며 신규 대학은 비활성 보존한다. 재설치 전 UUID 대조 필요. 신규 쓰기 후에는 진입 차단·자료 보존 후 별도 복구한다.
+- 운영 적용·WEB 배포·동일 QA 계정 APP↔WEB 상호 조회/수정, 관심·지원·결과·D-Day·다른 LAB, 양 OS 실기기 모두 NOT_TESTED. 생성한 QA 기록만 정리한다. 위젯 보류 해제와 APP95 이후 버전·빌드 결정, 빌드·업로드·스토어 제출·승인·출시 대기. 유료 AI·결제·학교 기출·내신 v6 변경 없음. 환산 OFF.

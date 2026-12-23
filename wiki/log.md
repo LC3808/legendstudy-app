@@ -1,3 +1,7 @@
+## 12/23 [입시 LAB V2](internal-lab-phase0-20261212.md#track-c-v2-20261223)
+
+APP·Backend 013b75f1, WEB a025c8e 전용 브랜치에 구현. 독립 목표와 공개 입결, 격리 SQL 적용·롤백 및 클라이언트 검증. 운영 변경·실계정 교차 검증·출시 대기.
+
 ## 12/23 [APP95 시뮬레이터와 최종 서명본](app-release-89-preparation-20261125.md#app95-v4-20261223)
 
 iPhone 17 Pro·Android LS_phone에서 v4 운영 180회와 자동채점 3,952개 조회, 위젯·내신 간격·PDF UI 확인. 351d08d1 양 OS 재빌드 및 서명 검증 완료. 실기기 QA·업로드·제출 대기.
