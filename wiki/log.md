@@ -1,3 +1,7 @@
+## 12/24 [APP96 최종 제품 리뷰](app96-final-review-claude-20261224.md) Claude
+
+bed8e2bb·370da7f·b09db0f9 기준 대조 PASS, §3 수치 coverage_v4.json 일치. P0 0건·P1 8건·P2 13건. 캡처 4종 중 후보 빌드 화면은 1장뿐이어서 강점·보완 판정과 PDF 본문은 NOT_TESTED. 제품 코드 변경 0.
+
 ## 12/24 [M9 과목별 분석과 PDF 연습](app67-learning-integration-20261111.md#m9-연습-20261224) · PARTIAL
 
 후보 bed8e2bb·370da7f 푸시. 분류 1,942문항 추가, 17,081문항 격리 설치. 듣기 799문항은 분석 전용. APP·WEB 원문 풀이와 채점·이어 풀기·결과 일치. 실계정 HOLD, 실기기 NOT_TESTED, 운영 설치·공개 0건.
