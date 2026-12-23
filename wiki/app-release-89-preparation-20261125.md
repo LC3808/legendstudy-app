@@ -724,3 +724,7 @@ NEXT_PUBLIC_WRONG_NOTE_ENABLED=true NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_
 ### M9 맞춤 세트 검증 20261223
 
 1.0.14(96) 후보 [APP·Backend f7312bf9](https://github.com/LC3808/legendstudy-app/commit/f7312bf952ff4c787a36951daad83b6ae0a7e3d0) 및 [WEB 47dce6f](https://github.com/LC3808/legendstudy-lab/commit/47dce6f0fa66e181b4e57417daded206ce928605)로 진행했다. 위 플래그와 [접근 보호·설치 순서·실행 근거](app67-learning-integration-20261111.md#m9-맞춤-세트-20261223)를 함께 적용한다. QA 서버의 M9_QA_PDF_ORIGIN은 비공개 HTTPS 호스트 한 곳에만 설정한다. 동일 출처·인증·자료 권한·활성 분류·QA RPC가 모두 필요하다. 운영 환경에는 추가하지 않았다. 실제 QA 호스트 접근과 모바일 실기기, 실계정은 미검증이다. 양 플랫폼 IMPLEMENTED, TESTED는 격리 범위다. 서명 빌드부터 스토어 제출까지 보류한다.
+
+### M9 확대 검증 20261223
+
+1.0.14(96) 후보 [APP·Backend 2f0e28d9](https://github.com/LC3808/legendstudy-app/commit/2f0e28d924417b2977378fffdcb2375a58069793) 및 [WEB 2ef95e9](https://github.com/LC3808/legendstudy-lab/commit/2ef95e9f34d1718523cedbc853837c8dad4f4012). [M9.3 설치 순서와 검증](app67-learning-integration-20261111.md#m9-확대-20261223)을 따른다. 양 플랫폼 IMPLEMENTED, TESTED는 격리 범위다. APP95 및 기존 플래그 유지. 실계정 HOLD, 실기기 및 비공개 QA 호스트 NOT_TESTED. 운영 설치·WEB 공개 DEPLOYMENT_PENDING. 서명 빌드·업로드·제출은 진행하지 않았다.

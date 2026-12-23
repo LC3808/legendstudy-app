@@ -4,7 +4,7 @@
 
 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 후보 53,357항목·208시리즈. 공개·환산 OFF.
 
-[M9 세트](app67-learning-integration-20261111.md#m9-맞춤-세트-20261223) PARTIAL · 실계정·운영 보류.
+[M9 15,139](app67-learning-integration-20261111.md#m9-확대-20261223) PARTIAL · 실계정·운영 보류.
 
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
