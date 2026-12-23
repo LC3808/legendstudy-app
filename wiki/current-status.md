@@ -10,6 +10,8 @@
 
 **내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [실물 서비스 v5](internal-lab-phase0-20261212.md#실물-서비스-v5-20261218) → [실물 무인 처리 v4](internal-lab-phase0-20261212.md#실물-무인-처리-v4-20261218) → [실물 AI 판독 v3](internal-lab-phase0-20261212.md#실물-ai-판독-v3-20261218) → [정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 기존 DB 적용·증분 배포 대기. 운영 메뉴·유료 AI OFF.
 
+**입시 TRACK C 기본 설계 DRAFT** [자산 실측·구조·화면·데이터](admissions-service-design-20261223.md). 구현·DB·수집 0. 입결13,551·모집4,204는 main 미포함, `internal_admissions_analyze` 운영 미설치, 환산 OFF 유지.
+
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 
 [1.0.12(94) 급식·수능·홈](app-release-89-preparation-20261125.md#1012-94-20261218) d20d06ea 양OS BUILT·미제출.
@@ -26,7 +28,7 @@
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 
-**PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md): 90시험1913조합. Android계정격리/6건복원PASS·업데이트/iPhone잔여NOT_TESTED. [배지](study-badge-system-v1-design.md#2026-12-08--owner-정책-확정-및-운영-off-설치): 30명82개/기간48보존. [22:48 활성화](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화):H·2분cron·G알림ON,24h720회성공·신규0·지급E2E미검증. [삭제ACK전환](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환): v39/tokenV2ON, 정상수신11/ACK11/pending0;15분/1h/24h PASS·23514/ACK실패0. 무료2CLOSED, 대학심볼/Evolution/essay_growthHOLD. APP89보존, 양기기QA1.0.8(90), 당시 앱배포/Store제출0(현재APP91출시는아래확인). [APP90 최종 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱): 양OSQA/정식서명BUILT·시각승인PASS·업데이트잔여·Claude2종료. [최종 출시 게이트](app-release-89-preparation-20261125.md#2026-12-08-app90-최종-출시-차단-항목-정리).
+**PARTIAL — 출시 잔여 QA/운영 관측.** [성적](task03-result-ux-20261111.md) 90시험1913조합 · [배지](study-badge-system-v1-design.md#2026-12-08-자동-지급-및-신규-알림-운영-활성화) H·cron·G ON, 신규지급E2E NOT_TESTED · [삭제ACK](notification-loading-fix-20261111.md#2026-12-08--토큰-ack-운영-전환) v39/tokenV2 ON 24h PASS · [APP90 폴리싱](student-activation-ui-20261130.md#2026-12-08-app90-최종-정보-위계-폴리싱) BUILT. 무료2 CLOSED, 대학 심볼/Evolution/essay_growth HOLD. [당시 전체 증거 원문](history/status-checkpoints.md#2026-12-06-학습-배지모의고사-성적-통합--current-status에서-이관-2026-12-23).
 
 ## 2026-12-02 학생 활성화 제품 검수
 

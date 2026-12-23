@@ -1,3 +1,7 @@
+## 2026-12-23 [입시 정보 서비스 기본 설계](admissions-service-design-20261223.md) DRAFT
+
+TRACK C 기본 설계. 운영 DB·repo·출시본 코드 교차 확인만 하고 구현·DDL·RPC 배포·수집·배포 0. 실측: `universities` 138행(컬럼 id/slug/name/is_active뿐, 캠퍼스·지역·로고 없음), 관심 665행/398명, 실제 지원 19행, 공식 일정 15행(VERIFIED 10 공개·9개 대학), 환산 catalog 7행/5개 대학, 모집단위·입결·모집인원 테이블 0. `internal_lab_capabilities()` admissions_analysis=false, `internal_admissions_analyze` **운영 미설치**. 입결 13,551지표/2,668 routes와 2028 모집 4,204값/875쌍은 파일에서 재계수해 보고치와 일치 확인했으나 origin/main에 없고 모집 자료는 출시 후보 branch에도 없다. 설계: LAB 탭 4번째 `입시 정보`, 신규 8화면+기존 3재사용, 관심/지원/내신목표 3중 저장 통합, 기존 `student_target_universities` 확장 + 공개 Catalog 7테이블 제안, 보존 검토 7항 응답, C1–C5 단계 출시. 환산 OFF·확률 엔진 0 유지. Owner 결정 10건.
+
 ## 12/23 [차기 APP](app-release-89-preparation-20261125.md#차기-확장-20261223) 90d59c9c PARTIAL · 홈 내신, PDF 승인 대기, 과거 채점 검증 중.
 
 Flutter 61, Deno 48, 격리 PostgreSQL, 과거 추출 2 PASS. 운영 변경 없음.
