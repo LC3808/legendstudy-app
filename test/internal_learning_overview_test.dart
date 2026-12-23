@@ -45,6 +45,14 @@ MockResultRecord mock(
   'attempt_number': attempt,
 });
 void main() {
+  test('mock evidence distinguishes subject from the actual period', () {
+    final changes = mockLearningChanges([
+      mock('a', '2026-10-02', 3),
+      mock('b', '2026-11-02', 2),
+    ], now);
+    expect(changes.single.evidence.period, '2026-10-02 → 2026-11-02');
+    expect(changes.single.evidence.basis, contains('수학'));
+  });
   test(
     'today and current week use interval union and equal elapsed prior week',
     () {

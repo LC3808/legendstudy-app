@@ -170,6 +170,7 @@ class _AdmissionHistoryGraphsState extends State<AdmissionHistoryGraphs> {
             if (series.isNotEmpty)
               AdmissionPublishedTrend(
                 points: series,
+                onYear: (y) => _yearDetail(context, widget.records, anchor, y),
                 unit: '${anchor['unit']}',
                 label:
                     '${route['unit']} · ${route['track']} · ${activeMetric == 'competition_ratio' ? '경쟁률' : '모집인원'}',
@@ -188,7 +189,18 @@ List<LabGradePoint> admissionPublishedSeries(
   Map<String, dynamic> anchor,
 ) {
   final a = anchor['route'] as Map;
-  if (![
+  final extra = [
+    'effective_competition_ratio',
+    'minimum_met_rate',
+  ].contains(anchor['metric_key']);
+  if (extra) {
+    final c = anchor['comparison_contract'];
+    if (c is! Map ||
+        c['official_series_id'] is! String ||
+        c['basis'] is! String) {
+      return [];
+    }
+  } else if (![
     'competition_ratio',
     'recruitment_places',
   ].contains(anchor['metric_key'])) {
@@ -231,6 +243,13 @@ List<LabGradePoint> admissionPublishedSeries(
     }
     final value = double.tryParse('${row['value']}');
     final other = row['comparison_contract'];
+    if (extra &&
+        (other is! Map ||
+            contract is! Map ||
+            other['basis'] != contract['basis'] ||
+            row['metric_key'] == 'minimum_met_rate' && (value ?? 101) > 100)) {
+      return [];
+    }
     if ((contract is Map && contract.containsKey('official_series_id')) ||
         (other is Map && other.containsKey('official_series_id'))) {
       if (seriesId is! String ||
@@ -274,16 +293,61 @@ List<LabGradePoint> admissionPublishedSeries(
   ];
 }
 
+void _yearDetail(
+  BuildContext context,
+  List<Map<String, dynamic>> rows,
+  Map<String, dynamic> anchor,
+  String year,
+) {
+  final a = anchor['route'] as Map;
+  final matches = rows.where((r) {
+    final other = r['route'] as Map;
+    return r['metric_key'] == anchor['metric_key'] &&
+        r['unit'] == anchor['unit'] &&
+        '${other['admission_year']}' == year &&
+        [
+          'university_id',
+          'campus',
+          'unit',
+          'track',
+          'applicant_scope',
+          'phase',
+          'selection_type',
+        ].every((k) => other[k] == a[k]);
+  }).toList();
+  if (matches.length != 1) return;
+  final r = matches.single;
+  final l = r['locator'] as Map;
+  final c = r['comparison_contract'] as Map?;
+  showLabDetails(
+    context,
+    '$year학년도 · ${a['unit']}',
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('${a["track"]} · ${r["value"]} ${r["unit"]}'),
+        if (c?['basis'] is String) Text('${c?["basis"]}'),
+        Text(
+          '${r["source_id"]} · ${l["pdf_page"] == null ? l["section"] : "PDF ${l["pdf_page"]}쪽"} · 표 ${l["table_index"]} · ${l["section"] == "PDF text line" ? "추출 줄" : "행"} ${l["row_index"]} · 열 ${l["column_index"]}',
+        ),
+        SelectableText('${r["source_url"]}'),
+      ],
+    ),
+  );
+}
+
 class AdmissionPublishedTrend extends StatelessWidget {
   const AdmissionPublishedTrend({
     super.key,
     required this.points,
     required this.unit,
     this.label,
+    this.onYear,
   });
   final List<LabGradePoint> points;
   final String unit;
   final String? label;
+  final ValueChanged<String>? onYear;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -306,10 +370,16 @@ class AdmissionPublishedTrend extends StatelessWidget {
         runSpacing: 12,
         children: [
           for (final p in points)
-            Text(
-              '${p.label}  ${p.value == null ? '—' : '${p.value} $unit'}',
-              style: AppTokens.secondary,
-            ),
+            if (p.value != null && onYear != null)
+              TextButton(
+                onPressed: () => onYear!(p.label),
+                child: Text('${p.label}  ${p.value} $unit'),
+              )
+            else
+              Text(
+                '${p.label}  ${p.value == null ? '—' : '${p.value} $unit'}',
+                style: AppTokens.secondary,
+              ),
         ],
       ),
       const SizedBox(height: LabSpace.caption),
@@ -350,4 +420,140 @@ class _PublishedLine extends CustomPainter {
   @override
   bool shouldRepaint(covariant _PublishedLine oldDelegate) =>
       oldDelegate.points != points;
+}
+
+const _breakdowns = {
+  '경쟁률': ['competition_ratio', 'effective_competition_ratio'],
+  '수능최저 충족률': ['minimum_met_rate'],
+  '충원비율': ['supplementary_ratio'],
+  '수학 선택과목 · 최종등록자 전체': [
+    'statistics_share',
+    'calculus_share',
+    'geometry_share',
+  ],
+  '탐구 선택과목 · 최종등록자 전체': ['social_share', 'science_share', 'mixed_share'],
+  '영역별 백분위 · 최종등록자 상위 80%': [
+    'korean_percentile_mean',
+    'math_percentile_mean',
+    'inquiry_percentile_mean',
+    'combined_percentile_mean',
+  ],
+  '환산점수 · 최종등록자': ['converted_score_cut_50', 'converted_score_cut_70'],
+};
+
+/// One route per card. Preserve the published denominator even when shares
+/// round to a total other than 100. Never plot an unreported cell as zero.
+class PublishedBreakdown extends StatelessWidget {
+  const PublishedBreakdown({
+    super.key,
+    required this.rows,
+    required this.history,
+  });
+  final List<Map<String, dynamic>> rows, history;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = <Widget>[];
+    for (final group in _breakdowns.entries) {
+      final matching = <Map<String, dynamic>>[];
+      for (final k in group.value) {
+        final cells = rows.where((r) => r['metric_key'] == k).toList();
+        if (cells.length != 1) continue;
+        final r = cells.single;
+        final c = r['comparison_contract'];
+        final v = double.tryParse('${r["value"]}');
+        if (c is! Map ||
+            c['basis'] is! String ||
+            c['metric_label'] is! String ||
+            r['value_status'] != 'reported' ||
+            v == null ||
+            !v.isFinite ||
+            v < 0 ||
+            (r['unit'] == '%' && k != 'supplementary_ratio' && v > 100) ||
+            (r['unit'] == '백분위' && v > 100)) {
+          continue;
+        }
+        matching.add(r);
+      }
+      if (matching.isEmpty) continue;
+      final scale = matching.fold<double>(
+        ['%', '백분위'].contains(matching.first['unit']) ? 100 : 1,
+        (s, r) {
+          final n = double.parse('${r["value"]}');
+          return n > s ? n : s;
+        },
+      );
+      entries.add(Text(group.key, style: LabText.card));
+      if (group.key.contains('선택과목')) {
+        entries.add(
+          const Text('응시 분포이며 과목별 합격 유불리를 뜻하지 않습니다.', style: AppTokens.caption),
+        );
+      }
+      for (final r in matching) {
+        final c = r['comparison_contract'] as Map;
+        final label = r['metric_key'] == 'competition_ratio'
+            ? '명목 경쟁률'
+            : c['metric_label'];
+        final detail = '$label  ${r["value"]} ${r["unit"]}';
+        final loc = r['locator'] as Map;
+        final route = r['route'] as Map;
+        entries.add(
+          TextButton(
+            onPressed: () => showLabDetails(
+              context,
+              detail,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${route["admission_year"]}학년도 · ${route["unit"]} · ${route["track"]}',
+                  ),
+                  Text('${c["basis"]}'),
+                  Text(
+                    '${r["source_id"]} · PDF ${loc["pdf_page"]}쪽 · 표 ${loc["table_index"]} · ${loc["section"] == "PDF text line" ? "추출 줄" : "행"} ${loc["row_index"]} · 열 ${loc["column_index"]}',
+                  ),
+                  SelectableText('${r["source_url"]}'),
+                ],
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(detail),
+                Text('${c["basis"]}', style: AppTokens.caption),
+                ExcludeSemantics(
+                  child: LinearProgressIndicator(
+                    value: double.parse('${r["value"]}') / scale,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        if ([
+          'effective_competition_ratio',
+          'minimum_met_rate',
+        ].contains(r['metric_key'])) {
+          final points = admissionPublishedSeries(history, r);
+          if (points.isNotEmpty) {
+            entries.add(
+              AdmissionPublishedTrend(
+                points: points,
+                onYear: (y) => _yearDetail(context, history, r, y),
+                unit: '${r["unit"]}',
+                label: '$label · ${c["series_note"] ?? ""}',
+              ),
+            );
+          }
+        }
+      }
+    }
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: const Text('공식 지표 그래프'),
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: entries,
+    );
+  }
 }

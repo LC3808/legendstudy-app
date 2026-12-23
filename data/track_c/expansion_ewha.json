@@ -1,0 +1,317 @@
+{
+  "calendar": {
+    "events": [
+      {
+        "end": "2027-01-06T17:00:00+09:00",
+        "event_key": "ac54b92b-751c-558f-b514-c9f6901e5fd2",
+        "event_type": "APPLICATION_PERIOD",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "정시 전체",
+        "start": "2027-01-04T10:00:00+09:00"
+      },
+      {
+        "end": "2027-01-07T17:00:00+09:00",
+        "event_key": "4686e1d8-4586-559e-b0ee-e672d8c57b63",
+        "event_type": "DOCUMENT_SUBMISSION",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "정시 서류 제출 해당자 온라인 제출",
+        "start": "2027-01-04T10:00:00+09:00"
+      },
+      {
+        "date": "2027-01-14",
+        "event_key": "30531f78-b8f6-5880-8a05-27f7cbfc2804",
+        "event_type": "STAGE_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능(예체능실기전형) 조형예술대학",
+        "stage": 1
+      },
+      {
+        "date": "2027-01-17",
+        "event_key": "12129f7e-0912-5c10-bbef-b65c063226b8",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능(예체능실기전형) 조형예술대학"
+      },
+      {
+        "date": "2027-01-14",
+        "event_key": "e0ca8369-e15e-5f70-9959-b48500079aa8",
+        "event_type": "STAGE_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능(예체능실기전형) 신산업융합대학 체육과학부",
+        "stage": 1
+      },
+      {
+        "date": "2027-01-23",
+        "event_key": "d3f2d227-7810-53c9-b236-11400ac982f1",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능(예체능실기전형) 신산업융합대학 체육과학부"
+      },
+      {
+        "date": "2027-01-14",
+        "event_key": "005565bf-a6dd-56bc-a664-eb6b82670782",
+        "event_type": "STAGE_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "실기/실적(예체능실기전형) 조형예술대학 디자인학부",
+        "stage": 1
+      },
+      {
+        "date": "2027-01-17",
+        "event_key": "f35c356d-40dc-5ef1-b00e-ac520443c60c",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "실기/실적(예체능실기전형) 조형예술대학 디자인학부"
+      },
+      {
+        "date": "2027-01-14",
+        "event_key": "e3d68664-1de8-5389-8576-ba6c112fec2b",
+        "event_type": "STAGE_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능/실기/실적(기회균형전형) 조형예술대학",
+        "stage": 1
+      },
+      {
+        "date": "2027-01-17",
+        "event_key": "ddc9ba28-1a8f-56a1-b053-7c7ff2fc58d9",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능/실기/실적(기회균형전형) 조형예술대학"
+      },
+      {
+        "date": "2027-01-14",
+        "event_key": "b0e73bcd-b93c-507b-918e-6af5a2b14efa",
+        "event_type": "STAGE_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능/실기/실적(기회균형전형) 신산업융합대학 체육과학부",
+        "stage": 1
+      },
+      {
+        "date": "2027-01-23",
+        "event_key": "dd880287-7ee5-5447-b331-cc14f0d6ac81",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능/실기/실적(기회균형전형) 신산업융합대학 체육과학부"
+      },
+      {
+        "end": "2027-01-15",
+        "event_key": "50003123-859a-5d54-a52c-66160a21980e",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "실기/실적(예체능실기전형) 음악대학",
+        "start": "2027-01-13"
+      },
+      {
+        "end": "2027-01-15",
+        "event_key": "782fa721-b510-5dfc-82fe-53b6cabe37f8",
+        "event_type": "PRACTICAL",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "수능/실기/실적(기회균형전형) 음악대학",
+        "start": "2027-01-13"
+      },
+      {
+        "date": "2027-02-04",
+        "event_key": "68b7dcf4-8e22-5f69-ae0f-cf8f6b2a7147",
+        "event_type": "INITIAL_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "정시 최종 합격자 및 장학생 발표",
+        "tentative": true
+      },
+      {
+        "daily_window": [
+          "09:00",
+          "16:00"
+        ],
+        "end": "2027-02-12T16:00:00+09:00",
+        "event_key": "70961a57-7357-5fad-b835-c98253c0651b",
+        "event_type": "REGISTRATION_DEADLINE",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "정시 등록금 납부",
+        "start": "2027-02-10T09:00:00+09:00"
+      },
+      {
+        "end": "2027-02-17T18:00:00+09:00",
+        "event_key": "aeee9b7d-8c41-5668-bb92-1d4e18e00df6",
+        "event_type": "ADDITIONAL_RESULT",
+        "pdf_pages": [
+          10
+        ],
+        "scope": "정시 미등록 충원 발표 마감"
+      }
+    ],
+    "phase": "정시",
+    "sha256": "b00b851d9b9bb7e75f7bcacd0a333c6e303ba882419f5ad9a244887a6a3773c2",
+    "source_url": "https://admission.ewha.ac.kr/upload/GUIDES/20260901162227VPFXS9.pdf",
+    "timezone": "Asia/Seoul",
+    "verification_status": "PENDING",
+    "year": 2027
+  },
+  "checked_on": "2026-12-23",
+  "comparison_allowed": false,
+  "history": {
+    "campus_uuid": null,
+    "changes": [
+      "2024 교과80 면접20 일괄, 진로선택 10%",
+      "2025 1단계 교과100 5배수, 2단계 1단계80 면접20, 진로선택20%",
+      "2026 교과100 일괄, 국수영탐 2개 등급 합 5 이내, 지원 자격 변경"
+    ],
+    "descriptive_candidates": 72,
+    "evidence": [
+      {
+        "campus": "이화여자대학교[본교]",
+        "section": "con_11",
+        "sha256": "c88a602c1e4eddffdecd736dc5d249ebf117fe850a5af069cfe0ddecbee2397c",
+        "table": 0,
+        "url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2025&unvCd=0000163"
+      },
+      {
+        "campus": "이화여자대학교[본교]",
+        "section": "con_11",
+        "sha256": "4b6604a3262e6baa2abd6279c610be9602f539363cfe908528aae0c5a250a1ca",
+        "table": 0,
+        "url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000163"
+      }
+    ],
+    "grade_comparison": false,
+    "links_sha256": "6ca4e730fc5c9e2580ad1eec7cea6b07acb02448aa3982028ee2897d13ef65f7",
+    "metrics": [
+      "school_grade_cut_50",
+      "school_grade_cut_70"
+    ],
+    "pdf_pages": [
+      3,
+      4
+    ],
+    "population": "최종등록자",
+    "track": "학생부교과(고교추천전형)",
+    "years": [
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "prediction_allowed": false,
+  "public": false,
+  "raw_redistribution": false,
+  "results": {
+    "board": "https://admission.ewha.ac.kr/admission/html/ewharo/noticeView.asp?idx=15334",
+    "locator": "1-based PDF page, data row, value column excluding labels",
+    "rows_sha256": "f92028e34e53c258479400c2998e00ffba00f785c64acf7512b987a6a770f43c",
+    "scopes": [
+      {
+        "cells": 294,
+        "metrics": [
+          "모집인원",
+          "경쟁률",
+          "충원인원",
+          "최초합격자평균",
+          "최종등록자평균",
+          "학생부등급50%컷",
+          "학생부등급70%컷"
+        ],
+        "pdf_pages": [
+          3,
+          4
+        ],
+        "phase": "수시",
+        "reported": 294,
+        "routes": 42,
+        "track": "학생부교과(고교추천전형)"
+      },
+      {
+        "cells": 406,
+        "metrics": [
+          "모집인원",
+          "경쟁률",
+          "충원인원",
+          "최초합격자평균",
+          "최종등록자평균",
+          "학생부등급50%컷",
+          "학생부등급70%컷"
+        ],
+        "pdf_pages": [
+          5,
+          6,
+          7
+        ],
+        "phase": "수시",
+        "reported": 406,
+        "routes": 58,
+        "track": "학생부종합(미래인재전형-서류형)"
+      },
+      {
+        "cells": 217,
+        "metrics": [
+          "모집인원",
+          "경쟁률",
+          "충원인원",
+          "최초합격자평균",
+          "최종등록자평균",
+          "학생부등급50%컷",
+          "학생부등급70%컷"
+        ],
+        "pdf_pages": [
+          8
+        ],
+        "phase": "수시",
+        "reported": 193,
+        "routes": 31,
+        "track": "학생부종합(미래인재전형-면접형)"
+      },
+      {
+        "cells": 110,
+        "metrics": [
+          "모집인원(이월포함)",
+          "충원인원",
+          "경쟁률",
+          "국수탐평균백분위50%컷",
+          "국수탐평균백분위70%컷"
+        ],
+        "pdf_pages": [
+          9
+        ],
+        "phase": "정시",
+        "reported": 110,
+        "routes": 22,
+        "track": "수능(수능전형)"
+      }
+    ],
+    "sha256": "2f1cf013340ecb2b17d57b61fccf0db59b98eff6009b2298ab2b5e08039ee4dc",
+    "source_url": "https://admission.ewha.ac.kr/common/download.File.asp?strRealFileName=/upload/BBS0004/20260528160210YBS9YB.PDF&strFileName=%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80+%EC%97%85%EB%A1%9C%EB%93%9C%EC%9A%A9%5D+2024%2D2026%ED%95%99%EB%85%84%EB%8F%84%5F%EC%A0%84%ED%98%95%EA%B2%B0%EA%B3%BC%5F%EC%9E%85%ED%95%99%EC%BD%98%EC%84%9C%ED%8A%B8%5F%EB%B0%B0%EB%B6%80%EC%9E%90%EB%A3%8C%2Epdf",
+    "year": 2026
+  },
+  "status": "PENDING_SCOPE_REVIEW",
+  "university": "이화여자대학교",
+  "university_id": "fdc7e693-15a2-47fc-b080-4f14e9274d95"
+}

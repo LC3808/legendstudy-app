@@ -1,0 +1,52 @@
+{
+  "year": 2028,
+  "kind": "시행계획",
+  "rule": "adiga-2028-summary-1:p3:v1",
+  "sources": [
+    {
+      "id": "adiga-2028-summary-1",
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=1",
+      "source_sha256": "51b01215ae6492fef4872d55b696a535dc454ecd0a99a305f61d3e59ab64e87d"
+    },
+    {
+      "id": "adiga-2028-summary-4",
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=4",
+      "source_sha256": "1652f182636ba39a9ab2ccb39da16ba383486fcfca68ea14298e27f5b1536a19"
+    }
+  ],
+  "zero_classes": {
+    "REGULAR_IF_EARLY_UNFILLED": 7921,
+    "REGULAR_MIXED_정원내": 937,
+    "EARLY_UNASSIGNED_정원외": 293,
+    "REGULAR_MIXED_정원외": 74,
+    "EARLY_MIXED_정원외": 36,
+    "EARLY_MIXED_정원내": 3
+  },
+  "held": 1343,
+  "additional_confirmed_seats": 0,
+  "inactive_separate": {
+    "plan": 328,
+    "ratios": 15
+  },
+  "ratio_rows": 773,
+  "conditional_rows": 517,
+  "conditional_links": 2211,
+  "institutions": 82,
+  "scope_only": 256,
+  "conditions": {
+    "inquiry_percent": 29,
+    "history_required": 2,
+    "inquiry_selection": 30,
+    "math_science_career_credit_bonus_percent": 1,
+    "history_bonus": 2,
+    "english_and_history": 10,
+    "history_points_by_grade": 12,
+    "inquiry_transform": 8,
+    "english_transform": 8
+  },
+  "detail_texts": 469,
+  "rows_with_structured_rules": 94,
+  "private_sha256": "ec863d7882e2d49c16629e5919b8d777a8e8394c813f32cab42157e73a9d3918",
+  "public": false,
+  "conversion": false
+}

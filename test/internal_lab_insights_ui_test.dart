@@ -31,6 +31,39 @@ class PendingInsightGrades extends MemoryGradeRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  if (const bool.fromEnvironment('APP96_QA')) {
+    testWidgets('compact study evidence retains missing prior period', (
+      tester,
+    ) async {
+      final now = DateTime.utc(2026, 12, 12, 3).millisecondsSinceEpoch;
+      final records = [
+        StudyRecord(
+          id: 'study',
+          startedMs: now - 60000,
+          endedMs: now,
+          segments: [ActiveSegment(0, 60000)],
+          subject: '영어',
+        ),
+      ];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: LearningInsightPresentation(
+                summary: buildLearningOverview(records, now),
+                records: records,
+                onStart: () {},
+                compact: true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('공부 시간 집계 근거'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('지난주 같은 기간에 비교할 기록이 없어요.'), findsOneWidget);
+    });
+  }
   setUpAll(() async {
     if (const bool.fromEnvironment('UI_RENDER')) {
       for (final family in ['Roboto', 'Ahem']) {

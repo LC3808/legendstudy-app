@@ -35,6 +35,10 @@ void main() {
         ),
       );
       expect(
+        find.textContaining('동일 기준 1개 중 반복 보완 1개'),
+        version == 'v1' ? findsOneWidget : findsNothing,
+      );
+      expect(
         find.textContaining('최근 두 회차'),
         version == 'v1' ? findsOneWidget : findsNothing,
       );

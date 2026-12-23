@@ -120,6 +120,27 @@ class LearningInsightPresentation extends StatelessWidget {
                   ),
                 ),
               ],
+              if (const bool.fromEnvironment('APP96_QA') &&
+                  !loading &&
+                  summary.weekMs != null)
+                TextButton(
+                  onPressed: () => showLabDetails(
+                    context,
+                    '공부 시간 집계 근거',
+                    Text(
+                      [
+                        '한국 시간 기준 월요일 0시부터 조회 시점까지 기록된 공부 시간입니다.',
+                        '이번 주 ${recordedStudyDuration(summary.weekMs!)}',
+                        if (summary.priorComparableMs case final int prior)
+                          '지난주 같은 시간대 ${recordedStudyDuration(prior)}'
+                        else
+                          '지난주 같은 기간에 비교할 기록이 없어요.',
+                        '겹치는 시간은 한 번만 세고, 기록이 없는 기간은 비교에서 제외합니다.',
+                      ].join('\n'),
+                    ),
+                  ),
+                  child: const Text('공부 시간 집계 근거'),
+                ),
             ],
           ),
         ),
@@ -301,7 +322,7 @@ class _Change extends StatelessWidget {
         Text(change.label, style: AppTokens.secondary),
         const SizedBox(height: LabSpace.caption),
         Text(
-          change.label.startsWith('모의고사') ? '공식 기준 첫 채점' : '입력한 최근 두 학기 평균',
+          change.exam ? '공식 기준 첫 채점' : '입력한 최근 두 학기 평균',
           style: AppTokens.caption,
         ),
         const SizedBox(height: LabSpace.gap),
@@ -340,7 +361,13 @@ class _Change extends StatelessWidget {
             Text(
               const bool.fromEnvironment('APP96_QA') &&
                       change.sourceIds.length == 2
-                  ? change.evidence.detail
+                  ? [
+                      change.evidence.detail,
+                      if (change.exam)
+                        '채점 등급만으로 대학의 표준점수·탐구 백분위를 대신할 수 없어요.'
+                      else
+                        '교과 평균에는 대학별 반영 과목과 출결·봉사 점수가 적용되지 않아요.',
+                    ].join('\n')
                   : change.basis,
             ),
           ),

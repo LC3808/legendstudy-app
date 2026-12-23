@@ -133,6 +133,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
     'conversion_maximum': '환산 만점',
     'school_grade_mean': '등록자 평균 등급',
   };
+  String name(Map<String, dynamic> r) =>
+      ((r['comparison_contract'] as Map?)?['metric_label'] ??
+              labels[r['metric_key']] ??
+              r['metric_key'])
+          .toString();
   @override
   Widget build(BuildContext context) {
     final rows = records;
@@ -353,11 +358,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      labels[r['metric_key']] ??
-                                          r['metric_key'] as String,
-                                      style: AppTokens.caption,
-                                    ),
+                                    Text(name(r), style: AppTokens.caption),
+                                    if (r['comparison_contract'] case {
+                                      'basis': String basis,
+                                    })
+                                      Text(basis, style: AppTokens.caption),
                                     Text(
                                       r['value'] == null
                                           ? '—'
@@ -382,6 +387,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                           ],
                         ),
                       ),
+                      PublishedBreakdown(rows: group, history: rows),
                       TextButton.icon(
                         icon: const Icon(Icons.source_outlined),
                         label: const Text('원문과 지표 기준'),
@@ -427,7 +433,11 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                               ),
                               for (final r in group)
                                 Text(
-                                  '${labels[r['metric_key']] ?? r['metric_key']} · ${(r['locator'] as Map)['pdf_page'] != null ? 'PDF ${(r['locator'] as Map)['pdf_page']}쪽 · ' : ''}표 ${(r['locator'] as Map)['table_index']}, 행 ${(r['locator'] as Map)['row_index']}, 열 ${(r['locator'] as Map)['column_index']} (0부터)',
+                                  '${name(r)} · ${(r['comparison_contract'] as Map?)?['basis'] ?? ""} · ${(r['locator'] as Map)['pdf_page'] != null ? 'PDF ${(r['locator'] as Map)['pdf_page']}쪽 · ' : ''}표 ${(r['locator'] as Map)['table_index']}, 행 ${(r['locator'] as Map)['row_index']}, 열 ${(r['locator'] as Map)['column_index']} ${(r['locator'] as Map)['pdf_page'] == null
+                                      ? '(0부터)'
+                                      : (r['locator'] as Map)['section'] == 'PDF text line'
+                                      ? '(추출 줄 기준)'
+                                      : '(1부터)'}',
                                 ),
                               TextButton(
                                 onPressed: () {

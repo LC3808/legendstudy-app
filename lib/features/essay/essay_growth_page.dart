@@ -565,6 +565,10 @@ class RoundEvidence extends StatelessWidget {
       children: [
         if (b.previousReviews.isNotEmpty) ReviewProgress(b.previousReviews),
         if (repeated.isNotEmpty) ...[
+          Text(
+            '동일 기준 ${changes.length}개 중 반복 보완 ${repeated.length}개',
+            style: AppTokens.caption,
+          ),
           const Text('최근 두 회차 모두 보완이 필요한 평가 요소', style: AppTokens.cardTitle),
           for (final c in repeated)
             ExpansionTile(
@@ -572,6 +576,8 @@ class RoundEvidence extends StatelessWidget {
               title: Text('평가 요소 ${b.rubric.indexOf(c.after) + 1} · 두 회차 비교'),
               children: [
                 GrowthCriterionTitle(name: c.after.name),
+                if (c.direction == 'IMPROVED')
+                  const Text('직전보다 개선됐지만 추가 보완이 필요해요.'),
                 Text('직전 · ${c.before.feedback}'),
                 Text('최근 · ${c.after.feedback}'),
               ],
