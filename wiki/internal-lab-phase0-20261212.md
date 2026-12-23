@@ -1059,3 +1059,13 @@ Owner 실기기 피드백에 따라 교과·과목 구분, 이수 상태, 자료
 - Git 원본과 편입 파일 SHA256 56/56 일치. 커밋 본문에 경로순 공통 해시 목록을 기록했다. 입결 records 13,551개, 고유 route_id 2,668개, 2028 모집 4,204값, 고유 (university_id, unit) 875쌍, catalog key 7개 재계수 PASS. 28,460,887바이트 입결 파일은 기존 Git 객체 그대로 유지.
 - [기본 40개](assets/official-data-20261212/verification.json)와 [확장 12개](assets/admissions-expansion-20261212/verification.json)는 12/12 기록이다. 12/23 Downloads/LegendStudy_OfficialAdmissions_20261212 경로 부재. official-source-snapshot.tar.gz 및 official-source-expansion-20261212.tar.gz 실물 무결성 NOT_TESTED. 재현 전 비공개 백업에서 찾아 각 기록의 bytes·SHA256 대조 필요. 원문 Git 편입·공개 재배포 금지 유지.
 - 공개 자료 관측과 파생값의 출처·판본을 유지하고 과거 기록을 갱신하지 않았다. 학생 식별·지원·결과·동의 범위 변경 없음. Track A·B, APP95, APP/WEB UI 변경 없음. 운영 DB 반입·RPC 배포·환산 활성화 없음.
+
+### 12/23 원문 복구 재검증 PARTIAL
+
+Mac 휴지통 23항목, 로컬·OneDrive 동기화 경로와 Google Drive 검색에서 당시 압축본 미발견. Time Machine 대상·로컬 snapshot 없음. 오프라인 백업 존재 여부는 미확인. 확장 12건은 기존 archive.entries로 식별했고 기본 40건은 개별 색인이 없어 e782a722 출처 레지스트리의 나머지 고유 해시로 구성했다. 옛 압축본 복원 여부는 미확인이다.
+
+기존 URL 52건 재수집 후 Git 밖 사용자 전용 ~/LegendStudy_Private/Admissions_20261212/ 에 보관했다. verification.json에 URL·시각·기대/실측 SHA256·크기·검증 결과 기록. 새 압축본을 다시 열어 구성 파일 52개 해시 재검증 PASS. 공개 재배포 금지, 기존 기준 데이터 유지.
+
+- matches-20261223.tar.gz 27건(기본 20·확장 7) 동일. SHA256 `5e13b8ad0d81d1df470dd512e61d6ced23de5698ad06e256e32861205c0237f4`.
+- different-20261223.tar.gz 25건(기본 20·확장 5) 상이. SHA256 `3e4689196dabb94c835dd35fb8de50550e448bab041daa9fd67f8622d29ecb68`. HTML 24건 및 연세대 서울 2028_plan.pdf(311284 → 311283 bytes). 과거 사본 확보 시 원래 해시 대조 필요. 환산 근거 교체·활성화 없음.
+- 기존 추출기로 어디가 HTML 15건 12,957지표 및 건국 GLOCAL PDF 594지표 재추출. 원문 SHA와 그에 의존하는 행 ID 제외 전체 필드 13,551개 레코드 일치, 누락 0. 나머지 변경 HTML 9건과 연세대 PDF 내용 동일성은 NOT_TESTED.
