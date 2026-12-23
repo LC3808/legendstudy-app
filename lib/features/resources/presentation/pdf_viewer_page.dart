@@ -1,4 +1,5 @@
-import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../analytics/usage_actions.dart';
 import '../../analytics/domain/analytics_events.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/ephemeral_pdf_loader.dart';
+import '../../../core/theme/app_theme.dart';
 import 'pdf_download_action.dart';
 import '../data/trusted_resolver_client.dart';
 
@@ -24,8 +26,14 @@ class PdfViewerRouteArgs {
     this.resourceId,
     this.resourceType = 'other',
     this.contentSlug,
+    this.fromWrongNote = false,
+    this.pageHint,
+    this.requireVerifiedPaper = false,
   });
 
+  final bool requireVerifiedPaper;
+  final bool fromWrongNote;
+  final (String, int)? pageHint;
   final String title;
   final ResourceDelivery delivery;
   final bool ephemeral;
@@ -45,12 +53,19 @@ class PdfViewerPage extends ConsumerStatefulWidget {
 }
 
 class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
+  int _initialPage = 1;
+  static String _digest(Uint8List bytes) => sha256.convert(bytes).toString();
   int _attempt = 0;
   bool _viewRecorded = false;
   void _recordView(PdfDocument document, PdfViewerController controller) {
     if (!mounted || _viewRecorded) return;
     _viewRecorded = true;
     ref.read(usageActionsProvider).feature(AnalyticsEvents.pdfView);
+    if (widget.args?.fromWrongNote == true) {
+      ref
+          .read(usageActionsProvider)
+          .feature(AnalyticsEvents.wrongNotePaperView);
+    }
   }
 
   Future<Uint8List>? _bytes;
@@ -62,7 +77,8 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
 
   void _load() {
     final args = widget.args;
-    if (args?.ephemeral == true && args?.delivery.uri != null) {
+    if ((args?.ephemeral == true || args?.pageHint != null) &&
+        args?.delivery.uri != null) {
       _bytes = _loadCurrent(args!);
     }
   }
@@ -76,7 +92,17 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     }
     if (uri == null) throw StateError('자료를 열 수 없어요.');
     if (!mounted) throw StateError('자료를 열 수 없어요.');
-    return ref.read(ephemeralPdfLoaderProvider)(uri);
+    final bytes = await (args.ephemeral
+        ? ref.read(ephemeralPdfLoaderProvider)(uri)
+        : loadMappedFile(uri));
+    final hint = args.pageHint;
+    if (hint != null && await compute(_digest, bytes) == hint.$1) {
+      _initialPage = hint.$2;
+    } else {
+      if (args.requireVerifiedPaper) throw StateError('PAPER_REVISION_CHANGED');
+      _initialPage = 1;
+    }
+    return bytes;
   }
 
   void _retry() => setState(() {
@@ -93,25 +119,40 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     final usable =
         delivery?.kind == ResourceDeliveryKind.externalFile && uri != null;
     return Scaffold(
-      appBar: AppBar(title: Text(args?.title ?? '자료 보기')),
+      appBar: AppBar(
+        title: Text(
+          args?.title ?? '자료 보기',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       bottomNavigationBar: args?.resourceId == null
           ? null
           : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: PdfDownloadAction(
-                  resourceId: args!.resourceId!,
-                  postId: sourceFallback?.path.replaceAll('/', '') ?? '',
-                  resourceType: args.resourceType,
-                  screen: 'pdf_viewer',
-                  contentSlug: args.contentSlug,
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: AppTokens.surface,
+                  border: Border(top: BorderSide(color: AppTokens.divider)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: PdfDownloadAction(
+                    resourceId: args!.resourceId!,
+                    postId: sourceFallback?.path.replaceAll('/', '') ?? '',
+                    resourceType: args.resourceType,
+                    screen: 'pdf_viewer',
+                    contentSlug: args.contentSlug,
+                  ),
                 ),
               ),
             ),
       body: usable
           ? KeyedSubtree(
               key: ValueKey(_attempt),
-              child: args!.ephemeral
+              child: args!.ephemeral || args.pageHint != null
                   ? FutureBuilder<Uint8List>(
                       future: _bytes,
                       builder: (context, snapshot) {
@@ -126,7 +167,8 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                         }
                         return PdfViewer.data(
                           snapshot.data!,
-                          sourceName: '자료',
+                          sourceName: 'pdf-${identityHashCode(snapshot.data)}',
+                          initialPageNumber: _initialPage,
                           params: PdfViewerParams(
                             onViewerReady: _recordView,
                             errorBannerBuilder:

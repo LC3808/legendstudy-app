@@ -1,0 +1,16 @@
+{
+  "passed": 10,
+  "tests": [
+    "Q01 no approval fails closed",
+    "Q02 changed source stops before payout",
+    "Q08 result mismatch rolls back grants periods and gate",
+    "Q09 notification failure rolls back complete payout",
+    "Q03 exact frozen payout and period counts",
+    "Q04 one bundle and one notification",
+    "Q05 feed open but automatic delivery and executor OFF",
+    "Q10 recipient can view awarded badges and grouped celebration",
+    "Q06 replay cannot pay or notify again",
+    "Q07 original study untouched"
+  ],
+  "production_changed": false
+}

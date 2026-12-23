@@ -1,0 +1,3619 @@
+{
+  "schema_version": 1,
+  "operations": "CANDIDATE_ONLY_NOT_PRODUCTION",
+  "precedence": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "policies": [
+    {
+      "id": "431d7fe7-0188-5dab-85ae-5e5516f7d30e",
+      "key_id": "7e81ccfa-abdd-5197-8f75-07a62783dc12",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2024,
+        "exam_subject_id": "a0329529-9482-5e37-8c2d-4e6b75d7a83d"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=253687&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=253687",
+        "sha256": "806065c07ebe5a91d6156b6705a09f395712244333b60a25c770b21052579dce",
+        "page": 11,
+        "table_bbox": [
+          101.705,
+          198.62300000000005,
+          493.295,
+          421.339
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2024-06-english-공통-v1",
+          "version": 1,
+          "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+          "exam_subject_id": "a0329529-9482-5e37-8c2d-4e6b75d7a83d",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "공통",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "month": 6,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2024-06-04",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2024,
+        "academic_year": 2025,
+        "month": 6,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "23c04d67-8f40-5e9e-8dd7-4cae577ad4a3",
+      "key_id": "0f293981-07f9-55cd-9541-f251db33ff15",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2024,
+        "exam_subject_id": "791e7ca1-2637-56e2-b5d6-8bdbcb523115"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=253687&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=253687",
+        "sha256": "806065c07ebe5a91d6156b6705a09f395712244333b60a25c770b21052579dce",
+        "page": 12,
+        "table_bbox": [
+          101.705,
+          198.62300000000005,
+          493.295,
+          421.339
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2024-06-korean_history-공통-v1",
+          "version": 1,
+          "exam_id": "1ce76c57-5025-541b-b190-cdc7cf485c5b",
+          "exam_subject_id": "791e7ca1-2637-56e2-b5d6-8bdbcb523115",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "공통",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "month": 6,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2024-06-04",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2024,
+        "academic_year": 2025,
+        "month": 6,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "58e255e5-c185-5252-84af-7908d6498723",
+      "key_id": "ac9b848a-8c84-592f-a9bd-a8a8525e2568",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "execution_year": 2024,
+        "exam_subject_id": "02e13c24-66fc-54ae-815b-1ba22216b750"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=260675&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=260675",
+        "sha256": "5c5139af949f9d3fb690d9ce9e7167731e5b8b718ac7834b09c1ee1deb0ff54c",
+        "page": 10,
+        "table_bbox": [
+          101.705,
+          198.62300000000005,
+          493.295,
+          421.339
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2024-11-english-홀수형-v1",
+          "version": 1,
+          "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+          "exam_subject_id": "02e13c24-66fc-54ae-815b-1ba22216b750",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "홀수형",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2024-11-14",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2024,
+        "academic_year": 2025,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "f81e64ac-5a75-5526-a6db-163164057278",
+      "key_id": "5af291aa-f5ea-50ef-97da-70f14b96f6d2",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "execution_year": 2024,
+        "exam_subject_id": "02e13c24-66fc-54ae-815b-1ba22216b750"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=260675&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=260675",
+        "sha256": "5c5139af949f9d3fb690d9ce9e7167731e5b8b718ac7834b09c1ee1deb0ff54c",
+        "page": 10,
+        "table_bbox": [
+          101.705,
+          198.62300000000005,
+          493.295,
+          421.339
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2024-11-english-짝수형-v1",
+          "version": 1,
+          "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+          "exam_subject_id": "02e13c24-66fc-54ae-815b-1ba22216b750",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "짝수형",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2024-11-14",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2024,
+        "academic_year": 2025,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "fa916ad6-75a6-562e-bb16-a463baba6ecf",
+      "key_id": "56a60087-b7ea-5a2f-9691-36dae902286e",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "execution_year": 2024,
+        "exam_subject_id": "2d95dec9-7f43-5c0b-9937-f4b027b5b5b9"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=260675&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=260675",
+        "sha256": "5c5139af949f9d3fb690d9ce9e7167731e5b8b718ac7834b09c1ee1deb0ff54c",
+        "page": 11,
+        "table_bbox": [
+          101.705,
+          198.62300000000005,
+          493.295,
+          421.339
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2024-11-korean_history-홀수형-v1",
+          "version": 1,
+          "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+          "exam_subject_id": "2d95dec9-7f43-5c0b-9937-f4b027b5b5b9",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "홀수형",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2024-11-14",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2024,
+        "academic_year": 2025,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "44aae818-43b9-5c80-b85d-de0a0c8703d0",
+      "key_id": "652c11a3-c921-5e10-837b-f97979430263",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "execution_year": 2024,
+        "exam_subject_id": "2d95dec9-7f43-5c0b-9937-f4b027b5b5b9"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=260675&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=260675",
+        "sha256": "5c5139af949f9d3fb690d9ce9e7167731e5b8b718ac7834b09c1ee1deb0ff54c",
+        "page": 11,
+        "table_bbox": [
+          101.705,
+          198.62300000000005,
+          493.295,
+          421.339
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2024-11-korean_history-짝수형-v1",
+          "version": 1,
+          "exam_id": "02ab1c5b-f469-53f0-9eb8-1ed2aea5a79e",
+          "exam_subject_id": "2d95dec9-7f43-5c0b-9937-f4b027b5b5b9",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "짝수형",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2024-11-14",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2024,
+        "academic_year": 2025,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "c0dff7c7-e645-5f5b-90c2-3b48c7f24fbb",
+      "key_id": "d5fb9a1e-51a9-5b97-9d2f-1262a095cd75",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2025,
+        "exam_subject_id": "a9768b1f-dfc3-5e90-8068-a3d290ff3cfc"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=268288&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=268288",
+        "sha256": "575944453b4c175f6824ac74993ec4bcda153b2171efe80986df38ed97532de9",
+        "page": 5,
+        "table_bbox": [
+          492.661,
+          141.04399999999998,
+          770.5170000000002,
+          299.239
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-06-english-공통-v1",
+          "version": 1,
+          "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+          "exam_subject_id": "a9768b1f-dfc3-5e90-8068-a3d290ff3cfc",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "공통",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 6,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-06-04",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 6,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "20cf3593-d0bc-5edb-9d4b-ab1e9a5ef95a",
+      "key_id": "3b938c47-774a-5736-abc2-19d3c93fa897",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2025,
+        "exam_subject_id": "a53e3bee-1dc4-510a-9808-3ab1e6551a20"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=268288&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=268288",
+        "sha256": "575944453b4c175f6824ac74993ec4bcda153b2171efe80986df38ed97532de9",
+        "page": 6,
+        "table_bbox": [
+          72.161,
+          141.04399999999998,
+          350.017,
+          298.4595
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-06-korean_history-공통-v1",
+          "version": 1,
+          "exam_id": "c605afac-0339-53bf-be77-0d39a9188d51",
+          "exam_subject_id": "a53e3bee-1dc4-510a-9808-3ab1e6551a20",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "공통",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 6,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-06-04",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 6,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "be3f102f-4d1b-50e5-ae15-c81c271f8c6e",
+      "key_id": "87ad61c4-ff44-5106-b897-12a1d1a9839b",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2025,
+        "exam_subject_id": "0e6aa3f6-874f-5af5-b5cf-bb210b4e2880"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=271782&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=271782",
+        "sha256": "57993756cda7417d1e336bfb5288f5f0581c7940d8b928408468a788bbcb442f",
+        "page": 5,
+        "table_bbox": [
+          492.661,
+          141.04399999999998,
+          770.5170000000002,
+          299.239
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-09-english-공통-v1",
+          "version": 1,
+          "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+          "exam_subject_id": "0e6aa3f6-874f-5af5-b5cf-bb210b4e2880",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "공통",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 9,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-09-03",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 9,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "e76fb6b5-39fe-533b-a08b-8a0be468e88b",
+      "key_id": "429da5b5-1e8e-504d-bc96-ea93aa8920be",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2025,
+        "exam_subject_id": "28d9875c-3c03-5d13-877c-91d05dfb8d9e"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=271782&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=271782",
+        "sha256": "57993756cda7417d1e336bfb5288f5f0581c7940d8b928408468a788bbcb442f",
+        "page": 6,
+        "table_bbox": [
+          72.161,
+          141.04399999999998,
+          350.017,
+          298.4595
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-09-korean_history-공통-v1",
+          "version": 1,
+          "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+          "exam_subject_id": "28d9875c-3c03-5d13-877c-91d05dfb8d9e",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "공통",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 9,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-09-03",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 9,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "019f296a-22c1-5efa-b539-7088a0a343c6",
+      "key_id": "4fb7bcbd-4abf-5f84-9e01-271f99c8f390",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "abf31f3a-a82b-5e2a-8d0f-6ae4897a360d"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=274378",
+        "sha256": "740b293b83fc6ff217339ac2a04b8a98f5859327d235764db45f903322327436",
+        "page": 5,
+        "table_bbox": [
+          492.661,
+          141.04399999999998,
+          770.5170000000002,
+          299.239
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-11-english-홀수형-v1",
+          "version": 1,
+          "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+          "exam_subject_id": "abf31f3a-a82b-5e2a-8d0f-6ae4897a360d",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "홀수형",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-11-13",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "b0ac974d-11aa-50e4-8e96-d0b291b0a76a",
+      "key_id": "f257a169-765d-52e9-bc9f-b446bef28aef",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "abf31f3a-a82b-5e2a-8d0f-6ae4897a360d"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=274378",
+        "sha256": "740b293b83fc6ff217339ac2a04b8a98f5859327d235764db45f903322327436",
+        "page": 5,
+        "table_bbox": [
+          492.661,
+          141.04399999999998,
+          770.5170000000002,
+          299.239
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-11-english-짝수형-v1",
+          "version": 1,
+          "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+          "exam_subject_id": "abf31f3a-a82b-5e2a-8d0f-6ae4897a360d",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "짝수형",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-11-13",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "9354cd36-c405-583c-8277-feb0d23686f4",
+      "key_id": "a1b77ef4-96f5-5fcd-9249-cbe8f7de6f13",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "2d83c50c-5aff-51e2-bd1a-6498379c980d"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=274378",
+        "sha256": "740b293b83fc6ff217339ac2a04b8a98f5859327d235764db45f903322327436",
+        "page": 6,
+        "table_bbox": [
+          72.161,
+          141.04399999999998,
+          350.017,
+          298.4595
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-11-korean_history-홀수형-v1",
+          "version": 1,
+          "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+          "exam_subject_id": "2d83c50c-5aff-51e2-bd1a-6498379c980d",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "홀수형",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-11-13",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "홀수형",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "f8ed0645-9655-593a-a9a8-208edeaf902b",
+      "key_id": "59bfc0fa-93f2-584f-897f-0a0f68fc7b1d",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "2d83c50c-5aff-51e2-bd1a-6498379c980d"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=274378&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=274378",
+        "sha256": "740b293b83fc6ff217339ac2a04b8a98f5859327d235764db45f903322327436",
+        "page": 6,
+        "table_bbox": [
+          72.161,
+          141.04399999999998,
+          350.017,
+          298.4595
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2025-11-korean_history-짝수형-v1",
+          "version": 1,
+          "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+          "exam_subject_id": "2d83c50c-5aff-51e2-bd1a-6498379c980d",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "짝수형",
+          "execution_year": 2025,
+          "academic_year": 2026,
+          "month": 11,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2025-11-13",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "csat",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2025,
+        "academic_year": 2026,
+        "month": 11,
+        "grade_level": 3,
+        "paper_variant": "짝수형",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "8a8ab1f9-8216-571e-ad7f-13598cb7275e",
+      "key_id": "54885dae-3640-5387-9eb8-7aef86c0a328",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2026,
+        "exam_subject_id": "122e5e38-ed48-51c5-8c3d-73b41f023f82"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=287427&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=287427",
+        "sha256": "9dc6f486cde8ca1aeca7811ef925730a1d2592d3d79544a739a0c5fff2bc1b49",
+        "page": 10,
+        "table_bbox": [
+          101.705,
+          172.01199999999994,
+          493.175,
+          394.728
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2026-09-english-공통-v1",
+          "version": 1,
+          "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+          "exam_subject_id": "122e5e38-ed48-51c5-8c3d-73b41f023f82",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "공통",
+          "execution_year": 2026,
+          "academic_year": 2027,
+          "month": 9,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2026-09-02",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2026,
+        "academic_year": 2027,
+        "month": 9,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "e7ed885c-ac3b-5386-85d3-43124752f1bb",
+      "key_id": "0a846a9f-c296-5998-b96b-79cf1ae5ea4d",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2026,
+        "exam_subject_id": "cb0a9bc7-36e7-5b94-b5a1-0f8921f1bd63"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "publisher": "한국교육과정평가원 (정부 KDI 원문)",
+        "url": "https://eiec.kdi.re.kr/policy/callDownload.do?num=287427&filenum=1",
+        "landing_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=287427",
+        "sha256": "9dc6f486cde8ca1aeca7811ef925730a1d2592d3d79544a739a0c5fff2bc1b49",
+        "page": 11,
+        "table_bbox": [
+          101.705,
+          172.01199999999994,
+          493.175,
+          394.728
+        ],
+        "checks": [
+          "PyMuPDF/pdfplumber grade tables exact match",
+          "nine ordered grades",
+          "same exam publication identity"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2026-09-korean_history-공통-v1",
+          "version": 1,
+          "exam_id": "c968af3c-768c-5a0f-8eed-c14a9e83322c",
+          "exam_subject_id": "cb0a9bc7-36e7-5b94-b5a1-0f8921f1bd63",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "공통",
+          "execution_year": 2026,
+          "academic_year": 2027,
+          "month": 9,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2026-09-02",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2026,
+        "academic_year": 2027,
+        "month": 9,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "9cb83e9a-828f-5a4a-91ea-79e78ce824d8",
+      "key_id": "d4c881fc-f40a-59ff-85ee-e313db0959b5",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2026,
+        "exam_subject_id": "9bb078ef-97b1-5b01-b175-a0a53e251648"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "url": "https://www.moe.go.kr/boardCnts/fileDown.do?m=&s=moe&fileSeq=d4e7bf4a48cba281cb0bd4bb95e6b9b7",
+        "sha256": "791bad0cf365674f94af3a685f1d8e600963a708b914800554ef561f6e468f33",
+        "landing_url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=106591&lev=0",
+        "publisher": "한국교육과정평가원 / 교육부",
+        "format": "HWPX",
+        "section": "3. 영어 영역",
+        "checks": [
+          "HWPX table cells and linear text agree",
+          "actual June2026 execution date stated",
+          "nine grades"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2026-06-english-공통-v1",
+          "version": 1,
+          "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+          "exam_subject_id": "9bb078ef-97b1-5b01-b175-a0a53e251648",
+          "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+          "paper_variant": "공통",
+          "execution_year": 2026,
+          "academic_year": 2027,
+          "month": 6,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2026-06-04",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "영어",
+          "max_score": 100,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            90,
+            80,
+            70,
+            60,
+            50,
+            40,
+            30,
+            20,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2026,
+        "academic_year": 2027,
+        "month": 6,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 100
+      }
+    },
+    {
+      "id": "ea393703-3b85-5e5f-ace7-c7b0c70faac0",
+      "key_id": "5a0b46eb-040e-50cb-b820-32428385fb66",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2026,
+        "exam_subject_id": "84b21804-04f6-5b0d-a32e-1a66b0a83beb"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "official_same_exam_statistics_v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "url": "https://www.moe.go.kr/boardCnts/fileDown.do?m=&s=moe&fileSeq=d4e7bf4a48cba281cb0bd4bb95e6b9b7",
+        "sha256": "791bad0cf365674f94af3a685f1d8e600963a708b914800554ef561f6e468f33",
+        "landing_url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=106591&lev=0",
+        "publisher": "한국교육과정평가원 / 교육부",
+        "format": "HWPX",
+        "section": "4. 한국사 영역",
+        "checks": [
+          "HWPX table cells and linear text agree",
+          "actual June2026 execution date stated",
+          "nine grades"
+        ],
+        "assessment_context": {
+          "policy_id": "KICE-2026-06-korean_history-공통-v1",
+          "version": 1,
+          "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+          "exam_subject_id": "84b21804-04f6-5b0d-a32e-1a66b0a83beb",
+          "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+          "paper_variant": "공통",
+          "execution_year": 2026,
+          "academic_year": 2027,
+          "month": 6,
+          "grade_level": 3,
+          "curriculum": null,
+          "curriculum_verification": "Not inferred; actual published assessment rules verified.",
+          "exam_date": "2026-06-04",
+          "exam_date_verification": "Actual execution date stated in same KICE result release first pages.",
+          "exam_type": "evaluation_mock",
+          "subject_label": "한국사",
+          "max_score": 50,
+          "evaluation_method": "absolute",
+          "grade_count": 9,
+          "minimum_scores": [
+            40,
+            35,
+            30,
+            25,
+            20,
+            15,
+            10,
+            5,
+            0
+          ],
+          "score_basis": "raw",
+          "evidence_tier": "A",
+          "method_version": "official_same_exam_statistics_v1",
+          "published_at": null,
+          "grade_kind": "confirmed",
+          "verification_status": "VERIFIED_EXACT_EXAM",
+          "production_applied": false
+        }
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "evaluation_method": "absolute",
+        "grade_count": 9,
+        "execution_year": 2026,
+        "academic_year": 2027,
+        "month": 6,
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "max_score": 50
+      }
+    },
+    {
+      "id": "52f5e096-408e-5a09-bd95-da88abf41ee0",
+      "key_id": "d8337cca-db32-55b1-9fcb-12a73649017c",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "af153654-9094-5042-8246-2c9c81c85ba0"
+      },
+      "evidence_tier": "D",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        84,
+        76,
+        66,
+        53,
+        33,
+        18,
+        13,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        77,
+        67,
+        56,
+        36,
+        20,
+        15,
+        11
+      ],
+      "method_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "confidence": {
+        "level": "LIMITED_FAMILY_CALIBRATION",
+        "not_probability": true
+      },
+      "source": {
+        "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+        "sha256": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+        "name": "LegendStudy historical calibration",
+        "backtest_passed": true,
+        "model_evidence": {
+          "file": "data/mock_expansion/grade_estimation_20261206/qualified_candidates.json",
+          "sha256": "ab1960a4199d71f082b882afe14e4e535bd1803d3f2d9d33cd4c5cd2e273884c",
+          "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+          "selected_model": "historical_median",
+          "source_curve_ids": [
+            "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:기하",
+            "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:기하",
+            "c605afac-0339-53bf-be77-0d39a9188d51:math:기하"
+          ],
+          "limitations": "Historical source range; not a probability interval; limited family calibration.",
+          "context": {
+            "school_grade": 3,
+            "curriculum": "2015_kice_common_elective_2022_2027",
+            "exam_type": "evaluation_mock",
+            "month": 6,
+            "subject": "math",
+            "elective": "기하",
+            "max_score": 100,
+            "grade_system": 9,
+            "assessment_method": "relative"
+          }
+        },
+        "assessment_context": {
+          "school_grade": 3,
+          "curriculum": "2015_kice_common_elective_2022_2027",
+          "exam_type": "evaluation_mock",
+          "month": 6,
+          "subject": "math",
+          "elective": "기하",
+          "max_score": 100,
+          "grade_system": 9,
+          "assessment_method": "relative"
+        },
+        "source_files": [
+          {
+            "path": "data/mock_expansion/task03_grade_display/references.json",
+            "sha256": "63205116c4778a0511d2aba30138c7a3d9eff4094a266a19465d4ec91cefb35b"
+          },
+          {
+            "path": "data/mock_expansion/task03/registry_snapshot.json",
+            "sha256": "b5dc48144cf5c7e2d60960d7b08f6d7f8afb8054fa0187998847774603ae0876"
+          },
+          {
+            "path": "data/mock_expansion/task03b/load_data.json",
+            "sha256": "c01f995db3ed06aa9f80acba8e2bf4b1d539fc662fc0c084fd89a7c177aac77a"
+          },
+          {
+            "path": "data/grade_cutoffs/task19/reviewed_rows.json",
+            "sha256": "11c6e5b856aa0b0e26a8029ff6255b94c41340206e374394466e1cb56678e056"
+          },
+          {
+            "path": "data/mock_expansion/three_year_20261206/registry_snapshot.json",
+            "sha256": "93d12f81365c735cc01699ab17a34fab5e125c792d33e3d0ee1ba4762be64c4b"
+          }
+        ]
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "school_grade": 3,
+        "curriculum": "2015_kice_common_elective_2022_2027",
+        "exam_type": "evaluation_mock",
+        "month": 6,
+        "subject": "math",
+        "elective": "기하",
+        "max_score": 100,
+        "grade_system": 9,
+        "assessment_method": "relative"
+      }
+    },
+    {
+      "id": "1e01e8fe-7986-59ae-8664-6cf8707ced22",
+      "key_id": "b477cf14-7256-50d3-8988-9e832c68851f",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "025ba84a-3b4b-56b0-813e-c7dfc53b395c"
+      },
+      "evidence_tier": "D",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        82,
+        73,
+        64,
+        48,
+        28,
+        14,
+        10,
+        7
+      ],
+      "upper_bounds": [
+        84,
+        76,
+        66,
+        52,
+        33,
+        16,
+        11,
+        8
+      ],
+      "method_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "confidence": {
+        "level": "LIMITED_FAMILY_CALIBRATION",
+        "not_probability": true
+      },
+      "source": {
+        "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+        "sha256": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+        "name": "LegendStudy historical calibration",
+        "backtest_passed": true,
+        "model_evidence": {
+          "file": "data/mock_expansion/grade_estimation_20261206/qualified_candidates.json",
+          "sha256": "ab1960a4199d71f082b882afe14e4e535bd1803d3f2d9d33cd4c5cd2e273884c",
+          "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+          "selected_model": "historical_median",
+          "source_curve_ids": [
+            "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:미적",
+            "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:미적",
+            "c605afac-0339-53bf-be77-0d39a9188d51:math:미적"
+          ],
+          "limitations": "Historical source range; not a probability interval; limited family calibration.",
+          "context": {
+            "school_grade": 3,
+            "curriculum": "2015_kice_common_elective_2022_2027",
+            "exam_type": "evaluation_mock",
+            "month": 6,
+            "subject": "math",
+            "elective": "미적",
+            "max_score": 100,
+            "grade_system": 9,
+            "assessment_method": "relative"
+          }
+        },
+        "assessment_context": {
+          "school_grade": 3,
+          "curriculum": "2015_kice_common_elective_2022_2027",
+          "exam_type": "evaluation_mock",
+          "month": 6,
+          "subject": "math",
+          "elective": "미적",
+          "max_score": 100,
+          "grade_system": 9,
+          "assessment_method": "relative"
+        },
+        "source_files": [
+          {
+            "path": "data/mock_expansion/task03_grade_display/references.json",
+            "sha256": "63205116c4778a0511d2aba30138c7a3d9eff4094a266a19465d4ec91cefb35b"
+          },
+          {
+            "path": "data/mock_expansion/task03/registry_snapshot.json",
+            "sha256": "b5dc48144cf5c7e2d60960d7b08f6d7f8afb8054fa0187998847774603ae0876"
+          },
+          {
+            "path": "data/mock_expansion/task03b/load_data.json",
+            "sha256": "c01f995db3ed06aa9f80acba8e2bf4b1d539fc662fc0c084fd89a7c177aac77a"
+          },
+          {
+            "path": "data/grade_cutoffs/task19/reviewed_rows.json",
+            "sha256": "11c6e5b856aa0b0e26a8029ff6255b94c41340206e374394466e1cb56678e056"
+          },
+          {
+            "path": "data/mock_expansion/three_year_20261206/registry_snapshot.json",
+            "sha256": "93d12f81365c735cc01699ab17a34fab5e125c792d33e3d0ee1ba4762be64c4b"
+          }
+        ]
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "school_grade": 3,
+        "curriculum": "2015_kice_common_elective_2022_2027",
+        "exam_type": "evaluation_mock",
+        "month": 6,
+        "subject": "math",
+        "elective": "미적",
+        "max_score": 100,
+        "grade_system": 9,
+        "assessment_method": "relative"
+      }
+    },
+    {
+      "id": "b09e3b70-90d8-5b9b-bb44-7789aff62840",
+      "key_id": "51115894-5a52-5d8f-97a3-23c99be287d4",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "794d77bf-88fb-589e-9f52-ae388f43f363"
+      },
+      "evidence_tier": "D",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        78,
+        69,
+        57,
+        37,
+        20,
+        15,
+        11
+      ],
+      "upper_bounds": [
+        88,
+        80,
+        70,
+        58,
+        39,
+        21,
+        16,
+        12
+      ],
+      "method_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+      "confidence": {
+        "level": "LIMITED_FAMILY_CALIBRATION",
+        "not_probability": true
+      },
+      "source": {
+        "url": "https://blog.kakaocdn.net/dna/WpH5c/btsiOJfAOlX/AAAAAAAAAAAAAAAAAAAAAFiFldU9cUtveHGMLrQWjaOt_YdGE4sGZhGAaW2X5pOC/img.png",
+        "sha256": "8f66bc9eb48f2eb32a9f3cd9510292cd5768dd07fa9ef5180becd84ae660144e",
+        "name": "LegendStudy historical calibration",
+        "backtest_passed": true,
+        "model_evidence": {
+          "file": "data/mock_expansion/grade_estimation_20261206/qualified_candidates.json",
+          "sha256": "ab1960a4199d71f082b882afe14e4e535bd1803d3f2d9d33cd4c5cd2e273884c",
+          "model_version": "legendstudy-historical-month-calibration-v2-20261206",
+          "selected_model": "historical_median",
+          "source_curve_ids": [
+            "66d59401-acf9-59ce-b497-ccfb89a9adf2:math:확통",
+            "1ce76c57-5025-541b-b190-cdc7cf485c5b:math:확통",
+            "c605afac-0339-53bf-be77-0d39a9188d51:math:확통"
+          ],
+          "limitations": "Historical source range; not a probability interval; limited family calibration.",
+          "context": {
+            "school_grade": 3,
+            "curriculum": "2015_kice_common_elective_2022_2027",
+            "exam_type": "evaluation_mock",
+            "month": 6,
+            "subject": "math",
+            "elective": "확통",
+            "max_score": 100,
+            "grade_system": 9,
+            "assessment_method": "relative"
+          }
+        },
+        "assessment_context": {
+          "school_grade": 3,
+          "curriculum": "2015_kice_common_elective_2022_2027",
+          "exam_type": "evaluation_mock",
+          "month": 6,
+          "subject": "math",
+          "elective": "확통",
+          "max_score": 100,
+          "grade_system": 9,
+          "assessment_method": "relative"
+        },
+        "source_files": [
+          {
+            "path": "data/mock_expansion/task03_grade_display/references.json",
+            "sha256": "63205116c4778a0511d2aba30138c7a3d9eff4094a266a19465d4ec91cefb35b"
+          },
+          {
+            "path": "data/mock_expansion/task03/registry_snapshot.json",
+            "sha256": "b5dc48144cf5c7e2d60960d7b08f6d7f8afb8054fa0187998847774603ae0876"
+          },
+          {
+            "path": "data/mock_expansion/task03b/load_data.json",
+            "sha256": "c01f995db3ed06aa9f80acba8e2bf4b1d539fc662fc0c084fd89a7c177aac77a"
+          },
+          {
+            "path": "data/grade_cutoffs/task19/reviewed_rows.json",
+            "sha256": "11c6e5b856aa0b0e26a8029ff6255b94c41340206e374394466e1cb56678e056"
+          },
+          {
+            "path": "data/mock_expansion/three_year_20261206/registry_snapshot.json",
+            "sha256": "93d12f81365c735cc01699ab17a34fab5e125c792d33e3d0ee1ba4762be64c4b"
+          }
+        ]
+      },
+      "verified_at": "2026-12-06T00:00:00Z",
+      "assessment_context": {
+        "school_grade": 3,
+        "curriculum": "2015_kice_common_elective_2022_2027",
+        "exam_type": "evaluation_mock",
+        "month": 6,
+        "subject": "math",
+        "elective": "확통",
+        "max_score": 100,
+        "grade_system": 9,
+        "assessment_method": "relative"
+      }
+    },
+    {
+      "id": "11e1ca15-bef7-54ab-a7d0-78df26d8a12e",
+      "key_id": "6b3ee8f4-3f50-592b-8351-65cde2fe9600",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 공통",
+        "execution_year": 2025,
+        "exam_subject_id": "d8eff1fb-5a51-5d3b-b112-24837e2d519e"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        92,
+        87,
+        78,
+        69,
+        56,
+        43,
+        29,
+        21
+      ],
+      "upper_bounds": [
+        92,
+        87,
+        78,
+        69,
+        56,
+        43,
+        29,
+        21
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+        "sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2025-09-03",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "9254c824-6071-5825-940c-4b76060b1f28",
+      "key_id": "d75145c1-7f6b-5431-a0ac-ce1807068ef9",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "dfaf04a5-7f35-5da6-9a86-4dc860c14f96",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 공통",
+        "execution_year": 2025,
+        "exam_subject_id": "ea0d509b-c32b-5451-b9bf-a149a0d18fad"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        86,
+        81,
+        73,
+        64,
+        51,
+        39,
+        26,
+        19
+      ],
+      "upper_bounds": [
+        86,
+        81,
+        73,
+        64,
+        51,
+        39,
+        26,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20250903/go3_resultCut.asp",
+        "sha256": "da284a21b122a2d68fccb2f864e81f6de271bb2874e88d6d979ded71118bf112",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2025-09-03",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "54456f5c-e3f2-56c9-a572-82036394a557",
+      "key_id": "69962177-060b-5eff-bc33-c5c4a9851ccd",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "09eda91a-2b0a-5d91-9949-e929516bb27d",
+      "key_id": "e71f0140-c642-5a94-8ed6-c6e7b2ed123b",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "e2ad9c08-75b0-5f6f-8162-2f19f5a322a7"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        83,
+        73,
+        63,
+        49,
+        37,
+        27,
+        20
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "c0e2add1-712f-5c30-be17-a29137a3896f",
+      "key_id": "d2982263-0fa2-5a57-99b8-a8d3307ea024",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "upper_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "7271b6d2-dabe-50eb-9e0b-323150048156",
+      "key_id": "cfaf595b-18ac-5482-be73-8be26b080d1f",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d86b82b9-f09b-586c-9a1f-feb52885b841"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "upper_bounds": [
+        85,
+        78,
+        69,
+        59,
+        46,
+        35,
+        25,
+        17
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "389357f7-3772-5879-81f8-ad41932c0fdc",
+      "key_id": "12f5d3b5-abae-53c9-9540-f6fa3e8848d7",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "17e209b0-6ffb-5f49-8b69-c8e93aec86b6"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "upper_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "확률과 통계",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "6401c3e5-a1fd-5dd9-9aa1-603eb7a3b60e",
+      "key_id": "8cf816aa-a084-5494-93ca-84cd43595f05",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "17e209b0-6ffb-5f49-8b69-c8e93aec86b6"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "upper_bounds": [
+        87,
+        82,
+        76,
+        65,
+        41,
+        24,
+        17,
+        13
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "확률과 통계",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "379c732d-ca0f-5f11-b8ac-55700353d99e",
+      "key_id": "269de9df-00b5-5b26-8222-9e5f9c5af489",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "bfab72b4-7aea-5fd5-ba0f-f73d61acb467"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "21e669b5-6610-58fb-a720-37818fd321a0",
+      "key_id": "622ddf25-a27c-5827-8df5-16a5eb17bcd8",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "bfab72b4-7aea-5fd5-ba0f-f73d61acb467"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        80,
+        73,
+        62,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "6cc9a594-ceb0-555c-aa8a-0861c7c877d3",
+      "key_id": "638c2a15-032c-5ecf-84a4-14bb430fd107",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 홀수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "기하",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "c452dc1b-7491-5bb6-98c5-e0032663febc",
+      "key_id": "f72297dd-b055-5997-87fb-58aa3c537bbb",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 짝수형",
+        "execution_year": 2025,
+        "exam_subject_id": "d2daad5a-3f25-55fd-9bca-f18a1e54a7d5"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "upper_bounds": [
+        85,
+        81,
+        74,
+        63,
+        37,
+        20,
+        14,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20251113/go3_resultCut.asp",
+        "sha256": "ec3e43ed1b94f888c53975d7245840e9a1afe97ba83cc10b29f6ee16808ea64f",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "assessment_context": {
+          "exam_date": "2025-11-13",
+          "paper_variant": "기하",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "05e67155-4de0-5d8d-8ae8-889b7e60286c",
+      "key_id": "0d5000a0-5e16-55aa-8c98-727508f84f6f",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "화법과 작문 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "8ee8b40e-4026-5c17-bd16-e88d5213cbc5"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        28,
+        19
+      ],
+      "upper_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        28,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_01",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "화법과 작문",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "40ce648a-00d9-5f30-9223-5b0854104022",
+      "key_id": "748c84be-0359-56c0-8bad-02d142efa965",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "9ae14424-dad0-593c-bf7e-96dca10e719f",
+        "grade_level": 3,
+        "paper_variant": "언어와 매체 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "5484d324-c33f-527f-8998-57b9a9da5828"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        27,
+        19
+      ],
+      "upper_bounds": [
+        95,
+        90,
+        83,
+        73,
+        59,
+        42,
+        27,
+        19
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon01_02",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "언어와 매체",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "d4ab4e72-8ce0-5a40-a441-057d4e91f4c7",
+      "key_id": "51115894-5a52-5d8f-97a3-23c99be287d4",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "확률과 통계 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "794d77bf-88fb-589e-9f52-ae388f43f363"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "upper_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_01",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "확률과 통계",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "2590194a-bf42-54ae-94f5-91e6b5dff453",
+      "key_id": "b477cf14-7256-50d3-8988-9e832c68851f",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "025ba84a-3b4b-56b0-813e-c7dfc53b395c"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        88,
+        80,
+        73,
+        64,
+        40,
+        18,
+        11,
+        6
+      ],
+      "upper_bounds": [
+        88,
+        80,
+        73,
+        64,
+        40,
+        18,
+        11,
+        6
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "981e9c2e-4d55-5871-b877-0ec3131dbee1",
+      "key_id": "d8337cca-db32-55b1-9fcb-12a73649017c",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "68b84ef6-0d12-54dc-9dd6-9aea50f58a79",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "기하 · 공통",
+        "execution_year": 2026,
+        "exam_subject_id": "af153654-9094-5042-8246-2c9c81c85ba0"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "upper_bounds": [
+        91,
+        83,
+        76,
+        66,
+        43,
+        22,
+        15,
+        10
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20260604/go3_resultCut.asp",
+        "sha256": "213c39f09118517c7167d5ea0d52bbe84c45be14beb51a95c16dbc22b788e433",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_03",
+        "assessment_context": {
+          "exam_date": "2026-06-04",
+          "paper_variant": "기하",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "a82cf269-22e7-55a9-9459-563f2ae7685f",
+      "key_id": "019ae03d-9969-5f2a-bcc9-dfebe1d27c91",
+      "key_version": 1,
+      "question_count": 30,
+      "scope": {
+        "exam_id": "02e67848-cd05-5b3a-bb99-4de2e9198c2c",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "00c4dde1-7015-5656-8c84-443a30e9e472",
+        "grade_level": 3,
+        "paper_variant": "미적분 · 공통",
+        "execution_year": 2022,
+        "exam_subject_id": "e4ebb1ab-c78a-5a1f-a25a-58c1a5784aae"
+      },
+      "evidence_tier": "C",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        85,
+        76,
+        65,
+        52,
+        33,
+        17,
+        12,
+        9
+      ],
+      "upper_bounds": [
+        85,
+        76,
+        65,
+        52,
+        33,
+        17,
+        12,
+        9
+      ],
+      "method_version": "jongro-exact-exam-raw-20261206",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "name": "종로학원 원점수 참고",
+        "url": "https://web2.jongro.co.kr/service/examResult/ex20220609/go3_resultCut.asp",
+        "sha256": "51dd926c59e93f84fb47c000158cc988a657b8f75bad47149e3ac8cf763e1646",
+        "collection_path": "publisher direct after LegendStudy original-image raw-column blank verification",
+        "original_publisher": "종로학원",
+        "table_id": "tabCon02_02",
+        "assessment_context": {
+          "exam_date": "2022-06-09",
+          "paper_variant": "미적분",
+          "score_kind": "raw_estimate"
+        },
+        "announced_at": null,
+        "note": "기관 페이지 확정 표제와 별개로 원점수는 외부 예상으로 표시. 공식 성적표 등급 아님."
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "0402b8c1-2692-5983-8f9f-d07a48af8ec7",
+      "key_id": "c8fc189f-9355-5c5b-ba29-84d8fc8eb62e",
+      "key_version": 1,
+      "question_count": 45,
+      "scope": {
+        "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+        "exam_date": null,
+        "max_score": 100,
+        "curriculum": null,
+        "subject_id": "5e92466e-acbb-5bdb-8c5a-b300e28aaf28",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2024,
+        "exam_subject_id": "8e54499c-c863-5abd-b070-a9e1f0a0cdc1"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "upper_bounds": [
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20
+      ],
+      "method_version": "KICE-202409-official-absolute-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=793481&q_fileId=34a85963-4558-4684-97c4-5ef06855ed7d",
+        "sha256": "0e4f02369f7469cd02bff2723130ab17512e020d6193952547ea9a04e0e176ff",
+        "name": "한국교육과정평가원 2025학년도 9월 채점결과",
+        "collection_path": "https://use.go.kr/jinhak/user/bbs/BD_selectBbs.do?q_bbsDocNo=20241002085351043&q_bbsSn=1093",
+        "original_publisher": "한국교육과정평가원",
+        "table": "Ⅱ-3",
+        "assessment_context": {
+          "exam_date": "2024-09-04",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "assessment_method": "absolute",
+          "score_kind": "raw",
+          "subject": "english"
+        },
+        "announced_at": "2024-09-30T12:00:00+09:00"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "ead34ab3-0e0d-5b8d-b919-1aeb918198d4",
+      "key_id": "7cb0d646-7151-51b0-86a1-ad2a5d4cc446",
+      "key_version": 1,
+      "question_count": 20,
+      "scope": {
+        "exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+        "exam_date": null,
+        "max_score": 50,
+        "curriculum": null,
+        "subject_id": "8bc327fb-e433-5e39-94dd-7f22060518f9",
+        "grade_level": 3,
+        "paper_variant": "공통",
+        "execution_year": 2024,
+        "exam_subject_id": "144abafe-ebbb-5d65-812c-6d89b9acb414"
+      },
+      "evidence_tier": "A",
+      "version": 1,
+      "grade_count": 9,
+      "lower_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        35,
+        30,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "method_version": "KICE-202409-official-absolute-v1",
+      "model_version": null,
+      "confidence": null,
+      "source": {
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=793481&q_fileId=34a85963-4558-4684-97c4-5ef06855ed7d",
+        "sha256": "0e4f02369f7469cd02bff2723130ab17512e020d6193952547ea9a04e0e176ff",
+        "name": "한국교육과정평가원 2025학년도 9월 채점결과",
+        "collection_path": "https://use.go.kr/jinhak/user/bbs/BD_selectBbs.do?q_bbsDocNo=20241002085351043&q_bbsSn=1093",
+        "original_publisher": "한국교육과정평가원",
+        "table": "Ⅱ-4",
+        "assessment_context": {
+          "exam_date": "2024-09-04",
+          "execution_year": 2024,
+          "academic_year": 2025,
+          "assessment_method": "absolute",
+          "score_kind": "raw",
+          "subject": "korean_history"
+        },
+        "announced_at": "2024-09-30T12:00:00+09:00"
+      },
+      "verified_at": "2026-12-06T00:00:00Z"
+    }
+  ],
+  "excluded": [
+    {
+      "policy_id": "SEN-2026-09-G1-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-09-G1-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2025-06-G1-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2025-06-G1-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-09-G2-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-09-G2-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2025-09-G1-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2025-09-G1-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2025-10-G1-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2025-10-G1-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-03-G1-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-03-G1-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-03-G2-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-03-G2-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-06-G1-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-06-G1-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-06-G2-사회탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    },
+    {
+      "policy_id": "SEN-2026-06-G2-과학탐구-v1",
+      "reason": "OFFICIAL_STANDARD_SCORES_NOT_RAW_BOUNDARIES"
+    }
+  ]
+}

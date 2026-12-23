@@ -8,11 +8,11 @@ import unittest
 SCRIPT = Path(__file__).with_name('store-release')
 
 class ReleaseConfigTests(unittest.TestCase):
-    def check(self, config):
+    def check(self, config, platform='ios'):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'config.json'
             path.write_text(json.dumps(config))
-            return subprocess.run([str(SCRIPT), 'ios', '--check', '--config', str(path)], capture_output=True, text=True)
+            return subprocess.run([str(SCRIPT), platform, '--check', '--config', str(path)], capture_output=True, text=True)
 
     def fixture(self):
         return dict(SUPABASE_URL='https://stlhijzpjfgwwdgunlsd.supabase.co',
@@ -38,6 +38,32 @@ class ReleaseConfigTests(unittest.TestCase):
             result = self.check(config)
             self.assertNotEqual(result.returncode, 0)
             self.assertNotIn(value, result.stderr)
+
+    def test_decimal_enabled_for_both_release_targets(self):
+        for platform in ('android', 'ios'):
+            for value in (False, 'false', True):
+                config = self.fixture()
+                config['MOCK_DECIMAL_SCORING'] = value
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / 'config.json'
+                    path.write_text(json.dumps(config))
+                    result = subprocess.run([str(SCRIPT), platform, '--check', '--config', str(path)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0)
+                self.assertIn('MOCK_DECIMAL_SCORING=true', result.stdout)
+                self.assertIn('BADGES_RELEASE_ENABLED=true', result.stdout)
+
+    def test_analytics_target_must_match(self):
+        for os in ('ios','android'):
+            config = dict(self.fixture(), ANALYTICS_ENABLED=True,
+                          FIREBASE_MESSAGING_SENDER_ID='323039160298',
+                          FIREBASE_PROJECT_ID='legendstudyplus',
+                          FIREBASE_API_KEY='synthetic-only',
+                          FIREBASE_APP_ID=f'1:323039160298:{os}:synthetic')
+            self.assertEqual(self.check(config, os).returncode, 0)
+            other = 'android' if os == 'ios' else 'ios'
+            mismatch = self.check(config, other)
+            self.assertNotEqual(mismatch.returncode, 0)
+            self.assertNotIn('synthetic-only', mismatch.stderr)
 
     def test_false_string_is_not_truthy(self):
         config = self.fixture()

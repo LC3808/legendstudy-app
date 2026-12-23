@@ -96,6 +96,8 @@ void main() {
           tester.getSize(find.widgetWithText(FilledButton, '공부 시작')).height,
           greaterThanOrEqualTo(48),
         );
+        await tester.ensureVisible(find.text('공부 시작'));
+        expect(find.text('공부 시작').hitTestable(), findsOneWidget);
         await tester.tap(find.text('공부 시작'));
         await tester.pumpAndSettle();
         clock.advance(23 * 3600000 + 59000);

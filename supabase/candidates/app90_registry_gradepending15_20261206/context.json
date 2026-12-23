@@ -1,0 +1,196 @@
+{
+  "exams": [
+    {
+      "content_item_id": "c3686e6b-eee1-522a-92ee-278c81bf513e",
+      "year": 2025,
+      "exam_month": 11,
+      "grade_level": 3,
+      "exam_type": "csat",
+      "exam_date": null,
+      "curriculum_version": null
+    },
+    {
+      "content_item_id": "016ca243-263d-5af8-b3b4-583286c08950",
+      "year": 2024,
+      "exam_month": 10,
+      "grade_level": 2,
+      "exam_type": "national_mock",
+      "exam_date": null,
+      "curriculum_version": null
+    },
+    {
+      "content_item_id": "6908d376-7494-53e1-8423-c30acd2b0b66",
+      "year": 2024,
+      "exam_month": 9,
+      "grade_level": 3,
+      "exam_type": "evaluation_mock",
+      "exam_date": null,
+      "curriculum_version": null
+    },
+    {
+      "content_item_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "year": 2024,
+      "exam_month": 10,
+      "grade_level": 3,
+      "exam_type": "national_mock",
+      "exam_date": null,
+      "curriculum_version": null
+    },
+    {
+      "content_item_id": "cf41be95-46de-598b-8dc1-6f5d014b10b6",
+      "year": 2026,
+      "exam_month": 10,
+      "grade_level": 3,
+      "exam_type": "national_mock",
+      "exam_date": "2026-10-20",
+      "curriculum_version": null
+    }
+  ],
+  "masters": [
+    {
+      "id": "5ceb7f37-8948-5917-9b79-db71b1d258a8",
+      "code": "world_history",
+      "name": "세계사",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "a22d614a-c6e8-5b83-af9a-ee4c85aeefa5",
+      "code": "politics_law",
+      "name": "정치와 법",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "31171ead-5998-5149-9a79-a62242cf2764",
+      "code": "physics_2",
+      "name": "물리학Ⅱ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    },
+    {
+      "id": "1897530a-b75f-5785-b7de-dd3c41442a14",
+      "code": "earth_science_2",
+      "name": "지구과학Ⅱ",
+      "taxonomy_version": "v1",
+      "is_active": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "f84c25b1-57f4-5b79-9dd4-605d663148c3",
+      "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202409043&arOrd=8",
+      "title": "EBSi 2024년 9월 고3 공식 시험 자료",
+      "source": "EBSi",
+      "category": null,
+      "created_at": "2026-12-06T14:22:52.629788+00:00",
+      "updated_at": "2026-12-06T14:22:52.629788+00:00",
+      "raw_excerpt": null,
+      "content_hash": null,
+      "raw_metadata": {
+        "provenance": "Exact EBS exam ID; question and answer attachments independently verified.",
+        "ebs_exam_id": "202409043",
+        "same_exam_id": "6908d376-7494-53e1-8423-c30acd2b0b66"
+      },
+      "source_status": "available",
+      "parser_version": "app90-exact-ebs-registry-v1",
+      "last_crawled_at": null,
+      "external_post_id": "previous-paper-202409043",
+      "source_updated_at": null,
+      "source_published_at": null
+    },
+    {
+      "id": "e0fdb004-7c03-5a25-9c05-298c8448281c",
+      "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2025&targetCd=D300&irecord=202511133&arOrd=8",
+      "title": "EBSi 2025년 11월 고3 공식 시험 자료",
+      "source": "EBSi",
+      "category": null,
+      "created_at": "2026-12-06T14:22:52.629788+00:00",
+      "updated_at": "2026-12-06T14:22:52.629788+00:00",
+      "raw_excerpt": null,
+      "content_hash": null,
+      "raw_metadata": {
+        "provenance": "Exact EBS exam ID; question and answer attachments independently verified.",
+        "ebs_exam_id": "202511133",
+        "same_exam_id": "c3686e6b-eee1-522a-92ee-278c81bf513e"
+      },
+      "source_status": "available",
+      "parser_version": "app90-exact-ebs-registry-v1",
+      "last_crawled_at": null,
+      "external_post_id": "previous-paper-202511133",
+      "source_updated_at": null,
+      "source_published_at": null
+    },
+    {
+      "id": "19043c8d-a336-568d-b84e-b0d583c4c0a6",
+      "source": "cbe_official",
+      "external_post_id": "1581204",
+      "url": "https://mpool.cbe.go.kr/cbe/na/ntt/selectNttInfo.do?mi=11576&nttSn=1581204",
+      "title": "2026학년도 10월 전국연합학력평가 정답 및 해설",
+      "source_status": "available",
+      "parser_version": "app90-official-registry-v1",
+      "raw_metadata": {
+        "official_evidence": {
+          "source": "cbe_official",
+          "external_post_id": "1581204",
+          "title": "2026학년도 10월 전국연합학력평가 정답 및 해설",
+          "url": "https://mpool.cbe.go.kr/cbe/na/ntt/selectNttInfo.do?mi=11576&nttSn=1581204",
+          "exam_date": "2026-10-20",
+          "date_evidence": "Official October administration guides, official_guide_sources.json; not parsed from EBS identifiers",
+          "answers": {
+            "1": {
+              "grade": 1,
+              "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/6A6A4086-8005-325F-BF40-BD04633F3D6C.pdf",
+              "sha256": "88d036bc65b770886f7eb900830fa545676d8385e365e6c9816118c8f4c9d1d2",
+              "pages": 20,
+              "status": 200
+            },
+            "2": {
+              "grade": 2,
+              "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/90827E9B-985B-4E03-DD7A-0556C4774AFD.pdf",
+              "sha256": "3580e0f5a1226e8ef909f8f47057e16af3b595a8b18843046337d4d848fecb44",
+              "pages": 20,
+              "status": 200
+            },
+            "3": {
+              "grade": 3,
+              "url": "https://mpool.cbe.go.kr/upload/cbe/na/bbs_1762/2026/10/71268BA7-BCD0-F1EC-8042-EDB0BA5A7BA2.pdf",
+              "sha256": "8084a947eaf3e14d37a08c2f813f1a664d6f6c24263ba2af684a25a4a4329240",
+              "pages": 30,
+              "status": 200
+            }
+          }
+        },
+        "approval": "OWNER_AUTHORIZED_VERIFIED_SCORING_20261206"
+      }
+    },
+    {
+      "id": "f7498f11-85de-5a24-bdcb-62a6bc7301b4",
+      "source": "EBSi",
+      "external_post_id": "previous-paper-202411152",
+      "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D200&irecord=202411152&arOrd=7",
+      "title": "EBSi 2024년 10월 고2 공식 시험 자료",
+      "source_status": "available",
+      "parser_version": "app90-exact-ebs-registry-v1",
+      "raw_metadata": {
+        "ebs_exam_id": "202411152",
+        "same_exam_id": "016ca243-263d-5af8-b3b4-583286c08950",
+        "provenance": "Exact EBS exam/subject ID with independent PDF and whole question table verification."
+      }
+    },
+    {
+      "id": "1b9cfe14-8aef-517e-9fc3-734ee5d0668d",
+      "source": "EBSi",
+      "external_post_id": "previous-paper-202410153",
+      "url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveWrongAnswerRateSubjList.ajax?year=2024&targetCd=D300&irecord=202410153&arOrd=7",
+      "title": "EBSi 2024년 10월 고3 공식 시험 자료",
+      "source_status": "available",
+      "parser_version": "app90-exact-ebs-registry-v1",
+      "raw_metadata": {
+        "ebs_exam_id": "202410153",
+        "same_exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+        "provenance": "Exact EBS exam/subject ID with independent PDF and whole question table verification."
+      }
+    }
+  ]
+}

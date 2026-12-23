@@ -1,3 +1,6 @@
+import 'exact_score.dart';
+export 'exact_score.dart';
+
 enum ScoringAvailability { timerOnly, scoringAvailable }
 
 enum ScoringOutcome { pending, stale, complete }
@@ -13,7 +16,9 @@ class MockScoringAvailability {
       answerKeyVersionId = j['answer_key_version_id'] as String?,
       answerKeyVersion = j['answer_key_version'] as int?,
       questionCount = j['question_count'] as int?,
-      maxScore = j['max_score'] as int?,
+      maxScore = j['max_score'] == null
+          ? null
+          : exactScore(j['max_score'] as num),
       gradeCutoffVersionId = j['grade_cutoff_version_id'] as String?,
       gradeStatus = j['grade_status'] as String,
       scoringVersion = j['scoring_version'] as String,
@@ -25,14 +30,14 @@ class MockScoringAvailability {
       } {
     scoringCheck(
       examSubjectId.isNotEmpty &&
-          ['mcq5-v1', 'mixed-v2'].contains(scoringVersion),
+          ['mcq5-v1', 'mixed-v2', 'mixed-v3-decimal'].contains(scoringVersion),
     );
     scoringCheck(
       verificationStatus == null ||
           ['READY', 'PARTIAL', 'NOT_READY'].contains(verificationStatus),
     );
     if (available &&
-        (scoringVersion == 'mixed-v2' || verificationStatus != null)) {
+        (scoringVersion != 'mcq5-v1' || verificationStatus != null)) {
       scoringCheck(verificationStatus == 'READY');
     }
     if (available) {
@@ -50,7 +55,8 @@ class MockScoringAvailability {
   final String examSubjectId, gradeStatus, scoringVersion;
   final String? paperVariant, answerKeyVersionId, gradeCutoffVersionId;
   final String? verificationStatus;
-  final int? answerKeyVersion, questionCount, maxScore;
+  final int? answerKeyVersion, questionCount;
+  final num? maxScore;
   final ScoringAvailability availability;
   bool get available => availability == ScoringAvailability.scoringAvailable;
   Map<String, dynamic> toJson() => {
@@ -75,7 +81,8 @@ class AnswerEntryQuestion {
     this.points, {
     this.answerType = 'multiple_choice',
   });
-  final int questionNumber, points;
+  final int questionNumber;
+  final num points;
   final String answerType;
   bool accepts(int? answer) =>
       answer == null ||
@@ -86,13 +93,13 @@ class AnswerEntryQuestion {
     scoringCheck(['multiple_choice', 'numeric'].contains(j['answer_type']));
     final q = AnswerEntryQuestion(
       j['question_number'] as int,
-      j['points'] as int,
+      exactScore(j['points'] as num),
       answerType: j['answer_type'] as String,
     );
     scoringCheck(
       q.questionNumber >= 1 &&
           q.questionNumber <= 100 &&
-          q.points > 0 &&
+          scoreUnits(q.points) > 0 &&
           q.points <= 100,
     );
     return q;
@@ -122,15 +129,17 @@ class AnswerDraft {
       scoringCheck(
         questions[i].questionNumber == i + 1 &&
             ['multiple_choice', 'numeric'].contains(questions[i].answerType) &&
-            questions[i].points >= 1 &&
+            scoreUnits(questions[i].points) > 0 &&
+            (availability.scoringVersion == 'mixed-v3-decimal' ||
+                scoreUnits(questions[i].points) % 1000 == 0) &&
             questions[i].points <= 100 &&
             questions[i].accepts(this.answers[i]) &&
-            (availability.scoringVersion == 'mixed-v2' ||
+            (availability.scoringVersion != 'mcq5-v1' ||
                 questions[i].answerType == 'multiple_choice'),
       );
     }
     scoringCheck(
-      questions.fold(0, (n, q) => n + q.points) == availability.maxScore,
+      sumScores(questions.map((q) => q.points)) == availability.maxScore,
     );
   }
   final MockScoringAvailability availability;
@@ -194,7 +203,7 @@ class AnswerReview {
           ['multiple_choice', 'numeric'].contains(answerType) &&
           number >= 1 &&
           number <= 100 &&
-          points >= 1 &&
+          scoreUnits(points) > 0 &&
           points <= 100,
     );
     final entry = AnswerEntryQuestion(number, points, answerType: answerType);
@@ -207,7 +216,8 @@ class AnswerReview {
           acceptedAnswers.every(entry.accepts),
     );
   }
-  final int number, points;
+  final int number;
+  final num points;
   final int? submitted;
   final String answerType;
   final List<int> acceptedAnswers;
@@ -246,7 +256,7 @@ class AnswerReview {
         ? AnswerReview.typed(
             j['question_number'] as int,
             j['submitted_answer'] as int?,
-            j['points_snapshot'] as int,
+            exactScore(j['points_snapshot'] as num),
             answerType: j['answer_type'] as String,
             acceptedAnswers: (j['accepted_answers_snapshot'] as List)
                 .cast<int>(),
@@ -260,7 +270,7 @@ class AnswerReview {
             j['question_number'] as int,
             j['submitted_answer'] as int?,
             j['correct_answer_snapshot'] as int,
-            j['points_snapshot'] as int,
+            exactScore(j['points_snapshot'] as num),
           );
     scoringCheck(
       AnswerEntryQuestion(
@@ -320,23 +330,24 @@ class ScoringSource {
 
 class ScoreResult {
   ScoreResult(
-    this.rawScore,
-    this.maxScore,
+    num rawScore,
+    num maxScore,
     List<AnswerReview> answers, {
     this.grade,
     this.gradeStatus = 'unavailable',
     this.keySource,
     this.cutoffSource,
     this.submittedAt,
-  }) : answers = List.unmodifiable(answers) {
+  }) : rawScore = exactScore(rawScore),
+       maxScore = exactScore(maxScore),
+       answers = List.unmodifiable(answers) {
     scoringCheck(
       answers.isNotEmpty &&
           answers.length <= 100 &&
           maxScore > 0 &&
           maxScore <= 1000 &&
-          answers.fold(0, (n, a) => n + a.points) == maxScore &&
-          answers.fold(0, (n, a) => n + (a.isCorrect ? a.points : 0)) ==
-              rawScore,
+          sumScores(answers.map((a) => a.points)) == maxScore &&
+          sumScores(answers.map((a) => a.isCorrect ? a.points : 0)) == rawScore,
     );
     final identities = <String>{};
     for (var i = 0; i < answers.length; i++) {
@@ -359,7 +370,7 @@ class ScoreResult {
   bool get hasGradeBasis =>
       cutoffSource != null && cutoffSource!.certainty == gradeStatus;
   String get gradeLabel => gradeStatus == 'unavailable' || !hasGradeBasis
-      ? '등급 산출 불가'
+      ? '등급 산출 준비 중'
       : gradeStatus == 'estimated'
       ? '예상 $grade등급'
       : '$grade등급';
@@ -386,7 +397,7 @@ class ScoreResult {
     );
   }
 
-  final int rawScore, maxScore;
+  final num rawScore, maxScore;
   final int? grade;
   final String gradeStatus;
   final List<AnswerReview> answers;
@@ -414,8 +425,8 @@ class ScoreResult {
   };
   factory ScoreResult.fromJson(Map<String, dynamic> j) {
     final r = ScoreResult(
-      j['raw_score'] as int,
-      j['max_score'] as int,
+      exactScore(j['raw_score'] as num),
+      exactScore(j['max_score'] as num),
       (j['answers'] as List)
           .map(
             (a) => AnswerReview.fromJson(Map<String, dynamic>.from(a as Map)),
@@ -473,8 +484,8 @@ ScoreResult scoreMcq5(
     );
     review.add(AnswerReview(i + 1, answers[i], q[1], q[2]));
   }
-  final raw = review.fold(0, (n, a) => n + (a.isCorrect ? a.points : 0)),
-      maximum = review.fold(0, (n, a) => n + a.points);
+  final raw = sumScores(review.map((a) => a.isCorrect ? a.points : 0)),
+      maximum = sumScores(review.map((a) => a.points));
   int? grade;
   if (minimumScores != null) {
     scoringCheck(
@@ -507,11 +518,13 @@ ScoreResult scoreMcq5(
 ScoreResult scoreMixed(
   List<Map<String, dynamic>> questions,
   List<int?> answers, {
-  List<int>? minimumScores,
+  List<num>? minimumScores,
   String certainty = 'unavailable',
+  String scoringVersion = 'mixed-v2',
 }) {
   scoringCheck(
-    questions.isNotEmpty &&
+    ['mixed-v2', 'mixed-v3-decimal'].contains(scoringVersion) &&
+        questions.isNotEmpty &&
         questions.length <= 100 &&
         questions.length == answers.length,
   );
@@ -521,6 +534,8 @@ ScoreResult scoreMixed(
     final q = questions[i];
     scoringCheck(
       q['question_number'] == i + 1 &&
+          (scoringVersion == 'mixed-v3-decimal' ||
+              scoreUnits(q['points'] as num) % 1000 == 0) &&
           q['question_id'] is String &&
           ids.add(q['question_id'] as String),
     );
@@ -528,7 +543,7 @@ ScoreResult scoreMixed(
       AnswerReview.typed(
         i + 1,
         answers[i],
-        q['points'] as int,
+        exactScore(q['points'] as num),
         answerType: q['answer_type'] as String,
         acceptedAnswers: (q['accepted_answers'] as List).cast<int>(),
         allCredit: q['all_credit'] as bool,
@@ -539,8 +554,8 @@ ScoreResult scoreMixed(
       ),
     );
   }
-  final raw = review.fold(0, (n, a) => n + (a.isCorrect ? a.points : 0));
-  final maximum = review.fold(0, (n, a) => n + a.points);
+  final raw = sumScores(review.map((a) => a.isCorrect ? a.points : 0));
+  final maximum = sumScores(review.map((a) => a.points));
   int? grade;
   if (minimumScores != null) {
     scoringCheck(
@@ -555,7 +570,8 @@ ScoreResult scoreMixed(
             (i == 0 || minimumScores[i] < minimumScores[i - 1]),
       );
     }
-    grade = minimumScores.indexWhere((s) => raw >= s) + 1;
+    grade =
+        minimumScores.indexWhere((s) => scoreUnits(raw) >= scoreUnits(s)) + 1;
   } else {
     scoringCheck(certainty == 'unavailable');
   }

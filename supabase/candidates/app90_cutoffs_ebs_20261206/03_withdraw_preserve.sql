@@ -1,0 +1,5 @@
+-- Stop only this candidate set; preserve policy and derivation history.
+begin;
+set local lock_timeout='5s';set local statement_timeout='60s';
+update public.mock_grade_policies set status='withdrawn',is_current=false where id in('0583cb1c-8729-5f1c-9ca7-46531653acc0'::uuid,'f94f54c6-4912-5394-aecb-2471fc1cd847'::uuid,'803c5293-1339-5539-8a81-50c88fd08cc3'::uuid,'2a3780c0-ff34-5a5a-a823-997cbb192767'::uuid,'103d2731-7b8c-5002-a6f2-eb454e868ae0'::uuid,'09bd9e7e-650f-5490-a1b1-b1335f52df2d'::uuid,'5abc5d46-f7b3-5c52-97b9-df0377d047f7'::uuid,'b75af29c-7cd4-539a-8408-7d431855375d'::uuid,'d05787d1-a7bc-5d48-bdf0-dcbbb95ce2c0'::uuid,'82858ebc-42c7-5dbf-a210-9c1072335ba2'::uuid,'5a720440-198d-5f1e-895d-fbbb0db9ddd2'::uuid,'aaf3634e-cc95-53b5-a675-c33c61f7e9e9'::uuid,'a7f3a76d-ec43-5229-bcab-e36ac59629f3'::uuid,'32d7e3ea-ad79-57ac-92b0-1cb7c4043a57'::uuid,'e77a0b74-ade4-510e-a673-c6971f9c1a64'::uuid,'45818550-d453-5ab3-a620-daefddbcbae9'::uuid,'a001fa33-a24a-5dba-90ff-a5b827dc66de'::uuid,'599ebdf4-48b5-528f-82cc-cf58196a79b9'::uuid)and(status,is_current)is distinct from('withdrawn',false);
+commit;

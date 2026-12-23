@@ -145,9 +145,8 @@ class _ContentDetailPageState extends ConsumerState<ContentDetailPage>
       if (mounted && !_recentFailureShown) {
         _recentFailureShown = true;
         // A recent view is auxiliary; never replace the resolved detail.
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('최근 본 자료를 기록하지 못했어요.')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('최근 본 자료를 기록하지 못했어요.')));
       }
     }
   }
@@ -354,9 +353,17 @@ class _ExamDetails extends ConsumerWidget {
               ? const SizedBox.shrink()
               : Padding(
                   padding: const EdgeInsets.only(top: 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [for (final line in lines) Text(line)],
+                  child: LsCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final line in lines)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Text(line),
+                          ),
+                      ],
+                    ),
                   ),
                 );
         },

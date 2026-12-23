@@ -6,7 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
-import 'package:legendstudy_app/features/notifications/application/notification_providers.dart';
+import 'package:legendstudy_app/features/notifications/application/notification_center_controller.dart';
+import 'package:legendstudy_app/features/notices/notices.dart';
+
+import 'integrated_notification_center_test.dart' show Services;
+
 import 'package:legendstudy_app/features/notifications/data/notification_repository.dart';
 import 'package:legendstudy_app/features/notifications/domain/notification_models.dart';
 import 'package:legendstudy_app/features/notifications/presentation/notifications_page.dart';
@@ -39,12 +43,14 @@ void main() {
     _Api api, {
     Stream<AuthStatus>? auth,
   }) async {
+    final services = Services([]);
     final c = ProviderContainer(
       overrides: [
         authStateProvider.overrideWith(
           (ref) => auth ?? Stream.value(const AuthStatus('A')),
         ),
         notificationRepositoryProvider.overrideWithValue(api),
+        noticeApiProvider.overrideWithValue(services),
       ],
     );
     final router = GoRouter(
@@ -80,7 +86,7 @@ void main() {
       );
     await mount(t, api);
     expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(find.text('알림을 불러오지 못했습니다.'), findsOneWidget);
+    expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
     await t.pump(const Duration(seconds: 60));
     expect(api.reads, 1);
     expect(find.text('새로운 알림이 없습니다.'), findsNothing);
@@ -101,7 +107,7 @@ void main() {
       'read failure is error, never empty: ${failure.runtimeType} $failure',
       (t) async {
         await mount(t, _Api()..response = () => Future.error(failure));
-        expect(find.text('알림을 불러오지 못했습니다.'), findsOneWidget);
+        expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
         expect(find.byType(CircularProgressIndicator), findsNothing);
         expect(find.text('새로운 알림이 없습니다.'), findsNothing);
       },
@@ -113,13 +119,13 @@ void main() {
     final pending = Completer<NotificationFeed>();
     final api = _Api()..response = () => pending.future;
     final c = await mount(t, api);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsWidgets);
     await t.pump(const Duration(seconds: 9));
     await t.pump();
-    expect(find.text('알림을 불러오지 못했습니다.'), findsOneWidget);
+    expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
     final next = Completer<NotificationFeed>();
     api.response = () => next.future;
-    final controller = c.read(notificationFeedProvider.notifier);
+    final controller = c.read(notificationCenterProvider.notifier);
     final one = controller.refresh();
     final two = controller.refresh();
     await t.pump();
@@ -141,15 +147,17 @@ void main() {
     final auth = StreamController<AuthStatus>();
     addTearDown(auth.close);
     final api = _Api();
-    await mount(t, api, auth: auth.stream);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    final c = await mount(t, api, auth: auth.stream);
+    expect(c.read(notificationCenterProvider).notices.loaded, isTrue);
+    expect(find.byType(CircularProgressIndicator), findsWidgets);
     await t.pump(const Duration(seconds: 9));
     await t.pump();
-    expect(find.text('알림을 불러오지 못했습니다.'), findsOneWidget);
+    expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
     expect(api.reads, 0);
+    expect(c.read(notificationCenterProvider).notices.loaded, isTrue);
     auth.add(const AuthStatus('A'));
     await t.pumpAndSettle();
-    await t.tap(find.text('다시 시도'));
+    // Resolving the auth stream starts the owned request automatically.
     await t.pumpAndSettle();
     expect(find.text('새로운 알림이 없습니다.'), findsOneWidget);
   });
@@ -163,10 +171,10 @@ void main() {
     auth.addError(StateError('auth error'));
     await t.pump();
     await t.pump();
-    expect(find.text('알림을 불러오지 못했습니다.'), findsOneWidget);
+    expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
     auth.add(const AuthStatus(null));
     await t.pumpAndSettle();
-    expect(find.text('알림을 불러오지 못했습니다.'), findsOneWidget);
+    expect(find.textContaining('로그인'), findsOneWidget);
     expect(api.reads, 0);
   });
   testWidgets('notices navigation works during loading and error', (t) async {
@@ -224,31 +232,39 @@ void main() {
     expect(find.text('A private'), findsNothing);
     expect(find.text('새로운 알림이 없습니다.'), findsOneWidget);
   });
-  testWidgets('reentering the screen makes one fresh request; notices remain usable on error', (t) async {
-    final api=_Api()..response=()=>Future.error(StateError('offline'));
-    await mount(t,api);
-    expect(api.reads,1);
-    final router=GoRouter.of(t.element(find.byType(NotificationsPage)));
-    await t.tap(find.text('공지사항'));
-    await t.pumpAndSettle();
-    expect(find.text('기존 공지사항 화면'),findsOneWidget);
-    router.pop();await t.pumpAndSettle();
-    expect(api.reads,1);
-    expect(find.text('알림을 불러오지 못했습니다.'),findsOneWidget);
-    router.go('/notices');await t.pumpAndSettle();
-    router.go('/notifications');await t.pumpAndSettle();
-    expect(api.reads,2);
-    expect(find.text('알림을 불러오지 못했습니다.'),findsOneWidget);
-  });
-  testWidgets('disposed screen ignores a delayed response without async UI errors', (t) async {
-    final delayed=Completer<NotificationFeed>();
-    final api=_Api()..response=()=>delayed.future;
-    final c=await mount(t,api);
-    await t.pumpWidget(const SizedBox.shrink());
-    c.dispose();
-    delayed.complete(NotificationFeed.empty);
-    await t.pump(const Duration(seconds:9));
-    expect(t.takeException(),isNull);
-  });
-
+  testWidgets(
+    'reentering the screen makes one fresh request; notices remain usable on error',
+    (t) async {
+      final api = _Api()..response = () => Future.error(StateError('offline'));
+      await mount(t, api);
+      expect(api.reads, 1);
+      final router = GoRouter.of(t.element(find.byType(NotificationsPage)));
+      await t.tap(find.text('공지사항'));
+      await t.pumpAndSettle();
+      expect(find.text('기존 공지사항 화면'), findsOneWidget);
+      router.pop();
+      await t.pumpAndSettle();
+      expect(api.reads, 1);
+      expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
+      router.go('/notices');
+      await t.pumpAndSettle();
+      router.go('/notifications');
+      await t.pumpAndSettle();
+      expect(api.reads, 2);
+      expect(find.text('나의 알림을 불러오지 못했습니다.'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'disposed screen ignores a delayed response without async UI errors',
+    (t) async {
+      final delayed = Completer<NotificationFeed>();
+      final api = _Api()..response = () => delayed.future;
+      final c = await mount(t, api);
+      await t.pumpWidget(const SizedBox.shrink());
+      c.dispose();
+      delayed.complete(NotificationFeed.empty);
+      await t.pump(const Duration(seconds: 9));
+      expect(t.takeException(), isNull);
+    },
+  );
 }

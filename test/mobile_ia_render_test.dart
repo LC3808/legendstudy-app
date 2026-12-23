@@ -35,6 +35,10 @@ import 'package:legendstudy_app/features/study/presentation/study_page.dart';
 import 'package:legendstudy_app/features/study/application/study_controller.dart';
 
 import 'core_ux_test.dart' as preview;
+import 'mock_result_history_test.dart' show HistoryFake;
+
+import 'package:legendstudy_app/features/lab/mock_results_panel.dart';
+
 import 'day7_school_test.dart' show Schools, schoolA;
 import 'study_core_test.dart' show TestClock, TestStore, TestRepo;
 
@@ -90,7 +94,7 @@ void main() {
             () => TestRepo('a'),
             ticking: false,
           );
-          study.identity(null, resolved: true);
+          study.identity(screen == 'scores' ? 'a' : null, resolved: true);
           await study.settled;
           if (screen == 'mock') study.selectMock(true);
           if (screen == 'home') {
@@ -113,6 +117,9 @@ void main() {
           await t.pumpWidget(
             ProviderScope(
               overrides: [
+                mockResultRepositoryProvider.overrideWithValue(
+                  () => HistoryFake('a')..rows = [],
+                ),
                 searchRepositoryProvider.overrideWithValue(
                   FakeSearchRepository()..pageSize = 5,
                 ),
@@ -170,14 +177,23 @@ void main() {
             final major =
                 card.level == LsSurfaceLevel.major &&
                 element.findAncestorWidgetOfExactType<LsCard>() == null;
-            expect(surface.color, AppTokens.surface);
+            expect(
+              surface.color,
+              card.level == LsSurfaceLevel.flat
+                  ? Colors.transparent
+                  : AppTokens.surface,
+            );
             expect(
               surface.border,
-              Border.all(
-                color: major
-                    ? AppTokens.majorSurfaceBorder
-                    : AppTokens.cardBorder,
-              ),
+              card.level == LsSurfaceLevel.flat
+                  ? isNull
+                  : Border.all(
+                      color: major
+                          ? AppTokens.majorSurfaceBorder
+                          : card.level == LsSurfaceLevel.group
+                          ? AppTokens.groupBorder
+                          : AppTokens.cardBorder,
+                    ),
             );
             expect(
               surface.boxShadow,
@@ -196,7 +212,7 @@ void main() {
                   matching: find.byType(LsCard),
                 ),
               );
-              expect(card.level, LsSurfaceLevel.nested);
+              expect(card.level, LsSurfaceLevel.flat);
             }
             expect(find.text('검색·필터'), findsNothing);
             expect(find.text('최신 시험순 · 첨부 종류는 등록 정보 기준'), findsNothing);

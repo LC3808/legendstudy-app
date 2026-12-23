@@ -1,0 +1,46 @@
+{
+  "version": "badge-final-preview-20261208-v1",
+  "cutoff": "2026-12-07T15:57:49.340964+00:00",
+  "manifest_sha256": "73560a6c61e65102730d31a88db35f4971a67f08f3a09fe6fbf132bf469ee0c6",
+  "source_fingerprint": "4238b2250260391b26a6757e1037b642",
+  "source_counts": {
+    "awards": 0,
+    "essay_completed": 60,
+    "explicit_exclusions": 0,
+    "study": 131,
+    "study_included": 121,
+    "users": 1106
+  },
+  "evaluated_users": 1106,
+  "target_users": 30,
+  "awards": 82,
+  "per_badge": {
+    "day_1": 11,
+    "day_3": 10,
+    "start_first": 18,
+    "start_hour": 12,
+    "streak_3": 2,
+    "day_5": 5,
+    "day_8": 3,
+    "total_10": 4,
+    "essay_first": 13,
+    "essay_revision": 4
+  },
+  "per_grade": {
+    "bronze": 60,
+    "silver": 14,
+    "gold": 5,
+    "platinum": 3
+  },
+  "unknown_achieved_at": 47,
+  "period_count": 48,
+  "period_by_badge": {
+    "day_1": 19,
+    "day_3": 16,
+    "day_5": 9,
+    "day_8": 4
+  },
+  "max_bundles": 30,
+  "source_invalid": 0,
+  "production_applied": false
+}

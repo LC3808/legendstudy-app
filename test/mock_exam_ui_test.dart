@@ -121,7 +121,11 @@ void main() {
       await tester.pumpAndSettle();
       await press('영어');
       expect(c.mockSetup!.subject, '영어');
-      final dropdown = find.byKey(const Key('mock-duration'));
+      final dropdown = find.byWidgetPredicate(
+        (w) =>
+            w is DropdownButtonFormField<String> &&
+            w.key.toString().contains('mock-duration-'),
+      );
       await tester.ensureVisible(dropdown);
       await tester.tap(dropdown);
       await tester.pumpAndSettle();

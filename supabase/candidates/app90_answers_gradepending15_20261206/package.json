@@ -1,0 +1,31 @@
+{
+  "status": "CANDIDATE_NOT_DEPLOYED",
+  "papers": 15,
+  "questions": 300,
+  "integer_keys": 15,
+  "decimal_keys": 0,
+  "existing_math_key_ids_preserved": 0,
+  "existing_ready_replaced": 0,
+  "grade_cutoffs_created": 0,
+  "dependency": "Existing A/B; exact source manifest; raw score only; no new grade policies",
+  "input_sha256": "fbc43eb31fe6406a4f38dc5f6aabf7aba61dde42cf820b9a352381710345578f",
+  "source_review_limit": "Official current files and checked issuer index as of2026-12-06; no claim about future corrections",
+  "sequence": [
+    "00_preflight.sql",
+    "01_seed_draft.sql",
+    "02_verify_draft.sql",
+    "03_publish_after_grade_approval.sql",
+    "04_postflight.sql"
+  ],
+  "rollback": "05_withdraw_preserve.sql",
+  "rollback_history_preserved": true,
+  "files_sha256": {
+    "04_postflight.sql": "76e1d2a0b986bb3afa23f38a37afffd3ef236bb17dea14a29bb1a9dfa2260f49",
+    "01_seed_draft.sql": "d73317f6c076f81ea39450fa6ee0cec0bcdb88930d71106cfc716ef0bded79d2",
+    "03_publish_after_grade_approval.sql": "964a579ad0a6f13ce694392aad8e349338a80f51346c52f710a7b5796af6636c",
+    "05_withdraw_preserve.sql": "2599f15c05f23fce0b0bc61b2d79a0e6b1986531dfde8778c6e5b09de17ac870",
+    "02_verify_draft.sql": "19ea217861ce44d8ba037cdbcb129dc8b100c163007881618e9f8d77ec2c7fd3",
+    "00_preflight.sql": "aef14fe2c0e8da82cca9e1e854323366481ac3c3087093b41a2efe14efe4dad6"
+  },
+  "grade_policy_mode": "EXPLICIT_E_RAW_SCORE_ONLY"
+}

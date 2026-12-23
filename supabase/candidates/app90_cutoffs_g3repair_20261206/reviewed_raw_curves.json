@@ -1,0 +1,950 @@
+{
+  "rows": [
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "2e56ab7c-b3eb-5c74-9dcd-5f9475f4129c",
+      "subject_label": "윤리와사상",
+      "lower_bounds": [
+        45,
+        39,
+        33,
+        24,
+        16,
+        12,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        45,
+        39,
+        33,
+        24,
+        16,
+        12,
+        9,
+        7
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/BNqpf/btsKbMKiMR6/AAAAAAAAAAAAAAAAAAAAAMJlblpahyJ_QsCy9kY1h7084DKDHjB2N_odcE6siYwY/img.png",
+        "sha256": "e48dcd65b7e37937b83b619f2ad8a2093ca42230571d7f3df4867d92a9a3a70e",
+        "post_url": "https://legendstudy.com/1646",
+        "file": "1646_4.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "26d929ce-51ad-559a-963b-99386fb4ca5b",
+      "subject_label": "한국지리",
+      "lower_bounds": [
+        47,
+        42,
+        33,
+        26,
+        16,
+        11,
+        8,
+        5
+      ],
+      "upper_bounds": [
+        47,
+        42,
+        33,
+        26,
+        16,
+        11,
+        8,
+        5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/EC16Y/btsKddmlhZy/AAAAAAAAAAAAAAAAAAAAAIodxFtiNtdYDLftVMTxcBarSTI2tW1tGyxpQAXkufKW/img.png",
+        "sha256": "68a0ce79204db451bb45ce35e00e8873f2817ec18553cd0b45671f1f95703fb2",
+        "post_url": "https://legendstudy.com/1646",
+        "file": "1646_5.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "149a3fe8-39f1-514b-958d-ed7032c845b9",
+      "exam_subject_id": "d13c0890-3ada-5ca8-b8cd-3f392b5ddf41",
+      "subject_label": "사회문화",
+      "lower_bounds": [
+        50,
+        47,
+        42,
+        36,
+        26,
+        16,
+        11,
+        8
+      ],
+      "upper_bounds": [
+        50,
+        47,
+        42,
+        36,
+        26,
+        16,
+        11,
+        8
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/ernDB2/btsKdnWFozu/AAAAAAAAAAAAAAAAAAAAAB0s-KkoU4_VWSkouD8rVVWxe9p2kHGOdjKBGDm9cP3l/img.png",
+        "sha256": "ac252cb83c7a0d61028c84aa8df08a8d52340564c18355a3bf0adc9cb427ac39",
+        "post_url": "https://legendstudy.com/1646",
+        "file": "1646_11.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2bd88ca9-4120-500f-80cd-e42d1806e5d1",
+      "exam_subject_id": "99fc1e95-530a-56cd-87b7-5e5ad37b7481",
+      "subject_label": "윤리와사상",
+      "lower_bounds": [
+        44,
+        38,
+        32,
+        24,
+        15,
+        9,
+        8,
+        6
+      ],
+      "upper_bounds": [
+        44,
+        38,
+        32,
+        24,
+        15,
+        9,
+        8,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/ex9IbI/dJMcagDP1A8/AAAAAAAAAAAAAAAAAAAAAPnHuiGx7jr8r7WzV-LpQQnfJh8xNz8OhYCO02ru1XCd/img.png",
+        "sha256": "267417c6ac5cdad7684098ec09676c94060e3e384f642d2f76edf726ca437c75",
+        "post_url": "https://legendstudy.com/1693",
+        "file": "1693_4.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "75f3b3ef-d1b2-5383-8d44-547235689c19",
+      "subject_label": "물리학1",
+      "lower_bounds": [
+        46,
+        42,
+        37,
+        29,
+        21,
+        15,
+        11,
+        7
+      ],
+      "upper_bounds": [
+        46,
+        42,
+        37,
+        29,
+        21,
+        15,
+        11,
+        7
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/bXVVDB/btsPiEHjfdn/AAAAAAAAAAAAAAAAAAAAABjEEqhvRlbWIyYLm_e4WuaiNPd_noweivtLf_1JOyZE/img.png",
+        "sha256": "0045217a0e6aef243e418303c3aecad9aba87db211e9b76b8080ac25a0c4d5c5",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_12.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "574404e5-78d9-5ad4-8717-a5349711bae1",
+      "subject_label": "물리학2",
+      "lower_bounds": [
+        43,
+        30,
+        18,
+        14,
+        12,
+        9,
+        7,
+        5
+      ],
+      "upper_bounds": [
+        43,
+        30,
+        18,
+        14,
+        12,
+        9,
+        7,
+        5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/bDMCti/btsPiJWavM3/AAAAAAAAAAAAAAAAAAAAAId1UgyRQPAecTZhMTyfL4Y0bcMBFzObI6BidAOcUE_6/img.png",
+        "sha256": "0614c86e9f98e32ec610d54acfa223bcf0e59495437bd9ec18a73998efc90426",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_16.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "03bc96ef-715d-5517-95ab-3ef7ad388253",
+      "subject_label": "화학1",
+      "lower_bounds": [
+        42,
+        36,
+        31,
+        23,
+        16,
+        12,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        42,
+        36,
+        31,
+        23,
+        16,
+        12,
+        9,
+        7
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/cWBUYw/btsPj9F6esM/AAAAAAAAAAAAAAAAAAAAAFitN9Em4v3PuYOOpsFiR43MiowBXr7hob6Qscwh172w/img.png",
+        "sha256": "fd46d0cf684301315ab429ba1b1dc161ee31a95aeecf375c5dfdc7a4d7e66818",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_13.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "1e9adb4a-0cd5-5628-9405-abb641a3e267",
+      "subject_label": "화학2",
+      "lower_bounds": [
+        39,
+        32,
+        20,
+        14,
+        11,
+        9,
+        7,
+        5
+      ],
+      "upper_bounds": [
+        39,
+        32,
+        20,
+        14,
+        11,
+        9,
+        7,
+        5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/bDV3yL/btsPiIJH82E/AAAAAAAAAAAAAAAAAAAAABr7bxnIbKGhSmxyynTiZoFYDauj0-uyiRe5a3VR99FB/img.png",
+        "sha256": "440bb71d884bb3662708075e19168e3d363c5c4e07112c81819de93fce0e6480",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_17.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "6d5477a9-c1e6-5dfb-ae60-63c6e9fe1248",
+      "subject_label": "생명과학1",
+      "lower_bounds": [
+        44,
+        39,
+        34,
+        28,
+        21,
+        14,
+        11,
+        8
+      ],
+      "upper_bounds": [
+        44,
+        39,
+        34,
+        28,
+        21,
+        14,
+        11,
+        8
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/yKDV3/btsPkva3oBB/AAAAAAAAAAAAAAAAAAAAACLDUZG4JMqjRoAUcZkQcMkq7I0pcSBNUxXjaTN3-DH_/img.png",
+        "sha256": "983beb90e4fc4c5f67cb2dfbc5d2561db03b4d4fd90a2ed4bd7f80ec3bc33223",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_14.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "5aca7f99-08b3-5a71-a495-31e952458c06",
+      "subject_label": "생명과학2",
+      "lower_bounds": [
+        42,
+        28,
+        19,
+        15,
+        12,
+        10,
+        8,
+        5
+      ],
+      "upper_bounds": [
+        42,
+        28,
+        19,
+        15,
+        12,
+        10,
+        8,
+        5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/t2c7l/btsPi0J9Bcn/AAAAAAAAAAAAAAAAAAAAACsIXKjsCqEVWCnFqQhIRXyNIKCv4kogRZfUJLMIAC2d/img.png",
+        "sha256": "7fef71e18859e8d88890ad6bf1ee0f16636fbc26c392539292b90e96743f32b0",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_18.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "5f8aea07-868d-596a-a7d6-844b5acc3fa2",
+      "subject_label": "지구과학1",
+      "lower_bounds": [
+        47,
+        42,
+        36,
+        26,
+        19,
+        12,
+        9,
+        6
+      ],
+      "upper_bounds": [
+        47,
+        42,
+        36,
+        26,
+        19,
+        12,
+        9,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/bAkERy/btsPj6QccAu/AAAAAAAAAAAAAAAAAAAAAHquKqoNa4qIwBL1siVBzgaQhLe53CXibvN67JNMVk8Q/img.png",
+        "sha256": "495a0ab0cff7fb5ed41dca960b0e331c679559240cc59c860d0845ba6f39524d",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_15.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "2f574f6f-e7f1-563c-b9fa-0850e2e46a0a",
+      "exam_subject_id": "8e3d31fc-9fb4-5453-9019-3a99e8ae490d",
+      "subject_label": "지구과학2",
+      "lower_bounds": [
+        41,
+        31,
+        20,
+        14,
+        11,
+        8,
+        6,
+        4
+      ],
+      "upper_bounds": [
+        41,
+        31,
+        20,
+        14,
+        11,
+        8,
+        6,
+        4
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/bsJi9e/btsPiYljQbT/AAAAAAAAAAAAAAAAAAAAAO9ziwuWY2TOcEVCw0czGD9j0U0soRMQzmmkNuDgOwEf/img.png",
+        "sha256": "aed59f4eb4b7bb0e7cf269929e1f591bacd7d4ad0ec92e44a4e3c5437484fea0",
+        "post_url": "https://legendstudy.com/1668",
+        "file": "1668_19.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "2ed10a73-de4e-5492-a204-482f2b8b6cc1",
+      "subject_label": "생활과윤리",
+      "lower_bounds": [
+        42,
+        36,
+        31,
+        25,
+        19,
+        14,
+        10,
+        6
+      ],
+      "upper_bounds": [
+        42,
+        36,
+        31,
+        25,
+        19,
+        14,
+        10,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/dshZHD/btsNEmOFcfm/AAAAAAAAAAAAAAAAAAAAAO5V8CJwXau1D0D_po9k5-Gq2B2RJ-xMebDU49Gn9PQm/img.png",
+        "sha256": "ed571ad0700d1eabc6921b55a36df6345c1fc1bf96d7292ee3de388fbdd7ac78",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_7.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "8bf84bf5-cfe3-563a-9bd2-3269aa84a5aa",
+      "subject_label": "한국지리",
+      "lower_bounds": [
+        40,
+        32,
+        25,
+        19,
+        14,
+        10,
+        8,
+        5
+      ],
+      "upper_bounds": [
+        40,
+        32,
+        25,
+        19,
+        14,
+        10,
+        8,
+        5
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/ALp4Z/btsNDbUZgQN/AAAAAAAAAAAAAAAAAAAAAAmso7Uj73P5umFTTZgAWTvzLVKlkg9sI7Wvt0BHfD4T/img.png",
+        "sha256": "de37fe56a6bada1e2410268309d8bc25a6052dfbb059b39936274addcd53fcca",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_9.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "3c715eee-8e61-523e-9e8d-b8f1783d2210",
+      "subject_label": "세계지리",
+      "lower_bounds": [
+        44,
+        36,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "upper_bounds": [
+        44,
+        36,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/4NREN/btsNDRaAKfb/AAAAAAAAAAAAAAAAAAAAACSP1_izc1v_37TcDyf0WPD-_QRbjHFy7I7nA_-FTkBC/img.png",
+        "sha256": "41a7488d50ad94cdf8429de8afc5dcef44e26ba4cc07f4019ded870d91754985",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_10.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "73d6c3cd-e265-52fc-b398-c3ea002bc522",
+      "subject_label": "세계사",
+      "lower_bounds": [
+        48,
+        42,
+        33,
+        23,
+        16,
+        12,
+        9,
+        6
+      ],
+      "upper_bounds": [
+        48,
+        42,
+        33,
+        23,
+        16,
+        12,
+        9,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/dsjAG2/btsNEBY9QAI/AAAAAAAAAAAAAAAAAAAAABuQo713-zzt7EwbraPDgnY-S4gjkQy8ykfrswSs1m-a/img.png",
+        "sha256": "28c91e36e4a4c87d75260f00db79216d3f09dbeb02c370fb2316b37fba92841f",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_12.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "a7e46c3e-92c9-58fd-ae96-5ee7f30f127c",
+      "subject_label": "경제",
+      "lower_bounds": [
+        47,
+        37,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "upper_bounds": [
+        47,
+        37,
+        27,
+        20,
+        14,
+        11,
+        9,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/dafoA7/btsNDsoCx39/AAAAAAAAAAAAAAAAAAAAAAYrqjD6Fhiht_CI11D-SclDAcv4Vesc_dJG_jtX5GBt/img.png",
+        "sha256": "4717707fcc8cccccefe285f0e755f53c0246192297de2ed1e062073fefeca941",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_13.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "385c7e44-7e54-5849-ace7-df0371fc5f1d",
+      "subject_label": "사회문화",
+      "lower_bounds": [
+        44,
+        37,
+        29,
+        22,
+        16,
+        12,
+        8,
+        7
+      ],
+      "upper_bounds": [
+        44,
+        37,
+        29,
+        22,
+        16,
+        12,
+        8,
+        7
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/H48W2/btsNEfWmbU8/AAAAAAAAAAAAAAAAAAAAAPukNLGN-3jMwPle44J4DsnTpJn1L8d1z_sE0EL1Byyk/img.png",
+        "sha256": "a7c62c045f71abc2bd5bfb4ffe576f797f6ce014552a896ecc069752e3ed1e85",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_15.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "d914a141-8b9c-53a8-a984-4a42852d3faf",
+      "subject_label": "물리학1",
+      "lower_bounds": [
+        47,
+        41,
+        32,
+        24,
+        16,
+        11,
+        9,
+        6
+      ],
+      "upper_bounds": [
+        47,
+        41,
+        32,
+        24,
+        16,
+        11,
+        9,
+        6
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/cKgxDr/btsNEVQzZy1/AAAAAAAAAAAAAAAAAAAAAA5rIcguStIdw778WabY4h0Hw56BQWYbNyn9x14j_3bK/img.png",
+        "sha256": "0d31e97ac476b36cc75f5394882804a6f01a756fca26989de172e7a8c933fa20",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_3.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "aebdd77e-ef6f-57b7-a6ea-27aa9716e43d",
+      "subject_label": "생명과학1",
+      "lower_bounds": [
+        47,
+        41,
+        34,
+        25,
+        18,
+        14,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        47,
+        41,
+        34,
+        25,
+        18,
+        14,
+        9,
+        7
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/bvD3np/btsNDn2c7xZ/AAAAAAAAAAAAAAAAAAAAADo779OdCLu71S5RdD9BFxYlCg-Wil3YySD7JFfRgre1/img.png",
+        "sha256": "8089bb34b63001ca14d9647fef864bda147a7c07c1a95eb072784cfbce3b4f0a",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_5.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    },
+    {
+      "exam_id": "119481a0-e4d0-5146-af77-b303ec957dd9",
+      "exam_subject_id": "214cbb5f-00c2-5cea-bf47-dd1497120778",
+      "subject_label": "지구과학1",
+      "lower_bounds": [
+        47,
+        41,
+        34,
+        25,
+        18,
+        13,
+        9,
+        7
+      ],
+      "upper_bounds": [
+        47,
+        41,
+        34,
+        25,
+        18,
+        13,
+        9,
+        7
+      ],
+      "max_score": 50,
+      "grade_count": 9,
+      "evidence_tier": "C",
+      "source": {
+        "name": "LegendStudy 동일 시험 원점수 참고",
+        "url": "https://blog.kakaocdn.net/dna/qGRAi/btsNEW9OJso/AAAAAAAAAAAAAAAAAAAAANhDKSRvgGENkhiLd8m2nwxY5w6b9L5IybVM4imusn_n/img.png",
+        "sha256": "5064fc4404cad00b3951a72a20ed2a6a3e584e600645b686eb52e5ab451253f1",
+        "post_url": "https://legendstudy.com/1663",
+        "file": "1663_6.png",
+        "original_publisher": "NOT_ATTRIBUTED_IN_SOURCE_TABLE",
+        "collection_path": "existing post → exact subject image → visually reviewed raw column",
+        "score_kind": "raw_estimate",
+        "ignored_columns": [
+          "표준점수",
+          "작년컷",
+          "백분위"
+        ],
+        "reviewed_on": "2026-12-06"
+      },
+      "status": "VISUALLY_VERIFIED_CANDIDATE"
+    }
+  ],
+  "count": 21
+}

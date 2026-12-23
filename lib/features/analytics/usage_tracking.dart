@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'usage_actions.dart';
 import 'analytics_providers.dart';
 import 'domain/analytics_events.dart';
 import 'domain/analytics_service.dart';
@@ -46,6 +47,14 @@ class UsageTracker {
     final path = uri.path;
     if (_path == path) return;
     _path = path;
+    const entries = {
+      '/lab/essay': AnalyticsEvents.essayLabView,
+      '/meals/community': AnalyticsEvents.mealBoardView,
+      '/lab/scores': AnalyticsEvents.mockScoresView,
+      '/lab/csat-mock': AnalyticsEvents.mockScoresView,
+    };
+    final entry = entries[path];
+    if (entry != null) UsageActions(analytics).feature(entry);
     final menu = usageMenus[path];
     if (menu != null) {
       _source = menu;
@@ -92,6 +101,7 @@ VoidCallback bindUsageTracking(GoRouter router, UsageTracker usage) {
       usage.routeChanged(router.state.uri);
     }
   }
+
   router.routerDelegate.addListener(record);
   return () => router.routerDelegate.removeListener(record);
 }

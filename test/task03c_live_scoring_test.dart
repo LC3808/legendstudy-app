@@ -91,7 +91,7 @@ void main() {
             mode == 'perfect' ? key['max_score'] : mandatory,
           );
           expect(result.grade, isNull);
-          expect(result.gradeLabel, '등급 산출 불가');
+          expect(result.gradeLabel, '등급 산출 준비 중');
           expect(result.answers.length, qs.length);
         }
       }

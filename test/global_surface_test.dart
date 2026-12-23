@@ -4,12 +4,12 @@ import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/shared/widgets/shell_widgets.dart';
 
 void main() {
-  test('global depth preserves the Owner-approved Home shadow exactly', () {
+  test('APP90 keeps subtle shared depth without nested shadows', () {
     expect(AppTokens.majorSurfaceShadow, const [
-      BoxShadow(color: Color(0x0D1B2A4A), offset: Offset(0, 2), blurRadius: 4),
+      BoxShadow(color: Color(0x0C17233B), offset: Offset(0, 2), blurRadius: 5),
     ]);
-    expect(AppTokens.majorSurfaceBorder, const Color(0xFFC4CCD7));
-    expect(AppTokens.primary, const Color(0xFFFFA300));
+    expect(AppTokens.majorSurfaceBorder, const Color(0xFFC2CDDB));
+    expect(AppTokens.primary, const Color(0xFF2563EB));
   });
 
   testWidgets('nested groups and repeated items never accumulate shadows', (

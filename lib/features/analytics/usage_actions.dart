@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'analytics_providers.dart';
@@ -12,7 +13,33 @@ final usageActionsProvider = Provider<UsageActions>(
 class UsageActions {
   const UsageActions(this.analytics);
   final AnalyticsService analytics;
+  static void record(BuildContext context, String event) {
+    try {
+      ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(usageActionsProvider).feature(event);
+    } catch (_) {
+      // Standalone viewers can run without an app provider scope.
+    }
+  }
+
   static const features = {
+    AnalyticsEvents.essayLabView,
+    AnalyticsEvents.mealExpand,
+    AnalyticsEvents.mealBoardView,
+    AnalyticsEvents.mealPostCreate,
+    AnalyticsEvents.mealCommentCreate,
+    AnalyticsEvents.mealLike,
+    AnalyticsEvents.calendarExpand,
+    AnalyticsEvents.schoolSchedulePin,
+    AnalyticsEvents.calendarMore,
+    AnalyticsEvents.mockExamSelect,
+    AnalyticsEvents.wrongNoteView,
+    AnalyticsEvents.wrongNoteDetail,
+    AnalyticsEvents.wrongNotePaperView,
+    AnalyticsEvents.mockScoresView,
+    AnalyticsEvents.resultCutoffView,
     AnalyticsEvents.materialSearch,
     AnalyticsEvents.pdfView,
     AnalyticsEvents.bookmarkAdd,
