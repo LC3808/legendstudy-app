@@ -9,6 +9,10 @@
 기존 자산 보존 단계 **C0** 신설, 공개 입결을 **환산 엔진과 분리**, §K 10건에 Claude 권장안 추가, 와이어프레임·화면별 정보 구조 추가.
 기존 조사·설계 결과는 유지하며 전면 재설계하지 않는다. 신규 8화면 + 기존 3화면 재사용 방향 유지.
 
+**목업 검토 결과(2026-12-23):** ChatGPT 목업 A01~A15·W01~W09와 HTML 프로토타입을 실제 렌더링해 확인한
+Claude UI/UX 검토는 [입시 LAB 목업 검토](admissions-mockup-review-claude-20261223.md)에 있다.
+APP 조건부 확정 가능·WEB 재설계 필요. 설계 변경은 이 문서에서만 하고, 검토 결과는 그 문서에 둔다.
+
 기존 [내신 LAB](internal-lab-phase0-20261212.md)·[2028 설계](internal-lab-2028-design.md)·[UI 명세](internal-lab-ui-spec.md)·
 [데이터 사전](internal-lab-data-dictionary.md)·[API](internal-lab-api-spec.md)·[장기 데이터 전략](longitudinal-learning-admissions-data-strategy.md)·
 [대학 Catalog 마감](university-catalog-closure-20261112.md)·[D-Day 구현](admissions-dday-implementation-20261120.md)·
