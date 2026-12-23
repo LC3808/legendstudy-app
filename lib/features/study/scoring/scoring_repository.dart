@@ -96,7 +96,7 @@ class SupabaseScoringRepository
   final String? _token;
   final bool decimalScoring;
   String get _availabilityPath => decimalScoring
-      ? 'mock_exam_scoring_availability_v3'
+      ? 'mock_exam_scoring_availability_v4'
       : 'mock_exam_scoring_availability';
   Future<dynamic> _request(
     String path, {

@@ -129,7 +129,7 @@ class WrongNoteHost extends ConsumerWidget {
             throw const _MissingPaper();
           }
           final key = await client
-              .from('mock_exam_scoring_availability_v3')
+              .from('mock_exam_scoring_availability_v4')
               .select(
                 'answer_key_version_id,exam_subject_id,paper_variant,question_count',
               )

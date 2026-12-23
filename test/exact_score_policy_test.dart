@@ -149,7 +149,7 @@ void main() {
               request.url.path,
               endsWith(
                 enabled
-                    ? '/mock_exam_scoring_availability_v3'
+                    ? '/mock_exam_scoring_availability_v4'
                     : '/mock_exam_scoring_availability',
               ),
             );

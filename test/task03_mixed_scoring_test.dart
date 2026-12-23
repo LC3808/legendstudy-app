@@ -378,7 +378,7 @@ void main() {
       final repo = SupabaseScoringRepository(
         config,
         MockClient((r) async {
-          if (r.url.path.endsWith('mock_exam_scoring_availability_v3')) {
+          if (r.url.path.endsWith('mock_exam_scoring_availability_v4')) {
             final offset = int.parse(r.url.queryParameters['offset']!);
             offsets.add(offset);
             if (mode == 'page_error' && offset == 100) {
