@@ -1,3 +1,7 @@
+## 12/23 [Track C 입결 후보](internal-lab-phase0-20261212.md#track-c-v2-20261223)
+
+3132a9f1 정시 5개교와 경북대 보류분에서 비공개 후보 375묶음 3,884항목 추가. 격리 DB 검사·롤백 PASS. 운영 반입·공개 0건.
+
 ## 12/23 [입시 LAB 운영 QA](internal-lab-phase0-20261212.md#track-c-v2-20261223)
 
 QA 전용 RPC 8개 동시 설치. 운영 사후 검사와 Flutter 저장소↔비공개 WEB 목표 교차 확인, QA 생성분 정리. 활성 대학 192곳. cfd2ce1a 추가 후보 운영 반입 0건. 실기기 NOT_TESTED, 공개·환산·Worker 보류.
