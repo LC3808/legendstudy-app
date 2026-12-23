@@ -1,3 +1,7 @@
+## 12/23 [차기 APP](app-release-89-preparation-20261125.md#차기-확장-20261223) 90d59c9c PARTIAL · 홈 내신, PDF 승인 대기, 과거 채점 검증 중.
+
+Flutter 61, Deno 48, 격리 PostgreSQL, 과거 추출 2 PASS. 운영 변경 없음.
+
 ## 2026-12-22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) DONE
 
 d492001 운영 배포. 수능 등급·점수 오른쪽 정렬, 논술 공개 자료·시험지 PDF·성적 정정 반영 복구, 경계 검사 오탐 3건 수정. QA 실채점·내신 저장·분석·목표 등록 및 APP↔WEB 수능 확인. 내신 APP↔WEB 실기기 대조와 QA 기록 정리 완료. APP 성적 정정 간격 78e05867 → be86b5f0. 20dp 및 9등급제 렌더링 확인·미출시.

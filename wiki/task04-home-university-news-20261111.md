@@ -192,3 +192,9 @@ APP75 대비 Auth·학습·자동채점·논술·PDF·플랫폼 설정·pubspec 
 ## APP92 수능 LAB 카드
 
 2026-12-15 [후보 0a8ce777](https://github.com/LC3808/legendstudy-app/commit/0a8ce777d0638c142268db2407a858c7ba710255). 기존 Registry 끝에 csat_lab 기본 OFF 추가. HomeEditor와 온보딩 선택기·기존 계정별 저장 및 순서·초기화·이전 설정 유지. 운영 my_home_configuration 및 save_my_home_configuration의 인증·ID 규칙 확인. 새 온보딩 강제 없음. 카드가 보일 때만 현재 계정의 기기 내 완료 응시를 읽고 미보유 시 버튼만 표시한다. 별도 오답 수 조회와 이벤트 추가 없음. 채점하기는 학습의 모의고사 모드, 성적 분석은 /lab/csat-mock, 로그인 회원의 활성 오답노트는 /wrong-notes. [홈·학습 화면과 서버 범위](app82-post-rc-ux-20261112.md#app92-주간-공부-순위).
+
+## 나의 내신 20261223
+
+[차기 후보 90d59c9c](https://github.com/LC3808/legendstudy-app/commit/90d59c9c706ca34774cb523ff9993c957a4d2dba) · 기본 숨김 school_grades. 기존 카드 표시·순서·초기화·기존 사용자 설정 보존. 등록 안내, 로그인·권한·오류 분리. 누적과 최근 학년도/학기 평균, 비교 가능한 두 학기 변화만 표시한다. 5·9등급은 따로 보여준다. /lab/school-record 복귀 시 갱신한다.
+보존 검토 7항목 — 이번 열람은 신규 사건 없음, 원본 revision 보존, 정정·삭제 이력 변경 없음, 같은 로그인 계정, Learning 표시, 본인 권한·기존 보존 기간 유지, 내신 RPC 파생치 재사용·저장 없음. 운영 internal_grade_metrics의 latest_term/change 확인.
+[360dp Flutter 렌더링](evidence/home-grades-20261223.png)은 합성 데이터와 테스트 테마 사용. 320dp 빈 상태·두 체계, 이동·복귀 검사 PASS. 실계정 기기 검증 NOT_TESTED.

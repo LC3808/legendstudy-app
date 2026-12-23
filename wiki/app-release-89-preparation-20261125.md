@@ -640,3 +640,7 @@ Android·iOS 각각 1.0.12(94) IMPLEMENTED, TESTED(위 범위), BUILT, UNRELEASE
 - 실기기에서 확인한 게시 버튼 중복 여백만 제거(기본 72→48dp). 관련 테스트 3 PASS, 변경 파일 analyze PASS. 재빌드 후 동일 기기 분리 서명으로 버튼 높이·키보드 표시 및 닫기 확인. 기기 화면은 전달 폴더 iPhone에만 보관.
 - Android `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.aab` SHA256 `bece20493dc8cfe00d74514e180aa1f541906971707568cce43c0c84a9430b88`. jarsigner verified, 기존 자체서명·타임스탬프 경고 유지.
 - iOS `~/Downloads/LegendStudy_1.0.12_94/LegendStudy_1.0.12_94.ipa` SHA256 `4522393ed9c868683ca15107249d382782269dbf9b6fad5fefdcdde794fef51f`. Apple Distribution·codesign·프로필·Google scheme PASS. 양 OS 버전·식별자·Firebase 및 SHA256SUMS PASS.
+
+## 차기 확장 20261223
+
+12/23 확인. 출시 APP93 1.0.11(93) 74326bb0 양OS RELEASED 유지. 1.0.12(94) d20d06ea 양OS BUILT 미제출 → 78e05867 → be86b5f0 → [codex/app-next-20261223 90d59c9c](https://github.com/LC3808/legendstudy-app/commit/90d59c9c706ca34774cb523ff9993c957a4d2dba). 새 버전·출시일 미정. 양OS 공유 코드 IMPLEMENTED·Flutter 61 TESTED 및 변경 Dart 분석 PASS. 양OS 신규 빌드·기기 NOT_TESTED, 업로드·제출·승인·출시 없음. [홈](task04-home-university-news-20261111.md#나의-내신-20261223) · [다운로드 승인 대기](operations-commercial-20261113.md#최근-3개년-pdf-20261223) · [과거 시험 PARTIAL](task03-result-ux-20261111.md#과거-시험-20261223). WEB d492001·내신 v5 보존, 기출·AI 비공개 및 v6 보류 유지.

@@ -1,14 +1,14 @@
 # Current Status
 
-12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE · APP 간격 20dp 미출시.
+12/23 [차기 APP](app-release-89-preparation-20261125.md#차기-확장-20261223) 90d59c9c PARTIAL · 홈 내신, PDF 승인 대기, 과거 채점 검증 중.
 
-공식 **origin/main:wiki/**. [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
+12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE.
+
+[index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.
 
 **내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [실물 서비스 v5](internal-lab-phase0-20261212.md#실물-서비스-v5-20261218) → [실물 무인 처리 v4](internal-lab-phase0-20261212.md#실물-무인-처리-v4-20261218) → [실물 AI 판독 v3](internal-lab-phase0-20261212.md#실물-ai-판독-v3-20261218) → [정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 기존 DB 적용·증분 배포 대기. 운영 메뉴·유료 AI OFF.
-
-APP93 [수능·내신](suneung-lab-manual-score-input-ui-2026-12-16.md) 74326bb0 양OS RELEASED.
 
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
 

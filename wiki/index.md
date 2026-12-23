@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/23 [차기 APP](app-release-89-preparation-20261125.md#차기-확장-20261223) 90d59c9c PARTIAL · 홈 내신, PDF 승인 대기, 과거 채점 검증 중.
+
 APP93 [수능 LAB 직접 입력·통합 성적 기록·내신 연동·검증](suneung-lab-manual-score-input-ui-2026-12-16.md)
 
 공식 상태는 APP 저장소 **origin/main**의 [current-status](current-status.md)입니다. 최신 출시 [APP93 양 OS](app-release-89-preparation-20261125.md#app93-출시-확인-20261218). [6개년 채점·등급 보완](task03-result-ux-20261111.md#6개년-20261218) · [데이터별 조회·CSV](admin-data-task11.md#데이터별-조회-20261218) · [교차 분석](admin-integrated-analytics-task10.md#집단-분석-20261218) · [자체 자료 우선](decisions.md#등급컷-조사-20261218) · [홀수형 정책](decisions.md#수능-시험지-20261218). [APP94 기출·첫 장 인식](internal-lab-phase0-20261212.md#app94-첫-장-인식-20261218) 공개·AI 보류. 과거 문서는 당시 이력입니다.
