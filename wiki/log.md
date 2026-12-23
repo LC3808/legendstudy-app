@@ -1,3 +1,7 @@
+## 12/23 [APP95 v4](app-release-89-preparation-20261125.md#app95-v4-20261223) PARTIAL
+
+351d08d1 양 OS 재서명, WEB fa96a06, APP 데이터 450da223. 구버전 목록 보존 PG PASS, 예상 등급 29 추가, 원점수만 114. 운영·실기기·제출 대기.
+
 ## 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) 자산 보존 DONE
 
 e782a722 → eb62cf6c 55개 추가·1개 동일. SHA256 56/56 및 5개 집계 PASS. 원문 실물 NOT_TESTED. 운영·UI 변경 없음.

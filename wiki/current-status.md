@@ -1,6 +1,6 @@
 # Current Status
 
-12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) 56파일 보존 DONE. 원문 압축본 2개 기존 경로 미발견, 복구 확인 필요. 환산 OFF.
+12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) BUILT · [v4 필수](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 대기.
 
 12/23 [APP95](app-release-89-preparation-20261125.md#app95-20261223) BUILT · [PDF](operations-commercial-20261113.md#pdf-1425-20261223)·[2015+](task03-result-ux-20261111.md#2015-20261223) 배포 대기.
 
@@ -91,7 +91,7 @@
   "wiki_branch": "main",
   "last_verified": "2026-12-23",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"c38e21b5e726660eb399b3ebfa83c673f71cfd30","branch":"codex/app-next-20261223","version":"1.0.13","build":95,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "candidate": {"source":"351d08d1250045115732734589776a16af24052f","branch":"codex/app-next-20261223","version":"1.0.13","build":95,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
   "unreleased": ["95 실기기·제출 대기","시험지·AI·프리미엄 HOLD"],
   "web": {"source":"d4920014210f65111b5b4521172569807097a858","deployment":"332ee98c-9e42-45d1-9bdf-0e4adc64bddc","state":"DEPLOYED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
@@ -100,9 +100,9 @@
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
   "development": {"app":"codex/app-next-20261223","backend":"codex/app94-exam-backend","web":"codex/web-lab-integration-20261221"},
   "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계"],
-  "blocked": ["APP95 기기·E2E NOT_TESTED, 구버전 2천행 제한","과거 Android 삭제 전 로컬 원본 복원 불입증"],
+  "blocked": ["APP95 기기·E2E NOT_TESTED, v4 운영 선행 필수","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["95 기기 QA·구버전 보호, 94 검수·SQL·WEB 승인 대기","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
+  "next": ["v4·PDF·WEB 승인, 95 기기 QA·콘솔 확인, 94 검수","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
   "release_record_scope": "APP88 baseline, see current_store_release",
   "current_store_release": {"version":"1.0.12","platforms":{"android":"RELEASED","ios":"RELEASED"},"build_source":"RELEASE_CONFIRMATION_PENDING","evidence":"app-release-89-preparation-20261125.md"}
 }

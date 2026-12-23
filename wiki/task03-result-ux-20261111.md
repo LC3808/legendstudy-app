@@ -822,3 +822,29 @@ PARTIAL. [연도·학년 집계와 시험·과목별 증거](https://github.com/
 [ed83b645](https://github.com/LC3808/legendstudy-app/tree/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75/data/historical) PARTIAL. schema.sql 읽기 전용 추출과 축소한 주변 테이블로 PG17 test_backend.py PASS. 기존 v3·mixed-v2·mock_grade_policies 사용. 전체 키 만점·빈답·복수정답·중복·철회, 직접 입력 352건(짝수 22, 0/미입력·학생 등급 우선·저장·조회·철회 후 보존) PASS. 일부 구과목은 기존 분류상 기타로 보일 수 있어 기기 확인 필요. APP95 v3 3987행 모의 응답 PASS. WEB d492001 catalog 함수 모의 응답 8페이지→180회 3952개, 학년도 우선 표시 유지. 실제 계정 교차 저장·오답노트·등급 표시·신규 연도 UI NOT_TESTED. 기존 WEB 배포 유지.
 
 운영 APPROVAL_PENDING / DEPLOYMENT_PENDING. APP93·94는 100행×20 상한 때문에 데이터만 추가하면 기존 목록도 실패 가능. APP95는 100페이지. 구버전 보호 또는 전환 확인 전 실행 금지. Owner 승인 후 data/historical에서 python3 render.py trial 출력 전체를 검증 DB에서 실행(rollback). 운영 직전 현행 키·중복·권한·구버전 확인 후 동일 세션에서 SET legendstudy.legacy_catalog_ready='yes' 후 python3 render.py apply 출력 실행. postcheck.sql 합계 90회·2039키·A155·C1741, 기존 1913 유지 확인. 장애 시 동일 커밋 python3 render.py withdraw 출력 실행 후 신규 공개 0 확인. 키·정책 철회만 수행, 과목과 사용자 기록 삭제 없음. 템플릿 install.sql 직접 실행 금지.
+
+## 카탈로그 v4 20261223
+
+[APP 저장소 450da223](https://github.com/LC3808/legendstudy-app/tree/450da2231351396a3ec69920fdd0a4d4e6015cf2/data/historical) · [WEB fa96a06](https://github.com/LC3808/legendstudy-lab/commit/fa96a06d2349a117a1085e60e0dd373a858d2923) codex/expanded-catalog-20261223. APP93·94는 명시적 버전 헤더 없이 100행씩 20번 조회한다. 2000행이면 끝을 확인하기 전에 실패한다. APP95 초기본도 같은 v3를 사용했다. 최종 351d08d1은 성적·직접 입력 목록 및 오답 시험지 조회를 v4로 전환했다. WEB도 기존 500행 단위 catalog만 v4로 변경했다. WEB 공개 d492001 유지.
+
+v4는 기존 v3와 동일한 테이블·열·권한 검사(security_invoker)를 사용한다. v1·v3에는 신규 90개 시험 ID의 채점키만 조인하지 않는다. 기존 timer_only와 기존 시험·짝수형은 유지한다. 동일 save_own_manual_scores 내부 조회만 v4로 바꾼다. 별도 채점기·플랫폼별 데이터 없음. 강제 업데이트 불필요. 이후 신규 시행 시험이 추가될 때도 구버전은 2000행 미만인지 반드시 재확인한다.
+
+운영 읽기 결과 v1 1925, v3 1948(자동 1913), v4 미설치. PG17 운영 DDL과 같은 규모의 합성 기존 키로 검증. 적용 전·후·철회 v1 1925 및 v3 1948 전 행 동일, v4 1948 → 3987 → 1948, 자동 1913 → 3952 → 1913 PASS. 정의 변경, 기준 행수 불일치, 중복, 기존 결과 변경 시 중단. 직접 입력 344건(짝수 22)·철회 후 보존 PASS. Flutter 27, WEB Vitest 10 PASS. 실제 WEB catalog 함수 모의 응답 8페이지·180회·3952개 PASS. 운영 계정 APP↔WEB 성적·오답 조회와 구버전 휴대폰은 NOT_TESTED.
+
+### 등급 보완 결과
+
+[143건별 조회 근거](https://github.com/LC3808/legendstudy-app/blob/450da223/data/historical/gap_review.csv) · [연도·학년·시험 집계](https://github.com/LC3808/legendstudy-app/blob/450da223/data/historical/totals.csv) · [과목별 상태](https://github.com/LC3808/legendstudy-app/blob/450da223/data/historical/coverage.csv). 3809개 기존 기준 유지. 원격 제외 102개만 EBSi 과목 코드로 재조회. 26개는 회차별 EBSi 표에서 과목명·경계 대조(2015 고2 단일 국어 및 [수학 A=나·B=가](https://www.namuacademy.com/bbs/board.php?bo_table=4004&wr_id=13), 고1 도덕·생활과 윤리, 2016년 3월 한국사, 2018년 3월 통합사회·통합과학, 2020년 5월 정치와 법). [2015년 고1 영어](https://www.namuacademy.com/bbs/board.php?bo_table=4003&device=mobile&wr_id=20) 3·6·9월은 보조 원점수표. 모두 C 예상으로만 추가. 2015년 18, 2016년 5, 2017년 3, 2018년 2, 2020년 1.
+
+|시행|시험|채점|확정|예상|원점수만|운영 채점|
+|---|---:|---:|---:|---:|---:|---:|
+|2015~20|90|2039|155|1770|114|0|
+|2021~26|90|1913|394|1519|0|1913|
+|전체|180|3952|549|3289|114|1913|
+
+원점수만 114 중 [2020년 3월 원격](https://www.imaeil.com/page/view/2020042216125461165) 41개는 전국 공동 성적 처리 비대상. 나머지 73개는 1~8등급 표 누락·빈칸 62, 1등급 0점 역전 3, 8등급 0점으로 9등급과 중복 6, 50점씩 두 영역이 하나의 100점 시험지인 합본 2. 0점 보정·등급 임의 채움 없이 조사 종료. 시험 체계·공개 형 정책 유지.
+
+### 승인 후 적용 순서
+
+1. 운영 전 승인 필수. data/historical의 python3 render.py catalog 출력 전체를 먼저 실행한다. 원본 템플릿 직접 실행 금지. catalog_check.sql로 v1/v3/v4/자동 1925/1948/1948/1913 및 권한 확인. REST 스키마 반영과 APP93·94 목록 확인 전 데이터 적용 금지. v4 설치만으로 과거 채점 공개 없음.
+2. APP95·WEB은 v4가 필요하다. WEB 승인 후 fa96a06 배포. python3 render.py trial 출력은 검증 DB에서 rollback. 구버전과 v4 검증 후 별도 데이터 승인 시 동일 DB 세션에서 SET legendstudy.legacy_catalog_ready='yes' 후 python3 render.py apply 출력 실행. catalog_check.sql 1925/1948/3987/3952 및 postcheck.sql 90회·2039키·A155·C1770 확인.
+3. 문제 시 동일 커밋 python3 render.py withdraw 출력 실행, catalog_check.sql 초기 수치 복귀 확인. 데이터 삭제 없이 신규 키와 정책만 철회하고 v4는 기존 목록을 계속 제공한다. 실제 QA는 2015 A/B, 가·나형, 단답·복수·등급 없음·직접 입력·오답과 기존 시험 양방향 저장 확인. QA 생성분만 정리. 운영 쓰기 및 QA 기록 생성 0.

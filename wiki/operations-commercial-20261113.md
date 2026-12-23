@@ -313,3 +313,7 @@ APPROVAL_PENDING / DEPLOYMENT_PENDING. Owner 승인 시 resource-download 함수
 기존 845 유지(최근 범위 내 385). 추가 후보 1425=487+498+440, 운영 신규 0. v1은 기존 권한만, v2 공개 응답에서 원본 경로 제거, Edge 전용 target RPC로 EBSi 524개 처리. 격리 PG 기존 허용·만료·중복·철회 PASS, Edge Deno 10 PASS. APP93·94 다운로드 코드 동일, 기존 한도·검증·로컬 관리 유지. 실제 바이너리·로그인·오프라인 NOT_TESTED. 2027-01-01 KST 첫 시험 전에도 2024년 신규 487 만료, 기존 승인·파일 불변. 첫 시험 자료 확보 시점으로 전환하면 공백은 줄지만 Owner 결정 전 현행 유지. 다음 연도 신규 원본·해시·권한 재검사 필요.
 
 APPROVAL_PENDING / DEPLOYMENT_PENDING. 2026 스냅샷 기준 승인 시 Owner apply.sql 전체 → resource-download Edge 배포 → postcheck.sql 연도별 added/allowed 487·498·440 → 실계정 점검. SQL 전 새 Edge 단독 배포 금지. 장애 시 rollback.sql로 신규 승인만 VIEW_ONLY 추가 후 allowed 0 확인. 필요시 이전 Edge 복귀. 정정 연결·추가 자료·정책 구조·이력과 사용자 파일 유지.
+
+### APP95 운영 전 확인 20261223
+
+450da223에서 직전 PDF 검증 자료를 유지했다. 적용 전 구버전 RPC 정의 및 기존 845개 허용 응답을 저장·대조하고 신규 1425개가 v1에 노출되거나 v2에서 직접 대상 주소가 공개되면 트랜잭션 중단. 격리 PG PASS. 운영 읽기 기존 845·신규 0. SQL과 Edge 모두 APPROVAL_PENDING. 승인 후 위 순서와 postcheck 사용. 2027년 최초 검증 자료 등록 후 갱신하는 방식은 승인된 최신 시행연도를 기준으로 삼아 구현 가능하나 일부 과목 한 건으로도 전년도 범위가 바뀐다. Owner 결정 전에는 KST 1월 1일 기준 유지. 새해에는 이 고정 스냅샷을 재사용하지 않는다. MY·기기 저장 파일 삭제 없음.

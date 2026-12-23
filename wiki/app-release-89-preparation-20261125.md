@@ -657,3 +657,11 @@ codex/app-next-20261223 [빌드 소스 c38e21b5](https://github.com/LC3808/legen
 - iOS LegendStudy_1.0.13_95.ipa SHA256 b7fdb3fb35f46a3b3b407ab017537434ee14dbbc79d85fd0bce160bc831a7b6f. Apple Distribution, codesign deep strict·버전·팀 확인.
 
 Flutter 관련 세트 103·33 PASS, 최종 v3 목록 포함 18 PASS(중복 합산 금지). 변경 범위 분석 PASS. devices는 macOS·Chrome만 발견, 무선 -27. 양 OS 로그인, 홈 표시·정렬·복원·실성적·수정 복귀·미등록, 입력 및 정정 화면, 학습·성적, 학년별·유형별 PDF 저장과 MY·오프라인·기존 파일은 실기기 NOT_TESTED. Track A는 B와 분리해 기기 QA 후 별도 제출 승인. 운영·스토어 자동 실행 없음.
+
+## APP95 v4 20261223
+
+**제출 후보 교체**. [351d08d1](https://github.com/LC3808/legendstudy-app/commit/351d08d1250045115732734589776a16af24052f) codex/app-next-20261223. [v4 조회](task03-result-ux-20261111.md#카탈로그-v4-20261223)로 APP 소스가 바뀌어 양 플랫폼 재빌드. 후속 450da223은 데이터·SQL·테스트만 변경. 기존 c38e21b5 파일은 previous-c38e21b5 하위로 보존, 제출 제외. 최종 파일은 ~/Downloads/LegendStudy_1.0.13_95/ 최상위. owner-sql 하위에 실행용 SQL과 체크섬 준비.
+
+- Android 1.0.13(95) IMPLEMENTED · TESTED 부분 · BUILT. LegendStudy_1.0.13_95.aab SHA256 0579e7ad2864ae8c3ef558e63d92edd880c1d857bdc453bc5b64a3ab64fe2a9c. jarsigner verified·기존 업로드 인증서 일치. 자체 서명 인증서 체인 경고 유지.
+- iOS 1.0.13(95) IMPLEMENTED · TESTED 부분 · BUILT. LegendStudy_1.0.13_95.ipa SHA256 e5ed025532ff9648bd8cb47582f49243c419186e2dde49d05620ac9dc1e81ffb. Apple Distribution·팀·번들·버전·codesign deep strict PASS.
+- 12/23 최종 확인. 공개 버전 1.0.12 유지. Play Console은 개발자 계정 생성 화면, App Store Connect는 로그인 화면. APP94 제출 소스와 내부 번호 및 95 사용 가능 여부 미확인. ADB 기기 0, iPhone 2대 unavailable, USB 미감지. 휴대폰 로그인·홈·간격·다운로드·새 시험·오답·동기화는 NOT_TESTED. v4 운영 확인, 콘솔 확인, 양 OS 실기기 검증 후 제출 별도 승인. 두 플랫폼 UPLOADED·SUBMITTED·APPROVED·RELEASED 모두 미진행.
