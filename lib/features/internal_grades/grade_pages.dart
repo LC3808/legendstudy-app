@@ -1220,7 +1220,7 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                         'subject': '교과별',
                         'term': '학기 추이',
                         if (const bool.fromEnvironment('APP96_QA') && rank)
-                          'explore': '강약점 · 시뮬레이터',
+                          'explore': '교과 분석 · 시뮬레이터',
                       }.entries)
                         ChoiceChip(
                           label: Text(item.value),
@@ -1276,7 +1276,7 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                     LabSurface(
                       child: LabGradeTrend(points: points, rankScale: scale),
                     ),
-                  const SizedBox(height: 32),
+                  SizedBox(height: section == 'explore' ? 0 : 32),
                   if (section == 'explore' &&
                       rank &&
                       const bool.fromEnvironment('APP96_QA'))

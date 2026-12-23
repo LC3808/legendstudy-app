@@ -127,7 +127,7 @@ class _LearningInsightsState extends ConsumerState<LearningInsightsPage> {
     return LabPageTheme(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('학습 인사이트', maxLines: 2, softWrap: true),
+          title: const Text('나의 학습 분석', maxLines: 2, softWrap: true),
           actions: [
             IconButton(
               tooltip: '새로고침',

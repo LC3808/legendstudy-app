@@ -30,10 +30,10 @@ List<ReviewStep> reviewSteps({
           number: q.number,
           reviewedAt: last[q.number]!.time,
           status: retry[q.number - 1].isCorrect
-              ? '회복'
+              ? '다시 맞힌 문제'
               : retry[q.number - 1].submitted == null
               ? '미응답'
-              : '재오답',
+              : '다시 틀린 문제',
         ),
   ]..sort((a, b) => a.reviewedAt.compareTo(b.reviewedAt));
 }
@@ -149,7 +149,7 @@ class _TimelineState extends State<ReviewTimeline> {
         ? null
         : observe(
             'M8',
-            steps.where((s) => s.status == '재오답').length,
+            steps.where((s) => s.status == '다시 틀린 문제').length,
             '${widget.before} ~ ${widget.after}',
             steps.map((s) => ('review/${s.number}/${s.reviewedAt}', null)),
           );
@@ -160,7 +160,7 @@ class _TimelineState extends State<ReviewTimeline> {
           icon: const Icon(Icons.history),
           onPressed: loading ? null : load,
           label: Text(
-            steps == null && error == null ? '오답·복습·재풀이 이력 보기' : '복습 이력 새로고침',
+            steps == null && error == null ? '복습 후 다시 틀린 문제 보기' : '복습 이력 새로고침',
           ),
         ),
         if (loading)
@@ -175,10 +175,10 @@ class _TimelineState extends State<ReviewTimeline> {
             for (final s in steps)
               Text('${s.number}번 · ${_kst(s.reviewedAt)} 복습 → ${s.status}'),
             Text(
-              '복습 ${steps.length}문항 중 재오답 ${missed?.value}개 · 미응답 ${steps.where((s) => s.status == "미응답").length}개',
+              '복습 ${steps.length}문항 중 다시 틀린 문제 ${missed?.value}개 · 미응답 ${steps.where((s) => s.status == "미응답").length}개',
             ),
           ],
-          Text('재응시 · ${_kst(widget.after)} KST'),
+          Text('다시 풀기 · ${_kst(widget.after)} KST'),
         ],
       ],
     );

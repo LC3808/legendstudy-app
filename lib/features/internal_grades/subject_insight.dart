@@ -101,9 +101,20 @@ class _SubjectState extends State<SubjectInsight> {
                   ),
               ],
             ),
-            Text(
-              '$period · ${study.value == null ? "공부 기록 없음" : studyDuration(study.value!.toInt())}',
+            const SizedBox(height: 10),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                '$key · ${study.value == null ? "공부 기록 없음" : studyDuration(study.value!.toInt())}',
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
             ),
+            Text(
+              '$period · 최근 7일',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 10),
             for (final row in grades[key] ?? const <Map<String, dynamic>>[])
               Text(
                 '누적 내신 · ${row["scheme"] == "rank5" ? 5 : 9}등급제 · ${(row["average"] as num).toStringAsFixed(2)}등급',
@@ -126,9 +137,16 @@ class _SubjectState extends State<SubjectInsight> {
                       subtitle: Text(
                         '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회 · ${n.reviewed ? "복습함" : "미복습"}',
                       ),
-                      onTap: () => widget.go('/wrong-notes'),
+                      onTap: () => widget.go(
+                        Uri(
+                          path: '/wrong-notes',
+                          queryParameters: n.attemptId == null
+                              ? null
+                              : {'attempt': n.attemptId!},
+                        ).toString(),
+                      ),
                     ),
-                  const Text('조회한 문항 중 최대 5개예요. 재풀이 결과는 수능 LAB에서 확인하세요.'),
+                  const Text('조회한 문항 중 최대 5개예요. 다시 풀기 결과는 수능 LAB에서 확인하세요.'),
                 ],
               ),
             if (notes != null)
@@ -137,21 +155,46 @@ class _SubjectState extends State<SubjectInsight> {
               ),
             if (widget.partial)
               const Text('일부 기록만 확인했어요. 전체 기록은 각 LAB에서 확인하세요.'),
+            const SizedBox(height: 12),
             Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                for (final e in {
-                  '/lab/school-record': '내신 LAB',
-                  '/lab/csat-mock': '수능 LAB',
-                  '/lab/essay/growth': '논술 성장과 과제',
-                  '/lab/admissions': '목표 대학 준비와 일정',
-                  if (notes != null) '/wrong-notes': '오답노트 전체',
-                  '/materials': '자료 찾기',
-                  '/study': '공부 시작',
-                }.entries)
-                  TextButton(
-                    onPressed: () => widget.go(e.key),
-                    child: Text(e.value),
+                FilledButton.icon(
+                  onPressed: () => widget.go('/study'),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('공부 시작'),
+                ),
+                OutlinedButton(
+                  onPressed: () => widget.go(
+                    Uri(
+                      path: '/materials',
+                      queryParameters: {'q': key},
+                    ).toString(),
                   ),
+                  child: const Text('자료 찾기'),
+                ),
+              ],
+            ),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('관련 LAB과 오답노트'),
+              children: [
+                Wrap(
+                  children: [
+                    for (final e in {
+                      '/lab/school-record': '내신 LAB',
+                      '/lab/csat-mock': '수능 LAB',
+                      '/lab/essay/growth': '논술 성장과 보완점',
+                      '/lab/admissions': '목표 대학 준비와 일정',
+                      if (notes != null) '/wrong-notes': '오답노트 전체',
+                    }.entries)
+                      TextButton(
+                        onPressed: () => widget.go(e.key),
+                        child: Text(e.value),
+                      ),
+                  ],
+                ),
               ],
             ),
           ],

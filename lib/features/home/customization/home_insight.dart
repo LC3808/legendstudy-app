@@ -9,6 +9,7 @@ import '../../essay/shared_history.dart';
 import '../../essay/evaluation_report.dart';
 import '../../essay/university_progress.dart';
 import '../../internal_grades/analysis_evidence.dart';
+import '../../internal_grades/lab_presentation.dart';
 import '../../internal_grades/learning_insight_summary.dart';
 import '../../lab/mock_results_panel.dart';
 import '../../study/scoring/mock_result_history.dart';
@@ -17,15 +18,9 @@ import '../../study/domain/study_models.dart';
 typedef MiniPoint = ({String title, String short, num? value, String text});
 
 class HomeMiniChart extends StatefulWidget {
-  const HomeMiniChart({
-    super.key,
-    required this.points,
-    required this.ceiling,
-    this.grade = false,
-  });
+  const HomeMiniChart({super.key, required this.points, required this.ceiling});
   final List<MiniPoint> points;
   final num ceiling;
-  final bool grade;
   @override
   State<HomeMiniChart> createState() => _MiniState();
 }
@@ -92,12 +87,7 @@ class _MiniState extends State<HomeMiniChart> {
                                                   ),
                                             width: 22,
                                             height:
-                                                ((widget.grade
-                                                            ? widget.ceiling +
-                                                                  1 -
-                                                                  p.value!
-                                                            : p.value!) /
-                                                        widget.ceiling)
+                                                (p.value! / widget.ceiling)
                                                     .clamp(0.0, 1.0) *
                                                 42,
                                             decoration: BoxDecoration(
@@ -126,53 +116,153 @@ class _MiniState extends State<HomeMiniChart> {
             );
           },
         ),
-        if (widget.grade)
-          const Text('등급 숫자가 작을수록 높은 막대', style: AppTokens.caption),
       ],
     );
   }
 }
 
-class TermMiniChart extends StatelessWidget {
+/// Display the last six semester slots. A missing semester is an explicit gap.
+List<LabGradePoint> homeGradeTerms(
+  List<Map<String, dynamic>> metrics,
+  String scheme,
+) {
+  final values = <int, double?>{};
+  for (final row in metrics) {
+    if (row['scheme'] != scheme) continue;
+    final parts = '${row["group"]}'.split(':');
+    if (parts.length != 4 || parts.first != 'term') continue;
+    final year = int.tryParse(parts[1]), semester = int.tryParse(parts[3]);
+    if (year == null || semester == null || semester < 1 || semester > 2) {
+      continue;
+    }
+    final k = year * 2 + semester - 1;
+    final v = row['average'];
+    values[k] =
+        !values.containsKey(k) &&
+            v is num &&
+            v.isFinite &&
+            v >= 1 &&
+            v <= (scheme == 'rank5' ? 5 : 9) &&
+            row['missing_count'] == 0 &&
+            row['eligible_count'] != 0
+        ? v.toDouble()
+        : null;
+  }
+  if (values.isEmpty) return [];
+  final keys = values.keys.toList()..sort();
+  return [
+    for (
+      var t = keys.first.clamp(keys.last - 5, keys.last);
+      t <= keys.last;
+      t++
+    )
+      LabGradePoint('${t ~/ 2 % 100}-${t % 2 + 1}', values[t], t),
+  ];
+}
+
+class TermMiniChart extends StatefulWidget {
   const TermMiniChart(this.metrics, this.scheme, {super.key});
   final List<Map<String, dynamic>> metrics;
   final String scheme;
   @override
+  State<TermMiniChart> createState() => _TermState();
+}
+
+class _TermState extends State<TermMiniChart> {
+  int? selected;
+  @override
   Widget build(BuildContext context) {
-    final terms = <int, MiniPoint>{};
-    for (final m in metrics) {
-      if (m['scheme'] != scheme) continue;
-      final parts = '${m["group"]}'.split(':');
-      if (parts.length != 4 || parts.first != 'term') continue;
-      final year = int.tryParse(parts[1]), semester = int.tryParse(parts[3]);
-      if (year == null || semester == null || semester < 1 || semester > 2) {
-        continue;
-      }
-      final a = m['average'];
-      final v =
-          a is num &&
-              a.isFinite &&
-              a >= 1 &&
-              a <= (scheme == 'rank5' ? 5 : 9) &&
-              m['missing_count'] == 0
-          ? a
-          : null;
-      final k = year * 2 + semester;
-      if (terms.containsKey(k)) return const SizedBox.shrink();
-      terms[k] = (
-        title: '$year년 $semester학기',
-        short: '${year % 100}-$semester',
-        value: v,
-        text: v == null ? '기록 부족' : '${v.toStringAsFixed(2)}등급',
-      );
+    final terms = homeGradeTerms(widget.metrics, widget.scheme);
+    if (terms.where((t) => t.value != null).length < 2) {
+      return const SizedBox.shrink();
     }
-    final keys = terms.keys.toList()..sort();
-    return HomeMiniChart(
-      points: [
-        for (final k in keys.reversed.take(6).toList().reversed) terms[k]!,
+    final index = terms.indexWhere(
+      (t) => t.order == selected && t.value != null,
+    );
+    final active = index >= 0
+        ? index
+        : terms.lastIndexWhere((t) => t.value != null);
+    String title(LabGradePoint p) =>
+        '${p.order ~/ 2}년 ${p.order % 2 + 1}학기 · ${p.value == null ? "기록 없음" : "${p.value!.toStringAsFixed(2)}등급"}';
+    final scale = widget.scheme == 'rank5' ? 5 : 9;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 6),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            '${title(terms[active])} · 위로 갈수록 우수',
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: AppTokens.primary),
+          ),
+        ),
+        LayoutBuilder(
+          builder: (context, c) {
+            final cell = (c.maxWidth / terms.length).clamp(
+              MediaQuery.textScalerOf(context).scale(28).clamp(48.0, 90.0),
+              double.infinity,
+            );
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              child: SizedBox(
+                width: cell * terms.length,
+                child: Stack(
+                  children: [
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: 66,
+                      child: CustomPaint(
+                        painter: GradeLinePainter(terms, scale, active: active),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        for (final (i, p) in terms.indexed)
+                          Expanded(
+                            child: Semantics(
+                              button: p.value != null,
+                              selected: i == active,
+                              label: title(p),
+                              child: InkWell(
+                                onTap: p.value == null
+                                    ? null
+                                    : () => setState(() => selected = p.order),
+                                child: ExcludeSemantics(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: 67,
+                                      bottom: 4,
+                                    ),
+                                    child: Text(
+                                      p.value == null ? '—' : p.label,
+                                      textAlign: TextAlign.center,
+                                      style: AppTokens.caption.copyWith(
+                                        color: i == active
+                                            ? AppTokens.primary
+                                            : AppTokens.textSecondary,
+                                        fontWeight: i == active
+                                            ? FontWeight.bold
+                                            : FontWeight.normal,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
       ],
-      ceiling: scheme == 'rank5' ? 5 : 9,
-      grade: true,
     );
   }
 }
@@ -223,7 +313,7 @@ class StudyMini extends StatelessWidget {
   }
 }
 
-final _recent = FutureProvider.autoDispose
+final recentHomeMockProvider = FutureProvider.autoDispose
     .family<List<MockResultRecord>, String>((ref, owner) async {
       final repo = ref.watch(mockResultRepositoryProvider)();
       if (repo.owner != owner) throw StateError('ACCOUNT_CHANGED');
@@ -334,7 +424,7 @@ class HomeLabInsight extends ConsumerWidget {
         ),
       );
     }
-    final data = ref.watch(_recent(id)).asData?.value;
+    final data = ref.watch(recentHomeMockProvider(id)).asData?.value;
     if (data == null || data.isEmpty) return fallback;
     final m = data.first;
     final changes = mockLearningChanges(
@@ -347,7 +437,7 @@ class HomeLabInsight extends ConsumerWidget {
       action: TextButton(
         onPressed: () async {
           await context.push('/lab/csat-mock');
-          if (context.mounted) ref.invalidate(_recent(id));
+          if (context.mounted) ref.invalidate(recentHomeMockProvider(id));
         },
         child: const Text('수능 LAB'),
       ),

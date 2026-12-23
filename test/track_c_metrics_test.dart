@@ -37,6 +37,34 @@ void main() {
   List<Map<String, dynamic>> rows(dynamic d) =>
       expandAdmissionHistory(d as Map<String, dynamic>)['records']
           as List<Map<String, dynamic>>;
+  const extra = String.fromEnvironment('TRACK_C_REGULAR');
+  if (extra.isNotEmpty) {
+    test(
+      'regular observations preserve public populations without new series',
+      () {
+        final joined = jsonDecode(File(extra).readAsStringSync()) as List;
+        expect(joined, hasLength(53));
+        final all = joined
+            .expand(rows)
+            .where((r) => (r['route'] as Map)['phase'] == '정시');
+        expect(all, hasLength(1060));
+        expect(all.where((r) => r['value'] == null), hasLength(24));
+        for (final dto in joined) {
+          final items = rows(dto);
+          final regular = items.where(
+            (r) => (r['route'] as Map)['phase'] == '정시',
+          );
+          expect(regular, hasLength(20));
+          for (final cell in regular) {
+            final contract = cell['comparison_contract'] as Map;
+            expect(contract['comparison_allowed'], isFalse);
+            expect(contract['population'], isNotNull);
+            expect(admissionPublishedSeries(items, cell), isEmpty);
+          }
+        }
+      },
+    );
+  }
   test('long series retain recorded years and source boundaries', () {
     final counts = <int, int>{};
     for (final dto in dtos) {

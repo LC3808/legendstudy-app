@@ -257,7 +257,7 @@ void main() {
           'admissions-history-${size.$1.toInt()}-${size.$2.toInt()}x',
         );
         await t.scrollUntilVisible(
-          find.text('연도별 공개값'),
+          find.text('연도별 입시 결과'),
           300,
           scrollable: find.byType(Scrollable).first,
         );

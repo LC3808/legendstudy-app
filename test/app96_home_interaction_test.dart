@@ -8,6 +8,16 @@ import 'package:legendstudy_app/features/essay/shared_history.dart';
 import 'app96_home_surface_test.dart' show sampleGrades;
 
 void main() {
+  test('home keeps missing and incomplete semesters empty', () {
+    final metrics = sampleGrades()..removeAt(2);
+    metrics[2]['missing_count'] = 1;
+    expect(homeGradeTerms(metrics, 'rank9').map((e) => e.value), [
+      3.5,
+      null,
+      null,
+      2.25,
+    ]);
+  });
   testWidgets('APP96 term selection and study details with reduced motion', (
     t,
   ) async {
@@ -18,7 +28,7 @@ void main() {
             child: MediaQuery(
               data: const MediaQueryData(
                 disableAnimations: true,
-                textScaler: TextScaler.linear(1.35),
+                textScaler: TextScaler.linear(2),
               ),
               child: SingleChildScrollView(
                 child: SizedBox(
@@ -42,6 +52,7 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.textContaining('2026년 2학기'), findsOneWidget);
+    await t.ensureVisible(find.text('25-2'));
     await t.tap(find.text('25-2'));
     await t.pumpAndSettle();
     expect(find.textContaining('2025년 2학기 · 2.50등급'), findsOneWidget);

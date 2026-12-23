@@ -70,7 +70,7 @@ class MockRanges extends StatelessWidget {
     }
     if (groups.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
-      title: const Text('영역별 원점수 변화'),
+      title: const Text('영역별 원점수 범위'),
       subtitle: const Text('불러온 기록 · 입력 또는 제출 시각순'),
       children: [
         const Text('시험마다 난이도가 달라요. 점수 범위는 현재 목록의 최저점과 최고점이에요.'),
@@ -102,7 +102,7 @@ class MockRanges extends StatelessWidget {
       children: [
         if (spread.value != null)
           Text(
-            '최대 차이 ${num.parse(spread.value!.toStringAsFixed(3))}점 · 표본 ${spread.samples}회',
+            '최대 차이 ${num.parse(spread.value!.toStringAsFixed(3))}점 · 분석 대상 ${spread.samples}회',
           ),
         for (final m in marks)
           ListTile(
@@ -209,7 +209,7 @@ class _ComparisonState extends State<MockComparison> {
         .toList();
     if (candidates.isEmpty) return const Text('현재 목록에 비교할 이전 응시가 없어요.');
     return ExpansionTile(
-      title: const Text('반복 손실과 재풀이'),
+      title: const Text('다시 풀기 결과와 배점별 비교'),
       subtitle: const Text('현재 목록에서 이전 응시 하나를 선택하세요.'),
       children: [
         for (final r in candidates)
@@ -217,7 +217,7 @@ class _ComparisonState extends State<MockComparison> {
             selected: chosen == r,
             title: Text('${r.title} · ${r.attemptNumber}회차'),
             subtitle: Text(
-              priorPaper(r, now) ? '같은 시험지 · 회복 확인' : '다른 시험 · 배점별 손실 확인',
+              priorPaper(r, now) ? '같은 시험지 · 다시 맞힌 문항 확인' : '다른 시험 · 배점별 감점 확인',
             ),
             onTap: loading ? null : () => choose(r),
           ),
@@ -244,16 +244,48 @@ class _ComparisonState extends State<MockComparison> {
         [(old.id, chosen!.revision), (now.id, widget.record.revision)],
         comparison: true,
       );
-      items.add(
-        Text(
-          restored == null
-              ? '채점 기준이 달라 회복 비교가 어려워요.'
-              : '이전 오답·미응답 중 ${recovery.value}문항 회복 · ${sumScores(restored.map((q) => q.points))}점\n계속 틀리거나 비워 둔 문항 ${LossSummary(a.answers).missed.length - restored.length}개${restored.isEmpty ? "" : "\n회복 문항 ${restored.map((q) => q.number).join(", ")}번"}',
-        ),
-      );
+      if (restored == null) {
+        return [const Text('채점 기준이 달라 문항별 비교가 어려워요.')];
+      } else {
+        final retry = [
+          for (final q in a.answers)
+            if (!q.isCorrect) b.answers[q.number - 1],
+        ];
+        items.add(
+          Text(
+            '다시 풀기 결과 · ${chosen!.rawScore}점 → ${widget.record.rawScore}점',
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+        );
+        items.add(
+          Text(
+            '이전 오답·미응답 ${retry.length}문항 중 ${recovery.value}문항에서 ${sumScores(restored.map((q) => q.points))}점을 얻었어요.',
+          ),
+        );
+        for (final group in {
+          '다시 맞힌 문항': restored,
+          '다시 틀린 문항': retry.where((q) => !q.isCorrect && q.submitted != null),
+          '미응답': retry.where((q) => !q.isCorrect && q.submitted == null),
+        }.entries) {
+          items.add(
+            Text(
+              '${group.key} ${group.value.length}개${group.value.isEmpty ? "" : " · ${group.value.map((q) => q.number).join(", ")}번"}',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: switch (group.key) {
+                  '다시 맞힌 문항' => AnswerStatus.earned.color,
+                  '다시 틀린 문항' => AnswerStatus.wrong.color,
+                  _ => AnswerStatus.blank.color,
+                },
+              ),
+            ),
+          );
+        }
+      }
       final notes = widget.notes;
       final prior = chosen!;
-      if (restored != null && notes is SupabaseWrongNoteRepository) {
+      if (notes is SupabaseWrongNoteRepository) {
         items.add(
           ReviewTimeline(
             key: ValueKey((prior.id, widget.record.id, notes.owner)),
@@ -278,7 +310,7 @@ class _ComparisonState extends State<MockComparison> {
       items.add(
         ListTile(
           title: Text(
-            '$p점 문항${first.loss > 0 && second.loss > 0 ? " · 두 번 모두 손실" : ""}',
+            '$p점 문항${first.loss > 0 && second.loss > 0 ? " · 두 번 모두 감점" : ""}',
           ),
           subtitle: Text('이전 ${first.label}\n이번 ${second.label}'),
         ),

@@ -128,7 +128,7 @@ class _SharedState extends ConsumerState<SharedStudyGoal> {
           Text(
             goal.revision == 0
                 ? '공유 목표 미설정'
-                : '공유 목표 · 일 ${goal.daily}분 / 주 ${goal.weekly}분 · v${goal.revision}',
+                : '공유 목표 · 일 ${goal.daily}분 / 주 ${goal.weekly}분',
           ),
           if (local != null)
             TextButton(

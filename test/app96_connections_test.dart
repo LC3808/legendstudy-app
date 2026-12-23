@@ -121,6 +121,9 @@ void main() {
     await t.tap(find.text('영어'));
     await t.pumpAndSettle();
     expect(find.textContaining('공부 기록 없음'), findsOneWidget);
+    await t.tap(find.text('자료 찾기'));
+    expect(Uri.parse(path!).queryParameters['q'], '영어');
+    expect(Uri.parse(path!).path, '/materials');
     await t.tap(find.text('공부 시작'));
     expect(path, '/study');
   });

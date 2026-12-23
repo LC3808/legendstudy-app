@@ -51,18 +51,35 @@ class _CalendarState extends State<StudyCalendar> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '최근 28일 · 공부 기록 $active일',
+          '최근 28일 중 공부한 날 $active일',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         if (study.streak case final int count)
           Text(
-            '연속 $count일${count == 30 ? ' 이상' : ''} · ${totals.last > 0 ? '오늘' : '어제'}까지',
+            '연속 공부일 $count일${count == 30 ? ' 이상' : ''} · ${totals.last > 0 ? '오늘' : '어제'}까지',
           ),
-        if (evidence.last.value case final int percent)
-          Text('계획 대비 실행 $percent% · ${study.planned.length}회'),
+        if (evidence.last.value case final int percent) ...[
+          const SizedBox(height: 12),
+          Text(
+            '학습 계획 달성률 $percent% · ${study.planned.length}회',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: 6),
+          LinearProgressIndicator(
+            value: (percent / 100).clamp(0.0, 1.0),
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(4),
+            semanticsLabel: '학습 계획 달성률',
+            semanticsValue: '$percent%',
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '계획 ${studyDuration(study.planMs!)} · 실행 ${studyDuration(study.executedMs!)}',
+          ),
+        ],
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          title: const Text('공부시간과 계획 근거'),
+          title: const Text('과목별 공부시간과 계획'),
           expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final item in study.subjects.entries)
@@ -70,9 +87,6 @@ class _CalendarState extends State<StudyCalendar> {
             if (study.planned.isEmpty)
               const Text('계획 시간이 저장된 기록이 없어요.')
             else ...[
-              Text(
-                '계획 ${studyDuration(study.planMs!)} · 실행 ${studyDuration(study.executedMs!)}',
-              ),
               const Text(
                 '완료일 기준으로 계획이 있는 회차만 비교해요. 실행 시간은 회차 전체에서 휴식과 겹침을 제외해요.',
               ),
@@ -81,15 +95,11 @@ class _CalendarState extends State<StudyCalendar> {
                   '${r.title ?? r.subject ?? "공부 기록"} · 계획 ${studyDuration(r.plannedSeconds! * 1000)} · 활동 ${studyDuration(r.activeMs)}',
                 ),
             ],
-            Text(
-              '최근 28일 · 한국 시간 · 합산 대상 완료 기록 ${study.records.length}건 · ${StudyExecution.rule}',
-            ),
-            const Text(
-              '연속일은 최대 30일까지 확인해요. 기록 없는 날에는 학습 여부를 알 수 없어요. 아래 날짜를 선택해 회차를 확인하세요.',
-            ),
+            Text('최근 28일 · 한국 시간 · 완료된 공부 기록 ${study.records.length}건'),
+            const Text('연속 공부일은 최대 30일까지 확인해요. 기록이 없는 날의 공부 여부는 알 수 없어요.'),
           ],
         ),
-        const Text('완료된 기록 기준 · 한국 시간 · 색이 진할수록 긴 시간'),
+        const Text('공부한 날은 •로 표시해요. 날짜를 눌러 기록을 확인하세요.'),
         TextButton(
           onPressed: () => setState(() => table = !table),
           child: Text(table ? '달력 보기' : '날짜별 표 보기'),
@@ -139,8 +149,10 @@ class _CalendarState extends State<StudyCalendar> {
                                 : null,
                           ),
                           onPressed: () => setState(() => selected = days[i]),
-                          child: Text(
-                            '${days[i].day}${totals[i] > 0 ? "•" : ""}',
+                          child: ExcludeSemantics(
+                            child: Text(
+                              '${days[i].day}${totals[i] > 0 ? "•" : ""}',
+                            ),
                           ),
                         ),
                       ),

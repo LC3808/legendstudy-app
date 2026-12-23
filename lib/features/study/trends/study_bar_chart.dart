@@ -23,8 +23,9 @@ class StudyBarChart extends StatefulWidget {
     required this.totals,
     this.descriptions,
     this.dailyDetails = false,
+    this.observedOnly = false,
   });
-  final bool dailyDetails;
+  final bool dailyDetails, observedOnly;
   final List<String> labels;
   final List<int> totals;
   final List<String>? descriptions;
@@ -46,7 +47,11 @@ class _StudyBarChartState extends State<StudyBarChart> {
   @override
   Widget build(BuildContext context) {
     final ceiling = studyChartCeiling(widget.totals);
+    final allObserved = widget.totals.every((v) => v > 0);
     final average = studyChartAverage(widget.totals);
+    String detail(int i) => widget.observedOnly && widget.totals[i] == 0
+        ? '기록 없음'
+        : studyDuration(widget.totals[i]);
     final averageText = '평균 ${studyDuration(average.round())}';
     final total = widget.totals.fold<int>(0, (sum, value) => sum + value);
     final measure = TextPainter(
@@ -69,7 +74,7 @@ class _StudyBarChartState extends State<StudyBarChart> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (widget.dailyDetails) ...[
-              const Text('이번 주'),
+              Text(widget.observedOnly ? '최근 7일' : '이번 주'),
               Text(
                 '총 ${studyDuration(total)}',
                 style: const TextStyle(
@@ -100,7 +105,7 @@ class _StudyBarChartState extends State<StudyBarChart> {
                     Expanded(
                       child: Semantics(
                         label:
-                            '${widget.descriptions?[i] ?? widget.labels[i]}, ${studyDuration(widget.totals[i])}',
+                            '${widget.descriptions?[i] ?? widget.labels[i]}, ${detail(i)}',
                         button: true,
                         selected: selected == i,
                         child: ExcludeSemantics(
@@ -146,7 +151,9 @@ class _StudyBarChartState extends State<StudyBarChart> {
                                 ),
                                 if (widget.dailyDetails)
                                   Text(
-                                    studyBarDuration(widget.totals[i]),
+                                    widget.observedOnly && widget.totals[i] == 0
+                                        ? '–'
+                                        : studyBarDuration(widget.totals[i]),
                                     key: ValueKey('study-value-$i'),
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context)
@@ -163,7 +170,7 @@ class _StudyBarChartState extends State<StudyBarChart> {
                 ],
               ),
             ),
-            if (widget.dailyDetails)
+            if (widget.dailyDetails && (!widget.observedOnly || allObserved))
               Positioned(
                 left: 0,
                 right: 0,
@@ -178,7 +185,7 @@ class _StudyBarChartState extends State<StudyBarChart> {
                   ),
                 ),
               ),
-            if (widget.dailyDetails)
+            if (widget.dailyDetails && (!widget.observedOnly || allObserved))
               Positioned(
                 left: 0,
                 top: meanY,
@@ -196,7 +203,7 @@ class _StudyBarChartState extends State<StudyBarChart> {
         if (selected != null) ...[
           const SizedBox(height: 8),
           Text(
-            '${widget.descriptions?[selected!] ?? widget.labels[selected!]} · ${studyDuration(widget.totals[selected!])}',
+            '${widget.descriptions?[selected!] ?? widget.labels[selected!]} · ${detail(selected!)}',
           ),
         ],
       ],

@@ -35,7 +35,7 @@ void main() {
         ),
       );
       expect(
-        find.textContaining('동일 기준 1개 중 반복 보완 1개'),
+        find.textContaining('평가 요소 1개 중 반복되는 보완점 1개'),
         version == 'v1' ? findsOneWidget : findsNothing,
       );
       expect(

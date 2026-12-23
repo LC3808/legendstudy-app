@@ -400,11 +400,11 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
                 () => open(widget.schoolExams!),
               ),
             const SizedBox(height: LabSpace.section),
-            LabSectionHeader('나의 학습 인사이트'),
+            LabSectionHeader('나의 학습 분석'),
             if (widget.learningSummary != null)
               widget.learningSummary!
             else
-              const Text('학습 인사이트를 준비하고 있어요.', style: AppTokens.secondary),
+              const Text('학습 분석을 준비하고 있어요.', style: AppTokens.secondary),
             if (widget.studyInsights != null) ...[
               const SizedBox(height: 16),
               OutlinedButton(

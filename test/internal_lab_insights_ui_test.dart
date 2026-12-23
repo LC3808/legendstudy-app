@@ -192,7 +192,7 @@ void main() {
           home: LabPageTheme(
             child: Scaffold(
               appBar: AppBar(
-                title: const Text('학습 인사이트', maxLines: 2, softWrap: true),
+                title: const Text('나의 학습 분석', maxLines: 2, softWrap: true),
                 bottom: const PreferredSize(
                   preferredSize: Size.fromHeight(24),
                   child: Text('합성 검수 자료', style: AppTokens.caption),

@@ -213,11 +213,11 @@ void main() {
 
       await mount(GradeAnalysis(repository: repo));
       await Scrollable.ensureVisible(
-        t.element(find.text('강약점 · 시뮬레이터')),
+        t.element(find.text('교과 분석 · 시뮬레이터')),
         alignment: 0.12,
       );
       await settle();
-      await tap('강약점 · 시뮬레이터');
+      await tap('교과 분석 · 시뮬레이터');
       await tap('성적 시뮬레이터');
       final input = find.byType(TextField);
       Future<void> press(String label) async {
@@ -231,6 +231,30 @@ void main() {
 
       await Scrollable.ensureVisible(t.element(input), alignment: 0.45);
       await settle();
+      if (device && const bool.fromEnvironment('APP96_NATIVE_IME')) {
+        final keyboard = t.binding.testTextInput;
+        keyboard.unregister();
+        try {
+          await t.tap(input);
+          for (var i = 0; i < 20 && t.view.viewInsets.bottom == 0; i++) {
+            await t.pump(const Duration(milliseconds: 100));
+          }
+          await settle();
+          final bottom =
+              (t.view.physicalSize.height - t.view.viewInsets.bottom) /
+              t.view.devicePixelRatio;
+          debugPrint(
+            'APP96 native keyboard inset ${t.view.viewInsets.bottom} field bottom ${t.getBottomLeft(input).dy} visible height $bottom',
+          );
+          expect(t.view.viewInsets.bottom, greaterThan(0));
+          expect(t.getBottomLeft(input).dy, lessThanOrEqualTo(bottom));
+          expect(t.widget<TextField>(input).keyboardType.decimal, isTrue);
+        } finally {
+          FocusManager.instance.primaryFocus?.unfocus();
+          await settle();
+          keyboard.register();
+        }
+      }
       await t.enterText(input, '2.40');
       await settle();
       await press('목표 저장');

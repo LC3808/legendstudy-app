@@ -173,7 +173,7 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
     final groups = lossScopes(widget.rows);
     if (groups.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
-      title: const Text('여러 시험의 배점별 손실'),
+      title: const Text('배점별 취약점 분석'),
       subtitle: const Text('불러온 자동채점 기록 · 시험별 첫 응시'),
       children: [
         const Text('같은 과목·학년도·학년·시험지 유형·만점·채점 방식만 비교해요. 배점은 난이도를 뜻하지 않아요.'),
@@ -182,7 +182,7 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
             selected: e.key == selected,
             title: Text('${e.key.label} · 고${e.key.grade} · ${e.key.year}학년도'),
             subtitle: Text(
-              '${e.key.variant} · ${e.key.maximum}점 만점 · ${e.value.length}개 시험',
+              '${e.key.variant == 'common' ? '공통' : e.key.variant} · ${e.key.maximum}점 만점 · ${e.value.length}개 시험',
             ),
             trailing: const Icon(Icons.analytics_outlined),
             onTap: busy ? null : () => analyze(e.key, e.value),
@@ -197,23 +197,16 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
           for (final band in results)
             ExpansionTile(
               title: Text(
-                '${scoreText(band.points)}점 문항 · 손실률 ${band.evidence.value!.toStringAsFixed(1)}%',
+                '${scoreText(band.points)}점 문항 · 감점률 ${band.evidence.value!.toStringAsFixed(1)}%',
               ),
               subtitle: Text(
-                '손실 ${scoreValue(band.loss)} / ${scoreValue(band.total)}점 · ${band.count}문항\n${band.exams.length}개 시험 중 ${band.missedCount}개에서 손실',
+                '감점 ${scoreValue(band.loss)} / ${scoreValue(band.total)}점 · ${band.count}문항\n${band.exams.length}개 시험 중 ${band.missedCount}개에서 감점',
               ),
               children: [
-                Text('${band.period} · 제출일순 · ${band.version}'),
-                ExpansionTile(
-                  title: const Text('손실률 계산 근거'),
-                  children: [
-                    const Text('배점별 손실점수 합 ÷ 해당 배점 전체 만점 × 100 · M6 v1'),
-                    for (final e in band.exams)
-                      SelectableText(
-                        '응시 ${e.record.id} · 답안 키 ${e.record.keyId}',
-                      ),
-                  ],
-                ),
+                Text('${band.period} · 제출일순'),
+                if (band.exams.length < 3 || band.count < 10)
+                  const Text('시험 3회, 같은 배점 10문항이 모이기 전에는 수치만 비교해요.'),
+                const Text('감점률 = 감점 ÷ 해당 배점의 총점 × 100'),
                 for (final e in band.exams)
                   ListTile(
                     title: Text('${band.day(e.record)} · ${e.record.title}'),

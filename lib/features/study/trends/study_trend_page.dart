@@ -71,10 +71,15 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
             onRetry: () => ref.invalidate(trendRemoteProvider(range)),
           ),
           data: (rows) {
-            final records = {
-              for (final r in rows) r.id: r,
-              for (final r in study.records) r.id: r,
-            }.values.toList();
+            final records =
+                {
+                      for (final r in rows) r.id: r,
+                      for (final r in study.records) r.id: r,
+                    }.values
+                    .where(
+                      (r) => r.includeInStudyTotal && r.endedMs <= study.nowMs,
+                    )
+                    .toList();
             final dates = trendDates(period, day);
             final totals = studyBuckets(
               records,
@@ -186,11 +191,12 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SectionHeader('학습 추이', topPadding: 0),
+                      const SectionHeader('공부시간 변화', topPadding: 0),
                       Text(
                         '${dates.first.month}.${dates.first.day} ~ ${day.month}.${day.day}',
                       ),
                       StudyBarChart(
+                        observedOnly: const bool.fromEnvironment('APP96_QA'),
                         dailyDetails: period == TrendPeriod.daily,
                         labels: trendLabels(period, dates),
                         descriptions: dates

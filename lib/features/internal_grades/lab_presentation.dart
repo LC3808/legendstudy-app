@@ -209,7 +209,7 @@ class LabGradeTrend extends StatelessWidget {
           child: SizedBox(
             height: 116,
             width: double.infinity,
-            child: CustomPaint(painter: _GradeLine(points, rankScale)),
+            child: CustomPaint(painter: GradeLinePainter(points, rankScale)),
           ),
         ),
         const SizedBox(height: 12),
@@ -256,8 +256,9 @@ class LabGradeTrend extends StatelessWidget {
   }
 }
 
-class _GradeLine extends CustomPainter {
-  _GradeLine(this.points, this.scale);
+class GradeLinePainter extends CustomPainter {
+  GradeLinePainter(this.points, this.scale, {this.active});
+  final int? active;
   final List<LabGradePoint> points;
   final int scale;
   @override
@@ -266,6 +267,28 @@ class _GradeLine extends CustomPainter {
       ..color = AppTokens.primary
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke;
+    // Keep the full scale in the LAB. At home use the labelled range for
+    // legibility, with one grade of vertical space even for a flat series.
+    final values = points
+        .map((p) => p.value)
+        .whereType<double>()
+        .where((v) => v.isFinite);
+    final top = active == null || values.isEmpty
+        ? 1.0
+        : values.reduce(math.min);
+    final span = active == null || values.isEmpty
+        ? (scale - 1).toDouble()
+        : math.max(1.0, values.reduce(math.max) - top);
+    final floor = math.min(top, scale - span);
+    if (active != null) {
+      for (final y in [12.0, size.height / 2, size.height - 12]) {
+        canvas.drawLine(
+          Offset(0, y),
+          Offset(size.width, y),
+          Paint()..color = AppTokens.primary.withValues(alpha: .11),
+        );
+      }
+    }
     Offset? previous;
     int? previousOrder;
 
@@ -278,18 +301,32 @@ class _GradeLine extends CustomPainter {
         continue;
       }
       final x = size.width * (i + .5) / math.max(1, points.length);
-      final y = 12 + (size.height - 24) * (value - 1) / (scale - 1);
+      final y = 12 + (size.height - 24) * (value - floor) / span;
       final at = Offset(x, y.clamp(12, size.height - 12));
       if (previous != null && point.order == previousOrder! + 1) {
         canvas.drawLine(previous, at, line);
       }
-      canvas.drawCircle(at, 4.5, Paint()..color = AppTokens.primary);
+      if (i == active) {
+        canvas.drawCircle(
+          at,
+          11,
+          Paint()..color = AppTokens.primary.withValues(alpha: .14),
+        );
+      }
+      canvas.drawCircle(
+        at,
+        i == active ? 6 : 4.5,
+        Paint()..color = AppTokens.primary,
+      );
+      if (active != null && active != i) {
+        canvas.drawCircle(at, 2.5, Paint()..color = Colors.white);
+      }
       previous = at;
       previousOrder = point.order;
     }
   }
 
   @override
-  bool shouldRepaint(covariant _GradeLine old) =>
-      old.points != points || old.scale != scale;
+  bool shouldRepaint(covariant GradeLinePainter old) =>
+      old.points != points || old.scale != scale || old.active != active;
 }

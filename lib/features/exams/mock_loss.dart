@@ -5,8 +5,8 @@ import '../internal_grades/analysis_evidence.dart';
 import '../study/scoring/scoring_models.dart';
 
 enum AnswerStatus {
-  earned('획득', '✓', Color(0xFF2563EB)),
-  wrong('제출 오답', '×', Color(0xFFB45309)),
+  earned('득점', '✓', Color(0xFF2563EB)),
+  wrong('오답', '×', Color(0xFFB45309)),
   blank('미응답', '–', Color(0xFF475569));
 
   const AnswerStatus(this.label, this.symbol, this.color);
@@ -33,8 +33,11 @@ class LossSummary {
   final units = {for (final s in AnswerStatus.values) s: 0};
   int get total => units.values.fold(0, (a, b) => a + b);
   int get loss => total - units[AnswerStatus.earned]!;
+  String get percent => total == 0
+      ? '–'
+      : (((loss * 1000 + total ~/ 2) ~/ total) / 10).toStringAsFixed(1);
   String get label =>
-      '손실 ${scoreValue(loss)} / ${scoreValue(total)}점 · ${((loss * 1000 + total ~/ 2) ~/ total) / 10}%';
+      '감점 ${scoreValue(loss)} / ${scoreValue(total)}점 · 감점률 $percent%';
   List<AnswerReview> get missed => answers.where((a) => !a.isCorrect).toList();
 }
 
@@ -53,6 +56,15 @@ class MockLossPanel extends StatefulWidget {
 class _MockLossPanelState extends State<MockLossPanel> {
   bool table = false, segments = false;
   String selected = '전체';
+  final questions = GlobalKey();
+  void filter(String label) {
+    setState(() => selected = selected == label ? '전체' : label);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = questions.currentContext;
+      if (target != null) Scrollable.ensureVisible(target, alignment: .1);
+    });
+  }
+
   @override
   void didUpdateWidget(MockLossPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -77,6 +89,9 @@ class _MockLossPanelState extends State<MockLossPanel> {
       period,
       inputs(answers),
     );
+    final creditedBlanks = answers
+        .where((q) => q.submitted == null && q.isCorrect)
+        .length;
     final groups = <String, List<AnswerReview>>{};
     for (final a in answers) {
       final start = (a.number - 1) ~/ 5 * 5 + 1;
@@ -87,6 +102,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
     }
     final filters = {
       '전체': answers,
+      '전체 오답': total.missed,
       for (final s in AnswerStatus.values)
         s.label: answers.where((a) => AnswerStatus.of(a) == s).toList(),
       for (final g in groups.entries) g.key: LossSummary(g.value).missed,
@@ -105,10 +121,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(
-                  '점수 손실 분석',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text('오답 분석', style: Theme.of(context).textTheme.titleMedium),
                 TextButton.icon(
                   onPressed: () => setState(() => table = !table),
                   icon: Icon(
@@ -118,7 +131,25 @@ class _MockLossPanelState extends State<MockLossPanel> {
                 ),
               ],
             ),
-            Text(total.label),
+            Wrap(
+              spacing: 16,
+              children: [
+                for (final entry in {
+                  '득점': total.units[AnswerStatus.earned]!,
+                  '총 감점': total.loss,
+                }.entries)
+                  Text(
+                    '${entry.key} ${scoreValue(entry.value)}점',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: entry.key == '득점'
+                          ? AnswerStatus.earned.color
+                          : AnswerStatus.wrong.color,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+              ],
+            ),
+            Text('${scoreValue(total.total)}점 만점 · 감점률 ${total.percent}%'),
             if (!table)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -147,15 +178,20 @@ class _MockLossPanelState extends State<MockLossPanel> {
                     showCheckmark: false,
                     selected: selected == s.label,
                     label: Text(
-                      '${s.symbol} ${s.label} ${scoreValue(total.units[s]!)}점',
+                      '${s.symbol} ${s.label}${s == AnswerStatus.earned ? "" : " 감점"} ${scoreValue(total.units[s]!)}점',
                       style: TextStyle(color: s.color),
                     ),
-                    onSelected: (on) =>
-                        setState(() => selected = on ? s.label : '전체'),
+                    onSelected: (on) => filter(s.label),
                   ),
               ],
             ),
-            Text('미응답 ${blank.value}문항 · 전원 정답은 획득에 포함'),
+            Text(
+              '미응답 ${blank.value}문항 중 ${filters[AnswerStatus.blank.label]!.length}문항 감점${creditedBlanks == 0 ? "" : " · 전원 정답 $creditedBlanks문항은 득점에 포함"}',
+            ),
+            TextButton(
+              onPressed: () => filter('전체 오답'),
+              child: Text('전체 오답 ${total.missed.length}문항 보기'),
+            ),
             const Divider(),
             Wrap(
               spacing: 6,
@@ -171,6 +207,11 @@ class _MockLossPanelState extends State<MockLossPanel> {
                   ),
               ],
             ),
+            Text(
+              segments ? '구간별 오답 분석' : '배점별 오답 분석',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const Text('감점률은 해당 문항의 총 배점 중 감점된 비율이에요.'),
             for (final g in groups.entries)
               Builder(
                 builder: (context) {
@@ -189,6 +230,9 @@ class _MockLossPanelState extends State<MockLossPanel> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(summary.label),
+                        Text(
+                          '${summary.answers.length}문항 중 ${summary.missed.length}문항 감점',
+                        ),
                         if (!table)
                           TweenAnimationBuilder<double>(
                             duration: duration,
@@ -204,18 +248,17 @@ class _MockLossPanelState extends State<MockLossPanel> {
                           ),
                       ],
                     ),
-                    onTap: () => setState(
-                      () => selected = selected == g.key ? '전체' : g.key,
-                    ),
+                    onTap: () => filter(g.key),
                   );
                 },
               ),
             const Divider(),
             Wrap(
+              key: questions,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  '$selected${groups.containsKey(selected) ? " 손실" : ""} · ${shown.length}문항',
+                  '$selected${groups.containsKey(selected) ? " 감점" : ""} · ${shown.length}문항',
                 ),
                 if (selected != '전체')
                   TextButton(
@@ -224,6 +267,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
                   ),
               ],
             ),
+            if (shown.isEmpty) const Text('해당하는 문항이 없어요.'),
             if (shown.isNotEmpty) const Text('번호를 선택해 내 답과 정답을 확인하세요.'),
             Wrap(
               spacing: 4,
@@ -233,6 +277,14 @@ class _MockLossPanelState extends State<MockLossPanel> {
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AnswerStatus.of(a).color,
+                      backgroundColor: AnswerStatus.of(a).color
+                          .withValues(alpha: .09),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      side: BorderSide(
+                        color: AnswerStatus.of(a).color.withValues(alpha: .4),
+                      ),
                       minimumSize: const Size(48, 48),
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                     ),

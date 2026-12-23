@@ -59,7 +59,7 @@ void main() {
       AnswerStatus.blank: 4000,
     });
     expect(loss.total, 12500);
-    expect(loss.label, '손실 7 / 12.5점 · 56.0%');
+    expect(loss.label, '감점 7 / 12.5점 · 감점률 56.0%');
   });
   test('strict same paper, same answer rules and actual later success', () {
     final a = MockResultRecord.fromJson(resultRow());
@@ -129,7 +129,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await tap('– 미응답 4점');
+      await tap('– 미응답 감점 4점');
       expect(find.text('4 ×'), findsNothing);
       await tap('3 –');
       expect(opened, 3);
@@ -137,7 +137,7 @@ void main() {
       expect(find.text('3번 · 4점 · 미응답'), findsOneWidget);
       await tap('5문항 구간별');
       await tap('1~4번');
-      expect(find.text('4번 · 3점 · 제출 오답'), findsOneWidget);
+      expect(find.text('4번 · 3점 · 오답'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -224,7 +224,7 @@ void main() {
     );
     await shot('points');
     await tap('5문항 구간별');
-    await tap('– 미응답 4점');
+    await tap('– 미응답 감점 4점');
     await shot('blank');
   }, skip: !render);
 }

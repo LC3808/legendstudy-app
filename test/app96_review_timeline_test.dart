@@ -47,7 +47,7 @@ void main() {
     () {
       expect(
         {for (final s in steps) s.number: s.status},
-        {1: '재오답', 2: '회복', 3: '미응답'},
+        {1: '다시 틀린 문제', 2: '다시 맞힌 문제', 3: '미응답'},
       );
     },
   );
@@ -71,10 +71,10 @@ void main() {
         ),
       );
       expect(calls, 0);
-      await t.tap(find.text('오답·복습·재풀이 이력 보기'));
+      await t.tap(find.text('복습 후 다시 틀린 문제 보기'));
       await t.pumpAndSettle();
-      expect(find.text('복습 3문항 중 재오답 1개 · 미응답 1개'), findsOneWidget);
-      expect(find.text('재응시 · 2026-12-11 02:00:00 KST'), findsOneWidget);
+      expect(find.text('복습 3문항 중 다시 틀린 문제 1개 · 미응답 1개'), findsOneWidget);
+      expect(find.text('다시 풀기 · 2026-12-11 02:00:00 KST'), findsOneWidget);
       await t.tap(find.text('복습 이력 새로고침'));
       await t.pumpAndSettle();
       expect(find.text('복습 이력을 불러오지 못했어요.'), findsOneWidget);

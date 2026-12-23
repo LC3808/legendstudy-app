@@ -318,7 +318,7 @@ class _NewsTile extends StatelessWidget {
             '게시 ${day(item.data['published_at'])} · 확인 ${day(item.data['verified_at'])}',
           ),
           Text(
-            '수정 ${day(item.data['updated_at'])} · 버전 ${item.data['revision']}${(item.data['revision'] as int) > 1 ? ' · 변경된 공지' : ''}',
+            '수정 ${day(item.data['updated_at'])}${(item.data['revision'] as int) > 1 ? ' · 변경된 공지' : ''}',
           ),
           ExternalLinkButton(
             uri: Uri.parse(item.data['source_url'] as String),

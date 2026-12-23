@@ -83,7 +83,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
             children: [
               for (final mode in [false, true])
                 ChoiceChip(
-                  label: Text(mode ? '성적 시뮬레이터' : '교과별 강약점'),
+                  label: Text(mode ? '성적 시뮬레이터' : '교과별 강점과 약점', softWrap: true),
                   selected: simulate == mode,
                   onSelected: (_) => setState(() => simulate = mode),
                 ),
@@ -98,6 +98,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
                 DropdownMenuItem(value: term, child: Text(_period(term))),
             ],
             onChanged: (v) => setState(() {
+              if (t != v) assumed.clear();
               selected = v;
               subject = null;
               goalSubject = '';
@@ -146,35 +147,6 @@ class _GradeExplorerState extends State<GradeExplorer> {
     final repo = widget.repository;
 
     return [
-      LabSurface(
-        color: AppTokens.primarySoft,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('누적 실제 평균 ${_fmt(actual)}등급', style: LabText.card),
-            Semantics(
-              liveRegion: true,
-              child: Text('가정 ${_fmt(forecast)}등급', style: LabText.section),
-            ),
-            Text(
-              '전체 ${rows.length}과목 중 ${assumed.length}개 변경 · ${_fmt((actual - forecast).abs())}등급 ${forecast < actual
-                  ? '개선'
-                  : forecast > actual
-                  ? '하락'
-                  : '차이'}',
-            ),
-            const Text(
-              '모든 학기의 가정을 반영해요. 실제 성적에 저장하거나 대학별 환산에 사용하지 않아요.',
-              style: AppTokens.secondary,
-            ),
-            TextButton(
-              onPressed: assumed.isEmpty ? null : () => setState(assumed.clear),
-              child: const Text('가정 초기화'),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 16),
       if (groups.isNotEmpty)
         DropdownButtonFormField<String>(
           key: ValueKey((period, widget.scheme)),
@@ -202,57 +174,122 @@ class _GradeExplorerState extends State<GradeExplorer> {
         actual: _mean(current.where(included)),
         forecast: _mean(simulated.where(included)),
       ),
-      const SizedBox(height: 16),
-      for (final r in current) ...[
-        LabSurface(
-          outlined: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${r.values['subject_name']} · ${_weight(r)}${r.values['credits'] == null ? '단위' : '학점'}',
-                style: LabText.card,
-              ),
-              Text('실제 ${r.values['rank_grade']}등급'),
-              Semantics(
-                label: "${r.values['subject_name']} 가정 등급",
-                child: DropdownButton<int>(
-                  isExpanded: true,
-                  value:
-                      assumed[r.id] ?? (r.values['rank_grade'] as num).toInt(),
-                  items: [
-                    for (var i = 1; i <= scale; i++)
-                      DropdownMenuItem(value: i, child: Text('가정 $i등급')),
-                  ],
-                  onChanged: (v) => setState(() {
-                    if (v == r.values['rank_grade']) {
-                      assumed.remove(r.id);
-                    } else {
-                      assumed[r.id] = v!;
-                    }
-                  }),
-                ),
-              ),
-              if (r.values['rank_grade'] == 1)
-                const Text('이미 1등급이에요.')
-              else ...[
-                Text(
-                  '한 등급 개선 시 누적 평균 ${_fmt(observe("G7", _weight(r) / total, "누적 · $scale등급제 · ${r.values['subject_name']}", rows.map((v) => (v.id, v.revision.toString()))).value!)}등급 개선',
-                ),
-                ExcludeSemantics(
-                  child: LinearProgressIndicator(
-                    value: _weight(r) / total,
-                    minHeight: 8,
-                    backgroundColor: AppTokens.primarySoft,
-                  ),
-                ),
-              ],
-            ],
-          ),
+      if (rows.length != current.length || goalSubject.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text('누적 평균 · 실제 ${_fmt(actual)} → 예상 ${_fmt(forecast)}등급'),
         ),
-        const SizedBox(height: 12),
-      ],
+      const SizedBox(height: 16),
+      Text('과목별 내신 반영 효과', style: LabText.card),
+      const Text(
+        '한 등급 올렸을 때 누적 평균이 얼마나 좋아지는지 보여줘요.',
+        style: AppTokens.secondary,
+      ),
+      for (final r in current.where(included)) _gradeRow(r, scale, total, rows),
+      OutlinedButton(
+        onPressed: assumed.isEmpty ? null : () => setState(assumed.clear),
+        child: const Text('시뮬레이션 초기화'),
+      ),
     ];
+  }
+
+  Widget _gradeRow(
+    GradeCourse r,
+    int scale,
+    num total,
+    List<GradeCourse> rows,
+  ) {
+    final name = r.values['subject_name'];
+    final rank = (r.values['rank_grade'] as num).toInt();
+    final changed = assumed.containsKey(r.id);
+    final impact = rank == 1
+        ? null
+        : observe(
+            'G7',
+            _weight(r) / total,
+            '누적 · $scale등급제 · $name',
+            rows.map((v) => (v.id, v.revision.toString())),
+          ).value!;
+    final description = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('$name', style: LabText.card),
+        Text(
+          '${_weight(r)}${r.values['credits'] == null ? '단위' : '학점'} · 실제 $rank등급',
+          style: AppTokens.secondary,
+        ),
+        Text(
+          impact == null ? '이미 1등급이에요.' : '누적 평균 ${_fmt(impact)}등급 개선',
+          style: AppTokens.caption,
+        ),
+        if (impact != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: ExcludeSemantics(
+              child: LinearProgressIndicator(
+                value: impact.toDouble(),
+                backgroundColor: AppTokens.groupBorder,
+                minHeight: 5,
+              ),
+            ),
+          ),
+      ],
+    );
+    final adjust = Semantics(
+      label: '$name 예상 등급',
+      child: DropdownButton<int>(
+        key: ValueKey('grade-${r.id}'),
+        isExpanded: true,
+        itemHeight: null,
+        value: assumed[r.id] ?? rank,
+        style: LabText.card.copyWith(
+          fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
+          color: changed ? AppTokens.primary : AppTokens.textPrimary,
+        ),
+        items: [
+          for (int i = 1; i <= scale; i++)
+            DropdownMenuItem(
+              value: i,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text('예상 $i등급'),
+              ),
+            ),
+        ],
+        onChanged: (v) {
+          if (v == null) return;
+          setState(() {
+            if (v == rank) {
+              assumed.remove(r.id);
+            } else {
+              assumed[r.id] = v;
+            }
+          });
+        },
+      ),
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppTokens.groupBorder)),
+      ),
+      child: LayoutBuilder(
+        builder: (context, size) =>
+            MediaQuery.textScalerOf(context).scale(15) > 18 ||
+                size.maxWidth < 286
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [description, adjust],
+              )
+            : Row(
+                children: [
+                  Expanded(child: description),
+                  const SizedBox(width: 12),
+                  SizedBox(width: 120, child: adjust),
+                ],
+              ),
+      ),
+    );
   }
 
   List<Widget> comparison(
@@ -334,19 +371,23 @@ class _GradeExplorerState extends State<GradeExplorer> {
               style: AppTokens.secondary,
             ),
             ExpansionTile(
-              title: const Text('분석 기준과 표본'),
+              title: const Text('분석 기준과 대상'),
               children: [
+                if (names.length >= 2)
+                  const Text(
+                    '교과별 성적 차이는 이번 학기 가장 높은 교과 평균과 가장 낮은 교과 평균의 차이예요.',
+                  ),
                 for (final e in evidence)
                   ListTile(
                     title: Text(e.basis),
                     subtitle: Text(
-                      '${e.period} · 표본 ${e.samples}개 · ${e.value == null ? "기록 부족" : _fmt(e.value!) + e.unit} · ${e.rule}',
+                      '${e.period} · 분석 대상 ${e.samples}개 · ${e.value == null ? "기록 부족" : _fmt(e.value!) + e.unit}',
                     ),
                   ),
               ],
             ),
             if (names.length >= 2)
-              Text('교과 간 최대 차이 ${_fmt(sorted.last - sorted.first)}등급'),
+              Text('교과별 성적 차이 ${_fmt(sorted.last - sorted.first)}등급'),
             TextButton(
               onPressed: () => setState(() => table = !table),
               child: Text(table ? '그래프 보기' : '표 보기'),
@@ -423,7 +464,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
               else
                 LabGradeTrend(points: points, rankScale: scale),
               Text(
-                '첫 기록부터 $span학기 동안 학기당 ${_fmt(speed.abs())}등급 ${speed > 0
+                '학기당 평균 변화 · $span학기 간격 · ${_fmt(speed.abs())}등급 ${speed > 0
                     ? '개선'
                     : speed < 0
                     ? '하락'
@@ -489,7 +530,7 @@ class _TermGoal extends StatefulWidget {
 
 class _TermGoalState extends State<_TermGoal> {
   final input = TextEditingController();
-  String get text => input.text.trim();
+  String get text => input.text.trim().replaceAll(',', '.');
   int? revision, saved;
   bool busy = false, failed = false;
 
@@ -583,22 +624,107 @@ class _TermGoalState extends State<_TermGoal> {
     final target = goal == null || goal > widget.scale
         ? null
         : (goal * 100).round();
+    final difference =
+        ((widget.actual * 100).round() - (widget.forecast * 100).round());
+    final effect = difference == 0
+        ? '변화 없음'
+        : '${_fmt(difference.abs() / 100)}등급 ${difference > 0 ? '개선' : '하락'}';
+    final motion = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
+    Widget score(String label, num? n, Color color) {
+      return Semantics(
+        liveRegion: label == '예상',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              n == null ? '$label 평균 미설정' : '$label 평균 ${_fmt(n)}등급',
+              style: LabText.card.copyWith(color: color),
+            ),
+            const SizedBox(height: 6),
+            if (n != null)
+              ExcludeSemantics(
+                child: TweenAnimationBuilder<double>(
+                  duration: motion,
+                  tween: Tween(
+                    end: ((widget.scale - n) / (widget.scale - 1)).toDouble(),
+                  ),
+                  builder: (_, v, _) => LinearProgressIndicator(
+                    value: v,
+                    color: color,
+                    backgroundColor: AppTokens.groupBorder,
+                    minHeight: 6,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
     return LabSurface(
       outlined: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('${_period(widget.term)} 목표', style: LabText.card),
+          Text(
+            '${_period(widget.term)} · ${widget.subject.isEmpty ? "전체" : widget.subject}',
+            style: AppTokens.secondary,
+          ),
+          const SizedBox(height: 8),
+          Text('시뮬레이션 · $effect', style: LabText.section),
+          const SizedBox(height: 12),
+          LayoutBuilder(
+            builder: (context, box) {
+              final scores = [
+                score('실제', widget.actual, AppTokens.textPrimary),
+                score('예상', widget.forecast, AppTokens.primary),
+                score(
+                  '목표',
+                  target == null ? null : target / 100,
+                  const Color(0xFF097362),
+                ),
+              ];
+              return box.maxWidth >= 416 &&
+                      MediaQuery.textScalerOf(context).scale(14) <= 17
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final item in scores)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: item,
+                            ),
+                          ),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final item in scores)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: item,
+                          ),
+                      ],
+                    );
+            },
+          ),
+          const SizedBox(height: 8),
           Text(
             widget.store == null
-                ? '이 화면에서만 비교해요. 학기를 바꾸면 목표가 지워져요.'
-                : '목표만 계정에 저장해요. 실제 성적과 가정값은 바뀌지 않아요.',
-            style: AppTokens.secondary,
+                ? '예상 등급과 목표는 여기서만 비교해요.'
+                : '예상 등급은 시뮬레이션에만 쓰여요. 목표만 계정에 저장해요.',
+            style: AppTokens.caption,
           ),
           const SizedBox(height: 12),
           TextField(
             controller: input,
             enabled: !busy,
+            textInputAction: TextInputAction.done,
+            scrollPadding: const EdgeInsets.only(bottom: 96),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
@@ -620,10 +746,7 @@ class _TermGoalState extends State<_TermGoal> {
               Text(
                 stored == null ? '저장된 목표 없음' : '저장된 목표 ${_fmt(saved! / 100)}등급',
               ),
-            if (!failed && !busy && stored != null)
-              Text(
-                '저장 기준 실제 평균과 차이 ${_fmt(stored.value!.abs())}등급 · 버전 $revision',
-              ),
+
             Wrap(
               spacing: 6,
               runSpacing: 4,
@@ -644,10 +767,11 @@ class _TermGoalState extends State<_TermGoal> {
                     onPressed: busy || failed ? null : () => sync(remove: true),
                     child: const Text('목표 삭제'),
                   ),
-                TextButton(
-                  onPressed: busy ? null : () => sync(),
-                  child: const Text('다시 불러오기'),
-                ),
+                if (failed)
+                  TextButton(
+                    onPressed: busy ? null : () => sync(),
+                    child: const Text('다시 불러오기'),
+                  ),
               ],
             ),
           ],
@@ -671,7 +795,7 @@ class _TermGoalState extends State<_TermGoal> {
                         ),
                         Text(
                           describe(
-                            '가정 ${_fmt(widget.forecast)}',
+                            '예상 ${_fmt(widget.forecast)}',
                             widget.forecast,
                             target,
                           ),

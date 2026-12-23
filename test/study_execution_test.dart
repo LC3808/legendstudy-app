@@ -49,8 +49,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text('계획 대비 실행 48% · 2회'), findsOneWidget);
-    await t.tap(find.text('공부시간과 계획 근거'));
+    expect(find.text('학습 계획 달성률 48% · 2회'), findsOneWidget);
+    await t.tap(find.text('과목별 공부시간과 계획'));
     await t.pumpAndSettle();
     expect(find.text('계획 25분 · 실행 12분'), findsOneWidget);
     expect(t.takeException(), isNull);

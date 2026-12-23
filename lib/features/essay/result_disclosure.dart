@@ -76,6 +76,15 @@ class GrowthCriterionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final first = name.split('\n').first.trim();
+    if (const bool.fromEnvironment('APP96_QA') &&
+        first.isNotEmpty &&
+        !name.contains('\n') &&
+        first.length <= 30) {
+      return Text(
+        displayEssayText(first),
+        style: Theme.of(context).textTheme.titleSmall,
+      );
+    }
     final titled = name.contains('\n') && first.isNotEmpty && first.length < 60;
     return ResultAccordion(
       title: titled ? first : '평가 기준 자세히 보기',

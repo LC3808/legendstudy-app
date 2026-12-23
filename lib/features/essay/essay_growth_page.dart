@@ -17,6 +17,22 @@ import 'growth_timeline.dart';
 import 'shared_history.dart';
 import 'shared_history_page.dart';
 
+final growthReportReaderProvider =
+    Provider<
+      Future<Map<String, List<EvaluationReport?>>> Function(
+        String,
+        List<SharedEssayRecord>,
+      )?
+    >((ref) {
+      final client = ref.watch(supabaseClientProvider);
+      return client == null
+          ? null
+          : (owner, rounds) => _GrowthGroupCardState.loadReports(
+              SharedEssayHistory(client, owner),
+              rounds,
+            );
+    });
+
 /// 나의 논술 LAB 성장 분석.
 ///
 /// Read-only view over the existing owner-scoped history. Growth is always the
@@ -215,7 +231,7 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
   // only loaded once the card is expanded.
   Future<Map<String, List<EvaluationReport?>>>? _report;
 
-  Future<Map<String, List<EvaluationReport?>>> loadReports(
+  static Future<Map<String, List<EvaluationReport?>>> loadReports(
     SharedEssayHistory history,
     List<SharedEssayRecord> rounds,
   ) async {
@@ -281,11 +297,10 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
         .where((r) => r.evaluations.any(_completed))
         .toList();
     final latest = completedRounds.last;
-    final client = ref.read(supabaseClientProvider);
     if (expanded) {
-      _report ??= client == null
-          ? null
-          : loadReports(SharedEssayHistory(client, owner), completedRounds);
+      _report ??= ref
+          .read(growthReportReaderProvider)
+          ?.call(owner, completedRounds);
     }
 
     return EssaySurface(
@@ -302,7 +317,9 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
                   Scrollable.ensureVisible(
                     context,
                     alignment: 0.05,
-                    duration: const Duration(milliseconds: 180),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 180),
                   );
                 }
               });
@@ -375,6 +392,7 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
                                                         as List? ??
                                                     [])
                                                 .contains(entry.key),
+                                        orElse: () => latest,
                                       ),
                                       entry.key,
                                     )
@@ -398,12 +416,26 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
                               )
                             else
                               GrowthTimeline(reports: entry.value),
-                            if (const bool.fromEnvironment('APP96_QA') &&
-                                entry.value.length >= 2)
-                              RoundEvidence(
-                                entry.value[entry.value.length - 2],
-                                entry.value.last,
-                              ),
+                            if (const bool.fromEnvironment('APP96_QA')) ...[
+                              if (entry.value.length >= 2)
+                                RoundEvidence(
+                                  entry.value[entry.value.length - 2],
+                                  entry.value.last,
+                                ),
+                              if (entry.value.last case final EvaluationReport r
+                                  when !r.isMath &&
+                                      r.previousReviews.isNotEmpty)
+                                ReviewProgress(r.previousReviews),
+                              if (entry.value.last
+                                  case final EvaluationReport report
+                                  when latest.exam)
+                                _NextAnswer(
+                                  record: latest,
+                                  report: report,
+                                  question: entry.key,
+                                  owner: owner,
+                                ),
+                            ],
                           ],
                         ),
                     ],
@@ -415,6 +447,47 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Existing stored result checks ownership and rewrite eligibility.
+class _NextAnswer extends ConsumerWidget {
+  const _NextAnswer({
+    required this.record,
+    required this.report,
+    required this.question,
+    required this.owner,
+  });
+  final SharedEssayRecord record;
+  final EvaluationReport report;
+  final String owner, question;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (report.isMath) return const SizedBox.shrink();
+    final evaluation = record.evaluations
+        .where((e) => _completed(e) && e['id'] == '${record.id}/$question')
+        .firstOrNull;
+    if (evaluation == null) return const SizedBox.shrink();
+    final action = [
+      ...report.actions,
+      ...report.weaknesses.map((f) => f.action),
+    ].where((a) => a.trim().isNotEmpty).firstOrNull;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (action != null) ...[
+          const SizedBox(height: 12),
+          const Text('다음 답안에서 보완할 점', style: AppTokens.cardTitle),
+          Text(action),
+        ],
+        OutlinedButton.icon(
+          onPressed: () =>
+              openSharedEssayResult(context, ref, owner, record, evaluation),
+          icon: const Icon(Icons.edit_note),
+          label: const Text('첨삭 결과와 다시 쓰기 안내'),
+        ),
+      ],
     );
   }
 }
@@ -611,19 +684,19 @@ class RoundEvidence extends StatelessWidget {
       children: [
         if (deltas.isNotEmpty)
           ExpansionTile(
-            title: const Text('직전 첨삭과 단계 차이'),
+            title: const Text('평가 요소별 성취도와 단계 변화'),
             children: [
               for (final d in deltas)
                 Text('${d.period} · ${d.value! > 0 ? "+" : ""}${d.value}단계'),
             ],
           ),
-        if (b.previousReviews.isNotEmpty) ReviewProgress(b.previousReviews),
+
         if (repeated.isNotEmpty) ...[
           Text(
-            '동일 기준 ${changes.length}개 중 반복 보완 ${count.value}개',
+            '최근 두 회차 · 평가 요소 ${changes.length}개 중 반복되는 보완점 ${count.value}개',
             style: AppTokens.caption,
           ),
-          const Text('최근 두 회차 모두 보완이 필요한 평가 요소', style: AppTokens.cardTitle),
+          const Text('두 회차 모두 보완이 필요한 요소', style: AppTokens.cardTitle),
           for (final c in repeated)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,

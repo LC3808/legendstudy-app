@@ -246,9 +246,11 @@ class ScoringResultView extends StatelessWidget {
           MockLossPanel(
             score: score,
             onQuestion: (n) => openAnswers(context, n),
-          ),
-        numbers(context, '틀린 문제', score.wrong, AppTokens.dangerInk),
-        numbers(context, '미응답 문제', score.unanswered, AppTokens.textSecondary),
+          )
+        else ...[
+          numbers(context, '틀린 문제', score.wrong, AppTokens.dangerInk),
+          numbers(context, '미응답 문제', score.unanswered, AppTokens.textSecondary),
+        ],
       ],
     );
   }

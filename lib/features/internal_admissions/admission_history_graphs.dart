@@ -134,9 +134,11 @@ class _AdmissionHistoryGraphsState extends State<AdmissionHistoryGraphs> {
               style: AppTokens.caption,
             ),
             if (shown.length < 2)
-              const Padding(
-                padding: EdgeInsets.only(top: 12),
-                child: Text('비교 자료 없음'),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  '같은 학년도에 비교할 다른 ${departments ? "학과" : "전형"} 자료가 없어요.',
+                ),
               )
             else
               for (final entry in shown)
@@ -353,7 +355,7 @@ class AdmissionPublishedTrend extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const SizedBox(height: LabSpace.section),
-      Text('연도별 공개값', style: LabText.card),
+      Text('연도별 입시 결과', style: LabText.card),
       if (label != null) ...[
         const SizedBox(height: LabSpace.caption),
         Text(label!, style: AppTokens.secondary),
@@ -497,7 +499,7 @@ class PublishedBreakdown extends StatelessWidget {
       if (matching.first['unit'] == '등급') {
         entries.add(
           const Text(
-            '막대 길이는 발표 등급 숫자입니다. 등급제와 모집단을 확인하세요.',
+            '막대 길이는 발표 등급 숫자입니다. 등급제와 성적 산출 대상을 확인하세요.',
             style: AppTokens.caption,
           ),
         );

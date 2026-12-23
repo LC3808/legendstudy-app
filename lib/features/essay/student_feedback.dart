@@ -123,7 +123,7 @@ class StudentFeedbackView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 if (report.actions.isNotEmpty) ...[
-                  const Text('우선 개선 과제', style: AppTokens.cardTitle),
+                  const Text('먼저 보완할 점', style: AppTokens.cardTitle),
                   // Linked actions have one full rendering in the issue card below.
                   for (final f in report.weaknesses.where(
                     (f) => report.actions.contains(f.action),
@@ -336,7 +336,7 @@ class ReviewProgress extends StatelessWidget {
     final rate = observe(
       'E3',
       known == 0 ? null : (100 * resolved / known).round(),
-      '이전 개선 과제',
+      '이전 보완 사항',
       rows.indexed.map((e) => ('previous_reviews/${e.$1}', null)),
       samples: known,
     );
@@ -344,17 +344,18 @@ class ReviewProgress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (known > 0) ...[
+          const Text('보완 사항 개선율', style: AppTokens.cardTitle),
           Text('해결 $resolved / 판단 가능 $known개 · ${rate.value}%'),
           LinearProgressIndicator(
             value: resolved / known,
-            semanticsLabel: '판단 가능한 개선 과제 해결률',
+            semanticsLabel: '보완 사항 개선율',
           ),
           Text('일부 개선 $improved개 · 미해결 $remaining개'),
           if (count({'recurred'}) > 0)
-            Text('다시 나타난 과제 ${count({"recurred"})}개'),
+            Text('다시 나타난 보완점 ${count({"recurred"})}개'),
         ],
         if (rows.length > known)
-          Text('판단 불가 ${rows.length - known}개 · 해결률에서 제외'),
+          Text('판단 불가 ${rows.length - known}개 · 개선율에서 제외'),
         for (final r in rows.where(
           (r) => ['unchanged', 'recurred', 'improved'].contains(r['outcome']),
         ))

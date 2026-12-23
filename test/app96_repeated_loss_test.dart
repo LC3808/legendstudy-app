@@ -88,7 +88,7 @@ void main() {
       ),
     );
     expect(steps.single.number, 3);
-    expect(steps.single.status, '재오답');
+    expect(steps.single.status, '다시 틀린 문제');
   });
   testWidgets('M6 opens only first attempts then the selected source result', (
     tester,
@@ -135,15 +135,15 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('여러 시험의 배점별 손실'));
+    await tester.tap(find.text('배점별 취약점 분석'));
     await tester.pumpAndSettle();
     expect(fetched, isEmpty);
     await tester.tap(find.textContaining('3개 시험'));
     await tester.pumpAndSettle();
     expect(fetched, ['id0', 'id1', 'id2']);
-    await tester.tap(find.text('2.5점 문항 · 손실률 50.0%'));
+    await tester.tap(find.text('2.5점 문항 · 감점률 50.0%'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('3개 시험 중 2개에서 손실'), findsOneWidget);
+    expect(find.textContaining('3개 시험 중 2개에서 감점'), findsOneWidget);
     final title = find.textContaining('고2 모의고사 a');
     await tester.ensureVisible(title);
     await tester.pumpAndSettle();

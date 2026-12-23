@@ -27,7 +27,7 @@ class _CompareState extends ConsumerState<_GoalComparison> {
     return card([
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
-        title: const Text('목표별 준비 정보 비교'),
+        title: const Text('나의 입시 준비 현황'),
         children: [
           const Text('최대 두 개를 선택하세요. 성적 기록만으로 지원 자격이나 합격 여부를 판단할 수 없어요.'),
           for (final g in goals)
