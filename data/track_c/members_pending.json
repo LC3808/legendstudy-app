@@ -1,0 +1,2218 @@
+{
+  "source": "https://www.kcue.or.kr/about/sub02/tab/sub07.php",
+  "page_sha256": {
+    "1": "0b269747bece5ac49868bc1ded8667f81a6aa0ace7cb3578259a918badbb587d",
+    "2": "f869ab1ac4f6f4994deac639e1316a312a15fbd098fe65d22272a4c1b9697da5",
+    "3": "f86682fe3858956503d642944f18d1be1313d95eb8a902bb5765ef2702a0d385",
+    "4": "71aac4664eac5085ab754b765d9a8e45e71c413b6d8c5578486019be151e0e9d",
+    "5": "46fb667381d5f33ba3a92429934e0be49495ca95348b0fd02dd24cfdbeab42aa",
+    "6": "604251e4c1f3a7e633f33958e6f8ee1305fcebebc0cae379a2fdef63806b9889",
+    "7": "7ac9064f68474793e03a374426233b6ddae53b55da78116ddaa1e293b9655d07",
+    "8": "6cdecab8046b7822122a87f3f28e142dc5d382ed3774729a344fe6b5271e2b24",
+    "9": "3301625c2850073683896038b8ae9b8a53f2d165fd6493bfe6599454d72129a0",
+    "10": "adb8205fb9cde3e5f645b4b57f81edee3e3198c13741eaad7a7d14209c7269d2",
+    "11": "e0afd8ae40d4c44a5a407cfe7854cdb131e2294e9b5da3bf25b2ff01575cf79c",
+    "12": "a63d95cb920ac93fe7a42027f2daf6be28c3e3db92a3e23a4c853bc5ed1f32bf",
+    "13": "b59cefa06078aeb47ae0ccae03b8bb756ba97e2066abe17bbe8449cd77f2640f",
+    "14": "50cefa8c765df7581a729d8d13eb2bc89340cb76772835dda8c2ccf9952e0f62",
+    "15": "0fab097bf417ec1772772c87574c389563951c0d506d2f258c4a05f9e31c10b6",
+    "16": "28255eb054d6cb6648b1adafd4a18a13b26e7da8f73be56304692c5bb57e637f",
+    "17": "928dfb54a6959ed04bda552ffbc6fe69a073a6cdc59090c883b360dc8f1bb37b",
+    "18": "e6f997903f2d2e27529e7b87680b1de7b4d748dc2147e4a9f9ffb5bf61782691",
+    "19": "21bc55ec80b395ec48cfdaac92c91c9e78b8ee53aa5bc415df3b647a068aba9e",
+    "20": "5acba920cde0c1da77534cd48d95ec293bd7c47ad958ee857cd7c366fbd74c8d"
+  },
+  "portal_url": "https://www.adiga.kr/ucp/uvt/uni/univView.do?menuId=PCUVTINF2000",
+  "portal_sha256": "db10f23b3c564eed3083392a3723a80640edae2cc9b0c58f45971039c5e7ed51",
+  "checked_on": "2026-12-23",
+  "public": false,
+  "members": {
+    "가야대학교": {
+      "id": "4e39fecb-62ef-5c60-a131-80bcd6942766",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.kaya.ac.kr",
+      "kind": "사립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0002748": "가야대학교[본교]"
+      }
+    },
+    "가천대학교": {
+      "id": "a9e38cdc-9593-4c60-b8a6-698133f48518",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.gachon.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000063": "가천대학교[본교]"
+      }
+    },
+    "가톨릭관동대학교": {
+      "id": "88f05b90-b8f0-5885-8de5-c04d469f39fe",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.cku.ac.kr",
+      "kind": "사립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000072": "가톨릭관동대학교[본교]"
+      }
+    },
+    "가톨릭꽃동네대학교": {
+      "id": "a5935a6e-4ea8-58f5-8834-48f61b58087a",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.kkot.ac.kr",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000215": "가톨릭꽃동네대학교[본교]"
+      }
+    },
+    "가톨릭대학교": {
+      "id": "c5850ef5-616e-4ebb-aeac-3f6a3e7c4d0a",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.catholic.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000046": "가톨릭대학교[본교]",
+        "0000048": "가톨릭대학교[제2캠퍼스]",
+        "0000049": "가톨릭대학교[제3캠퍼스]"
+      }
+    },
+    "감리교신학대학교": {
+      "id": "c6e0afa7-50a6-5d3c-bcf7-f2c7f45b906f",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.mtu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000050": "감리교신학대학교[본교]"
+      }
+    },
+    "강남대학교": {
+      "id": "35719d49-35d4-5abc-a8e7-2af3bf8dfcf1",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.kangnam.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000051": "강남대학교[본교]"
+      }
+    },
+    "강서대학교": {
+      "id": "3f68e863-400c-5cdf-8819-70973dda0a8a",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://kcu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000079": "강서대학교[본교]"
+      }
+    },
+    "강원대학교": {
+      "id": "d3375d8b-2ce3-4ff8-a95c-6d8127b149a7",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.kangwon.ac.kr/",
+      "kind": "국립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000003": "강원대학교[본교]",
+        "0000004": "강원대학교[제2캠퍼스]",
+        "0003363": "강원대학교[제3캠퍼스]",
+        "0003364": "강원대학교[제4캠퍼스]"
+      }
+    },
+    "건국대학교": {
+      "id": "77fe30b2-f693-4612-a6d3-50e8be5c8f6c",
+      "status": "active",
+      "page": 1,
+      "website_as_listed": "http://www.konkuk.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000053": "건국대학교(글로컬)[분교]",
+        "0000052": "건국대학교[본교]"
+      }
+    },
+    "건양대학교": {
+      "id": "56dfa180-d38a-570c-88c3-368b5d375555",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.konyang.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000054": "건양대학교[본교]",
+        "0000055": "건양대학교[제2캠퍼스]"
+      }
+    },
+    "경기대학교": {
+      "id": "295f71b3-12da-4122-b743-f0c2c8bebe44",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.kyonggi.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000056": "경기대학교[본교]",
+        "0000058": "경기대학교[제2캠퍼스]"
+      }
+    },
+    "경남대학교": {
+      "id": "db340514-38bf-59bc-8e84-7e054af0dbf8",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.kyungnam.ac.kr",
+      "kind": "사립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000059": "경남대학교[본교]"
+      }
+    },
+    "경동대학교": {
+      "id": "b2019a46-db83-52c4-bc0b-98c8155e3f38",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "https://www.kduniv.ac.kr/kor/Main.do",
+      "kind": "사립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000060": "경동대학교[본교]",
+        "0002574": "경동대학교[제3캠퍼스]",
+        "0002744": "경동대학교[제4캠퍼스]"
+      }
+    },
+    "경북대학교": {
+      "id": "72bc4be0-6e72-4c72-adc5-8ee54279f3bd",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.knu.ac.kr",
+      "kind": "국립",
+      "region": "대구광역시",
+      "portal_labels": {
+        "0000005": "경북대학교[본교]"
+      }
+    },
+    "경상국립대학교": {
+      "id": "0397d2cf-0de1-40f0-8952-31d884065264",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.gnu.ac.kr",
+      "kind": "국립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000007": "경상국립대학교[본교]"
+      }
+    },
+    "경성대학교": {
+      "id": "11cc5ac1-dada-5ef0-b0ff-b28ba32500d2",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://ks.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000062": "경성대학교[본교]"
+      }
+    },
+    "경운대학교": {
+      "id": "c64eae20-9b3c-5310-89f9-5ac0acd78b44",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.ikw.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000244": "경운대학교[본교]"
+      }
+    },
+    "경인교육대학교": {
+      "id": "30861c68-2a45-57cd-8ee7-249f6336a429",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.ginue.ac.kr",
+      "kind": "국립",
+      "region": "인천광역시",
+      "portal_labels": {
+        "0000256": "경인교육대학교[본교]"
+      }
+    },
+    "경일대학교": {
+      "id": "a132e796-32d1-5373-b4ee-c20baa31bbb1",
+      "status": "active",
+      "page": 2,
+      "website_as_listed": "http://www.kiu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000064": "경일대학교[본교]"
+      }
+    },
+    "경찰대학": {
+      "id": "d10dfbc2-9a3a-5bc1-b6b0-81c3e7dc7d87",
+      "status": "review",
+      "page": 3,
+      "website_as_listed": "http://www.police.ac.kr",
+      "kind": "국립",
+      "region": "충청남도",
+      "portal_labels": {}
+    },
+    "경희대학교": {
+      "id": "b401cc24-dd17-575e-8ac6-0fd8c9c8405d",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.khu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000066": "경희대학교[본교]"
+      }
+    },
+    "계명대학교": {
+      "id": "449fccf3-762c-498a-90dc-21ad2f6ac4b7",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.kmu.ac.kr",
+      "kind": "사립",
+      "region": "대구광역시",
+      "portal_labels": {
+        "0000068": "계명대학교[본교]"
+      }
+    },
+    "고려대학교": {
+      "id": "a93ec9df-2096-4550-801f-07a25b9a437b",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.korea.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000070": "고려대학교(세종)[분교]",
+        "0000069": "고려대학교[본교]"
+      }
+    },
+    "고신대학교": {
+      "id": "e793a393-8867-5476-ae5b-992dbf38bed7",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.kosin.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000071": "고신대학교[본교]"
+      }
+    },
+    "공군사관학교": {
+      "id": "a1a4c454-b20b-50bc-823a-22d3198aac81",
+      "status": "review",
+      "page": 3,
+      "website_as_listed": "http://www.afa.ac.kr",
+      "kind": "국립",
+      "region": "충청북도",
+      "portal_labels": {}
+    },
+    "공주교육대학교": {
+      "id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.gjue.ac.kr",
+      "kind": "국립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000251": "공주교육대학교[본교]"
+      }
+    },
+    "광신대학교": {
+      "id": "d4060d95-64c4-500c-89dd-223e8c4a4ade",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.kwangshin.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000073": "광신대학교[본교]"
+      }
+    },
+    "광운대학교": {
+      "id": "3d35489f-2e90-47b8-af1b-48928ee2269a",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.kw.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000074": "광운대학교[본교]"
+      }
+    },
+    "광주가톨릭대학교": {
+      "id": "9c5364f0-fbce-5b1d-abe6-fb47490b6342",
+      "status": "active",
+      "page": 3,
+      "website_as_listed": "http://www.gjcatholic.ac.kr",
+      "kind": "사립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000075": "광주가톨릭대학교[본교]"
+      }
+    },
+    "광주교육대학교": {
+      "id": "ce9b01dd-6959-5973-a045-5fae80177f8a",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.gnue.ac.kr",
+      "kind": "국립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000252": "광주교육대학교[본교]"
+      }
+    },
+    "광주대학교": {
+      "id": "67ec651d-fc41-559a-9ea4-1a71f96bc329",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.gwangju.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000231": "광주대학교[본교]"
+      }
+    },
+    "광주여자대학교": {
+      "id": "88dea45d-1cef-5a6f-b363-cad787622f8a",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.kwu.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000076": "광주여자대학교[본교]"
+      }
+    },
+    "국군간호사관학교": {
+      "id": "149b54f3-1924-5c26-a605-d470f8d4a7d8",
+      "status": "review",
+      "page": 4,
+      "website_as_listed": "https://www.kafna.ac.kr/",
+      "kind": "국립",
+      "region": "대전광역시",
+      "portal_labels": {}
+    },
+    "국립경국대학교": {
+      "id": "e6c7bc21-a6e9-5e0e-aedd-204add0dd3e7",
+      "status": "review",
+      "page": 4,
+      "website_as_listed": "https://www.gknu.ac.kr/",
+      "kind": "국립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000021": "국립경국대학교[본교]"
+      }
+    },
+    "국립공주대학교": {
+      "id": "b00f6855-eac3-5cfb-a15c-a0507295a538",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.kongju.ac.kr",
+      "kind": "국립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000008": "국립공주대학교[본교]"
+      }
+    },
+    "국립군산대학교": {
+      "id": "eea452a3-f248-5df2-a957-f7d9ed944fa1",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://kunsan.ac.kr",
+      "kind": "국립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000009": "국립군산대학교[본교]"
+      }
+    },
+    "국립금오공과대학교": {
+      "id": "88362264-c0d3-538c-b162-4e0bcb52438c",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.kumoh.ac.kr",
+      "kind": "국립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000010": "국립금오공과대학교[본교]"
+      }
+    },
+    "국립목포대학교": {
+      "id": "20678ccd-0508-5ec1-aeb6-c3496aeb0668",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.mokpo.ac.kr",
+      "kind": "국립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000011": "국립목포대학교[본교]"
+      }
+    },
+    "국립목포해양대학교": {
+      "id": "391818c3-2d47-5fe9-9ecb-b2699b125a9d",
+      "status": "active",
+      "page": 4,
+      "website_as_listed": "http://www.mmu.ac.kr",
+      "kind": "국립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000012": "국립목포해양대학교[본교]"
+      }
+    },
+    "국립부경대학교": {
+      "id": "ab8bee6f-632c-4ef1-bd5f-0ffb74e23c35",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.pknu.ac.kr",
+      "kind": "국립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000013": "국립부경대학교[본교]"
+      }
+    },
+    "국립순천대학교": {
+      "id": "e899736e-eb7f-59ea-871c-7a27116b6bf3",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.sunchon.ac.kr",
+      "kind": "국립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000020": "국립순천대학교[본교]"
+      }
+    },
+    "국립창원대학교": {
+      "id": "7f83aced-91b0-52b2-9ecc-316beefefdef",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.changwon.ac.kr",
+      "kind": "국립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000028": "국립창원대학교[본교]",
+        "0003297": "국립창원대학교[제2캠퍼스]",
+        "0003298": "국립창원대학교[제3캠퍼스]"
+      }
+    },
+    "국립한국교통대학교": {
+      "id": "73c63f47-364e-57af-b697-5d629b531460",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.ut.ac.kr",
+      "kind": "국립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000034": "국립한국교통대학교[본교]"
+      }
+    },
+    "국립한국해양대학교": {
+      "id": "0e2e8189-55ce-5659-b875-b16685030979",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "https://www.kmou.ac.kr/",
+      "kind": "국립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000033": "국립한국해양대학교[본교]"
+      }
+    },
+    "국립한밭대학교": {
+      "id": "63f7deb0-d5f5-541c-94d9-d955a1d0982f",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.hanbat.ac.kr",
+      "kind": "국립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000039": "국립한밭대학교[본교]"
+      }
+    },
+    "국민대학교": {
+      "id": "88aa2231-6a1c-47ee-a063-b168cdaf85ad",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.kookmin.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000078": "국민대학교[본교]"
+      }
+    },
+    "극동대학교": {
+      "id": "1c99a50f-dd93-5079-bec2-370b4c8b2625",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.kdu.ac.kr",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000080": "극동대학교[본교]"
+      }
+    },
+    "금강대학교": {
+      "id": "623b048e-753c-5450-9dc2-3f6ac07206e6",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.ggu.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000224": "금강대학교[본교]"
+      }
+    },
+    "김천대학교": {
+      "id": "6b82a5cf-9b09-54a5-a15d-095e14036f46",
+      "status": "active",
+      "page": 5,
+      "website_as_listed": "http://www.gimcheon.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000241": "김천대학교[본교]"
+      }
+    },
+    "나사렛대학교": {
+      "id": "c8ccbce9-2530-5ea4-a4cd-6e98e4818fbd",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.kornu.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000081": "나사렛대학교[본교]"
+      }
+    },
+    "남부대학교": {
+      "id": "7b631cff-4e98-5e01-9008-638d1791d3cd",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.nambu.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000216": "남부대학교[본교]"
+      }
+    },
+    "남서울대학교": {
+      "id": "3c8daec0-cbbf-5389-a310-fd18bd92f99d",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.nsu.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000245": "남서울대학교[본교]"
+      }
+    },
+    "단국대학교": {
+      "id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "https://www.dankook.ac.kr/web/kor",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000082": "단국대학교[본교]",
+        "0002726": "단국대학교[제2캠퍼스]"
+      }
+    },
+    "대구가톨릭대학교": {
+      "id": "83954671-d362-5aef-9d2a-d79010573f81",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.cu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000088": "대구가톨릭대학교[본교]"
+      }
+    },
+    "대구교육대학교": {
+      "id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.dnue.ac.kr",
+      "kind": "국립",
+      "region": "대구광역시",
+      "portal_labels": {
+        "0000253": "대구교육대학교[본교]"
+      }
+    },
+    "대구대학교": {
+      "id": "839dfc3d-352e-5729-b5ab-b2978f76acd0",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.daegu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000084": "대구대학교[본교]"
+      }
+    },
+    "대구예술대학교": {
+      "id": "24b3e9d8-fe3c-59f0-b673-e584d18213c5",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.dgau.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000087": "대구예술대학교[본교]"
+      }
+    },
+    "대구한의대학교": {
+      "id": "5a1147a6-e61f-5d6a-8730-04ae8b24f6b6",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.dhu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000061": "대구한의대학교[본교]"
+      }
+    },
+    "대신대학교": {
+      "id": "b93a588e-8c42-503f-8c67-71a4c84dcd33",
+      "status": "active",
+      "page": 6,
+      "website_as_listed": "http://www.daeshin.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000093": "대신대학교[본교]"
+      }
+    },
+    "대전가톨릭대학교": {
+      "id": "58dec7e4-3d15-513c-9733-28c670e95db1",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://dcatholic.ac.kr",
+      "kind": "사립",
+      "region": "세종특별자치시",
+      "portal_labels": {
+        "0000094": "대전가톨릭대학교[본교]"
+      }
+    },
+    "대전대학교": {
+      "id": "6b7306b9-703f-56bb-8f3d-4e1a8941b1e2",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.dju.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000095": "대전대학교[본교]"
+      }
+    },
+    "대전신학대학교": {
+      "id": "a574d857-09aa-587f-b4bd-aae57c57f8c2",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.daejeon.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000238": "대전신학대학교[본교]"
+      }
+    },
+    "대진대학교": {
+      "id": "9311e7f9-3662-560a-a6e2-667f18d7aa41",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.daejin.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000097": "대진대학교[본교]"
+      }
+    },
+    "덕성여자대학교": {
+      "id": "07a2b00d-dd61-5fd9-9ccc-2b9b22c3b5ef",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.duksung.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000099": "덕성여자대학교[본교]"
+      }
+    },
+    "동국대학교": {
+      "id": "cd1ba908-2b5f-4063-a111-2da53d7d358b",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.dongguk.edu",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000101": "동국대학교(WISE)[분교]",
+        "0000100": "동국대학교[본교]"
+      }
+    },
+    "동덕여자대학교": {
+      "id": "550973d4-e672-4a5a-90f0-8f2ba5a95d55",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.dongduk.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000102": "동덕여자대학교[본교]"
+      }
+    },
+    "동명대학교": {
+      "id": "2f2f50b1-a162-5cae-a16e-cce390fa28c8",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://tu.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000235": "동명대학교[본교]"
+      }
+    },
+    "동서대학교": {
+      "id": "7684c03f-3908-5339-9e53-d9ad0e6daed5",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.dongseo.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000103": "동서대학교[본교]"
+      }
+    },
+    "동신대학교": {
+      "id": "9cc5fbf6-eae8-5a88-9829-856007e893f2",
+      "status": "active",
+      "page": 7,
+      "website_as_listed": "http://www.dsu.ac.kr",
+      "kind": "사립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000104": "동신대학교[본교]"
+      }
+    },
+    "동아대학교": {
+      "id": "48c9bab6-a34e-47b0-b7c1-cd529876ede1",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.donga.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000105": "동아대학교[본교]"
+      }
+    },
+    "동양대학교": {
+      "id": "e3fafdfd-cfa3-5d4c-824f-971a75c41b08",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.dyu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000106": "동양대학교[본교]"
+      }
+    },
+    "동의대학교": {
+      "id": "6dbdcebe-01aa-582a-a179-b2698c357d7e",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.deu.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000107": "동의대학교[본교]"
+      }
+    },
+    "루터대학교": {
+      "id": "165a9dbc-2a45-5cee-ac9d-1eeffe5b6cd5",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.ltu.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000108": "루터대학교[본교]"
+      }
+    },
+    "명지대학교": {
+      "id": "274c35c9-7135-40e9-97f5-19ce3f572c8b",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.mju.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000109": "명지대학교[본교]",
+        "0000111": "명지대학교[제2캠퍼스]"
+      }
+    },
+    "목원대학교": {
+      "id": "ecaa0a39-26e4-5a3f-90ed-7902d2b55956",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.mokwon.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000112": "목원대학교[본교]"
+      }
+    },
+    "목포가톨릭대학교": {
+      "id": "d05d9e8b-ccf3-5f77-a631-f2bd6f1dc974",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.mcu.ac.kr",
+      "kind": "사립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000221": "목포가톨릭대학교[본교]"
+      }
+    },
+    "배재대학교": {
+      "id": "7113ca0e-193f-5ab9-9b6d-4bedc5c2a0fe",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.pcu.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000113": "배재대학교[본교]"
+      }
+    },
+    "백석대학교": {
+      "id": "d95a1ddc-4247-569a-8359-6775d3a11db7",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.bu.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000178": "백석대학교[본교]"
+      }
+    },
+    "부산가톨릭대학교": {
+      "id": "a7c965d1-ba0a-540f-8e25-b339d0da1e19",
+      "status": "active",
+      "page": 8,
+      "website_as_listed": "http://www.cup.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000114": "부산가톨릭대학교[본교]"
+      }
+    },
+    "부산교육대학교": {
+      "id": "69c0bf0d-c416-5257-8f72-e5062007acba",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.bnue.ac.kr",
+      "kind": "국립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000254": "부산교육대학교[본교]"
+      }
+    },
+    "부산대학교": {
+      "id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.pusan.ac.kr",
+      "kind": "국립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000014": "부산대학교[본교]"
+      }
+    },
+    "부산외국어대학교": {
+      "id": "3c2e6548-c476-5d1f-b1ba-bf0b8288f706",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.bufs.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000115": "부산외국어대학교[본교]"
+      }
+    },
+    "부산장신대학교": {
+      "id": "bf2b6373-d508-5587-a627-41dd3a94eca1",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.bpu.ac.kr",
+      "kind": "사립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000222": "부산장신대학교[본교]"
+      }
+    },
+    "삼육대학교": {
+      "id": "eeed8e73-3d9a-5b57-b7c9-77a574ed0713",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.syu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000116": "삼육대학교[본교]"
+      }
+    },
+    "상명대학교": {
+      "id": "d45dbe0e-984c-574d-8a3f-f92956fff5ff",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.smu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000117": "상명대학교[본교]",
+        "0002959": "상명대학교[제2캠퍼스]"
+      }
+    },
+    "상지대학교": {
+      "id": "cfee98de-ef5a-5058-8669-a0745e50dda3",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.sangji.ac.kr",
+      "kind": "사립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000119": "상지대학교[본교]"
+      }
+    },
+    "서강대학교": {
+      "id": "816c1cb8-b54d-4f05-ae64-e82abfec0ada",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.sogang.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000120": "서강대학교[본교]"
+      }
+    },
+    "서경대학교": {
+      "id": "62171755-3e5c-406d-9f87-4ee0df4c70de",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.skuniv.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000121": "서경대학교[본교]"
+      }
+    },
+    "서울과학기술대학교": {
+      "id": "52ec1dd2-b27b-4a5e-9ebb-a85cb8079ff2",
+      "status": "active",
+      "page": 9,
+      "website_as_listed": "http://www.seoultech.ac.kr",
+      "kind": "국립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000036": "서울과학기술대학교[본교]"
+      }
+    },
+    "서울교육대학교": {
+      "id": "3aa0057c-6cb3-52ba-992a-b6cad357f6ca",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.snue.ac.kr",
+      "kind": "국립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000255": "서울교육대학교[본교]"
+      }
+    },
+    "서울기독대학교": {
+      "id": "1fed2b57-4fa4-5363-87dd-d91665fcacd6",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.scu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000098": "서울기독대학교[본교]"
+      }
+    },
+    "서울대학교": {
+      "id": "b5ac5045-b2eb-4c20-a1f0-c36f04e4fab6",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.snu.ac.kr",
+      "kind": "국립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000019": "서울대학교[본교]"
+      }
+    },
+    "서울시립대학교": {
+      "id": "0598e08a-20d6-4814-9511-6abe22814355",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.uos.ac.kr",
+      "kind": "공립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000040": "서울시립대학교[본교]"
+      }
+    },
+    "서울신학대학교": {
+      "id": "ea3108f4-68ba-53ed-81b8-2af6187f0b57",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.stu.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000125": "서울신학대학교[본교]"
+      }
+    },
+    "서울여자대학교": {
+      "id": "eba1d65c-5bb6-5454-afd4-82a18c57262a",
+      "status": "inactive",
+      "page": 10,
+      "website_as_listed": "http://www.swu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000126": "서울여자대학교[본교]"
+      }
+    },
+    "서울장신대학교": {
+      "id": "314a7f11-a893-5e95-bbcd-1e141a86eba7",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.sjs.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000127": "서울장신대학교[본교]"
+      }
+    },
+    "서울한영대학교": {
+      "id": "e56f45af-20f5-5b9b-aef1-62c01de722a6",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "https://www.shyu.ac.kr/",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000205": "서울한영대학교[본교]"
+      }
+    },
+    "서원대학교": {
+      "id": "c43aedba-e990-59f1-861e-c7d919688a31",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.seowon.ac.kr",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000128": "서원대학교[본교]"
+      }
+    },
+    "선문대학교": {
+      "id": "286d0564-b9ef-56ef-8df6-faaad10d04fc",
+      "status": "active",
+      "page": 10,
+      "website_as_listed": "http://www.sunmoon.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000129": "선문대학교[본교]"
+      }
+    },
+    "성결대학교": {
+      "id": "5aeb6887-ead4-5712-8e61-983c556caaa7",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "https://www.sungkyul.ac.kr/",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000131": "성결대학교[본교]"
+      }
+    },
+    "성공회대학교": {
+      "id": "b295487a-4848-56a8-9531-80c28d55c6b8",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.skhu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000132": "성공회대학교[본교]"
+      }
+    },
+    "성균관대학교": {
+      "id": "4acee829-94d4-5f8a-b440-a72e423d439f",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.skku.edu",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000133": "성균관대학교[본교]"
+      }
+    },
+    "성신여자대학교": {
+      "id": "666c6c34-b181-5b8e-8c74-b64d6373a1d7",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.sungshin.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000136": "성신여자대학교[본교]"
+      }
+    },
+    "세명대학교": {
+      "id": "112a721a-aa55-5849-941c-642e8bb7861e",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.semyung.ac.kr",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000137": "세명대학교[본교]"
+      }
+    },
+    "세종대학교": {
+      "id": "447d2f79-fb0a-4a02-bce6-d214244b683d",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.sejong.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000138": "세종대학교[본교]"
+      }
+    },
+    "세한대학교": {
+      "id": "a873d6dd-d9fe-5fe9-997d-dfe2512b669b",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.sehan.ac.kr",
+      "kind": "사립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000092": "세한대학교[본교]"
+      }
+    },
+    "송원대학교": {
+      "id": "1583484d-4d5f-5f85-880b-babad4ef1b6d",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.songwon.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000243": "송원대학교[본교]"
+      }
+    },
+    "수원가톨릭대학교": {
+      "id": "01457a3a-6fc5-5427-bfce-2132f6b5e864",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://www.suwoncatholic.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000139": "수원가톨릭대학교[본교]"
+      }
+    },
+    "수원대학교": {
+      "id": "4e93f243-74e7-4f8e-b58b-fa537a39ddf8",
+      "status": "active",
+      "page": 11,
+      "website_as_listed": "http://suwon.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000140": "수원대학교[본교]"
+      }
+    },
+    "숙명여자대학교": {
+      "id": "c4fa65ac-bbc6-5897-b4d8-f12f5a8f222b",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.sookmyung.ac.kr/",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000141": "숙명여자대학교[본교]"
+      }
+    },
+    "순천향대학교": {
+      "id": "eff85fe1-992d-4a73-ad22-b34977720380",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.sch.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000142": "순천향대학교[본교]"
+      }
+    },
+    "숭실대학교": {
+      "id": "6ae1fd3f-22da-43f4-a796-1cfe960c5fcb",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.ssu.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000143": "숭실대학교[본교]"
+      }
+    },
+    "신경주대학교": {
+      "id": "2452f47b-e165-595c-a2e1-1522a645e444",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "https://sgu.ac.kr/",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000065": "신경주대학교[본교]"
+      }
+    },
+    "신라대학교": {
+      "id": "593c303a-0780-546e-9532-dfd29dcf4b0d",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.silla.ac.kr",
+      "kind": "사립",
+      "region": "부산광역시",
+      "portal_labels": {
+        "0000144": "신라대학교[본교]"
+      }
+    },
+    "신한대학교": {
+      "id": "7b8ae450-5e6e-49bc-a69c-272bd0214ddf",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.shinhan.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0002712": "신한대학교[본교]",
+        "0002800": "신한대학교[제2캠퍼스]"
+      }
+    },
+    "아신대학교": {
+      "id": "0c09aade-5890-5989-ac62-1f2cb5de4994",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "https://www.acts.ac.kr/",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000145": "아신대학교[본교]"
+      }
+    },
+    "아주대학교": {
+      "id": "25f8c2a3-7a6c-445a-80c5-f62f7b1ca4c6",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.ajou.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000146": "아주대학교[본교]"
+      }
+    },
+    "안양대학교": {
+      "id": "945398a9-a748-592c-b307-a1d44e8c8680",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.anyang.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000147": "안양대학교[본교]",
+        "0000148": "안양대학교[제2캠퍼스]"
+      }
+    },
+    "연세대학교": {
+      "id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "status": "active",
+      "page": 12,
+      "website_as_listed": "http://www.yonsei.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000150": "연세대학교(미래)[분교]",
+        "0000149": "연세대학교[본교]"
+      }
+    },
+    "영남대학교": {
+      "id": "1e9b16de-aea0-40a0-ba9c-cffa6b4d829e",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.yu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000151": "영남대학교[본교]"
+      }
+    },
+    "영남신학대학교": {
+      "id": "61cc6b2f-717e-5e7d-af91-ecdb5b2a3139",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.ytus.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000153": "영남신학대학교[본교]"
+      }
+    },
+    "영산대학교": {
+      "id": "246b5c11-3f5c-55d1-8049-77f44e785b9c",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.ysu.ac.kr",
+      "kind": "사립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0003193": "영산대학교[본교]",
+        "0003194": "영산대학교[제2캠퍼스]"
+      }
+    },
+    "영산선학대학교": {
+      "id": "2a3751fe-f5a3-54f0-b575-fd6a9f3d00b1",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.youngsan.ac.kr",
+      "kind": "사립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000155": "영산선학대학교[본교]"
+      }
+    },
+    "예수대학교": {
+      "id": "659be981-a343-5936-b558-3f9d6bdb480f",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.jesus.ac.kr",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000228": "예수대학교[본교]"
+      }
+    },
+    "예원예술대학교": {
+      "id": "30be621c-b416-52f8-9dcb-f227089ecab4",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.yewon.ac.kr",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000218": "예원예술대학교[본교]",
+        "0000219": "예원예술대학교[제2캠퍼스]"
+      }
+    },
+    "용인대학교": {
+      "id": "a9d593a2-ea24-5413-9899-8a901122ad40",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.yongin.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000156": "용인대학교[본교]"
+      }
+    },
+    "우석대학교": {
+      "id": "46123429-6f37-5688-ba46-b4d3151adf0c",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.woosuk.ac.kr",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000157": "우석대학교[본교]"
+      }
+    },
+    "우송대학교": {
+      "id": "07c96792-fb47-5e44-9407-cb65c098cdbc",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.wsu.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000240": "우송대학교[본교]"
+      }
+    },
+    "울산대학교": {
+      "id": "6f05c615-c57c-4ef7-aeaa-271b09f7623e",
+      "status": "active",
+      "page": 13,
+      "website_as_listed": "http://www.ulsan.ac.kr",
+      "kind": "사립",
+      "region": "울산광역시",
+      "portal_labels": {
+        "0000158": "울산대학교[본교]"
+      }
+    },
+    "원광대학교": {
+      "id": "dc7989eb-b1f3-524f-b0af-153a4228e29c",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "https://www.wku.ac.kr/",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000159": "원광대학교[본교]"
+      }
+    },
+    "위덕대학교": {
+      "id": "1d1b78c6-2fd8-5496-8fd5-df58bbce5aea",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "http://www.uu.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000160": "위덕대학교[본교]"
+      }
+    },
+    "유원대학교": {
+      "id": "5e34b005-6aec-585a-a719-ff78ac97316a",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "https://www.u1.ac.kr/",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000154": "유원대학교[본교]"
+      }
+    },
+    "육군사관학교": {
+      "id": "630c2fd5-44b1-5e70-9af7-a1cfb8e85d0a",
+      "status": "review",
+      "page": 14,
+      "website_as_listed": "http://www.kma.ac.kr",
+      "kind": "국립",
+      "region": "서울특별시",
+      "portal_labels": {}
+    },
+    "을지대학교": {
+      "id": "8540780d-01e6-4361-8190-1768cf4cdbca",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "http://www.eulji.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000161": "을지대학교[본교]",
+        "0000162": "을지대학교[제2캠퍼스]",
+        "0002911": "을지대학교[제3캠퍼스]"
+      }
+    },
+    "이화여자대학교": {
+      "id": "fdc7e693-15a2-47fc-b080-4f14e9274d95",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "http://www.ewha.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000163": "이화여자대학교[본교]"
+      }
+    },
+    "인제대학교": {
+      "id": "2bb9f12b-7a60-5870-8e18-0fda0ae24987",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "http://www.inje.ac.kr",
+      "kind": "사립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000164": "인제대학교[본교]"
+      }
+    },
+    "인천가톨릭대학교": {
+      "id": "194026ec-992a-52b2-92cb-a7e3bd55a360",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "http://www.iccu.ac.kr",
+      "kind": "사립",
+      "region": "인천광역시",
+      "portal_labels": {
+        "0000168": "인천가톨릭대학교[본교]",
+        "0000167": "인천가톨릭대학교[제2캠퍼스]"
+      }
+    },
+    "인천대학교": {
+      "id": "3d5d162d-5736-4930-91bc-1cfe26876b60",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "https://www.inu.ac.kr/",
+      "kind": "국립",
+      "region": "인천광역시",
+      "portal_labels": {
+        "0002660": "인천대학교[본교]"
+      }
+    },
+    "인하대학교": {
+      "id": "e40f4b8f-8949-4726-a774-2b6f0e6d8939",
+      "status": "active",
+      "page": 14,
+      "website_as_listed": "http://www.inha.ac.kr",
+      "kind": "사립",
+      "region": "인천광역시",
+      "portal_labels": {
+        "0000169": "인하대학교[본교]"
+      }
+    },
+    "장로회신학대학교": {
+      "id": "67f75888-2b11-569a-9b75-47f28ff7014e",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.pcts.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000170": "장로회신학대학교[본교]"
+      }
+    },
+    "전남대학교": {
+      "id": "f6396984-c0a3-4000-ad01-838bb1ae2ca1",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.chonnam.ac.kr",
+      "kind": "국립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000023": "전남대학교[본교]",
+        "0000024": "전남대학교[제2캠퍼스]"
+      }
+    },
+    "전북대학교": {
+      "id": "a43bc36c-65ea-4f87-943c-c897c1e15857",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.jbnu.ac.kr",
+      "kind": "국립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000025": "전북대학교[본교]"
+      }
+    },
+    "전주교육대학교": {
+      "id": "ec2b8034-2936-5403-8297-11cdcd79908b",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.jnue.kr",
+      "kind": "국립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000258": "전주교육대학교[본교]"
+      }
+    },
+    "전주대학교": {
+      "id": "48f1dc2c-3c5b-5a5c-a480-c2b1b2672c9a",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.jj.ac.kr",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000171": "전주대학교[본교]"
+      }
+    },
+    "제주국제대학교": {
+      "id": "dd0f8057-23b9-5dcd-bbd0-fa11fc4f4e3a",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.jeju.ac.kr",
+      "kind": "사립",
+      "region": "제주특별자치도",
+      "portal_labels": {
+        "0000248": "제주국제대학교[본교]"
+      }
+    },
+    "제주대학교": {
+      "id": "c53426e9-fd95-455f-8719-65949acfc3a6",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.jejunu.ac.kr",
+      "kind": "국립",
+      "region": "제주특별자치도",
+      "portal_labels": {
+        "0000027": "제주대학교[본교]"
+      }
+    },
+    "조선대학교": {
+      "id": "7874b743-0325-47b4-8983-b9067e75e468",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://chosun.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000172": "조선대학교[본교]"
+      }
+    },
+    "중부대학교": {
+      "id": "c5337ec2-e3a6-5d3e-b815-dfdcb45c6d09",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.joongbu.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000173": "중부대학교[본교]"
+      }
+    },
+    "중앙대학교": {
+      "id": "ffad67a6-107f-47b7-a1cb-ab61687ffb9f",
+      "status": "active",
+      "page": 15,
+      "website_as_listed": "http://www.cau.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000175": "중앙대학교[본교]",
+        "0000174": "중앙대학교[제2캠퍼스]"
+      }
+    },
+    "중앙승가대학교": {
+      "id": "eaee8b5d-212c-5d68-b0f8-80cc179ffef9",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.sangha.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000177": "중앙승가대학교[본교]"
+      }
+    },
+    "중원대학교": {
+      "id": "dd5e9eed-04a0-59fa-85d4-56384f25eff4",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.jwu.ac.kr",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000239": "중원대학교[본교]"
+      }
+    },
+    "진주교육대학교": {
+      "id": "e4eba5ae-bd18-585a-a8f2-dac786aff1d0",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.cue.ac.kr",
+      "kind": "국립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000260": "진주교육대학교[본교]"
+      }
+    },
+    "차의과학대학교": {
+      "id": "2b26be37-dfd0-565d-ba55-2c7bbb8cc1ec",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.cha.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000187": "차의과학대학교[본교]"
+      }
+    },
+    "창신대학교": {
+      "id": "6b73b716-2153-52a3-8a20-cfa10ceb06d2",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.cs.ac.kr",
+      "kind": "사립",
+      "region": "경상남도",
+      "portal_labels": {
+        "0000249": "창신대학교[본교]"
+      }
+    },
+    "청운대학교": {
+      "id": "21b2d0b3-89d8-57a4-bb00-8b499c6a6efe",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.chungwoon.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000284": "청운대학교[본교]"
+      }
+    },
+    "청주교육대학교": {
+      "id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.cje.ac.kr",
+      "kind": "국립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000261": "청주교육대학교[본교]"
+      }
+    },
+    "청주대학교": {
+      "id": "813996bc-33dd-59e3-9717-85f85bb9f6f0",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.cju.ac.kr",
+      "kind": "사립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000179": "청주대학교[본교]"
+      }
+    },
+    "초당대학교": {
+      "id": "c705bef2-d112-562e-949b-4cebfb34fc00",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "https://www.cdu.ac.kr/",
+      "kind": "사립",
+      "region": "전라남도",
+      "portal_labels": {
+        "0000246": "초당대학교[본교]"
+      }
+    },
+    "총신대학교": {
+      "id": "5ff1b07c-7a44-550b-baff-fcabbaa7d533",
+      "status": "active",
+      "page": 16,
+      "website_as_listed": "http://www.chongshin.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000180": "총신대학교[본교]"
+      }
+    },
+    "추계예술대학교": {
+      "id": "b6f76080-7068-5b34-afdd-dd8d2edae666",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.chugye.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000181": "추계예술대학교[본교]"
+      }
+    },
+    "춘천교육대학교": {
+      "id": "d0e5f7b0-afff-598a-8ba4-fe50554276a0",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.cnue.ac.kr",
+      "kind": "국립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000262": "춘천교육대학교[본교]"
+      }
+    },
+    "충남대학교": {
+      "id": "8dc048bb-c1cb-4520-80c5-95fdaf216866",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.cnu.ac.kr",
+      "kind": "국립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000029": "충남대학교[본교]"
+      }
+    },
+    "충북대학교": {
+      "id": "6ccec6b3-d2bf-4926-bb46-398211aa6991",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.chungbuk.ac.kr",
+      "kind": "국립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000030": "충북대학교[본교]"
+      }
+    },
+    "칼빈대학교": {
+      "id": "3973ad34-3ffd-56e7-8c8a-e7869949d34d",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.calvin.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000184": "칼빈대학교[본교]"
+      }
+    },
+    "평택대학교": {
+      "id": "ab774189-2570-54c7-8ed3-26665fc24bae",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.ptu.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000186": "평택대학교[본교]"
+      }
+    },
+    "포항공과대학교": {
+      "id": "3da83c80-2703-4b08-90bc-4c81c3a86c47",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.postech.ac.kr",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000188": "포항공과대학교[본교]"
+      }
+    },
+    "한경국립대학교": {
+      "id": "811ba69e-b016-5a0f-bb67-6429cb682b88",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.hknu.ac.kr",
+      "kind": "국립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000037": "한경국립대학교[본교]"
+      }
+    },
+    "한국공학대학교": {
+      "id": "d25c9a74-4969-4143-872c-1c850338dd0b",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.kpu.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000247": "한국공학대학교[본교]"
+      }
+    },
+    "한국교원대학교": {
+      "id": "d8c6085f-eb45-5d6e-82f9-e5033d82963e",
+      "status": "active",
+      "page": 17,
+      "website_as_listed": "http://www.knue.ac.kr",
+      "kind": "국립",
+      "region": "충청북도",
+      "portal_labels": {
+        "0000031": "한국교원대학교[본교]"
+      }
+    },
+    "한국기술교육대학교": {
+      "id": "9edd981f-362b-55b1-bedf-912197cd19d4",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "http://www.koreatech.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000189": "한국기술교육대학교[본교]"
+      }
+    },
+    "한국방송통신대학교": {
+      "id": "2eb65f27-fbad-58f4-88ea-fe57d26a9a0e",
+      "status": "review",
+      "page": 18,
+      "website_as_listed": "http://www.knou.ac.kr",
+      "kind": "국립",
+      "region": "서울특별시",
+      "portal_labels": {}
+    },
+    "한국성서대학교": {
+      "id": "abf5f0cc-23af-531b-8dbd-f9ba055b7d14",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "http://www.bible.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000191": "한국성서대학교[본교]"
+      }
+    },
+    "한국예술종합학교": {
+      "id": "212f1633-c0e4-579b-b884-edef1044f4bd",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {}
+    },
+    "한국외국어대학교": {
+      "id": "1fd29b0d-1141-4ff0-b1b3-c4f201854476",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "http://www.hufs.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000192": "한국외국어대학교[본교]"
+      }
+    },
+    "한국전통문화대학교": {
+      "id": "57c1d430-16be-5353-a00d-9a69e4142c72",
+      "status": "review",
+      "page": 18,
+      "website_as_listed": "http://www.nuch.ac.kr",
+      "kind": "국립",
+      "region": "충청남도",
+      "portal_labels": {}
+    },
+    "한국체육대학교": {
+      "id": "2068064d-cbe9-537c-bd6a-9153ff0358fa",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "http://www.knsu.ac.kr/",
+      "kind": "국립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000032": "한국체육대학교[본교]"
+      }
+    },
+    "한국침례신학대학교": {
+      "id": "e18cddd5-df2d-5b86-88c2-754171e96cf5",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "http://www.kbtus.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000182": "한국침례신학대학교[본교]"
+      }
+    },
+    "한국항공대학교": {
+      "id": "881976e7-8e3d-53e3-8bd8-4ebe5d3a0445",
+      "status": "inactive",
+      "page": 18,
+      "website_as_listed": "http://www.kau.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000194": "한국항공대학교[본교]"
+      }
+    },
+    "한남대학교": {
+      "id": "78415995-fe0b-5a4a-bfc0-cca9503b1924",
+      "status": "active",
+      "page": 18,
+      "website_as_listed": "http://www.hannam.ac.kr",
+      "kind": "사립",
+      "region": "대전광역시",
+      "portal_labels": {
+        "0000195": "한남대학교[본교]"
+      }
+    },
+    "한동대학교": {
+      "id": "4b0b7917-88b0-5922-8b0e-9ffd2cdb0e9a",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.handong.edu",
+      "kind": "사립",
+      "region": "경상북도",
+      "portal_labels": {
+        "0000196": "한동대학교[본교]"
+      }
+    },
+    "한라대학교": {
+      "id": "f8391837-4911-5df3-9aa7-0dd29732d057",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.halla.ac.kr",
+      "kind": "사립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000197": "한라대학교[본교]"
+      }
+    },
+    "한림대학교": {
+      "id": "94642ac2-c5e7-4eec-aee6-e97fa3c96bc9",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hallym.ac.kr",
+      "kind": "사립",
+      "region": "강원특별자치도",
+      "portal_labels": {
+        "0000198": "한림대학교[본교]"
+      }
+    },
+    "한서대학교": {
+      "id": "46f1f2fd-d63f-573c-8a26-75864b47deb9",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hanseo.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000199": "한서대학교[본교]"
+      }
+    },
+    "한성대학교": {
+      "id": "12169561-75a1-5ae1-9c69-d905695ddf8b",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hansung.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000200": "한성대학교[본교]"
+      }
+    },
+    "한세대학교": {
+      "id": "d616c8f6-2de7-58ea-b41a-97637786f9e2",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hansei.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000201": "한세대학교[본교]"
+      }
+    },
+    "한신대학교": {
+      "id": "cd20d37c-916a-4910-bb9c-6efb0bc67f67",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hs.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000202": "한신대학교[본교]"
+      }
+    },
+    "한양대학교": {
+      "id": "1090e1be-174e-5042-abd3-ca929c6e26f8",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hanyang.ac.kr",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000204": "한양대학교(ERICA)[분교]",
+        "0000203": "한양대학교[본교]"
+      }
+    },
+    "한일장신대학교": {
+      "id": "05e259b9-3b53-5054-b618-bbd078e6cef8",
+      "status": "active",
+      "page": 19,
+      "website_as_listed": "http://www.hanil.ac.kr",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000206": "한일장신대학교[본교]"
+      }
+    },
+    "해군사관학교": {
+      "id": "d7c59dc0-cbc7-5ace-86ff-f1fc518a6497",
+      "status": "review",
+      "page": 19,
+      "website_as_listed": "http://www.navy.ac.kr",
+      "kind": "국립",
+      "region": "경상남도",
+      "portal_labels": {}
+    },
+    "협성대학교": {
+      "id": "ec1325bf-bf08-51a1-ab9b-fc893e28a0d5",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "http://www.uhs.ac.kr",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000207": "협성대학교[본교]"
+      }
+    },
+    "호남대학교": {
+      "id": "3e2fd009-1e3a-5b7d-b1e9-2426c1350199",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "http://www.honam.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000208": "호남대학교[본교]"
+      }
+    },
+    "호남신학대학교": {
+      "id": "1ced0a42-0695-5217-8733-e15be7ba329c",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "http://www.htus.ac.kr",
+      "kind": "사립",
+      "region": "광주광역시",
+      "portal_labels": {
+        "0000209": "호남신학대학교[본교]"
+      }
+    },
+    "호서대학교": {
+      "id": "7e561c03-76e9-5f89-a820-0fe6e8072f1d",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "http://www.hoseo.ac.kr",
+      "kind": "사립",
+      "region": "충청남도",
+      "portal_labels": {
+        "0000211": "호서대학교[본교]"
+      }
+    },
+    "호원대학교": {
+      "id": "3fe5b42f-2545-5b8e-9262-e9b191865966",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "http://www.howon.ac.kr",
+      "kind": "사립",
+      "region": "전북특별자치도",
+      "portal_labels": {
+        "0000282": "호원대학교[본교]"
+      }
+    },
+    "홍익대학교": {
+      "id": "15f50d54-001d-49b9-836b-a5d9c76b9c0a",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "http://www.hongik.ac.kr/",
+      "kind": "사립",
+      "region": "서울특별시",
+      "portal_labels": {
+        "0000212": "홍익대학교[본교]",
+        "0002949": "홍익대학교[제2캠퍼스]"
+      }
+    },
+    "화성의과학대학교": {
+      "id": "a844601d-4191-5f50-bb95-c2624f4a6368",
+      "status": "active",
+      "page": 20,
+      "website_as_listed": "https://www.hsmu.ac.kr/",
+      "kind": "사립",
+      "region": "경기도",
+      "portal_labels": {
+        "0000233": "화성의과학대학교[본교]"
+      }
+    }
+  },
+  "outside_roster": {
+    "광주과학기술원": "0551756e-a642-4a55-860a-305adc898cc5",
+    "대구경북과학기술원": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "울산과학기술원": "0961d2d2-1f56-4d73-a748-99ffb315091e",
+    "한국과학기술원": "ee6a98b1-cc25-4d0f-bb8e-810c5f1838f1",
+    "한국에너지공과대학교": "4ad2cdb0-3c87-5dab-a6b1-68896caf1aba"
+  }
+}

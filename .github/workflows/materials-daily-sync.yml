@@ -30,6 +30,7 @@ jobs:
         run: python -m unittest discover -s tool -p 'test_*sync*.py'
       - name: Reconcile source and Registry
         env:
+          TRACK_C_MONITOR_ENABLED: ${{ vars.TRACK_C_MONITOR_ENABLED }}
           MATERIAL_SYNC_DATABASE_URL: ${{ secrets.MATERIAL_SYNC_DATABASE_URL }}
         run: python tool/run_daily_material_sync.py --apply
       - name: Summary
