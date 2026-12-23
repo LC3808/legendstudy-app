@@ -78,7 +78,7 @@ if (import.meta.main) {
   const db = new RestResolverDatabase(url, key);
   Deno.serve(downloadHandler(
     async (id) => {
-      const r = await fetch(`${url}/rest/v1/rpc/resource_download_policy`, {
+      const r = await fetch(`${url}/rest/v1/rpc/resource_download_target_v2`, {
         method: "POST",
         redirect: "error",
         signal: AbortSignal.timeout(3000),

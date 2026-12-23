@@ -160,10 +160,10 @@ class SupabaseScoringRepository
 
   @override
   Future<List<ScoringPaper>> availablePapers() async {
-    // The six-year catalogue exceeds one PostgREST page. Never silently return
-    // only its first 100 papers or a partially failed multi-page result.
+    // Historic papers share the same catalogue. Keep a bounded failure mode
+    // for a broken pagination endpoint without truncating at the old 2,000 limit.
     const pageSize = 100;
-    const maxPages = 20;
+    const maxPages = 100;
     final rows = <Map<String, dynamic>>[];
     final seen = <String>{};
     for (var page = 0; ; page++) {

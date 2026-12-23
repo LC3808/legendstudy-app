@@ -1437,6 +1437,20 @@ alter table material_download_private.permissions add constraint permissions_che
  (nullif(btrim(evidence_url),'') is not null and nullif(btrim(owner_decision),'') is not null and
  (nullif(btrim(rights_holder),'') is not null or (state='ALLOWED' and owner_decision in
  ('owner_download_activation_20261113','owner_pdf_rolling_20261223')))));
+create or replace function public.resource_download_policy(p_resource_id uuid) returns jsonb
+language sql stable security definer set search_path='' as $$
+ select coalesce((
+ select jsonb_build_object('state',p.state,'filename',p.filename,'sha256',p.sha256,'official_url',p.official_url)
+ from public.resources r
+ join public.content_items c on c.id=r.content_item_id and c.is_active and c.content_type='exam'
+ join public.exams e on e.content_item_id=c.id and e.exam_type in ('csat','evaluation_mock','national_mock')
+ join public.source_posts sp on sp.id=r.source_post_id and sp.id=c.source_post_id and sp.source='legendstudy' and sp.source_status='available'
+ join material_download_private.pilot_posts pp on pp.content_item_id=c.id and pp.source_url=c.source_url
+ join lateral (select * from material_download_private.permissions p0 where p0.resource_id=r.id order by revision desc limit 1) p on p.source_resource_key=r.source_resource_key
+ where p.owner_decision is distinct from 'owner_pdf_rolling_20261223' and r.id=p_resource_id and r.is_active
+ and (r.exam_subject_id is null or exists(select 1 from public.exam_subjects es where es.id=r.exam_subject_id and es.is_active))
+ ), '{"state":"PENDING"}'::jsonb)
+$$;
 create table material_download_private.rolling_files(
  resource_id uuid primary key references public.resources(id),
  post uuid not null, url text not null, source_id uuid, source text not null,
@@ -1449,7 +1463,7 @@ revoke all on material_download_private.rolling_files from public,anon,authentic
 insert into material_download_private.rolling_files
 select resource_id,post,url,nullif(source_id,'')::uuid,source,nullif(file_url,''),kind,yr,grade from batch;
 
-create or replace function public.resource_download_policy(p_resource_id uuid) returns jsonb
+create function public.resource_download_target_v2(p_resource_id uuid) returns jsonb
 language sql stable security definer set search_path='' as $$
  select coalesce((
  select jsonb_build_object('state',p.state,'filename',p.filename,'sha256',p.sha256,'official_url',p.official_url)
@@ -1478,10 +1492,20 @@ language sql stable security definer set search_path='' as $$
  ), '{"state":"PENDING"}'::jsonb)
 $$;
 
+-- APP93/94 keep their existing pilot permissions. A direct URL is for the Edge service only.
+revoke all on function public.resource_download_target_v2(uuid) from public,anon,authenticated;
+grant execute on function public.resource_download_target_v2(uuid) to service_role;
+create function public.resource_download_policy_v2(p_resource_id uuid) returns jsonb
+language sql stable security definer set search_path='' as $$
+ select public.resource_download_target_v2(p_resource_id) - 'verified_pdf'
+$$;
+revoke all on function public.resource_download_policy_v2(uuid) from public;
+grant execute on function public.resource_download_policy_v2(uuid) to anon,authenticated,service_role;
+
 insert into material_download_private.permissions(resource_id,source_resource_key,state,filename,sha256,evidence_url,owner_decision)
 select resource_id,sk,'ALLOWED',filename,digest,url,'owner_pdf_rolling_20261223' from batch;
 do $$ begin
- if (select count(*) from batch where public.resource_download_policy(resource_id)->>'state'='ALLOWED')<>1423
+ if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1423
  then raise exception 'Source, scope or policy mismatch'; end if;
 end $$;
 commit;

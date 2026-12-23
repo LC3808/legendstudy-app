@@ -10,7 +10,7 @@ revoke all on material_download_private.rolling_files from public,anon,authentic
 insert into material_download_private.rolling_files
 select resource_id,post,url,nullif(source_id,'')::uuid,source,nullif(file_url,''),kind,yr,grade from batch;
 
-create or replace function public.resource_download_policy(p_resource_id uuid) returns jsonb
+create function public.resource_download_target_v2(p_resource_id uuid) returns jsonb
 language sql stable security definer set search_path='' as $$
  select coalesce((
  select jsonb_build_object('state',p.state,'filename',p.filename,'sha256',p.sha256,'official_url',p.official_url)
@@ -38,3 +38,13 @@ language sql stable security definer set search_path='' as $$
  else pp.content_item_id is not null and sp.id=c.source_post_id and sp.source='legendstudy' end)
  ), '{"state":"PENDING"}'::jsonb)
 $$;
+
+-- APP93/94 keep their existing pilot permissions. A direct URL is for the Edge service only.
+revoke all on function public.resource_download_target_v2(uuid) from public,anon,authenticated;
+grant execute on function public.resource_download_target_v2(uuid) to service_role;
+create function public.resource_download_policy_v2(p_resource_id uuid) returns jsonb
+language sql stable security definer set search_path='' as $$
+ select public.resource_download_target_v2(p_resource_id) - 'verified_pdf'
+$$;
+revoke all on function public.resource_download_policy_v2(uuid) from public;
+grant execute on function public.resource_download_policy_v2(uuid) to anon,authenticated,service_role;

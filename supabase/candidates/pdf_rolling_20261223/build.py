@@ -15,7 +15,11 @@ def entry(r):
     assert re.fullmatch('[a-f0-9]{64}', r['sha256'])
     return '(' + ','.join(map(literal,[r['id'],r['source_resource_key'],name,r['sha256'],r['source_url'],r['post'],r['source_post_id'],r['source'],r['file_url'],r['resource_type'],r['year'],r['grade_level']])) + ')'
 
-new = (root/'policy.sql').read_text()
+# One new file is on a legacy pilot post. Prevent v1 discovery even there.
+legacy = (old/'baseline-apply.sql').read_text().split('create function public.resource_download_policy')[1].split('$$;')[0]
+legacy = legacy.replace('where r.id=p_resource_id', "where p.owner_decision is distinct from 'owner_pdf_rolling_20261223' and r.id=p_resource_id")
+assert 'is distinct from' in legacy
+new = 'create or replace function public.resource_download_policy'+legacy+'$$;\n'+(root/'policy.sql').read_text()
 (root/'apply.sql').write_text("""-- LegendStudy Owner only. Verified administered exams, 2024-26 snapshot.
 begin;
 set local lock_timeout='3s';
@@ -37,7 +41,7 @@ alter table material_download_private.permissions add constraint permissions_che
 insert into material_download_private.permissions(resource_id,source_resource_key,state,filename,sha256,evidence_url,owner_decision)
 select resource_id,sk,'ALLOWED',filename,digest,url,'owner_pdf_rolling_20261223' from batch;
 do $$ begin
- if (select count(*) from batch where public.resource_download_policy(resource_id)->>'state'='ALLOWED')<>1423
+ if (select count(*) from batch where public.resource_download_policy_v2(resource_id)->>'state'='ALLOWED')<>1423
  then raise exception 'Source, scope or policy mismatch'; end if;
 end $$;
 commit;

@@ -36,9 +36,12 @@ insert into resources select id,post,coalesce(sid::uuid,post),null,true,sk,kind,
         apply=command+['-f',str(root/'apply.sql')]
         run(apply)
         def allowed():
-            return sql("set role anon; select count(*) from resources where public.resource_download_policy(id)->>'state'='ALLOWED'").splitlines()[-1]
+            return sql("set role anon; select count(*) from resources where public.resource_download_policy_v2(id)->>'state'='ALLOWED'").splitlines()[-1]
         assert allowed()=='2268'
-        assert sql("select count(*) from resources where public.resource_download_policy(id)?'verified_pdf'")=='522'
+        assert sql("select count(*) from resources where public.resource_download_target_v2(id)?'verified_pdf'")=='522'
+        assert sql("set role anon; select count(*) from resources where public.resource_download_policy_v2(id)?'verified_pdf'").splitlines()[-1]=='0'
+        assert sql("set role anon; select count(*) from resources where public.resource_download_policy(id)->>'state'='ALLOWED'").splitlines()[-1]=='845'
+        assert sql("select has_function_privilege('authenticated','public.resource_download_target_v2(uuid)','execute')")=='f'
         sql("update resources set file_url='https://example.invalid' where file_url is not null")
         assert allowed()=='1746'
         assert subprocess.run(apply,capture_output=True).returncode

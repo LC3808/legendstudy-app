@@ -51,14 +51,17 @@ final pdfDownloadPolicyProvider = FutureProvider.autoDispose
       try {
         final client = ref.watch(supabaseClientProvider);
         if (client == null) return PdfDownloadPolicy.pending;
-        return PdfDownloadPolicy.parse(
-          await client
-              .rpc<Object?>(
-                'resource_download_policy',
-                params: {'p_resource_id': id},
-              )
-              .timeout(const Duration(seconds: 3)),
-        );
+        Future<PdfDownloadPolicy> policy(String rpc) async =>
+            PdfDownloadPolicy.parse(
+              await client
+                  .rpc<Object?>(rpc, params: {'p_resource_id': id})
+                  .timeout(const Duration(seconds: 3)),
+            );
+        try {
+          return await policy('resource_download_policy_v2');
+        } catch (_) {
+          return await policy('resource_download_policy');
+        }
       } catch (_) {
         return PdfDownloadPolicy.pending;
       }
