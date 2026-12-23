@@ -1,3 +1,7 @@
+## 12/23 [APP96 개인화 QA](app67-learning-integration-20261111.md#app96-20261223)
+
+APP 7cd34760 및 검사 ef7c3a89, Backend 후보 3052fe9a, WEB a59bff6. iPhone 격리 6건 통과. Android NOT_TESTED. 성적 시뮬레이션·문항 손실·재풀이·논술·학습·목표 비교 연결. 실계정 보류, 운영 변경과 배포 없음. 이전 [WEB LAB 실계정](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001은 별도 이력.
+
 ## 12/23 [Track C 입결 후보](internal-lab-phase0-20261212.md#track-c-v2-20261223)
 
 3132a9f1 정시 5개교와 경북대 보류분에서 비공개 후보 375묶음 3,884항목 추가. 격리 DB 검사·롤백 PASS. 운영 반입·공개 0건.
