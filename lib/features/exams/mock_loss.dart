@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../internal_grades/analysis_evidence.dart';
 
 import '../study/scoring/scoring_models.dart';
 
 enum AnswerStatus {
-  earned('득점', '✓', Color(0xFF2563EB)),
-  wrong('오답', '×', Color(0xFFB45309)),
-  blank('미응답', '–', Color(0xFF475569));
+  earned('득점', '✓', AppTokens.analysisCorrect),
+  wrong('오답', '×', AppTokens.analysisLoss),
+  blank('미응답', '–', AppTokens.analysisMissing);
 
   const AnswerStatus(this.label, this.symbol, this.color);
   final String label, symbol;
   final Color color;
+
+  static String result(AnswerReview a) => a.allCredit
+      ? '전원 정답'
+      : a.isCorrect
+      ? '정답'
+      : of(a).label;
 
   static AnswerStatus of(AnswerReview a) => a.isCorrect
       ? earned
@@ -100,9 +107,13 @@ class _MockLossPanelState extends State<MockLossPanel> {
           : '${scoreText(a.points)}점 문항';
       groups.putIfAbsent(name, () => []).add(a);
     }
+    final buttonGap = MediaQuery.textScalerOf(context).scale(16) > 24
+        ? '\n'
+        : ' ';
+    final combined = creditedBlanks == 0 ? '오답·미응답' : '감점된 오답·미응답';
     final filters = {
       '전체': answers,
-      '전체 오답': total.missed,
+      combined: total.missed,
       for (final s in AnswerStatus.values)
         s.label: answers.where((a) => AnswerStatus.of(a) == s).toList(),
       for (final g in groups.entries) g.key: LossSummary(g.value).missed,
@@ -122,7 +133,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text('오답 분석', style: Theme.of(context).textTheme.titleMedium),
-                TextButton.icon(
+                OutlinedButton.icon(
                   onPressed: () => setState(() => table = !table),
                   icon: Icon(
                     table ? Icons.bar_chart : Icons.table_rows_outlined,
@@ -175,7 +186,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
               children: [
                 for (final s in AnswerStatus.values)
                   ChoiceChip(
-                    showCheckmark: false,
+                    showCheckmark: true,
                     selected: selected == s.label,
                     label: Text(
                       '${s.symbol} ${s.label}${s == AnswerStatus.earned ? "" : " 감점"} ${scoreValue(total.units[s]!)}점',
@@ -188,9 +199,21 @@ class _MockLossPanelState extends State<MockLossPanel> {
             Text(
               '미응답 ${blank.value}문항 중 ${filters[AnswerStatus.blank.label]!.length}문항 감점${creditedBlanks == 0 ? "" : " · 전원 정답 $creditedBlanks문항은 득점에 포함"}',
             ),
-            TextButton(
-              onPressed: () => filter('전체 오답'),
-              child: Text('전체 오답 ${total.missed.length}문항 보기'),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
+                  ),
+                ),
+                onPressed: total.missed.isEmpty ? null : () => filter(combined),
+                child: Text(
+                  '$combined$buttonGap${total.missed.length}문항 보기',
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
             const Divider(),
             Wrap(
@@ -226,6 +249,9 @@ class _MockLossPanelState extends State<MockLossPanel> {
                     contentPadding: EdgeInsets.zero,
                     selected: selected == g.key,
                     title: Text(g.key),
+                    trailing: selected == g.key
+                        ? const Icon(Icons.check)
+                        : null,
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -291,10 +317,10 @@ class _MockLossPanelState extends State<MockLossPanel> {
                     onPressed: () => widget.onQuestion(a.number),
                     child: Text(
                       table
-                          ? '${a.number}번 · ${a.points}점 · ${AnswerStatus.of(a).label}'
+                          ? '${a.number}번 · ${a.points}점 · ${AnswerStatus.result(a)}'
                           : '${a.number} ${AnswerStatus.of(a).symbol}',
                       semanticsLabel:
-                          '${a.number}번 ${a.points}점 ${AnswerStatus.of(a).label}',
+                          '${a.number}번 ${a.points}점 ${AnswerStatus.result(a)}',
                     ),
                   ),
               ],

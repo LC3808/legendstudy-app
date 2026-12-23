@@ -129,6 +129,12 @@ void main() {
         await tester.pumpAndSettle();
       }
 
+      await tap('감점된 오답·미응답\n2문항 보기');
+      expect(find.text('감점된 오답·미응답 · 2문항'), findsOneWidget);
+      expect(find.text('1 ✓'), findsNothing);
+      expect(find.text('2 ✓'), findsNothing);
+      expect(find.text('3 –'), findsOneWidget);
+      expect(find.text('4 ×'), findsOneWidget);
       await tap('– 미응답 감점 4점');
       expect(find.text('4 ×'), findsNothing);
       await tap('3 –');

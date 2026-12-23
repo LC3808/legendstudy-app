@@ -217,7 +217,8 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                 Chip(
                   label: Text(
                     '공식 입결',
-                    style: Theme.of(context).textTheme.bodyMedium,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppTokens.analysisOfficial),
                   ),
                 ),
                 const Spacer(),
@@ -366,7 +367,7 @@ class _AdmissionHistoryState extends State<AdmissionHistoryPage> {
                                     Text(
                                       r['value'] == null
                                           ? '—'
-                                          : '${r['value']} ${r['unit']}',
+                                          : '${r['value']}${r['unit']}',
                                       style:
                                           [
                                             'recruitment_places',

@@ -145,7 +145,7 @@ class GradeSnapshot extends StatelessWidget {
               Text(
                 delta == 0
                     ? '이전 학기와 같아요'
-                    : '이전 학기보다 ${delta.abs().toStringAsFixed(2)}등급 ${delta < 0 ? "상승" : "하락"}',
+                    : '이전 학기보다 ${delta.abs().toStringAsFixed(2)}등급 ${delta < 0 ? "개선" : "악화"}',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
           ],
@@ -207,11 +207,11 @@ class _GradeHeadline extends StatelessWidget {
                 Text(
                   delta == 0
                       ? '직전 학기와 같아요'
-                      : '직전보다 ${delta.abs().toStringAsFixed(2)} ${delta < 0 ? "상승" : "하락"}',
+                      : '${(previous["average"] as num).toStringAsFixed(2)} → ${(current["average"] as num).toStringAsFixed(2)} · ${delta.abs().toStringAsFixed(2)}등급 ${delta < 0 ? "개선" : "악화"}',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: delta > 0
-                        ? const Color(0xff994424)
-                        : AppTokens.primary,
+                        ? AppTokens.analysisDecline
+                        : AppTokens.analysisImprovement,
                   ),
                 ),
             ],

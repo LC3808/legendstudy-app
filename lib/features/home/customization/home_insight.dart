@@ -199,66 +199,98 @@ class _TermState extends State<TermMiniChart> {
         ),
         LayoutBuilder(
           builder: (context, c) {
-            final cell = (c.maxWidth / terms.length).clamp(
+            final painter = GradeLinePainter(terms, scale, active: active);
+            final (best, span) = painter.limits;
+            final axisWidth = MediaQuery.textScalerOf(context).scale(36);
+            final cell = ((c.maxWidth - axisWidth) / terms.length).clamp(
               MediaQuery.textScalerOf(context).scale(28).clamp(48.0, 90.0),
               double.infinity,
             );
-            return SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              reverse: true,
-              child: SizedBox(
-                width: cell * terms.length,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: 66,
-                      child: CustomPaint(
-                        painter: GradeLinePainter(terms, scale, active: active),
-                      ),
-                    ),
-                    Row(
-                      children: [
-                        for (final (i, p) in terms.indexed)
-                          Expanded(
-                            child: Semantics(
-                              button: p.value != null,
-                              selected: i == active,
-                              label: title(p),
-                              child: InkWell(
-                                onTap: p.value == null
-                                    ? null
-                                    : () => setState(() => selected = p.order),
-                                child: ExcludeSemantics(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: 67,
-                                      bottom: 4,
-                                    ),
-                                    child: Text(
-                                      p.value == null ? '—' : p.label,
-                                      textAlign: TextAlign.center,
-                                      style: AppTokens.caption.copyWith(
-                                        color: i == active
-                                            ? AppTokens.primary
-                                            : AppTokens.textSecondary,
-                                        fontWeight: i == active
-                                            ? FontWeight.bold
-                                            : FontWeight.normal,
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: axisWidth,
+                  height: 66,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      for (final n in [best, best + span])
+                        SizedBox(
+                          height: 24,
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                n.toStringAsFixed(2),
+                                style: AppTokens.caption,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    reverse: true,
+                    child: SizedBox(
+                      width: cell * terms.length,
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            height: 66,
+                            child: CustomPaint(painter: painter),
+                          ),
+                          Row(
+                            children: [
+                              for (final (i, p) in terms.indexed)
+                                Expanded(
+                                  child: Semantics(
+                                    button: p.value != null,
+                                    selected: i == active,
+                                    label: title(p),
+                                    child: InkWell(
+                                      onTap: p.value == null
+                                          ? null
+                                          : () => setState(
+                                              () => selected = p.order,
+                                            ),
+                                      child: ExcludeSemantics(
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 67,
+                                            bottom: 4,
+                                          ),
+                                          child: Text(
+                                            p.value == null ? '—' : p.label,
+                                            textAlign: TextAlign.center,
+                                            style: AppTokens.caption.copyWith(
+                                              color: i == active
+                                                  ? AppTokens.primary
+                                                  : AppTokens.textSecondary,
+                                              fontWeight: i == active
+                                                  ? FontWeight.bold
+                                                  : FontWeight.normal,
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
+                            ],
                           ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             );
           },
         ),
@@ -408,7 +440,7 @@ class HomeLabInsight extends ConsumerWidget {
           children: [
             Text(recent.key, style: AppTokens.cardTitle),
             Text(
-              '조회한 첨삭 완료 ${recent.value.completed.length}문항 · 재작성 ${recent.value.rewritten.length}문항',
+              '첨삭 완료 ${recent.value.completed.length}문항 · 재작성 ${recent.value.rewritten.length}문항',
             ),
             if (question is String)
               ExpansionTile(

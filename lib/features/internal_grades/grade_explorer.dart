@@ -185,6 +185,15 @@ class _GradeExplorerState extends State<GradeExplorer> {
         '한 등급 올렸을 때 누적 평균이 얼마나 좋아지는지 보여줘요.',
         style: AppTokens.secondary,
       ),
+      OutlinedButton(
+        onPressed: () => setState(() {
+          for (final r in current.where(included)) {
+            final rank = (r.values['rank_grade'] as num).toInt();
+            assumed[r.id] = rank > 1 ? rank - 1 : 1;
+          }
+        }),
+        child: const Text('선택 범위 모두 실제보다 한 등급 올리기'),
+      ),
       for (final r in current.where(included)) _gradeRow(r, scale, total, rows),
       OutlinedButton(
         onPressed: assumed.isEmpty ? null : () => setState(assumed.clear),
@@ -220,19 +229,13 @@ class _GradeExplorerState extends State<GradeExplorer> {
         ),
         Text(
           impact == null ? '이미 1등급이에요.' : '누적 평균 ${_fmt(impact)}등급 개선',
-          style: AppTokens.caption,
+          style: impact == null
+              ? AppTokens.caption
+              : AppTokens.caption.copyWith(
+                  color: AppTokens.analysisImprovement,
+                  fontWeight: FontWeight.w700,
+                ),
         ),
-        if (impact != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: ExcludeSemantics(
-              child: LinearProgressIndicator(
-                value: impact.toDouble(),
-                backgroundColor: AppTokens.groupBorder,
-                minHeight: 5,
-              ),
-            ),
-          ),
       ],
     );
     final adjust = Semantics(
@@ -316,6 +319,17 @@ class _GradeExplorerState extends State<GradeExplorer> {
           term,
         ),
     ];
+    final plot = [
+      for (final (i, p) in points.indexed) ...[
+        if (i > 0 && p.order > points[i - 1].order + 1)
+          LabGradePoint(
+            p.order == points[i - 1].order + 2 ? _period(p.order - 1) : '기록 없음',
+            null,
+            p.order - 1,
+          ),
+        p,
+      ],
+    ];
     final range = points.map((p) => p.value!).toList()..sort();
     final span = t - points.first.order;
     final incomplete =
@@ -367,7 +381,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
           children: [
             Text('학기 평균 ${_fmt(mean)}등급', style: LabText.section),
             Text(
-              '내 기록 ${current.length}과목 · 낮을수록 우수',
+              '내 기록 ${current.length}과목 · 등급 숫자가 작을수록 우수',
               style: AppTokens.secondary,
             ),
             ExpansionTile(
@@ -388,9 +402,10 @@ class _GradeExplorerState extends State<GradeExplorer> {
             ),
             if (names.length >= 2)
               Text('교과별 성적 차이 ${_fmt(sorted.last - sorted.first)}등급'),
-            TextButton(
+            OutlinedButton.icon(
               onPressed: () => setState(() => table = !table),
-              child: Text(table ? '그래프 보기' : '표 보기'),
+              icon: Icon(table ? Icons.bar_chart : Icons.table_rows_outlined),
+              label: Text(table ? '그래프 보기' : '표 보기'),
             ),
             for (final e in values.entries)
               TextButton(
@@ -408,7 +423,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
                     Text(
                       e.value == mean
                           ? '전체 평균과 같음'
-                          : '전체보다 ${_fmt((mean - e.value).abs())}등급 ${e.value < mean ? '우수' : '낮음'}',
+                          : '전체보다 ${_fmt((mean - e.value).abs())}등급 ${e.value < mean ? '우수' : '부족'}',
                     ),
                     if (!table)
                       ExcludeSemantics(
@@ -439,7 +454,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
                 ),
               ),
             if (!table)
-              const Text('검은 선은 내 학기 평균이에요.', style: AppTokens.secondary),
+              const Text('세로선은 내 학기 평균이에요.', style: AppTokens.secondary),
           ],
         ),
       ),
@@ -462,12 +477,12 @@ class _GradeExplorerState extends State<GradeExplorer> {
               if (table)
                 for (final p in points) Text('${p.label} · ${_fmt(p.value!)}등급')
               else
-                LabGradeTrend(points: points, rankScale: scale),
+                LabGradeTrend(points: plot, rankScale: scale),
               Text(
                 '학기당 평균 변화 · $span학기 간격 · ${_fmt(speed.abs())}등급 ${speed > 0
                     ? '개선'
                     : speed < 0
-                    ? '하락'
+                    ? '악화'
                     : '변화'}',
               ),
               if (points.length >= 3)
@@ -530,6 +545,7 @@ class _TermGoal extends StatefulWidget {
 
 class _TermGoalState extends State<_TermGoal> {
   final input = TextEditingController();
+  final focus = FocusNode();
   String get text => input.text.trim().replaceAll(',', '.');
   int? revision, saved;
   bool busy = false, failed = false;
@@ -537,11 +553,15 @@ class _TermGoalState extends State<_TermGoal> {
   @override
   void initState() {
     super.initState();
+    focus.addListener(() {
+      if (!focus.hasFocus && input.text.contains(',')) input.text = text;
+    });
     if (widget.store != null) sync();
   }
 
   @override
   void dispose() {
+    focus.dispose();
     input.dispose();
     super.dispose();
   }
@@ -628,7 +648,7 @@ class _TermGoalState extends State<_TermGoal> {
         ((widget.actual * 100).round() - (widget.forecast * 100).round());
     final effect = difference == 0
         ? '변화 없음'
-        : '${_fmt(difference.abs() / 100)}등급 ${difference > 0 ? '개선' : '하락'}';
+        : '${_fmt(difference.abs() / 100)}등급 ${difference > 0 ? '개선' : '악화'}';
     final motion = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 200);
@@ -678,12 +698,12 @@ class _TermGoalState extends State<_TermGoal> {
           LayoutBuilder(
             builder: (context, box) {
               final scores = [
-                score('실제', widget.actual, AppTokens.textPrimary),
-                score('예상', widget.forecast, AppTokens.primary),
+                score('실제', widget.actual, AppTokens.analysisActual),
+                score('예상', widget.forecast, AppTokens.analysisForecast),
                 score(
                   '목표',
                   target == null ? null : target / 100,
-                  const Color(0xFF097362),
+                  AppTokens.analysisGoal,
                 ),
               ];
               return box.maxWidth >= 416 &&
@@ -722,6 +742,7 @@ class _TermGoalState extends State<_TermGoal> {
           const SizedBox(height: 12),
           TextField(
             controller: input,
+            focusNode: focus,
             enabled: !busy,
             textInputAction: TextInputAction.done,
             scrollPadding: const EdgeInsets.only(bottom: 96),

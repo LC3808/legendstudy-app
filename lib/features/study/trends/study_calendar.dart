@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../domain/study_models.dart';
 import 'study_trends.dart';
 import 'study_execution.dart';
@@ -87,22 +88,29 @@ class _CalendarState extends State<StudyCalendar> {
             if (study.planned.isEmpty)
               const Text('계획 시간이 저장된 기록이 없어요.')
             else ...[
-              const Text(
-                '완료일 기준으로 계획이 있는 회차만 비교해요. 실행 시간은 회차 전체에서 휴식과 겹침을 제외해요.',
-              ),
+              const Text('완료일 기준으로 계획이 있는 회차만 비교해요.'),
               for (final r in study.planned)
                 Text(
                   '${r.title ?? r.subject ?? "공부 기록"} · 계획 ${studyDuration(r.plannedSeconds! * 1000)} · 활동 ${studyDuration(r.activeMs)}',
                 ),
             ],
-            Text('최근 28일 · 한국 시간 · 완료된 공부 기록 ${study.records.length}건'),
-            const Text('연속 공부일은 최대 30일까지 확인해요. 기록이 없는 날의 공부 여부는 알 수 없어요.'),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('분석 기준과 대상'),
+              children: [
+                Text('최근 28일 · 한국 시간 · 완료된 공부 기록 ${study.records.length}건'),
+                const Text(
+                  '실행 시간은 회차 전체에서 휴식과 겹침을 제외해요. 연속 공부일은 최대 30일까지 확인해요. 기록이 없는 날의 공부 여부는 알 수 없어요.',
+                ),
+              ],
+            ),
           ],
         ),
         const Text('공부한 날은 •로 표시해요. 날짜를 눌러 기록을 확인하세요.'),
-        TextButton(
+        OutlinedButton.icon(
+          icon: Icon(table ? Icons.calendar_month : Icons.table_rows_outlined),
           onPressed: () => setState(() => table = !table),
-          child: Text(table ? '달력 보기' : '날짜별 표 보기'),
+          label: Text(table ? '달력 보기' : '날짜별 표 보기'),
         ),
         if (table)
           for (int i = 0; i < 28; i++)
@@ -116,50 +124,70 @@ class _CalendarState extends State<StudyCalendar> {
               }),
             )
         else
-          LayoutBuilder(
-            builder: (context, c) {
-              final small =
-                  c.maxWidth < 336 ||
-                  MediaQuery.textScalerOf(context).scale(14) > 18;
-              return Wrap(
+          Table(
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+            children: [
+              TableRow(
                 children: [
-                  for (int i = 0; i < 28; i++)
-                    SizedBox(
-                      width: small ? c.maxWidth / 4 : c.maxWidth / 7,
-                      child: Semantics(
-                        selected: index == i,
-                        label: '${date(i)} ${value(i)}',
-                        child: TextButton(
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(48, 48),
-                            padding: EdgeInsets.zero,
-                            foregroundColor: const Color(0xff17233b),
-                            backgroundColor: totals[i] == 0
-                                ? null
-                                : Color.lerp(
-                                    const Color(0xffeff6ff),
-                                    const Color(0xff93c5fd),
-                                    totals[i] / peak,
-                                  ),
-                            side: index == i
-                                ? const BorderSide(
-                                    color: Color(0xff2563eb),
-                                    width: 2,
-                                  )
-                                : null,
-                          ),
-                          onPressed: () => setState(() => selected = days[i]),
-                          child: ExcludeSemantics(
-                            child: Text(
-                              '${days[i].day}${totals[i] > 0 ? "•" : ""}',
+                  for (final weekday in const [
+                    '월',
+                    '화',
+                    '수',
+                    '목',
+                    '금',
+                    '토',
+                    '일',
+                  ])
+                    Center(child: Text(weekday, style: AppTokens.secondary)),
+                ],
+              ),
+              for (
+                int row = 1 - days.first.weekday;
+                row < days.length;
+                row += 7
+              )
+                TableRow(
+                  children: [
+                    for (int i = row; i < row + 7; i++)
+                      if (i < 0 || i >= days.length)
+                        const SizedBox.shrink()
+                      else
+                        Semantics(
+                          selected: index == i,
+                          label: '${date(i)} ${value(i)}',
+                          child: TextButton(
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(48, 48),
+                              padding: EdgeInsets.zero,
+                              foregroundColor: AppTokens.analysisActual,
+                              backgroundColor: totals[i] == 0
+                                  ? null
+                                  : Color.lerp(
+                                      AppTokens.primarySoft,
+                                      AppTokens.primary.withValues(alpha: .25),
+                                      totals[i] / peak,
+                                    ),
+                              side: index == i
+                                  ? const BorderSide(
+                                      color: AppTokens.analysisSelected,
+                                      width: 2,
+                                    )
+                                  : null,
+                            ),
+                            onPressed: () => setState(() => selected = days[i]),
+                            child: ExcludeSemantics(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '${days[i].day}${totals[i] > 0 ? "•" : ""}',
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                ],
-              );
-            },
+                  ],
+                ),
+            ],
           ),
         const Divider(),
         Semantics(

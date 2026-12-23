@@ -149,7 +149,7 @@ void main() {
       expect(find.text('9등급제'), findsOneWidget);
       expect(find.text('누적 평균 2.15등급'), findsNWidgets(2));
       expect(find.text('2026학년도 2학기 평균 2.00등급'), findsNWidgets(2));
-      expect(find.textContaining('0.30등급 상승'), findsOneWidget);
+      expect(find.textContaining('0.30등급 개선'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );

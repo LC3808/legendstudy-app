@@ -1,4 +1,5 @@
 import '../../exams/mock_loss.dart';
+import '../../exams/classified_practice.dart';
 import '../../analytics/usage_actions.dart';
 import '../../analytics/domain/analytics_events.dart';
 import '../../wrong_notes/wrong_note_host.dart';
@@ -12,6 +13,13 @@ import 'scoring_models.dart';
 import 'exam_title_banner.dart';
 import 'practice_grade.dart';
 import 'mock_result_history.dart';
+
+const _qaAnalysis = bool.fromEnvironment('APP96_QA');
+const _correctInk = _qaAnalysis ? AppTokens.analysisCorrect : AppTokens.info;
+const _wrongInk = _qaAnalysis ? AppTokens.analysisLoss : AppTokens.dangerInk;
+const _blankInk = _qaAnalysis
+    ? AppTokens.analysisMissing
+    : AppTokens.textSecondary;
 
 /// Presentation only; the immutable score, answer and provenance stay intact.
 class ScoringResultView extends StatelessWidget {
@@ -100,6 +108,13 @@ class ScoringResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final score = attempt.result!;
+    final largeStats =
+        _qaAnalysis && MediaQuery.textScalerOf(context).scale(20) > 26;
+    final correct = _ResultStat(
+      '정답',
+      '${score.correctCount} / ${score.answers.length}',
+      _correctInk,
+    );
     // Version-pinned resolver enforces official A/B before external C and
     // backtested internal D. Stored authenticated projections stay authoritative.
     final referenceGrade = PracticeGrade.forAttempt(attempt);
@@ -110,6 +125,12 @@ class ScoringResultView extends StatelessWidget {
         (score.hasGradeBasis && score.grade != null
             ? score.gradeLabel
             : '등급 산출 준비 중');
+    final raw = _Metric(
+      '원점수',
+      '${score.rawScore} / ${score.maxScore}점',
+      '${score.rawScore}',
+      ' / ${score.maxScore}점',
+    );
     final cuts =
         gradeMessage != null || storedResult?.gradeKind == 'unavailable'
         ? <(int, num, num)>[]
@@ -139,42 +160,38 @@ class ScoringResultView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: _Metric(
-                      '원점수',
-                      '${score.rawScore} / ${score.maxScore}점',
-                      '${score.rawScore}',
-                      ' / ${score.maxScore}점',
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: _GradeMetric(grade)),
-                ],
-              ),
+              if (largeStats && grade == '등급 산출 준비 중') ...[
+                Center(child: raw),
+                const SizedBox(height: 6),
+                Center(child: _GradeMetric(grade)),
+              ] else
+                Row(
+                  children: [
+                    Expanded(child: raw),
+                    const SizedBox(width: 12),
+                    Expanded(child: _GradeMetric(grade)),
+                  ],
+                ),
               const Divider(height: 32),
+              if (largeStats) ...[
+                Center(child: correct),
+                const SizedBox(height: 8),
+              ],
               Row(
                 children: [
-                  Expanded(
-                    child: _ResultStat(
-                      '정답',
-                      '${score.correctCount} / ${score.answers.length}',
-                      AppTokens.info,
-                    ),
-                  ),
+                  if (!largeStats) Expanded(child: correct),
                   Expanded(
                     child: _ResultStat(
                       '오답',
                       '${score.wrong.length}',
-                      AppTokens.dangerInk,
+                      _wrongInk,
                     ),
                   ),
                   Expanded(
                     child: _ResultStat(
                       '미응답',
                       '${score.unanswered.length}',
-                      AppTokens.textSecondary,
+                      _blankInk,
                     ),
                   ),
                 ],
@@ -251,6 +268,14 @@ class ScoringResultView extends StatelessWidget {
           numbers(context, '틀린 문제', score.wrong, AppTokens.dangerInk),
           numbers(context, '미응답 문제', score.unanswered, AppTokens.textSecondary),
         ],
+        if (!guest &&
+            const bool.fromEnvironment('APP96_QA') &&
+            const bool.fromEnvironment('APP96_M9'))
+          ClassifiedPractice(
+            key: ValueKey(attempt.id),
+            attempt: attempt.id,
+            onAnswer: (n) => openAnswers(context, n),
+          ),
       ],
     );
   }
@@ -266,7 +291,9 @@ class _GradeMetric extends StatelessWidget {
       return Text(
         grade,
         textAlign: TextAlign.center,
-        style: AppTokens.sectionTitle,
+        style: _qaAnalysis && grade == '등급 산출 준비 중'
+            ? AppTokens.caption
+            : AppTokens.sectionTitle,
       );
     }
     return _Metric('${m[1] ?? ""}등급', grade, m[2]!, '등급');
@@ -296,8 +323,12 @@ class _Metric extends StatelessWidget {
           child: Text.rich(
             TextSpan(
               text: value,
-              style: const TextStyle(
-                color: AppTokens.primary,
+              style: TextStyle(
+                color: !_qaAnalysis
+                    ? AppTokens.primary
+                    : label.startsWith('예상') || label.startsWith('추정')
+                    ? AppTokens.analysisForecast
+                    : AppTokens.analysisActual,
                 fontSize: 30,
                 fontWeight: FontWeight.w800,
               ),
@@ -335,12 +366,17 @@ class _ResultStat extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 4),
-      Text(
-        value,
-        style: TextStyle(
-          color: color,
-          fontSize: 20,
-          fontWeight: FontWeight.w800,
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          value,
+          maxLines: 1,
+          softWrap: false,
+          style: TextStyle(
+            color: color,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
     ],
@@ -424,9 +460,9 @@ class _ScoringAnswersPageState extends State<ScoringAnswersPage> {
           runSpacing: 6,
           children: [
             for (final (name, count, color) in [
-              ('정답', score.correctCount, AppTokens.info),
-              ('오답', score.wrong.length, AppTokens.dangerInk),
-              ('미응답', score.unanswered.length, AppTokens.textSecondary),
+              ('정답', score.correctCount, _correctInk),
+              ('오답', score.wrong.length, _wrongInk),
+              ('미응답', score.unanswered.length, _blankInk),
             ])
               Text(
                 '$name $count',
@@ -599,10 +635,10 @@ class _AnswerLine extends StatelessWidget {
     final color = a == null
         ? AppTokens.textSecondary
         : a.isCorrect
-        ? AppTokens.info
+        ? _correctInk
         : a.submitted == null
-        ? AppTokens.textSecondary
-        : AppTokens.dangerInk;
+        ? _blankInk
+        : _wrongInk;
     final own = a == null
         ? '내 답'
         : a.submitted == null

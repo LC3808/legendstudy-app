@@ -70,7 +70,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('나의 논술랩'), findsOneWidget);
+        expect(find.text('나의 논술 LAB'), findsOneWidget);
         expect(find.byType(LabBetaBadge), findsNothing);
         expect(find.text('BETA'), findsNothing);
         expect(

@@ -29,9 +29,11 @@ class PdfViewerRouteArgs {
     this.fromWrongNote = false,
     this.pageHint,
     this.requireVerifiedPaper = false,
+    this.onVerified,
   });
 
   final bool requireVerifiedPaper;
+  final VoidCallback? onVerified;
   final bool fromWrongNote;
   final (String, int)? pageHint;
   final String title;
@@ -98,6 +100,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     final hint = args.pageHint;
     if (hint != null && await compute(_digest, bytes) == hint.$1) {
       _initialPage = hint.$2;
+      if (mounted) args.onVerified?.call();
     } else {
       if (args.requireVerifiedPaper) throw StateError('PAPER_REVISION_CHANGED');
       _initialPage = 1;

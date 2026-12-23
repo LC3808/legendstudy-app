@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+import 'package:legendstudy_app/core/theme/app_theme.dart';
+
 import 'package:legendstudy_app/features/applications/application_editor.dart';
 import 'package:legendstudy_app/features/applications/application_repository.dart';
 
@@ -14,6 +17,24 @@ import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
 import 'package:legendstudy_app/features/internal_admissions/admission_history_page.dart';
 
 void main() {
+  const render = bool.fromEnvironment('ADMISSION_CHIPS_RENDER');
+  setUpAll(() async {
+    if (!render) return;
+    await (FontLoader(
+      'Pretendard',
+    )..addFont(rootBundle.load('fonts/Pretendard-SemiBold.otf'))).load();
+    for (final family in ['Roboto', 'Ahem']) {
+      await (FontLoader(family)..addFont(
+            File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
+                .readAsBytes()
+                .then(ByteData.sublistView),
+          ))
+          .load();
+    }
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+  });
   final data = jsonDecode(
     File('test/fixtures/trackc-mirae.json').readAsStringSync(),
   ) as Json;
@@ -85,6 +106,8 @@ void main() {
             }),
           ],
           child: MaterialApp(
+            theme: AppTheme.light,
+            debugShowCheckedModeBanner: false,
             home: MediaQuery(
               data: MediaQueryData(
                 size: Size(width, 844),
@@ -104,6 +127,19 @@ void main() {
         await t.pumpAndSettle();
       }
 
+      final chip = t.widget<ChoiceChip>(find.byType(ChoiceChip).first);
+      expect(chip.labelStyle?.fontFamily, 'Pretendard');
+      expect(chip.labelStyle?.fontWeight, FontWeight.w600);
+      Future<void> capture(String name) async {
+        if (render) {
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('/private/tmp/ls4-admissions/$name-$width.png'),
+          );
+        }
+      }
+
+      await capture('chips');
       await tap('대학 검색');
       await tap('학과·모집단위');
       await tap('전형 · 입결');
@@ -130,6 +166,7 @@ void main() {
       await t.pageBack();
       await t.pumpAndSettle();
       await tap('나의 입시');
+      await capture('goals');
       if (const bool.fromEnvironment('APP96_QA')) {
         await tap('나의 입시 준비 현황');
         final chosen = find.byType(CheckboxListTile).first;
@@ -141,7 +178,8 @@ void main() {
           (r) => r['id'] == (calls.last['p_track_ids'] as List).single,
         );
         expect(find.text('모집인원 ${track["quota"]}명'), findsOneWidget);
-        expect(find.text('내 기록 · 대학별 환산 전'), findsOneWidget);
+        expect(find.text('나의 성적'), findsOneWidget);
+        await capture('prep');
         await tap('나의 입시 준비 현황');
         await t.drag(find.text('나의 입시 준비 현황'), const Offset(0, 450));
         await t.pumpAndSettle();

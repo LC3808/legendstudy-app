@@ -512,6 +512,13 @@ class _ScoreRecordRow extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) {
           final stacked = MediaQuery.textScalerOf(context).scale(14) > 20;
+          const qa = bool.fromEnvironment('APP96_QA');
+          final submittedDay = record.submittedAt
+              .toUtc()
+              .add(const Duration(hours: 9))
+              .toIso8601String()
+              .split('T')
+              .first;
           final identity = Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -519,6 +526,7 @@ class _ScoreRecordRow extends StatelessWidget {
                 '${record.subject ?? '과목 미확인'}${record.variantLabel.isEmpty ? '' : ' · ${record.variantLabel}'}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
+              if (qa) Text('응시일 $submittedDay', style: AppTokens.caption),
               Text('${record.attemptNumber}회차', style: AppTokens.caption),
             ],
           );
@@ -533,11 +541,21 @@ class _ScoreRecordRow extends StatelessWidget {
               ),
               Text(
                 record.gradeLabel,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontSize: emphasize ? 16 : 13,
-                  fontWeight: emphasize ? FontWeight.w700 : null,
-                ),
+                style:
+                    qa &&
+                        record.gradeKind == 'unavailable' &&
+                        record.actualGrade == null
+                    ? AppTokens.caption
+                    : TextStyle(
+                        color: !qa
+                            ? Theme.of(context).colorScheme.primary
+                            : record.gradeKind == 'estimated' &&
+                                  record.actualGrade == null
+                            ? AppTokens.analysisForecast
+                            : AppTokens.analysisActual,
+                        fontSize: emphasize ? 16 : 13,
+                        fontWeight: emphasize ? FontWeight.w700 : null,
+                      ),
               ),
             ],
           );

@@ -18,6 +18,20 @@ void main() {
       ['M9', 'X4'],
     );
     expect(all.where((x) => x.value != null), hasLength(30));
+    expect(
+      observe('M9', 1, 'sample', input, verifiedClassification: true).value,
+      isNull,
+    );
+    expect(
+      observe(
+        'M9',
+        1,
+        'sample',
+        input.take(1),
+        verifiedClassification: true,
+      ).value,
+      1,
+    );
     expect(observe('M6', 0, 'sample', input).value, 0);
     expect(
       observe('G5', 1, 'sample', input.take(1), comparison: true).value,

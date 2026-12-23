@@ -118,7 +118,7 @@ void main() {
       Future<void> shot(String name) async {
         expect(t.takeException(), isNull);
         if (!render) return;
-        Directory('/private/tmp/ls3-exam').createSync(recursive: true);
+        Directory('/private/tmp/ls4-exam').createSync(recursive: true);
         await t.pumpAndSettle();
         await t.runAsync(() async {
           final image =
@@ -126,7 +126,7 @@ void main() {
                       as RenderRepaintBoundary)
                   .toImage(pixelRatio: 2);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('/private/tmp/ls3-exam/$name.png')
+          File('/private/tmp/ls4-exam/$name.png')
               .writeAsBytesSync(bytes!.buffer.asUint8List());
           image.dispose();
         });
@@ -230,9 +230,28 @@ void main() {
             MockResultDetailPage(owner: 'qa', record: record),
             scale: scale,
           );
+          if (subject == 'korean') {
+            expect(score.wrong, hasLength(7));
+            expect(score.unanswered, hasLength(2));
+            expect(t.widget<Text>(find.text('36 / 45')).softWrap, isFalse);
+            expect(
+              find.textContaining(RegExp(r'오답·미응답\s9문항 보기')),
+              findsOneWidget,
+            );
+            expect(find.text('전체 오답 9문항 보기'), findsNothing);
+          }
           await shot('$subject-summary-$scale');
           await focus(find.text('오답 분석'));
           await shot('$subject-analysis-$scale');
+          if (subject == 'korean') {
+            await tap(find.textContaining(RegExp(r'오답·미응답\s9문항 보기')));
+            expect(find.text('오답·미응답 · 9문항'), findsOneWidget);
+            expect(find.text('13 –'), findsOneWidget);
+            expect(find.text('6 ×'), findsOneWidget);
+            expect(find.text('1 ✓'), findsNothing);
+            await shot('korean-filter-$scale');
+            await tap(find.text('전체 보기'));
+          }
           await focus(find.text('번호를 선택해 내 답과 정답을 확인하세요.'));
           await shot('$subject-map-$scale');
           await tap(
@@ -291,6 +310,7 @@ void main() {
           ),
           scale: scale,
         );
+        expect(find.textContaining('응시일 2026-03-01'), findsWidgets);
         await shot('records-$scale');
         await tap(find.text('배점별 취약점 분석'));
         await tap(find.textContaining('3개 시험'));
@@ -301,8 +321,9 @@ void main() {
         await tap(find.text('다시 풀기 결과와 배점별 비교'));
         await tap(find.text('같은 시험지 · 다시 맞힌 문항 확인'));
         await focus(find.textContaining('다시 풀기 결과 · '));
-        expect(find.textContaining('다시 맞힌 문항 1개 · 2번'), findsOneWidget);
-        expect(find.textContaining('다시 틀린 문항 1개 · 3번'), findsOneWidget);
+        expect(find.textContaining('다시 맞힌 문항 · 1문항 · 2번'), findsOneWidget);
+        expect(find.textContaining('다시 틀린 문항 · 1문항 · 3번'), findsOneWidget);
+        expect(find.byIcon(Icons.check), findsWidgets);
         await shot('retry-$scale');
       }
     },

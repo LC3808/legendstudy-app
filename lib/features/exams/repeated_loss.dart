@@ -1,3 +1,4 @@
+import '../../core/theme/app_theme.dart';
 import '../internal_grades/analysis_evidence.dart';
 
 import 'package:flutter/material.dart';
@@ -174,7 +175,7 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
     if (groups.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       title: const Text('배점별 취약점 분석'),
-      subtitle: const Text('불러온 자동채점 기록 · 시험별 첫 응시'),
+      subtitle: const Text('현재 목록 · 시험별 첫 응시 기준'),
       children: [
         const Text('같은 과목·학년도·학년·시험지 유형·만점·채점 방식만 비교해요. 배점은 난이도를 뜻하지 않아요.'),
         for (final e in groups.entries)
@@ -184,7 +185,9 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
             subtitle: Text(
               '${e.key.variant == 'common' ? '공통' : e.key.variant} · ${e.key.maximum}점 만점 · ${e.value.length}개 시험',
             ),
-            trailing: const Icon(Icons.analytics_outlined),
+            trailing: e.key == selected
+                ? const Icon(Icons.check, semanticLabel: '선택됨')
+                : const Icon(Icons.analytics_outlined),
             onTap: busy ? null : () => analyze(e.key, e.value),
           ),
         if (busy)
@@ -206,7 +209,11 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
                 Text('${band.period} · 제출일순'),
                 if (band.exams.length < 3 || band.count < 10)
                   const Text('시험 3회, 같은 배점 10문항이 모이기 전에는 수치만 비교해요.'),
-                const Text('감점률 = 감점 ÷ 해당 배점의 총점 × 100'),
+                const ExpansionTile(
+                  leading: Icon(Icons.info_outline),
+                  title: Text('감점률 계산 기준'),
+                  children: [Text('감점률 = 감점 ÷ 해당 배점의 총점 × 100')],
+                ),
                 for (final e in band.exams)
                   ListTile(
                     title: Text('${band.day(e.record)} · ${e.record.title}'),
@@ -216,6 +223,7 @@ class _RepeatedLossState extends State<RepeatedLossPanel> {
                         Text(e.summary.label),
                         ExcludeSemantics(
                           child: LinearProgressIndicator(
+                            color: AppTokens.analysisLoss,
                             value: e.summary.loss / e.summary.total,
                           ),
                         ),

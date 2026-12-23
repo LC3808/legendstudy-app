@@ -50,7 +50,7 @@ class EssayGrowthPage extends ConsumerWidget {
         .read(analyticsServiceProvider)
         .logEventOnce('growth_view', AnalyticsEvents.essayGrowthView);
     return Scaffold(
-      appBar: AppBar(title: const Text('나의 논술랩')),
+      appBar: AppBar(title: const Text('나의 논술 LAB')),
       body: owner == null
           ? const Center(child: Text('로그인 상태를 확인해 주세요.'))
           : _GrowthBody(key: ValueKey(owner), owner: owner),
@@ -135,7 +135,7 @@ class _GrowthBodyState extends ConsumerState<_GrowthBody> {
                         ),
                       ),
                     const Text(
-                      '조회한 완료 이력에서 같은 문항은 한 번만 셉니다. 현재 학습 가능한 전체 문항 수는 확인되지 않았어요.',
+                      '같은 문항은 한 번만 세요. 전체 문항 수는 아직 확인되지 않았어요.',
                       style: AppTokens.caption,
                     ),
                   ],
@@ -481,11 +481,18 @@ class _NextAnswer extends ConsumerWidget {
           const Text('다음 답안에서 보완할 점', style: AppTokens.cardTitle),
           Text(action),
         ],
-        OutlinedButton.icon(
+        OutlinedButton(
           onPressed: () =>
               openSharedEssayResult(context, ref, owner, record, evaluation),
-          icon: const Icon(Icons.edit_note),
-          label: const Text('첨삭 결과와 다시 쓰기 안내'),
+          child: const Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            children: [
+              Icon(Icons.edit_note),
+              Text('첨삭 결과와 다시 쓰기 안내', textAlign: TextAlign.center),
+            ],
+          ),
         ),
       ],
     );

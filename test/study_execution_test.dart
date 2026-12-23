@@ -50,6 +50,8 @@ void main() {
       ),
     );
     expect(find.text('학습 계획 달성률 48% · 2회'), findsOneWidget);
+    expect(t.getCenter(find.text('월')).dy, t.getCenter(find.text('일')).dy);
+    expect(t.getCenter(find.text('22•')).dx, t.getCenter(find.text('화')).dx);
     await t.tap(find.text('과목별 공부시간과 계획'));
     await t.pumpAndSettle();
     expect(find.text('계획 25분 · 실행 12분'), findsOneWidget);

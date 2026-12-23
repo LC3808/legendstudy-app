@@ -32,6 +32,7 @@ class GrowthBars extends StatelessWidget {
     final numeric = changes
         .where((c) => c.before.rating != null && c.after.rating != null)
         .toList();
+    final height = MediaQuery.textScalerOf(context).scale(100);
     Widget bar(int n, String label, Color color) => Expanded(
       child: Semantics(
         label: '$label $n / 5단계',
@@ -39,12 +40,12 @@ class GrowthBars extends StatelessWidget {
           children: [
             Text('$n'),
             SizedBox(
-              height: 100,
+              height: height,
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: Container(
                   width: 26,
-                  height: n * 20.0,
+                  height: n * height / 5,
                   decoration: BoxDecoration(
                     color: color,
                     borderRadius: BorderRadius.circular(4),
@@ -78,8 +79,18 @@ class GrowthBars extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    bar(c.before.rating!, beforeLabel, Colors.blueGrey),
-                    bar(c.after.rating!, afterLabel, const Color(0xFFFFAC14)),
+                    bar(
+                      c.before.rating!,
+                      beforeLabel,
+                      AppTokens.analysisMissing,
+                    ),
+                    bar(
+                      c.after.rating!,
+                      afterLabel,
+                      c.after.rating! < c.before.rating!
+                          ? AppTokens.analysisDecline
+                          : AppTokens.analysisImprovement,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -88,10 +99,10 @@ class GrowthBars extends StatelessWidget {
                   decoration: BoxDecoration(
                     color:
                         (c.after.rating! < c.before.rating!
-                                ? const Color(0xFF9E344A)
+                                ? AppTokens.analysisDecline
                                 : c.after.rating! > c.before.rating!
-                                ? EssayDesign.accent
-                                : Colors.blueGrey)
+                                ? AppTokens.analysisImprovement
+                                : AppTokens.analysisMissing)
                             .withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -102,9 +113,9 @@ class GrowthBars extends StatelessWidget {
                               '${const bool.fromEnvironment("APP96_QA") ? " · ${(c.after.rating! - c.before.rating!).abs()}단계 ${c.after.rating! > c.before.rating! ? "향상" : "하락"}" : ""}',
                     style: AppTokens.body.copyWith(
                       color: c.after.rating! < c.before.rating!
-                          ? const Color(0xFF9E344A)
+                          ? AppTokens.analysisDecline
                           : c.after.rating! > c.before.rating!
-                          ? const Color(0xFF8A4B00)
+                          ? AppTokens.analysisImprovement
                           : AppTokens.textSecondary,
                       fontWeight: FontWeight.w600,
                     ),

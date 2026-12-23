@@ -57,13 +57,14 @@ class _CompareState extends ConsumerState<_GoalComparison> {
           for (final g in visible)
             stack([
               const Divider(),
-              Text(
-                join([g['name'], g['campus'], unitLabel(g), g['year']]),
-                style: AppTokens.cardTitle,
-              ),
+              if (visible.length > 1)
+                Text(
+                  join([g['name'], g['campus'], unitLabel(g), g['year']]),
+                  style: AppTokens.cardTitle,
+                ),
               Text(
                 g['next_date'] == null
-                    ? '확인된 다음 일정 없음'
+                    ? '확인된 예정 일정이 없어요'
                     : '다음 일정 ${g["next_date"]}',
               ),
               if (g['unit_id'] == null)
@@ -101,7 +102,7 @@ class _CompareState extends ConsumerState<_GoalComparison> {
                         Text(join([t['phase'], t['name'], t['kind']])),
                         Text(
                           t['quota'] == null
-                              ? '모집인원 미확보'
+                              ? '공식 모집인원을 확인할 수 없어요'
                               : '모집인원 ${t["quota"]}명',
                         ),
                         for (final field in ['전형 요소', '수능최저', '학생부 반영'])
@@ -123,7 +124,7 @@ class _CompareState extends ConsumerState<_GoalComparison> {
                 final caps = ref.watch(internalCapabilitiesProvider);
                 final mock = ref.watch(_recentExam(owner));
                 return stack([
-                  const Text('내 기록 · 대학별 환산 전', style: AppTokens.cardTitle),
+                  const Text('나의 성적', style: AppTokens.cardTitle),
                   if (caps.hasError) const Text('내신 조회 권한을 확인하지 못했어요.'),
                   if (caps.asData?.value['grades'] == true)
                     ref
@@ -133,15 +134,17 @@ class _CompareState extends ConsumerState<_GoalComparison> {
                           skipLoadingOnRefresh: false,
                           data: (m) => GradeSnapshot(m),
                           loading: () => const LinearProgressIndicator(),
-                          error: (_, _) =>
-                              retry(() => ref.invalidate(homeGradesProvider)),
+                          error: (_, _) => retry(
+                            () => ref.invalidate(homeGradesProvider),
+                            '내신',
+                          ),
                         ),
                   mock.when(
                     skipLoadingOnReload: false,
                     skipLoadingOnRefresh: false,
                     loading: () => const LinearProgressIndicator(),
                     error: (_, _) =>
-                        retry(() => ref.invalidate(_recentExam(owner))),
+                        retry(() => ref.invalidate(_recentExam(owner)), '자동채점'),
                     data: (m) => Text(
                       m == null
                           ? '자동채점 기록 없음'

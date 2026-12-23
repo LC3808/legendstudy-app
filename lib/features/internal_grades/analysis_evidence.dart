@@ -82,6 +82,7 @@ AnalysisEvidence observe(
   int? samples,
   bool partial = false,
   bool comparison = false,
+  bool verifiedClassification = false,
   String? reason,
 }) {
   final def = metricDefinitions[metric];
@@ -89,7 +90,11 @@ AnalysisEvidence observe(
     throw const FormatException('Unknown metric or period');
   }
   final rows = inputs.toList();
-  final blocked = metric == 'X4' || metric == 'M9';
+  final blocked =
+      metric == 'X4' ||
+      metric == 'M9' &&
+          (!verifiedClassification ||
+              rows.any((r) => r.$2 == null || r.$2!.trim().isEmpty));
   final n = samples ?? rows.length;
   if (n < 0 ||
       rows.any((r) => r.$1.trim().isEmpty) ||
@@ -189,7 +194,7 @@ const metricDefinitions = <String, List<String>>{
     'personal_learning_v2',
     '/lab/csat-mock',
   ],
-  'M9': ['문항', '단원 태그 확인 전 보류', 'personal_learning_v2', '/lab/csat-mock'],
+  'M9': ['문항', '근거가 확인된 문항만 분석해요', 'm9_classified_v1', '/lab/csat-mock'],
   'E1': ['단계', '동일 문항과 평가 기준의 저장된 단계', 'essay_history_v1', '/lab/essay/growth'],
   'E2': ['단계', '동일 문항과 평가 기준의 단계 차이', 'essay_history_v1', '/lab/essay/growth'],
   'E3': [
@@ -212,7 +217,7 @@ const metricDefinitions = <String, List<String>>{
   ],
   'S6': ['%', '일별 또는 주별 목표 대비 활동', 'study_execution_v1', '/study'],
   'X1': ['ms', '같은 과목명 최근 7일 활동', 'personal_learning_v2', '/study'],
-  'X2': ['문항', '조회한 복습 문항', 'personal_learning_v2', '/wrong-notes'],
+  'X2': ['문항', '복습 기록', 'personal_learning_v2', '/wrong-notes'],
   'X3': ['개', '공식 조건이 확인된 관심 전형', 'personal_learning_v2', '/lab/admissions'],
   'X4': ['등급', '내 성적과 직접 비교할 자료가 없어요', 'personal_learning_v2', '/study'],
 };

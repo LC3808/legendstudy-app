@@ -149,7 +149,7 @@ class _AdmissionHistoryGraphsState extends State<AdmissionHistoryGraphs> {
                     children: [
                       Text(entry.key, style: AppTokens.secondary),
                       Text(
-                        '${entry.value.single['value']} ${anchor['unit']}',
+                        '${entry.value.single['value']}${anchor['unit']}',
                         style: LabText.card,
                       ),
                       AdmissionImprovementBar(
@@ -327,7 +327,7 @@ void _yearDetail(
     Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('${a["track"]} · ${r["value"]} ${r["unit"]}'),
+        Text('${a["track"]} · ${r["value"]}${r["unit"]}'),
         if (c?['basis'] is String) Text('${c?["basis"]}'),
         Text(
           '${r["source_id"]} · ${l["pdf_page"] == null ? l["section"] : "PDF ${l["pdf_page"]}쪽"} · 표 ${l["table_index"]} · ${l["section"] == "PDF text line" ? "추출 줄" : "행"} ${l["row_index"]} · 열 ${l["column_index"]}',
@@ -375,11 +375,11 @@ class AdmissionPublishedTrend extends StatelessWidget {
             if (p.value != null && onYear != null)
               TextButton(
                 onPressed: () => onYear!(p.label),
-                child: Text('${p.label}  ${p.value} $unit'),
+                child: Text('${p.label}  ${p.value}$unit'),
               )
             else
               Text(
-                '${p.label}  ${p.value == null ? '—' : '${p.value} $unit'}',
+                '${p.label}  ${p.value == null ? '—' : '${p.value}$unit'}',
                 style: AppTokens.secondary,
               ),
         ],
@@ -514,7 +514,7 @@ class PublishedBreakdown extends StatelessWidget {
         final label = r['metric_key'] == 'competition_ratio'
             ? '명목 경쟁률'
             : c['metric_label'];
-        final detail = '$label  ${r["value"]} ${r["unit"]}';
+        final detail = '$label  ${r["value"]}${r["unit"]}';
         final loc = r['locator'] as Map;
         final route = r['route'] as Map;
         entries.add(

@@ -90,10 +90,12 @@ Widget readPublic(
       );
 }
 
-Widget retry(VoidCallback action) => TextButton.icon(
+Widget retry(VoidCallback action, [String? source]) => TextButton.icon(
   onPressed: action,
   icon: const Icon(Icons.refresh),
-  label: const Text('불러오지 못했어요. 다시 시도'),
+  label: Text(
+    source == null ? '불러오지 못했어요. 다시 시도' : '$source 기록을 불러오지 못했어요. 다시 시도',
+  ),
 );
 Widget stack(List<Widget> children) =>
     Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
@@ -115,11 +117,12 @@ Widget choices(List<String> labels, int index, ValueChanged<int> change) =>
           ChoiceChip(
             label: Text(label),
             selected: i == index,
-            showCheckmark: false,
+            showCheckmark: true,
             selectedColor: AppTokens.primarySoft,
-            labelStyle: TextStyle(
+            labelStyle: AppTokens.secondary.copyWith(
+              fontFamily: 'Pretendard',
               color: i == index ? AppTokens.primaryInk : AppTokens.textPrimary,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
             ),
             onSelected: (_) => change(i),
           ),
@@ -230,52 +233,60 @@ class _DashboardState extends ConsumerState<_Dashboard> {
     final overview = ref.watch(admissionsOverviewProvider);
     final data = overview.asData?.value ?? <String, dynamic>{};
     final logged = ref.watch(ownerProvider) != null;
-    return SafeArea(
-      child: RefreshIndicator(
-        onRefresh: () async {
-          refresh(ref);
-          ref.invalidate(_public);
-          try {
-            await ref.read(admissionsOverviewProvider.future);
-          } catch (_) {
-            /* Rendered by provider. */
-          }
-        },
-        child: ListView(
-          key: ValueKey((tab, manage)),
-          padding: const EdgeInsets.all(16),
-          physics: const AlwaysScrollableScrollPhysics(),
-          children: [
-            yearPicker(year, (y) => setState(() => selectedYear = y)),
-            choices(['나의 입시', '대학 검색', '입시 일정'], tab, pick),
-            if (overview.isLoading) const LinearProgressIndicator(),
-            if (overview.hasError)
-              retry(() => ref.invalidate(admissionsOverviewProvider)),
-            if (tab == 1)
-              _Search(year: year)
-            else if (tab == 2) ...[
-              choices(
-                ['내 대학 일정', '전체 대학 일정'],
-                all ? 1 : 0,
-                (v) => setState(() => all = v == 1),
-              ),
-              if (!logged && !all) login(context),
-              const SectionHeader('공식 일정'),
-              _Schedule(year: year, all: all, overview: data),
-              const SectionHeader('개인 일정 · D-Day'),
-              const DayTargetCard(),
-            ] else if (!logged) ...[
-              const SectionHeader('대학과 학과를 탐색해 보세요'),
-              FilledButton(
-                onPressed: () => pick(1),
-                child: const Text('대학 검색'),
-              ),
-              login(context),
-              const SectionHeader('다가오는 입시 일정'),
-              _Schedule(year: year, all: true, overview: data, brief: true),
-            ] else if (overview.hasValue)
-              ...dashboard(data, year),
-          ],
+    final chips = ChipTheme.of(context);
+    final label = (chips.labelStyle ?? AppTokens.secondary).copyWith(
+      fontFamily: 'Pretendard',
+      fontWeight: FontWeight.w600,
+    );
+    return ChipTheme(
+      data: chips.copyWith(labelStyle: label, secondaryLabelStyle: label),
+      child: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            refresh(ref);
+            ref.invalidate(_public);
+            try {
+              await ref.read(admissionsOverviewProvider.future);
+            } catch (_) {
+              /* Rendered by provider. */
+            }
+          },
+          child: ListView(
+            key: ValueKey((tab, manage)),
+            padding: const EdgeInsets.all(16),
+            physics: const AlwaysScrollableScrollPhysics(),
+            children: [
+              yearPicker(year, (y) => setState(() => selectedYear = y)),
+              choices(['나의 입시', '대학 검색', '입시 일정'], tab, pick),
+              if (overview.isLoading) const LinearProgressIndicator(),
+              if (overview.hasError)
+                retry(() => ref.invalidate(admissionsOverviewProvider)),
+              if (tab == 1)
+                _Search(year: year)
+              else if (tab == 2) ...[
+                choices(
+                  ['내 대학 일정', '전체 대학 일정'],
+                  all ? 1 : 0,
+                  (v) => setState(() => all = v == 1),
+                ),
+                if (!logged && !all) login(context),
+                const SectionHeader('공식 일정'),
+                _Schedule(year: year, all: all, overview: data),
+                const SectionHeader('개인 일정 · D-Day'),
+                const DayTargetCard(),
+              ] else if (!logged) ...[
+                const SectionHeader('대학과 학과를 탐색해 보세요'),
+                FilledButton(
+                  onPressed: () => pick(1),
+                  child: const Text('대학 검색'),
+                ),
+                login(context),
+                const SectionHeader('다가오는 입시 일정'),
+                _Schedule(year: year, all: true, overview: data, brief: true),
+              ] else if (overview.hasValue)
+                ...dashboard(data, year),
+            ],
+          ),
         ),
       ),
     );

@@ -119,7 +119,7 @@ void main() {
                     as RenderRepaintBoundary)
                 .toImage(pixelRatio: 2);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-        final dir = Directory('/private/tmp/ls3-grades')
+        final dir = Directory('/private/tmp/ls4-ux/grades')
           ..createSync(recursive: true);
         File('${dir.path}/$name.png')
             .writeAsBytesSync(bytes!.buffer.asUint8List());
@@ -263,6 +263,9 @@ void main() {
       await t.enterText(goal, '2,25');
       FocusManager.instance.primaryFocus?.unfocus();
       await t.pumpAndSettle();
+      expect(t.widget<TextField>(goal).controller!.text, '2.25');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await t.pumpAndSettle();
       expect(find.text('목표 평균 2.25등급'), findsOneWidget);
       expect(find.text('예상 평균 2.58등급'), findsOneWidget);
       expect(find.text('다시 불러오기'), findsNothing);
@@ -279,6 +282,11 @@ void main() {
       await shot('twelve-after-${size.toInt()}');
       await align(find.text('과목별 내신 반영 효과'));
       await shot('effects-${size.toInt()}');
+      const bulk = '선택 범위 모두 실제보다 한 등급 올리기';
+      await align(find.text(bulk));
+      await tap(bulk);
+      expect(find.text('예상 평균 2.45등급'), findsNothing);
+      expect(find.text('목표 평균 2.25등급'), findsOneWidget);
       await align(find.text('융합과학 탐구와 지속가능한 미래'));
       await shot('long-name-${size.toInt()}');
       await align(find.text('시뮬레이션 초기화'));

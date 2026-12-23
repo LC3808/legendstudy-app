@@ -175,7 +175,7 @@ class _TimelineState extends State<ReviewTimeline> {
             for (final s in steps)
               Text('${s.number}번 · ${_kst(s.reviewedAt)} 복습 → ${s.status}'),
             Text(
-              '복습 ${steps.length}문항 중 다시 틀린 문제 ${missed?.value}개 · 미응답 ${steps.where((s) => s.status == "미응답").length}개',
+              '복습 ${steps.length}문항 중 다시 틀림 ${missed?.value}문항 · 미응답 ${steps.where((s) => s.status == "미응답").length}문항',
             ),
           ],
           Text('다시 풀기 · ${_kst(widget.after)} KST'),

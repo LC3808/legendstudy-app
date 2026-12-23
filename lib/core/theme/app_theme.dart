@@ -3,6 +3,16 @@ import 'package:flutter/material.dart';
 /// APP90 Light & Refined UI. The original orange brand artwork is preserved.
 abstract final class AppTokens {
   static const primary = Color(0xFF2563EB);
+  static const analysisActual = textPrimary;
+  static const analysisForecast = primary;
+  static const analysisGoal = Color(0xFF0F766E);
+  static const analysisLoss = Color(0xFFB45309);
+  static const analysisMissing = Color(0xFF475569);
+  static const analysisDecline = Color(0xFF9E344A);
+  static const analysisOfficial = primaryDark;
+  static const analysisSelected = primary;
+  static const analysisCorrect = analysisGoal;
+  static const analysisImprovement = primary;
   static const primaryDark = Color(0xFF1D4ED8);
   static const primarySoft = Color(0xFFEFF6FF);
   static const brand = Color(0xFFFFA300);

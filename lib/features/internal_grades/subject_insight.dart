@@ -77,7 +77,7 @@ class _SubjectState extends State<SubjectInsight> {
     final reviewed = observe(
       'X2',
       notes?.where((n) => n.reviewed).length,
-      '조회한 오답',
+      '오답 기록',
       (notes ?? <WrongNote>[]).map(
         (n) => ('${n.keyId}/${n.number}', n.revision.toString()),
       ),
@@ -135,7 +135,7 @@ class _SubjectState extends State<SubjectInsight> {
                         '${n.title} · ${n.number}번 · ${n.pointsLabel}',
                       ),
                       subtitle: Text(
-                        '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회 · ${n.reviewed ? "복습함" : "미복습"}',
+                        '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회 · ${n.reviewed ? "복습 완료" : "아직 복습하지 않은 문제"}',
                       ),
                       onTap: () => widget.go(
                         Uri(
@@ -146,12 +146,12 @@ class _SubjectState extends State<SubjectInsight> {
                         ).toString(),
                       ),
                     ),
-                  const Text('조회한 문항 중 최대 5개예요. 다시 풀기 결과는 수능 LAB에서 확인하세요.'),
+                  const Text('최근 오답 5문항까지 보여요. 다시 풀기 결과는 수능 LAB에서 확인하세요.'),
                 ],
               ),
             if (notes != null)
               Text(
-                '조회한 오답 ${notes.length}개 · 미복습 ${notes.length - (reviewed.value ?? 0)}개',
+                '오답 기록 ${notes.length}문항 · 아직 복습하지 않은 문제 ${notes.length - (reviewed.value ?? 0)}문항',
               ),
             if (widget.partial)
               const Text('일부 기록만 확인했어요. 전체 기록은 각 LAB에서 확인하세요.'),

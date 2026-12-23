@@ -302,10 +302,10 @@ class _GradeHomeState extends ConsumerState<GradeHome> {
                             ? '최근 두 학기 · ${change.abs().toStringAsFixed(2)}등급 개선'
                             : change == 0
                             ? '최근 두 학기 성적을 유지했어요'
-                            : '다음 학기 목표를 세워 보세요',
+                            : '최근 두 학기 · ${change.abs().toStringAsFixed(2)}등급 악화',
                         style: AppTokens.body.copyWith(
                           color: change < 0
-                              ? const Color(0xFF167343)
+                              ? AppTokens.analysisImprovement
                               : AppTokens.textSecondary,
                         ),
                       )

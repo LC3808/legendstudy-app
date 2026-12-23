@@ -71,7 +71,7 @@ class MockRanges extends StatelessWidget {
     if (groups.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       title: const Text('영역별 원점수 범위'),
-      subtitle: const Text('불러온 기록 · 입력 또는 제출 시각순'),
+      subtitle: const Text('현재 목록 · 입력·제출 순서'),
       children: [
         const Text('시험마다 난이도가 달라요. 점수 범위는 현재 목록의 최저점과 최고점이에요.'),
         for (final entry in groups.entries) _series(entry.key, entry.value),
@@ -207,14 +207,24 @@ class _ComparisonState extends State<MockComparison> {
                   r.subject == now.subject),
         )
         .toList();
-    if (candidates.isEmpty) return const Text('현재 목록에 비교할 이전 응시가 없어요.');
+    if (candidates.isEmpty) {
+      return const ListTile(
+        title: Text('다시 풀기 결과와 배점별 비교'),
+        subtitle: Text('현재 목록에 비교할 이전 응시가 없어요.'),
+      );
+    }
     return ExpansionTile(
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
       title: const Text('다시 풀기 결과와 배점별 비교'),
       subtitle: const Text('현재 목록에서 이전 응시 하나를 선택하세요.'),
       children: [
         for (final r in candidates)
           ListTile(
             selected: chosen == r,
+            selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
+            trailing: chosen == r
+                ? const Icon(Icons.check, semanticLabel: '선택됨')
+                : null,
             title: Text('${r.title} · ${r.attemptNumber}회차'),
             subtitle: Text(
               priorPaper(r, now) ? '같은 시험지 · 다시 맞힌 문항 확인' : '다른 시험 · 배점별 감점 확인',
@@ -270,7 +280,7 @@ class _ComparisonState extends State<MockComparison> {
         }.entries) {
           items.add(
             Text(
-              '${group.key} ${group.value.length}개${group.value.isEmpty ? "" : " · ${group.value.map((q) => q.number).join(", ")}번"}',
+              '${group.key} · ${group.value.length}문항${group.value.isEmpty ? "" : " · ${group.value.map((q) => q.number).join(", ")}번"}',
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: switch (group.key) {

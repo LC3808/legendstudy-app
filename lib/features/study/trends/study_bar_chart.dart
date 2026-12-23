@@ -84,7 +84,7 @@ class _StudyBarChartState extends State<StudyBarChart> {
               ),
               _SummaryMetric(
                 child: Text(
-                  '일 최대 ${studyDuration(ceiling.toInt())}',
+                  '${widget.observedOnly ? "7일 최고" : "일 최대"} ${studyDuration(ceiling.toInt())}',
                   style: const TextStyle(color: AppTokens.textSecondary),
                 ),
               ),

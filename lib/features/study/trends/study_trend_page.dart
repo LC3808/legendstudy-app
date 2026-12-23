@@ -91,12 +91,20 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
               offset: study.offset,
             );
             final tomorrow = dayStartMs(day.add(const Duration(days: 1)));
+            const personalized = bool.fromEnvironment('APP96_QA');
             final summary = studyBuckets(
               records,
               [
                 (dayStartMs(day), tomorrow),
                 (dayStartMs(monday(day)), tomorrow),
-                (dayStartMs(DateTime.utc(day.year, day.month)), tomorrow),
+                (
+                  dayStartMs(
+                    personalized
+                        ? day.subtract(const Duration(days: 29))
+                        : DateTime.utc(day.year, day.month),
+                  ),
+                  tomorrow,
+                ),
                 (
                   dayStartMs(monday(day).subtract(const Duration(days: 7))),
                   dayStartMs(monday(day)),
@@ -131,9 +139,13 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                             runSpacing: 12,
                             children: [
                               for (final entry in [
-                                ('오늘', summary[0], const Color(0xFF1D4ED8)),
-                                ('이번 주', summary[1], const Color(0xFF0F766E)),
-                                ('이번 달', summary[2], const Color(0xFF6D28D9)),
+                                ('오늘', summary[0], AppTokens.primary),
+                                ('이번 주', summary[1], AppTokens.analysisActual),
+                                (
+                                  personalized ? '최근 30일' : '이번 달',
+                                  summary[2],
+                                  AppTokens.analysisActual,
+                                ),
                               ].indexed)
                                 SizedBox(
                                   width: entry.$1 == 0 || stacked
@@ -247,7 +259,7 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                         value:
                             '${summary[1] >= summary[3] ? '+' : '-'}${studyDuration((summary[1] - summary[3]).abs())}',
                         detail: '이번 주 현재까지',
-                        accent: const Color(0xFF1D4ED8),
+                        accent: AppTokens.primary,
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -279,8 +291,12 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SectionHeader('과목별 공부시간', topPadding: 0),
-                      const Text('선택한 현재 기간의 과목별 공부시간'),
+                      SectionHeader(switch (period) {
+                        TrendPeriod.daily => '오늘의 과목별 공부시간',
+                        TrendPeriod.weekly => '이번 주 과목별 공부시간',
+                        TrendPeriod.monthly => '이번 달 과목별 공부시간',
+                      }, topPadding: 0),
+                      Text('${dates.last.month}/${dates.last.day}부터 오늘까지'),
                       for (final entry in subjects.entries)
                         Text('${entry.key} · ${studyDuration(entry.value)}'),
                       if (subjects.containsKey('과목 겹침'))

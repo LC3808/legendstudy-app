@@ -73,7 +73,7 @@ void main() {
       expect(calls, 0);
       await t.tap(find.text('복습 후 다시 틀린 문제 보기'));
       await t.pumpAndSettle();
-      expect(find.text('복습 3문항 중 다시 틀린 문제 1개 · 미응답 1개'), findsOneWidget);
+      expect(find.text('복습 3문항 중 다시 틀림 1문항 · 미응답 1문항'), findsOneWidget);
       expect(find.text('다시 풀기 · 2026-12-11 02:00:00 KST'), findsOneWidget);
       await t.tap(find.text('복습 이력 새로고침'));
       await t.pumpAndSettle();

@@ -122,11 +122,11 @@ class LearningWeeklyBars extends StatelessWidget {
 
 const _colors = [
   AppTokens.primary,
-  Color(0xFF0F766E),
+  AppTokens.analysisGoal,
   Color(0xFF7C3AED),
-  Color(0xFFB45309),
+  AppTokens.analysisActual,
   Color(0xFFBE185D),
-  Color(0xFF475569),
+  AppTokens.analysisMissing,
   Color(0xFF0369A1),
   Color(0xFF4D7C0F),
 ];

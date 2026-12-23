@@ -1155,11 +1155,15 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
             for (final row in terms) {
               final parts = row['group'].toString().split(':');
               if (parts.length == 4) {
+                final order = int.parse(parts[1]) * 2 + int.parse(parts[3]);
+                if (points.isNotEmpty && order > points.last.order + 1) {
+                  points.add(LabGradePoint('기록 없음', null, order - 1));
+                }
                 points.add(
                   LabGradePoint(
                     '${parts[2]}학년 ${parts[3]}학기',
                     (row['average'] as num?)?.toDouble(),
-                    int.parse(parts[1]) * 2 + int.parse(parts[3]),
+                    order,
                   ),
                 );
               }
@@ -1253,7 +1257,7 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                                   ? '최근 두 학기 · ${(-(overall['change'] as num)).toStringAsFixed(2)}등급 개선'
                                   : (overall['change'] as num) == 0
                                   ? '최근 두 학기 성적을 유지했어요'
-                                  : '다음 학기 목표를 세워 보세요',
+                                  : '최근 두 학기 · ${(overall['change'] as num).toStringAsFixed(2)}등급 악화',
                               style: AppTokens.secondary,
                             )
                           else if (overall != null)

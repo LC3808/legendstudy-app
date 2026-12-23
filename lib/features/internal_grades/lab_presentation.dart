@@ -212,6 +212,10 @@ class LabGradeTrend extends StatelessWidget {
             child: CustomPaint(painter: GradeLinePainter(points, rankScale)),
           ),
         ),
+        const Text(
+          '그래프 위쪽일수록 등급 숫자가 작고 성적이 좋아요. 기록이 없는 학기는 선으로 잇지 않아요.',
+          style: AppTokens.caption,
+        ),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -220,19 +224,23 @@ class LabGradeTrend extends StatelessWidget {
                 Semantics(
                   label:
                       '${p.label} ${p.value == null ? '기록 없음' : '${p.value!.toStringAsFixed(2)}등급'}',
-                  child: Column(
-                    children: [
-                      Text(
-                        p.value?.toStringAsFixed(2) ?? '—',
-                        style: AppTokens.cardTitle,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        p.label,
-                        style: AppTokens.caption,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                  excludeSemantics: true,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Column(
+                      children: [
+                        Text(
+                          p.value?.toStringAsFixed(2) ?? '—',
+                          style: AppTokens.cardTitle,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          p.label,
+                          style: AppTokens.caption,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
             ];
@@ -261,12 +269,7 @@ class GradeLinePainter extends CustomPainter {
   final int? active;
   final List<LabGradePoint> points;
   final int scale;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final line = Paint()
-      ..color = AppTokens.primary
-      ..strokeWidth = 2.5
-      ..style = PaintingStyle.stroke;
+  (double, double) get limits {
     // Keep the full scale in the LAB. At home use the labelled range for
     // legibility, with one grade of vertical space even for a flat series.
     final values = points
@@ -280,6 +283,16 @@ class GradeLinePainter extends CustomPainter {
         ? (scale - 1).toDouble()
         : math.max(1.0, values.reduce(math.max) - top);
     final floor = math.min(top, scale - span);
+    return (floor, span);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final line = Paint()
+      ..color = AppTokens.primary
+      ..strokeWidth = 2.5
+      ..style = PaintingStyle.stroke;
+    final (floor, span) = limits;
     if (active != null) {
       for (final y in [12.0, size.height / 2, size.height - 12]) {
         canvas.drawLine(

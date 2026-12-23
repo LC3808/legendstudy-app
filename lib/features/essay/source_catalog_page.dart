@@ -481,7 +481,10 @@ class _SourceSelectionState extends ConsumerState<_SourceSelection>
                               '나의 첨삭 기록 ›',
                               '/lab/essay/history',
                             );
-                            final lab = menu('나의 논술랩 ›', '/lab/essay/growth');
+                            final lab = menu(
+                              '나의 논술 LAB ›',
+                              '/lab/essay/growth',
+                            );
                             final balance = ref
                                 .watch(creditBalanceProvider)
                                 .value;
