@@ -1,0 +1,166 @@
+{
+  "source": {
+    "name": "경희대학교",
+    "pdf_pages": [
+      4,
+      5,
+      6,
+      26,
+      27,
+      28,
+      29
+    ],
+    "posted": "2026-05-13",
+    "sha256": "6a5226774a481cbc632422074fd60811de9ac2a7fee77033dcaa6919dea2bac0",
+    "source_title": "2026학년도 입학전형 통계자료",
+    "university_id": "b401cc24-dd17-575e-8ac6-0fd8c9c8405d",
+    "url": "https://iphak.khu.ac.kr/file/download.do?ofn=2026%ED%95%99%EB%85%84%EB%8F%84+%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95+%ED%86%B5%EA%B3%84%EC%9E%90%EB%A3%8C_%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EA%B3%B5%EC%A7%80%EC%9A%A9.pdf&sfn=20260513054627045_2026%ED%95%99%EB%85%84%EB%8F%84+%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95+%ED%86%B5%EA%B3%84%EC%9E%90%EB%A3%8C_%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EA%B3%B5%EC%A7%80%EC%9A%A9.pdf"
+  },
+  "year": 2026,
+  "stage": "PENDING_SCOPE_REVIEW",
+  "raw_redistribution": false,
+  "public": false,
+  "prediction_allowed": false,
+  "comparison_allowed": false,
+  "locator": "PDF spread page, table 1 left or 2 right, 1-based body row and value column (unit excluded)",
+  "eligible_official_values": 2678,
+  "withheld_non_numeric": 48,
+  "reference_only_2025": {
+    "reported": 465,
+    "dash_unspecified": 9,
+    "prior_duplicate_import": false
+  },
+  "rows_sha256": "ad8cd82d8417a4256f142843a016e18d5d61b6823c465d4740a4d7f38b0c5d38",
+  "annual_series_verified": 106,
+  "annual_series_evidence": "series96.json",
+  "annual_series_scope": "지역균형 모집단위 53개 × 경쟁률·모집인원, 2025–2026",
+  "statistics_pdf_alone_series": 0,
+  "personal_contracts": 0,
+  "statistics_pdf_alone_blockers": [
+    "campus not given per row",
+    "prior route and scoring rules not independently confirmed",
+    "경영회계계열 2025 split comparators excluded"
+  ],
+  "explicit_changes": [
+    {
+      "pdf_page": 25,
+      "unit": "국제학과",
+      "2026": "나군",
+      "2027": "가군"
+    }
+  ],
+  "scopes": [
+    {
+      "phase": "수시",
+      "track_counts": {
+        "학생부교과[지역균형전형]": 79
+      },
+      "source_pages": [
+        4,
+        5,
+        6
+      ],
+      "status_counts": {
+        "reported": 1106
+      },
+      "metrics": [
+        "모집인원",
+        "지원인원",
+        "경쟁률",
+        "충원예비번호",
+        "충원비율",
+        "환산점수50%컷",
+        "환산점수70%컷",
+        "환산만점",
+        "수능최저충족인원",
+        "수능최저충족률",
+        "실질경쟁률",
+        "학생부등급50%컷",
+        "학생부등급70%컷",
+        "학생부등급평균"
+      ]
+    },
+    {
+      "phase": "정시",
+      "track_counts": {
+        "가군 수능위주": 46,
+        "나군 수능위주": 35
+      },
+      "source_pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "status_counts": {
+        "reported": 1572,
+        "dash_unspecified": 48
+      },
+      "metrics": [
+        "모집인원",
+        "지원인원",
+        "경쟁률",
+        "충원예비번호",
+        "충원비율",
+        "환산점수50%컷",
+        "환산점수70%컷",
+        "환산만점",
+        "확률과통계응시비율",
+        "미적분응시비율",
+        "기하응시비율",
+        "사탐응시비율",
+        "과탐응시비율",
+        "사탐과탐혼합응시비율",
+        "국수탐평균백분위70%컷",
+        "국어백분위평균",
+        "수학백분위평균",
+        "탐구백분위평균",
+        "국수탐백분위평균",
+        "영어등급평균"
+      ]
+    }
+  ],
+  "partial_definitions": [
+    {
+      "phase": "수시",
+      "pdf_pages": [
+        4,
+        5,
+        6
+      ],
+      "population": "최종등록자 컷과 합격자 평균 구분",
+      "scope": "지역균형전형 학생부등급",
+      "subjects": {
+        "자율·자유전공/인문·자연": "국어 영어 수학 사회 과학 한국사 전 과목 평균",
+        "예술·체육": "국어 영어 전 과목 평균"
+      },
+      "missing": [
+        "학기",
+        "학점가중",
+        "환산공식",
+        "컷 분모 및 동점 처리",
+        "등급체계 확정",
+        "모집단위별 계열 매핑"
+      ]
+    },
+    {
+      "phase": "정시",
+      "pdf_pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "population": "최종등록자 및 그중 상위 80% 별도",
+      "scope": "가군 및 나군 수능위주 국수탐 평균",
+      "definition": "계열별 반영 영역에서 영어를 제외한 백분위 평균",
+      "missing": [
+        "탐구 반영 방식",
+        "환산공식",
+        "컷 분모 및 동점 처리",
+        "계열별 반영영역 매핑",
+        "상위 80% 선발 기준"
+      ]
+    }
+  ]
+}

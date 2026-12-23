@@ -1,9 +1,34 @@
+import 'dart:io';
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:legendstudy_app/features/internal_admissions/admission_history_page.dart';
 import 'package:legendstudy_app/features/internal_admissions/admission_history_graphs.dart';
 
 void main() {
+  const file = String.fromEnvironment('TRACK_C_HISTORY');
+  if (file.isNotEmpty) {
+    test('private official history round trip', () {
+      final all = jsonDecode(File(file).readAsStringSync()) as List;
+      expect(all, hasLength(53));
+      for (final dto in all) {
+        final rows =
+            expandAdmissionHistory(dto as Map<String, dynamic>)['records']
+                as List<Map<String, dynamic>>;
+        expect(admissionPublishedSeries(rows, rows.first).map((p) => p.label), [
+          '2025',
+          '2026',
+        ]);
+        expect(admissionPublishedSeries(rows, rows.last).map((p) => p.label), [
+          '2025',
+          '2026',
+        ]);
+        expect(rows.last['comparison_contract']['comparison_allowed'], false);
+        expect(rows.first['comparison_contract']['comparison_allowed'], false);
+      }
+    });
+  }
   Map<String, dynamic> row({
     String metric = 'competition_ratio',
     Object? value = '3.2',
@@ -19,6 +44,22 @@ void main() {
     'route': {'university_id': 'u', 'campus': 'c', 'admission_year': year},
     'locator': {'section': 'results', 'table_index': table},
   };
+  test('explicit official series must agree on every observation', () {
+    final a = row();
+    final b = row(year: 2026)
+      ..['comparison_contract'] = {'official_series_id': 'b'};
+    expect(admissionPublishedSeries([a, b], a), isEmpty);
+    expect(
+      admissionPublishedSeries([
+        a,
+        {
+          ...b,
+          'comparison_contract': {'official_series_id': null},
+        },
+      ], a),
+      isEmpty,
+    );
+  });
   test('year gaps and conflicting observations are not interpolated', () {
     final a = row(year: 2023);
     final rows = [a, row(year: 2025, value: '0')];

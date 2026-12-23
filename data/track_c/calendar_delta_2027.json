@@ -1,0 +1,469 @@
+{
+  "year": 2027,
+  "source_kind": "정시 모집요강",
+  "checked_on": "2026-12-23",
+  "public": false,
+  "verification_status": "PENDING",
+  "comparison_allowed": false,
+  "prediction_allowed": false,
+  "operation": "ADD",
+  "source_board": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/dataView.asp?BBS_NO=3519&s_data=",
+  "board_sha256": "482c40c8672b76a61566545bd1e35d439ecce12275cf5743416d47b9e3d8bee2",
+  "sources": [
+    {
+      "university": "연세대학교",
+      "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "campus": "서울",
+      "source_url": "https://www2.yonsei.ac.kr/entrance/2027/jungsi/docu/2027_jungsi_plan(260901).pdf",
+      "sha256": "5bd1a598053e95648029499a887fbf385168fae412e670f57eaab9fde71303e0",
+      "pdf_pages": [
+        15,
+        16,
+        20,
+        21
+      ],
+      "events": [
+        {
+          "event_type": "APPLICATION_PERIOD",
+          "scope": "정시 인터넷 접수",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "apply",
+          "event_key": "c756080b-f65c-54d9-a81e-d227734f2cd2",
+          "start": "2027-01-04T10:00:00+09:00",
+          "end": "2027-01-06T17:00:00+09:00"
+        },
+        {
+          "event_type": "DOCUMENT_SUBMISSION",
+          "scope": "학생부·검정고시 합격증명서 온라인 제공 동의 해당자",
+          "pdf_pages": [
+            16
+          ],
+          "locator": "consent",
+          "event_key": "f92213d4-0e32-5274-ae61-39aaeb1f3834",
+          "start": "2027-01-04T10:00:00+09:00",
+          "end": "2027-01-06T17:00:00+09:00"
+        },
+        {
+          "event_type": "DOCUMENT_SUBMISSION",
+          "scope": "해당자 PDF 업로드",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "upload",
+          "event_key": "a09d96d6-c5f1-5359-ad15-37140d3087ae",
+          "start": "2027-01-04T10:00:00+09:00",
+          "end": "2027-01-07T17:00:00+09:00"
+        },
+        {
+          "event_type": "PRACTICAL",
+          "scope": "체능계열 실기 대상자",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "sports",
+          "event_key": "fc3b91b5-8d25-5261-b428-2ae472c29f18",
+          "start": "2027-01-13",
+          "end": "2027-01-15"
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "체육교육학과",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "pe",
+          "event_key": "1ed920cf-15f3-5ffa-aa45-98b6ff3c0ce0",
+          "date": "2027-01-15"
+        },
+        {
+          "event_type": "PRACTICAL",
+          "scope": "음악대학 전 모집단위",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "music",
+          "event_key": "57173a8f-00b8-5c8b-9b33-d40a8472db06",
+          "start": "2027-01-18",
+          "end": "2027-01-24"
+        },
+        {
+          "event_type": "STAGE_RESULT",
+          "scope": "의예과·국제계열 2단계 평가 대상자 발표",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "stage",
+          "event_key": "6d783d94-41bf-53da-985d-11dfee700175",
+          "date": "2027-01-15",
+          "stage": 1
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "의예과 2단계 대상자",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "medicine",
+          "event_key": "080dca45-39d1-5784-8dc5-68a423787d70",
+          "date": "2027-01-17"
+        },
+        {
+          "event_type": "INTERVIEW",
+          "scope": "국제계열 2단계 대상자",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "international",
+          "event_key": "99aed023-3c24-56d6-ab29-be98e9af811b",
+          "date": "2027-01-17"
+        },
+        {
+          "event_type": "INITIAL_RESULT",
+          "scope": "최초합격 발표",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "first",
+          "event_key": "65381ed7-7539-50e5-9ebf-2cd53e56e1e0",
+          "at": "2027-02-05T14:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "최초합격자 등록",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "register",
+          "event_key": "015f7717-50df-577d-bf50-b0a7c1a3d1aa",
+          "start": "2027-02-10",
+          "end": "2027-02-12T16:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "1차 충원 발표 · 08시 이전",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "offer1",
+          "event_key": "b2e3f978-0a05-5431-ac57-feba66135c90",
+          "before": "2027-02-15T08:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "1차 충원 등록",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "register1",
+          "event_key": "bafd1c26-ac60-535b-acaa-d5ababae237c",
+          "start": "2027-02-15T09:30:00+09:00",
+          "end": "2027-02-15T14:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "2차 충원 발표 · 08시 이전",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "offer2",
+          "event_key": "6bb6a5cc-24be-56d5-bbc6-8deece395e84",
+          "before": "2027-02-16T08:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "2차 충원 등록",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "register2",
+          "event_key": "02eab8c5-0355-52b6-87d8-f41f82f456f9",
+          "start": "2027-02-16T09:30:00+09:00",
+          "end": "2027-02-16T14:00:00+09:00"
+        },
+        {
+          "event_type": "ADDITIONAL_RESULT",
+          "scope": "3차 이후 전화 충원",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "phone",
+          "event_key": "058ebcf2-5b47-5d2d-b9da-604a11eacf68",
+          "not_before": "2027-02-16T15:00:00+09:00",
+          "end": "2027-02-17T18:00:00+09:00"
+        },
+        {
+          "event_type": "REGISTRATION_DEADLINE",
+          "scope": "3차 이후 등록 범위 · 차수별 개별 마감 우선",
+          "pdf_pages": [
+            20
+          ],
+          "locator": "phone_window",
+          "event_key": "7f31b0aa-53a8-53c9-aaa7-2e97ee2a9a5e",
+          "start": "2027-02-17T09:30:00+09:00",
+          "end": "2027-02-18T16:00:00+09:00",
+          "individual_deadline": true
+        },
+        {
+          "event_type": "OTHER",
+          "scope": "서울캠퍼스 등록 포기 신청기한",
+          "pdf_pages": [
+            21
+          ],
+          "locator": "withdraw",
+          "event_key": "1b010eb8-1a59-504a-aafe-27d3d07744a3",
+          "by": "2027-02-17T14:00:00+09:00"
+        },
+        {
+          "event_type": "DOCUMENT_SUBMISSION",
+          "scope": "최종합격자 업로드 서류 원본 제출",
+          "pdf_pages": [
+            15
+          ],
+          "locator": "originals",
+          "event_key": "2bdd1165-f183-5a91-b186-f56f85499a3c",
+          "by": "2027-02-24"
+        }
+      ]
+    }
+  ],
+  "admission_elements": {
+    "phase": "정시",
+    "group": "가",
+    "track": "일반전형",
+    "rules": [
+      {
+        "scope": "인문계열",
+        "guide_pages": [
+          23,
+          24
+        ],
+        "csat_type": 1,
+        "first_stage_multiple": null,
+        "final_points": {
+          "csat": 950,
+          "school": 50,
+          "interview": 0,
+          "practical": 0
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      },
+      {
+        "scope": "자연계열(의예 제외)",
+        "guide_pages": [
+          23,
+          24
+        ],
+        "csat_type": 2,
+        "first_stage_multiple": null,
+        "final_points": {
+          "csat": 950,
+          "school": 50,
+          "interview": 0,
+          "practical": 0
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      },
+      {
+        "scope": "상경대학·생활과학대학·간호대학",
+        "guide_pages": [
+          23,
+          24
+        ],
+        "csat_type": 3,
+        "first_stage_multiple": null,
+        "final_points": {
+          "csat": 950,
+          "school": 50,
+          "interview": 0,
+          "practical": 0
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      },
+      {
+        "scope": "의예과",
+        "guide_pages": [
+          25,
+          26
+        ],
+        "csat_type": 2,
+        "first_stage_multiple": 2.5,
+        "final_points": {
+          "csat": 900,
+          "school": 50,
+          "interview": 50,
+          "practical": 0
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      },
+      {
+        "scope": "언더우드국제대학",
+        "guide_pages": [
+          25,
+          26
+        ],
+        "csat_type": 3,
+        "first_stage_multiple": 3,
+        "final_points": {
+          "csat": 900,
+          "school": 50,
+          "interview": 50,
+          "practical": 0
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      },
+      {
+        "scope": "체육교육학과",
+        "guide_pages": [
+          28,
+          29
+        ],
+        "csat_type": 3,
+        "first_stage_multiple": null,
+        "final_points": {
+          "csat": 850,
+          "school": 0,
+          "interview": 50,
+          "practical": 100
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      },
+      {
+        "scope": "스포츠응용산업학과",
+        "guide_pages": [
+          28,
+          29
+        ],
+        "csat_type": 3,
+        "first_stage_multiple": null,
+        "final_points": {
+          "csat": 900,
+          "school": 0,
+          "interview": 0,
+          "practical": 100
+        },
+        "total": 1000,
+        "track_link": null,
+        "qualification_verified": false
+      }
+    ],
+    "eligibility": "고교 졸업·2027년 2월 졸업예정 또는 법령상 동등 이상 학력 및 필수 수능 응시",
+    "required": [
+      "국어",
+      "수학",
+      "영어",
+      "한국사",
+      "사회·과학탐구 자유선택 2과목"
+    ],
+    "conditions": {
+      "언더우드학부(생명과학공학)": "수시 미충원 시 선발 (25쪽)",
+      "체육교육학과": "실기 면제 별도 심사 (31쪽)",
+      "의예과": "대면 및 현장 녹화 면접 (26쪽)",
+      "국제계열": "영어 제시문 현장 녹화 면접 (26쪽)"
+    },
+    "school": {
+      "guide_pages": [
+        46,
+        47
+      ],
+      "scope": "학생부 50점 적용 범위만",
+      "subjects": "전 과목",
+      "grade_scale": 9,
+      "method": "기본 40점과 두 과목군별 이수단위 가중평균, 미인정 출결 감점",
+      "exceptions": "과학탐구실험은 절대평가군, 이수 여부만 표시된 과목 제외. 비교평가 대상 별도 확인",
+      "semesters": null
+    },
+    "not_verified": [
+      "학생부종합",
+      "수능최저",
+      "논술",
+      "모집단위별 UUID 연결"
+    ]
+  },
+  "csat": {
+    "source_url": "https://www2.yonsei.ac.kr/entrance/2027/jungsi/docu/2027ksat.pdf",
+    "sha256": "c895eeacccea2553b6588419f383bc66f6a2270dca3c76230a0c3a61fa7dd9a3",
+    "enabled": false,
+    "scope": "서울 가군 일반전형 위 7개 범위",
+    "input_basis": "국어·수학 표준점수, 탐구 백분위 변환, 영어·한국사 등급",
+    "english_by_grade": [
+      100,
+      95,
+      87.5,
+      75,
+      60,
+      40,
+      25,
+      12.5,
+      5
+    ],
+    "history_deduction_by_grade": [
+      0,
+      0,
+      0,
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "formula": "영역별 점수 합 × 전형별 수능 배점 / 분모 이후 한국사 감점, 소수점 다섯째 자리 반올림",
+    "theoretical_points_only": true,
+    "types": [
+      {
+        "type": 1,
+        "pages": [
+          1
+        ],
+        "korean": 1.5,
+        "math": 1,
+        "inquiry_sum": 1,
+        "bonus": "사회탐구 해당 과목 3%",
+        "denominator": 800
+      },
+      {
+        "type": 2,
+        "pages": [
+          2,
+          3
+        ],
+        "korean": 1,
+        "math": 1.5,
+        "inquiry_sum": 1.5,
+        "bonus": "과학탐구 해당 과목 3%",
+        "denominator": 900
+      },
+      {
+        "type": 3,
+        "pages": [
+          3
+        ],
+        "korean": 1,
+        "math": 1,
+        "inquiry_sum": 0.5,
+        "bonus": "없음",
+        "denominator": 600
+      }
+    ],
+    "percentile_pages": [
+      5,
+      6
+    ],
+    "private_lookup_entries": 101,
+    "private_lookup_sha256": "a3bf6d17196f2c6f0750b2c2c876a0ed2696188e0093623980cbcdb0437e09d1"
+  }
+}

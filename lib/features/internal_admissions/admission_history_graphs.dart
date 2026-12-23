@@ -163,6 +163,11 @@ class _AdmissionHistoryGraphsState extends State<AdmissionHistoryGraphs> {
               style: AppTokens.caption,
             ),
             if (series.isNotEmpty)
+              if (anchor['comparison_contract'] case {
+                'series_note': String note,
+              })
+                Text(note, style: AppTokens.caption),
+            if (series.isNotEmpty)
               AdmissionPublishedTrend(
                 points: series,
                 unit: '${anchor['unit']}',
@@ -206,6 +211,8 @@ List<LabGradePoint> admissionPublishedSeries(
       ].any((v) => v is! String || v.trim().isEmpty)) {
     return [];
   }
+  final contract = anchor['comparison_contract'];
+  final seriesId = contract is Map ? contract['official_series_id'] : null;
   final byYear = <int, List<double?>>{};
   for (final row in rows) {
     final r = row['route'] as Map;
@@ -223,6 +230,16 @@ List<LabGradePoint> admissionPublishedSeries(
       continue;
     }
     final value = double.tryParse('${row['value']}');
+    final other = row['comparison_contract'];
+    if ((contract is Map && contract.containsKey('official_series_id')) ||
+        (other is Map && other.containsKey('official_series_id'))) {
+      if (seriesId is! String ||
+          seriesId.trim().isEmpty ||
+          other is! Map ||
+          other['official_series_id'] != seriesId) {
+        return [];
+      }
+    }
     if (strict &&
         (row['source_url'] is! String ||
             (row['source_url'] as String).trim().isEmpty ||

@@ -1,0 +1,15 @@
+{
+  "stats": {
+    "plan": 288,
+    "ratio_campus_changed": 14,
+    "ratio_links": 568,
+    "existing_exact": 91,
+    "ratio_scope_recovered": 16,
+    "recovered_exact": 6,
+    "remaining_plan": 9592,
+    "remaining_ratios": 15
+  },
+  "sql_sha256": "027059dffb8bc830fb0be2989834b702dc61f267e1afb6e992ed5304153bbb01",
+  "public": false,
+  "conversion": false
+}
