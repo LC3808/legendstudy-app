@@ -1,3 +1,7 @@
+## 12/23 [M9 과목별 분석·맞춤 세트](app67-learning-integration-20261111.md#m9-맞춤-세트-20261223) · PARTIAL
+
+APP·Backend f7312bf9와 WEB 47dce6f 후보 푸시. 23과목 4,855문항을 분류하고 자료 연결 불일치 67건을 보류했다. 격리 DB 설치 후보 4,788문항. APP·WEB 같은 답안의 5문항 채점과 분석 일치, 3문항 WEB 및 비파괴 철회 확인. 실계정 HOLD, 기기 NOT_TESTED, 운영·공개 0건.
+
 ## 12/23 [APP96 최종 UI 개선과 M9 표본](app67-learning-integration-20261111.md#app96-m9-20261223) · PARTIAL
 
 [구조 검토](app96-structure-review-claude-20261223.md)와 [제품 리뷰](app96-product-review-claude-20261223.md) 전문을 보존했다. APP·Backend 0dfd31c3, WEB 1778b9f 후보에 오답·미응답 구분, 입시 한글, 분석 화면과 연계 풀이를 반영했다. 540문항 중 96문항에 근거가 확인됐다. 격리 검증만 진행했다. 기기와 원격 연동은 NOT_TESTED, 실계정과 공개는 HOLD.
