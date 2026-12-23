@@ -1050,3 +1050,12 @@ PARTIAL · 2026-12-18. [공통 디지털화 결정](decisions.md#app94-기출-�
 Owner 실기기 피드백에 따라 교과·과목 구분, 이수 상태, 자료·운영 방식 등 붙어 있던 입력칸에 처음 16dp를 적용했다. 실기기 화면 후속 요청으로 [be86b5f0](https://github.com/LC3808/legendstudy-app/commit/be86b5f00c9973582133e988e6983e5b485539d0)에서 연속 입력칸은 20dp로 넓히고 선택칸 아래 설명은 12dp, 설명에서 다음 칸까지는 16dp를 뒀다. 360dp 폭에서 입력칸 9쌍의 간격을 측정하고 430dp 폭의 [9등급제 합성 화면](evidence/grade-editor-20261222.png)을 확인했다. 숫자 입력과 저장 규칙은 유지한다. 이미 저장한 과목은 학기별 성적 관리에서 행 선택 후 상세 입력 스위치, 일괄 등록은 교과 · 상세 항목에서 원점수와 만점을 입력한다.
 
 [78e05867](https://github.com/LC3808/legendstudy-app/commit/78e05867c7bb39ae123305b1a975474a7d66b2a8) · codex/grade-field-spacing-20261222, APP94 후보 d20d06ea 기반. IMPLEMENTED·TESTED. Flutter 360dp 간격 검사 및 정정·큰 글자 3 PASS, 변경 파일 Dart analyze PASS. 별도 브랜치에 push. 이번 변경의 Android·iOS 빌드와 실기기 확인 NOT_TESTED, 미병합·UNRELEASED. 기존 출시본과 빌드 유지.
+
+## 입시 C0 20261223
+
+[공식 입시 자료 결정](decisions.md#2026-12-12-공식-입시-자료-구축과-운영-준비)과 [설계 §A-4](https://github.com/LC3808/legendstudy-app/blob/922dec443040b54864c1f9a41bdb7d0e4b571529/wiki/admissions-service-design-20261223.md)에 따른 저장소 보존 DONE. 기준 e782a722에서 [eb62cf6c](https://github.com/LC3808/legendstudy-app/commit/eb62cf6c022d9122a2ad20eeb158777e9ef02d19)로 선별 편입. main de2cc8dc의 건국 GLOCAL 근거 1개는 동일해 유지. 나머지 55개 추가, 수정·삭제 0.
+
+- data/internal_admissions 12개, tool/internal_admissions 28개, supabase/candidates 아래 internal_admissions_phase1 7개와 internal_admissions_calendar_20261212 9개. 두 원격 보존 브랜치 codex/app94-exam-backend 및 codex/internal-lab-phase1-20261212의 해당 경로는 기준과 동일하며 둘 다 유지. APP95 ed83b645의 calendar_test.py·일정 test-result.json 수정과 sync 추가 6개는 해당 브랜치에 유지. 향후 통합 시 이 변경을 보존한다.
+- Git 원본과 편입 파일 SHA256 56/56 일치. 커밋 본문에 경로순 공통 해시 목록을 기록했다. 입결 records 13,551개, 고유 route_id 2,668개, 2028 모집 4,204값, 고유 (university_id, unit) 875쌍, catalog key 7개 재계수 PASS. 28,460,887바이트 입결 파일은 기존 Git 객체 그대로 유지.
+- [기본 40개](assets/official-data-20261212/verification.json)와 [확장 12개](assets/admissions-expansion-20261212/verification.json)는 12/12 기록이다. 12/23 Downloads/LegendStudy_OfficialAdmissions_20261212 경로 부재. official-source-snapshot.tar.gz 및 official-source-expansion-20261212.tar.gz 실물 무결성 NOT_TESTED. 재현 전 비공개 백업에서 찾아 각 기록의 bytes·SHA256 대조 필요. 원문 Git 편입·공개 재배포 금지 유지.
+- 공개 자료 관측과 파생값의 출처·판본을 유지하고 과거 기록을 갱신하지 않았다. 학생 식별·지원·결과·동의 범위 변경 없음. Track A·B, APP95, APP/WEB UI 변경 없음. 운영 DB 반입·RPC 배포·환산 활성화 없음.

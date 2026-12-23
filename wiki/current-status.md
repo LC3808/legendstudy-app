@@ -1,5 +1,7 @@
 # Current Status
 
+12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) 56파일 보존 DONE. 원문 압축본 2개 기존 경로 미발견, 복구 확인 필요. 환산 OFF.
+
 12/23 [APP95](app-release-89-preparation-20261125.md#app95-20261223) BUILT · [PDF](operations-commercial-20261113.md#pdf-1425-20261223)·[2015+](task03-result-ux-20261111.md#2015-20261223) 배포 대기.
 
 12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE.

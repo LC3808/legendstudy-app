@@ -1,3 +1,7 @@
+## 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) 자산 보존 DONE
+
+e782a722 → eb62cf6c 55개 추가·1개 동일. SHA256 56/56 및 5개 집계 PASS. 원문 실물 NOT_TESTED. 운영·UI 변경 없음.
+
 ## 12/23 [APP95](app-release-89-preparation-20261125.md#app95-20261223) PARTIAL
 
 스토어 1.0.12 확인. c38e21b5 양 OS BUILT, fed9e8d7 PDF 추가 후보 1425, ed83b645 2015~20 채점 후보 2039·등급 1896. 기기·구버전 보호·운영·제출 대기. 2014 이전 보존.
