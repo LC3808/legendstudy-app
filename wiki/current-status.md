@@ -4,7 +4,7 @@
 
 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 후보 53,357항목·208시리즈. 공개·환산 OFF.
 
-[APP96 3차](app67-learning-integration-20261111.md#app96-3차-20261223) PARTIAL · 실계정·운영 보류.
+[APP96 3차](app67-learning-integration-20261111.md#app96-3차-20261223) PARTIAL · 실계정·운영 보류 · [제품리뷰](app96-product-review-claude-20261223.md) P0 2·P1 23.
 
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
@@ -22,7 +22,7 @@
 
 ## 2026-12-12 오답노트
 
-[APP91 출시 DONE](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료): 양OS1.0.9(91) RELEASED·12/12 Owner확인. 운영APPLIED·핵심34PASS 보존. 배포후검증은별도운영 PARTIAL/NOT_TESTED. 콘텐츠160/READY685·premium설계보존.
+[APP91](app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료) 1.0.9(91) RELEASED · [기록](history/status-checkpoints.md#app91-20261212).
 
 ## 2026-12-06 학습 배지·모의고사 성적 통합
 

@@ -7,6 +7,11 @@ New work starts at [Current Status](../current-status.md) and [Task Routing](../
 
 # Current Status
 
+## APP91 20261212
+
+[APP91 출시 DONE](../app-release-89-preparation-20261125.md#2026-12-12-app91-정식-출시-완료): 양OS1.0.9(91) RELEASED·12/12 Owner확인. 운영APPLIED·핵심34PASS 보존. 배포후검증은별도운영 PARTIAL/NOT_TESTED. 콘텐츠160/READY685·premium설계보존.
+
+
 ## 2026-09-23 — Owner device second final UX corrections (current)
 
 - Photo unavailable root cause: a default-false App compile-time gate, not a
