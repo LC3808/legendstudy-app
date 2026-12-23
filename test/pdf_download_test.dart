@@ -1,3 +1,6 @@
+import 'package:legendstudy_app/features/exams/domain/exam_metadata.dart';
+import 'package:legendstudy_app/features/resources/presentation/resource_section.dart';
+
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -6,6 +9,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:legendstudy_app/features/resources/data/pdf_download.dart';
 
 void main() {
+  test('uses execution year and KST for discovery, preserving existing grants separately', () {
+    for (final type in ['csat', 'national_mock', 'evaluation_mock']) {
+      final exam = ExamMetadata(
+        contentItemId: 'a',
+        year: 2024,
+        academicYear: 2025,
+        gradeLevel: 3,
+        examType: type,
+      );
+      expect(
+        recentExamPdf(
+          exam,
+          'question',
+          'pdf',
+          DateTime.utc(2026, 12, 31, 14, 59),
+        ),
+        isTrue,
+      );
+      expect(
+        recentExamPdf(
+          exam,
+          'answer_explanation',
+          'pdf',
+          DateTime.utc(2026, 12, 31, 15),
+        ),
+        isFalse,
+      );
+      expect(
+        recentExamPdf(exam, 'question', 'pdf', DateTime.utc(2023)),
+        isFalse,
+      );
+      expect(
+        recentExamPdf(exam, 'listening_audio', 'mp3', DateTime.utc(2026)),
+        isFalse,
+      );
+    }
+  });
+
   const id = '11111111-1111-4111-8111-111111111111';
   final bytes = Uint8List.fromList(
     '%PDF-1.4\nsynthetic fixture\n%%EOF'.codeUnits,
@@ -22,6 +63,31 @@ void main() {
     'target':
         'https://blog.kakaocdn.net/dna/abc/def/file.pdf?credential=test&signature=test&expires=${DateTime.now().millisecondsSinceEpoch ~/ 1000 + 3600}',
   };
+  test('EBS PDF requires exact verified policy binding', () async {
+    const url =
+        'https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/test_1.pdf';
+    for (final target in [
+      url,
+      '$url?x=1',
+      url.replaceFirst('go3', 'go2'),
+      url.replaceFirst('ebsi', 'example'),
+    ]) {
+      final svc = PdfDownloadService(
+        (_) async => {
+          ...response(),
+          'target': target,
+          'policy': {...allowed(), 'verified_pdf': url},
+        },
+        (_) async => bytes,
+        (_, _) async => true,
+      );
+      if (target == url) {
+        expect(await svc.download(id), isTrue);
+      } else {
+        await expectLater(svc.download(id), throwsStateError);
+      }
+    }
+  });
   test('unknown, missing, unsafe name and digest fail closed', () {
     for (final value in [
       null,

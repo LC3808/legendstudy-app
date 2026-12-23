@@ -74,7 +74,9 @@ final pdfDownloadServiceProvider = Provider<PdfDownloadService>((ref) {
             'resource-download',
             body: {'resource_id': id},
           )).data,
-    loadEphemeralPdf,
+    (uri) => uri.host == 'wdown.ebsi.co.kr'
+        ? loadMappedFile(uri)
+        : loadEphemeralPdf(uri),
     (bytes, name) async =>
         await const MethodChannel('com.legendstudy.app/pdf-download')
             .invokeMethod<bool>('save', {'bytes': bytes, 'name': name}) ??
@@ -104,8 +106,20 @@ class PdfDownloadService {
         throw StateError('denied');
       }
       final policy = PdfDownloadPolicy.parse(reply['policy']);
-      final uri = reply['target'] is String
-          ? safeResolvedPdf(reply['target'] as String)
+      final target = reply['target'];
+      final permission = reply['policy'];
+      final verified = permission is Map<String, Object?>
+          ? permission['verified_pdf']
+          : null;
+      final uri = target is! String
+          ? null
+          : verified == null
+          ? safeResolvedPdf(target)
+          : verified == target &&
+                RegExp(
+                  r'^https://wdown[.]ebsi[.]co[.]kr/W61001/01exam/[0-9]{8}/go[123]/[a-zA-Z0-9_]+[.]pdf$',
+                ).hasMatch(target)
+          ? Uri.parse(target)
           : null;
       if (policy.state != 'ALLOWED' || uri == null) throw StateError('denied');
       if (cancelled?.call() == true) return false;

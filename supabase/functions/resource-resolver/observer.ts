@@ -59,12 +59,22 @@ export function observeHtml(
     if (close) {
       const tag = close[1].toLowerCase();
       if (tag === "a" && anchor) {
-        const key = kakaoIdentity(anchor.href);
+        // Two March 2026 anchors have stale metadata after the filename.
+        // Keep the complete first URL. Never combine query parameters.
+        const href =
+          /^https:\/\/blog\.kakaocdn\.net\/dna\/(?:yEyVJ\/dJMcahRGyZh|wReeb\/dJMcaiXkCYz)\//
+              .test(anchor.href)
+            ? anchor.href.replace(
+              /(&knm=tfile\.pdf) credential=[^&\s]+&amp;expires=\d+&amp;allow_ip=&amp;allow_referer=&amp;signature=[A-Za-z0-9%+/=]+$/,
+              "$1",
+            )
+            : anchor.href;
+        const key = kakaoIdentity(href);
         if (key) {
           attachments.push({
             provider: "kakaocdn",
             sourceResourceKey: key,
-            currentTarget: anchor.href,
+            currentTarget: href,
             mimeType: anchor.mime,
             fileExtension: /\.pdf(?:\s|$)/i.test(anchor.text.trim())
               ? "pdf"

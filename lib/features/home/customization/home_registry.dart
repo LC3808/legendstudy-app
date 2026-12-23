@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import '../presentation/home_components.dart';
 import '../university_news/university_news_widgets.dart';
 import 'home_configuration.dart';
+import 'home_grades.dart';
 
 class HomeCardDefinition {
   const HomeCardDefinition(
@@ -158,5 +159,14 @@ final homeCards = <HomeCardDefinition>[
     (_) => const HomeCsatCard(),
     ['studyController'],
     route: '/lab/csat-mock',
+  ),
+  HomeCardDefinition(
+    'school_grades',
+    '나의 내신',
+    '누적 평균과 최근 학기 등급 변화',
+    Icons.school_outlined,
+    (_) => const HomeGrades(),
+    ['internalGrades'],
+    route: '/lab/school-record',
   ),
 ];

@@ -1,3 +1,4 @@
+import '../../exams/domain/exam_metadata.dart';
 import 'pdf_download_action.dart';
 
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ class ResourceSection extends ConsumerWidget {
     required this.contentSlug,
     required this.contentSourceUrl,
     required this.isArticle,
+    this.exam,
     this.isEssay = false,
     this.onMeaningfulAction,
     super.key,
@@ -25,6 +27,7 @@ class ResourceSection extends ConsumerWidget {
   final String contentItemId;
   final String contentSlug;
   final String contentSourceUrl;
+  final ExamMetadata? exam;
   final bool isArticle;
   final bool isEssay;
   final VoidCallback? onMeaningfulAction;
@@ -108,29 +111,35 @@ class ResourceSection extends ConsumerWidget {
                                         true &&
                                     item.sourceLabel != item.displayTitle)
                                   Text(item.sourceLabel!),
-                                if (const {
-                                  '1700',
-                                  '1574',
-                                  '1649',
-                                  '1706',
-                                  '1710',
-                                  '1509',
-                                  '1618',
-                                  '1487',
-                                  '1686',
-                                  '1516',
-                                  '1634',
-                                  '1507',
-                                  '1501',
-                                  '1525',
-                                  '1483',
-                                  '1665',
-                                  '1485',
-                                  '1435',
-                                }.contains(
-                                  Uri.tryParse(contentSourceUrl)?.path
-                                      .replaceAll('/', ''),
-                                ))
+                                if (recentExamPdf(
+                                      exam,
+                                      item.resourceType,
+                                      item.fileExtension,
+                                      DateTime.now(),
+                                    ) ||
+                                    const {
+                                      '1700',
+                                      '1574',
+                                      '1649',
+                                      '1706',
+                                      '1710',
+                                      '1509',
+                                      '1618',
+                                      '1487',
+                                      '1686',
+                                      '1516',
+                                      '1634',
+                                      '1507',
+                                      '1501',
+                                      '1525',
+                                      '1483',
+                                      '1665',
+                                      '1485',
+                                      '1435',
+                                    }.contains(
+                                      Uri.tryParse(contentSourceUrl)?.path
+                                          .replaceAll('/', ''),
+                                    ))
                                   PdfDownloadAction(
                                     resourceId: item.id,
                                     contentSlug: contentSlug,
@@ -321,4 +330,31 @@ class _ResolvedPdfActionState extends ConsumerState<_ResolvedPdfAction> {
         ),
     ],
   );
+}
+
+// Only determines whether to ask the server. The current permission is authoritative.
+bool recentExamPdf(
+  ExamMetadata? exam,
+  String type,
+  String? extension,
+  DateTime now,
+) {
+  final year = exam?.year;
+  final current = now.toUtc().add(const Duration(hours: 9)).year;
+  return year != null &&
+      year >= current - 2 &&
+      year <= current &&
+      const {1, 2, 3}.contains(exam?.gradeLevel) &&
+      const {
+        'csat',
+        'national_mock',
+        'evaluation_mock',
+      }.contains(exam?.examType) &&
+      const {
+        'question',
+        'answer',
+        'explanation',
+        'answer_explanation',
+      }.contains(type) &&
+      extension?.toLowerCase() == 'pdf';
 }

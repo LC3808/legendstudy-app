@@ -246,6 +246,7 @@ class _ContentDetailPageState extends ConsumerState<ContentDetailPage>
                             source: 'materials',
                           ),
                         ResourceSection(
+                          exam: item.exam,
                           contentItemId: item.id,
                           isEssay: item.contentType == 'university_essay',
                           contentSlug: item.slug,

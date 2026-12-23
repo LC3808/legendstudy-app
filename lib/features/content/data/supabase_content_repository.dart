@@ -80,7 +80,7 @@ class SupabaseContentRepository implements ContentRepository {
   Future<ContentItem?> fetchContentBySlug(String slug) async {
     final row = await client
         .from('content_items')
-        .select(projection)
+        .select('$projection,${DiscoveryPolicy.examProjection}')
         .eq('is_active', true)
         .eq('slug', slug)
         .maybeSingle();
