@@ -1,3 +1,7 @@
+## 12/23 [APP96 3차](app67-learning-integration-20261111.md#app96-3차-20261223) · PARTIAL
+
+APP 74de19ed와 WEB 99502ad 후보를 푸시했다. 홈·LAB 그래프와 학생 용어, 목표와 오답 흐름을 개선했다. 경희대 정시 53개 경로는 격리 조회에만 연결했다. 실계정과 운영은 보류 중이다. 기기 잠금과 연결 중단으로 3차 iPhone 미검증, Claude 검토 미완료.
+
 ## 12/23 [APP96 2차 통합](app67-learning-integration-20261111.md#app96-2차-통합-20261223) · PARTIAL
 
 APP·Backend 816e4e34, WEB a8231a0 후보. 32개 계약 대조, 학기·학습 그래프와 목표 revision, 반복 손실·논술 집계, 입결 표시 보완. 격리 통합 설치·철회 및 iPhone QA 목표 조작 PASS. 실계정 보류. 추가 운영 설치·일반 공개·스토어 제출 없음.
