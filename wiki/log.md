@@ -1,3 +1,7 @@
+## 12/23 [입시 LAB 사전 검사](internal-lab-phase0-20261212.md#track-c-v2-20261223) · [APP95 콘솔](app-release-89-preparation-20261125.md#app95-v4-20261223)
+
+설계 PR #15 병합 c1087dfa. 운영 01 읽기 전용 PASS, 설치·배포 미실행. 1cb1547d에서 2028 모집값 37,588개와 정시 비율 1,454행을 비공개 후보로 추가하고 변경 감지 연결 준비. APP95 Android 검토 중, iOS 제출 준비 화면 확인.
+
 ## 12/23 [입시 LAB V2](internal-lab-phase0-20261212.md#track-c-v2-20261223)
 
 APP·Backend 013b75f1, WEB a025c8e 전용 브랜치에 구현. 독립 목표와 공개 입결, 격리 SQL 적용·롤백 및 클라이언트 검증. 운영 변경·실계정 교차 검증·출시 대기.

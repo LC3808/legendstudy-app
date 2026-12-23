@@ -682,3 +682,11 @@ Owner 지시로 351d08d1 그대로 양 OS 1.0.13(95) 재빌드. 출시 입력 �
 - iOS BUILT. IPA codesign deep strict 및 번들·버전 확인. SHA256 71579c43a6426679ad15480e2a677f15ca193e7532151204e0197489df8473cd.
 - 두 플랫폼 모두 TESTED 부분, UPLOADED·SUBMITTED·APPROVED·RELEASED 미진행. Gradle·AGP·Kotlin 및 flutter_tts 향후 호환 경고 있음. 실기기 확인과 별도 제출 승인 대기.
 - Android AAB는 직전 파일과 SHA256 동일. jarsigner verified, 자체 서명 체인·타임스탬프 부재·JarInputStream manifest 등 경고 출력도 이전과 동일. iOS Apple Distribution 서명 확인.
+
+### 12/23 Track C 준비 중 APP95 콘솔 관찰
+
+2026-12-23 KST. 1.0.13(95) 로컬 최종 서명본 기준 351d08d1. 기존 내신 위젯·입력 간격, 2015~2026 자동채점 180회 및 최근 3개년 다운로드 유지. 제출 파일의 바이트 동일성은 미확인. Track C 기능이나 빌드를 추가하지 않았다.
+
+- Android Google Play Console 게시 개요에서 프로덕션 1.0.13(95) 전체 출시 시작이 검토 중인 변경사항으로 표시됐다. UPLOADED · SUBMITTED · APPROVAL_PENDING. 최근 게시일 12/18. 95 승인·출시 미확인.
+- iOS App Store Connect 배포 화면에서 1.0.13(95) 제출 준비 중, 1.0.12(94) 배포 준비됨을 확인했다. 당시 95 선택 빌드가 보이지 않았고 이후 탭이 닫혀 최신 업로드·제출 상태는 RELEASE_CONFIRMATION_PENDING. 95 승인·출시 미확인. 두 콘솔 모두 조회만 했다.
+- 입시 LAB은 별도 1.0.14(96) 후보. 실기기 검증 및 제출 이력 재확인 전 버전 확정·빌드·업로드·제출 없음.

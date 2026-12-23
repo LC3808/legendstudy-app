@@ -1,8 +1,8 @@
 # Current Status
 
-12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) 시뮬레이터 확인·재빌드 완료 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
+12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) Android 검토 중·iOS 제출 준비 확인 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
 
-12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영·실계정 대기. 환산 OFF.
+12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 설계 병합·사전 검사 PASS. DB 적용 대기. 환산 OFF.
 
 12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE.
 
