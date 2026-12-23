@@ -728,3 +728,7 @@ NEXT_PUBLIC_WRONG_NOTE_ENABLED=true NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_
 ### M9 확대 검증 20261223
 
 1.0.14(96) 후보 [APP·Backend 2f0e28d9](https://github.com/LC3808/legendstudy-app/commit/2f0e28d924417b2977378fffdcb2375a58069793) 및 [WEB 2ef95e9](https://github.com/LC3808/legendstudy-lab/commit/2ef95e9f34d1718523cedbc853837c8dad4f4012). [M9.3 설치 순서와 검증](app67-learning-integration-20261111.md#m9-확대-20261223)을 따른다. 양 플랫폼 IMPLEMENTED, TESTED는 격리 범위다. APP95 및 기존 플래그 유지. 실계정 HOLD, 실기기 및 비공개 QA 호스트 NOT_TESTED. 운영 설치·WEB 공개 DEPLOYMENT_PENDING. 서명 빌드·업로드·제출은 진행하지 않았다.
+
+### M9 연습 검증 20261224
+
+APP96 1.0.14(96) 후보 [APP·Backend bed8e2bb](https://github.com/LC3808/legendstudy-app/commit/bed8e2bbe368d20726e53504f5efdf20362aa1ff) 및 [WEB 370da7f](https://github.com/LC3808/legendstudy-lab/commit/370da7fd145ba0cf9fadab76dfe267d01724c64c). [M9.4 격리 검증과 설치 순서](app67-learning-integration-20261111.md#m9-연습-20261224) 참조. Android·iOS 공통 구현 IMPLEMENTED, TESTED는 Flutter 및 격리 환경에 한정한다. 실기기와 비공개 QA 호스트 NOT_TESTED, 실계정 HOLD. 이 변경의 서명 빌드·업로드·제출·승인·출시 이력 없음. 운영 설치·WEB 공개 DEPLOYMENT_PENDING. APP95 상태와 배포 설정은 그대로다.
