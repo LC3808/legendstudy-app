@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) · [검증 화면과 리뷰 대응](app67-learning-integration-20261111.md#app96-최종-검증-20261224)
+
 12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) BUILT · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
 
 APP93 [수능 LAB 직접 입력·통합 성적 기록·내신 연동·검증](suneung-lab-manual-score-input-ui-2026-12-16.md)

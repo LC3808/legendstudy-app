@@ -1,3 +1,7 @@
+## 12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) · PARTIAL
+
+PR #18 Wiki 병합. 후보 83735d29·815ff24에 분석·연습 복구와 빌드 조건 반영. iPhone 17 및 로컬 APP·WEB 확인, 경희대 정시 53경로 격리 조회. 운영·실계정·배포·스토어 보류.
+
 ## 12/24 [APP96 최종 제품 리뷰](app96-final-review-claude-20261224.md) Claude
 
 bed8e2bb·370da7f·b09db0f9 기준 대조 PASS, §3 수치 coverage_v4.json 일치. P0 0건·P1 8건·P2 13건. 캡처 4종 중 후보 빌드 화면은 1장뿐이어서 강점·보완 판정과 PDF 본문은 NOT_TESTED. 제품 코드 변경 0.

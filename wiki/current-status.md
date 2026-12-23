@@ -6,6 +6,8 @@
 
 [M9 17,081](app67-learning-integration-20261111.md#m9-연습-20261224) PARTIAL · 실계정·운영 보류 · [최종리뷰](app96-final-review-claude-20261224.md) P0 0·P1 8.
 
+12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) PARTIAL · 83735d29/815ff24 · iPhone 17 일부 확인, Android·스토어 96 미확인. 설치·실계정·공개 HOLD.
+
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
 [12/12 사업 전략](roadmap-monetization-and-in-app-learning.md#2026-12-12-사용자-확보-우선과-통합-프리미엄): 무료우선·통합후공동출시·신규구독HOLD.

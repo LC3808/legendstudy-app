@@ -732,3 +732,62 @@ NEXT_PUBLIC_WRONG_NOTE_ENABLED=true NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_
 ### M9 연습 검증 20261224
 
 APP96 1.0.14(96) 후보 [APP·Backend bed8e2bb](https://github.com/LC3808/legendstudy-app/commit/bed8e2bbe368d20726e53504f5efdf20362aa1ff) 및 [WEB 370da7f](https://github.com/LC3808/legendstudy-lab/commit/370da7fd145ba0cf9fadab76dfe267d01724c64c). [M9.4 격리 검증과 설치 순서](app67-learning-integration-20261111.md#m9-연습-20261224) 참조. Android·iOS 공통 구현 IMPLEMENTED, TESTED는 Flutter 및 격리 환경에 한정한다. 실기기와 비공개 QA 호스트 NOT_TESTED, 실계정 HOLD. 이 변경의 서명 빌드·업로드·제출·승인·출시 이력 없음. 운영 설치·WEB 공개 DEPLOYMENT_PENDING. APP95 상태와 배포 설정은 그대로다.
+
+## APP96 출시 준비 20261224
+
+**PARTIAL · 비공개 후보 1.0.14(96) · m9-20261223.4**. [APP·Backend 83735d29](https://github.com/LC3808/legendstudy-app/commit/83735d296958700d1dee79f4abbb6df268a622ef) 및 [WEB 815ff24](https://github.com/LC3808/legendstudy-lab/commit/815ff24529a9b9f3f51fd1a5b46f04e13bf51765)는 각각 codex/app96-personalized에서 bed8e2bb와 370da7f의 후손이다. 제품 main 병합 없음. b09db0f9 기준 [Claude 원문](app96-final-review-claude-20261224.md) PR #18은 Wiki 5파일만 확인하고 a2a5eb66으로 병합했다. #16 [구조](app96-structure-review-claude-20261223.md)와 #17 [제품](app96-product-review-claude-20261223.md)은 main에 동일 blob이 있어 병합 없이 닫았다. [수정·계측·화면](app67-learning-integration-20261111.md#app96-최종-검증-20261224)과 [정시 연결](internal-lab-phase0-20261212.md#경희대-정시-조회-20261224)을 함께 본다.
+
+Android와 iOS는 IMPLEMENTED, TESTED 부분. iOS 분리 QA Profile만 실행했다. 양쪽 정식 BUILT·UPLOADED·SUBMITTED·APPROVED·RELEASED 미진행. WEB은 컴포넌트 검증 부분, 정식 빌드·배포 미진행. 12/24 스토어 전용 API 연결 없음. App Store Connect와 Play Console 브라우저에서 대상 버전 목록을 읽지 못해 96 중복 여부는 두 곳 모두 NOT_TESTED. 번호 유지. [APP95 351d08d1](#1223-app95-제출-활동과-출시-확인)의 12/23 마지막 확인은 Android RELEASED, iOS APPROVAL_PENDING. iOS 최신 심사 변경 여부는 RELEASE_CONFIRMATION_PENDING.
+
+### 실행 설정과 복구
+
+아래가 앞선 12/23 예시를 대체한다. APP96_QA는 개인화·분석 화면 진입 조건이고 APP96_GOALS는 내신·공부시간 목표, APP96_M9는 로그인한 성적 결과에서 연계 분석·연습을 켠다. GOALS와 M9는 상위 QA 조건이 필요하다. INTERNAL_LAB_ENABLED는 내신, WRONG_NOTE_ENABLED는 오답노트, MOCK_DECIMAL_SCORING은 소수점 채점이다. WEB에는 세 APP96 플래그와 오답노트에 NEXT_PUBLIC_ 접두사가 붙고 내신·소수점은 APP의 두 define을 읽지 않는다.
+
+| 환경 | 클라이언트 | 서버 조건 |
+|---|---|---|
+| APP95 호환 | 기존 95 배포 설정 유지. 세 APP96 값 생략 또는 false | 기존 RPC·데이터·로그인과 자료 권한 유지. 강제 업데이트 없음 |
+| 비공개 QA | 아래 6개 APP 값 true, WEB 4개 true, private-qa | 격리 또는 승인된 설치 후 계정 정상·본인 소유·허용 목록과 활성 분류 확인. Track C의 별도 계정 보호도 필요 |
+| 일반 출시 후보 | 동일 기능 true, 별도 스토어 구성 및 WEB release, Preview 값 제거 | **HOLD**. 현재 서버는 QA 전용이다. Owner 승인된 일반 사용자 정책과 관련 자료 권한, related_allowed 및 Track C 게이트 전환 검증 전에는 출하 금지. 허용 계정·일반 계정·타인 데이터·비로그인 검사가 각각 필요 |
+
+```sh
+# QA 전용 앱 ID가 검증된 작업본에서만 실행
+./tool/flutterw run --dart-define-from-file="$APP96_QA_CONFIG" --dart-define=APP96_QA=true --dart-define=APP96_M9=true --dart-define=APP96_GOALS=true --dart-define=WRONG_NOTE_ENABLED=true --dart-define=INTERNAL_LAB_ENABLED=true --dart-define=MOCK_DECIMAL_SCORING=true
+
+# 스토어 설정 점검
+./tool/store-release android --app96 --config "$APP96_STORE_CONFIG" --check
+./tool/store-release ios --app96 --config "$APP96_STORE_CONFIG" --check
+
+# 운영·기기·실계정 검증, 번호·서명 확인과 출시 소스 확정 이후에만 실행
+./tool/store-release android --app96 --config "$APP96_STORE_CONFIG"
+./tool/store-release ios --app96 --config "$APP96_STORE_CONFIG"
+```
+
+APP96_STORE_CONFIG는 기존 production 공개 클라이언트·로그인 설정을 별도 보존하고 위 6개를 JSON boolean true로 둔다. 기존 소수점·결제 등 릴리스 기본값 유지. store-release는 선택 누락·부분 플래그 빌드를 거부한다. --check만으로 서버 이용 가능 여부나 최종 서명이 확인되지는 않는다. 최종 AAB·IPA와 WEB 산출물은 동일 소스·설정·서명·SHA256SUMS를 다시 대조한다.
+
+```sh
+# WEB 공통. 공개 가능한 기존 publishable key와 로그인 제공자 목록만 로컬 환경에서 공급
+export NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_GOALS=true NEXT_PUBLIC_APP96_M9=true NEXT_PUBLIC_WRONG_NOTE_ENABLED=true
+export NEXT_PUBLIC_SUPABASE_URL=https://stlhijzpjfgwwdgunlsd.supabase.co
+export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$LAB_PUBLISHABLE_KEY"
+export NEXT_PUBLIC_SUPABASE_AUTH_PROVIDERS="$LAB_AUTH_PROVIDERS"
+unset NEXT_PUBLIC_AUTH_PREVIEW_ORIGIN NEXT_PUBLIC_AUTH_PREVIEW_SUPABASE_URL NEXT_PUBLIC_LOCAL_QA_ENABLED
+# 비공개 QA 빌드
+export NEXT_PUBLIC_APP96_PRIVATE_ORIGIN=https://app96-qa.legendstudy.com
+export M9_QA_PDF_ORIGIN="$NEXT_PUBLIC_APP96_PRIVATE_ORIGIN"
+APP96_BUILD_MODE=private-qa corepack pnpm run build:app96
+# 일반 출시 승인과 권한 전환 확인 후 별도 깨끗한 환경에서 공통 설정을 적용하고 실행
+unset NEXT_PUBLIC_APP96_PRIVATE_ORIGIN M9_QA_PDF_ORIGIN
+APP96_BUILD_MODE=release corepack pnpm run build:app96
+```
+
+app96-qa.legendstudy.com은 **후보 주소**다. DNS·인증 리디렉션·접근 제어·배포는 미적용이다. 기존 pages.dev Preview는 운영 프로젝트를 계속 거부한다. 전용 빌드는 공개 도메인에서 인증이 닫힌다. 승인 후 전용 HTTPS 호스트 전체를 인증된 QA 사용자에게만 허용하고 정적 WEB과 같은 출처의 /api/materials/exam-paper만 연결한다. Functions 런타임에도 M9_QA_PDF_ORIGIN 동일값, MATH_SUPABASE_URL과 MATH_SUPABASE_PUBLISHABLE_KEY에 위 프로젝트 URL과 공개 키를 넣는다. 서버가 요청 Origin·Bearer·auth 사용자·app96_m9_pdf_allowed·활성 자료·resolver 대상을 검사하고 뷰어가 SHA256 대조 후 연다. 캐시 재사용 때도 권한을 재확인한다. wildcard·서비스 키·비로그인·일반 Preview 확대 없음. Worker 운영 활성화 없음.
+
+비활성화는 전용 호스트 차단과 PDF 원점 제거, 기존 WEB 산출물 복원, 호환 클라이언트 설정으로 재빌드한다. 설치 후 필요시 아래 04를 별도 승인 범위에서만 실행한다. 이미 배포된 앱의 빌드 플래그는 원격 스위치가 아니다. 서버 차단을 유지하며 원인과 보존 상태를 확인한 뒤 검증된 권한만 복구한다.
+
+### 운영 설치 후보와 남은 절차
+
+- 12/24 운영 메타데이터 조회 한정. Track A 오답 목록·상태와 v4 채점 자료·혼합 및 소수점 채점, B 자료 권한 테이블·resource_download_policy_v2, C 보호 RPC 8개와 분석 OFF를 확인했다. internal_admissions_analyze, app96_private, app96 신규 RPC 및 이번 Track C 추가 검토 테이블은 없었다. 기존 설치본 재실행 없음. 실제 설치 직전 사전 검사 및 설치 후 APP95 회귀는 NOT_TESTED.
+- Git 밖 LegendStudy_Private/TrackC_20261223/Additional_candidates/app96_final_20261224에 SQL 16파일. [생성기](https://github.com/LC3808/legendstudy-app/blob/83735d296958700d1dee79f4abbb6df268a622ef/tool/track_c/final96.py)는 기존 app96_integrated 매니페스트 4689a63d…와 M9_20261223/m9-20261223.4 원본 02 SHA256 `2e5f0fab4d3c1ed145af03bfb824824b3326d1f6aef4ff07e7e65cd080b751dd`를 고정한다. 두 원본은 보존했다. 최종 SHA256SUMS 자체 `29614254c6899113e2688b3ff04609f9b5d4894efe506fd48b50d886708ae72d`, 02_install.sql `5b5efac947e84d1f2b188a29d6c71cafe42639e31b3476837e0ff584d9f9e89b`. 16개 대조 및 4개 진입점의 포함 경로·단일 트랜잭션 경계 확인. 격리 검증은 변경분 한정이다.
+- **운영 승인 후에만** 해당 폴더에서 매니페스트 해시와 `shasum -a 256 -c SHA256SUMS`를 확인한다. 승인된 대상에 새 세션으로 `psql -X -v ON_ERROR_STOP=1 -f 파일명`을 쓴다. ① 01_preflight.sql은 충돌·권한·선행 계약과 현재 기록을 확인하고 rollback한다. ② 02_install.sql은 사전 검사를 반복해 한 repeatable read 트랜잭션에서 통합 입시 조회와 목표 계약, M9.4 최초 설치 및 사후 보존 검사를 수행한다. M9.1~3 또는 기존 02를 따로 실행하지 않는다. ③ 03_postflight.sql은 QA 허용 목록이 빈 상태에서 실행한다. 실패·중복·권한 부족 시 진입을 중단하고 기존 행을 수정하지 않는다. ④ 04_withdraw.sql은 비상 철회 전용이다. M9 실행을 회수하고 태그를 끄며 일치하는 201개 이력을 비활성화하고 목표 실행권을 회수한다. 사용자 기록과 탈퇴 트리거 유지. 재설치로 복구하지 않는다.
+- [보존 검사](https://github.com/LC3808/legendstudy-app/blob/83735d296958700d1dee79f4abbb6df268a622ef/tool/track_c/preserve96.sql)는 설치 직전 같은 스냅샷에서 계정·탈퇴, 성적·모의고사·오답, 공부시간, 논술·첨삭권·결제, 홈 revision, 대학·관심·목표·일정·기존 입결과 자료 권한을 집계하고 기존 함수·테이블 접근권과 RLS를 대조한다. 과거 운영 행 수를 기준으로 쓰지 않는다. 격리 사본의 누락 테이블은 모형으로 보완했고 변경 감지와 비허용 접근 차단을 확인했다. 실제 운영 권한·부하·전체 설치는 미검증이다.
+- 실계정 HOLD 해제 후 분리된 두 계정으로 본인 동기화, 타인·비허용·비로그인 거부를 확인한다. 내신 입력→강약점·시뮬레이터→목표, 모의고사→오답→실제 PDF→채점·해설→재개→분석 갱신, 저장 논술 평가→재작성, 입시 목표→공식 전형·입결·준비·일정, 홈·과목 분석→공부시간 목표·학습→갱신을 양방향으로 검증한다. 새 유료 호출 없이 QA 생성분만 정리한다. APP95 로그인·성적·채점·오답·공부·논술·결제·자료와 95→96 설정 보존 검증을 남긴다. 실계정·운영 설치·비공개 배포·일반 공개·스토어 제출은 각각 해당 승인까지 보류한다.
