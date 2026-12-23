@@ -1,3 +1,7 @@
+## 12/23 [입시 LAB 운영 QA](internal-lab-phase0-20261212.md#track-c-v2-20261223)
+
+QA 전용 RPC 8개 동시 설치. 운영 사후 검사와 Flutter 저장소↔비공개 WEB 목표 교차 확인, QA 생성분 정리. 활성 대학 192곳. cfd2ce1a 추가 후보 운영 반입 0건. 실기기 NOT_TESTED, 공개·환산·Worker 보류.
+
 ## 12/23 [입시 LAB 자료 대조](internal-lab-phase0-20261212.md#track-c-v2-20261223) · [APP95](app-release-89-preparation-20261125.md#app95-v4-20261223)
 
 4bdfa8d6 신규 8개 RPC QA 제한 격리 확인. 회원교 187/197, 추가 모집값 25,946개·비율 1,423행 출처 검사 통과, 18개교 입결 후보 분리. 운영 DB·공개 대기. APP95 Android 출시 및 iOS 심사 대기 확인.
