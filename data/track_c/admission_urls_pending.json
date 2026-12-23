@@ -1,0 +1,58 @@
+[
+  {
+    "university_id": "447d2f79-fb0a-4a02-bce6-d214244b683d",
+    "name": "세종대학교",
+    "admission_url": "https://ipsi.sejong.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "ce0f171c8c0fd6c9fb3c3006473533f337e48c6cd12a9b519767f3e79f544103"
+  },
+  {
+    "university_id": "c4fa65ac-bbc6-5897-b4d8-f12f5a8f222b",
+    "name": "숙명여자대학교",
+    "admission_url": "https://admission.sookmyung.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "dcf0d0cb7155cac83a6d0dd7033b092bdf835426295f7f20b40424670360b745"
+  },
+  {
+    "university_id": "25f8c2a3-7a6c-445a-80c5-f62f7b1ca4c6",
+    "name": "아주대학교",
+    "admission_url": "https://www.iajou.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "42a10e47287f8aee5f79878483540262a034c3ffca7f4f74cc9262bb42d4054a"
+  },
+  {
+    "university_id": "881976e7-8e3d-53e3-8bd8-4ebe5d3a0445",
+    "name": "한국항공대학교",
+    "admission_url": "https://ibhak.kau.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "3560cb91835a94c491d299e9bbaa19ef5c1b0150f145791530cec53f3b189c40"
+  },
+  {
+    "university_id": "07a2b00d-dd61-5fd9-9ccc-2b9b22c3b5ef",
+    "name": "덕성여자대학교",
+    "admission_url": "https://enter.duksung.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "ba62267bf4da338b754fa01835d560d934c306fb0e3d0471c58c032531a4a4da"
+  },
+  {
+    "university_id": "4e93f243-74e7-4f8e-b58b-fa537a39ddf8",
+    "name": "수원대학교",
+    "admission_url": "https://ipsi.suwon.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "d3cbfe4d1400fa15ca5c2dda47788addd9ab32accd9d0f9ab668e09a6920816a"
+  },
+  {
+    "university_id": "7b8ae450-5e6e-49bc-a69c-272bd0214ddf",
+    "name": "신한대학교",
+    "admission_url": "https://ipsi.shinhan.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "a691ced0eb5a45591c95310cac47f304cf23a586f324ae02467ea3956cc04da3"
+  },
+  {
+    "university_id": "cd20d37c-916a-4910-bb9c-6efb0bc67f67",
+    "name": "한신대학교",
+    "admission_url": "https://ent.hs.ac.kr/",
+    "checked_on": "2026-12-23",
+    "page_sha256": "2f830c3c8d6b898a4a88c90b6bdcb988ae646eb0a79e03927b5c1c4ef6c0e6d6"
+  }
+]

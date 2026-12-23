@@ -230,6 +230,13 @@ def main():
             conn.execute('set default_transaction_read_only=on')
         require(not (args.apply and args.post), 'partial_production_run_forbidden')
         result=run(conn,apply=args.apply,only=args.post,output=args.output,managed=args.apply)
+        if (args.apply and os.getenv('TRACK_C_MONITOR_ENABLED') == 'true'
+                and result['status'] in ('success','not_due','partial')):
+            try:
+                from track_c.monitor_worker import run as check_admissions
+                check_admissions(conn)
+            except Exception as exc:
+                print('::warning::Admission monitor unavailable', type(exc).__name__, file=sys.stderr)
     return 0 if result['status'] in ('success','not_due') or (result['status']=='partial' and not result['counts'].get('failed',0)) else 1
 
 

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "adiga-2028-summary-1",
+    "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=1",
+    "source_sha256": "51b01215ae6492fef4872d55b696a535dc454ecd0a99a305f61d3e59ab64e87d"
+  },
+  {
+    "id": "adiga-2028-summary-2",
+    "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=2",
+    "source_sha256": "4ba6f398234b076f9f338f6bfbbf98a9a5d85f37e6a31dedf7f38a6f501892b3"
+  },
+  {
+    "id": "adiga-2028-summary-3",
+    "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=3",
+    "source_sha256": "dfa690d57794ef96b8796c0a2179efc79cae9b342a0abccda01921fee02d722c"
+  },
+  {
+    "id": "adiga-2028-summary-4",
+    "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=4",
+    "source_sha256": "1652f182636ba39a9ab2ccb39da16ba383486fcfca68ea14298e27f5b1536a19"
+  }
+]
