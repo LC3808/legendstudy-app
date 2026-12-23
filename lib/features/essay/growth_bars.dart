@@ -98,7 +98,8 @@ class GrowthBars extends StatelessWidget {
                   child: Text(
                     c.before.rating == c.after.rating
                         ? '평가 단계 유지 · ${c.after.rating}단계'
-                        : '평가 단계 ${c.before.rating} → ${c.after.rating}',
+                        : '평가 단계 ${c.before.rating} → ${c.after.rating}'
+                              '${const bool.fromEnvironment("APP96_QA") ? " · ${(c.after.rating! - c.before.rating!).abs()}단계 ${c.after.rating! > c.before.rating! ? "향상" : "하락"}" : ""}',
                     style: AppTokens.body.copyWith(
                       color: c.after.rating! < c.before.rating!
                           ? const Color(0xFF9E344A)

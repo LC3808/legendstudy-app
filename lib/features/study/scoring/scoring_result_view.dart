@@ -1,3 +1,4 @@
+import '../../exams/mock_loss.dart';
 import '../../analytics/usage_actions.dart';
 import '../../analytics/domain/analytics_events.dart';
 import '../../wrong_notes/wrong_note_host.dart';
@@ -241,6 +242,11 @@ class ScoringResultView extends StatelessWidget {
           ),
         ),
         if (!guest) WrongNoteEntry(attemptId: attempt.id, label: '오답노트 확인'),
+        if (!guest && const bool.fromEnvironment('APP96_QA'))
+          MockLossPanel(
+            score: score,
+            onQuestion: (n) => openAnswers(context, n),
+          ),
         numbers(context, '틀린 문제', score.wrong, AppTokens.dangerInk),
         numbers(context, '미응답 문제', score.unanswered, AppTokens.textSecondary),
       ],
@@ -364,6 +370,14 @@ class _ScoringAnswersPageState extends State<ScoringAnswersPage> {
   @override
   void initState() {
     super.initState();
+    final number = widget.initialQuestion;
+    if (const bool.fromEnvironment('APP96_QA') &&
+        number != null &&
+        number >= 1 &&
+        number <= widget.attempt.result!.answers.length) {
+      final answer = widget.attempt.result!.answers[number - 1];
+      if (!answer.isCorrect) filter = answer.submitted == null ? 2 : 1;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final target = anchors[widget.initialQuestion]?.currentContext;

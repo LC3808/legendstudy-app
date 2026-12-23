@@ -29,6 +29,7 @@ Map<String, dynamic> expandAdmissionHistory(Map<String, dynamic> data) {
       'value': r[2],
       'value_status': r[3],
       'source_id': source['id'],
+      'source_url': source['url'],
       'source_sha256': source['source_sha256'],
       'unit': units[r[1]],
       'locator': {

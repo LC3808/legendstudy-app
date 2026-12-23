@@ -197,10 +197,21 @@ class StudentFeedbackView extends StatelessWidget {
                           '이번 평가에서 확인한 변화',
                           style: AppTokens.cardTitle,
                         ),
+                        if (const bool.fromEnvironment('APP96_QA') &&
+                            report.previousReviews.isNotEmpty)
+                          ReviewProgress(report.previousReviews),
                         ...paragraphs(
-                          report.previousReviews.map(
-                            (r) => evaluationText(r['reason']),
-                          ),
+                          report.previousReviews
+                              .where(
+                                (r) =>
+                                    !const bool.fromEnvironment('APP96_QA') ||
+                                    ![
+                                      'improved',
+                                      'unchanged',
+                                      'recurred',
+                                    ].contains(r['outcome']),
+                              )
+                              .map((r) => evaluationText(r['reason'])),
                         ),
                         if (report.previousReviews.isEmpty)
                           text('별도의 개선 여부 설명이 저장되어 있지 않습니다.'),
@@ -307,4 +318,47 @@ class StudentWorkspaceComparison extends StatelessWidget {
       ],
     ),
   );
+}
+
+class ReviewProgress extends StatelessWidget {
+  const ReviewProgress(this.rows, {super.key});
+  final List<Map<String, dynamic>> rows;
+  @override
+  Widget build(BuildContext context) {
+    int count(Set<String> statuses) =>
+        rows.where((r) => statuses.contains(r['outcome'])).length;
+    final resolved = count({'resolved'}),
+        improved = count({'improved'}),
+        remaining = count({'unchanged', 'recurred'});
+    final known = resolved + improved + remaining;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (known > 0) ...[
+          Text(
+            '해결 $resolved / 판단 가능 $known개 · ${(100 * resolved / known).round()}%',
+          ),
+          LinearProgressIndicator(
+            value: resolved / known,
+            semanticsLabel: '판단 가능한 개선 과제 해결률',
+          ),
+          Text('일부 개선 $improved개 · 미해결 $remaining개'),
+          if (count({'recurred'}) > 0)
+            Text('다시 나타난 과제 ${count({"recurred"})}개'),
+        ],
+        if (rows.length > known)
+          Text('판단 불가 ${rows.length - known}개 · 해결률에서 제외'),
+        for (final r in rows.where(
+          (r) => ['unchanged', 'recurred', 'improved'].contains(r['outcome']),
+        ))
+          if (evaluationText(r['reason']).isNotEmpty)
+            ExpansionTile(
+              title: Text(
+                r['outcome'] == 'improved' ? '더 다듬을 부분' : '다시 확인할 부분',
+              ),
+              children: [SelectableText(evaluationText(r['reason']))],
+            ),
+      ],
+    );
+  }
 }

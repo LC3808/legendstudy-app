@@ -1,3 +1,4 @@
+import 'package:legendstudy_app/features/essay/evaluation_report.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,38 @@ import 'package:legendstudy_app/features/essay/shared_history.dart';
 import 'package:legendstudy_app/shared/widgets/shell_widgets.dart';
 
 void main() {
+  testWidgets('Only comparable linked rounds can show repeated rubric issues', (
+    t,
+  ) async {
+    EvaluationReport report(String id, String version) => EvaluationReport(
+      id: id,
+      priorId: 'a',
+      answer: '',
+      question: '',
+      summary: '',
+      rubric: const [
+        EvaluationCriterion('x', '근거', 'NEEDS_IMPROVEMENT', null, '근거 보완'),
+      ],
+      strengths: const [],
+      weaknesses: const [],
+      actions: const [],
+      nextSteps: const [],
+      pins: [version],
+    );
+    for (final version in ['v1', 'v2']) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RoundEvidence(report('a', 'v1'), report('b', version)),
+          ),
+        ),
+      );
+      expect(
+        find.textContaining('최근 두 회차'),
+        version == 'v1' ? findsOneWidget : findsNothing,
+      );
+    }
+  });
   for (final scale in [1.0, 2.0]) {
     testWidgets(
       'growth page is a current service surface with a clear empty state ($scale)',

@@ -1,3 +1,4 @@
+import 'student_feedback.dart' show ReviewProgress;
 import 'result_disclosure.dart';
 
 import 'package:flutter/material.dart';
@@ -377,6 +378,12 @@ class _GrowthGroupCardState extends ConsumerState<_GrowthGroupCard> {
                               )
                             else
                               GrowthTimeline(reports: entry.value),
+                            if (const bool.fromEnvironment('APP96_QA') &&
+                                entry.value.length >= 2)
+                              RoundEvidence(
+                                entry.value[entry.value.length - 2],
+                                entry.value.last,
+                              ),
                           ],
                         ),
                     ],
@@ -528,6 +535,49 @@ class _RoundList extends ConsumerWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Only explicitly marked rubric weaknesses count. Stars alone have no cutoff.
+class RoundEvidence extends StatelessWidget {
+  const RoundEvidence(this.before, this.after, {super.key});
+  final EvaluationReport? before, after;
+  @override
+  Widget build(BuildContext context) {
+    final a = before, b = after;
+    if (a == null || b == null || a.isMath || b.isMath) {
+      return const SizedBox.shrink();
+    }
+    final changes = compareEvaluationReports(a, b);
+    if (changes == null) return const SizedBox.shrink();
+    bool needsWork(EvaluationCriterion c) => const {
+      'NEEDS_IMPROVEMENT',
+      'INSUFFICIENT',
+      'not_satisfied',
+      'partially_satisfied',
+    }.contains(c.value);
+    final repeated = changes.where(
+      (c) => needsWork(c.before) && needsWork(c.after),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (b.previousReviews.isNotEmpty) ReviewProgress(b.previousReviews),
+        if (repeated.isNotEmpty) ...[
+          const Text('최근 두 회차 모두 보완이 필요한 평가 요소', style: AppTokens.cardTitle),
+          for (final c in repeated)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text('평가 요소 ${b.rubric.indexOf(c.after) + 1} · 두 회차 비교'),
+              children: [
+                GrowthCriterionTitle(name: c.after.name),
+                Text('직전 · ${c.before.feedback}'),
+                Text('최근 · ${c.after.feedback}'),
+              ],
+            ),
+        ],
+      ],
     );
   }
 }

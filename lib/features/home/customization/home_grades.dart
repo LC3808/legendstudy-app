@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../internal_grades/grade_pages.dart';
+import '../../internal_grades/learning_insights_page.dart';
 import '../presentation/home_components.dart';
 
 final homeGradesProvider = FutureProvider.autoDispose((ref) {
@@ -48,7 +49,40 @@ class HomeGrades extends ConsumerWidget {
               ? const Text('로그인하고 내신 성적을 등록해 보세요.')
               : !enabled
               ? const Text('내신 LAB 준비 중')
-              : GradeSnapshot(metrics!.requireValue),
+              : GradeSnapshot(
+                  metrics!.requireValue,
+                  onInsights:
+                      const bool.fromEnvironment('APP96_QA') &&
+                          caps?.asData?.value['personal_insights'] == true
+                      ? () async {
+                          await Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => Consumer(
+                                builder: (context, ref, _) {
+                                  final owner = ref
+                                      .watch(authStateProvider)
+                                      .asData
+                                      ?.value
+                                      .userId;
+                                  if (owner == null) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return LearningInsightsPage(
+                                    key: ValueKey(owner),
+                                    repository: ref.watch(
+                                      internalGradeRepositoryProvider,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          );
+                          if (context.mounted) {
+                            ref.invalidate(homeGradesProvider);
+                          }
+                        }
+                      : null,
+                ),
         ),
       ),
     );
@@ -56,7 +90,8 @@ class HomeGrades extends ConsumerWidget {
 }
 
 class GradeSnapshot extends StatelessWidget {
-  const GradeSnapshot(this.metrics, {super.key});
+  const GradeSnapshot(this.metrics, {super.key, this.onInsights});
+  final VoidCallback? onInsights;
   final List<Map<String, dynamic>> metrics;
 
   @override
@@ -88,6 +123,16 @@ class GradeSnapshot extends StatelessWidget {
             Text(
               '${term['academic_year']}학년도 ${term['semester']}학기 평균 ${grade(term['average'])}',
               style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          if (onInsights != null &&
+              row['change'] is num &&
+              row['latest_term']?['missing_count'] == 0 &&
+              row['prior_term']?['missing_count'] == 0 &&
+              row == rows.first)
+            TextButton.icon(
+              icon: const Icon(Icons.insights),
+              label: const Text('교과별 변화와 학습 확인'),
+              onPressed: onInsights,
             ),
           if (row['change'] case final num delta)
             Text(

@@ -1,3 +1,4 @@
+import 'analysis_evidence.dart';
 import '../study/domain/study_models.dart';
 import '../study/trends/study_trends.dart';
 import '../study/scoring/mock_result_history.dart';
@@ -37,11 +38,31 @@ class AcademicInsightChange {
     required this.previous,
     required this.basis,
     required this.sourceIds,
+    this.exam = false,
+    this.period,
+    this.revisions,
   });
   final String label, basis;
   final num current, previous;
   final List<String> sourceIds;
+  final bool exam;
+  final String? period;
+  final List<String?>? revisions;
   num get change => current - previous;
+  AnalysisEvidence get evidence => AnalysisEvidence(
+    metric: exam ? 'M1' : 'G2',
+    value: change,
+    unit: '등급',
+    period: period ?? '최근 두 기록',
+    samples: sourceIds.length,
+    state: AnalysisState.available,
+    basis: basis,
+    sources: sourceIds,
+    revisions: revisions ?? List.filled(sourceIds.length, null),
+    rule: exam ? 'personal_learning_v2' : 'weighted_rank_v1',
+    action: exam ? '/lab/csat-mock' : '/lab/school-record',
+    comparable: true,
+  );
 }
 
 class LearningRecommendation {
@@ -121,6 +142,8 @@ LearningOverviewSummary buildLearningOverview(
         current: latest['average'] as num,
         previous: prior['average'] as num,
         basis: '입력한 최근 두 학기 평균 차이',
+        period:
+            '${prior["academic_year"]}년 ${prior["semester"]}학기 → ${latest["academic_year"]}년 ${latest["semester"]}학기',
         sourceIds: [
           '${prior['academic_year']}:${prior['grade']}:${prior['semester']}',
           '${latest['academic_year']}:${latest['grade']}:${latest['semester']}',
@@ -227,6 +250,9 @@ List<AcademicInsightChange> mockLearningChanges(
         current: rows[0].best!,
         previous: rows[1].best!,
         basis: '${rows[1].examDate} → ${rows[0].examDate} · 공식 기준 첫 채점',
+        exam: true,
+        period: rows[0].subject ?? '모의고사',
+        revisions: [rows[1].revision, rows[0].revision],
         sourceIds: [rows[1].id, rows[0].id],
       ),
     );

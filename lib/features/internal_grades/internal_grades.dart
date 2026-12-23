@@ -859,10 +859,8 @@ void validateGrade(Map<String, dynamic> c, Map<String, dynamic> v) {
   }
 }
 
-/// Preview only; production renders the server numeric result. Decimal input
-/// weights are converted to hundredths, and display rounds half-up to 2 places.
-List<Map<String, dynamic>> gradeMetrics(Iterable<GradeCourse> courses) {
-  final groups = <String, List<GradeCourse>>{};
+/// Filter before grouping so a replacement in another scheme still counts.
+Iterable<GradeCourse> activeGradeCourses(Iterable<GradeCourse> courses) sync* {
   final rows = courses.toList();
   final replaced = rows
       .map((r) => r.values['replaces_course_key'])
@@ -876,6 +874,15 @@ List<Map<String, dynamic>> gradeMetrics(Iterable<GradeCourse> courses) {
         ].contains(r.values['completion_status'])) {
       continue;
     }
+    yield r;
+  }
+}
+
+/// Preview only; production renders the server numeric result. Decimal input
+/// weights are converted to hundredths, and display rounds half-up to 2 places.
+List<Map<String, dynamic>> gradeMetrics(Iterable<GradeCourse> courses) {
+  final groups = <String, List<GradeCourse>>{};
+  for (final r in activeGradeCourses(courses)) {
     final scheme = r.values['scheme'].toString();
     for (final key in [
       'overall',

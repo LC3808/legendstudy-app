@@ -149,6 +149,12 @@ void main() {
       ],
     );
     expect(result.gradeChanges.single.change, -1);
+    final evidence = result.gradeChanges.single.evidence;
+    expect(evidence.metric, 'G2');
+    expect(evidence.samples, 2);
+    expect(evidence.value, -1);
+    expect(evidence.rule, 'weighted_rank_v1');
+    expect(evidence.revisions, [null, null]);
     expect(result.recommendations.length, 2);
     expect(result.recommendations.first.recordedMs, isNull);
   });
@@ -232,7 +238,7 @@ void main() {
         'sample_count_bucket': 10,
         'mean_weekly_minutes': 60,
         'median_weekly_minutes': 60,
-        'cohort': <String,dynamic>{},
+        'cohort': <String, dynamic>{},
       }),
       throwsFormatException,
     );

@@ -334,8 +334,16 @@ class _Change extends StatelessWidget {
           style: AppTokens.cardTitle,
         ),
         TextButton(
-          onPressed: () =>
-              showLabDetails(context, '성적 비교 기준', Text(change.basis)),
+          onPressed: () => showLabDetails(
+            context,
+            '성적 비교 기준',
+            Text(
+              const bool.fromEnvironment('APP96_QA') &&
+                      change.sourceIds.length == 2
+                  ? change.evidence.detail
+                  : change.basis,
+            ),
+          ),
           child: const Text('비교 기준'),
         ),
       ],

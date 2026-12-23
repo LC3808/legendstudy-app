@@ -1,3 +1,5 @@
+import 'subject_insight.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,6 +67,8 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
   int generation = 0;
   List<Map<String, dynamic>> metrics = [];
   List<MockResultRecord> mocks = [];
+  List<WrongNote>? subjectNotes;
+  bool incompleteNotes = false;
   LearningReviewSummary? review;
   @override
   void initState() {
@@ -84,6 +88,7 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
             generation++;
             metrics = [];
             mocks = [];
+            subjectNotes = null;
             review = null;
           });
         } else if (!next.isLoading && valid && loading) {
@@ -151,6 +156,8 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
       }
     }
     if (!mounted || token != generation || !valid) return;
+    List<WrongNote>? loadedNotes = widget.previewData?.reviewNotes;
+    bool partialNotes = false;
     LearningReviewSummary? latestReview =
         widget.preview && widget.previewData != null
         ? learningReviewSummary(widget.previewData!.reviewNotes, complete: true)
@@ -180,6 +187,8 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
       } catch (_) {
         allNotes = false;
       }
+      loadedNotes = notes;
+      partialNotes = !allNotes;
       latestReview = learningReviewSummary(notes, complete: allNotes);
     }
     if (mounted && token == generation && valid) {
@@ -188,6 +197,8 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
         mocks = results;
         academicError = failed;
         historyComplete = complete;
+        subjectNotes = loadedNotes;
+        incompleteNotes = partialNotes;
         review = latestReview;
         loading = false;
       });
@@ -202,6 +213,7 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
       generation++;
       metrics = [];
       mocks = [];
+      subjectNotes = null;
       review = null;
       return;
     }
@@ -266,7 +278,7 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
               mockResults: mocks,
               mockHistoryComplete: historyComplete,
             );
-        return LearningInsightPresentation(
+        final view = LearningInsightPresentation(
           summary: summary,
           records: [...rows, ...local],
           compact: widget.compact,
@@ -287,6 +299,26 @@ class _LearningOverviewState extends ConsumerState<LearningOverviewCard> {
                   });
                   load();
                 },
+        );
+        if (!const bool.fromEnvironment('APP96_QA') ||
+            widget.compact ||
+            loading) {
+          return view;
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SubjectInsight(
+              metrics: metrics,
+              records: [...rows, ...local],
+              now: nowMs,
+              mocks: mocks,
+              notes: subjectNotes,
+              go: _go,
+              partial: incompleteNotes || academicError || !historyComplete,
+            ),
+            view,
+          ],
         );
       },
     );

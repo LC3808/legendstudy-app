@@ -24,6 +24,11 @@ import '../internal_admissions/admission_history_page.dart';
 import '../personal/personal_providers.dart';
 import '../universities/application/university_providers.dart';
 import '../universities/domain/university_models.dart';
+import '../home/customization/home_grades.dart';
+import '../internal_grades/grade_pages.dart' show internalCapabilitiesProvider;
+import '../lab/mock_results_panel.dart' show mockResultRepositoryProvider;
+import '../study/scoring/mock_result_history.dart';
+part 'preparation.dart';
 part 'catalog.dart';
 part 'goal.dart';
 
@@ -327,6 +332,8 @@ class _DashboardState extends ConsumerState<_Dashboard> {
         onTap: () => showList(0),
       ),
       if (goals.isEmpty) const EmptyState('대학만 먼저 등록하고 학과는 나중에 정해도 돼요.'),
+      if (const bool.fromEnvironment('APP96_QA') && goals.isNotEmpty)
+        _GoalComparison(goals, key: ValueKey(ref.watch(ownerProvider))),
       for (final g in goals.take(3))
         _Entry(row: g, label: '목표', year: year, brief: true),
       FilledButton.icon(

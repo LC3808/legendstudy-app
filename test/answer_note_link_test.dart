@@ -393,6 +393,17 @@ void main() {
         }
 
         Finder by(String k) => find.byKey(ValueKey(k));
+        if (const bool.fromEnvironment('APP96_QA') && width == 360) {
+          await tap(find.text('– 미응답 2점'));
+          await tap(find.text('45 –'));
+          expect(find.text('오답노트'), findsOneWidget);
+          await tap(by('note-45'));
+          expect(find.text('국어(언매) · 45번'), findsOneWidget);
+          await t.pageBack();
+          await t.pumpAndSettle();
+          await t.pageBack();
+          await t.pumpAndSettle();
+        }
         await tap(find.text('답안 확인'));
         expect(find.text('정답 4'), findsOneWidget);
         expect(find.text('전체 45'), findsOneWidget);

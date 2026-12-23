@@ -189,6 +189,23 @@ List<LabGradePoint> admissionPublishedSeries(
   ].contains(anchor['metric_key'])) {
     return [];
   }
+  final strict = anchor.containsKey('comparison_contract');
+  if (strict &&
+      [
+        anchor['unit'],
+        for (final k in [
+          'university_id',
+          'campus',
+          'unit',
+          'track',
+          'phase',
+          'selection_type',
+          'applicant_scope',
+        ])
+          a[k],
+      ].any((v) => v is! String || v.trim().isEmpty)) {
+    return [];
+  }
   final byYear = <int, List<double?>>{};
   for (final row in rows) {
     final r = row['route'] as Map;
@@ -200,10 +217,27 @@ List<LabGradePoint> admissionPublishedSeries(
           'unit',
           'track',
           'applicant_scope',
+          'phase',
+          'selection_type',
         ].any((k) => r[k] != a[k])) {
       continue;
     }
     final value = double.tryParse('${row['value']}');
+    if (strict &&
+        (row['source_url'] is! String ||
+            (row['source_url'] as String).trim().isEmpty ||
+            row['value_status'] != 'reported' ||
+            r['admission_year'] is! int ||
+            (r['admission_year'] as int) < 1 ||
+            (r['admission_year'] as int) > 9999 ||
+            byYear.containsKey(r['admission_year']) ||
+            value == null ||
+            !value.isFinite ||
+            !RegExp(r'^\d+(?:\.\d+)?$').hasMatch('${row['value']}') ||
+            (row['metric_key'] == 'recruitment_places' &&
+                (value > 9007199254740991 || value != value.truncate())))) {
+      return [];
+    }
     byYear
         .putIfAbsent(r['admission_year'] as int, () => [])
         .add(

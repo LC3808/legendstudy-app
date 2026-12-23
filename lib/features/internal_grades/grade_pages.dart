@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 
 import 'internal_grades.dart';
 import 'grade_home_page.dart';
+import 'grade_explorer.dart';
 import 'lab_presentation.dart';
 import 'learning_insights_page.dart';
 import 'grade_batch_page.dart';
@@ -1201,17 +1202,25 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                           child: Text(gradeSchemeLabel(value)),
                         ),
                     ],
-                    onChanged: (v) => setState(() => scheme = v!),
+                    onChanged: (v) => setState(() {
+                      scheme = v!;
+                      if (section == 'explore' &&
+                          !['rank5', 'rank9'].contains(scheme)) {
+                        section = 'overall';
+                      }
+                    }),
                   ),
                   const SizedBox(height: 24),
                   Wrap(
                     spacing: 12,
                     runSpacing: 12,
                     children: [
-                      for (final item in const {
+                      for (final item in {
                         'overall': '전체 · 학년',
                         'subject': '교과별',
                         'term': '학기 추이',
+                        if (const bool.fromEnvironment('APP96_QA') && rank)
+                          'explore': '강약점 · 시뮬레이터',
                       }.entries)
                         ChoiceChip(
                           label: Text(item.value),
@@ -1268,71 +1277,82 @@ class _GradeAnalysisState extends ConsumerState<GradeAnalysis> {
                       child: LabGradeTrend(points: points, rankScale: scale),
                     ),
                   const SizedBox(height: 32),
-                  LabSectionHeader(
-                    section == 'subject'
-                        ? '교과별 평균'
-                        : section == 'term'
-                        ? '학기별 성적'
-                        : '학년별 평균',
-                  ),
-                  if (rows.isEmpty)
-                    const Text(
-                      '성적을 등록하면 분석을 볼 수 있어요.',
-                      style: AppTokens.secondary,
+                  if (section == 'explore' &&
+                      rank &&
+                      const bool.fromEnvironment('APP96_QA'))
+                    GradeExplorer(
+                      key: ValueKey((result, scheme)),
+                      repository: widget.repository,
+                      scheme: scheme,
+                      overall: overall,
+                    )
+                  else ...[
+                    LabSectionHeader(
+                      section == 'subject'
+                          ? '교과별 평균'
+                          : section == 'term'
+                          ? '학기별 성적'
+                          : '학년별 평균',
                     ),
-                  if (rows.isNotEmpty)
-                    LabSurface(
-                      child: Column(
-                        children: [
-                          for (final (i, row) in rows.indexed) ...[
-                            if (i > 0)
-                              const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 16),
-                                child: Divider(color: AppTokens.groupBorder),
-                              ),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    label(row['group'].toString()),
-                                    style: AppTokens.cardTitle,
-                                  ),
+                    if (rows.isEmpty)
+                      const Text(
+                        '성적을 등록하면 분석을 볼 수 있어요.',
+                        style: AppTokens.secondary,
+                      ),
+                    if (rows.isNotEmpty)
+                      LabSurface(
+                        child: Column(
+                          children: [
+                            for (final (i, row) in rows.indexed) ...[
+                              if (i > 0)
+                                const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  child: Divider(color: AppTokens.groupBorder),
                                 ),
-                                const SizedBox(width: 12),
-                                Text(
-                                  row['average'] is num
-                                      ? '${(row['average'] as num).toStringAsFixed(2)}등급'
-                                      : '—',
-                                  style: LabText.card,
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      label(row['group'].toString()),
+                                      style: AppTokens.cardTitle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    row['average'] is num
+                                        ? '${(row['average'] as num).toStringAsFixed(2)}등급'
+                                        : '—',
+                                    style: LabText.card,
+                                  ),
+                                ],
+                              ),
+                              if (section == 'subject' &&
+                                  rank &&
+                                  row['average'] is num) ...[
+                                const SizedBox(height: 12),
+                                Semantics(
+                                  label:
+                                      '${label(row['group'].toString())} 평균 ${(row['average'] as num).toStringAsFixed(2)}등급',
+                                  child: ExcludeSemantics(
+                                    child: LinearProgressIndicator(
+                                      value:
+                                          ((scale - (row['average'] as num)) /
+                                                  (scale - 1))
+                                              .clamp(0, 1)
+                                              .toDouble(),
+                                      minHeight: 8,
+                                      borderRadius: BorderRadius.circular(8),
+                                      backgroundColor: AppTokens.primarySoft,
+                                    ),
+                                  ),
                                 ),
                               ],
-                            ),
-                            if (section == 'subject' &&
-                                rank &&
-                                row['average'] is num) ...[
-                              const SizedBox(height: 12),
-                              Semantics(
-                                label:
-                                    '${label(row['group'].toString())} 평균 ${(row['average'] as num).toStringAsFixed(2)}등급',
-                                child: ExcludeSemantics(
-                                  child: LinearProgressIndicator(
-                                    value:
-                                        ((scale - (row['average'] as num)) /
-                                                (scale - 1))
-                                            .clamp(0, 1)
-                                            .toDouble(),
-                                    minHeight: 8,
-                                    borderRadius: BorderRadius.circular(8),
-                                    backgroundColor: AppTokens.primarySoft,
-                                  ),
-                                ),
-                              ),
                             ],
                           ],
-                        ],
+                        ),
                       ),
-                    ),
+                  ],
                   const SizedBox(height: 16),
                   TextButton.icon(
                     onPressed: () => showLabDetails(

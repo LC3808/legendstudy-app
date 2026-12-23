@@ -1,3 +1,4 @@
+import '../exams/mock_comparison.dart';
 import 'manual_score/manual_score_controller.dart';
 import 'manual_score/manual_score_models.dart';
 import 'manual_score/manual_score_widgets.dart';
@@ -119,6 +120,18 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
     } finally {
       if (mounted && epoch == generation) setState(() => loading = false);
     }
+  }
+
+  void openDetail(MockResultRecord record) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MockResultDetailPage(
+          owner: widget.owner,
+          record: record,
+          history: rows,
+        ),
+      ),
+    );
   }
 
   void filter(void Function() change) {
@@ -258,6 +271,15 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
           ],
         ),
         if (widget.inLab) const SizedBox(height: 12),
+        if (const bool.fromEnvironment('APP96_QA') &&
+            widget.inLab &&
+            !loading &&
+            !failed)
+          MockRanges(
+            rows: rows,
+            manual: entered.values.expand((m) => m),
+            open: openDetail,
+          ),
         if (filterFailed)
           TextButton(
             onPressed: filtersLoading ? null : loadSubjects,
@@ -383,14 +405,7 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
                       _ScoreRecordRow(
                         record: record,
                         emphasize: widget.inLab,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => MockResultDetailPage(
-                              owner: widget.owner,
-                              record: record,
-                            ),
-                          ),
-                        ),
+                        onTap: () => openDetail(record),
                       ),
                     ],
                   ],
@@ -536,9 +551,11 @@ class MockResultDetailPage extends ConsumerStatefulWidget {
   const MockResultDetailPage({
     super.key,
     required this.owner,
+    this.history = const [],
     required this.record,
   });
   final String owner;
+  final List<MockResultRecord> history;
   final MockResultRecord record;
   @override
   ConsumerState<MockResultDetailPage> createState() =>
@@ -607,15 +624,46 @@ class _MockResultDetailPageState extends ConsumerState<MockResultDetailPage> {
                     TextButton(onPressed: load, child: const Text('다시 시도')),
                   ],
                 )
-              : ScoringResultView(
-                  attempt: attempt!,
-                  guest: false,
-                  storedResult: widget.record,
-                  sessionChanges: readable,
-                  canReadResult: () =>
-                      mounted &&
-                      readable.value &&
-                      ref.read(authStateProvider).value?.userId == widget.owner,
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ScoringResultView(
+                      attempt: attempt!,
+                      guest: false,
+                      storedResult: widget.record,
+                      sessionChanges: readable,
+                      canReadResult: () =>
+                          mounted &&
+                          readable.value &&
+                          ref.read(authStateProvider).value?.userId ==
+                              widget.owner,
+                    ),
+                    if (const bool.fromEnvironment('APP96_QA'))
+                      MockComparison(
+                        record: widget.record,
+                        current: attempt!,
+                        history: widget.history,
+                        notes:
+                            ref.watch(wrongNoteEnabledProvider) &&
+                                ref.watch(wrongNoteRepositoryProvider)?.owner ==
+                                    widget.owner
+                            ? ref.watch(wrongNoteRepositoryProvider)
+                            : null,
+                        fetch: (record) async {
+                          final repo = ref.read(mockResultRepositoryProvider)();
+                          if (!readable.value || repo.owner != widget.owner) {
+                            throw const ScoringFailure();
+                          }
+                          final value = await repo.resultDetail(record);
+                          if (!mounted ||
+                              !readable.value ||
+                              repo.owner != widget.owner) {
+                            throw const ScoringFailure();
+                          }
+                          return value;
+                        },
+                      ),
+                  ],
                 ),
         ),
       ),

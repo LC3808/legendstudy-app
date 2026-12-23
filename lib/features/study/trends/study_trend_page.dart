@@ -1,3 +1,6 @@
+import 'shared_goal.dart';
+import 'study_calendar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -197,6 +200,14 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                       ),
                       if (max == 0) const Text('아직 공부 기록이 없어요.'),
                       const Divider(),
+                      if (const bool.fromEnvironment('APP96_QA')) ...[
+                        StudyCalendar(
+                          records,
+                          day,
+                          key: ValueKey(study.signedInOwner),
+                        ),
+                        const Divider(),
+                      ],
                       Text(trendComment(records, day, period)),
                       const SizedBox(height: 8),
                       const Text(
@@ -247,6 +258,14 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                     week: summary[1],
                   ),
                 ),
+                if (const bool.fromEnvironment('APP96_QA') &&
+                    const bool.fromEnvironment('APP96_GOALS') &&
+                    study.signedInOwner != null)
+                  SharedStudyGoal(
+                    study,
+                    study.signedInOwner!,
+                    key: ValueKey((study.signedInOwner, study.viewGeneration)),
+                  ),
                 const SizedBox(height: 16),
                 LsCard(
                   level: LsSurfaceLevel.flat,
