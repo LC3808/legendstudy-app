@@ -144,7 +144,14 @@ void main() {
       await tap('학과·모집단위');
       await tap('전형 · 입결');
       for (final phase in ['수시', '정시']) {
-        await tap(phase);
+        final button = find.widgetWithText(ChoiceChip, phase).first;
+        await t.ensureVisible(button);
+        await t.pumpAndSettle();
+        if (!t.widget<ChoiceChip>(button).selected) {
+          await t.tap(button);
+          await t.pumpAndSettle();
+        }
+        expect(t.widget<ChoiceChip>(button).selected, isTrue);
         final track = rows(plan['tracks'])
             .firstWhere((r) => r['phase'] == phase);
         expect(find.textContaining(track['name'] as String), findsWidgets);
