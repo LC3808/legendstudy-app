@@ -1,3 +1,5 @@
+import '../internal_grades/analysis_evidence.dart';
+import 'university_progress.dart';
 import 'student_feedback.dart' show ReviewProgress;
 import 'result_disclosure.dart';
 
@@ -104,6 +106,24 @@ class _GrowthBodyState extends ConsumerState<_GrowthBody> {
             physics: const AlwaysScrollableScrollPhysics(),
             children: [
               const Text('논술 작성 후, 성장 변화를 보여드려요.'),
+              if (const bool.fromEnvironment('APP96_QA') &&
+                  essayProgress(rows).isNotEmpty)
+                ExpansionTile(
+                  title: const Text('대학별 학습 현황'),
+                  children: [
+                    for (final school in essayProgress(rows).entries)
+                      ListTile(
+                        title: Text(school.key),
+                        subtitle: Text(
+                          '첨삭 완료 ${school.value.evidence.value}문항 · 재작성 ${school.value.rewritten.length}문항',
+                        ),
+                      ),
+                    const Text(
+                      '조회한 완료 이력에서 같은 문항은 한 번만 셉니다. 현재 학습 가능한 전체 문항 수는 확인되지 않았어요.',
+                      style: AppTokens.caption,
+                    ),
+                  ],
+                ),
               if (truncated)
                 const Padding(
                   padding: EdgeInsets.only(top: 8),
@@ -428,7 +448,10 @@ class _SingleRoundLevels extends StatelessWidget {
                               Expanded(
                                 child: GrowthCriterionTitle(name: c.name),
                               ),
-                              Text('${c.rating}/5단계', style: AppTokens.caption),
+                              Text(
+                                '${observe("E1", c.rating, "저장된 첨삭 · ${c.name}", [(report.id, report.pins.join("/"))]).value}/5단계',
+                                style: AppTokens.caption,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 4),
@@ -550,7 +573,9 @@ class RoundEvidence extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final changes = compareEvaluationReports(a, b);
-    if (changes == null) return const SizedBox.shrink();
+    if (changes == null || changes.any((c) => c.after.name != c.before.name)) {
+      return const SizedBox.shrink();
+    }
     bool needsWork(EvaluationCriterion c) => const {
       'NEEDS_IMPROVEMENT',
       'INSUFFICIENT',
@@ -560,13 +585,42 @@ class RoundEvidence extends StatelessWidget {
     final repeated = changes.where(
       (c) => needsWork(c.before) && needsWork(c.after),
     );
+    final refs = [
+      for (final report in [a, b]) (report.id, report.pins.join('/')),
+    ];
+    final count = observe(
+      'E4',
+      repeated.length,
+      '최근 두 회차',
+      refs,
+      samples: changes.length,
+    );
+    final deltas = [
+      for (final c in changes)
+        if (c.after.rating != null && c.before.rating != null)
+          observe(
+            'E2',
+            c.after.rating! - c.before.rating!,
+            '최근 두 회차 · ${c.after.name}',
+            refs,
+            comparison: true,
+          ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (deltas.isNotEmpty)
+          ExpansionTile(
+            title: const Text('직전 첨삭과 단계 차이'),
+            children: [
+              for (final d in deltas)
+                Text('${d.period} · ${d.value! > 0 ? "+" : ""}${d.value}단계'),
+            ],
+          ),
         if (b.previousReviews.isNotEmpty) ReviewProgress(b.previousReviews),
         if (repeated.isNotEmpty) ...[
           Text(
-            '동일 기준 ${changes.length}개 중 반복 보완 ${repeated.length}개',
+            '동일 기준 ${changes.length}개 중 반복 보완 ${count.value}개',
             style: AppTokens.caption,
           ),
           const Text('최근 두 회차 모두 보완이 필요한 평가 요소', style: AppTokens.cardTitle),

@@ -1,3 +1,4 @@
+import '../customization/home_insight.dart';
 import '../../../shared/widgets/legendstudy_lab_entry.dart';
 import '../../learning/learning_widgets.dart';
 import '../../badges/badge_pages.dart';
@@ -147,24 +148,36 @@ class HomeStudyCard extends ConsumerWidget {
       title: '나의 공부 시간',
       accentColor: AppTokens.info,
       icon: Icons.timer_outlined,
-      body: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: HomeStudyMetric(
-                label: '오늘 공부',
-                value: time == null
-                    ? Text(study.summary, style: AppTokens.secondary)
-                    : Text(time),
-              ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: HomeStudyMetric(
+                    label: '오늘 공부',
+                    value: time == null
+                        ? Text(study.summary, style: AppTokens.secondary)
+                        : Text(time),
+                  ),
+                ),
+                if (showRank) ...[
+                  const VerticalDivider(width: 28, thickness: 1),
+                  const Expanded(child: ConfirmedStudySummary(home: true)),
+                ],
+              ],
             ),
-            if (showRank) ...[
-              const VerticalDivider(width: 28, thickness: 1),
-              const Expanded(child: ConfirmedStudySummary(home: true)),
-            ],
-          ],
-        ),
+          ),
+          if (const bool.fromEnvironment('APP96_QA') &&
+              time != null &&
+              !auth.isLoading &&
+              !auth.hasError &&
+              study.authReady &&
+              study.signedInOwner == owner)
+            StudyMini(study.week, koreanDay(study.nowMs), study.studyGoal),
+        ],
       ),
       action: TextButton(
         onPressed: () => context.go('/study'),

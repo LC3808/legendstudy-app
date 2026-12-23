@@ -1,3 +1,5 @@
+import 'home_insight.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -119,11 +121,24 @@ class GradeSnapshot extends StatelessWidget {
             '누적 평균 ${grade(row['average'])}',
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          if (row['latest_term'] case final Map<String, dynamic> term)
+          if (row['latest_term'] case final Map<String, dynamic> term
+              when !const bool.fromEnvironment('APP96_QA') ||
+                  metrics
+                          .where(
+                            (m) =>
+                                m['scheme'] == row['scheme'] &&
+                                '${m['group']}'.startsWith('term:') &&
+                                m['average'] is num &&
+                                m['missing_count'] == 0,
+                          )
+                          .length <
+                      2)
             Text(
               '${term['academic_year']}학년도 ${term['semester']}학기 평균 ${grade(term['average'])}',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
+          if (const bool.fromEnvironment('APP96_QA'))
+            TermMiniChart(metrics, row['scheme'] as String),
           if (onInsights != null &&
               row['change'] is num &&
               row['latest_term']?['missing_count'] == 0 &&

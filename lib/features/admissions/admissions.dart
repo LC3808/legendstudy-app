@@ -25,6 +25,7 @@ import '../personal/personal_providers.dart';
 import '../universities/application/university_providers.dart';
 import '../universities/domain/university_models.dart';
 import '../home/customization/home_grades.dart';
+import '../internal_grades/analysis_evidence.dart';
 import '../internal_grades/grade_pages.dart' show internalCapabilitiesProvider;
 import '../lab/mock_results_panel.dart' show mockResultRepositoryProvider;
 import '../study/scoring/mock_result_history.dart';

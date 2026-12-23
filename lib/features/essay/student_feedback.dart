@@ -2,6 +2,8 @@ import '../feedback/essay_feedback.dart';
 
 import 'package:flutter/material.dart';
 
+import '../internal_grades/analysis_evidence.dart';
+
 import '../../core/theme/app_theme.dart';
 import 'approved_result_adapter.dart';
 import 'evaluation_report.dart';
@@ -331,13 +333,18 @@ class ReviewProgress extends StatelessWidget {
         improved = count({'improved'}),
         remaining = count({'unchanged', 'recurred'});
     final known = resolved + improved + remaining;
+    final rate = observe(
+      'E3',
+      known == 0 ? null : (100 * resolved / known).round(),
+      '이전 개선 과제',
+      rows.indexed.map((e) => ('previous_reviews/${e.$1}', null)),
+      samples: known,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (known > 0) ...[
-          Text(
-            '해결 $resolved / 판단 가능 $known개 · ${(100 * resolved / known).round()}%',
-          ),
+          Text('해결 $resolved / 판단 가능 $known개 · ${rate.value}%'),
           LinearProgressIndicator(
             value: resolved / known,
             semanticsLabel: '판단 가능한 개선 과제 해결률',

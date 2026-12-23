@@ -423,6 +423,14 @@ class _PublishedLine extends CustomPainter {
 }
 
 const _breakdowns = {
+  '모집인원': ['recruitment_places'],
+  '평균등급 · 합격자': ['accepted_grade_mean'],
+  '영어 평균등급': ['english_grade_mean'],
+  '학생부 등급 컷 · 최종등록자': [
+    'school_grade_cut_50',
+    'school_grade_cut_70',
+    'school_grade_cut_90',
+  ],
   '경쟁률': ['competition_ratio', 'effective_competition_ratio'],
   '수능최저 충족률': ['minimum_met_rate'],
   '충원비율': ['supplementary_ratio'],
@@ -470,6 +478,8 @@ class PublishedBreakdown extends StatelessWidget {
             !v.isFinite ||
             v < 0 ||
             (r['unit'] == '%' && k != 'supplementary_ratio' && v > 100) ||
+            (r['unit'] == '등급' &&
+                (v < 1 || v > (c['grade_regime'] == 'rank5' ? 5 : 9))) ||
             (r['unit'] == '백분위' && v > 100)) {
           continue;
         }
@@ -484,6 +494,14 @@ class PublishedBreakdown extends StatelessWidget {
         },
       );
       entries.add(Text(group.key, style: LabText.card));
+      if (matching.first['unit'] == '등급') {
+        entries.add(
+          const Text(
+            '막대 길이는 발표 등급 숫자입니다. 등급제와 모집단을 확인하세요.',
+            style: AppTokens.caption,
+          ),
+        );
+      }
       if (group.key.contains('선택과목')) {
         entries.add(
           const Text('응시 분포이며 과목별 합격 유불리를 뜻하지 않습니다.', style: AppTokens.caption),
@@ -520,7 +538,18 @@ class PublishedBreakdown extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(detail),
-                Text('${c["basis"]}', style: AppTokens.caption),
+                Text(
+                  [
+                    '${c["basis"]}',
+                    if (r['unit'] == '등급')
+                      (c['grade_regime'] == 'rank9'
+                          ? '9등급제'
+                          : c['grade_regime'] == 'rank5'
+                          ? '5등급제'
+                          : '등급제 미확인'),
+                  ].join(' · '),
+                  style: AppTokens.caption,
+                ),
                 ExcludeSemantics(
                   child: LinearProgressIndicator(
                     value: double.parse('${r["value"]}') / scale,

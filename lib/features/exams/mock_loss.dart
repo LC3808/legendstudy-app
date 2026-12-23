@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../internal_grades/analysis_evidence.dart';
+
 import '../study/scoring/scoring_models.dart';
 
 enum AnswerStatus {
@@ -61,6 +63,20 @@ class _MockLossPanelState extends State<MockLossPanel> {
   Widget build(BuildContext context) {
     final answers = widget.score.answers;
     final total = LossSummary(answers);
+    final period =
+        widget.score.submittedAt?.toUtc().toIso8601String() ?? '현재 응시';
+    Iterable<(String, String?)> inputs(List<AnswerReview> list) => list.map(
+      (q) => (
+        q.questionId ?? 'answer/${q.number}',
+        widget.score.keySource?.version.toString(),
+      ),
+    );
+    final blank = observe(
+      'M4',
+      widget.score.unanswered.length,
+      period,
+      inputs(answers),
+    );
     final groups = <String, List<AnswerReview>>{};
     for (final a in answers) {
       final start = (a.number - 1) ~/ 5 * 5 + 1;
@@ -139,7 +155,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
                   ),
               ],
             ),
-            Text('미응답 ${widget.score.unanswered.length}문항 · 전원 정답은 획득에 포함'),
+            Text('미응답 ${blank.value}문항 · 전원 정답은 획득에 포함'),
             const Divider(),
             Wrap(
               spacing: 6,
@@ -159,6 +175,12 @@ class _MockLossPanelState extends State<MockLossPanel> {
               Builder(
                 builder: (context) {
                   final summary = LossSummary(g.value);
+                  final loss = observe(
+                    segments ? 'M5' : 'M3',
+                    summary.loss / 1000,
+                    '$period · ${g.key}',
+                    inputs(summary.answers),
+                  );
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
                     selected: selected == g.key,
@@ -172,7 +194,7 @@ class _MockLossPanelState extends State<MockLossPanel> {
                             duration: duration,
                             tween: Tween(
                               begin: 0.0,
-                              end: summary.loss / summary.total,
+                              end: loss.value! * 1000 / summary.total,
                             ),
                             builder: (_, value, _) => LinearProgressIndicator(
                               value: value,

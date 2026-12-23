@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../internal_grades/analysis_evidence.dart';
+
 import '../lab/manual_score/manual_score_models.dart';
 import '../study/scoring/mock_result_history.dart';
 import '../study/scoring/scoring_models.dart';
@@ -9,6 +11,7 @@ import '../wrong_notes/wrong_notes.dart';
 
 typedef _Scope = ({String id, String name, int? grade, num max, bool manual});
 typedef _Mark = ({
+  (String, String?) source,
   DateTime at,
   String title,
   num raw,
@@ -38,6 +41,7 @@ class MockRanges extends StatelessWidget {
         manual: false,
       );
       groups.putIfAbsent(key, () => []).add((
+        source: (r.id, r.revision),
         at: r.submittedAt,
         title: '${r.title} · ${r.attemptNumber}회',
         raw: r.rawScore,
@@ -56,6 +60,7 @@ class MockRanges extends StatelessWidget {
         manual: true,
       );
       groups.putIfAbsent(key, () => []).add((
+        source: (r.id, r.revision.toString()),
         at: r.submittedAt,
         title: r.title,
         raw: raw,
@@ -77,6 +82,13 @@ class MockRanges extends StatelessWidget {
   Widget _series(_Scope scope, List<_Mark> marks) {
     marks.sort((a, b) => a.at.compareTo(b.at));
     final scores = marks.map((e) => e.raw).toList()..sort();
+    final spread = observe(
+      'M2',
+      marks.length < 2 ? null : scores.last - scores.first,
+      '${marks.first.at.toUtc()} ~ ${marks.last.at.toUtc()}',
+      marks.map((m) => m.source),
+      partial: true,
+    );
     final delta = marks.last.raw - marks.first.raw;
     return ExpansionTile(
       title: Text(
@@ -88,6 +100,10 @@ class MockRanges extends StatelessWidget {
             : '${marks.length}회 · ${scores.first}~${scores.last}점${marks.first.at == marks.last.at ? "" : " · 처음 대비 ${delta > 0 ? "+" : ""}${num.parse(delta.toStringAsFixed(3))}점"}',
       ),
       children: [
+        if (spread.value != null)
+          Text(
+            '최대 차이 ${num.parse(spread.value!.toStringAsFixed(3))}점 · 표본 ${spread.samples}회',
+          ),
         for (final m in marks)
           ListTile(
             title: Text(m.title),
@@ -221,11 +237,18 @@ class _ComparisonState extends State<MockComparison> {
               now.draft.availability.scoringVersion
           ? recovered(a, b)
           : null;
+      final recovery = observe(
+        'M7',
+        restored?.length,
+        '${chosen!.submittedAt} ~ ${widget.record.submittedAt}',
+        [(old.id, chosen!.revision), (now.id, widget.record.revision)],
+        comparison: true,
+      );
       items.add(
         Text(
           restored == null
               ? '채점 기준이 달라 회복 비교가 어려워요.'
-              : '이전 오답·미응답 중 ${restored.length}문항 회복 · ${sumScores(restored.map((q) => q.points))}점\n계속 틀리거나 비워 둔 문항 ${LossSummary(a.answers).missed.length - restored.length}개${restored.isEmpty ? "" : "\n회복 문항 ${restored.map((q) => q.number).join(", ")}번"}',
+              : '이전 오답·미응답 중 ${recovery.value}문항 회복 · ${sumScores(restored.map((q) => q.points))}점\n계속 틀리거나 비워 둔 문항 ${LossSummary(a.answers).missed.length - restored.length}개${restored.isEmpty ? "" : "\n회복 문항 ${restored.map((q) => q.number).join(", ")}번"}',
         ),
       );
       final notes = widget.notes;

@@ -5,6 +5,8 @@ import '../study/scoring/mock_result_history.dart';
 import '../study/trends/study_trends.dart';
 import '../wrong_notes/wrong_notes.dart';
 import 'learning_insights.dart';
+import 'analysis_evidence.dart';
+import 'learning_insight_summary.dart';
 
 class SubjectInsight extends StatefulWidget {
   const SubjectInsight({
@@ -68,6 +70,19 @@ class _SubjectState extends State<SubjectInsight> {
     final notes = widget.notes
         ?.where((n) => n.subject == key && !n.hidden && !n.scoreDeleted)
         .toList();
+    final period = '${start.month}/${start.day} ~ ${day.month}/${day.day}';
+    final study = observe('X1', time[key], period, [
+      ('study_subject_totals/$key', null),
+    ], partial: widget.partial);
+    final reviewed = observe(
+      'X2',
+      notes?.where((n) => n.reviewed).length,
+      '조회한 오답',
+      (notes ?? <WrongNote>[]).map(
+        (n) => ('${n.keyId}/${n.number}', n.revision.toString()),
+      ),
+      partial: widget.partial,
+    );
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -87,7 +102,7 @@ class _SubjectState extends State<SubjectInsight> {
               ],
             ),
             Text(
-              '${start.month}/${start.day} ~ ${day.month}/${day.day} · ${time[key] == null ? "공부 기록 없음" : studyDuration(time[key]!)}',
+              '$period · ${study.value == null ? "공부 기록 없음" : studyDuration(study.value!.toInt())}',
             ),
             for (final row in grades[key] ?? const <Map<String, dynamic>>[])
               Text(
@@ -97,16 +112,38 @@ class _SubjectState extends State<SubjectInsight> {
               Text(
                 '${m.examDate} · ${m.title} · 원점수 ${m.rawScore}/${m.maxScore}점',
               ),
+            for (final c in mockLearningChanges(exams, widget.now).take(2))
+              Text('${c.period} · 공식 첫 채점 ${c.previous} → ${c.current}등급'),
+            if (notes != null && notes.isNotEmpty)
+              ExpansionTile(
+                title: const Text('문항별 배점과 복습 상태'),
+                children: [
+                  for (final n in notes.take(5))
+                    ListTile(
+                      title: Text(
+                        '${n.title} · ${n.number}번 · ${n.pointsLabel}',
+                      ),
+                      subtitle: Text(
+                        '오답 ${n.answeredCount}회 · 미응답 ${n.unansweredCount}회 · ${n.reviewed ? "복습함" : "미복습"}',
+                      ),
+                      onTap: () => widget.go('/wrong-notes'),
+                    ),
+                  const Text('조회한 문항 중 최대 5개예요. 재풀이 결과는 수능 LAB에서 확인하세요.'),
+                ],
+              ),
             if (notes != null)
               Text(
-                '조회한 오답 ${notes.length}개 · 미복습 ${notes.where((n) => !n.reviewed).length}개',
+                '조회한 오답 ${notes.length}개 · 미복습 ${notes.length - (reviewed.value ?? 0)}개',
               ),
             if (widget.partial)
               const Text('일부 기록만 확인했어요. 전체 기록은 각 LAB에서 확인하세요.'),
             Wrap(
               children: [
                 for (final e in {
+                  '/lab/school-record': '내신 LAB',
                   '/lab/csat-mock': '수능 LAB',
+                  '/lab/essay/growth': '논술 성장과 과제',
+                  '/lab/admissions': '목표 대학 준비와 일정',
                   if (notes != null) '/wrong-notes': '오답노트 전체',
                   '/materials': '자료 찾기',
                   '/study': '공부 시작',

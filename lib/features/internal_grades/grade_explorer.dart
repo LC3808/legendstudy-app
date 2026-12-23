@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import 'analysis_evidence.dart';
 import 'internal_grades.dart';
 import 'lab_presentation.dart';
 
@@ -39,6 +40,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
   final assumed = <String, int>{};
   int? selected;
   String? subject;
+  String goalSubject = '';
   bool simulate = false, table = false;
 
   @override
@@ -98,6 +100,7 @@ class _GradeExplorerState extends State<GradeExplorer> {
             onChanged: (v) => setState(() {
               selected = v;
               subject = null;
+              goalSubject = '';
             }),
           ),
           const SizedBox(height: 12),
@@ -133,6 +136,15 @@ class _GradeExplorerState extends State<GradeExplorer> {
         .toList();
     final forecast = _mean(simulated);
     final period = _term(current.first);
+    final groups = current
+        .map(_subject)
+        .where((s) => s.isNotEmpty && s != '미분류')
+        .toSet();
+    bool included(GradeCourse r) =>
+        _term(r) == period &&
+        (goalSubject.isEmpty || _subject(r) == goalSubject);
+    final repo = widget.repository;
+
     return [
       LabSurface(
         color: AppTokens.primarySoft,
@@ -163,12 +175,32 @@ class _GradeExplorerState extends State<GradeExplorer> {
         ),
       ),
       const SizedBox(height: 16),
+      if (groups.isNotEmpty)
+        DropdownButtonFormField<String>(
+          key: ValueKey((period, widget.scheme)),
+          initialValue: goalSubject,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: '목표 적용 범위'),
+          items: [
+            const DropdownMenuItem(value: '', child: Text('학기 전체')),
+            for (final g in groups) DropdownMenuItem(value: g, child: Text(g)),
+          ],
+          onChanged: (v) => setState(() => goalSubject = v ?? ''),
+        ),
+      if (groups.isNotEmpty) const SizedBox(height: 12),
       _TermGoal(
-        key: ValueKey(period),
+        key: ValueKey((period, scale, goalSubject, repo.owner, repo)),
+        subject: goalSubject,
+        store:
+            const bool.fromEnvironment('APP96_QA') &&
+                const bool.fromEnvironment('APP96_GOALS') &&
+                repo is GradeTargetStore
+            ? repo as GradeTargetStore
+            : null,
         term: period,
         scale: scale,
-        actual: _mean(current),
-        forecast: _mean(simulated.where((r) => _term(r) == period)),
+        actual: _mean(current.where(included)),
+        forecast: _mean(simulated.where(included)),
       ),
       const SizedBox(height: 16),
       for (final r in current) ...[
@@ -204,7 +236,9 @@ class _GradeExplorerState extends State<GradeExplorer> {
               if (r.values['rank_grade'] == 1)
                 const Text('이미 1등급이에요.')
               else ...[
-                Text('한 등급 개선 시 누적 평균 ${_fmt(_weight(r) / total)}등급 개선'),
+                Text(
+                  '한 등급 개선 시 누적 평균 ${_fmt(observe("G7", _weight(r) / total, "누적 · $scale등급제 · ${r.values['subject_name']}", rows.map((v) => (v.id, v.revision.toString()))).value!)}등급 개선',
+                ),
                 ExcludeSemantics(
                   child: LinearProgressIndicator(
                     value: _weight(r) / total,
@@ -253,6 +287,41 @@ class _GradeExplorerState extends State<GradeExplorer> {
     final speed = span == 0 || incomplete
         ? null
         : (points.first.value! - points.last.value!) / span;
+    final inputs = current.map((r) => (r.id, r.revision.toString()));
+    final previous = history.map((r) => (r.id, r.revision.toString()));
+    final label = '${_period(t)} · $scale등급제';
+    final spanLabel = '${points.first.label} ~ $label · $name';
+    final evidence = [
+      observe(
+        'G1',
+        _mean(rows),
+        '누적 · $scale등급제',
+        rows.map((r) => (r.id, r.revision.toString())),
+      ),
+      observe('G3', values[name]! - mean, '$label · $name', inputs),
+      observe(
+        'G4',
+        names.length < 2 ? null : sorted.last - sorted.first,
+        label,
+        inputs,
+        samples: names.length,
+      ),
+      observe(
+        'G5',
+        speed,
+        spanLabel,
+        previous,
+        samples: points.length,
+        comparison: true,
+      ),
+      observe(
+        'G6',
+        points.length >= 3 && !incomplete ? range.last - range.first : null,
+        spanLabel,
+        previous,
+        samples: points.length,
+      ),
+    ];
     return [
       LabSurface(
         outlined: true,
@@ -263,6 +332,18 @@ class _GradeExplorerState extends State<GradeExplorer> {
             Text(
               '내 기록 ${current.length}과목 · 낮을수록 우수',
               style: AppTokens.secondary,
+            ),
+            ExpansionTile(
+              title: const Text('분석 기준과 표본'),
+              children: [
+                for (final e in evidence)
+                  ListTile(
+                    title: Text(e.basis),
+                    subtitle: Text(
+                      '${e.period} · 표본 ${e.samples}개 · ${e.value == null ? "기록 부족" : _fmt(e.value!) + e.unit} · ${e.rule}',
+                    ),
+                  ),
+              ],
             ),
             if (names.length >= 2)
               Text('교과 간 최대 차이 ${_fmt(sorted.last - sorted.first)}등급'),
@@ -386,8 +467,8 @@ class _GradeExplorerState extends State<GradeExplorer> {
   }
 }
 
-/// An optional per-term target. Changing term, scheme, page, account or data
-/// discards this field. No persistent admissions scenario is involved.
+/// Only an explicit save sends the typed target. No course, actual grade or
+/// hypothetical value enters the target RPC.
 class _TermGoal extends StatefulWidget {
   const _TermGoal({
     super.key,
@@ -395,15 +476,85 @@ class _TermGoal extends StatefulWidget {
     required this.scale,
     required this.actual,
     required this.forecast,
+    required this.subject,
+    required this.store,
   });
   final int term, scale;
   final num actual, forecast;
+  final String subject;
+  final GradeTargetStore? store;
   @override
   State<_TermGoal> createState() => _TermGoalState();
 }
 
 class _TermGoalState extends State<_TermGoal> {
-  String text = '';
+  final input = TextEditingController();
+  String get text => input.text.trim();
+  int? revision, saved;
+  bool busy = false, failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.store != null) sync();
+  }
+
+  @override
+  void dispose() {
+    input.dispose();
+    super.dispose();
+  }
+
+  Future<void> sync({int? target, bool remove = false}) async {
+    final write = target != null || remove;
+    if (busy || (write && (revision == null || failed))) return;
+    setState(() => busy = true);
+    final year = widget.term ~/ 2, semester = widget.term % 2 + 1;
+    try {
+      final data = await widget.store!.gradeTarget({
+        'p_year': year,
+        'p_semester': semester,
+        'p_scale': widget.scale,
+        'p_subject': widget.subject,
+        if (write) ...{
+          'p_expected': revision,
+          'p_target': target,
+          'p_delete': remove,
+        },
+      });
+      if (!mounted) return;
+      if (data is! Map || data['revision'] is! int) {
+        throw const FormatException();
+      }
+      final next = data['revision'] as int;
+      final value = data['target_hundredths'];
+      if (next < 0 ||
+          (write && (next != revision! + 1 || target != value)) ||
+          (next == 0 && data.length != 1) ||
+          (next > 0 &&
+              (data['academic_year'] != year ||
+                  data['semester'] != semester ||
+                  data['scale'] != widget.scale ||
+                  data['subject_group'] != widget.subject ||
+                  data['deleted'] != (value == null) ||
+                  DateTime.tryParse('${data['recorded_at']}') == null)) ||
+          (value != null &&
+              (value is! int || value < 100 || value > 100 * widget.scale))) {
+        throw const FormatException();
+      }
+      setState(() {
+        revision = next;
+        saved = value as int?;
+        input.text = saved == null ? '' : _fmt(saved! / 100);
+        failed = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => failed = true);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   String describe(String label, num value, int target) {
     final delta = (value * 100).round() - target;
     if (delta == 0) return '$label · 목표와 같아요';
@@ -412,6 +563,20 @@ class _TermGoalState extends State<_TermGoal> {
 
   @override
   Widget build(BuildContext context) {
+    final stored = saved == null
+        ? null
+        : observe(
+            'G8',
+            ((widget.actual * 100).round() - saved!) / 100,
+            _period(widget.term),
+            [
+              ('grade_metrics/${widget.scale}/${widget.subject}', null),
+              (
+                'grade_goal/${widget.scale}/${widget.subject}',
+                revision?.toString(),
+              ),
+            ],
+          );
     final goal = RegExp(r'^[1-9](?:[.][0-9]{1,2})?$').hasMatch(text)
         ? double.tryParse(text)
         : null;
@@ -424,14 +589,18 @@ class _TermGoalState extends State<_TermGoal> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text('${_period(widget.term)} 목표', style: LabText.card),
-          const Text(
-            '이 화면에서만 비교해요. 학기를 바꾸면 목표가 지워져요.',
+          Text(
+            widget.store == null
+                ? '이 화면에서만 비교해요. 학기를 바꾸면 목표가 지워져요.'
+                : '목표만 계정에 저장해요. 실제 성적과 가정값은 바뀌지 않아요.',
             style: AppTokens.secondary,
           ),
           const SizedBox(height: 12),
           TextField(
+            controller: input,
+            enabled: !busy,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: (v) => setState(() => text = v.trim()),
+            onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               labelText: '목표 평균등급',
               hintText: '1~${widget.scale}등급',
@@ -441,29 +610,76 @@ class _TermGoalState extends State<_TermGoal> {
                   : null,
             ),
           ),
-          if (target != null)
-            Semantics(
-              liveRegion: true,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    describe(
-                      '실제 ${_fmt(widget.actual)}',
-                      widget.actual,
-                      target,
-                    ),
-                  ),
-                  Text(
-                    describe(
-                      '가정 ${_fmt(widget.forecast)}',
-                      widget.forecast,
-                      target,
-                    ),
-                  ),
-                ],
+          if (widget.store != null) ...[
+            const SizedBox(height: 8),
+            if (busy)
+              const LinearProgressIndicator()
+            else if (failed)
+              const Text('목표를 확인하지 못했어요. 다시 불러온 뒤 저장해 주세요.')
+            else if (revision != null)
+              Text(
+                stored == null ? '저장된 목표 없음' : '저장된 목표 ${_fmt(saved! / 100)}등급',
               ),
+            if (!failed && !busy && stored != null)
+              Text(
+                '저장 기준 실제 평균과 차이 ${_fmt(stored.value!.abs())}등급 · 버전 $revision',
+              ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                FilledButton(
+                  onPressed:
+                      busy ||
+                          failed ||
+                          revision == null ||
+                          target == null ||
+                          target == saved
+                      ? null
+                      : () => sync(target: target),
+                  child: Text(saved == null ? '목표 저장' : '목표 수정'),
+                ),
+                if (saved != null)
+                  TextButton(
+                    onPressed: busy || failed ? null : () => sync(remove: true),
+                    child: const Text('목표 삭제'),
+                  ),
+                TextButton(
+                  onPressed: busy ? null : () => sync(),
+                  child: const Text('다시 불러오기'),
+                ),
+              ],
             ),
+          ],
+          AnimatedSize(
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 180),
+            child: target == null
+                ? const SizedBox.shrink()
+                : Semantics(
+                    liveRegion: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          describe(
+                            '실제 ${_fmt(widget.actual)}',
+                            widget.actual,
+                            target,
+                          ),
+                        ),
+                        Text(
+                          describe(
+                            '가정 ${_fmt(widget.forecast)}',
+                            widget.forecast,
+                            target,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+          ),
         ],
       ),
     );

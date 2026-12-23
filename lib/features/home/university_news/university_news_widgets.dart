@@ -102,6 +102,11 @@ class _NewsBodyState extends ConsumerState<_NewsBody>
                           Text(
                             '${goals.first['name']} · ${unitLabel(goals.first)}',
                           ),
+                          Text(
+                            goals.first['unit_id'] == null
+                                ? '준비할 일 · 공식 모집단위 선택'
+                                : '준비할 일 · 관심 전형의 수능최저와 반영 교과 확인',
+                          ),
                           if (goals.length > 1)
                             Text('외 목표 ${goals.length - 1}건'),
                           if (goals.first['next_date'] != null)

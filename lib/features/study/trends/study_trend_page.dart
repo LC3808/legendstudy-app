@@ -204,6 +204,7 @@ class _StudyTrendPageState extends ConsumerState<StudyTrendPage> {
                         StudyCalendar(
                           records,
                           day,
+                          asOf: study.nowMs,
                           key: ValueKey(study.signedInOwner),
                         ),
                         const Divider(),

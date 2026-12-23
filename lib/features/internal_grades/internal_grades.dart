@@ -136,7 +136,15 @@ abstract class GradeRepository {
   void dispose() {}
 }
 
-class SupabaseGradeRepository implements GradeRepository {
+abstract interface class GradeTargetStore {
+  Future<Object?> gradeTarget(Map<String, dynamic> args);
+}
+
+class SupabaseGradeRepository implements GradeRepository, GradeTargetStore {
+  @override
+  Future<Object?> gradeTarget(Map<String, dynamic> args) =>
+      _call('app96_grade_goal', {...args, 'p_owner': owner});
+
   SupabaseGradeRepository(this.client) : owner = client.auth.currentUser?.id {
     _auth = client.auth.onAuthStateChange.listen((event) {
       if (event.session?.user.id != owner) _invalidated = true;

@@ -87,7 +87,16 @@ class _CompareState extends ConsumerState<_GoalComparison> {
                         tracks.isEmpty) {
                       return const Text('관심 전형의 공식 조건을 확인해 주세요.');
                     }
+                    final verified = observe(
+                      'X3',
+                      tracks.length,
+                      '${g["year"]}학년도',
+                      tracks.map(
+                        (t) => ('${t["id"]}', t['revision']?.toString()),
+                      ),
+                    );
                     return stack([
+                      Text('공식 조건을 확인한 관심 전형 ${verified.value}개'),
                       for (final t in tracks) ...[
                         Text(join([t['phase'], t['name'], t['kind']])),
                         Text(

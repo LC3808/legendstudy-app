@@ -1,4 +1,5 @@
 import '../exams/mock_comparison.dart';
+import '../exams/repeated_loss.dart';
 import 'manual_score/manual_score_controller.dart';
 import 'manual_score/manual_score_models.dart';
 import 'manual_score/manual_score_widgets.dart';
@@ -279,6 +280,28 @@ class _MockResultsPanelState extends ConsumerState<MockResultsPanel> {
             rows: rows,
             manual: entered.values.expand((m) => m),
             open: openDetail,
+          ),
+        if (const bool.fromEnvironment('APP96_QA') &&
+            widget.inLab &&
+            !loading &&
+            !failed)
+          RepeatedLossPanel(
+            key: ValueKey((widget.owner, generation)),
+            rows: rows,
+            open: openDetail,
+            fetch: (r) async {
+              final repository = ref.read(mockResultRepositoryProvider)();
+              if (repository.owner != widget.owner) {
+                throw const ScoringFailure();
+              }
+              final result = await repository.resultDetail(r);
+              if (!mounted ||
+                  ref.read(mockResultRepositoryProvider)().owner !=
+                      widget.owner) {
+                throw const ScoringFailure();
+              }
+              return result;
+            },
           ),
         if (filterFailed)
           TextButton(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../internal_grades/analysis_evidence.dart';
+
 import '../study/scoring/mock_result_history.dart';
 import '../study/scoring/scoring_models.dart';
 import 'wrong_notes.dart';
@@ -143,6 +145,14 @@ class _TimelineState extends State<ReviewTimeline> {
   @override
   Widget build(BuildContext context) {
     final steps = this.steps;
+    final missed = steps == null
+        ? null
+        : observe(
+            'M8',
+            steps.where((s) => s.status == '재오답').length,
+            '${widget.before} ~ ${widget.after}',
+            steps.map((s) => ('review/${s.number}/${s.reviewedAt}', null)),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -165,7 +175,7 @@ class _TimelineState extends State<ReviewTimeline> {
             for (final s in steps)
               Text('${s.number}번 · ${_kst(s.reviewedAt)} 복습 → ${s.status}'),
             Text(
-              '복습 ${steps.length}문항 중 재오답 ${steps.where((s) => s.status == "재오답").length}개 · 미응답 ${steps.where((s) => s.status == "미응답").length}개',
+              '복습 ${steps.length}문항 중 재오답 ${missed?.value}개 · 미응답 ${steps.where((s) => s.status == "미응답").length}개',
             ),
           ],
           Text('재응시 · ${_kst(widget.after)} KST'),

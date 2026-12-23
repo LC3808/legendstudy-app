@@ -1,3 +1,5 @@
+import 'home_insight.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../shared/widgets/shell_widgets.dart';
@@ -138,7 +140,9 @@ final homeCards = <HomeCardDefinition>[
     '논술 LAB',
     '기존 논술 학습과 첨삭으로 이동',
     Icons.edit_note,
-    (_) => const LegendStudyLabEntry(),
+    (_) => const bool.fromEnvironment('APP96_QA')
+        ? const HomeLabInsight(essay: true, fallback: LegendStudyLabEntry())
+        : const LegendStudyLabEntry(),
     [],
     route: '/lab/essay',
   ),
@@ -156,7 +160,9 @@ final homeCards = <HomeCardDefinition>[
     '수능 LAB',
     '채점 · 성적 분석 · 오답 복습',
     Icons.fact_check_outlined,
-    (_) => const HomeCsatCard(),
+    (_) => const bool.fromEnvironment('APP96_QA')
+        ? const HomeLabInsight(essay: false, fallback: HomeCsatCard())
+        : const HomeCsatCard(),
     ['studyController'],
     route: '/lab/csat-mock',
   ),
