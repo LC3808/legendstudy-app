@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-12",
+  "sources": [
+    {
+      "id": "gachon-2028-university-plan-adiga",
+      "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253105&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000063&searchSyr=2028",
+      "source_stage": "plan_pdf",
+      "revision": "university-plan-via-adiga-20261212",
+      "university_key": "gachon",
+      "admission_year": 2028,
+      "notice_url": "https://www.adiga.kr/ucp/uvt/uni/univDetail.do?menuId=PCUVTINF2000&searchSyr=2028&unvCd=0000063",
+      "university_notice_url": "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX=29980",
+      "checked_on": "2026-12-12",
+      "source_sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+      "bytes": 306627,
+      "archive_relative": "gachon-2028-university-plan-adiga/a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253105&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000063&searchSyr=2028",
+      "acquisition": "DOWNLOADED"
+    },
+    {
+      "id": "dankook-2027-current-notice",
+      "url": "https://ipsi.dankook.ac.kr/jukjeon/doumi/mojip.html?bbsid=juk_paper&ctg_cd=01",
+      "source_stage": "official_notice",
+      "revision": "checked-20261212",
+      "source_sha256": "3e048f9946abf4080bac0658460e5e28d136fb09d1faee069fb84d285bb792c3",
+      "bytes": 27647,
+      "archive_relative": "dankook-2027-current-notice/3e048f9946abf4080bac0658460e5e28d136fb09d1faee069fb84d285bb792c3.html",
+      "status": "NOTICE_ARCHIVED",
+      "content_kind": "html",
+      "resolved_url": "https://ipsi.dankook.ac.kr/jukjeon/doumi/mojip.html?bbsid=juk_paper&ctg_cd=01",
+      "acquisition": "DOWNLOADED"
+    },
+    {
+      "id": "konkuk-glocal-2024-2026-outcomes",
+      "url": "https://enter.kku.ac.kr/upload_data/board/B_1_3/20260811105523_32.pdf",
+      "source_stage": "outcomes_pdf",
+      "published_on": "2026-08-11",
+      "university_id": "77fe30b2-f693-4612-a6d3-50e8be5c8f6c",
+      "university_name": "건국대학교",
+      "campus": "GLOCAL",
+      "source_sha256": "2ed4ad70108073a0c1c8b5f06e22e8c1d22fd661dcb7f49978d0b4e968883328",
+      "bytes": 92903,
+      "archive_relative": "konkuk-glocal-2024-2026-outcomes/2ed4ad70108073a0c1c8b5f06e22e8c1d22fd661dcb7f49978d0b4e968883328.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://enter.kku.ac.kr/upload_data/board/B_1_3/20260811105523_32.pdf",
+      "acquisition": "DOWNLOADED",
+      "title": "건국대학교 GLOCAL 정시모집 2024~2026학년도 입시결과",
+      "observed_on": "2026-12-12",
+      "revision": "published-20260811-rechecked-20261212",
+      "source_author": "건국대학교 GLOCAL 입학처"
+    },
+    {
+      "id": "adiga-dankook-jukjeon-2024",
+      "url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2024&unvCd=0000082",
+      "source_stage": "published_aggregate_html",
+      "title": "어디가 단국대학교 죽전 2024 대학별 평가기준 및 입시결과",
+      "portal_year": 2024,
+      "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "university_name": "단국대학교",
+      "campus": "죽전",
+      "observed_on": "2026-12-12",
+      "source_sha256": "8005f3d8f309edd01843777c75622d2cbb26a25ddc285e9bffac84a4048c4c80",
+      "bytes": 2386231,
+      "archive_relative": "adiga-dankook-jukjeon-2024/8005f3d8f309edd01843777c75622d2cbb26a25ddc285e9bffac84a4048c4c80.html",
+      "status": "NOTICE_ARCHIVED",
+      "content_kind": "html",
+      "resolved_url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2024&unvCd=0000082",
+      "acquisition": "DOWNLOADED"
+    },
+    {
+      "id": "adiga-dankook-jukjeon-2025",
+      "url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2025&unvCd=0000082",
+      "source_stage": "published_aggregate_html",
+      "title": "어디가 단국대학교 죽전 2025 대학별 평가기준 및 입시결과",
+      "portal_year": 2025,
+      "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "university_name": "단국대학교",
+      "campus": "죽전",
+      "observed_on": "2026-12-12",
+      "source_sha256": "c8dc1b91a2419ae05d55af4e2e7dc1719bf7ac7eefef38c90ac4be1384ac46e0",
+      "bytes": 1905572,
+      "archive_relative": "adiga-dankook-jukjeon-2025/c8dc1b91a2419ae05d55af4e2e7dc1719bf7ac7eefef38c90ac4be1384ac46e0.html",
+      "status": "NOTICE_ARCHIVED",
+      "content_kind": "html",
+      "resolved_url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2025&unvCd=0000082",
+      "acquisition": "DOWNLOADED"
+    },
+    {
+      "id": "adiga-dankook-jukjeon-2026",
+      "url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000082",
+      "source_stage": "published_aggregate_html",
+      "title": "어디가 단국대학교 죽전 2026 대학별 평가기준 및 입시결과",
+      "portal_year": 2026,
+      "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "university_name": "단국대학교",
+      "campus": "죽전",
+      "observed_on": "2026-12-12",
+      "source_sha256": "a3bf68fb8f7cd6503c4b69f6c5b8ff0ac92585a6966658ab23d7c31a99719c3e",
+      "bytes": 2158502,
+      "archive_relative": "adiga-dankook-jukjeon-2026/a3bf68fb8f7cd6503c4b69f6c5b8ff0ac92585a6966658ab23d7c31a99719c3e.html",
+      "status": "NOTICE_ARCHIVED",
+      "content_kind": "html",
+      "resolved_url": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000082",
+      "acquisition": "DOWNLOADED"
+    }
+  ],
+  "bindings": [
+    {
+      "catalog_id": "74327593-6ffd-5a81-97fd-19182e6dd3fd",
+      "verification_status": "VERIFIED_SOURCE_PARTIAL_COMPONENT",
+      "source": {
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253105&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000063&searchSyr=2028",
+        "title": "2028학년도 가천대학교 대학입학전형 시행계획",
+        "published_on": "2026-04-30",
+        "revision": "university-plan-via-adiga-rechecked-20261212",
+        "sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+        "asset_id": "36ca3efa-4926-58b0-bffd-78b4acb64bb5",
+        "stage": "plan",
+        "checked_on": "2026-12-12",
+        "pdf_pages": [
+          5,
+          6,
+          9,
+          12,
+          31
+        ],
+        "final_guideline": false,
+        "archived_relative": "gachon-2028-university-plan-adiga/a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea.pdf"
+      },
+      "remaining": [
+        "complete applicant transcript and document eligibility not authenticated",
+        "no final total or admission probability",
+        "official final rounding not disclosed; display only half-up 4"
+      ]
+    },
+    {
+      "catalog_id": "db5e5bfd-0cd7-54d2-a127-f6f7ab3c96c1",
+      "verification_status": "VERIFIED_SOURCE_PARTIAL_COMPONENT",
+      "source": {
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253105&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000063&searchSyr=2028",
+        "title": "2028학년도 가천대학교 대학입학전형 시행계획",
+        "published_on": "2026-04-30",
+        "revision": "university-plan-via-adiga-rechecked-20261212",
+        "sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+        "asset_id": "36ca3efa-4926-58b0-bffd-78b4acb64bb5",
+        "stage": "plan",
+        "checked_on": "2026-12-12",
+        "pdf_pages": [
+          5,
+          6,
+          9,
+          12,
+          31
+        ],
+        "final_guideline": false,
+        "archived_relative": "gachon-2028-university-plan-adiga/a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea.pdf"
+      },
+      "remaining": [
+        "complete applicant transcript and document eligibility not authenticated",
+        "no final total or admission probability",
+        "official final rounding not disclosed; display only half-up 4"
+      ]
+    },
+    {
+      "catalog_id": "2ab8ab4f-173f-5b1f-84b2-12428e4e772a",
+      "verification_status": "VERIFIED_SOURCE_PARTIAL_COMPONENT",
+      "source": {
+        "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+        "title": "2027학년도 단국대학교 수시 모집요강",
+        "published_on": "2026-05-29",
+        "revision": "current-6869-rechecked-20261212",
+        "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+        "asset_id": "b7eb80f1-9568-5c7e-837d-2501e65e4d9e",
+        "stage": "final",
+        "checked_on": "2026-12-12",
+        "pdf_pages": [
+          44,
+          82
+        ],
+        "final_guideline": true,
+        "archived_relative": "dankook-2027-pdf/98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb.pdf"
+      },
+      "remaining": [
+        "complete applicant transcript and document eligibility not authenticated",
+        "no final total or admission probability",
+        "next semester rank9 not supported"
+      ]
+    }
+  ],
+  "source_conflicts": [
+    {
+      "university": "가천대학교",
+      "unit": "한의예과",
+      "field": "included_curricular_groups",
+      "aggregate_source_sha256": "dfa690d57794ef96b8796c0a2179efc79cae9b342a0abccda01921fee02d722c",
+      "aggregate_pdf_page": 12,
+      "aggregate_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "사회",
+        "과학"
+      ],
+      "university_original_sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+      "original_pdf_page": 6,
+      "original_groups": [
+        "국어",
+        "수학",
+        "영어",
+        "과학"
+      ],
+      "resolution": "Original university plan governs executable binding; old candidate retained as isolated source-conflict experiment"
+    }
+  ],
+  "visual_checks": [
+    {
+      "source": "gachon-2028-university-plan-adiga",
+      "pdf_pages": [
+        1,
+        5,
+        6,
+        9,
+        12
+      ],
+      "claims": [
+        "university-authored cover",
+        "한의예과 학생부우수자6/농어촌교과1 quota",
+        "no social curricular group",
+        "rank5 points100/99/98/80/30",
+        "credit weighted mean",
+        "CSAT 2 areas each1; rural social/science separately listed"
+      ]
+    },
+    {
+      "source": "dankook-2027-pdf",
+      "pdf_pages": [
+        44,
+        82
+      ],
+      "claims": [
+        "죽전 지역균형 국어국문학과4",
+        "curricular95+attendance5",
+        "rank9 point table100/99/98/97/96/95/70/40/0",
+        "round to3 decimals after95%"
+      ]
+    },
+    {
+      "source": "konkuk-glocal-2024-2026-outcomes",
+      "pdf_pages": [
+        1
+      ],
+      "claims": [
+        "33 published unit labels x3 admission years x6 metrics",
+        "2027 planned quota column intentionally excluded",
+        "CSAT percentile vs medical standard-score distinction",
+        "missing dash preserved as null",
+        "last supplementary number is not offer count"
+      ]
+    }
+  ],
+  "storage": {
+    "production_writes": 0,
+    "actual_student_records": 0,
+    "raw_originals_in_git": 0,
+    "archive_root": "/private/tmp/legendstudy-admissions-phase1-sources",
+    "reuse": "existing sources/catalog/rule DAG/official_outcome_statistics mapping; no new schema"
+  },
+  "calendar_handoff": "Dankook PDF26/44 source dates handed to calendar agent; Gachon2028 plan has no exact event dates",
+  "catalog_archive_hash_checks": [
+    {
+      "catalog_id": "90eb8d9d-b692-5cd1-8b22-d963e0802312",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-track-a/yonsei-2028/2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524.pdf"
+    },
+    {
+      "catalog_id": "9d4a37af-703e-5ee8-9241-d68540bfbb0d",
+      "sha256": "4161400373b34e636d015deb2a3a1d585c23c9034771d5da156562b0e6dd0aa4",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-track-a/yonsei-mirae-2028/4161400373b34e636d015deb2a3a1d585c23c9034771d5da156562b0e6dd0aa4.pdf"
+    },
+    {
+      "catalog_id": "2c88f1f2-cde2-584a-8317-92be2fc74765",
+      "sha256": "35c125a6889ae50b1a9f87cef50b7e08b3618f2e7e4457fa41e2e58d934bc452",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-track-a/cau-2028-current-plan/35c125a6889ae50b1a9f87cef50b7e08b3618f2e7e4457fa41e2e58d934bc452.pdf"
+    },
+    {
+      "catalog_id": "eeb09f94-d719-5987-a1ca-9151067464ab",
+      "sha256": "b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-followup/konkuk-glocal-2028/b508dcbbcd2c36de2d5d4189b5ca31957dcfb5229cebe5a2ad4875c3bc3aa0d5.pdf"
+    },
+    {
+      "catalog_id": "74327593-6ffd-5a81-97fd-19182e6dd3fd",
+      "sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-phase1-sources/gachon-2028-university-plan-adiga/a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea.pdf"
+    },
+    {
+      "catalog_id": "db5e5bfd-0cd7-54d2-a127-f6f7ab3c96c1",
+      "sha256": "a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-phase1-sources/gachon-2028-university-plan-adiga/a735d32da78778326a5e1eb3945f3078f2faaa9948738f10c11d034cac815bea.pdf"
+    },
+    {
+      "catalog_id": "2ab8ab4f-173f-5b1f-84b2-12428e4e772a",
+      "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+      "actual_archive_path": "/private/tmp/legendstudy-admissions-phase1-sources/dankook-2027-pdf/98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb.pdf"
+    }
+  ],
+  "delivery_limits": {
+    "null_campus_history": "CAMPUS_NOT_VERIFIED; no null-to-null automatic join",
+    "public_history_schema_version": 3,
+    "metric_rows_optional_pdf_page_index": 10,
+    "official_total_publication": false
+  },
+  "validation": {
+    "python_tests_passed": 149,
+    "isolated_sql_tests_passed": 37,
+    "outcome_regeneration_sha256": "d1b32f9e2a20448f2bd857e8b2124527670e1c595ff8a78968df87cf9263dde6",
+    "quota_regeneration_sha256": "5cf7df96cb38ce35f51c1608fca63255b695b74ad11a063513e81386925705af"
+  }
+}

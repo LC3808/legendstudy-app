@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "published_on": "2026-12-10",
+  "data_as_of": "2026-10-20",
+  "checked_on": "2026-12-12",
+  "notice_url": "https://m.adiga.kr/mob/uct/ces/archiveView.do?prtlBbsId=27784",
+  "sources": [
+    {
+      "id": "adiga-2028-summary-1",
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=1",
+      "source_stage": "comparison_pdf",
+      "revision": "20261210",
+      "institution": "한국대학교육협의회 대입정보포털 어디가",
+      "notice_url": "https://m.adiga.kr/mob/uct/ces/archiveView.do?prtlBbsId=27784",
+      "title": "2028학년도 대학입학전형시행계획 주요사항(4-1)",
+      "admission_years": [
+        2028
+      ],
+      "published_on": "2026-12-10",
+      "collected_on": "2026-12-12",
+      "use_conditions": "Public access; original republication rights unverified; local research only",
+      "source_sha256": "51b01215ae6492fef4872d55b696a535dc454ecd0a99a305f61d3e59ab64e87d",
+      "bytes": 1880557,
+      "archive_relative": "adiga-2028-summary-1/51b01215ae6492fef4872d55b696a535dc454ecd0a99a305f61d3e59ab64e87d.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=1"
+    },
+    {
+      "id": "adiga-2028-summary-2",
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=2",
+      "source_stage": "comparison_pdf",
+      "revision": "20261210",
+      "institution": "한국대학교육협의회 대입정보포털 어디가",
+      "notice_url": "https://m.adiga.kr/mob/uct/ces/archiveView.do?prtlBbsId=27784",
+      "title": "2028학년도 대학입학전형시행계획 주요사항(4-2)",
+      "admission_years": [
+        2028
+      ],
+      "published_on": "2026-12-10",
+      "collected_on": "2026-12-12",
+      "use_conditions": "Public access; original republication rights unverified; local research only",
+      "source_sha256": "4ba6f398234b076f9f338f6bfbbf98a9a5d85f37e6a31dedf7f38a6f501892b3",
+      "bytes": 4574175,
+      "archive_relative": "adiga-2028-summary-2/4ba6f398234b076f9f338f6bfbbf98a9a5d85f37e6a31dedf7f38a6f501892b3.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=2"
+    },
+    {
+      "id": "adiga-2028-summary-3",
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=3",
+      "source_stage": "comparison_pdf",
+      "revision": "20261210",
+      "institution": "한국대학교육협의회 대입정보포털 어디가",
+      "notice_url": "https://m.adiga.kr/mob/uct/ces/archiveView.do?prtlBbsId=27784",
+      "title": "2028학년도 대학입학전형시행계획 주요사항(4-3)",
+      "admission_years": [
+        2028
+      ],
+      "published_on": "2026-12-10",
+      "collected_on": "2026-12-12",
+      "use_conditions": "Public access; original republication rights unverified; local research only",
+      "source_sha256": "dfa690d57794ef96b8796c0a2179efc79cae9b342a0abccda01921fee02d722c",
+      "bytes": 15841836,
+      "archive_relative": "adiga-2028-summary-3/dfa690d57794ef96b8796c0a2179efc79cae9b342a0abccda01921fee02d722c.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=3"
+    },
+    {
+      "id": "adiga-2028-summary-4",
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=4",
+      "source_stage": "comparison_pdf",
+      "revision": "20261210",
+      "institution": "한국대학교육협의회 대입정보포털 어디가",
+      "notice_url": "https://m.adiga.kr/mob/uct/ces/archiveView.do?prtlBbsId=27784",
+      "title": "2028학년도 대학입학전형시행계획 주요사항(4-4)",
+      "admission_years": [
+        2028
+      ],
+      "published_on": "2026-12-10",
+      "collected_on": "2026-12-12",
+      "use_conditions": "Public access; original republication rights unverified; local research only",
+      "source_sha256": "1652f182636ba39a9ab2ccb39da16ba383486fcfca68ea14298e27f5b1536a19",
+      "bytes": 1744377,
+      "archive_relative": "adiga-2028-summary-4/1652f182636ba39a9ab2ccb39da16ba383486fcfca68ea14298e27f5b1536a19.pdf",
+      "status": "PDF_ACQUIRED",
+      "content_kind": "pdf",
+      "resolved_url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=4"
+    }
+  ],
+  "original_redistribution": "NOT_GRANTED_LOCAL_ARCHIVE_ONLY",
+  "page_counts": [
+    360,
+    663,
+    2680,
+    372
+  ],
+  "coverage": "Acquired all four documents; only selected source fields verified. Not complete university coverage."
+}

@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-12",
+  "scope": "offline executable Rule DSL v2 foundation with synthetic inputs",
+  "command": "python3 -B -m unittest discover -s tool/internal_admissions -v",
+  "passed": 61,
+  "v2_tests": 39,
+  "existing_tests": 22,
+  "unique_schema_operators": 27,
+  "u1_component": "86.5",
+  "u1_total": null,
+  "u1_status": "partial",
+  "full_official_calculators": 0,
+  "production_changes": 0,
+  "paid_ai_calls": 0,
+  "real_student_records": 0
+}
