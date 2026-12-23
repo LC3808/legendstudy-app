@@ -665,3 +665,9 @@ Flutter 관련 세트 103·33 PASS, 최종 v3 목록 포함 18 PASS(중복 합�
 - Android 1.0.13(95) IMPLEMENTED · TESTED 부분 · BUILT. LegendStudy_1.0.13_95.aab SHA256 0579e7ad2864ae8c3ef558e63d92edd880c1d857bdc453bc5b64a3ab64fe2a9c. jarsigner verified·기존 업로드 인증서 일치. 자체 서명 인증서 체인 경고 유지.
 - iOS 1.0.13(95) IMPLEMENTED · TESTED 부분 · BUILT. LegendStudy_1.0.13_95.ipa SHA256 e5ed025532ff9648bd8cb47582f49243c419186e2dde49d05620ac9dc1e81ffb. Apple Distribution·팀·번들·버전·codesign deep strict PASS.
 - 12/23 최종 확인. 공개 버전 1.0.12 유지. Play Console은 개발자 계정 생성 화면, App Store Connect는 로그인 화면. APP94 제출 소스와 내부 번호 및 95 사용 가능 여부 미확인. ADB 기기 0, iPhone 2대 unavailable, USB 미감지. 휴대폰 로그인·홈·간격·다운로드·새 시험·오답·동기화는 NOT_TESTED. v4 운영 확인, 콘솔 확인, 양 OS 실기기 검증 후 제출 별도 승인. 두 플랫폼 UPLOADED·SUBMITTED·APPROVED·RELEASED 모두 미진행.
+
+### 12/23 운영 반영 후 콘솔·기기 확인
+
+- Android 1.0.12(94) RELEASED. Play Console 프로덕션 전체 출시 2026-12-18 15:31 표시, 최신 활성 번들 94. iOS 1.0.12(94) RELEASED. App Store Connect 배포 준비됨, 연결 빌드 및 TestFlight 최신 94, 한국 공개 12/19. 양쪽 95 업로드 이력 없음. 94 후보 d20d06ea와 제출 바이너리 소스 일치는 RELEASE_CONFIRMATION_PENDING.
+- Android·iOS 1.0.13(95) 351d08d1 IMPLEMENTED · TESTED 부분 · BUILT 유지. 양쪽 UPLOADED / SUBMITTED / APPROVED / RELEASED 모두 미진행. 앱 재빌드 없음. 95 번호 충돌 징후 없음. 실제 업로드 검증 전.
+- iPhone 12 Pro Max USB 인식, 잠금 해제 후 정식 94 실행 성공. 95 설치 없음. Android 미연결. 93·94 실기기 시험 선택과 95 로그인, 나의 내신 표시·순서·저장·LAB 복귀 갱신, 입력·정정 간격, 다운로드·MY·오프라인, 신규 채점·직접 입력·오답 저장과 APP↔WEB 대조 NOT_TESTED. QA 성적 생성·삭제 없음. 기기용 95 설치 경로 확보와 양 OS 검증 후 제출 별도 승인 필요.

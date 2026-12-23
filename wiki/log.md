@@ -1,3 +1,7 @@
+## 12/23 [APP95](app-release-89-preparation-20261125.md#app95-v4-20261223) PARTIAL · 운영 DONE
+
+[v4 채점 3,952](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF 2,270](operations-commercial-20261113.md#pdf-1425-20261223) · WEB fa96a06 운영 반영. 양대 콘솔 94 출시 확인. 95 서명본 유지, 기기 QA·제출 대기. C0 보존 DONE, 원문 검색 종료.
+
 ## 12/23 [입시 C0 원문](internal-lab-phase0-20261212.md#입시-c0-20261223) PARTIAL
 
 기존 압축본 미발견. 재수집 52개 중 SHA256 일치 27개·상이 25개 분리 보관. 입결 13,551개 재추출 일치. 원문 Git 반입 없음.

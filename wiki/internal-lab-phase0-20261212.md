@@ -1069,3 +1069,7 @@ Mac 휴지통 23항목, 로컬·OneDrive 동기화 경로와 Google Drive 검색
 - matches-20261223.tar.gz 27건(기본 20·확장 7) 동일. SHA256 `5e13b8ad0d81d1df470dd512e61d6ced23de5698ad06e256e32861205c0237f4`.
 - different-20261223.tar.gz 25건(기본 20·확장 5) 상이. SHA256 `3e4689196dabb94c835dd35fb8de50550e448bab041daa9fd67f8622d29ecb68`. HTML 24건 및 연세대 서울 2028_plan.pdf(311284 → 311283 bytes). 과거 사본 확보 시 원래 해시 대조 필요. 환산 근거 교체·활성화 없음.
 - 기존 추출기로 어디가 HTML 15건 12,957지표 및 건국 GLOCAL PDF 594지표 재추출. 원문 SHA와 그에 의존하는 행 ID 제외 전체 필드 13,551개 레코드 일치, 누락 0. 나머지 변경 HTML 9건과 연세대 PDF 내용 동일성은 NOT_TESTED.
+
+### 12/23 Owner 종료 결정
+
+C0 저장소 보존 DONE. eb62cf6c 편입 56파일, 66cfdb87 기록 및 이후 검증 증거 유지. 당시 원문 archive 2개 미확인. 반복 검색·재수집 종료. 원문 확인은 추후 별도 지시한 Track C 구현에서 필요한 건만 처리. 환산 OFF.

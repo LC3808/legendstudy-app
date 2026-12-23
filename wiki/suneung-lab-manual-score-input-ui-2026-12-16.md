@@ -108,3 +108,7 @@ DONE · [WEB d492001](https://github.com/LC3808/legendstudy-lab/commit/d49200142
 - 논술 공개 대학 카드와 경계 검사 3건은 위 7012e3f 해결 이력으로 종결했다. 추가 검증·복구·배포 없음. 내신 v6·기출·AI 응용·입시 환산 제외.
 
 12/23 [2015년 이후 공통 카탈로그](task03-result-ux-20261111.md#2015-20261223) 연결 후보. 기존 직접입력 계약 352건 격리 PASS. 양 플랫폼 실계정 교차 저장·조회는 신규 연도 운영 전 NOT_TESTED.
+
+### 12/23 확장 카탈로그 운영 배포
+
+[fa96a06](https://github.com/LC3808/legendstudy-lab/commit/fa96a06d2349a117a1085e60e0dd373a858d2923) Pages Production c48af388-25fd-4e17-bcf5-2e591eefa63e DEPLOYED. 직전 332ee98c 대비 소스 변경은 v3→v4 조회 한 곳. lab.legendstudy.com 배포 JS 일치. 로그인한 Chrome 자동채점·점수 입력 각각 180회 확인. 2015년 시행 수능 수학 A/B형 홀수 30문항, A형 선택 후 시작 버튼, 2019년 가/나형, 직접 입력 홀짝 선택지 및 오답노트 화면 확인. 운영 계정에 신규 성적 미저장. 앱 양방향 신규 시험 검증 대기.
