@@ -94,7 +94,7 @@ def tokens(q):
         if (
             subject == "수학"
             and token.split(" · ")[-1] == q["unit"]
-            and q["source_revision"] == "m9-20261223.3"
+            and q["source_revision"] in ("m9-20261223.3", "m9-20261223.4")
         ):
             continue
         yield "A", (kind,), token
@@ -138,7 +138,9 @@ def reason(a, b, t, token):
     if t == "A":
         if a["subject"] == "영어" and "어법" in a["item_type"]:
             common = set(a.get("grammar_concepts", [])) & set(b.get("grammar_concepts", []))
-            if not common and any(q["source_revision"] == "m9-20261223.3" for q in (a, b)):
+            if not common and any(
+                q["source_revision"] in ("m9-20261223.3", "m9-20261223.4") for q in (a, b)
+            ):
                 return
             return "어법 판단 · " + (min(common) if common else "같은 문제 유형")
         return a["item_type"] + " · " + token
@@ -168,14 +170,21 @@ def reason(a, b, t, token):
     return token + " · " + a[key][0] + " → " + b[key][0]
 
 
-def edges(items):
+def edges(items, changed=None, existing=()):
     groups = defaultdict(set)
     for i, q in enumerate(items):
         for tier, context, token in tokens(q):
             groups[tier, q["subject"], q["curriculum"], context, token].add(i)
-    used = set()
+    used = set(existing)
     for (tier, subject, _, _, token), members in sorted(groups.items(), key=lambda x: str(x[0])):
-        for i, j in combinations(sorted(members), 2):
+        if changed is None:
+            pairs = combinations(sorted(members), 2)
+        else:
+            delta = sorted(members & changed)
+            if not delta:
+                continue
+            pairs = sorted({tuple(sorted((a, b))) for a in delta for b in members if a != b})
+        for i, j in pairs:
             if (i, j) in used:
                 continue
             a, b = items[i], items[j]

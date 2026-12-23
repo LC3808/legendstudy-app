@@ -46,7 +46,10 @@ def items_v3():
                 and q["variant"] == r["variant"],
                 "duplicate or key mismatch",
             )
-            require(int(r["year"]) >= 2015 and (name == "held") == ("학평" in exam(r)), "exam")
+            require(
+                int(r["year"]) >= 2015 and (name == "held") == ("학평" in exam(r)),
+                "exam",
+            )
             require(
                 not q.get("requires_audio") and (q["subject"] != "영어" or q["number"] > 17),
                 "audio",
@@ -100,7 +103,7 @@ def items_v3():
     return list(known.values())
 
 
-def report(items, links):
+def report(items, links, revision=REV, legacy=None):
     rows = target()
     coverage = defaultdict(lambda: defaultdict(lambda: [0, 0]))
 
@@ -128,8 +131,8 @@ def report(items, links):
         for label in (q["subject"], "전체"):
             c = incidence[label]
             c["items"] += 1
-            c["new"] += q["source_revision"] == REV
-            c["repaired"] += q["answer_key_version_id"] in HELD and q["source_revision"] != REV
+            c["new"] += q["source_revision"] == revision
+            c["repaired"] += q["answer_key_version_id"] in HELD and q["source_revision"] < REV
             c["mapped"] += bool(q.get("link_revision"))
             for k in (
                 "paper_box",
@@ -152,9 +155,13 @@ def report(items, links):
     for i, j, t, _, _ in links:
         for key in (i, j):
             degrees[key][t] += 1
-        if t == "A" and all(
-            items[x]["source_revision"] != REV and items[x]["answer_key_version_id"] not in HELD
-            for x in (i, j)
+        if (
+            t == "A"
+            and (legacy is None or (i, j) in legacy)
+            and all(
+                items[x]["source_revision"] < REV and items[x]["answer_key_version_id"] not in HELD
+                for x in (i, j)
+            )
         ):
             earlier.update([i, j])
     reach = defaultdict(lambda: defaultdict(Counter))
@@ -179,7 +186,7 @@ def report(items, links):
         "legacy reach drift",
     )
     return dict(
-        revision=REV,
+        revision=revision,
         sha256=pins(),
         classified=len(items),
         candidate=len(items),

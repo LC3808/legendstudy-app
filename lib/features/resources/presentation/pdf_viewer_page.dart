@@ -74,7 +74,9 @@ class PdfViewerRouteArgs {
 }
 
 class PdfViewerPage extends ConsumerStatefulWidget {
-  const PdfViewerPage({required this.args, super.key});
+  const PdfViewerPage({required this.args, this.embedded = false, super.key});
+
+  final bool embedded;
 
   final PdfViewerRouteArgs? args;
 
@@ -88,6 +90,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
   int _attempt = 0;
   bool _viewRecorded = false;
   PdfViewerController? _controller;
+  final _documentController = PdfViewerController();
   // Coordinates describe only the number, never the extent of a question.
   // Keep the complete document pannable, including adjacent works and figures.
   void _focusNumber() {
@@ -200,6 +203,34 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     _load();
   });
 
+  Widget _navigation(PdfViewerRouteArgs args) => Wrap(
+    alignment: WrapAlignment.center,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      if (args.passagePage != null)
+        TextButton(
+          onPressed: () => _controller?.goToPage(pageNumber: args.passagePage!),
+          child: Text('공통 지문 ${args.passagePage}쪽'),
+        ),
+      TextButton(
+        onPressed: _focusNumber,
+        child: Text(args.resourceType == 'answer_explanation' ? '해설로' : '문항으로'),
+      ),
+      TextButton(
+        onPressed: () => _controller?.goToPage(
+          pageNumber: _initialPage,
+          anchor: PdfPageAnchor.all,
+        ),
+        child: const Text('전체 쪽 보기'),
+      ),
+      IconButton(
+        tooltip: '확대',
+        onPressed: () => _controller?.zoomUp(),
+        icon: const Icon(Icons.zoom_in),
+      ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final args = widget.args;
@@ -208,10 +239,109 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     final sourceFallback = delivery?.sourceFallback;
     final usable =
         delivery?.kind == ResourceDeliveryKind.externalFile && uri != null;
+    final content = usable
+        ? KeyedSubtree(
+            key: ValueKey(_attempt),
+            child: args!.ephemeral || args.pageHint != null
+                ? FutureBuilder<Uint8List>(
+                    future: _bytes,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        return _PdfErrorPanel(
+                          onRetry: _retry,
+                          sourceFallback: sourceFallback,
+                        );
+                      }
+                      if (!snapshot.hasData) {
+                        return const _PdfLoadingPanel(progress: null);
+                      }
+                      return PdfViewer.data(
+                        snapshot.data!,
+                        controller: _documentController,
+                        sourceName: 'pdf-${identityHashCode(snapshot.data)}',
+                        initialPageNumber: _initialPage,
+                        params: PdfViewerParams(
+                          onViewerReady: _recordView,
+                          pagePaintCallbacks: args.numberBox == null
+                              ? null
+                              : [
+                                  (canvas, rect, page) {
+                                    if (page.pageNumber != _initialPage) {
+                                      return;
+                                    }
+                                    final box = args.numberBox!;
+                                    final mark = Rect.fromLTRB(
+                                      rect.left + box.left * rect.width,
+                                      rect.top + box.top * rect.height,
+                                      rect.left + box.right * rect.width,
+                                      rect.top + box.bottom * rect.height,
+                                    );
+                                    canvas.drawRRect(
+                                      RRect.fromRectAndRadius(
+                                        mark.inflate(2),
+                                        const Radius.circular(2),
+                                      ),
+                                      Paint()
+                                        ..color = AppTokens.primary
+                                        ..style = PaintingStyle.stroke
+                                        ..strokeWidth = 1.5,
+                                    );
+                                  },
+                                ],
+                          errorBannerBuilder:
+                              (context, error, stackTrace, documentRef) =>
+                                  _PdfErrorPanel(
+                                    onRetry: _retry,
+                                    sourceFallback: sourceFallback,
+                                  ),
+                        ),
+                      );
+                    },
+                  )
+                : PdfViewer.uri(
+                    uri,
+                    timeout: const Duration(seconds: 30),
+                    params: PdfViewerParams(
+                      onViewerReady: _recordView,
+                      loadingBannerBuilder:
+                          (context, bytesDownloaded, totalBytes) {
+                            final progress =
+                                totalBytes == null || totalBytes == 0
+                                ? null
+                                : bytesDownloaded / totalBytes;
+                            return _PdfLoadingPanel(progress: progress);
+                          },
+                      errorBannerBuilder:
+                          (context, error, stackTrace, documentRef) =>
+                              _PdfErrorPanel(
+                                onRetry: _retry,
+                                sourceFallback: sourceFallback,
+                              ),
+                    ),
+                  ),
+          )
+        : _PdfErrorPanel(
+            onRetry: _retry,
+            sourceFallback: delivery?.sourceFallback,
+          );
+    if (widget.embedded && args?.onVerified != null) {
+      return Column(
+        children: [
+          Expanded(child: content),
+          _navigation(args!),
+        ],
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text(
           args?.title ?? '자료 보기',
+          style: args?.onVerified == null
+              ? null
+              : AppTokens.sectionTitle.copyWith(
+                  fontFamily: 'Pretendard',
+                  fontWeight: FontWeight.w600,
+                ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -232,34 +362,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (args!.onVerified != null &&
-                          (args.numberBox != null || args.passagePage != null))
-                        Wrap(
-                          children: [
-                            if (args.passagePage != null)
-                              TextButton(
-                                onPressed: () => _controller?.goToPage(
-                                  pageNumber: args.passagePage!,
-                                ),
-                                child: Text('공통 지문 ${args.passagePage}쪽'),
-                              )
-                            else
-                              TextButton(
-                                onPressed: () => _controller?.goToPage(
-                                  pageNumber: _initialPage,
-                                ),
-                                child: const Text('전체 쪽 보기'),
-                              ),
-                            TextButton(
-                              onPressed: _focusNumber,
-                              child: Text(
-                                args.resourceType == 'answer_explanation'
-                                    ? '해설로'
-                                    : '문항으로',
-                              ),
-                            ),
-                          ],
-                        ),
+                      if (args!.onVerified != null) _navigation(args),
                       PdfDownloadAction(
                         resourceId: args.resourceId!,
                         postId: sourceFallback?.path.replaceAll('/', '') ?? '',
@@ -272,90 +375,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                 ),
               ),
             ),
-      body: usable
-          ? KeyedSubtree(
-              key: ValueKey(_attempt),
-              child: args!.ephemeral || args.pageHint != null
-                  ? FutureBuilder<Uint8List>(
-                      future: _bytes,
-                      builder: (context, snapshot) {
-                        if (snapshot.hasError) {
-                          return _PdfErrorPanel(
-                            onRetry: _retry,
-                            sourceFallback: sourceFallback,
-                          );
-                        }
-                        if (!snapshot.hasData) {
-                          return const _PdfLoadingPanel(progress: null);
-                        }
-                        return PdfViewer.data(
-                          snapshot.data!,
-                          sourceName: 'pdf-${identityHashCode(snapshot.data)}',
-                          initialPageNumber: _initialPage,
-                          params: PdfViewerParams(
-                            onViewerReady: _recordView,
-                            pagePaintCallbacks: args.numberBox == null
-                                ? null
-                                : [
-                                    (canvas, rect, page) {
-                                      if (page.pageNumber != _initialPage) {
-                                        return;
-                                      }
-                                      final box = args.numberBox!;
-                                      final mark = Rect.fromLTRB(
-                                        rect.left + box.left * rect.width,
-                                        rect.top + box.top * rect.height,
-                                        rect.left + box.right * rect.width,
-                                        rect.top + box.bottom * rect.height,
-                                      );
-                                      canvas.drawRRect(
-                                        RRect.fromRectAndRadius(
-                                          mark.inflate(2),
-                                          const Radius.circular(2),
-                                        ),
-                                        Paint()
-                                          ..color = AppTokens.primary
-                                          ..style = PaintingStyle.stroke
-                                          ..strokeWidth = 1.5,
-                                      );
-                                    },
-                                  ],
-                            errorBannerBuilder:
-                                (context, error, stackTrace, documentRef) =>
-                                    _PdfErrorPanel(
-                                      onRetry: _retry,
-                                      sourceFallback: sourceFallback,
-                                    ),
-                          ),
-                        );
-                      },
-                    )
-                  : PdfViewer.uri(
-                      uri,
-                      timeout: const Duration(seconds: 30),
-                      params: PdfViewerParams(
-                        onViewerReady: _recordView,
-                        loadingBannerBuilder:
-                            (context, bytesDownloaded, totalBytes) {
-                              final progress =
-                                  totalBytes == null || totalBytes == 0
-                                  ? null
-                                  : bytesDownloaded / totalBytes;
-                              return _PdfLoadingPanel(progress: progress);
-                            },
-                        errorBannerBuilder:
-                            (context, error, stackTrace, documentRef) =>
-                                _PdfErrorPanel(
-                                  onRetry: _retry,
-                                  sourceFallback: sourceFallback,
-                                ),
-                      ),
-                    ),
-            )
-          : _PdfErrorPanel(
-              onRetry: _retry,
-              sourceFallback: delivery?.sourceFallback,
-            ),
+      body: content,
     );
   }
 }
@@ -367,13 +387,15 @@ class _PdfLoadingPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CircularProgressIndicator(value: progress),
-        const SizedBox(height: 12),
-        const Text('자료 불러오는 중'),
-      ],
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(value: progress),
+          const SizedBox(height: 12),
+          const Text('자료 불러오는 중'),
+        ],
+      ),
     ),
   );
 }
@@ -386,7 +408,7 @@ class _PdfErrorPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Padding(
+    child: SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisSize: MainAxisSize.min,

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/supabase/supabase_providers.dart';
+import 'classified_analysis.dart';
 import '../../core/theme/app_theme.dart';
 import '../internal_grades/analysis_evidence.dart';
 import '../resources/data/supabase_resource_repository.dart';
@@ -53,6 +54,7 @@ bool _verified(_Row q, _Row context) =>
 const _actions = {'A': 'start', 'B': 'start_b', 'C': 'start_c'};
 String _purpose(_Row q) {
   final label = q['purpose'];
+  if (label == '같은 분야 다른 독해 연습') return '같은 분야의 다른 유형 연습';
   return label is String && label.trim().isNotEmpty
       ? label.trim()
       : '같은 유형 더 풀기';
@@ -116,6 +118,21 @@ bool _validSet(_Row batch, _Row origin) {
       batch['done'] is int &&
       (batch['done'] as int) >= 0 &&
       (batch['done'] as int) <= qs.length &&
+      batch['hits'] == qs.where((q) => q['correct'] == true).length &&
+      qs.indexed.every((entry) {
+        final (index, q) = entry;
+        if (index >= (batch['done'] as int)) {
+          return q['answer'] == null &&
+              q['correct'] == null &&
+              q['accepted'] == null;
+        }
+        final accepted = q['accepted'];
+        return q['answer'] is int &&
+            q['correct'] is bool &&
+            accepted is List &&
+            accepted.isNotEmpty &&
+            accepted.every((n) => n is int);
+      }) &&
       qs.map((i) => i['question_id']).toSet().length == qs.length &&
       qs.every(
         (q) =>
@@ -123,6 +140,11 @@ bool _validSet(_Row batch, _Row origin) {
             (tier == 'A' || q['purpose'] == batch['purpose']),
       );
 }
+
+String _topic(_Row q) => <String>{
+  if (q['unit'] case final String unit when unit.isNotEmpty) unit,
+  if (q['item_type'] case final String type when type.isNotEmpty) type,
+}.join(' · ');
 
 String _details(_Row q) => <String>{
   if (q['variant'] case final String variant when variant.isNotEmpty) variant,
@@ -226,81 +248,102 @@ class _Panel extends ConsumerStatefulWidget {
   ConsumerState<_Panel> createState() => _PanelState();
 }
 
-final classifiedPaperProvider =
+final classifiedSourceProvider =
     Provider.autoDispose<
-      Future<bool> Function(BuildContext, String, _Row, bool)
+      Future<PdfViewerRouteArgs?> Function(String, _Row, bool, VoidCallback)
     >((ref) {
       final account = ref.watch(authStateProvider).asData?.value.userId;
       final session = PracticePdfSession();
       ref.onDispose(session.close);
       final client = ref.watch(supabaseClientProvider);
       final resolver = ref.watch(trustedResolverProvider);
-      return (context, owner, i, solution) async {
-        if (owner != account) return false;
-        var verified = false;
+      return (owner, i, solution, onVerified) async {
         bool current() =>
-            context.mounted && client?.auth.currentUser?.id == owner;
+            ref.mounted &&
+            owner == account &&
+            client?.auth.currentUser?.id == owner;
+        if (!current()) return null;
         final type = solution ? 'answer_explanation' : 'question';
         final prefix = solution ? 'solution' : 'paper';
+        final files = await SupabaseResourceRepository(client!)
+            .fetchForContent(i['exam_id'] as String);
+        if (!current()) return null;
+        final file = files.singleWhere(
+          (r) =>
+              r.id == i['${prefix}_id'] &&
+              r.examSubjectId ==
+                  (i['${prefix}_subject_id'] ?? i['exam_subject_id']) &&
+              !r.title.contains('짝수형') &&
+              r.resourceType == type,
+        );
+        final ephemeral = resolverCapable(file);
+        final uri = ephemeral ? await resolver.resolve(file.id) : file.openUri;
+        if (!current()) return null;
+        if (uri == null || (!ephemeral && !file.isPdf)) {
+          throw StateError('pdf');
+        }
+        return PdfViewerRouteArgs(
+          title: '${i["subject"]} · ${i["number"]}번',
+          contentSlug: i['slug'] as String,
+          resourceId: file.id,
+          resourceType: type,
+          ephemeral: ephemeral,
+          resolverResourceId: ephemeral ? file.id : null,
+          pageHint: (
+            i['${prefix}_sha256'] as String,
+            (i['${prefix}_page'] as int?) ?? 1,
+          ),
+          requireVerifiedPaper: true,
+          practiceSession: session,
+          numberBox: i['${prefix}_page'] == null
+              ? null
+              : _numberBox(i['${prefix}_box']),
+          passagePage: solution ? null : i['passage_page'] as int?,
+          onVerified: onVerified,
+          delivery: ResourceDelivery(
+            kind: ResourceDeliveryKind.externalFile,
+            uri: uri,
+            label: solution ? '해설' : '문제지',
+            description: '',
+          ),
+        );
+      };
+    });
+
+final classifiedPaperProvider =
+    Provider.autoDispose<
+      Future<bool> Function(BuildContext, String, _Row, bool)
+    >((ref) {
+      final resolve = ref.watch(classifiedSourceProvider);
+      return (context, owner, i, solution) async {
+        var verified = false;
         try {
-          final files = await SupabaseResourceRepository(client!)
-              .fetchForContent(i['exam_id'] as String);
-          if (!context.mounted || !current()) return false;
-          final file = files.singleWhere(
-            (r) =>
-                r.id == i['${prefix}_id'] &&
-                r.examSubjectId ==
-                    (i['${prefix}_subject_id'] ?? i['exam_subject_id']) &&
-                !r.title.contains('짝수형') &&
-                r.resourceType == type,
-          );
-          final ephemeral = resolverCapable(file);
-          final uri = ephemeral
-              ? await resolver.resolve(file.id)
-              : file.openUri;
-          if (!context.mounted || !current()) return false;
-          if (uri == null || (!ephemeral && !file.isPdf)) {
-            throw StateError('pdf');
-          }
+          final args = await resolve(owner, i, solution, () => verified = true);
+          if (args == null || !context.mounted || !ref.mounted) return false;
           await Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => PdfViewerPage(
-                args: PdfViewerRouteArgs(
-                  title: '${i["subject"]} · ${i["number"]}번',
-                  contentSlug: i['slug'] as String,
-                  resourceId: file.id,
-                  resourceType: type,
-                  ephemeral: ephemeral,
-                  resolverResourceId: ephemeral ? file.id : null,
-                  pageHint: (
-                    i['${prefix}_sha256'] as String,
-                    (i['${prefix}_page'] as int?) ?? 1,
-                  ),
-                  requireVerifiedPaper: true,
-                  practiceSession: session,
-                  numberBox: i['${prefix}_page'] == null
-                      ? null
-                      : _numberBox(i['${prefix}_box']),
-                  passagePage: solution ? null : i['passage_page'] as int?,
-                  onVerified: () => verified = true,
-                  delivery: ResourceDelivery(
-                    kind: ResourceDeliveryKind.externalFile,
-                    uri: uri,
-                    label: solution ? '해설' : '문제지',
-                    description: '',
-                  ),
-                ),
+              builder: (_) => Consumer(
+                builder: (context, viewerRef, _) {
+                  if (viewerRef.watch(authStateProvider).asData?.value.userId !=
+                      owner) {
+                    return const Scaffold(
+                      body: SafeArea(child: Text('계정을 확인해 주세요.')),
+                    );
+                  }
+                  return PdfViewerPage(args: args);
+                },
               ),
             ),
           );
+          return verified && ref.mounted;
         } catch (_) {
-          if (context.mounted && current()) {
+          if (context.mounted && ref.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('원본 자료를 열 수 없어요. 연결을 확인해 주세요.')),
             );
           }
+          return false;
         }
-        return verified && current();
       };
     });
 
@@ -348,6 +391,7 @@ class _PanelState extends ConsumerState<_Panel> {
         throw StateError('set');
       }
       _requests.remove((id, tier, size));
+      setState(() => starting = false);
       await _resume(batch, origin);
     } catch (_) {
       if (mounted && _current()) {
@@ -363,16 +407,16 @@ class _PanelState extends ConsumerState<_Panel> {
   Future<void> _resume(_Row batch, _Row origin) async {
     final questions = _rows(batch['questions']);
     final done = batch['done'] as int;
-    if (done == questions.length) {
-      ref.invalidate(_analysis((widget.owner, widget.attempt)));
-      return;
-    }
-    await _practice(origin, questions[done], batch: batch);
+    await _practice(
+      origin,
+      done == questions.length ? questions.last : questions[done],
+      batch: batch,
+    );
   }
 
   Future<void> _practice(_Row origin, _Row selected, {_Row? batch}) async {
     if (!_current()) return;
-    await Navigator.of(context).push<void>(
+    final followUp = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => _Solve(
           params: _params(origin['question_id'] as String),
@@ -382,7 +426,25 @@ class _PanelState extends ConsumerState<_Panel> {
         ),
       ),
     );
-    if (_current()) ref.invalidate(_analysis((widget.owner, widget.attempt)));
+    if (!_current()) return;
+    final choices = _options(origin)[followUp];
+    if (choices != null && choices.isNotEmpty && followUp != null) {
+      final used = _rows(batch?['questions'])
+          .map((q) => q['question_id'])
+          .toSet();
+      final fresh = choices
+          .where((q) => !used.contains(q['question_id']))
+          .toList();
+      if (fresh.isNotEmpty && fresh.length < 3) {
+        await _practice(origin, fresh.first);
+      } else if (choices.length >= 3) {
+        await _start(origin, followUp, choices.length == 5 ? 5 : 3);
+      } else {
+        await _practice(origin, choices.first);
+      }
+    } else {
+      ref.invalidate(_analysis((widget.owner, widget.attempt)));
+    }
   }
 
   Widget _question(_Row i) {
@@ -397,7 +459,10 @@ class _PanelState extends ConsumerState<_Panel> {
       tilePadding: EdgeInsets.zero,
       title: Text('${i["title"]} · ${i["number"]}번'),
       subtitle: Text(
-        '${_details(i)}${i["current"] == false ? " · 오답 또는 미응답" : ""}',
+        [
+          if (_topic(i).isNotEmpty) _topic(i),
+          if (i['current'] == false) '오답 또는 미응답',
+        ].join(' · '),
       ),
       children: [
         Wrap(
@@ -506,9 +571,11 @@ class _PanelState extends ConsumerState<_Panel> {
                 onPressed: () => _resume(batch, origin),
               )
             else
-              Text(
-                '${origin["number"]}번 연계 완료 · ${_purpose(batch)} · ${batch["done"]}문항 중 ${batch["hits"]}문항 정답 · 감점 ${batch["loss"]}점',
-                style: AppTokens.secondary,
+              TextButton(
+                onPressed: () => _resume(batch, origin),
+                child: Text(
+                  '${origin["number"]}번 연계 완료 · ${_purpose(batch)} · ${batch["done"]}문항 중 ${batch["hits"]}문항 정답 · 연습 결과 확인',
+                ),
               ),
       ],
     );
@@ -543,19 +610,16 @@ class _PanelState extends ConsumerState<_Panel> {
         )) {
       return const Text('문항의 분류 근거를 다시 확인하고 있어요.');
     }
-    final names = available.map((g) => g['axis'] as String).toSet();
-    final axes = <String>{
-      for (final name in ['단원', '영역', '유형'])
-        if (names.contains(name)) name,
-      ...names,
-    }.toList();
+    final analysis = PracticeAnalysis(d['subject'] as String, available);
+    final axes = analysis.axes;
     final axis = axes.contains(selectedAxis) ? selectedAxis! : axes.first;
     // Keep the server's stable accuracy/label order, including ties.
     final groups = available.where((r) => r['axis'] == axis).toList();
-    final ranked = groups
-        .where((r) => (r['tests'] as int) >= 3 && (r['n'] as int) >= 10)
-        .toList();
+    final assessment = PracticeAssessment.from(groups);
     final active = groups.where((g) => g['label'] == label).firstOrNull;
+    final activeName = active == null
+        ? null
+        : analysis.text(axis, active['label'] as String);
     final trend = _rows(active?['trend']);
     final ids = trend.expand((r) => _words(r['ids'])).toSet();
     final shown =
@@ -574,6 +638,16 @@ class _PanelState extends ConsumerState<_Panel> {
     final summary = groups.length > 4 && !allGroups
         ? [groups.first, groups[1], groups[groups.length - 2], groups.last]
         : groups;
+    final overall = d['overall'] as _Row?;
+    final accuracy = overall?['accuracy'];
+    final missed = items.where((i) => i['current'] == false).length;
+    void select(_Row row) {
+      setState(() {
+        if (!summary.contains(row)) allGroups = true;
+        label = label == row['label'] ? null : row['label'] as String;
+      });
+    }
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -581,15 +655,70 @@ class _PanelState extends ConsumerState<_Panel> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('${d["subject"]} · 문항별 학습 분석', style: AppTokens.sectionTitle),
-            Text('${d["curriculum"]} 개정 · 시험별 첫 응시 ${d["tests"]}회'),
-            Text('분류한 문항 $covered/${d["total"]}개 (${d["coverage"]}%)'),
+            const SizedBox(height: 8),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppTokens.primarySoft,
+                borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (accuracy is num &&
+                        overall?['n'] == covered &&
+                        covered > 0) ...[
+                      Wrap(
+                        spacing: 10,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          const Text('전체 정답률', style: AppTokens.cardTitle),
+                          Text(
+                            '$accuracy%',
+                            style: AppTokens.pageTitle.copyWith(
+                              color: AppTokens.primaryInk,
+                            ),
+                          ),
+                          Text(
+                            '${overall?["hits"]}/$covered문항 정답',
+                            style: AppTokens.secondary,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      LinearProgressIndicator(
+                        value: accuracy / 100,
+                        minHeight: 8,
+                        borderRadius: BorderRadius.circular(8),
+                        color: AppTokens.primary,
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    Text(
+                      '분석 대상 문항 $covered/${d["total"]}개 (${d["coverage"]}%)',
+                      style: AppTokens.body,
+                    ),
+                    Text(
+                      '${d["curriculum"]} 개정 · 시험별 첫 응시 ${d["tests"]}회',
+                      style: AppTokens.secondary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
             _sets(items),
             const ExpansionTile(
               tilePadding: EdgeInsets.zero,
               title: Text('분석 기준', style: AppTokens.secondary),
               children: [
                 Text(
-                  '정답률·오답률은 각 분류의 전체 문항 기준이에요. 미응답은 오답 수에서 제외해요. 여러 분류에 속한 문제도 전체 문항 수에서는 한 번만 세요. 다시 풀기와 추가 연습은 따로 봐요.',
+                  '정답률과 오답률은 분석 대상 문항을 기준으로 해요. 미응답은 오답 수에서 빼고 여러 분류에 속한 문제는 전체에서 한 번만 세요. 다시 풀기와 추가 연습은 따로 봐요.',
+                  style: AppTokens.secondary,
+                ),
+                SizedBox(height: 8),
+                Text(
+                  '시험 3회, 10문항 이상인 항목이 두 개 이상일 때 비교해요. 정답률 90% 이상인 항목에서 강점을 찾고, 70% 미만이면서 두 시험 이상에서 틀린 항목만 보완할 영역으로 보여 드려요.',
                   style: AppTokens.secondary,
                 ),
               ],
@@ -597,13 +726,13 @@ class _PanelState extends ConsumerState<_Panel> {
             Wrap(
               spacing: 6,
               children: [
-                for (final name in details ? axes : axes.take(3))
+                for (final name in details ? axes : analysis.primary)
                   ChoiceChip(
                     labelStyle: AppTokens.secondary.copyWith(
                       fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                     ),
-                    label: Text(name),
+                    label: Text(analysis.name(name)),
                     selected: axis == name,
                     onSelected: (_) => setState(() {
                       selectedAxis = name;
@@ -611,11 +740,11 @@ class _PanelState extends ConsumerState<_Panel> {
                       allGroups = false;
                     }),
                   ),
-                if (axes.length > 3)
+                if (axes.length > analysis.primary.length)
                   TextButton(
                     onPressed: () => setState(() {
                       details = !details;
-                      if (!details && !axes.take(3).contains(axis)) {
+                      if (!details && !analysis.primary.contains(axis)) {
                         selectedAxis = null;
                         label = null;
                         allGroups = false;
@@ -625,18 +754,26 @@ class _PanelState extends ConsumerState<_Panel> {
                   ),
               ],
             ),
-            if (axis == '유형') const Text('오답률이 높을수록 색이 진해요.'),
-            if (ranked.length > 1 &&
-                ranked.first['accuracy'] != ranked.last['accuracy']) ...[
-              Text(
-                '정답률이 높은 항목 · ${ranked.last["label"]} ${ranked.last["accuracy"]}%',
-                style: AppTokens.secondary,
+            if (assessment.message case final String message)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(message, style: AppTokens.secondary),
               ),
-              Text(
-                '더 연습할 항목 · ${ranked.first["label"]} ${ranked.first["accuracy"]}%',
-                style: AppTokens.secondary,
-              ),
-            ],
+            for (final (tag, row) in [
+              ('강점', assessment.strong),
+              ('보완할 영역', assessment.review),
+            ])
+              if (row != null)
+                TextButton.icon(
+                  style: TextButton.styleFrom(alignment: Alignment.centerLeft),
+                  onPressed: () => select(row),
+                  icon: Icon(
+                    tag == '강점' ? Icons.star_outline : Icons.flag_outlined,
+                  ),
+                  label: Text(
+                    '$tag · ${analysis.text(axis, row["label"] as String)} ${row["accuracy"]}% · ${row["n"]}문항',
+                  ),
+                ),
             const SizedBox(height: 6),
             for (final g in summary)
               Padding(
@@ -645,30 +782,35 @@ class _PanelState extends ConsumerState<_Panel> {
                   style: OutlinedButton.styleFrom(
                     alignment: Alignment.centerLeft,
                     padding: const EdgeInsets.all(12),
-                    backgroundColor: axis == '유형'
-                        ? AppTokens.analysisLoss.withValues(
-                            alpha: (g['wrong_rate'] as num) / 600,
-                          )
-                        : null,
+                    backgroundColor: active == g ? AppTokens.primarySoft : null,
                   ),
-                  onPressed: () => setState(
-                    () => label = label == g['label']
-                        ? null
-                        : g['label'] as String,
-                  ),
+                  onPressed: () => select(g),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        '${label == g["label"] ? "✓ " : ""}${g["label"]} · 정답률 ${g["accuracy"]}% · ${g["n"]}문항',
+                        '${active == g ? "✓ " : ""}${analysis.text(axis, g["label"] as String)} · ${g["n"]}문항',
+                        style: AppTokens.cardTitle.copyWith(
+                          color: AppTokens.textPrimary,
+                        ),
                       ),
-                      LinearProgressIndicator(
-                        value: (g['accuracy'] as num) / 100,
-                        color: AppTokens.analysisCorrect,
-                      ),
-                      Text(
-                        '오답률 ${g["wrong_rate"]}% · 미응답 ${g["blanks"]} · 감점 ${g["loss"]}점',
-                        style: AppTokens.secondary,
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: LinearProgressIndicator(
+                              value: (g['accuracy'] as num) / 100,
+                              minHeight: 7,
+                              borderRadius: BorderRadius.circular(8),
+                              color: AppTokens.analysisCorrect,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${g["accuracy"]}%',
+                            semanticsLabel: '정답률 ${g["accuracy"]}%',
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -681,10 +823,19 @@ class _PanelState extends ConsumerState<_Panel> {
                   label = null;
                 }),
                 child: Text(
-                  allGroups ? '요약 보기' : '$axis ${groups.length}개 모두 보기',
+                  allGroups
+                      ? '요약 보기'
+                      : '${analysis.name(axis)} ${groups.length}개 보기',
                 ),
               ),
             if (active != null) ...[
+              Text(
+                '$activeName · 정답률 ${active["accuracy"]}%',
+                style: AppTokens.cardTitle,
+              ),
+              Text(
+                '오답 ${active["misses"] ?? 0}문항 (${active["wrong_rate"]}%) · 미응답 ${active["blanks"]} · 감점 ${active["loss"]}점',
+              ),
               Text('${active["tests"]}회 중 오답이 나온 시험 ${active["wrong_tests"]}회'),
               for (final r in trend)
                 Padding(
@@ -700,16 +851,14 @@ class _PanelState extends ConsumerState<_Panel> {
                     ],
                   ),
                 ),
-              if ((active['tests'] as int) < 3 || (active['n'] as int) < 10)
-                const Text('기록이 적어 꾸준히 어려운 부분인지 판단하기 어려워요.'),
             ],
             _Growth(
               key: ValueKey((axis, label)),
               entries: _rows((active ?? d)['growth']),
-              label: label,
+              label: activeName,
             ),
             Text(
-              active == null ? '이번 시험 오답·미응답' : '$label 문항',
+              active == null ? '이번 시험 오답·미응답 $missed문항' : '$activeName 문항',
               style: AppTokens.cardTitle,
             ),
             if (shown.isEmpty) const Text('해당하는 문항이 없어요.'),
@@ -784,6 +933,7 @@ class _Solve extends ConsumerStatefulWidget {
 }
 
 class _SolveState extends ConsumerState<_Solve> {
+  bool summary = false, reviewing = false;
   int? answer;
   bool busy = false, failed = false, verified = false;
   String request = const Uuid().v4();
@@ -804,7 +954,8 @@ class _SolveState extends ConsumerState<_Solve> {
   @override
   void initState() {
     super.initState();
-    if (related) unawaited(_record(ref, params, 'select'));
+    summary = batch != null && done == questions.length;
+    if (related && !summary) unawaited(_record(ref, params, 'select'));
   }
 
   void next() {
@@ -846,14 +997,19 @@ class _SolveState extends ConsumerState<_Solve> {
       solution,
     );
     if (!_current()) return;
-    if (ok) unawaited(_record(ref, params, solution ? 'solution' : 'open'));
-    if (!solution) setState(() => verified = ok);
+    if (!ok) return;
+    if (solution) {
+      unawaited(_record(ref, params, 'solution'));
+    } else {
+      _verifiedPaper();
+    }
   }
 
   Future<void> submit() async {
     if (!verified || busy || answer == null || result != null || !_current()) {
       return;
     }
+    FocusScope.of(context).unfocus();
     setState(() => busy = true);
     try {
       final data = await ref.read(classifiedRpcProvider)({
@@ -875,6 +1031,8 @@ class _SolveState extends ConsumerState<_Solve> {
             updated['id'] != current['id'] ||
             (updated['tier'] ?? 'A') != (current['tier'] ?? 'A') ||
             updated['done'] != current['done'] + 1 ||
+            _rows(updated['questions'])[done]['answer'] != answer ||
+            _rows(updated['questions'])[done]['correct'] != data['correct'] ||
             _rows(updated['questions']).length !=
                 _rows(current['questions']).length ||
             _rows(current['questions']).indexed.any(
@@ -897,156 +1055,297 @@ class _SolveState extends ConsumerState<_Solve> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    if (ref.watch(authStateProvider).asData?.value.userId != owner) {
-      return const Scaffold(body: SafeArea(child: Text('계정을 확인해 주세요.')));
-    }
-    ref.watch(classifiedPaperProvider);
-    final numeric = item['answer_type'] == 'numeric';
-    final suffix = numeric ? '' : '번';
-    final done = batch?['done'] as int? ?? 0;
-    final total = _rows(batch?['questions']).length;
-    final enabled = verified && !busy && result == null && !failed;
-    return PopScope(
-      canPop: !busy,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            batch != null
-                ? '맞춤 문제 세트'
-                : related
-                ? '연계 문제 더 풀기'
-                : '틀린 문제 다시 풀기',
-            style: AppTokens.sectionTitle.copyWith(
-              fontFamily: 'Pretendard',
-              fontWeight: FontWeight.w600,
+  void _review(_Row q) {
+    if (!_current() || busy || q['correct'] is! bool) return;
+    setState(() {
+      item = q;
+      result = q;
+      answer = q['answer'] as int;
+      verified = false;
+      reviewing = true;
+      summary = false;
+    });
+  }
+
+  void _verifiedPaper() {
+    if (!_current() || verified) return;
+    setState(() => verified = true);
+    unawaited(_record(ref, params, 'open'));
+  }
+
+  List<_Row> get questions => _rows(batch?['questions']);
+  int get done => batch?['done'] as int? ?? 0;
+
+  Widget _summary() {
+    final total = questions.length;
+    final hits = batch!['hits'] as int;
+    final rate = hits / total;
+    final wrong = questions.where((q) => q['correct'] == false);
+    final choices = _options(widget.origin);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(_purpose(batch!), style: AppTokens.sectionTitle),
+          const SizedBox(height: 16),
+          Center(
+            child: SizedBox.square(
+              dimension: 134,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned.fill(
+                    child: CircularProgressIndicator(
+                      value: rate,
+                      strokeWidth: 9,
+                      backgroundColor: AppTokens.primarySoft,
+                      color: AppTokens.primary,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text('정답률', style: AppTokens.secondary),
+                          Text(
+                            '${(rate * 100).round()}%',
+                            style: AppTokens.pageTitle.copyWith(
+                              color: AppTokens.primaryInk,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
+          const SizedBox(height: 14),
+          Text(
+            '$total문항 중 $hits문항 정답',
+            textAlign: TextAlign.center,
+            style: AppTokens.cardTitle,
+          ),
+          Text(
+            '다시 확인할 문항 ${wrong.length}개',
+            textAlign: TextAlign.center,
+            style: AppTokens.secondary,
+          ),
+          const SizedBox(height: 8),
+          for (final (index, q) in questions.indexed)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: _mark(index, q, false),
+              title: Text(_topic(q), style: AppTokens.cardTitle),
+              subtitle: Text('${q["title"]} · ${q["number"]}번'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _review(q),
+            ),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: const Text('상세 결과'),
+            children: [
+              Text('감점 ${batch!["loss"]}점 · 추가 연습은 모의고사 성적에 포함되지 않아요.'),
+            ],
+          ),
+          if (wrong.isNotEmpty)
+            FilledButton(
+              onPressed: () => _review(wrong.first),
+              child: const Text('틀린 문제 다시 확인'),
+            ),
+          if (choices.isNotEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                '다음 연습에는 풀어본 문제가 포함될 수 있어요.',
+                style: AppTokens.secondary,
+              ),
+            ),
+          for (final entry in choices.entries)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: OutlinedButton(
+                onPressed: () => Navigator.pop(context, entry.key),
+                child: Text(_purpose(entry.value.first)),
+              ),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('학습 분석으로 돌아가기'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _mark(int index, _Row q, bool current) {
+    final status = q['correct'];
+    final color = switch (status) {
+      true => AppTokens.analysisCorrect,
+      false => AppTokens.analysisDecline,
+      _ => current ? AppTokens.primaryInk : AppTokens.textSecondary,
+    };
+    final label = switch (status) {
+      true => '정답',
+      false => '오답',
+      _ => '미제출',
+    };
+    return Semantics(
+      label: '${index + 1}번째 문제 $label',
+      selected: current,
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: current ? .14 : .07),
+          border: Border.all(color: current ? color : Colors.transparent),
+          borderRadius: BorderRadius.circular(8),
         ),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            key: ValueKey(item['question_id']),
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '${index + 1}',
+              style: AppTokens.secondary.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            if (status != null)
+              Icon(
+                status == true ? Icons.circle_outlined : Icons.close,
+                color: color,
+                size: 16,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _header() {
+    final total = questions.length;
+    final index = questions.indexWhere(
+      (q) => q['question_id'] == item['question_id'],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (batch != null) ...[
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '현재 ${index + 1} / $total · 완료 $done문항 · ${(100 * done / total).round()}%',
+                  style: AppTokens.secondary,
+                ),
+              ),
+              Wrap(
+                spacing: 3,
+                children: [
+                  for (final (n, q) in questions.indexed)
+                    _mark(n, q, n == index),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          LinearProgressIndicator(
+            value: done / total,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          const SizedBox(height: 6),
+        ],
+        Text(
+          '${item["number"]}번 · ${item["item_type"] ?? _topic(item)}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTokens.cardTitle,
+        ),
+        if (item['passage_group'] != null && item['passage_page'] == null)
+          const Text('전체 시험지에서 공통 지문도 함께 확인하세요.', style: AppTokens.secondary),
+      ],
+    );
+  }
+
+  void _source() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text('${item["title"]} · ${item["subject"]} ${item["number"]}번'),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_details(item)),
+            if (item['reason'] case final String reason) Text(reason),
+            const SizedBox(height: 10),
+            const Text('연습은 모의고사 성적에 포함되지 않아요.'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('닫기'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _choice(int n, bool enabled) {
+    final selected = answer == n;
+    final correct = (result?['accepted'] as List?)?.contains(n) == true;
+    final color = correct
+        ? AppTokens.analysisCorrect
+        : selected
+        ? (result == null ? AppTokens.primaryInk : AppTokens.analysisDecline)
+        : AppTokens.textSecondary;
+    final marked = selected || correct;
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Semantics(
+          selected: selected,
+          label: [if (selected) '내 답', if (correct) '정답'].join(' '),
+          child: OutlinedButton(
+            onPressed: enabled ? () => setState(() => answer = n) : null,
+            style: OutlinedButton.styleFrom(
+              padding: EdgeInsets.zero,
+              foregroundColor: color,
+              disabledForegroundColor: color,
+              backgroundColor: color.withValues(alpha: marked ? .11 : 0),
+              disabledBackgroundColor: color.withValues(
+                alpha: marked ? .11 : 0,
+              ),
+              side: BorderSide(
+                color: marked ? color : AppTokens.divider,
+                width: marked ? 2 : 1,
+              ),
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (batch != null) ...[
-                  Text(
-                    '${result == null ? done + 1 : done} / $total 문항 · $done문항 완료',
-                    style: AppTokens.cardTitle,
+                if (marked && result != null)
+                  Icon(
+                    correct ? Icons.check : Icons.close,
+                    color: color,
+                    size: 16,
                   ),
-                  LinearProgressIndicator(value: done / total),
-                  const SizedBox(height: 12),
-                ],
-                Text(
-                  '${item["title"]} · ${item["subject"]} ${item["number"]}번',
-                  style: AppTokens.sectionTitle,
-                ),
-                Text(_details(item)),
-                if (related) ...[
-                  Text(_purpose(item), style: AppTokens.cardTitle),
-                  if (item['reason'] case final String reason)
-                    Text(reason, style: AppTokens.secondary),
-                ],
-                if (item['passage_group'] != null)
-                  Text(
-                    '공통 지문과 보기를 함께 확인하세요.${item["passage_page"] == null ? "" : " · ${item["passage_page"]}쪽"}',
-                    style: AppTokens.secondary,
-                  ),
-                const SizedBox(height: 8),
-                const Text('전체 시험지에서 문제를 확인하세요. 연습은 모의고사 성적에 포함되지 않아요.'),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.description_outlined),
-                  onPressed: busy ? null : () => open(false),
-                  label: Text(
-                    '문제지 열기${item["paper_page"] == null ? "" : " · ${item["paper_page"]}쪽"}',
-                  ),
-                ),
-                if (numeric)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: TextField(
-                      enabled: enabled,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: '단답형 답안',
-                        hintText: '0~999 사이의 정수',
-                        border: OutlineInputBorder(),
-                      ),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      onChanged: (v) =>
-                          setState(() => answer = int.tryParse(v)),
-                    ),
-                  )
-                else
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (int n = 1; n <= 5; n++)
-                        ChoiceChip(
-                          labelStyle: AppTokens.secondary.copyWith(
-                            fontFamily: 'Pretendard',
-                            fontWeight: FontWeight.w600,
-                          ),
-                          label: Text('$n번'),
-                          selected: n == answer,
-                          onSelected: !enabled
-                              ? null
-                              : (_) => setState(() => answer = n),
-                        ),
-                    ],
-                  ),
-                if (result == null)
-                  FilledButton(
-                    onPressed: !verified || busy || answer == null
-                        ? null
-                        : submit,
-                    child: Text(
-                      busy
-                          ? '채점 중'
-                          : failed
-                          ? '같은 답으로 다시 요청'
-                          : '채점하기',
-                    ),
-                  ),
-                if (failed) const Text('저장 여부를 확인하지 못했어요. 같은 요청으로 다시 시도해 주세요.'),
-                if (result case final r?) ...[
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      '${r["correct"] == true ? "정답이에요" : "다시 확인해 보세요"} · 내 답 $answer$suffix · 정답 ${(r["accepted"] as List).join(", ")}$suffix',
-                      style: AppTokens.cardTitle,
-                    ),
-                  ),
-                  if (deferredSolution)
-                    const Text(
-                      '아직 풀지 않은 문제와 해설을 공유해요. 같은 해설을 쓰는 문제를 모두 푼 뒤 열 수 있어요.',
-                    )
-                  else
-                    OutlinedButton(
-                      onPressed: () => open(true),
-                      child: Text(
-                        '해설 보기${item["solution_page"] == null ? "" : " · ${item["solution_page"]}쪽"}',
-                      ),
-                    ),
-                  if (batch != null && done < total)
-                    FilledButton(onPressed: next, child: const Text('다음 문제'))
-                  else ...[
-                    if (batch != null)
-                      Text(
-                        '$done문항 완료 · 정답 ${batch!["hits"]}문항 · 감점 ${batch!["loss"]}점',
-                        style: AppTokens.cardTitle,
-                      ),
-                    FilledButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('연습 결과 확인'),
-                    ),
-                  ],
-                ],
+                Text('$n번', style: AppTokens.cardTitle.copyWith(color: color)),
               ],
             ),
           ),
@@ -1054,4 +1353,254 @@ class _SolveState extends ConsumerState<_Solve> {
       ),
     );
   }
+
+  Widget _answers() {
+    final numeric = item['answer_type'] == 'numeric';
+    final suffix = numeric ? '' : '번';
+    final enabled = verified && !busy && result == null && !failed;
+    final correct = result?['correct'] == true;
+    final color = correct
+        ? AppTokens.analysisCorrect
+        : AppTokens.analysisDecline;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (numeric && result == null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: TextField(
+              key: ValueKey(item['question_id']),
+              enabled: enabled,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: '단답형 답안',
+                hintText: '0~999 사이의 정수',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(3),
+              ],
+              onChanged: (v) => setState(() => answer = int.tryParse(v)),
+            ),
+          )
+        else if (!numeric)
+          Row(children: [for (int n = 1; n <= 5; n++) _choice(n, enabled)]),
+        if (result == null)
+          FilledButton(
+            onPressed: !verified || busy || answer == null ? null : submit,
+            child: Text(
+              busy
+                  ? '채점 중'
+                  : failed
+                  ? '같은 답으로 다시 요청'
+                  : '채점하기',
+            ),
+          ),
+        if (failed) const Text('저장 여부를 확인하지 못했어요. 같은 요청으로 다시 시도해 주세요.'),
+        if (result case final r?) ...[
+          Semantics(
+            liveRegion: true,
+            child: Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Icon(
+                  correct ? Icons.check_circle : Icons.cancel,
+                  color: color,
+                  size: 18,
+                ),
+                Text(
+                  correct ? '정답입니다.' : '다시 확인해 보세요.',
+                  style: AppTokens.cardTitle.copyWith(color: color),
+                ),
+                Text(
+                  '내 답 $answer$suffix',
+                  style: AppTokens.secondary.copyWith(color: color),
+                ),
+                Text(
+                  '정답 ${(r["accepted"] as List).join(", ")}$suffix',
+                  style: AppTokens.cardTitle.copyWith(
+                    color: AppTokens.analysisCorrect,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (deferredSolution)
+            const Text(
+              '같은 해설을 쓰는 문제를 모두 푼 뒤 해설을 열 수 있어요.',
+              style: AppTokens.secondary,
+            ),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            children: [
+              if (!deferredSolution)
+                OutlinedButton(
+                  onPressed: () => open(true),
+                  child: const Text('해설 보기'),
+                ),
+              if (batch != null && done < questions.length)
+                FilledButton(onPressed: next, child: const Text('다음 문제'))
+              else if (batch != null)
+                FilledButton(
+                  onPressed: () => setState(() => summary = true),
+                  child: const Text('연습 결과 확인'),
+                )
+              else
+                FilledButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('연습 결과 확인'),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (ref.watch(authStateProvider).asData?.value.userId != owner) {
+      return const Scaffold(body: SafeArea(child: Text('계정을 확인해 주세요.')));
+    }
+    ref.watch(classifiedPaperProvider);
+    return PopScope(
+      canPop: !busy && (!reviewing || summary),
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped && reviewing && !busy) setState(() => summary = true);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          titleSpacing: 0,
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              summary
+                  ? '연습 결과'
+                  : related
+                  ? _purpose(item)
+                  : '틀린 문제 다시 풀기',
+              style: AppTokens.cardTitle.copyWith(
+                fontFamily: 'Pretendard',
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          actions: [
+            if (!summary) ...[
+              IconButton(
+                tooltip: '시험 출처',
+                onPressed: _source,
+                icon: const Icon(Icons.info_outline),
+              ),
+              IconButton(
+                tooltip: '전체 시험지',
+                onPressed: busy ? null : () => open(false),
+                icon: const Icon(Icons.open_in_full),
+              ),
+            ],
+          ],
+        ),
+        body: SafeArea(
+          child: summary
+              ? _summary()
+              : LayoutBuilder(
+                  builder: (context, box) {
+                    final compact = box.maxHeight < 420;
+                    Widget section(Widget child, double portion) =>
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: box.maxHeight * portion,
+                          ),
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 5,
+                            ),
+                            child: child,
+                          ),
+                        );
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (!compact) section(_header(), .23),
+                        Expanded(
+                          child: _InlineQuestion(
+                            key: ValueKey(item['question_id']),
+                            owner: owner,
+                            item: item,
+                            onVerified: _verifiedPaper,
+                            onFallback: () => open(false),
+                          ),
+                        ),
+                        section(_answers(), compact ? .48 : .39),
+                      ],
+                    );
+                  },
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InlineQuestion extends ConsumerStatefulWidget {
+  const _InlineQuestion({
+    super.key,
+    required this.owner,
+    required this.item,
+    required this.onVerified,
+    required this.onFallback,
+  });
+  final String owner;
+  final _Row item;
+  final VoidCallback onVerified, onFallback;
+
+  @override
+  ConsumerState<_InlineQuestion> createState() => _InlineQuestionState();
+}
+
+class _InlineQuestionState extends ConsumerState<_InlineQuestion> {
+  late final source = ref.read(classifiedSourceProvider)(
+    widget.owner,
+    widget.item,
+    false,
+    () {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onVerified();
+      });
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<PdfViewerRouteArgs?>(
+    future: source,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      if (snapshot.data case final args?) {
+        return PdfViewerPage(args: args, embedded: true);
+      }
+      return Center(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('문제지를 불러오지 못했어요.'),
+              OutlinedButton.icon(
+                onPressed: widget.onFallback,
+                icon: const Icon(Icons.description_outlined),
+                label: const Text('문제지 열기'),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }

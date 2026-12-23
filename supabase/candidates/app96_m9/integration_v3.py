@@ -17,7 +17,7 @@ OWNER = UUID(int=1)
 ORIGIN = "315e1d27-46d6-5931-a8fe-fadd07c74d21"
 
 
-def setup():
+def setup(eligible=eligible, build=build):
     for statement in fixture():
         if "create table app96_private.m9_tags" in statement:
             break
@@ -42,9 +42,11 @@ def setup():
         exam, es = t["exam_id"], t["exam_subject_id"]
         title = (
             f"{t['year']}년 {t['month']}월 고{t['grade']} "
-            + {"national_mock": "학력평가", "csat": "수능", "evaluation_mock": "모의평가"}[
-                t["exam_type"]
-            ]
+            + {
+                "national_mock": "학력평가",
+                "csat": "수능",
+                "evaluation_mock": "모의평가",
+            }[t["exam_type"]]
         )
         yield f"""insert into public.content_items values('{exam}','{exam}','{title}',true) on conflict do nothing;
         insert into public.exam_subjects values('{es}','{exam}',true) on conflict do nothing;
