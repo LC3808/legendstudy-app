@@ -1,3 +1,7 @@
+## 12/23 [APP95 시뮬레이터와 최종 서명본](app-release-89-preparation-20261125.md#app95-v4-20261223)
+
+iPhone 17 Pro·Android LS_phone에서 v4 운영 180회와 자동채점 3,952개 조회, 위젯·내신 간격·PDF UI 확인. 351d08d1 양 OS 재빌드 및 서명 검증 완료. 실기기 QA·업로드·제출 대기.
+
 ## 12/23 [APP95](app-release-89-preparation-20261125.md#app95-v4-20261223) PARTIAL · 운영 DONE
 
 [v4 채점 3,952](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF 2,270](operations-commercial-20261113.md#pdf-1425-20261223) · WEB fa96a06 운영 반영. 양대 콘솔 94 출시 확인. 95 서명본 유지, 기기 QA·제출 대기. C0 보존 DONE, 원문 검색 종료.

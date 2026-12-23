@@ -671,3 +671,14 @@ Flutter 관련 세트 103·33 PASS, 최종 v3 목록 포함 18 PASS(중복 합�
 - Android 1.0.12(94) RELEASED. Play Console 프로덕션 전체 출시 2026-12-18 15:31 표시, 최신 활성 번들 94. iOS 1.0.12(94) RELEASED. App Store Connect 배포 준비됨, 연결 빌드 및 TestFlight 최신 94, 한국 공개 12/19. 양쪽 95 업로드 이력 없음. 94 후보 d20d06ea와 제출 바이너리 소스 일치는 RELEASE_CONFIRMATION_PENDING.
 - Android·iOS 1.0.13(95) 351d08d1 IMPLEMENTED · TESTED 부분 · BUILT 유지. 양쪽 UPLOADED / SUBMITTED / APPROVED / RELEASED 모두 미진행. 앱 재빌드 없음. 95 번호 충돌 징후 없음. 실제 업로드 검증 전.
 - iPhone 12 Pro Max USB 인식, 잠금 해제 후 정식 94 실행 성공. 95 설치 없음. Android 미연결. 93·94 실기기 시험 선택과 95 로그인, 나의 내신 표시·순서·저장·LAB 복귀 갱신, 입력·정정 간격, 다운로드·MY·오프라인, 신규 채점·직접 입력·오답 저장과 APP↔WEB 대조 NOT_TESTED. QA 성적 생성·삭제 없음. 기기용 95 설치 경로 확보와 양 OS 검증 후 제출 별도 승인 필요.
+
+### 12/23 시뮬레이터 검증 후 최종 재빌드
+
+Owner 지시로 351d08d1 그대로 양 OS 1.0.13(95) 재빌드. 출시 입력 파일 487개 일치. 앱 소스 변경 없음. ~/Downloads/LegendStudy_1.0.13_95/ 최상위 AAB·IPA·SHA256SUMS가 최종본. 직전 파일은 previous-before-simulator-20261223/ 보관.
+
+- iPhone 17 Pro 시뮬레이터·Android LS_phone 에뮬레이터에서 임시 integration_test로 플랫폼별 32건 통과. 합성 내신 위젯·LAB 복귀·미등록·5/9등급·설정 저장/순서, 정정, PDF 버튼 상태 및 앱 저장소 코드의 운영 읽기 전용 v4 3,987행·자동 3,952개·180회·2015~26 확인. Android 테스트 분석 수집 OFF. Android 읽기 전용 가상 기기의 버전 충돌은 테스트 앱 재설치로 해소.
+- 양쪽 최초 간격 테스트는 스크롤 후 위젯을 찾지 못해 실패. 별도 테스트에서 기본 화면 크기로 목록 위치를 조정해 입력·정정 각각 8곳 20dp 확인(플랫폼별 2건 통과). 다운로드·이력·채점·내신 일괄입력 로컬 69건 PASS. 실제 로그인·사용자 저장·오프라인·APP↔WEB 실기기 검증을 대체하지 않음.
+- Android BUILT. AAB 서명 및 기존 인증서 일치, 패키지·버전 확인. SHA256 0579e7ad2864ae8c3ef558e63d92edd880c1d857bdc453bc5b64a3ab64fe2a9c.
+- iOS BUILT. IPA codesign deep strict 및 번들·버전 확인. SHA256 71579c43a6426679ad15480e2a677f15ca193e7532151204e0197489df8473cd.
+- 두 플랫폼 모두 TESTED 부분, UPLOADED·SUBMITTED·APPROVED·RELEASED 미진행. Gradle·AGP·Kotlin 및 flutter_tts 향후 호환 경고 있음. 실기기 확인과 별도 제출 승인 대기.
+- Android AAB는 직전 파일과 SHA256 동일. jarsigner verified, 자체 서명 체인·타임스탬프 부재·JarInputStream manifest 등 경고 출력도 이전과 동일. iOS Apple Distribution 서명 확인.

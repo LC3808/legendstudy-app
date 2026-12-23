@@ -1,6 +1,6 @@
 # Current Status
 
-12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) BUILT · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
+12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) 시뮬레이터 확인·재빌드 완료 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
 
 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) 56파일 보존 DONE. 원문 archive 2개 미확인, 검색 종료. 환산 OFF.
 
@@ -100,7 +100,7 @@
   "finance": "11/29 01:00:35 새 인증 전환;active 만료12/6 01:00:35 KST;11/30읽기성공;CF내부로그 NOT_TESTED",
   "development": {"app":"codex/app-next-20261223","backend":"codex/app94-exam-backend","web":"codex/expanded-catalog-20261223"},
   "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계"],
-  "blocked": ["APP95 기기·E2E NOT_TESTED","과거 Android 삭제 전 로컬 원본 복원 불입증"],
+  "blocked": ["APP95 실기기·저장 E2E NOT_TESTED","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
   "next": ["95 양 OS 기기 QA 후 제출 승인","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
   "release_record_scope": "APP88 baseline, see current_store_release",
