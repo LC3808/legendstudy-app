@@ -28,6 +28,8 @@ abstract final class AnalyticsEvents {
   static const calendarMore = 'calendar_more';
   static const mockExamSelect = 'mock_exam_select';
   static const wrongNoteView = 'wrong_note_view';
+  static const m9AnalysisDetail = 'm9_analysis_detail';
+  static const m9Resume = 'm9_resume';
   static const wrongNoteDetail = 'wrong_note_detail';
   static const wrongNotePaperView = 'wrong_note_paper_view';
   static const mockScoresView = 'mock_scores_view';

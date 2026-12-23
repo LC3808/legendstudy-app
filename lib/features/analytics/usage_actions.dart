@@ -38,6 +38,8 @@ class UsageActions {
     AnalyticsEvents.calendarMore,
     AnalyticsEvents.mockExamSelect,
     AnalyticsEvents.wrongNoteView,
+    AnalyticsEvents.m9AnalysisDetail,
+    AnalyticsEvents.m9Resume,
     AnalyticsEvents.wrongNoteDetail,
     AnalyticsEvents.wrongNotePaperView,
     AnalyticsEvents.mockScoresView,

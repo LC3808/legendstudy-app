@@ -171,7 +171,7 @@ void main() {
       expect(find.text('지문 분야별'), findsOneWidget);
       expect(find.text('영역별'), findsNothing);
       expect(find.text('세부 분석'), findsNothing);
-      for (final name in ['세부 분류', '세부 분석', '교육 지문 · 목적 파악 · 20문항']) {
+      for (final name in ['분류 더 보기', '세부 분석', '교육 지문 · 목적 파악 · 20문항']) {
         final chip = find.text(name);
         await tester.ensureVisible(chip);
         await tester.pumpAndSettle();

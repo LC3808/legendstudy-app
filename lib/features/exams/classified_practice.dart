@@ -7,6 +7,8 @@ import 'package:uuid/uuid.dart';
 
 import '../../core/supabase/supabase_providers.dart';
 import 'classified_analysis.dart';
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
 import '../../core/theme/app_theme.dart';
 import '../internal_grades/analysis_evidence.dart';
 import '../resources/data/supabase_resource_repository.dart';
@@ -268,7 +270,7 @@ final classifiedSourceProvider =
         final files = await SupabaseResourceRepository(client!)
             .fetchForContent(i['exam_id'] as String);
         if (!current()) return null;
-        final file = files.singleWhere(
+        final matches = files.where(
           (r) =>
               r.id == i['${prefix}_id'] &&
               r.examSubjectId ==
@@ -276,6 +278,8 @@ final classifiedSourceProvider =
               !r.title.contains('짝수형') &&
               r.resourceType == type,
         );
+        if (matches.length != 1) throw StateError('PAPER_UNAVAILABLE');
+        final file = matches.single;
         final ephemeral = resolverCapable(file);
         final uri = ephemeral ? await resolver.resolve(file.id) : file.openUri;
         if (!current()) return null;
@@ -349,6 +353,7 @@ final classifiedPaperProvider =
 
 class _PanelState extends ConsumerState<_Panel> {
   String? selectedAxis, label;
+  final _axesViewed = <String>{};
   bool details = false, allGroups = false;
   final _requests = <(String, String, int), String>{};
   final _choice = <String, String>{};
@@ -483,7 +488,11 @@ class _PanelState extends ConsumerState<_Panel> {
           ],
         ),
         if (i['current'] == false && !_playable(i))
-          const Text('이 문제에 필요한 자료를 확인하고 있어요. 아직 연습을 시작할 수 없어요.'),
+          Text(
+            i['requires_audio'] == true
+                ? '듣기 문항은 분석에만 사용해요.'
+                : '필요한 자료를 확인할 수 없어 연습을 시작할 수 없어요.',
+          ),
         if (i['current'] == false && _playable(i)) ...[
           FilledButton(
             onPressed: () => _practice(i, i),
@@ -492,25 +501,41 @@ class _PanelState extends ConsumerState<_Panel> {
           if (tier != null) ...[
             const SizedBox(height: 12),
             const Text('연습 목적', style: AppTokens.cardTitle),
-            Wrap(
-              spacing: 6,
-              children: [
-                for (final entry in choices.entries)
-                  ChoiceChip(
-                    labelStyle: AppTokens.secondary.copyWith(
-                      fontFamily: 'Pretendard',
-                      fontWeight: FontWeight.w600,
+            for (final entry in choices.entries)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Semantics(
+                  selected: tier == entry.key,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      alignment: Alignment.centerLeft,
+                      minimumSize: const Size.fromHeight(48),
+                      backgroundColor: tier == entry.key
+                          ? AppTokens.primarySoft
+                          : null,
                     ),
-                    label: Text(
-                      '${_purpose(entry.value.first)} · ${entry.value.length}문항',
-                    ),
-                    selected: tier == entry.key,
-                    onSelected: starting
+                    onPressed: starting
                         ? null
-                        : (_) => setState(() => _choice[id] = entry.key),
+                        : () => setState(() => _choice[id] = entry.key),
+                    child: Row(
+                      children: [
+                        Icon(
+                          tier == entry.key
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_unchecked,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '${_purpose(entry.value.first)} · ${entry.value.length}문항',
+                            softWrap: true,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-              ],
-            ),
+                ),
+              ),
           ],
           if (tier != null && related.length >= 3) ...[
             const SizedBox(height: 12),
@@ -568,7 +593,10 @@ class _PanelState extends ConsumerState<_Panel> {
                 label: Text(
                   '${origin["number"]}번 연계 · ${batch["done"]}/${_rows(batch["questions"]).length}문항 이어 풀기 · ${_purpose(batch)}',
                 ),
-                onPressed: () => _resume(batch, origin),
+                onPressed: () {
+                  UsageActions.record(context, AnalyticsEvents.m9Resume);
+                  _resume(batch, origin);
+                },
               )
             else
               TextButton(
@@ -735,6 +763,12 @@ class _PanelState extends ConsumerState<_Panel> {
                     label: Text(analysis.name(name)),
                     selected: axis == name,
                     onSelected: (_) => setState(() {
+                      if (axis != name && _axesViewed.add(name)) {
+                        UsageActions.record(
+                          context,
+                          AnalyticsEvents.m9AnalysisDetail,
+                        );
+                      }
                       selectedAxis = name;
                       label = null;
                       allGroups = false;
@@ -750,7 +784,7 @@ class _PanelState extends ConsumerState<_Panel> {
                         allGroups = false;
                       }
                     }),
-                    child: Text(details ? '기본 분류' : '세부 분류'),
+                    child: Text(details ? '기본 분류' : '분류 더 보기'),
                   ),
               ],
             ),
@@ -775,7 +809,13 @@ class _PanelState extends ConsumerState<_Panel> {
                   ),
                 ),
             const SizedBox(height: 6),
-            for (final g in summary)
+            if (summary.length < groups.length)
+              const Text(
+                '주요 항목 · 정답률이 낮은 2개와 높은 2개를 보여 드려요.',
+                style: AppTokens.secondary,
+              ),
+            for (final (index, g) in summary.indexed) ...[
+              if (index == 2 && summary.length < groups.length) const Divider(),
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: OutlinedButton(
@@ -789,7 +829,7 @@ class _PanelState extends ConsumerState<_Panel> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        '${active == g ? "✓ " : ""}${analysis.text(axis, g["label"] as String)} · ${g["n"]}문항',
+                        '${active == g ? "✓ " : ""}${analysis.text(axis, g["label"] as String)} · ${g["n"]}문항${PracticeAssessment.sufficient(g) ? "" : " · 표본 적음"}',
                         style: AppTokens.cardTitle.copyWith(
                           color: AppTokens.textPrimary,
                         ),
@@ -798,11 +838,16 @@ class _PanelState extends ConsumerState<_Panel> {
                       Row(
                         children: [
                           Expanded(
-                            child: LinearProgressIndicator(
-                              value: (g['accuracy'] as num) / 100,
-                              minHeight: 7,
-                              borderRadius: BorderRadius.circular(8),
-                              color: AppTokens.analysisCorrect,
+                            child: Opacity(
+                              opacity: PracticeAssessment.sufficient(g)
+                                  ? 1
+                                  : .45,
+                              child: LinearProgressIndicator(
+                                value: (g['accuracy'] as num) / 100,
+                                minHeight: 7,
+                                borderRadius: BorderRadius.circular(8),
+                                color: AppTokens.primary,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -816,6 +861,7 @@ class _PanelState extends ConsumerState<_Panel> {
                   ),
                 ),
               ),
+            ],
             if (groups.length > 4)
               TextButton(
                 onPressed: () => setState(() {
@@ -834,7 +880,7 @@ class _PanelState extends ConsumerState<_Panel> {
                 style: AppTokens.cardTitle,
               ),
               Text(
-                '오답 ${active["misses"] ?? 0}문항 (${active["wrong_rate"]}%) · 미응답 ${active["blanks"]} · 감점 ${active["loss"]}점',
+                '오답 ${active["misses"] ?? 0}문항 (${active["wrong_rate"]}%) · 미응답 ${active["blanks"]}문항 · 감점 ${active["loss"]}점',
               ),
               Text('${active["tests"]}회 중 오답이 나온 시험 ${active["wrong_tests"]}회'),
               for (final r in trend)
@@ -846,7 +892,7 @@ class _PanelState extends ConsumerState<_Panel> {
                       Text('${_day(r)} · 정답률 ${r["accuracy"]}% (${r["n"]}문항)'),
                       LinearProgressIndicator(
                         value: (r['accuracy'] as num) / 100,
-                        color: AppTokens.analysisCorrect,
+                        color: AppTokens.primary,
                       ),
                     ],
                   ),
@@ -892,11 +938,13 @@ class _Growth extends StatelessWidget {
             style: AppTokens.cardTitle,
           ),
           if ((e['n'] as int) > 0) ...[
-            Text('${e["n"]}문항 · 정답 ${e["hits"]} · 오답 ${e["n"] - e["hits"]}'),
+            Text(
+              '${e["n"]}문항 · 정답 ${e["hits"]}문항 · 오답 ${e["n"] - e["hits"]}문항',
+            ),
             Text('정답률 ${e["accuracy"]}% · 감점 ${e["loss"]}점'),
             LinearProgressIndicator(
               value: (e['accuracy'] as num) / 100,
-              color: AppTokens.analysisCorrect,
+              color: AppTokens.primary,
             ),
             if (e['recent'] is List && (e['recent'] as List).isNotEmpty)
               Text(
@@ -1088,6 +1136,7 @@ class _SolveState extends ConsumerState<_Solve> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(_purpose(batch!), style: AppTokens.sectionTitle),
+          const Text('모의고사 성적과 따로 기록해요.', style: AppTokens.secondary),
           const SizedBox(height: 16),
           Center(
             child: SizedBox.square(
@@ -1132,7 +1181,7 @@ class _SolveState extends ConsumerState<_Solve> {
             style: AppTokens.cardTitle,
           ),
           Text(
-            '다시 확인할 문항 ${wrong.length}개',
+            '다시 확인할 문제 · ${wrong.length}문항',
             textAlign: TextAlign.center,
             style: AppTokens.secondary,
           ),
@@ -1149,9 +1198,7 @@ class _SolveState extends ConsumerState<_Solve> {
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: const Text('상세 결과'),
-            children: [
-              Text('감점 ${batch!["loss"]}점 · 추가 연습은 모의고사 성적에 포함되지 않아요.'),
-            ],
+            children: [Text('감점 ${batch!["loss"]}점')],
           ),
           if (wrong.isNotEmpty)
             FilledButton(
@@ -1187,7 +1234,7 @@ class _SolveState extends ConsumerState<_Solve> {
     final status = q['correct'];
     final color = switch (status) {
       true => AppTokens.analysisCorrect,
-      false => AppTokens.analysisDecline,
+      false => AppTokens.analysisLoss,
       _ => current ? AppTokens.primaryInk : AppTokens.textSecondary,
     };
     final label = switch (status) {
@@ -1311,7 +1358,7 @@ class _SolveState extends ConsumerState<_Solve> {
     final color = correct
         ? AppTokens.analysisCorrect
         : selected
-        ? (result == null ? AppTokens.primaryInk : AppTokens.analysisDecline)
+        ? (result == null ? AppTokens.primaryInk : AppTokens.analysisLoss)
         : AppTokens.textSecondary;
     final marked = selected || correct;
     return Expanded(
@@ -1359,9 +1406,7 @@ class _SolveState extends ConsumerState<_Solve> {
     final suffix = numeric ? '' : '번';
     final enabled = verified && !busy && result == null && !failed;
     final correct = result?['correct'] == true;
-    final color = correct
-        ? AppTokens.analysisCorrect
-        : AppTokens.analysisDecline;
+    final color = correct ? AppTokens.analysisCorrect : AppTokens.analysisLoss;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1528,6 +1573,11 @@ class _SolveState extends ConsumerState<_Solve> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (!compact) section(_header(), .23),
+                        if (item['paper_page'] == null)
+                          Text(
+                            '첫 쪽에서 열려요. ${item["number"]}번을 직접 찾아 주세요.',
+                            style: AppTokens.secondary,
+                          ),
                         Expanded(
                           child: _InlineQuestion(
                             key: ValueKey(item['question_id']),
@@ -1565,40 +1615,50 @@ class _InlineQuestion extends ConsumerStatefulWidget {
 }
 
 class _InlineQuestionState extends ConsumerState<_InlineQuestion> {
-  late final source = ref.read(classifiedSourceProvider)(
-    widget.owner,
-    widget.item,
-    false,
-    () {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) widget.onVerified();
-      });
-    },
-  );
+  int attempt = 0;
+  late Future<PdfViewerRouteArgs?> source = resolve();
+  void retry() => setState(() {
+    attempt++;
+    source = resolve();
+  });
+  Future<PdfViewerRouteArgs?> resolve() {
+    final generation = attempt;
+    return ref.read(classifiedSourceProvider)(
+      widget.owner,
+      widget.item,
+      false,
+      () {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && generation == attempt) widget.onVerified();
+        });
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) => FutureBuilder<PdfViewerRouteArgs?>(
+    key: ValueKey(attempt),
     future: source,
     builder: (context, snapshot) {
       if (snapshot.connectionState != ConnectionState.done) {
         return const Center(child: CircularProgressIndicator());
       }
       if (snapshot.data case final args?) {
-        return PdfViewerPage(args: args, embedded: true);
+        return PdfViewerPage(
+          args: args,
+          embedded: true,
+          onPracticeRetry: retry,
+        );
       }
-      return Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('문제지를 불러오지 못했어요.'),
-              OutlinedButton.icon(
-                onPressed: widget.onFallback,
-                icon: const Icon(Icons.description_outlined),
-                label: const Text('문제지 열기'),
-              ),
-            ],
-          ),
+      return PracticePaperError(
+        unavailable:
+            snapshot.error is StateError &&
+            (snapshot.error as StateError).message == 'PAPER_UNAVAILABLE',
+        onRetry: retry,
+        fallback: OutlinedButton.icon(
+          onPressed: widget.onFallback,
+          icon: const Icon(Icons.description_outlined),
+          label: const Text('문제지 열기'),
         ),
       );
     },

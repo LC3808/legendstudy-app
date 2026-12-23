@@ -43,17 +43,14 @@ class PracticeAnalysis {
 /// Compare only sufficiently populated groups in one axis. A low relative rank
 /// alone is never evidence of recurring difficulty.
 class PracticeAssessment {
+  static bool sufficient(PracticeGroup g) =>
+      (g['tests'] as int) >= 3 && (g['n'] as int) >= 10;
   const PracticeAssessment(this.message, {this.strong, this.review});
   final String? message;
   final PracticeGroup? strong, review;
   factory PracticeAssessment.from(List<PracticeGroup> groups) {
-    final eligible =
-        groups
-            .where((g) => (g['tests'] as int) >= 3 && (g['n'] as int) >= 10)
-            .toList()
-          ..sort(
-            (a, b) => (a['accuracy'] as num).compareTo(b['accuracy'] as num),
-          );
+    final eligible = groups.where(sufficient).toList()
+      ..sort((a, b) => (a['accuracy'] as num).compareTo(b['accuracy'] as num));
     if (eligible.length < 2) {
       return const PracticeAssessment('기록이 더 쌓이면 강점과 보완할 영역을 알려 드려요.');
     }

@@ -8,16 +8,25 @@ import unittest
 SCRIPT = Path(__file__).with_name('store-release')
 
 class ReleaseConfigTests(unittest.TestCase):
-    def check(self, config, platform='ios'):
+    def check(self, config, platform='ios', *options):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'config.json'
             path.write_text(json.dumps(config))
-            return subprocess.run([str(SCRIPT), platform, '--check', '--config', str(path)], capture_output=True, text=True)
+            return subprocess.run([str(SCRIPT), platform, '--check', '--config', str(path), *options], capture_output=True, text=True)
 
     def fixture(self):
         return dict(SUPABASE_URL='https://stlhijzpjfgwwdgunlsd.supabase.co',
                     SUPABASE_PUBLISHABLE_KEY='sb_publishable_synthetic', APP_ENV='production', GOOGLE_OAUTH_ENABLED=True, APPLE_OAUTH_ENABLED=True,
                     KAKAO_OAUTH_ENABLED=True, GOOGLE_SERVER_CLIENT_ID='synthetic-server', GOOGLE_IOS_CLIENT_ID='synthetic-ios')
+
+    def test_app96_client_requires_every_gate(self):
+        gates = ('APP96_QA', 'APP96_GOALS', 'APP96_M9', 'INTERNAL_LAB_ENABLED', 'WRONG_NOTE_ENABLED')
+        config = dict(self.fixture(), **dict.fromkeys(gates, True))
+        self.assertNotEqual(self.check(config).returncode, 0)
+        for platform in ('android', 'ios'):
+            self.assertEqual(self.check(config, platform, '--app96').returncode, 0)
+            for gate in gates:
+                self.assertNotEqual(self.check(dict(config, **{gate: False}), platform, '--app96').returncode, 0)
 
     def test_all_existing_social_settings_required(self):
         good = self.fixture()

@@ -513,6 +513,7 @@ Future<void> _exercise(
       (live ? const int.fromEnvironment('M9_WIDTH', defaultValue: 390) : 360);
   final scale = width == 360 ? 2.0 : 1.0;
   final native = live && const bool.fromEnvironment('M9_LOCAL_PDF');
+  var retryFailure = native && replay == 360;
   final cache = PracticePdfSession();
   addTearDown(cache.close);
   if (native) await _configurePdf(t);
@@ -536,6 +537,10 @@ Future<void> _exercise(
           onVerified,
         ) async {
           if (!native) return null;
+          if (retryFailure && !solution) {
+            retryFailure = false;
+            throw const SocketException('offline');
+          }
           expect(current, owner);
           final kind = solution ? 'solution' : 'paper';
           final id = q['${kind}_id'] as String;
@@ -676,11 +681,15 @@ Future<void> _exercise(
       (tier == 'A' ? item['related'] : item['alternatives'][tier]) as List;
   final size = (live ? pool.length : mock.pool(tier).length) >= 5 ? 5 : 3;
   if (live) await shot('overview');
-  if (find.text('세부 분류').evaluate().isNotEmpty) await tap(find.text('세부 분류'));
+  if (find.text('분류 더 보기').evaluate().isNotEmpty) {
+    await tap(find.text('분류 더 보기'));
+  }
   if (find.text('세부 분석').evaluate().isNotEmpty) {
     await tap(find.text('세부 분석'));
     await shot('cross');
-    if (!live) expect(find.text('직선의 방정식 · 계산 · 1문항'), findsOneWidget);
+    if (!live) {
+      expect(find.textContaining('직선의 방정식 · 계산 · 1문항'), findsOneWidget);
+    }
   }
   await tap(find.text('${item["title"]} · ${item["number"]}번'));
   if (!live) expect(find.textContaining('연계 문제 더 풀기 ·'), findsNWidgets(5));
@@ -695,7 +704,20 @@ Future<void> _exercise(
       if (tier == 'B') expect(find.text('5문항 시작'), findsNothing);
     }
   }
-  await tap(find.text('$size문항 시작'), loading: true);
+  final offline = retryFailure;
+  await tap(find.text('$size문항 시작'), loading: !offline);
+  if (offline) {
+    expect(find.textContaining('채점할 수 없어요'), findsOneWidget);
+    expect(find.text('안전하게 나가기'), findsOneWidget);
+    expect(
+      t
+          .widget<FilledButton>(find.widgetWithText(FilledButton, '채점하기'))
+          .onPressed,
+      isNull,
+    );
+    await shot('failure');
+    await tap(find.text('다시 시도'), loading: true);
+  }
   expect(
     requests.any(
       (r) =>
@@ -804,6 +826,7 @@ Future<void> _exercise(
   }
   await tap(find.text('연습 결과 확인'));
   expect(find.text('정답률'), findsOneWidget);
+  expect(find.text('모의고사 성적과 따로 기록해요.'), findsOneWidget);
   await shot('summary');
   if (find.text('틀린 문제 다시 확인').evaluate().isNotEmpty) {
     await tap(find.text('틀린 문제 다시 확인'), loading: true);
@@ -826,6 +849,7 @@ Future<void> _exercise(
   if (!live) {
     await tap(find.textContaining('연계 완료'));
     expect(find.text('정답률'), findsOneWidget);
+    expect(find.text('모의고사 성적과 따로 기록해요.'), findsOneWidget);
     await tap(find.text('상세 결과'));
     expect(find.textContaining('감점 2점'), findsOneWidget);
     await tap(find.text('같은 유형 더 풀기'));

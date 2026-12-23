@@ -74,9 +74,15 @@ class PdfViewerRouteArgs {
 }
 
 class PdfViewerPage extends ConsumerStatefulWidget {
-  const PdfViewerPage({required this.args, this.embedded = false, super.key});
+  const PdfViewerPage({
+    required this.args,
+    this.embedded = false,
+    this.onPracticeRetry,
+    super.key,
+  });
 
   final bool embedded;
+  final VoidCallback? onPracticeRetry;
 
   final PdfViewerRouteArgs? args;
 
@@ -88,7 +94,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
   int _initialPage = 1;
   static String _digest(Uint8List bytes) => sha256.convert(bytes).toString();
   int _attempt = 0;
-  bool _viewRecorded = false;
+  bool _viewRecorded = false, _invalidPage = false;
   PdfViewerController? _controller;
   final _documentController = PdfViewerController();
   // Coordinates describe only the number, never the extent of a question.
@@ -127,11 +133,16 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
           _initialPage > document.pages.length ||
           (passage != null &&
               (passage < 1 || passage > document.pages.length))) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('자료의 쪽수를 다시 확인해야 해요.')));
+        if (widget.embedded) {
+          setState(() => _invalidPage = true);
+        } else {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('자료의 쪽수를 다시 확인해야 해요.')));
+        }
         return;
       }
-      _controller = controller;
+      setState(() => _controller = controller);
       if (args.numberBox != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && _controller == controller) _focusNumber();
@@ -199,9 +210,15 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
 
   void _retry() => setState(() {
     _attempt++;
+    _invalidPage = false;
     _controller = null;
     _load();
   });
+
+  Widget _practiceError({bool unavailable = false}) => PracticePaperError(
+    unavailable: unavailable,
+    onRetry: widget.onPracticeRetry ?? _retry,
+  );
 
   Widget _navigation(PdfViewerRouteArgs args) => Wrap(
     alignment: WrapAlignment.center,
@@ -214,7 +231,13 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
         ),
       TextButton(
         onPressed: _focusNumber,
-        child: Text(args.resourceType == 'answer_explanation' ? '해설로' : '문항으로'),
+        child: Text(
+          args.resourceType == 'answer_explanation'
+              ? '해설로'
+              : args.numberBox == null && _initialPage == 1
+              ? '첫 쪽으로'
+              : '문항으로',
+        ),
       ),
       TextButton(
         onPressed: () => _controller?.goToPage(
@@ -227,6 +250,11 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
         tooltip: '확대',
         onPressed: () => _controller?.zoomUp(),
         icon: const Icon(Icons.zoom_in),
+      ),
+      IconButton(
+        tooltip: '축소',
+        onPressed: () => _controller?.zoomDown(),
+        icon: const Icon(Icons.zoom_out),
       ),
     ],
   );
@@ -247,6 +275,14 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                     future: _bytes,
                     builder: (context, snapshot) {
                       if (snapshot.hasError) {
+                        if (widget.embedded) {
+                          return _practiceError(
+                            unavailable:
+                                snapshot.error is StateError &&
+                                (snapshot.error as StateError).message ==
+                                    'PAPER_REVISION_CHANGED',
+                          );
+                        }
                         return _PdfErrorPanel(
                           onRetry: _retry,
                           sourceFallback: sourceFallback,
@@ -290,10 +326,12 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                                 ],
                           errorBannerBuilder:
                               (context, error, stackTrace, documentRef) =>
-                                  _PdfErrorPanel(
-                                    onRetry: _retry,
-                                    sourceFallback: sourceFallback,
-                                  ),
+                                  widget.embedded
+                                  ? _practiceError()
+                                  : _PdfErrorPanel(
+                                      onRetry: _retry,
+                                      sourceFallback: sourceFallback,
+                                    ),
                         ),
                       );
                     },
@@ -325,10 +363,11 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
             sourceFallback: delivery?.sourceFallback,
           );
     if (widget.embedded && args?.onVerified != null) {
+      if (_invalidPage || !usable) return _practiceError(unavailable: true);
       return Column(
         children: [
           Expanded(child: content),
-          _navigation(args!),
+          if (_controller != null) _navigation(args!),
         ],
       );
     }
@@ -394,6 +433,50 @@ class _PdfLoadingPanel extends StatelessWidget {
           CircularProgressIndicator(value: progress),
           const SizedBox(height: 12),
           const Text('자료 불러오는 중'),
+        ],
+      ),
+    ),
+  );
+}
+
+class PracticePaperError extends StatelessWidget {
+  const PracticePaperError({
+    super.key,
+    required this.onRetry,
+    required this.unavailable,
+    this.fallback,
+  });
+  final VoidCallback onRetry;
+  final bool unavailable;
+  final Widget? fallback;
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            unavailable
+                ? '등록된 문제지가 변경되었거나 더 이상 이용할 수 없어요. 자료가 복구되어야 채점할 수 있어요.'
+                : '문제지를 확인하지 못해 채점할 수 없어요. 연결 상태를 확인한 뒤 다시 시도해 주세요.',
+          ),
+          const Text(
+            '제출한 답은 유지돼요. 나중에 같은 문제에서 이어 풀 수 있어요.',
+            style: AppTokens.secondary,
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              OutlinedButton(onPressed: onRetry, child: const Text('다시 시도')),
+              TextButton(
+                onPressed: () => Navigator.maybePop(context),
+                child: const Text('안전하게 나가기'),
+              ),
+              if (fallback != null) fallback!,
+            ],
+          ),
         ],
       ),
     ),
