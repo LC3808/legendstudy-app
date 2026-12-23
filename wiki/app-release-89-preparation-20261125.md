@@ -1,6 +1,6 @@
 # APP 1.0.7+89 출시 준비 — 2026-11-25
 
-**현재 공개 1.0.11(93) 양 OS RELEASED · [1.0.12(94) 후보](#1012-94-20261218)**. 이전 후보의 상태는 각 검증일 기준이다.
+**양 OS 1.0.12 공개 · [1.0.13(95) 후보](#app95-20261223)**. 이전 후보의 상태는 각 검증일 기준이다.
 
 **2026-11-25 당시 PARTIAL / 스토어 제출 전 QA 필요.** 양 스토어 최신1.0.6+88을 실제 콘솔에서 확인,89미등록. 기준08345b69의 PDF수정·기존출시기능을 보존했다. main을강제reset하거나운영DB를변경하지않았다.
 
@@ -644,3 +644,41 @@ Android·iOS 각각 1.0.12(94) IMPLEMENTED, TESTED(위 범위), BUILT, UNRELEASE
 ## 차기 확장 20261223
 
 12/23 확인. 출시 APP93 1.0.11(93) 74326bb0 양OS RELEASED 유지. 1.0.12(94) d20d06ea 양OS BUILT 미제출 → 78e05867 → be86b5f0 → [codex/app-next-20261223 90d59c9c](https://github.com/LC3808/legendstudy-app/commit/90d59c9c706ca34774cb523ff9993c957a4d2dba). 새 버전·출시일 미정. 양OS 공유 코드 IMPLEMENTED·Flutter 61 TESTED 및 변경 Dart 분석 PASS. 양OS 신규 빌드·기기 NOT_TESTED, 업로드·제출·승인·출시 없음. [홈](task04-home-university-news-20261111.md#나의-내신-20261223) · [다운로드 승인 대기](operations-commercial-20261113.md#최근-3개년-pdf-20261223) · [과거 시험 PARTIAL](task03-result-ux-20261111.md#과거-시험-20261223). WEB d492001·내신 v5 보존, 기출·AI 비공개 및 v6 보류 유지.
+
+## APP95 20261223
+
+12/23 재확인으로 위 초기 판단 갱신. 마지막 Owner 확인은 1.0.11(93) 74326bb0 양 OS. [App Store](https://apps.apple.com/kr/app/id6820826957) KR lookup 1.0.12 공개일 2026-12-19 KST (12/18 21:07:34 UTC), [Play](https://play.google.com/store/apps/details?id=com.legendstudy.app&hl=ko&gl=KR) 공개 버전 1.0.12 업데이트 표시 12/18. 공개 버전 양쪽 RELEASED. 94 후보 d20d06ea와 스토어 바이너리 동일 여부, 콘솔의 실제 빌드 번호·제출 이력 및 Android 정확한 출시 시각은 RELEASE_CONFIRMATION_PENDING. 95 사용 이력은 제출 전 콘솔 확인.
+
+codex/app-next-20261223 [빌드 소스 c38e21b5](https://github.com/LC3808/legendstudy-app/commit/c38e21b5e726660eb399b3ebfa83c673f71cfd30) → PDF SQL fed9e8d7 → [데이터·테스트 ed83b645](https://github.com/LC3808/legendstudy-app/commit/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75). 이후 APP 코드 변경 없음. APP94 급식 사진·키보드·게시·홈·홀짝 정책, 78e05867 입력·be86b5f0 정정 간격, 90d59c9c [내신 위젯](task04-home-university-news-20261111.md#나의-내신-20261223) 포함. [PDF](operations-commercial-20261113.md#pdf-1425-20261223) v2 및 [공통 목록](task03-result-ux-20261111.md#2015-20261223) 페이지 상한 수정. 내신 v5·기존 WEB 유지, 기출·AI·입시 환산 OFF, v6·Track C·유료 AI 작업 없음.
+
+1.0.13(95) 각 OS IMPLEMENTED, TESTED(부분), BUILT, UNRELEASED. UPLOADED, SUBMITTED, APPROVED, RELEASED 모두 미진행. 서명본 위치 ~/Downloads/LegendStudy_1.0.13_95/ 및 SHA256SUMS 재검사 PASS.
+
+- Android LegendStudy_1.0.13_95.aab SHA256 527a35e95ff40a21185161f106fbfb12e8aa6f005bdf4369a3f0208f73beae71. jarsigner·업로드 인증서 일치.
+- iOS LegendStudy_1.0.13_95.ipa SHA256 b7fdb3fb35f46a3b3b407ab017537434ee14dbbc79d85fd0bce160bc831a7b6f. Apple Distribution, codesign deep strict·버전·팀 확인.
+
+Flutter 관련 세트 103·33 PASS, 최종 v3 목록 포함 18 PASS(중복 합산 금지). 변경 범위 분석 PASS. devices는 macOS·Chrome만 발견, 무선 -27. 양 OS 로그인, 홈 표시·정렬·복원·실성적·수정 복귀·미등록, 입력 및 정정 화면, 학습·성적, 학년별·유형별 PDF 저장과 MY·오프라인·기존 파일은 실기기 NOT_TESTED. Track A는 B와 분리해 기기 QA 후 별도 제출 승인. 운영·스토어 자동 실행 없음.
+
+## APP95 v4 20261223
+
+**제출 후보 교체**. [351d08d1](https://github.com/LC3808/legendstudy-app/commit/351d08d1250045115732734589776a16af24052f) codex/app-next-20261223. [v4 조회](task03-result-ux-20261111.md#카탈로그-v4-20261223)로 APP 소스가 바뀌어 양 플랫폼 재빌드. 후속 450da223은 데이터·SQL·테스트만 변경. 기존 c38e21b5 파일은 previous-c38e21b5 하위로 보존, 제출 제외. 최종 파일은 ~/Downloads/LegendStudy_1.0.13_95/ 최상위. owner-sql 하위에 실행용 SQL과 체크섬 준비.
+
+- Android 1.0.13(95) IMPLEMENTED · TESTED 부분 · BUILT. LegendStudy_1.0.13_95.aab SHA256 0579e7ad2864ae8c3ef558e63d92edd880c1d857bdc453bc5b64a3ab64fe2a9c. jarsigner verified·기존 업로드 인증서 일치. 자체 서명 인증서 체인 경고 유지.
+- iOS 1.0.13(95) IMPLEMENTED · TESTED 부분 · BUILT. LegendStudy_1.0.13_95.ipa SHA256 e5ed025532ff9648bd8cb47582f49243c419186e2dde49d05620ac9dc1e81ffb. Apple Distribution·팀·번들·버전·codesign deep strict PASS.
+- 12/23 최종 확인. 공개 버전 1.0.12 유지. Play Console은 개발자 계정 생성 화면, App Store Connect는 로그인 화면. APP94 제출 소스와 내부 번호 및 95 사용 가능 여부 미확인. ADB 기기 0, iPhone 2대 unavailable, USB 미감지. 휴대폰 로그인·홈·간격·다운로드·새 시험·오답·동기화는 NOT_TESTED. v4 운영 확인, 콘솔 확인, 양 OS 실기기 검증 후 제출 별도 승인. 두 플랫폼 UPLOADED·SUBMITTED·APPROVED·RELEASED 모두 미진행.
+
+### 12/23 운영 반영 후 콘솔·기기 확인
+
+- Android 1.0.12(94) RELEASED. Play Console 프로덕션 전체 출시 2026-12-18 15:31 표시, 최신 활성 번들 94. iOS 1.0.12(94) RELEASED. App Store Connect 배포 준비됨, 연결 빌드 및 TestFlight 최신 94, 한국 공개 12/19. 양쪽 95 업로드 이력 없음. 94 후보 d20d06ea와 제출 바이너리 소스 일치는 RELEASE_CONFIRMATION_PENDING.
+- Android·iOS 1.0.13(95) 351d08d1 IMPLEMENTED · TESTED 부분 · BUILT 유지. 양쪽 UPLOADED / SUBMITTED / APPROVED / RELEASED 모두 미진행. 앱 재빌드 없음. 95 번호 충돌 징후 없음. 실제 업로드 검증 전.
+- iPhone 12 Pro Max USB 인식, 잠금 해제 후 정식 94 실행 성공. 95 설치 없음. Android 미연결. 93·94 실기기 시험 선택과 95 로그인, 나의 내신 표시·순서·저장·LAB 복귀 갱신, 입력·정정 간격, 다운로드·MY·오프라인, 신규 채점·직접 입력·오답 저장과 APP↔WEB 대조 NOT_TESTED. QA 성적 생성·삭제 없음. 기기용 95 설치 경로 확보와 양 OS 검증 후 제출 별도 승인 필요.
+
+### 12/23 시뮬레이터 검증 후 최종 재빌드
+
+Owner 지시로 351d08d1 그대로 양 OS 1.0.13(95) 재빌드. 출시 입력 파일 487개 일치. 앱 소스 변경 없음. ~/Downloads/LegendStudy_1.0.13_95/ 최상위 AAB·IPA·SHA256SUMS가 최종본. 직전 파일은 previous-before-simulator-20261223/ 보관.
+
+- iPhone 17 Pro 시뮬레이터·Android LS_phone 에뮬레이터에서 임시 integration_test로 플랫폼별 32건 통과. 합성 내신 위젯·LAB 복귀·미등록·5/9등급·설정 저장/순서, 정정, PDF 버튼 상태 및 앱 저장소 코드의 운영 읽기 전용 v4 3,987행·자동 3,952개·180회·2015~26 확인. Android 테스트 분석 수집 OFF. Android 읽기 전용 가상 기기의 버전 충돌은 테스트 앱 재설치로 해소.
+- 양쪽 최초 간격 테스트는 스크롤 후 위젯을 찾지 못해 실패. 별도 테스트에서 기본 화면 크기로 목록 위치를 조정해 입력·정정 각각 8곳 20dp 확인(플랫폼별 2건 통과). 다운로드·이력·채점·내신 일괄입력 로컬 69건 PASS. 실제 로그인·사용자 저장·오프라인·APP↔WEB 실기기 검증을 대체하지 않음.
+- Android BUILT. AAB 서명 및 기존 인증서 일치, 패키지·버전 확인. SHA256 0579e7ad2864ae8c3ef558e63d92edd880c1d857bdc453bc5b64a3ab64fe2a9c.
+- iOS BUILT. IPA codesign deep strict 및 번들·버전 확인. SHA256 71579c43a6426679ad15480e2a677f15ca193e7532151204e0197489df8473cd.
+- 두 플랫폼 모두 TESTED 부분, UPLOADED·SUBMITTED·APPROVED·RELEASED 미진행. Gradle·AGP·Kotlin 및 flutter_tts 향후 호환 경고 있음. 실기기 확인과 별도 제출 승인 대기.
+- Android AAB는 직전 파일과 SHA256 동일. jarsigner verified, 자체 서명 체인·타임스탬프 부재·JarInputStream manifest 등 경고 출력도 이전과 동일. iOS Apple Distribution 서명 확인.

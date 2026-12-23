@@ -1,12 +1,26 @@
-## 2026-12-23 [입시 LAB 목업 UI/UX 검토](admissions-mockup-review-claude-20261223.md) Claude
+## 12/23 [APP95 시뮬레이터와 최종 서명본](app-release-89-preparation-20261125.md#app95-v4-20261223)
 
-ChatGPT 목업 PNG 24장 전부와 HTML 프로토타입을 **실제 브라우저로 렌더링**해 조작 확인(375·360·1280px, 글자 2배). 기준 코드는 출시본과 **APP95 후보 `app-next-20261223`**, WEB `expanded-catalog-20261223`. 판정: **APP 조건부 확정 가능 · WEB 확정 불가**. WEB W01~W08은 APP을 1100px로 늘린 구조로 **하단 탭바가 데스크톱에 렌더**(실측 폭1100·높이52.5)되고 site-header/SiteNav/site-footer/계정 영역이 없다. **W09는 A02와 md5 동일**해 모바일 WEB 목업이 아니다. 프로토타입 실동작 결함 7건: 필터 변수 공유로 일정→관리 복귀 시 **등록 4건이 모두 사라지는 빈 화면**, 목표·지원 대학의 **★ 무반응**, **캠퍼스 저장 누락**, 약칭·지역 검색 0건, 학과 질의에 무관한 대학 반환, 홈 위젯 고정, 뒤로가기 전무. A01은 실제 `LabPage`(세로 LabEntryCard·이용가능 배지·CreditBalance)와 다르고 **Owner 2026-12-07 순서(논술→수능→내신) 위반**. A14는 기존 ReorderableListView 화면(11카드·드래그·초기화)을 5행으로 축소 재설계 → 신규 구현 금지. 전 화면이 **미확보 상태뿐**이라 확보 입결 13,551·모집 4,204 표시 설계 부재. 토큰: primary·background·테두리 `#A6B4C7`1.25·radius14·48dp PASS, 본문색·soft 3종 난립·구분선 `#E4E9F0`(2026-12-08 결정 역행)·비선택 탭 대비 1.29:1 불일치. 접근성: 검색 카드 본문이 **포커스 불가 div**, 탭 role 없음, 제목 계층 없음. 360dp·글자2배 가로 넘침 0건. 구현 전 필수 12건·추가 Owner 결정 6건 제시. 목업 수정 0·구현 0·DB 0.
+iPhone 17 Pro·Android LS_phone에서 v4 운영 180회와 자동채점 3,952개 조회, 위젯·내신 간격·PDF UI 확인. 351d08d1 양 OS 재빌드 및 서명 검증 완료. 실기기 QA·업로드·제출 대기.
 
-## 2026-12-23 [입시 LAB 기본 설계 개정](admissions-service-design-20261223.md) DRAFT
+## 12/23 [APP95](app-release-89-preparation-20261125.md#app95-v4-20261223) PARTIAL · 운영 DONE
 
-Owner 검토 지시 반영. 전면 재설계 없이 기존 조사·신규8/재사용3 유지. 명칭 **입시 LAB**(`/lab/admissions`), 핵심 메뉴 3개(대학 검색·나의 입시·입시 일정), 맞춤 정보는 나의 입시 안에서 제공. 자산 보존 기준 commit **e782a722** 확정 — 입시 12파일(official_outcomes 28.4MB/13,551지표, institutional_quotas_2028 4,204값/875쌍, public_data_counts 검증기록, track_a_catalog 7scope, sources 34/160필드) + `tool/internal_admissions` 28파일 + 후보 SQL 16파일. 출시 계열 `01d0c0dd`는 3파일만 남겨 9파일 누락, main은 1파일. C0는 4개 경로 **선별 편입**(branch 병합 금지)으로 Codex 이관. 관심/목표/내신목표/실제지원 **3구분 유지**, 665행 일괄 전환 금지·7행·19행 보존, 표시만 통합(`admissions_my_overview`). `internal_admissions_goals.target_university_id`가 이미 `student_target_universities` FK임을 확인. **차단점 발견**: `UNIQUE NULLS NOT DISTINCT (user_id, university_id, admission_year)` 때문에 한 대학 복수 학과 등록 불가 → 제약 교체가 선행. `status` CHECK는 `interested/considering/planned` 이미 허용이라 CHECK 변경 0. `event_type`에 원서접수·서류제출·충원합격 없음(확장 제안), `title` 15자. 공개 입결은 `internal_admissions_analyze` 미설치 유지 + 신규 read-only `admissions_public_outcomes`가 동일 compact DTO v2/v3 반환해 기존 화면 무수정 재사용. 홈은 기존 `university_news` card_id 유지하고 명칭만 `나의 입시`(설정 647행 보호). C0–C5 단계, §K 10건 전부 권장안 표기, 390dp 와이어프레임 7종·화면별 정보 구조 추가. 구현·DDL·RPC·수집·배포 0.
+[v4 채점 3,952](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF 2,270](operations-commercial-20261113.md#pdf-1425-20261223) · WEB fa96a06 운영 반영. 양대 콘솔 94 출시 확인. 95 서명본 유지, 기기 QA·제출 대기. C0 보존 DONE, 원문 검색 종료.
 
-**1차 조사(같은 날 선행).** 운영 DB·repo·출시본 코드 교차 확인만 하고 구현·DDL·RPC 배포·수집·배포 0. 실측: `universities` 138행(컬럼 id/slug/name/is_active뿐, 캠퍼스·지역·로고 없음), 관심 665행/398명, 실제 지원 19행, 공식 일정 15행(VERIFIED 10 공개·9개 대학), 환산 catalog 7행/5개 대학, 모집단위·입결·모집인원 테이블 0. `internal_lab_capabilities()` admissions_analysis=false, `internal_admissions_analyze` **운영 미설치**. 입결 13,551지표/2,668 routes와 2028 모집 4,204값/875쌍은 파일에서 재계수해 보고치와 일치 확인했으나 origin/main에 없고 모집 자료는 출시 후보 branch에도 없다. 설계: LAB 탭 4번째 `입시 정보`, 신규 8화면+기존 3재사용, 관심/지원/내신목표 3중 저장 통합, 기존 `student_target_universities` 확장 + 공개 Catalog 7테이블 제안, 보존 검토 7항 응답, C1–C5 단계 출시. 환산 OFF·확률 엔진 0 유지. Owner 결정 10건.
+## 12/23 [입시 C0 원문](internal-lab-phase0-20261212.md#입시-c0-20261223) PARTIAL
+
+기존 압축본 미발견. 재수집 52개 중 SHA256 일치 27개·상이 25개 분리 보관. 입결 13,551개 재추출 일치. 원문 Git 반입 없음.
+
+## 12/23 [APP95 v4](app-release-89-preparation-20261125.md#app95-v4-20261223) PARTIAL
+
+351d08d1 양 OS 재서명, WEB fa96a06, APP 데이터 450da223. 구버전 목록 보존 PG PASS, 예상 등급 29 추가, 원점수만 114. 운영·실기기·제출 대기.
+
+## 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) 자산 보존 DONE
+
+e782a722 → eb62cf6c 55개 추가·1개 동일. SHA256 56/56 및 5개 집계 PASS. 원문 실물 NOT_TESTED. 운영·UI 변경 없음.
+
+## 12/23 [APP95](app-release-89-preparation-20261125.md#app95-20261223) PARTIAL
+
+스토어 1.0.12 확인. c38e21b5 양 OS BUILT, fed9e8d7 PDF 추가 후보 1425, ed83b645 2015~20 채점 후보 2039·등급 1896. 기기·구버전 보호·운영·제출 대기. 2014 이전 보존.
 
 ## 12/23 [차기 APP](app-release-89-preparation-20261125.md#차기-확장-20261223) 90d59c9c PARTIAL · 홈 내신, PDF 승인 대기, 과거 채점 검증 중.
 

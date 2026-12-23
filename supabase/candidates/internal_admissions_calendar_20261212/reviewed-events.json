@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "scope": "OFFICIAL_PUBLIC_FACTS_NOT_SYNTHETIC_NOT_DEPLOYED",
+  "checked_on": "2026-12-12",
+  "records": [
+    {
+      "scope_kind": "university",
+      "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "academic_year": 2027,
+      "campus": "서울",
+      "admission_type": "수시",
+      "admission_names": [
+        "학생부교과전형[추천형]",
+        "추천형"
+      ],
+      "division_names": [
+        "국어국문학과"
+      ],
+      "date_status": "confirmed",
+      "reviewed": true,
+      "publish": true,
+      "scope_sources": [
+        {
+          "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+          "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+          "page": 25,
+          "note": "2027 추천형 국어국문학과 모집단위 직접 명시"
+        }
+      ],
+      "key": "yonsei-seoul-2027-recommended-korean-initial-result",
+      "title": "연세대 최초발표",
+      "event_type": "INITIAL_RESULT",
+      "event_date": "2026-12-18",
+      "event_time": "18:00",
+      "source": {
+        "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+        "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+        "page": 20,
+        "revision": "20260529-final-guide-rechecked-20261212",
+        "checked_on": "2026-12-12",
+        "note": "공식 모집요강 PDF20(인쇄14)와 서울 입학처 2026 수시 캘린더 대조. 추천형에 한정하며 11월 조기발표된 다른 전형으로 확대하지 않음. 향후 공식 정정 시 기존 일정 revision으로 반영."
+      }
+    },
+    {
+      "scope_kind": "university",
+      "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "academic_year": 2027,
+      "campus": "서울",
+      "admission_type": "수시",
+      "admission_names": [
+        "학생부교과전형[추천형]",
+        "추천형"
+      ],
+      "division_names": [
+        "국어국문학과"
+      ],
+      "date_status": "confirmed",
+      "reviewed": true,
+      "publish": true,
+      "scope_sources": [
+        {
+          "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+          "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+          "page": 25,
+          "note": "2027 추천형 국어국문학과 모집단위 직접 명시"
+        }
+      ],
+      "key": "yonsei-seoul-2027-recommended-korean-initial-registration",
+      "title": "연세대 문서등록 마감",
+      "event_type": "REGISTRATION_DEADLINE",
+      "event_date": "2026-12-23",
+      "event_time": "14:00",
+      "source": {
+        "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+        "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+        "page": 20,
+        "revision": "20260529-final-guide-rechecked-20261212",
+        "checked_on": "2026-12-12",
+        "note": "공식 모집요강 PDF20(인쇄14)와 서울 입학처 2026 수시 캘린더 대조. 최초 합격자의 온라인 문서등록 종료 시각이며 충원 등록/본등록과 구분. 지원자의 합격 여부를 추정하지 않는 공식 일정 안내."
+      }
+    },
+    {
+      "scope_kind": "university",
+      "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "academic_year": 2027,
+      "campus": "죽전",
+      "admission_type": "수시",
+      "admission_names": [
+        "지역균형선발",
+        "학생부교과(지역균형선발)"
+      ],
+      "division_names": [
+        "국어국문학과"
+      ],
+      "date_status": "confirmed",
+      "reviewed": true,
+      "publish": true,
+      "scope_sources": [
+        {
+          "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+          "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+          "page": 44,
+          "note": "죽전2027 지역균형선발 국어국문학과 직접 명시"
+        }
+      ],
+      "key": "dankook-jukjeon-2027-recommended-korean-initial-result",
+      "title": "단국대 최초발표",
+      "event_type": "INITIAL_RESULT",
+      "milestone": "initial_result",
+      "event_date": "2026-12-18",
+      "event_time": "18:00",
+      "source": {
+        "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+        "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+        "page": 26,
+        "revision": "20260720-final-guide-rechecked-20261212",
+        "checked_on": "2026-12-12",
+        "note": "죽전 공식 2027 수시모집요강 PDF26(인쇄24) 전형일정. 국어국문학과 지역균형선발은 PDF44(인쇄42)로 범위 대조. 전형일정은 향후 공식 정정될 수 있으며 현재 원문 기준. 합격 여부를 생성하지 않는 일정 안내."
+      }
+    },
+    {
+      "scope_kind": "university",
+      "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "academic_year": 2027,
+      "campus": "죽전",
+      "admission_type": "수시",
+      "admission_names": [
+        "지역균형선발",
+        "학생부교과(지역균형선발)"
+      ],
+      "division_names": [
+        "국어국문학과"
+      ],
+      "date_status": "confirmed",
+      "reviewed": true,
+      "publish": true,
+      "scope_sources": [
+        {
+          "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+          "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+          "page": 44,
+          "note": "죽전2027 지역균형선발 국어국문학과 직접 명시"
+        }
+      ],
+      "key": "dankook-jukjeon-2027-recommended-korean-initial-registration",
+      "title": "단국대 문서등록 마감",
+      "event_type": "REGISTRATION_DEADLINE",
+      "milestone": "registration_deadline",
+      "event_date": "2026-12-23",
+      "event_time": "17:00",
+      "source": {
+        "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+        "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+        "page": 26,
+        "revision": "20260720-final-guide-rechecked-20261212",
+        "checked_on": "2026-12-12",
+        "note": "죽전 공식 2027 수시모집요강 PDF26(인쇄24) 전형일정. 국어국문학과 지역균형선발은 PDF44(인쇄42)로 범위 대조. 전형일정은 향후 공식 정정될 수 있으며 현재 원문 기준. 합격 여부를 생성하지 않는 일정 안내."
+      }
+    },
+    {
+      "scope_kind": "university",
+      "university_id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+      "academic_year": 2027,
+      "campus": "서울",
+      "admission_type": "수시",
+      "admission_names": [
+        "학생부교과전형[추천형]",
+        "추천형"
+      ],
+      "division_names": [
+        "국어국문학과"
+      ],
+      "date_status": "confirmed",
+      "reviewed": true,
+      "publish": true,
+      "scope_sources": [
+        {
+          "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+          "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+          "page": 25,
+          "note": "2027 추천형 국어국문학과 모집단위 직접 명시"
+        }
+      ],
+      "key": "yonsei-seoul-2027-recommended-korean-initial-registration-open",
+      "title": "연세대 문서등록 시작",
+      "event_type": "OTHER",
+      "event_date": "2026-12-21",
+      "event_time": "10:00",
+      "source": {
+        "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+        "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+        "page": 20,
+        "revision": "20260529-final-guide-rechecked-20261212",
+        "checked_on": "2026-12-12",
+        "note": "공식 모집요강 PDF20(인쇄14)와 서울 입학처 2026 수시 캘린더 대조. 최초 합격자의 온라인 문서등록 종료 시각이며 충원 등록/본등록과 구분. 지원자의 합격 여부를 추정하지 않는 공식 일정 안내. 문서등록 기간의 시작이며 같은 원문에 있는 12월23일 마감과 별도 milestone로 보존."
+      },
+      "milestone": "registration_open"
+    },
+    {
+      "scope_kind": "university",
+      "university_id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+      "academic_year": 2027,
+      "campus": "죽전",
+      "admission_type": "수시",
+      "admission_names": [
+        "지역균형선발",
+        "학생부교과(지역균형선발)"
+      ],
+      "division_names": [
+        "국어국문학과"
+      ],
+      "date_status": "confirmed",
+      "reviewed": true,
+      "publish": true,
+      "scope_sources": [
+        {
+          "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+          "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+          "page": 44,
+          "note": "죽전2027 지역균형선발 국어국문학과 직접 명시"
+        }
+      ],
+      "key": "dankook-jukjeon-2027-recommended-korean-initial-registration-open",
+      "title": "단국대 문서등록 시작",
+      "event_type": "OTHER",
+      "milestone": "registration_open",
+      "event_date": "2026-12-21",
+      "event_time": "10:00",
+      "source": {
+        "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+        "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+        "page": 26,
+        "revision": "20260720-final-guide-rechecked-20261212",
+        "checked_on": "2026-12-12",
+        "note": "죽전 공식 2027 수시모집요강 PDF26(인쇄24) 전형일정. 국어국문학과 지역균형선발은 PDF44(인쇄42)로 범위 대조. 전형일정은 향후 공식 정정될 수 있으며 현재 원문 기준. 합격 여부를 생성하지 않는 일정 안내. 문서등록 기간의 시작이며 같은 원문에 있는 12월23일 마감과 별도 milestone로 보존."
+      }
+    }
+  ],
+  "sources": {
+    "calendar2026": {
+      "url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/calendar.asp?s_cate=TYPE1&s_year=2026",
+      "sha256": "d1d4c2846256f040790524935785fe518af3f21d58875590a3c14a00fef7018a",
+      "local_path": "/private/tmp/legendstudy-calendar-20261212/d1d4c2846256f040790524935785fe518af3f21d58875590a3c14a00fef7018a.html",
+      "bytes": 36897
+    },
+    "calendar2027": {
+      "url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/calendar.asp?s_cate=TYPE1&s_year=2027",
+      "sha256": "f087a9648a960d98ed1acfee5869a21a26d50e794931765a8eb8166ecefb9331",
+      "local_path": "/private/tmp/legendstudy-calendar-20261212/f087a9648a960d98ed1acfee5869a21a26d50e794931765a8eb8166ecefb9331.html",
+      "bytes": 29455
+    },
+    "guide": {
+      "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529204109T8NZNJ.PDF",
+      "sha256": "a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b",
+      "local_path": "/private/tmp/legendstudy-calendar-20261212/a41b14f17a7f535f833be238629a50cda23116608f93d13bbe0dd01ba622102b.pdf",
+      "bytes": 1924182
+    },
+    "dankook_guide": {
+      "url": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_paper&file_seq=6869",
+      "sha256": "98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb",
+      "local_path": "/private/tmp/legendstudy-admissions-phase1-sources/dankook-2027-pdf/98d37a12f58ddc8d0d901a6284e0fee0a4ec275d383b4c7a7ebcb5aa347719cb.pdf"
+    }
+  },
+  "limitations": [
+    "현재명시범위만연결;전체대학/모집단위지원아님",
+    "예정/전국공통일정은대학확정일정으로확대금지",
+    "운영관리자import실행없음"
+  ]
+}

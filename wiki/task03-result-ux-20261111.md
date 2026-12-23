@@ -802,3 +802,55 @@ PARTIAL. [연도·학년 집계와 시험·과목별 증거](https://github.com/
 운영 Registry 209회·3658과목에 연결된 과거 정답키 버전과 현행 등급컷 0. 기존 2021~26 [90회 1913조합](#6개년-20261218) 보존. 6개년 fetch.py 및 cuts/collect.py 경로 재사용, EBSi 2010 이전 해당 목록 0. 보조 자료는 [2001학년도 사례](https://koreancsat.com/exam/2001-math-ja/) 등이며 시행일과 학년도 별도. 2000년 11월 시행은 2001학년도, [2002학년도 9등급 도입](https://www.mk.co.kr/news/all/2481218) 이전이라 해당 수능에 9등급 생성 금지. 다른 시험의 등급제 미적용 여부는 개별 확인 필요. 수리 가·나와 소수 배점, 복수 정답 원문 보존. 선택 묶음의 배점 합은 실제 만점으로 간주하지 않는다.
 
 다음은 2016~20부터 원본 대조. EBSi 표 미추출 180건, 별도 보조 정답 30·배점 17건 미추출. 2017 고1 국어 5761482는 28문항 61점, 동일 답 반복 등 이상치 검수 필요. 시행월 지연·회차명, 홀수/공통 여부, 2017 시행 수능 전 영어 상대평가, 원점수표 조회연도·과목별 오매칭과 확정/예상 구분 검증 전 공개 금지. 2000~10 학평과 초기 모평 전수 목록·교육청 원본 미완. 2000년대 보조 출처에는 형 정보 불충분. 검증 후 공통 카탈로그·채점키 및 등급 정책을 각각 연결하고 APP/WEB 동일 계정 확인. 채점·오답·직접입력 기록 변경 0. 유료 AI 호출 0.
+
+## 2015 20261223
+
+최종 Owner 지시로 직전 2000+ 계획 종료. 2014 이전 자료·이력 보존, 추가 수집·검증 중단. 2015~20 시행분 [과목별 근거](https://github.com/LC3808/legendstudy-app/tree/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75/data/historical/verification.csv) · [EBSi 형별 목록](https://github.com/LC3808/legendstudy-app/tree/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75/data/historical/catalog.csv) · [2015~26 과목별](https://github.com/LC3808/legendstudy-app/tree/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75/data/historical/coverage.csv) · [연도·학년·시험별 분모와 집계](https://github.com/LC3808/legendstudy-app/tree/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75/data/historical/totals.csv). exam은 출처 코드, date는 시행일 기준, 회차명과 학년도는 별도. 자료 내 answers/points는 과목별 문항 수, totals에서는 조합 수. 신규는 격리 검증 후보, live만 운영 공개.
+
+|시행|시험|대상|정답|배점|검증·채점 가능|확정|예상|원점수만|채점 보류|운영|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|2015~20|90|2039|2039|2039|2039|155|1741|143|0|0|
+|2021~26|90|1913|1913|1913|1913|394|1519|0|0|1913|
+|전체|180|3952|3952|3952|3952|549|3260|143|0|1913|
+
+기준 분모는 EBSi 기출 목록과 Registry 대조 범위. EBSi previousPaperListAjax 146페이지의 2069개 ID에서 수능 짝수형 30은 직접입력용으로 유지, 자동채점 홀수 30·공통 2009. 이전 추출 5761482(국어 28문항), 5122602·5122603(동일 답 반복)은 현행 목록 밖이며 원자료 보존. 전 기관의 별도 미등재 시험까지 보장하지 않음. 2021~26은 [기존 검증](https://github.com/LC3808/legendstudy-app/tree/5d29a6e0beea30ecd352eb0a15bd9b734b6a70c8/data/six_year)과 운영 키·정책·참조표 대조. v3 현행 1948 중 짝수 35 보존, 2015~20 운영 0. 정책 A 388과 확정 절대평가 참조 6, 나머지 예상(기존 D 3 포함). 기존 채점·등급·성적·오답 변경 0.
+
+2015~20 정답·배점 49975문항. 1444 기존 과목 연결, 묶음과 구분한 595 신규 과목 후보. 국어·수학 A/B와 가·나 원명 유지. 2015 직탐 ①② 각 20문항 50점 검증. 학평 1313은 EBSi 문항표 또는 원본 PDF·구조 검사, 평가원·수능 726은 [보조 출처](https://koreancsat.com/)와 답·배점 일치. 2020 3월 고3 18개 추가. pdf_evidence.csv의 12개는 직탐 10개와 2016 9월 스페인어Ⅰ 문항표 어긋남, 2018 6월 고2 국어 42번 배점 0 오류를 정답표·해설 및 문제지 배점 표시로 보완. 복수 정답 2건과 전원 정답 2건 포함. [2017 11월](https://www.kyeonggi.com/article/201711290956677), 2020년 [6월](https://www.knnews.co.kr/news/bodoarticle.php?gubun=&idxno=1110274)·[9월](https://www.knnews.co.kr/news/articleView.php?gubun=life&idxno=1333911) 분산 시행 반영. 2020년 4월 학평 5/21, 2021학년도 수능 2020년 12/3. 운영 시험 날짜 필드는 덮어쓰지 않음.
+
+[절대평가 경계](https://www.moe.go.kr/upload/brochureBoard/1/2016/12/1482217319111_334195690741060.pdf)와 회차 EBSi 8개 원점수 일치 시만 고정 기준. 영어 고3 2017 시행 전 상대평가 구분. 상대 원점수표는 C 예상. 표준점수 환산 없음. 미지원 143은 완전한 원점수표 없음 96, 경계 재확인 4, 사회·과학 합본 2, [2020년 3월 원격](https://www.imaeil.com/page/view/2020042216125461165) 41(전국 공동 처리 부재, EBSi 4/24 기준일, 지역별 고1·2 4/27 등 차이). 가상 등급 없음.
+
+[ed83b645](https://github.com/LC3808/legendstudy-app/tree/ed83b645fd1e3af9cca62a8fa99d2ee2fbfb1d75/data/historical) PARTIAL. schema.sql 읽기 전용 추출과 축소한 주변 테이블로 PG17 test_backend.py PASS. 기존 v3·mixed-v2·mock_grade_policies 사용. 전체 키 만점·빈답·복수정답·중복·철회, 직접 입력 352건(짝수 22, 0/미입력·학생 등급 우선·저장·조회·철회 후 보존) PASS. 일부 구과목은 기존 분류상 기타로 보일 수 있어 기기 확인 필요. APP95 v3 3987행 모의 응답 PASS. WEB d492001 catalog 함수 모의 응답 8페이지→180회 3952개, 학년도 우선 표시 유지. 실제 계정 교차 저장·오답노트·등급 표시·신규 연도 UI NOT_TESTED. 기존 WEB 배포 유지.
+
+운영 APPROVAL_PENDING / DEPLOYMENT_PENDING. APP93·94는 100행×20 상한 때문에 데이터만 추가하면 기존 목록도 실패 가능. APP95는 100페이지. 구버전 보호 또는 전환 확인 전 실행 금지. Owner 승인 후 data/historical에서 python3 render.py trial 출력 전체를 검증 DB에서 실행(rollback). 운영 직전 현행 키·중복·권한·구버전 확인 후 동일 세션에서 SET legendstudy.legacy_catalog_ready='yes' 후 python3 render.py apply 출력 실행. postcheck.sql 합계 90회·2039키·A155·C1741, 기존 1913 유지 확인. 장애 시 동일 커밋 python3 render.py withdraw 출력 실행 후 신규 공개 0 확인. 키·정책 철회만 수행, 과목과 사용자 기록 삭제 없음. 템플릿 install.sql 직접 실행 금지.
+
+## 카탈로그 v4 20261223
+
+[APP 저장소 450da223](https://github.com/LC3808/legendstudy-app/tree/450da2231351396a3ec69920fdd0a4d4e6015cf2/data/historical) · [WEB fa96a06](https://github.com/LC3808/legendstudy-lab/commit/fa96a06d2349a117a1085e60e0dd373a858d2923) codex/expanded-catalog-20261223. APP93·94는 명시적 버전 헤더 없이 100행씩 20번 조회한다. 2000행이면 끝을 확인하기 전에 실패한다. APP95 초기본도 같은 v3를 사용했다. 최종 351d08d1은 성적·직접 입력 목록 및 오답 시험지 조회를 v4로 전환했다. WEB도 기존 500행 단위 catalog만 v4로 변경했다. WEB 공개 d492001 유지.
+
+v4는 기존 v3와 동일한 테이블·열·권한 검사(security_invoker)를 사용한다. v1·v3에는 신규 90개 시험 ID의 채점키만 조인하지 않는다. 기존 timer_only와 기존 시험·짝수형은 유지한다. 동일 save_own_manual_scores 내부 조회만 v4로 바꾼다. 별도 채점기·플랫폼별 데이터 없음. 강제 업데이트 불필요. 이후 신규 시행 시험이 추가될 때도 구버전은 2000행 미만인지 반드시 재확인한다.
+
+운영 읽기 결과 v1 1925, v3 1948(자동 1913), v4 미설치. PG17 운영 DDL과 같은 규모의 합성 기존 키로 검증. 적용 전·후·철회 v1 1925 및 v3 1948 전 행 동일, v4 1948 → 3987 → 1948, 자동 1913 → 3952 → 1913 PASS. 정의 변경, 기준 행수 불일치, 중복, 기존 결과 변경 시 중단. 직접 입력 344건(짝수 22)·철회 후 보존 PASS. Flutter 27, WEB Vitest 10 PASS. 실제 WEB catalog 함수 모의 응답 8페이지·180회·3952개 PASS. 운영 계정 APP↔WEB 성적·오답 조회와 구버전 휴대폰은 NOT_TESTED.
+
+### 등급 보완 결과
+
+[143건별 조회 근거](https://github.com/LC3808/legendstudy-app/blob/450da223/data/historical/gap_review.csv) · [연도·학년·시험 집계](https://github.com/LC3808/legendstudy-app/blob/450da223/data/historical/totals.csv) · [과목별 상태](https://github.com/LC3808/legendstudy-app/blob/450da223/data/historical/coverage.csv). 3809개 기존 기준 유지. 원격 제외 102개만 EBSi 과목 코드로 재조회. 26개는 회차별 EBSi 표에서 과목명·경계 대조(2015 고2 단일 국어 및 [수학 A=나·B=가](https://www.namuacademy.com/bbs/board.php?bo_table=4004&wr_id=13), 고1 도덕·생활과 윤리, 2016년 3월 한국사, 2018년 3월 통합사회·통합과학, 2020년 5월 정치와 법). [2015년 고1 영어](https://www.namuacademy.com/bbs/board.php?bo_table=4003&device=mobile&wr_id=20) 3·6·9월은 보조 원점수표. 모두 C 예상으로만 추가. 2015년 18, 2016년 5, 2017년 3, 2018년 2, 2020년 1.
+
+|시행|시험|채점|확정|예상|원점수만|운영 채점|
+|---|---:|---:|---:|---:|---:|---:|
+|2015~20|90|2039|155|1770|114|2039|
+|2021~26|90|1913|394|1519|0|1913|
+|전체|180|3952|549|3289|114|3952|
+
+원점수만 114 중 [2020년 3월 원격](https://www.imaeil.com/page/view/2020042216125461165) 41개는 전국 공동 성적 처리 비대상. 나머지 73개는 1~8등급 표 누락·빈칸 62, 1등급 0점 역전 3, 8등급 0점으로 9등급과 중복 6, 50점씩 두 영역이 하나의 100점 시험지인 합본 2. 0점 보정·등급 임의 채움 없이 조사 종료. 시험 체계·공개 형 정책 유지.
+
+### 승인 후 적용 순서
+
+1. 운영 전 승인 필수. data/historical의 python3 render.py catalog 출력 전체를 먼저 실행한다. 원본 템플릿 직접 실행 금지. catalog_check.sql로 v1/v3/v4/자동 1925/1948/1948/1913 및 권한 확인. REST 스키마 반영과 APP93·94 목록 확인 전 데이터 적용 금지. v4 설치만으로 과거 채점 공개 없음.
+2. APP95·WEB은 v4가 필요하다. WEB 승인 후 fa96a06 배포. python3 render.py trial 출력은 검증 DB에서 rollback. 구버전과 v4 검증 후 별도 데이터 승인 시 동일 DB 세션에서 SET legendstudy.legacy_catalog_ready='yes' 후 python3 render.py apply 출력 실행. catalog_check.sql 1925/1948/3987/3952 및 postcheck.sql 90회·2039키·A155·C1770 확인.
+3. 문제 시 동일 커밋 python3 render.py withdraw 출력 실행, catalog_check.sql 초기 수치 복귀 확인. 데이터 삭제 없이 신규 키와 정책만 철회하고 v4는 기존 목록을 계속 제공한다. 실제 QA는 2015 A/B, 가·나형, 단답·복수·등급 없음·직접 입력·오답과 기존 시험 양방향 저장 확인. QA 생성분만 정리. 운영 쓰기 및 QA 기록 생성 0.
+
+### 12/23 운영 결과
+
+Owner 승인으로 450da223 패키지 v4 설치, 기존 계약 대조, trial ROLLBACK 및 PDF 반영 후 historical/apply.sql COMMIT. catalog_check·postcheck PASS. 기존 APP 호출과 동일하게 REST 100행 단위로 전체 조회. v1 1,925행과 v3 1,948행은 설치 전·설치 직후·신규 공개 후 값과 순서 모두 동일. v4는 1,948→3,987행, 짝수형 제외 자동채점 3,952개. 기존 1,913개 보존. 신규 2,039개 중 현재 정책 A 155, C 1,770, 원점수 114. 전체 등급 수는 앞서 검증한 기존 6개년 결과 포함. 등급 조사 종료.
+
+운영 scoring_dispatch 읽기 전용 만점 표본 2015·2017·2020·2026년 10건 PASS. 객관식 및 단답형 포함. 정책 경계를 전달한 확정 3·예상 4는 1등급, 미지원 3은 등급 NULL. 저장 후 등급 파생 및 모바일 표시 검증은 별도.
