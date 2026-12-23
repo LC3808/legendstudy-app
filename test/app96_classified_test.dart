@@ -1,15 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ffi' show Abi;
 
 import 'package:crypto/crypto.dart';
+import 'package:pdfrx/pdfrx.dart';
+import 'package:legendstudy_app/features/resources/data/ephemeral_pdf_loader.dart';
+import 'package:legendstudy_app/features/resources/domain/content_resource.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
 import 'package:legendstudy_app/core/theme/app_theme.dart';
 import 'package:legendstudy_app/features/exams/classified_practice.dart';
+import 'package:legendstudy_app/features/resources/presentation/pdf_viewer_page.dart';
 
 void main() {
   const payload = String.fromEnvironment('M9_RESPONSE');
@@ -53,6 +59,34 @@ void main() {
     expect(find.textContaining('분류 근거'), findsOneWidget);
     expect(find.byType(FilledButton), findsNothing);
   });
+  test('verified practice bytes expire with the viewer session', () {
+    final cache = PracticePdfSession();
+    final bytes = Uint8List(1);
+    cache.remember('question', 'paper', 'revision', bytes);
+    expect(cache.read('question', 'paper', 'revision'), same(bytes));
+    expect(cache.read('answer_explanation', 'paper', 'revision'), isNull);
+    expect(cache.read('question', 'paper', 'stale'), isNull);
+    cache.close();
+    cache.remember('question', 'paper', 'revision', bytes);
+    expect(cache.read('question', 'paper', 'revision'), isNull);
+  });
+
+  testWidgets(
+    'M9 cross analysis, save, resume, shared sheet and numeric answers',
+    (t) => _exercise(t, render: render, live: false),
+  );
+  if (const bool.fromEnvironment('M9_LOCAL_SQL')) {
+    testWidgets(
+      'M9 isolated PG grading and persisted set',
+      (t) => _exercise(t, render: render, live: true),
+    );
+  }
+  if (const bool.fromEnvironment('M9_LOCAL_PDF')) {
+    testWidgets(
+      'M9 native PDF viewer checks related paper and solution',
+      _viewer,
+    );
+  }
   if (payload.isEmpty) return;
   for (final scale in [1.0, 2.0]) {
     testWidgets(
@@ -90,6 +124,7 @@ void main() {
               }),
               classifiedRpcProvider.overrideWithValue((args) async {
                 expect(args['p_owner'], 'A');
+                if (args.containsKey('p_action')) return {};
                 if (!args.containsKey('p_answer')) {
                   loads++;
                   return data;
@@ -126,7 +161,7 @@ void main() {
           if (render) {
             await expectLater(
               find.byType(MaterialApp),
-              matchesGoldenFile('/private/tmp/ls4-m9/app-$name-$scale.png'),
+              matchesGoldenFile('/private/tmp/m9plus/app-$name-$scale.png'),
             );
           }
         }
@@ -170,4 +205,383 @@ void main() {
       },
     );
   }
+}
+
+typedef _Row = Map<String, dynamic>;
+const _dir = '/private/tmp/m9plus';
+
+_Row _localSql(_Row args) {
+  // The opt-in socket adapter targets a disposable test database with synthetic accounts.
+  final r = Process.runSync('python3', [
+    '-B',
+    'supabase/candidates/app96_m9/local_rpc.py',
+    'm9app',
+    jsonEncode(args),
+  ]);
+  if (r.exitCode != 0) {
+    throw StateError('Local SQL adapter failed: ${r.stderr}');
+  }
+  return jsonDecode(r.stdout as String) as _Row;
+}
+
+class _SyntheticSet {
+  int done = 0;
+  bool started = false;
+  _Row question(int n) => {
+    'question_id': 'q$n',
+    'exam_subject_id': 's',
+    'answer_key_version_id': n == 0 ? 'source' : 'other',
+    'title': '연습 시험',
+    'number': n + 1,
+    'exam_id': 'e',
+    'paper_id': 'paper',
+    'solution_id': 'sheet',
+    'paper_sha256': '1' * 64,
+    'solution_sha256': '2' * 64,
+    'passage_group': 'g',
+    'passage_page': 1,
+    'paper_page': 2,
+    'solution_page': 3,
+    'verified': true,
+    'curriculum': '2015',
+    'subject': '수학',
+    'unit': '도형의 방정식',
+    'concepts': ['직선의 방정식'],
+    'item_type': '계산',
+    'answer_type': 'numeric',
+    if (n != 0) 'reason': '같은 개념을 연습해요.',
+  };
+  _Row get batch => {
+    'id': 'set',
+    'origin': 'q0',
+    'questions': [for (int i = 1; i <= 5; i++) question(i)],
+    'done': done,
+    'hits': done,
+    'loss': 0,
+  };
+
+  _Row response(_Row args) {
+    switch (args['p_action']) {
+      case 'start':
+        expect(args['p_size'], 5);
+        started = true;
+        return batch;
+      case 'submit':
+        expect(args['p_set'], 'set');
+        expect(args['p_answer'], 0);
+        expect(args['p_question'], 'q${done + 1}');
+        done++;
+        return {
+          'state': 'graded',
+          'accepted': [0],
+          'correct': true,
+          'set': batch,
+        };
+      case null:
+        return {
+          'state': 'ready',
+          'revision': 'm9-test',
+          'subject': '수학',
+          'curriculum': '2015',
+          'tests': 1,
+          'covered': 1,
+          'total': 30,
+          'coverage': 3.3,
+          'items': [
+            {
+              ...question(0),
+              'current': false,
+              'related': [
+                for (int n = 1; n <= 5; n++) question(n),
+                {...question(6), 'curriculum': '2022'},
+                {...question(7), 'paper_sha256': 'invalid'},
+              ],
+            },
+          ],
+          'sets': [if (started) batch],
+          'growth': [
+            {
+              'related': true,
+              'hits': done,
+              'n': done,
+              'accuracy': done == 0 ? null : 100,
+              'loss': 0,
+              'recent': List.filled(done, true),
+              'untried': ['추론'],
+            },
+          ],
+          'groups': [
+            for (final axis in ['영역', '단원', '유형', '개념', '교차'])
+              {
+                'axis': axis,
+                'label': axis == '교차' ? '직선의 방정식 × 계산' : '단원 이름',
+                'n': 1,
+                'tests': 1,
+                'wrong_tests': 1,
+                'accuracy': 0,
+                'wrong_rate': 100,
+                'blanks': 0,
+                'loss': 2,
+                'trend': [
+                  {
+                    'at': '2024-10-21',
+                    'n': 1,
+                    'accuracy': 0,
+                    'ids': ['q0'],
+                  },
+                ],
+              },
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+}
+
+Future<void> _exercise(
+  WidgetTester t, {
+  required bool render,
+  required bool live,
+}) async {
+  _Row file(String name) =>
+      jsonDecode(File('$_dir/$name.json').readAsStringSync()) as _Row;
+  final config = live
+      ? file('owner')
+      : {'owner': 'A', 'attempt': 'id', 'origin': 'q0'};
+  final paths = live ? file('local-paths') : <String, dynamic>{};
+  final owner = config['owner'] as String;
+  final mock = _SyntheticSet();
+  final requests = <_Row>[];
+  _Row? loaded;
+  final scale = live ? 1.0 : 2.0;
+  t.view.physicalSize = Size(live ? 390 : 360, 844);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: [
+        authStateProvider.overrideWith((_) => Stream.value(AuthStatus(owner))),
+        classifiedPaperProvider.overrideWithValue((
+          context,
+          current,
+          i,
+          solution,
+        ) async {
+          expect(current, owner);
+          if (live) {
+            final kind = solution ? 'solution' : 'paper';
+            final bytes = File(paths[i['${kind}_id']] as String)
+                .readAsBytesSync();
+            expect(sha256.convert(bytes).toString(), i['${kind}_sha256']);
+            expect(ascii.decode(bytes.take(5).toList()), '%PDF-');
+          }
+          return true;
+        }),
+        classifiedRpcProvider.overrideWithValue((args) async {
+          expect(args['p_owner'], owner);
+          requests.add(args);
+          final value = live ? _localSql(args) : mock.response(args);
+          if (value['state'] == 'ready') loaded = value;
+          return value;
+        }),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        builder: (_, child) => MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ClassifiedPractice(
+              attempt: config['attempt'] as String,
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await t.pumpAndSettle();
+  Future<void> shot(String name) async {
+    expect(t.takeException(), isNull);
+    if (render) {
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('$_dir/app-${live ? "sql" : "fixture"}-$name.png'),
+      );
+    }
+  }
+
+  Future<void> tap(Finder f) async {
+    expect(f, findsWidgets);
+    await Scrollable.ensureVisible(t.element(f.first), alignment: .45);
+    await t.pumpAndSettle();
+    await t.tap(f.first);
+    await t.pumpAndSettle();
+  }
+
+  expect(loaded, isNotNull);
+  final data = loaded!;
+  final item = (data['items'] as List).cast<_Row>().firstWhere(
+    (q) => q['question_id'] == config['origin'],
+  );
+  final size = (item['related'] as List).length >= 5 ? 5 : 3;
+  if (live) await shot('overview');
+  if (find.text('세부 분류').evaluate().isNotEmpty) await tap(find.text('세부 분류'));
+  if (find.text('교차').evaluate().isNotEmpty) {
+    await tap(find.text('교차'));
+    await shot('cross');
+    if (!live) expect(find.textContaining('직선의 방정식 × 계산'), findsOneWidget);
+  }
+  await tap(find.text('${item["title"]} · ${item["number"]}번'));
+  if (!live) expect(find.textContaining('연계 문제 더 풀기 ·'), findsNWidgets(5));
+  await tap(find.text('$size문항 시작'));
+  for (int n = 0; n < size; n++) {
+    expect(find.textContaining('해설 보기'), findsNothing);
+    await tap(find.textContaining('문제지 열기'));
+    if (find.byType(TextField).evaluate().isNotEmpty) {
+      await t.enterText(find.byType(TextField), '0');
+      await t.pumpAndSettle();
+    } else {
+      await tap(find.text('1번'));
+    }
+    if (n == 0) await shot('set');
+    await tap(find.text('채점하기'));
+    expect(find.textContaining('내 답 '), findsOneWidget);
+    if (!live && n < size - 1) {
+      expect(find.textContaining('해설 보기'), findsNothing);
+    }
+    if (n == 0) {
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await tap(find.textContaining('1/$size문항 이어 풀기'));
+    } else if (n < size - 1) {
+      await tap(find.text('다음 문제'));
+    }
+  }
+  await shot('graded');
+  await tap(find.textContaining('해설 보기'));
+  await tap(find.text('연습 결과 확인'));
+  await tap(find.text('전체 연습 결과'));
+  await shot('growth');
+  expect(find.textContaining('$size문항 중'), findsWidgets);
+  expect(
+    requests
+        .where((r) => r['p_action'] == 'submit')
+        .map((r) => r['p_request'])
+        .toSet(),
+    hasLength(size),
+  );
+  expect(requests.where((r) => r['p_action'] == 'solution'), hasLength(1));
+  expect(t.takeException(), isNull);
+}
+
+Future<void> _viewer(WidgetTester t) async {
+  _Row read(String name) =>
+      jsonDecode(File('$_dir/$name.json').readAsStringSync()) as _Row;
+  final paths = read('local-paths');
+  final owner = read('owner');
+  final origin = (read('ready')['items'] as List).cast<_Row>().firstWhere(
+    (i) => i['question_id'] == owner['origin'],
+  );
+  final item = (origin['related'] as List).cast<_Row>().last;
+  final host =
+      '${Platform.isMacOS ? "mac" : "linux"}-${Abi.current().toString().contains("arm64") ? "arm64" : "x64"}';
+  final suffix = Platform.isMacOS ? 'libpdfium.dylib' : 'libpdfium.so';
+  Pdfrx.cacheDirectoryPath = Directory.systemTemp.path;
+  Pdfrx.pdfiumModulePath =
+      Directory('.dart_tool/hooks_runner/shared/pdfium_dart/build')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .lastWhere((f) => f.path.endsWith('/$host/$suffix'))
+          .absolute
+          .path;
+  await t.runAsync(pdfrxFlutterInitialize);
+  final session = PracticePdfSession();
+  var loads = 0;
+  for (final kind in ['paper', 'solution', 'paper']) {
+    var verified = false;
+    final id = item['${kind}_id'] as String;
+    final page = item['${kind}_page'] as int;
+    final box = (item['${kind}_box'] as List)
+        .cast<num>()
+        .map((n) => n.toDouble())
+        .toList();
+    final args = PdfViewerRouteArgs(
+      title: '${item["number"]}번',
+      ephemeral: true,
+      requireVerifiedPaper: true,
+      practiceSession: session,
+      onVerified: () => verified = true,
+      numberBox: Rect.fromLTRB(box[0], box[1], box[2], box[3]),
+      resourceId: id,
+      resourceType: kind,
+      pageHint: (item['${kind}_sha256'] as String, page),
+      delivery: ResourceDelivery(
+        kind: ResourceDeliveryKind.externalFile,
+        uri: Uri.parse('https://files.example.test/fixture.pdf'),
+        label: '로컬 검증',
+        description: '',
+      ),
+    );
+    final frame = GlobalKey();
+    await t.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          ephemeralPdfLoaderProvider.overrideWithValue((_) async {
+            loads++;
+            return File(paths[id] as String).readAsBytesSync();
+          }),
+        ],
+        child: MaterialApp(
+          home: RepaintBoundary(
+            key: frame,
+            child: PdfViewerPage(args: args),
+          ),
+        ),
+      ),
+    );
+    for (int i = 0; i < 200 && !verified; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(verified, isTrue);
+    final viewer = t.widget<PdfViewer>(find.byType(PdfViewer));
+    expect(viewer.initialPageNumber, page);
+    expect(viewer.params.pagePaintCallbacks, hasLength(1));
+    var painted = false;
+    for (int i = 0; i < 150 && !painted; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 100));
+      if (i % 5 != 4) continue;
+      await t.runAsync(() async {
+        final image =
+            await (frame.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary)
+                .toImage();
+        final rgba = await image.toByteData();
+        var ink = 0;
+        for (var y = 130; y < image.height - 130; y++) {
+          for (var x = 100; x < image.width - 100; x++) {
+            if (rgba!.getUint8((y * image.width + x) * 4) < 100) ink++;
+          }
+        }
+        image.dispose();
+        painted = ink > 1200;
+      });
+    }
+    expect(painted, isTrue);
+    expect(t.takeException(), isNull);
+  }
+  await t.pumpWidget(const SizedBox.shrink());
+  session.close();
+  expect(loads, 2);
 }

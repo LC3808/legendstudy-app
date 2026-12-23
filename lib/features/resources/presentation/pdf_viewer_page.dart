@@ -17,6 +17,28 @@ import 'package:pdfrx/pdfrx.dart';
 import '../../../core/links/external_link.dart';
 import '../domain/content_resource.dart';
 
+/// Shared only while a practice panel is open. The resolver is still called on
+/// each open. No file URL, document or key is written to disk.
+class PracticePdfSession {
+  final _last = <String, (String, String, Uint8List)>{};
+  bool _closed = false;
+  void close() {
+    _closed = true;
+    _last.clear();
+  }
+
+  Uint8List? read(String kind, String id, String hash) {
+    final found = _last[kind];
+    return found != null && found.$1 == id && found.$2 == hash
+        ? found.$3
+        : null;
+  }
+
+  void remember(String kind, String id, String hash, Uint8List bytes) {
+    if (!_closed) _last[kind] = (id, hash, bytes);
+  }
+}
+
 class PdfViewerRouteArgs {
   const PdfViewerRouteArgs({
     required this.title,
@@ -30,10 +52,16 @@ class PdfViewerRouteArgs {
     this.pageHint,
     this.requireVerifiedPaper = false,
     this.onVerified,
+    this.practiceSession,
+    this.numberBox,
+    this.passagePage,
   });
 
   final bool requireVerifiedPaper;
   final VoidCallback? onVerified;
+  final PracticePdfSession? practiceSession;
+  final Rect? numberBox;
+  final int? passagePage;
   final bool fromWrongNote;
   final (String, int)? pageHint;
   final String title;
@@ -59,8 +87,23 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
   static String _digest(Uint8List bytes) => sha256.convert(bytes).toString();
   int _attempt = 0;
   bool _viewRecorded = false;
+  PdfViewerController? _controller;
   void _recordView(PdfDocument document, PdfViewerController controller) {
     if (!mounted || _viewRecorded) return;
+    final args = widget.args;
+    if (args?.onVerified != null && args?.pageHint != null) {
+      final passage = args!.passagePage;
+      if (_initialPage < 1 ||
+          _initialPage > document.pages.length ||
+          (passage != null &&
+              (passage < 1 || passage > document.pages.length))) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('자료의 쪽수를 다시 확인해야 해요.')));
+        return;
+      }
+      _controller = controller;
+      args.onVerified!();
+    }
     _viewRecorded = true;
     ref.read(usageActionsProvider).feature(AnalyticsEvents.pdfView);
     if (widget.args?.fromWrongNote == true) {
@@ -94,13 +137,24 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
     }
     if (uri == null) throw StateError('자료를 열 수 없어요.');
     if (!mounted) throw StateError('자료를 열 수 없어요.');
+    final hint = args.pageHint;
+    final id = args.resourceId;
+    final cache = args.practiceSession;
+    if (_attempt == 0 && cache != null && hint != null && id != null) {
+      final saved = cache.read(args.resourceType, id, hint.$1);
+      if (saved != null) {
+        _initialPage = hint.$2;
+        return saved;
+      }
+    }
     final bytes = await (args.ephemeral
         ? ref.read(ephemeralPdfLoaderProvider)(uri)
         : loadMappedFile(uri));
-    final hint = args.pageHint;
     if (hint != null && await compute(_digest, bytes) == hint.$1) {
       _initialPage = hint.$2;
-      if (mounted) args.onVerified?.call();
+      if (mounted && id != null) {
+        cache?.remember(args.resourceType, id, hint.$1, bytes);
+      }
     } else {
       if (args.requireVerifiedPaper) throw StateError('PAPER_REVISION_CHANGED');
       _initialPage = 1;
@@ -110,6 +164,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
 
   void _retry() => setState(() {
     _attempt++;
+    _controller = null;
     _load();
   });
 
@@ -129,6 +184,30 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
           overflow: TextOverflow.ellipsis,
         ),
       ),
+      floatingActionButton:
+          args?.passagePage == null || args!.passagePage == args.pageHint?.$2
+          ? null
+          : SafeArea(
+              child: Material(
+                elevation: 3,
+                color: AppTokens.surface,
+                borderRadius: BorderRadius.circular(12),
+                child: Wrap(
+                  children: [
+                    TextButton(
+                      onPressed: () =>
+                          _controller?.goToPage(pageNumber: args.passagePage!),
+                      child: Text('공통 지문 ${args.passagePage}쪽'),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          _controller?.goToPage(pageNumber: _initialPage),
+                      child: const Text('문항으로'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
       bottomNavigationBar: args?.resourceId == null
           ? null
           : SafeArea(
@@ -174,6 +253,32 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
                           initialPageNumber: _initialPage,
                           params: PdfViewerParams(
                             onViewerReady: _recordView,
+                            pagePaintCallbacks: args.numberBox == null
+                                ? null
+                                : [
+                                    (canvas, rect, page) {
+                                      if (page.pageNumber != _initialPage) {
+                                        return;
+                                      }
+                                      final box = args.numberBox!;
+                                      final mark = Rect.fromLTRB(
+                                        rect.left + box.left * rect.width,
+                                        rect.top + box.top * rect.height,
+                                        rect.left + box.right * rect.width,
+                                        rect.top + box.bottom * rect.height,
+                                      );
+                                      canvas.drawRRect(
+                                        RRect.fromRectAndRadius(
+                                          mark.inflate(2),
+                                          const Radius.circular(2),
+                                        ),
+                                        Paint()
+                                          ..color = AppTokens.primary
+                                          ..style = PaintingStyle.stroke
+                                          ..strokeWidth = 1.5,
+                                      );
+                                    },
+                                  ],
                             errorBannerBuilder:
                                 (context, error, stackTrace, documentRef) =>
                                     _PdfErrorPanel(
