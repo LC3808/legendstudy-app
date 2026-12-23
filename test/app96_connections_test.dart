@@ -124,8 +124,8 @@ void main() {
     await t.tap(find.text('공부 시작'));
     expect(path, '/study');
   });
-  const fixture = String.fromEnvironment('QA_OUTCOMES');
-  if (fixture.isNotEmpty) {
+  const fixture = 'test/fixtures/trackc-mirae.json';
+  if (!Platform.isIOS && !Platform.isAndroid) {
     test('Stored official history without personal comparison', () {
       final h = expandAdmissionHistory(
         jsonDecode(File(fixture).readAsStringSync())['outcomes']

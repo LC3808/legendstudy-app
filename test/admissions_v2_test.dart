@@ -130,6 +130,22 @@ void main() {
       await t.pageBack();
       await t.pumpAndSettle();
       await tap('나의 입시');
+      if (const bool.fromEnvironment('APP96_QA')) {
+        await tap('목표별 준비 정보 비교');
+        final chosen = find.byType(CheckboxListTile).first;
+        await t.ensureVisible(chosen);
+        await t.pumpAndSettle();
+        await t.tap(chosen);
+        await t.pumpAndSettle();
+        final track = rows(plan['tracks']).firstWhere(
+          (r) => r['id'] == (calls.last['p_track_ids'] as List).single,
+        );
+        expect(find.text('모집인원 ${track["quota"]}명'), findsOneWidget);
+        expect(find.text('내 기록 · 대학별 환산 전'), findsOneWidget);
+        await tap('목표별 준비 정보 비교');
+        await t.drag(find.text('목표별 준비 정보 비교'), const Offset(0, 450));
+        await t.pumpAndSettle();
+      }
       await tap('나의 목표');
       if (width == 390) {
         await tap('실제 지원 기록');
