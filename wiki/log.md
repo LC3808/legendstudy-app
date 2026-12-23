@@ -1,3 +1,7 @@
+## 12/23 [Track C 공식 발표 이력](internal-lab-phase0-20261212.md#track-c-v2-20261223)
+
+APP 813217fb · WEB 3ff4aa2 후보. 경희대 2026년 2,726항목, 양년 106시리즈, 연세대 일정 19건 추가. 시행계획 288값 해소. 격리 검증만 완료. 개인 비교 0건, 운영 반입·공개 없음.
+
 ## 12/23 [APP96 개인화 QA](app67-learning-integration-20261111.md#app96-20261223)
 
 APP 7cd34760 및 검사 ef7c3a89, Backend 후보 3052fe9a, WEB a59bff6. iPhone 격리 6건 통과. Android NOT_TESTED. 성적 시뮬레이션·문항 손실·재풀이·논술·학습·목표 비교 연결. 실계정 보류, 운영 변경과 배포 없음. 이전 [WEB LAB 실계정](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001은 별도 이력.
