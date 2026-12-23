@@ -7,6 +7,11 @@ New work starts at [Current Status](../current-status.md) and [Task Routing](../
 
 # Current Status
 
+## 2026-12-02 학생 활성화 제품 검수
+
+**대학 심볼 배지 HOLD — Owner 최신 결정.** 현재 시안 미승인/DESIGN_REJECTED, 추가 디자인·전체 대학 확대·출시 반영 보류. 개발 후보는 보존하며 삭제/운영 적용하지 않는다. 학습 성취 배지·통합알림센터의 기존 작업은 유지한다. [보류 결정](../student-activation-ui-20261130.md#2026-12-02-owner-대학-심볼-배지-보류). 기존 [V3·대학후보 근거](../student-activation-ui-20261130.md#2026-12-02-v3-및-university-collection-동시-출시-후보)는 당시 상태이며 대학 디자인 진행 근거로 사용하지 않는다. Catalog25·APP89 산출물·무료2정책 조건 보존, 대학배지 운영변경0. 재개는 Owner 별도 결정 후.
+
+
 ## 2026-09-23 — Owner device second final UX corrections (current)
 
 - Photo unavailable root cause: a default-false App compile-time gate, not a
