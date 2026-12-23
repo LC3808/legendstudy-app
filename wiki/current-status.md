@@ -4,7 +4,7 @@
 
 12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 후보 53,357항목·208시리즈. 공개·환산 OFF.
 
-[APP96](app67-learning-integration-20261111.md#app96-20261223) PARTIAL · iPhone 격리 6건 PASS. 실계정 보류.
+[APP96](app67-learning-integration-20261111.md#app96-2차-통합-20261223) PARTIAL · 실계정·운영 보류.
 
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 

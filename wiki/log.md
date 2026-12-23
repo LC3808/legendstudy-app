@@ -1,3 +1,7 @@
+## 12/23 [APP96 2차 통합](app67-learning-integration-20261111.md#app96-2차-통합-20261223) · PARTIAL
+
+APP·Backend 816e4e34, WEB a8231a0 후보. 32개 계약 대조, 학기·학습 그래프와 목표 revision, 반복 손실·논술 집계, 입결 표시 보완. 격리 통합 설치·철회 및 iPhone QA 목표 조작 PASS. 실계정 보류. 추가 운영 설치·일반 공개·스토어 제출 없음.
+
 ## 12/23 [Track C 다년도 이력·반입 후보](internal-lab-phase0-20261212.md#track-c-v2-20261223) · [APP96](app67-learning-integration-20261111.md#app96-20261223)
 
 APP·Backend ae18462a 및 WEB a774b43 후보. 이화여대와 경희대 1,129항목 추가. 208시리즈·67일정 후보, 이월 가능 7,921값 분류. 격리 설치·조회·철회 PASS. 운영 미반입, 실계정 보류.
