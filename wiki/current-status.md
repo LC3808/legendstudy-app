@@ -1,8 +1,8 @@
 # Current Status
 
-12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) Android 검토 중·iOS 제출 준비 확인 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
+12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) Android 출시·iOS 심사 대기 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
 
-12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 설계 병합·사전 검사 PASS. DB 적용 대기. 환산 OFF.
+12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. QA 제한 격리 PASS. DB 승인 대기. 환산 OFF.
 
 12/22 [WEB LAB](suneung-lab-manual-score-input-ui-2026-12-16.md#web-실계정-검증-20261222) d492001 DONE.
 
@@ -13,8 +13,6 @@
 **내신 LAB PARTIAL** [성적·목표 ON, WEB 배포](internal-lab-phase0-20261212.md#app93-2026-12-16). [APP94 실물 8쪽·23문항, 겹친 필기 PARTIAL](internal-lab-phase0-20261212.md#app94-문서-정제-20261218). [학원 콘텐츠 파트너](internal-lab-system-spec.md#학원-콘텐츠-파트너-20261218) 설계 · [학원 공통 설계·결제 HOLD](internal-lab-system-spec.md#학원-교재-확장-20261218) · [실물 서비스 v5](internal-lab-phase0-20261212.md#실물-서비스-v5-20261218) → [실물 무인 처리 v4](internal-lab-phase0-20261212.md#실물-무인-처리-v4-20261218) → [실물 AI 판독 v3](internal-lab-phase0-20261212.md#실물-ai-판독-v3-20261218) → [정제 v2·자동본 배포 보류](internal-lab-phase0-20261212.md#실물-분할과-재조판-v2-20261218). 기존 DB 적용·증분 배포 대기. 운영 메뉴·유료 AI OFF.
 
 12/18 DONE [6개년](task03-result-ux-20261111.md#6개년-20261218) 운영 90회 채점·등급 각 1913/1913. [Student 360](admin-data-task11.md#데이터별-조회-20261218) DB·WEB 배포. Chrome CSV PASS. APP93 RPC 보완 43 PASS.
-
-양 OS 1.0.12 공개. 빌드 번호 확인 대기.
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 APP93 포함.
 
@@ -91,8 +89,8 @@
   "wiki_branch": "main",
   "last_verified": "2026-12-23",
   "release_record": "pdf-white-screen-hotfix-20261117.md",
-  "candidate": {"source":"351d08d1250045115732734589776a16af24052f","branch":"codex/app-next-20261223","version":"1.0.13","build":95,"state":"BUILT","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
-  "unreleased": ["95 실기기·제출 대기","시험지·AI·프리미엄 HOLD"],
+  "candidate": {"source":"351d08d1250045115732734589776a16af24052f","branch":"codex/app-next-20261223","version":"1.0.13","build":95,"platform":"ios","state":"SUBMITTED","release_state":"UNRELEASED","evidence":"app-release-89-preparation-20261125.md"},
+  "unreleased": ["iOS95 심사 대기","시험지·AI·프리미엄 HOLD"],
   "web": {"source":"fa96a06d2349a117a1085e60e0dd373a858d2923","deployment":"c48af388-25fd-4e17-bcf5-2e591eefa63e","state":"DEPLOYED","evidence":"suneung-lab-manual-score-input-ui-2026-12-16.md"},
   "worker": {"essay_version":"29f4f6cc-433f-4e8e-8da4-9ca5710f2e71","finance_version":"d14a757e-5b46-448c-8b66-325d181c2a9f","evidence":"project-cross-review-20261125.md"},
   "db": "무료오답20261212050511 APPLIED·postflight PASS_SCOPED;38응시/461발생/339고유/3해시불변. 기존배지H·cron·G ON보존 · 개인백분위/KPI·수능 직접입력·내신 성적/목표 APPLIED · v4 채점3952·PDF2270 ON",
@@ -102,8 +100,8 @@
   "work": ["APP94 81d785e0/932ce62d/a53fa9d4 운영 DB·Storage 적용, 상시 Worker 대기","내신A/B/C SQL318·Rule98 근거보존·소비자UI개선·APP91보존","APP90 잔여 실기기QA/복원/동일앱업데이트 NOT_TESTED","배지/삭제ACK24h PASS; 신규지급E2E NOT_TESTED","품질 Q15/Owner 집계"],
   "blocked": ["APP95 실기기·저장 E2E NOT_TESTED","과거 Android 삭제 전 로컬 원본 복원 불입증"],
   "approval": ["공식 내부테스트 업로드/운영앱 업데이트 설치","q1 실제 복구","부분 재생성/상한 활성화","Q15 DB/Owner 역할 계약","프리미엄 콘텐츠 공개/구독 활성화 별도"],
-  "next": ["95 양 OS 기기 QA 후 제출 승인","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
+  "next": ["iOS95 출시 확인","12/30 이후 탈퇴 삭제 확인","국어·영어·수학 실제 시험지 및 수업 자료 A/C 비교, Storage·기기·Worker 연동"],
   "release_record_scope": "APP88 baseline, see current_store_release",
-  "current_store_release": {"version":"1.0.12","build":94,"platforms":{"android":"RELEASED","ios":"RELEASED"},"build_source":"RELEASE_CONFIRMATION_PENDING","evidence":"app-release-89-preparation-20261125.md"}
+  "current_store_release": {"platforms":{"android":{"version":"1.0.13","build":95,"state":"RELEASED"},"ios":{"version":"1.0.12","build":94,"state":"RELEASED"}},"build_source":"RELEASE_CONFIRMATION_PENDING","evidence":"app-release-89-preparation-20261125.md"}
 }
 ```

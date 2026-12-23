@@ -1,3 +1,7 @@
+## 12/23 [입시 LAB 자료 대조](internal-lab-phase0-20261212.md#track-c-v2-20261223) · [APP95](app-release-89-preparation-20261125.md#app95-v4-20261223)
+
+4bdfa8d6 신규 8개 RPC QA 제한 격리 확인. 회원교 187/197, 추가 모집값 25,946개·비율 1,423행 출처 검사 통과, 18개교 입결 후보 분리. 운영 DB·공개 대기. APP95 Android 출시 및 iOS 심사 대기 확인.
+
 ## 12/23 [입시 LAB 사전 검사](internal-lab-phase0-20261212.md#track-c-v2-20261223) · [APP95 콘솔](app-release-89-preparation-20261125.md#app95-v4-20261223)
 
 설계 PR #15 병합 c1087dfa. 운영 01 읽기 전용 PASS, 설치·배포 미실행. 1cb1547d에서 2028 모집값 37,588개와 정시 비율 1,454행을 비공개 후보로 추가하고 변경 감지 연결 준비. APP95 Android 검토 중, iOS 제출 준비 화면 확인.

@@ -690,3 +690,10 @@ Owner 지시로 351d08d1 그대로 양 OS 1.0.13(95) 재빌드. 출시 입력 �
 - Android Google Play Console 게시 개요에서 프로덕션 1.0.13(95) 전체 출시 시작이 검토 중인 변경사항으로 표시됐다. UPLOADED · SUBMITTED · APPROVAL_PENDING. 최근 게시일 12/18. 95 승인·출시 미확인.
 - iOS App Store Connect 배포 화면에서 1.0.13(95) 제출 준비 중, 1.0.12(94) 배포 준비됨을 확인했다. 당시 95 선택 빌드가 보이지 않았고 이후 탭이 닫혀 최신 업로드·제출 상태는 RELEASE_CONFIRMATION_PENDING. 95 승인·출시 미확인. 두 콘솔 모두 조회만 했다.
 - 입시 LAB은 별도 1.0.14(96) 후보. 실기기 검증 및 제출 이력 재확인 전 버전 확정·빌드·업로드·제출 없음.
+
+### 12/23 APP95 제출 활동과 출시 확인
+
+2026-12-23 KST 재확인. 1.0.13(95) 로컬 최종 빌드 기준 351d08d1. 서명 파일과 스토어 제출본의 바이트 동일성은 RELEASE_CONFIRMATION_PENDING. 내신 위젯·입력 간격, 2015~2026 자동채점 180회 및 최근 3개년 PDF 포함. Track C는 별도 후보이며 이 빌드에 합치지 않았다.
+
+- Android IMPLEMENTED · TESTED 부분 · BUILT · UPLOADED · SUBMITTED · APPROVED · RELEASED. [Play Console 제출 활동 16](https://play.google.com/console/u/6/developers/6807727077532562397/app/4972317086113621808/publishing/submission-activity/16/details)에서 프로덕션 1.0.13(95) 전체 출시 시작, 13:13 제출 및 13:40 출시됨 확인. 실기기 설치 확인은 별도다.
+- iOS IMPLEMENTED · TESTED 부분 · BUILT · UPLOADED · SUBMITTED · APPROVAL_PENDING. [App Store Connect](https://appstoreconnect.apple.com/apps/6820826957/distribution/ios/version/inflight)에서 1.0.13(95) 심사 대기 중 확인. 95 승인·정식 출시 미확인, 직전 공개 1.0.12(94) 유지. 콘솔 조회만 수행했다.
