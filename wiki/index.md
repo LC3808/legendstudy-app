@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [APP96 D6 R6](internal-lab-phase0-20261212.md#track-d6-r6-20261224) · [R4 리뷰](app96-r4-review-claude-20261224.md) 수정과 환산·입결 근거 · [설치·빌드 설정](app-release-89-preparation-20261125.md#app96-track-d6-r6-20261224)
+
 12/24 [APP96 D6 R5](internal-lab-phase0-20261212.md#track-d6-r5-20261224) · 전형별 근거·환산·입결 비교 · [비공개 설치 순서와 해시](app-release-89-preparation-20261125.md#app96-track-d6-r5-20261224)
 
 12/24 [APP96 D6 R4](internal-lab-phase0-20261212.md#track-d6-r4-20261224) · 내신 저장·정량 산식·공식 입결 확대 · [설치 후보와 운영 상태](app-release-89-preparation-20261125.md#app96-track-d6-r4-20261224)

@@ -1020,3 +1020,56 @@ c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6  06_meal_withdr
 3. 급식은 별도 승인과 [APP92 보호 조건](#app96-대학-심볼과-급식-입력-20261224) 충족 후 05로 적용한다. 06은 철회 전용이다. 여러 줄 본문과 사진 보존 검사는 동일한 기존 파일의 검증을 재사용한다.
 4. 격리 PostgreSQL 17의 D4·00·D5 복제본에서 01~03 적용, 중복 설치 거부, 별도 복제본에서 계정별 캠퍼스 보호와 D6·D5 비파괴 철회 통과. 설치 전후 13개 합성 테이블의 건수와 내용이 일치했다. 내신 원장·이력 각 5, M9 태그 17,081 및 방향별 링크 401,828, 결제 주문·연산·이벤트 각 1건을 포함한다.
 5. 운영 DB·급식 SQL·실계정·WEB 일반 공개·스토어 제출 HOLD. 실기기 NOT_TESTED. 신규 Worker·합격 예측 OFF. APP95와 기존 Track A~D, 내신 v5·M9.4·논술·결제·심볼 42종·급식 키보드는 보존한다. 출시 전 실제 권한과 두 QA 계정의 APP·WEB 교차 검증, 실기기 확인이 남았다.
+
+## APP96 Track D6 R6 20261224
+
+2026-12-24 KST · 1.0.14(96) · m9-20261223.4 · PARTIAL · IMPLEMENTED / TESTED 격리 범위 · DEPLOYMENT_PENDING. [APP 2e410cb9·WEB 61fd3f1의 변경 근거와 검사](internal-lab-phase0-20261212.md#track-d6-r6-20261224) · [원문 리뷰](app96-r4-review-claude-20261224.md). APP95 실제 스토어 상태는 이번에 재확인하지 않았다. 제품 main 병합·서명·업로드·심사·공개는 하지 않았다.
+
+### R6 설치 및 철회
+
+Git 외부 `~/LegendStudy_Private/TrackD_20261224/app96_d6_r6`. 7개 파일을 저장 후 `shasum -a 256 -c SHA256SUMS`로 대조했다. [R5](#app96-track-d6-r5-20261224)와 이전 폴더를 보존하고 R5의 매니페스트와 설치 SQL도 재대조했다. 00·04·05·06은 R5와 바이트 동일하다.
+
+|파일|SHA256|
+|---|---|
+|SHA256SUMS|`97876e0b7a8031982fefe0ce3a0c9422408053c2a672efb6f8a2ff8e064147be`|
+|02_install.sql|`692749b119c58ffc6b296096b6e0bcff73b1f7ff5264ef5ec19f34c4b554e760`|
+
+1. 운영 설치 별도 승인 전 HOLD. [R4 읽기 전용 확인](#app96-track-d6-r4-20261224) 당시 내신·모의고사·목표 저장 RPC 존재, APP96 통합 스키마·M9.4·D6 미설치. 현재 상태는 미조회다. 승인 후 직전에 실제 APP95 기록·원장·홈·결제·탈퇴와 권한, Track A·B·C, 내신 v5 계약을 검사한다. 충돌·기존 D6·해시 불일치 시 중단한다.
+2. [통합 의존성](#app96-track-d6-20261224)에 따라 누락된 APP96 통합과 포함 M9.4를 단 한 번 반영한다. D1→D2→D3→D4 존재 여부를 확인하고 누락분만 적용한다. D4에서 R6 00_before_d5.sql로 캠퍼스 28곳을 보호한 다음 보존 D5 01→02→03, R6 01_preflight.sql→02_install.sql→03_postflight.sql 순이다. 이전 D6 회차는 실행하지 않는다. 이미 D5가 있다면 00과 D5를 재실행하지 않고 보호 계약과 상태부터 대조한다.
+3. 비파괴 철회는 R6 04_withdraw.sql로 D5 복귀, 필요한 경우에만 기존 D5 철회를 검토한다. 급식은 [별도 승인 조건](#app96-대학-심볼과-급식-입력-20261224) 후 05_meal_apply.sql, 철회 전용 06_meal_withdraw.sql이다. 기존 본문·사진을 변경하지 않는다.
+4. 격리 PG17의 D4·00·D5 복제본에서 01~03, 중복 설치 거부, 비허용 조회 차단, 기존 RPC 호환, 캠퍼스 접근 보호, 별도 복제본 D6·D5 철회 통과. 설치 전후 합성 13개 테이블 수와 내용 일치(내신 기록·revision 각 5, M9 17,081문항·방향별 링크 401,828, 결제 3종 각 1). 철회 검사에서 추가한 목표 1건도 그대로 보존했다. APP95 실제 단말·운영 호환성은 승인 후 검증한다.
+
+### R6 빌드와 서버 경계
+
+- APP95 호환은 기존 설정을 보존하고 APP96 네 키를 켜지 않는다. APP96_QA는 개인화 화면, APP96_ADMISSIONS는 환산, APP96_GOALS는 목표, APP96_M9는 맞춤 학습의 클라이언트 표시 조건이다. 비공개 QA와 향후 일반 후보 모두 네 키가 필요하다. APP의 INTERNAL_LAB_ENABLED·WRONG_NOTE_ENABLED·MOCK_DECIMAL_SCORING과 기존 LAB·자동채점 계약 유지. WEB은 scripts/check-app96.mjs의 다섯 키를 검사한다.
+- 아래는 설정 명세다. 비공개 QA는 기존 별도 앱 ID와 프로비저닝이 확인된 QA 작업본에서만 실행한다. 일반 제품 ID가 있는 체크아웃에 그대로 설치하면 안 된다. APP96_QA_CONFIG는 기존 공개 클라이언트 값만 담은 로컬 파일이다. QA용 APK 및 미서명 iOS 기기 빌드는 설치·배포를 수행하지 않는다.
+
+```sh
+./tool/flutterw build apk --debug --build-name=1.0.14 --build-number=96 --dart-define-from-file="$APP96_QA_CONFIG" --dart-define=APP96_QA=true --dart-define=APP96_ADMISSIONS=true --dart-define=APP96_GOALS=true --dart-define=APP96_M9=true --dart-define=INTERNAL_LAB_ENABLED=true --dart-define=WRONG_NOTE_ENABLED=true --dart-define=MOCK_DECIMAL_SCORING=true
+./tool/flutterw build ios --debug --no-codesign --build-name=1.0.14 --build-number=96 --dart-define-from-file="$APP96_QA_CONFIG" --dart-define=APP96_QA=true --dart-define=APP96_ADMISSIONS=true --dart-define=APP96_GOALS=true --dart-define=APP96_M9=true --dart-define=INTERNAL_LAB_ENABLED=true --dart-define=WRONG_NOTE_ENABLED=true --dart-define=MOCK_DECIMAL_SCORING=true
+```
+
+일반 후보용 APP96_STORE_CONFIG는 APP_ENV=production, REVIEW_READ_ONLY=false, 기존 Google·Apple·Kakao OAuth 활성화와 Google 서버·iOS 공개 ID, 승인된 SUPABASE_URL·SUPABASE_PUBLISHABLE_KEY, 위 APP96 네 키와 INTERNAL_LAB_ENABLED·WRONG_NOTE_ENABLED=true 필수. tool/store-release는 자동채점 소수점·배지·탈퇴·논술 쓰기 및 평가 요청 설정을 유지한다. 기존 분석 설정 사용 시 플랫폼별 공개 구성도 확인한다. 아래 마지막 두 줄은 운영·실계정·실기기·빌드 번호·서명 및 승인 확인 뒤에만 사용한다.
+
+```sh
+./tool/store-release android --app96 --config "$APP96_STORE_CONFIG" --check
+./tool/store-release ios --app96 --config "$APP96_STORE_CONFIG" --check
+./tool/store-release android --app96 --config "$APP96_STORE_CONFIG"
+./tool/store-release ios --app96 --config "$APP96_STORE_CONFIG"
+```
+
+WEB 저장소에서 기존 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 로컬 환경으로 주입한다. APP과 WEB은 동일한 승인 프로젝트를 사용한다. preview·로컬 QA 우회를 제거하고 두 모드는 각각 독립적으로 빌드한다. 아래는 배포 명령을 포함하지 않는다.
+
+```sh
+export NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_ADMISSIONS=true NEXT_PUBLIC_APP96_GOALS=true NEXT_PUBLIC_APP96_M9=true NEXT_PUBLIC_WRONG_NOTE_ENABLED=true
+unset NEXT_PUBLIC_AUTH_PREVIEW_ORIGIN NEXT_PUBLIC_AUTH_PREVIEW_SUPABASE_URL NEXT_PUBLIC_LOCAL_QA_ENABLED
+export NEXT_PUBLIC_APP96_PRIVATE_ORIGIN=https://app96-qa.legendstudy.com
+export M9_QA_PDF_ORIGIN="$NEXT_PUBLIC_APP96_PRIVATE_ORIGIN"
+APP96_BUILD_MODE=private-qa corepack pnpm run build:app96
+
+# 일반 출시 승인 이후 별도 환경
+unset NEXT_PUBLIC_APP96_PRIVATE_ORIGIN M9_QA_PDF_ORIGIN
+APP96_BUILD_MODE=release corepack pnpm run build:app96
+```
+
+서버 인증·QA 허용 목록·본인 소유·계정 잠금·탈퇴·PDF 권한 및 SHA256 검사는 독립적으로 유지한다. 비공개 PDF 출처 일치와 app96_m9_pdf_allowed를 확인한다. 허용 목록만 유효하면 일반 출시 차단이다. 별도 승인된 일반 이용 정책 및 허용·비허용·비로그인 검증 후에만 공개 가능하다. 비활성화는 서버 접근 차단 후 기존 호환 클라이언트 설정으로 복귀하고 필요 시 04로 철회한다. 실계정 2개 교차 검증·운영 설치·급식 SQL·WEB 일반 공개·서명·스토어 HOLD, 실기기 및 저사양 NOT_TESTED. Worker·합격 예측 OFF. 신규 결제·유료 AI·내신 v6 변경 없음.
