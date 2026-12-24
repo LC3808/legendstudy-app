@@ -762,11 +762,11 @@ Android와 iOS는 IMPLEMENTED, TESTED 부분. iOS 분리 QA Profile만 실행했
 ./tool/store-release ios --app96 --config "$APP96_STORE_CONFIG"
 ```
 
-APP96_STORE_CONFIG는 기존 production 공개 클라이언트·로그인 설정을 별도 보존하고 위 6개를 JSON boolean true로 둔다. 기존 소수점·결제 등 릴리스 기본값 유지. store-release는 선택 누락·부분 플래그 빌드를 거부한다. --check만으로 서버 이용 가능 여부나 최종 서명이 확인되지는 않는다. 최종 AAB·IPA와 WEB 산출물은 동일 소스·설정·서명·SHA256SUMS를 다시 대조한다.
+APP96_STORE_CONFIG는 기존 production 공개 클라이언트·로그인 설정을 별도 보존한다. [최신 필수 플래그](#app96-track-d4-20261224)에 맞춰 APP96_ADMISSIONS까지 JSON boolean true로 둔다. 기존 소수점·결제 등 릴리스 기본값 유지. store-release는 선택 누락·부분 플래그 빌드를 거부한다. --check만으로 서버 이용 가능 여부나 최종 서명이 확인되지는 않는다. 최종 AAB·IPA와 WEB 산출물은 동일 소스·설정·서명·SHA256SUMS를 다시 대조한다.
 
 ```sh
 # WEB 공통. 공개 가능한 기존 publishable key와 로그인 제공자 목록만 로컬 환경에서 공급
-export NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_GOALS=true NEXT_PUBLIC_APP96_M9=true NEXT_PUBLIC_WRONG_NOTE_ENABLED=true
+export NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_GOALS=true NEXT_PUBLIC_APP96_M9=true NEXT_PUBLIC_APP96_ADMISSIONS=true NEXT_PUBLIC_WRONG_NOTE_ENABLED=true
 export NEXT_PUBLIC_SUPABASE_URL=https://stlhijzpjfgwwdgunlsd.supabase.co
 export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$LAB_PUBLISHABLE_KEY"
 export NEXT_PUBLIC_SUPABASE_AUTH_PROVIDERS="$LAB_AUTH_PROVIDERS"
@@ -796,7 +796,7 @@ app96-qa.legendstudy.com은 **후보 주소**다. DNS·인증 리디렉션·접�
 
 **PARTIAL · IMPLEMENTED · 격리 TESTED · DEPLOYMENT_PENDING**. APP96 1.0.14(96)·M9 m9-20261223.4 유지. [APP·Backend c8688023](https://github.com/LC3808/legendstudy-app/commit/c8688023a36cab23818b3d3b1acad2a9ff976b15) 및 [WEB ef4f70d](https://github.com/LC3808/legendstudy-lab/commit/ef4f70d530c88fe7ddc3f864118627ec8814f456)는 기존 [출시 준비 후보](#app96-출시-준비-20261224)를 보존한 별도 개발 브랜치 `codex/app96-admissions-d`다. [산식·시험 근거](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224). 12/24 APP95 스토어 등록은 Owner 보고이며 플랫폼별 신규 확인을 수행하지 않았다. 기존 증거와 95 심사 이력은 보존한다.
 
-**격리 QA 설정**. 기존 비공개 APP96 명령과 동일한 QA 전용 앱 ID·로컬 설정에서만 아래 값을 추가한다. 기존 APP95와 일반 환경에서 신규 값은 생략 또는 false. 일반 출시 플래그 전환은 승인 대기다.
+**격리 QA 설정**. 기존 비공개 APP96 명령과 동일한 QA 전용 앱 ID·로컬 설정에서만 아래 값을 추가한다. 기존 APP95와 기존 일반 환경에서 신규 값은 생략 또는 false. 일반 출시 플래그 전환은 승인 대기다.
 
 ```sh
 ./tool/flutterw run --dart-define-from-file="$APP96_QA_CONFIG" --dart-define=APP96_QA=true --dart-define=APP96_M9=true --dart-define=APP96_GOALS=true --dart-define=WRONG_NOTE_ENABLED=true --dart-define=INTERNAL_LAB_ENABLED=true --dart-define=MOCK_DECIMAL_SCORING=true --dart-define=APP96_ADMISSIONS=true
@@ -845,3 +845,49 @@ c70028e229d64ea4a727fe591c5addd3275a512560a2ab5d69aacca92b7754da  03_postflight.
 3. PG17 로컬 소켓과 합성 기존 계약으로 전체 설치 순서를 한 차례 통과했다. 최초 합성 환경의 service_role 누락은 격리 역할을 보완했다. 제주대 자동 계산 보호 추가 후에는 동일한 선행 상태를 복원해 최종 D3 단계만 다시 확인했다. M9 17,081문항·방향 포함 401,828관계, Track C 검토 48,401행, D2 880개, 입결 이력 201행, 합성 계정 2개와 홈·결제 각 1행 보존. 중복 설치 차단, anon 차단 및 인증 사용자 QA·소유권 검사. APP96_QA와 APP96_ADMISSIONS 및 WEB의 NEXT_PUBLIC_ 대응 설정은 화면 진입 조건이다. 서버 허용 목록을 대체하지 않는다.
 4. 격리 복제본에서 04로 D3 호출 차단과 D2 880개 조회 복구를 확인했다. D3 규칙·목표·기존 기록 보존. 별도 이력 복제본에서는 보충값 1건·파생 이력 3건 보존과 D2 최신값 분리, 이후 합성 QA 삭제 정리를 확인했다. 후속 버전이 있으면 역순으로 철회한다. 파괴적 원복 금지.
 5. [서울여대](https://admission.swu.ac.kr/bbs/board.php?bo_table=notice&sfl=wr_subject%7C%7Cwr_content&stx=2027&wr_id=29265)와 [한국항공대](https://ibhak.kau.ac.kr/admission/html/guide/noticeView.asp?p_board_idx=6125) 모집 근거와 운영 메타데이터를 읽기 전용으로 확인했다. 각각 기존 swu `eba1d65c-5bb6-5454-afd4-82a18c57262a`, kau `881976e7-8e3d-53e3-8bd8-4ebe5d3a0445` 비활성이다. 두 행의 생성·변경일은 2026-10-21로 같고 논술 11·15건은 모두 비활성이다. 조회한 캠퍼스·입시 정보·모집단위·목표·관심·일정·지원·규칙 연결은 0건이다. 과거 비활성 사유는 확정할 수 없다. 별도 승인용 [기존 활성화 후보](https://github.com/LC3808/legendstudy-app/blob/12133f78c8acc2a7cc002021ab8a4d42169a74d3/supabase/candidates/track_c/activation_pending.sql)와 [검사](https://github.com/LC3808/legendstudy-app/blob/12133f78c8acc2a7cc002021ab8a4d42169a74d3/supabase/candidates/app96_d3/verify_activation.sql)로 격리 환경에서만 두 행의 false→true 전후를 대조했다. 운영 적용 전 검색·온보딩·논술 범위를 재확인한다.
+
+## APP96 Track D4 20261224
+
+**PARTIAL · DEPLOYMENT_PENDING · APPROVAL_PENDING**. APP96 1.0.14(96) · m9-20261223.4. [실행 화면과 자체 평가](internal-lab-phase0-20261212.md#track-d4-필수-대학-20261224). 제품은 후보 브랜치에만 있다. APP·Backend `3fad38539429092dc4ce1edb26b9a545b63082cf` 및 WEB `f0092e13d2c047913fcd52dd3f115fc729358900`. 운영 및 앱스토어 상태를 변경하지 않았다.
+
+### 설치 순서와 보존 결과
+
+1. 별도 승인 후 현행 사전 검사와 사용자·권한 보존 기준을 다시 잡는다. Track A 자동채점·오답, B 자료 권한, C QA 보호 RPC와 내신 v5를 먼저 대조한다. [통합 설치](#app96-출시-준비-20261224)에 포함된 M9.4 최초 설치·C 조회 연결분을 중복 실행하지 않는다. 기존 설치 여부는 운영 계약으로 판정한다.
+2. 미설치 항목만 APP96 통합 → [D1](#app96-track-d-20261224) → [D2](#app96-track-d2-20261224) → [D3](#app96-track-d3-20261224) → [D4](https://github.com/LC3808/legendstudy-app/tree/3fad38539429092dc4ce1edb26b9a545b63082cf/supabase/candidates/app96_d4) 순서다. 패키지별 SHA256SUMS와 01 사전 검사 → 02 원자적 설치 → 03 사후 검사를 확인한다. 실패하면 중단한다. 04는 별도 철회용이다. [생성기](https://github.com/LC3808/legendstudy-app/blob/3fad38539429092dc4ce1edb26b9a545b63082cf/tool/track_d/d4.py)는 D3 매니페스트 및 설치 SQL 해시를 고정하며 원자료와 설치본은 Git 밖이다.
+3. `~/LegendStudy_Private/TrackD_20261224/app96_d4/SHA256SUMS` 해시는 `215d96e6062946855c526d44406d8bc41b0002402c872447e214a5e7ac58f3be`다. 아래 마지막 두 파일은 별도 승인 항목이며 통합 실행에 포함하지 않는다.
+
+```text
+9e92f3276e41106b06e1a8e615b6fb36a91565ab5ab62f82a1e54a190196db9f  01_preflight.sql
+14ecb09b8a49ba913c75ef6c0356cbcd8e13e7f463dbc7ed7b57c7a178e0f699  02_install.sql
+d6dd149eec4db16d9fe60fc5e18763234a9e7c88f285a6fc4cdef2c922698c82  03_postflight.sql
+95954dde2607c861549244ed9691346bfef9f57566004e9baa564174db08f49a  04_withdraw.sql
+722fa0216d73bbb2ef66200299ece1d1d3b055eb1d7d5fd85ce0cd61e3e464ac  optional_verify.sql
+7a11ecdfeada2318059f2a442b25dc0dfab4babcfcecdad68087361bc056f7cf  optional_activate.sql
+```
+
+4. PG17 소켓 전용 합성 환경에서 설치 순서와 중복 설치 거부를 확인했다. D4 변경 후 같은 D3 선행 상태에서 최종본만 적용했다. M9 17,081개·양방향 401,828개, C 48,401행, D2 880개, D3 951개, 입결 이력 201행, 합성 사용자 2명과 홈·결제 표본 각 1건 보존. APP95의 기존 API 일부는 합성 계약으로 검증했다. 로그인·열람·논술·결제 등 실제 운영 회귀는 NOT_TESTED다. 실제 데이터에 고정 집계 수치를 요구하지 않는다.
+5. 04는 새 접근을 닫고 D3로 복귀한다. 합성 복제본에서 1,110→951개 조회, D4 내부 호출 차단·D3 허용, 목표 2건·공통 동의 2건·이력 3건·신규 규칙 207개 보존과 진주교대 703점 복귀를 확인했다. 탈퇴 트리거는 별도 롤백 트랜잭션으로 검증했다. 철회는 사용자 기록 삭제나 스키마 제거를 하지 않는다.
+6. 선택 설치는 별도 복제본에서 `optional_verify.sql` → `optional_activate.sql` → `optional_verify.sql`로 확인했다. 서울여대 `eba1d65c-5bb6-5454-afd4-82a18c57262a`·한국항공대 `881976e7-8e3d-53e3-8bd8-4ebe5d3a0445`의 검색·상세·목표가 차단에서 허용으로 바뀌고 기존 비활성 논술 자료 11·15건은 유지됐다. 기존 공용 대학 목록에도 두 학교가 보이는 영향이 있어 승인 전 운영은 그대로 둔다. 2028 최저 1·3개만 후보이고 환산 총점·자격·실제 입결 연결은 미확보다. 임의 단위의 미공개 응답만 검증했다.
+
+### 클라이언트와 서버 권한 분리
+
+- APP95 호환은 신규 APP96 키를 끈다. APP96 후보는 기존 QA 전용 앱 ID와 [기존 설정](#app96-track-d-20261224)을 유지한다. APP96_QA, APP96_GOALS, APP96_M9, APP96_ADMISSIONS, INTERNAL_LAB_ENABLED, WRONG_NOTE_ENABLED를 true로 확인한다. MOCK_DECIMAL_SCORING은 기존 릴리스 도구가 유지한다. WEB은 기존 공통 설정에 NEXT_PUBLIC_APP96_ADMISSIONS=true를 추가한다. [APP 검사](https://github.com/LC3808/legendstudy-app/blob/3fad38539429092dc4ce1edb26b9a545b63082cf/tool/store-release)와 [WEB 검사](https://github.com/LC3808/legendstudy-lab/blob/f0092e13d2c047913fcd52dd3f115fc729358900/scripts/check-app96.mjs)에 누락 방지를 추가했다. 합성 설정 APP 6건·WEB 2개 모드 확인. 서명 빌드·배포는 하지 않았다.
+- 아래는 기존 플랫폼 공통 설정을 준비한 뒤 쓰는 설정 검사 및 WEB 빌드 명령이다. 제품 QA 플래그는 클라이언트 노출 조건이다. 서버는 QA 허용 목록과 계정 잠금·소유권·자료 권한을 별도로 검사한다.
+
+```sh
+./tool/store-release android --app96 --config "$APP96_STORE_CONFIG" --check
+./tool/store-release ios --app96 --config "$APP96_STORE_CONFIG" --check
+
+export NEXT_PUBLIC_APP96_QA=true NEXT_PUBLIC_APP96_GOALS=true NEXT_PUBLIC_APP96_M9=true
+export NEXT_PUBLIC_APP96_ADMISSIONS=true NEXT_PUBLIC_WRONG_NOTE_ENABLED=true
+export NEXT_PUBLIC_APP96_PRIVATE_ORIGIN=https://app96-qa.legendstudy.com
+export M9_QA_PDF_ORIGIN="$NEXT_PUBLIC_APP96_PRIVATE_ORIGIN"
+APP96_BUILD_MODE=private-qa corepack pnpm run build:app96
+
+# 일반 공개 승인 및 서버 권한 전환 검증 이후의 별도 환경
+unset NEXT_PUBLIC_APP96_PRIVATE_ORIGIN M9_QA_PDF_ORIGIN
+APP96_BUILD_MODE=release corepack pnpm run build:app96
+```
+
+- 일반 사용자는 QA 명부에 일괄 추가하지 않는다. 일반 전환 전에는 계정별 서비스 허용 정책, 기존 QA 소유권·삭제 연쇄, related_allowed와 PDF 자료 권한을 분리하고 QA·일반·잠금·비로그인·타인 경계 검사가 필요하다. 현재 설치본은 QA 전용이다. [격리 전환 후보 검증](https://github.com/LC3808/legendstudy-app/blob/3fad38539429092dc4ce1edb26b9a545b63082cf/tool/track_d/d4_release_cases.sql)은 일반 서비스 대상을 별도 테이블에 두고 기존 QA 명부를 유지한다. 미지정 사용자 거부, 지정 후 학습 목표·내신·입시 조회와 목표 저장, 타인 기록 거부, 잠금·PDF 제한·탈퇴를 합성 2계정으로 확인하고 트랜잭션을 철회했다. 테스트 테이블이 남지 않았음을 확인했다. C의 나머지 6개 RPC는 대역이므로 전환을 검증하지 않았다. 운영 전환 SQL과 실제 대상 정책은 미확정이다. 실패하면 비공개 호스트 차단·QA 정책 유지·호환 빌드로 복귀한다.
+- 독립 리뷰, 운영 승인과 사전·사후 검사, 기존 APP95 실제 호환, 비공개 WEB 배포 및 실계정 HOLD 해제 후 두 계정 교차 검증, Android·iPhone 실제 PDF·저사양·GA 검증, 승인된 공개 권한 전환과 최종 서명·해시·공개·제출을 각각 구분한다. 이번 작업에서 위 운영 절차를 수행하지 않았다.

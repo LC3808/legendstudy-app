@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [Track D4 입시 분석·캠퍼스 점검·실행 화면](internal-lab-phase0-20261212.md#track-d4-필수-대학-20261224) · [설치·권한·출시 설정](app-release-89-preparation-20261125.md#app96-track-d4-20261224)
+
 12/24 [Track D3 필수 대학·입결 비교·검증 화면](internal-lab-phase0-20261212.md#track-d3-필수-대학-20261224) · [설치 순서와 해시](app-release-89-preparation-20261125.md#app96-track-d3-20261224)
 
 12/24 [Track D2 필수 대학·전체 현황표](internal-lab-phase0-20261212.md#track-d2-필수-대학-20261224) · [설치 후보와 보류 조건](app-release-89-preparation-20261125.md#app96-track-d2-20261224)

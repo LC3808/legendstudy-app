@@ -2,12 +2,12 @@
 competition_ratio,8146,8145,1,0
 recruitment_places,8139,8139,0,0
 supplementary_last_rank,7614,7258,356,0
-school_grade_cut_70,7436,6251,1185,363
-school_grade_cut_50,7212,6289,923,363
-converted_score_cut_70,2543,2388,155,0
-converted_score_cut_50,2481,2340,141,0
+school_grade_cut_70,7436,6251,1185,475
+school_grade_cut_50,7212,6289,923,475
+converted_score_cut_70,2543,2388,155,1475
+converted_score_cut_50,2481,2340,141,1475
 conversion_maximum,2386,2304,82,0
-school_grade_mean,621,615,6,0
+school_grade_mean,621,615,6,49
 경쟁률,517,517,0,0
 모집인원,419,419,0,0
 지원인원,339,339,0,0

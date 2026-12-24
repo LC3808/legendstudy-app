@@ -1,3 +1,7 @@
+## 12/24 [Track D4 입시 분석](internal-lab-phase0-20261212.md#track-d4-필수-대학-20261224) · PARTIAL
+
+후보 3fad3853 / f0092e1. 필수 완전 83/270전형, 비교 15개교 2,121경로. 합성 APP→WEB→APP 공통 점수 정정과 WEB 실물 PDF 3문항 재개·채점·분석 복귀 확인. [격리 설치와 철회·출시 플래그](app-release-89-preparation-20261125.md#app96-track-d4-20261224). 운영·실계정·공개 HOLD.
+
 ## 12/24 [Track D3 필수 대학](internal-lab-phase0-20261212.md#track-d3-필수-대학-20261224) · PARTIAL
 
 후보 12133f78 / bf549ab. 필수 완전 환산 26개교, 동일 기준 비교 5개교 485경로. 합성 APP·WEB 699→709→703점, [설치·철회](app-release-89-preparation-20261125.md#app96-track-d3-20261224) 격리 확인. 기존 CSV 갱신. 운영·실계정·배포 보류.
