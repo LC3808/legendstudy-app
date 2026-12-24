@@ -1,3 +1,7 @@
+## 12/24 [Track D5 필수 대학](internal-lab-phase0-20261212.md#track-d5-필수-대학-20261224) · PARTIAL
+
+후보 69e256e8 / 9458837. 상세 목표 조회 853/944, 물리 캠퍼스 지정 299개. 기존 정량 83→148/270, 입결 2,307경로 중 1,277경로 내신 연동. 합성 APP·WEB 비교와 재산출, [설치와 철회](app-release-89-preparation-20261125.md#app96-track-d5-20261224) 확인. 실계정·운영·공개 보류.
+
 ## 12/24 [Track D4 입시 분석](internal-lab-phase0-20261212.md#track-d4-필수-대학-20261224) · PARTIAL
 
 후보 3fad3853 / f0092e1. 필수 완전 83/270전형, 비교 15개교 2,121경로. 합성 APP→WEB→APP 공통 점수 정정과 WEB 실물 PDF 3문항 재개·채점·분석 복귀 확인. [격리 설치와 철회·출시 플래그](app-release-89-preparation-20261125.md#app96-track-d4-20261224). 운영·실계정·공개 HOLD.

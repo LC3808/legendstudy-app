@@ -891,3 +891,22 @@ APP96_BUILD_MODE=release corepack pnpm run build:app96
 
 - 일반 사용자는 QA 명부에 일괄 추가하지 않는다. 일반 전환 전에는 계정별 서비스 허용 정책, 기존 QA 소유권·삭제 연쇄, related_allowed와 PDF 자료 권한을 분리하고 QA·일반·잠금·비로그인·타인 경계 검사가 필요하다. 현재 설치본은 QA 전용이다. [격리 전환 후보 검증](https://github.com/LC3808/legendstudy-app/blob/3fad38539429092dc4ce1edb26b9a545b63082cf/tool/track_d/d4_release_cases.sql)은 일반 서비스 대상을 별도 테이블에 두고 기존 QA 명부를 유지한다. 미지정 사용자 거부, 지정 후 학습 목표·내신·입시 조회와 목표 저장, 타인 기록 거부, 잠금·PDF 제한·탈퇴를 합성 2계정으로 확인하고 트랜잭션을 철회했다. 테스트 테이블이 남지 않았음을 확인했다. C의 나머지 6개 RPC는 대역이므로 전환을 검증하지 않았다. 운영 전환 SQL과 실제 대상 정책은 미확정이다. 실패하면 비공개 호스트 차단·QA 정책 유지·호환 빌드로 복귀한다.
 - 독립 리뷰, 운영 승인과 사전·사후 검사, 기존 APP95 실제 호환, 비공개 WEB 배포 및 실계정 HOLD 해제 후 두 계정 교차 검증, Android·iPhone 실제 PDF·저사양·GA 검증, 승인된 공개 권한 전환과 최종 서명·해시·공개·제출을 각각 구분한다. 이번 작업에서 위 운영 절차를 수행하지 않았다.
+
+## APP96 Track D5 20261224
+
+**PARTIAL · DEPLOYMENT_PENDING · APPROVAL_PENDING**. 2026-12-24 KST 기준 APP96 1.0.14(96), m9-20261223.4, d-20261224.5. [APP·Backend 69e256e83948a7468d43844d1647fda1edf55cdd](https://github.com/LC3808/legendstudy-app/tree/69e256e83948a7468d43844d1647fda1edf55cdd) · [WEB 94588374aaba5dd918b2011036001e6abc2e4ddd](https://github.com/LC3808/legendstudy-lab/tree/94588374aaba5dd918b2011036001e6abc2e4ddd) · [실행 증거와 잔여 범위](internal-lab-phase0-20261212.md#track-d5-필수-대학-20261224). 두 제품 모두 codex/app96-admissions-d에만 푸시했다. 기존 APP95와 운영 상태에는 변경이 없다.
+
+1. 운영 반영은 별도 승인 후 [D4 순서와 출시 설정](#app96-track-d4-20261224)을 따른다. Track A·B·C 및 내신 v5·앱 원장과 탈퇴·권한을 대조한다. APP96 통합과 M9.4, D1~4는 미설치분만 선행한다. D4의 선택적 공개 전환은 실행하지 않는다. D4 SHA256SUMS와 설치 SQL을 고정한 [생성기](https://github.com/LC3808/legendstudy-app/blob/69e256e83948a7468d43844d1647fda1edf55cdd/tool/track_d/d5.py)를 사용한다.
+2. Git 밖 LegendStudy_Private/TrackD_20261224/app96_d5에서 SHA256SUMS를 확인한다. D5 전용 01_preflight → 02_install → 03_postflight 순이다. 기존 D4 규칙 1,110개, QA 인증 함수 및 RLS, 변경 트리거 8개, 탈퇴 트리거, 출처 SHA 열을 대조한다. 캠퍼스 UUID·대학·명칭 충돌 또는 선행 누락 시 중단한다. 기존 사용자를 변경해 조건을 맞추지 않는다.
+3. PostgreSQL 17 소켓 전용 D4 합성 복제본에 부족한 카탈로그 대학 8개와 C0의 모집단위·전형 및 출처 열을 [테스트 전용 자료](https://github.com/LC3808/legendstudy-app/blob/69e256e83948a7468d43844d1647fda1edf55cdd/tool/track_d/d5_fixture.py)로 재현했다. 이 스크립트는 운영 적용 대상에서 제외한다. 실제 대학·선행 카탈로그 상태는 NOT_TESTED. 34개 캠퍼스 중 비교 목록의 연세 서울·중앙 서울·단국 죽전 및 천안 4개, Track C 경희 서울·국제 2개와 일치한다. 나머지 28개는 기존 ID 생성 규약의 후보이며 별도 운영 대조가 필요하다. 복제본 자체는 경희 2개에서 34개로 증가했다. 기존 목록 노출 영향은 승인 전 확인한다.
+4. 설치·사후 검사와 재설치 거부, D4 1,110→D5 1,222개, 추가·교체 350개와 내부 연결 4,903개를 확인했다. 격리 SQL 지역 2,914·특성화 등 446·과거 비교 549개 사례, 가중치·출결·중복·누락 사례와 [권한 검사](https://github.com/LC3808/legendstudy-app/blob/69e256e83948a7468d43844d1647fda1edf55cdd/tool/track_d/d5_access.sql) 통과. 비로그인 EXECUTE 권한 없음, 잠금·비허용 거부, 별도 QA의 타인 최근 이력 노출 0, 연결표 직접 조회 차단을 확인했다.
+5. 별도 복제본의 04_withdraw는 D4 조회 1,110개로 복귀하고 D5 내부 두 함수의 인증 역할 실행을 차단했다. 목표 1·추적 1·이력 2·규칙 350·캠퍼스 34개를 보존했다. 해당 추적은 재산출 대기로 돌린다. 신규 캠퍼스 행은 남으므로 목록 노출까지 되돌리는 절차로 사용하지 않는다. 철회 뒤 자동 재설치할 수 없다.
+6. APP96_QA·APP96_GOALS·APP96_M9·APP96_ADMISSIONS·INTERNAL_LAB_ENABLED·WRONG_NOTE_ENABLED와 WEB NEXT_PUBLIC_APP96_ADMISSIONS는 D4 비공개 QA 기준이다. 신규 일반 권한이나 전환 SQL을 추가하지 않았다. 운영 DB·실계정·공개·스토어·Worker HOLD. 일반 사용자 환산·예측 OFF. 결과는 구현과 격리 시험 범위다.
+
+```text
+6b85ea03256c764a5733abc6681acdc2e770dd9a3096a88e72a9b3f69cafe0e8  SHA256SUMS
+719cdfed7a72c93c32e047c037ff70a961189a429b94bd553018c64aeb70f083  01_preflight.sql
+5e78ac8ae0e541935b8c3e786f8c83d19f8d98b9c0459fd0c5a4c6a2c806e875  02_install.sql
+d32f88cbc4124c731d427ad42e6102547e20f82f6f98d35f60a8588092ba94c8  03_postflight.sql
+39ab07c31aaf9287688b0fc8a54fd11b563fd14948c6c428c96b0aa0103c7075  04_withdraw.sql
+```
