@@ -811,3 +811,19 @@ NEXT_PUBLIC_APP96_ADMISSIONS=true APP96_BUILD_MODE=private-qa corepack pnpm run 
 - D 비공개 경로 `~/LegendStudy_Private/TrackD_20261224/app96_d`. SHA256SUMS 자체 `9c9377d217a7b0e56ad8e71205f59e176e582238b7abc4a15cacd1825f6d7b41`, 02_install.sql `33a7f382faa69835bc7de2cc08b4ba32a575abf1dc5494c75ef78b6c0f41c9c1`. 4파일 무결성 확인. Git의 .in은 원문 표가 빠진 템플릿이며 실행 대상에서 제외한다.
 - 승인 후 매니페스트 자체 대조 및 `shasum -a 256 -c SHA256SUMS` 확인. QA 추가 전 승인된 대상에서 `psql -X -v ON_ERROR_STOP=1 -f 파일명`으로 01_preflight.sql → 02_install.sql(트랜잭션에서 선행 검사와 사후 검사 포함) → 03_postflight.sql 순서. 충돌·권한 이상 시 중단. 기존 보호와 APP95 사용자 기록 보존을 대조한다. 문제 시 진입 플래그를 끄고 04_withdraw.sql로 두 진입 함수의 실행 권한만 철회한다. 테이블·기록 삭제 없음.
 - 이후 비공개 WEB 배포 승인, 실계정 HOLD 해제와 두 QA 계정 격리·교차 검증, Android·iPhone 확인, GA 수신 확인, QA 생성분만 정리. 일반 권한 전환과 최종 소스 확정, 서명·웹 공개·스토어 제출은 각각 해당 승인과 검증 후에 진행한다. 기존 v5·Track A/B/C·오답·논술·결제·홈·related_allowed 유지. Worker 신규 활성화, v6, 학교별 기출 및 AI 공개, 예측은 보류한다.
+
+## APP96 Track D2 20261224
+
+**PARTIAL · IMPLEMENTED · 격리 TESTED · DEPLOYMENT_PENDING**. [APP·Backend 1fe5a11f](https://github.com/LC3808/legendstudy-app/commit/1fe5a11f686088e46becaf2de5838c6e2bf2cd12) · [WEB 594f799](https://github.com/LC3808/legendstudy-lab/commit/594f7990a090fd1bc1be6f196d71697a54e46d4f) · [필수 대학·기능·검증 현황](internal-lab-phase0-20261212.md#track-d2-필수-대학-20261224). 기존 D QA 플래그를 그대로 사용한다. APP95와 M9.4를 보존하며 실계정·운영 DB·일반 WEB·스토어·Worker는 HOLD, 예측은 OFF다.
+
+1. 별도 승인 후 당시 운영 현황과 사용자 기록을 확인한다. 위 A·B·C → APP96 통합 및 M9.4 → D1의 **미설치 의존성만** 적용한다. D1 89규칙 및 Track C 비공개 조회 테이블과 목표·계정 계약이 필요하다. 기존 설치본은 재실행하지 않는다.
+2. Git 밖 `~/LegendStudy_Private/TrackD_20261224/app96_d2`의 목록 자체 SHA256은 `7aca313848a93841f3cf27cfa37418917e1f74cf5319e2dab4cf4006c8f19055`이다. `shasum -a 256 -c SHA256SUMS`와 01 사전 검사 후 02 단일 트랜잭션을 사용한다. [생성기](https://github.com/LC3808/legendstudy-app/blob/1fe5a11f686088e46becaf2de5838c6e2bf2cd12/tool/track_d/expand.py)는 신규 791개와 경희대 3개 개정분을 D1 위에 조회용으로 결합한다. 기존 원문과 입결 데이터를 재반입하지 않는다.
+3. 03 권한·개수 및 기존 보존 검사 후 실제 QA 승인 범위를 다시 확인한다. APP·WEB은 기존 admissions_score와 추가 admissions_progress를 호출하며 QA 명단·본인·계정 허용 조건을 모두 유지한다. 기록 저장은 목표 연결에 동의한 경우에 한한다.
+4. 04는 신규 RPC 권한을 철회하고 D1 조회로 복구한다. 기존 이력·원본 및 삭제 처리는 유지한다. 격리 복제본에서 중복 설치 사전 차단, 880→89개 조회 복구와 신규 권한 차단을 확인했다. 이후 추가한 캠퍼스 확인은 [별도 검사](https://github.com/LC3808/legendstudy-app/blob/1fe5a11f686088e46becaf2de5838c6e2bf2cd12/tool/track_d/campus_cases.sql)에서 연세대 미래 목표에 서울 규칙을 차단하고 목표 변경 시 연결 정리를 확인했다.
+
+```text
+fa792d71a65867c8722d6e2e9234371171df61c0a412a669a01ead72adb30617  01_preflight.sql
+306144077f4f6235386cfafd1b3c83cc3e94c59dd2efd878ec508dbc70b918f8  02_install.sql
+de9dd2177e131cec015e7acaa1940491319949f67ad5d394c924d1cbab36ff12  03_postflight.sql
+ed1b50351a7e8c85de21a8d713559d7a8c8e3c4d1b1d05f6632b823def00c1ab  04_withdraw.sql
+```

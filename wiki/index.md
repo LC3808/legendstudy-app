@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [Track D2 필수 대학·전체 현황표](internal-lab-phase0-20261212.md#track-d2-필수-대학-20261224) · [설치 후보와 보류 조건](app-release-89-preparation-20261125.md#app96-track-d2-20261224)
+
 12/24 [Track D](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224) · [비공개 설치 후보](app-release-89-preparation-20261125.md#app96-track-d-20261224) · [실행 화면](internal-lab-phase0-20261212.md#track-d-검증-화면)
 
 12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) · [검증 화면과 리뷰 대응](app67-learning-integration-20261111.md#app96-최종-검증-20261224)

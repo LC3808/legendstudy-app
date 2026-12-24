@@ -1,3 +1,7 @@
+## 12/24 [Track D2 필수 대학](internal-lab-phase0-20261212.md#track-d2-필수-대학-20261224) · PARTIAL
+
+[APP·Backend 1fe5a11f](https://github.com/LC3808/legendstudy-app/commit/1fe5a11f686088e46becaf2de5838c6e2bf2cd12) · [WEB 594f799](https://github.com/LC3808/legendstudy-lab/commit/594f7990a090fd1bc1be6f196d71697a54e46d4f). 필수 66행 추적, 전체 후보 880규칙·개인 비교 100경로. 격리 목표·재산출·M9 여정, 양쪽 직접 입력 일치. [설치 후보](app-release-89-preparation-20261125.md#app96-track-d2-20261224)와 변경 화면 기록. 일부 대학 원문·세부 산식 및 실계정 검증 미완료. 운영·공개 HOLD.
+
 ## 12/24 APP96 [Track D](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224) · PARTIAL
 
 공식 산식 89개 범위와 APP·WEB 후보 c8688023/ef4f70d 연동. 격리 SQL 공식 예시 19건, 앱 입력 8건과 웹 2개 사례 확인. 직접 비교 0경로. [후속 승인 및 설치 순서](app-release-89-preparation-20261125.md#app96-track-d-20261224).

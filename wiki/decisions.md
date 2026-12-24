@@ -4,6 +4,10 @@ APP 저장소 origin/main:wiki가 프로젝트의 단일 공식 상태다. 작�
 
 # Durable Decisions
 
+## 2026-12-24 Track D 필수 대학
+
+Owner는 서울·수도권, 지역 거점, 과학기술원, 이공·교육 특성화 66개 항목을 필수 구축으로 지정했다. 활성 192개교 장기 범위를 유지한다. 대학 집계는 기존 UUID, 캠퍼스·모집단위·전형은 별도 규칙으로 다룬다. 2027 확정 요강과 2028 시행계획을 구분한다. 5·9등급 임의 변환, 정성평가 수치화, 지역인재 자격 추정, 합격 예측은 하지 않는다. 동일 근거의 개인 비교만 QA 후보에 허용한다. 실제 기록 기반 목표 이력은 학생 확인 후 연결하며 가정·연습과 분리한다. [적용과 한계](internal-lab-phase0-20261212.md#track-d2-필수-대학-20261224) · [장기 보존 기준](longitudinal-learning-admissions-data-strategy.md).
+
 ## 2026-12-15 — 학교 및 관심 대학 선택 Phase 1.2
 
 APP92 출시 후 내신 LAB 통합과 함께 [기존 개인화 모션 기획](personalization-motion-ux.md)을 재개한다. [공통 대학 식별자](#2026-09-27--platform-university-identity-and-minimal-essay-exam-keys)와 기존 저장 계약을 유지하며 관심 대학 변경이 재학생 학교 정보에 영향을 주지 않도록 한다.
