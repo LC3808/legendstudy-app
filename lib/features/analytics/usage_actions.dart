@@ -62,6 +62,8 @@ class UsageActions {
     AnalyticsEvents.admissionEffect,
     AnalyticsEvents.admissionGradeLab,
     AnalyticsEvents.admissionExamLab,
+    AnalyticsEvents.admissionRefresh,
+    AnalyticsEvents.admissionHome,
     AnalyticsEvents.admissionPractice,
     AnalyticsEvents.admissionHistoryView,
     AnalyticsEvents.scenarioResult,

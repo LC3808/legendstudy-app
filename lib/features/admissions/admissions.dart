@@ -44,6 +44,7 @@ part 'preparation.dart';
 part 'catalog.dart';
 part 'goal.dart';
 part 'score.dart';
+part 'progress.dart';
 part 'score_result.dart';
 part 'score_inputs.dart';
 
@@ -63,7 +64,10 @@ final admissionsRpcProvider = Provider<AdmissionsRpc>((ref) {
   return (name, args) async {
     if (client == null) throw const BackendUnavailable('admissions');
     final personal =
-        name == 'score' || name == 'my_overview' || name.startsWith('goal_');
+        name == 'progress' ||
+        name == 'score' ||
+        name == 'my_overview' ||
+        name.startsWith('goal_');
     void check() {
       if (personal && (owner == null || owner != client.auth.currentUser?.id)) {
         throw const SignedOutException();
@@ -362,6 +366,7 @@ class _DashboardState extends ConsumerState<_Dashboard> {
       if (goals.isEmpty) const EmptyState('대학만 먼저 등록하고 학과는 나중에 정해도 돼요.'),
       if (const bool.fromEnvironment('APP96_QA') && goals.isNotEmpty)
         _GoalComparison(goals, key: ValueKey(ref.watch(ownerProvider))),
+      if (admissionsScoreEnabled && goals.isNotEmpty) const AdmissionRecent(),
       for (final g in goals.take(3))
         _Entry(row: g, label: '목표', year: year, brief: true),
       FilledButton.icon(

@@ -14,6 +14,8 @@ import 'package:legendstudy_app/features/applications/application_repository.dar
 import 'package:legendstudy_app/features/internal_grades/grade_pages.dart';
 import 'package:legendstudy_app/features/internal_grades/internal_grades.dart';
 import 'package:legendstudy_app/features/lab/mock_results_panel.dart';
+import 'package:legendstudy_app/features/home/university_news/university_news.dart';
+import 'package:legendstudy_app/features/home/university_news/university_news_widgets.dart';
 import 'package:legendstudy_app/features/study/scoring/mock_result_history.dart';
 
 class _Events implements AnalyticsService {
@@ -148,6 +150,7 @@ Future<void> _start(
   AdmissionsRpc rpc,
   _Events events, {
   bool dashboard = false,
+  Widget? child,
   List<GradeCourse>? grades,
 }) async {
   t.view.physicalSize = Size(width, 844);
@@ -161,6 +164,10 @@ Future<void> _start(
           (ref) => Stream.value(const AuthStatus('qa')),
         ),
         applicationsProvider.overrideWith((ref) async => []),
+        if (child != null)
+          universityNewsProvider.overrideWith(
+            (ref) async => const UniversityNewsFeed([], [], []),
+          ),
         admissionsRpcProvider.overrideWithValue(rpc),
         internalCapabilitiesProvider.overrideWith(
           (ref) async => {'grades': true},
@@ -185,7 +192,12 @@ Future<void> _start(
           child: child!,
         ),
         home: Scaffold(
-          body: dashboard
+          body: child != null
+              ? SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: child,
+                )
+              : dashboard
               ? const AdmissionsPage()
               : const Center(child: AdmissionScoreButton()),
         ),
@@ -235,6 +247,74 @@ void main() {
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
+  const delta = String.fromEnvironment('D2_REPLAY');
+  if (delta.isNotEmpty) {
+    final input = jsonDecode(File(delta).readAsStringSync()) as Json;
+    for (final width in [360.0, 390.0]) {
+      for (final key in [
+        'school',
+        'exam',
+        'home',
+        'recent',
+        'x27-pnu-std-business',
+        'p28-cb-0-0',
+        'p28-483-5',
+      ]) {
+        testWidgets('Track D2 $key $width', (t) async {
+          final response = input[key]?['response'] as Json?;
+          await _start(
+            t,
+            width,
+            (name, args) async {
+              if (name == 'progress') return input['recent'];
+              if (name == 'my_overview') {
+                return {
+                  'goals': [
+                    {
+                      'name': '경희대학교',
+                      'unit': '국어국문학과',
+                      'unit_id': '786fd671-737e-5fa7-b9cf-f13bd875596e',
+                      'year': 2026,
+                      'university_id': 'qa',
+                    },
+                  ],
+                };
+              }
+              return <String, dynamic>{};
+            },
+            _Events(),
+            child: key == 'home'
+                ? const UniversityNewsCard()
+                : key == 'recent'
+                ? const AdmissionRecent()
+                : AdmissionScoreResult(response!, onView: (_) {}),
+          );
+          if (key == 'home' || key == 'recent') {
+            expect(find.textContaining('677.6'), findsOneWidget);
+            if (key == 'recent') {
+              await _tap(t, '같은 산식으로 본 변화');
+              expect(find.textContaining('638.4'), findsOneWidget);
+              await _reveal(t, find.text('같은 산식으로 본 변화'));
+            }
+          } else if (key == 'school' || key == 'exam') {
+            await _reveal(t, find.text('공식 입결과 내 성적'));
+            for (final b in rows(response!['benchmarks'])) {
+              expect(find.textContaining('공식 입결 ${b["value"]}'), findsWidgets);
+            }
+          } else if (key == 'p28-483-5') {
+            await _tap(t, '수능 최저 · 미충족');
+          } else {
+            expect(
+              find.textContaining('${response!["actual"]["score"]}점'),
+              findsWidgets,
+            );
+          }
+          await _shot(t, '$key-${width.toInt()}');
+          await t.pumpWidget(const SizedBox.shrink());
+        });
+      }
+    }
+  }
   test('only eligible courses leave the grade repository, with no raw scores or identifiers', () {
     expect(admissionCourses([_grade()], 9).courses.single, {
       'name': '독서',

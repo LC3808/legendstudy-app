@@ -21,6 +21,9 @@ Widget _basis(Json rule) {
           style: AppTokens.secondary,
         ),
         if (source['url'] != null) link(source['url'], '공식 자료 열기'),
+        if (rule['minimum_source']?['url'] != null &&
+            rule['minimum_source']['url'] != source['url'])
+          link(rule['minimum_source']['url'], '수능 최저 공식 자료'),
       ]),
     ],
   );
@@ -98,7 +101,13 @@ class AdmissionScoreResult extends StatelessWidget {
         Text(label, style: AppTokens.cardTitle),
       Text(
         join([
-          if (result['rule']['mode'] != 'minimum') state,
+          if (!const {
+            'minimum',
+            'x28minimum',
+            'indicator',
+            'information',
+          }.contains(result['rule']['mode']))
+            state,
           if (score == null &&
               row['state'] == 'partial' &&
               rows(result['rule']['fields'])
@@ -131,7 +140,9 @@ class AdmissionScoreResult extends StatelessWidget {
           ],
           event: AnalyticsEvents.admissionMinimum,
         ),
-      if (eligibility['status'] != null && eligibility['status'] != 'none')
+      if (result['rule']['mode'] != 'indicator' &&
+          eligibility['status'] != null &&
+          eligibility['status'] != 'none')
         _details(
           '지원 자격 · ${switch (eligibility['status']) {
             'met' => '충족',
@@ -149,46 +160,83 @@ class AdmissionScoreResult extends StatelessWidget {
     final comparison = result['comparison'] as Json? ?? {};
     final comparable =
         comparison['available'] == true && comparison['value'] != null;
+    final refs = rows(result['benchmarks']);
     final effects = rows(result['effects']);
     return stack([
-      card([
-        _series(result['actual'] as Json, '현재 성적', AppTokens.analysisActual),
-        if (result['scenario'] != null) ...[
-          const Divider(),
-          _series(
-            result['scenario'] as Json,
-            '가정 성적',
-            AppTokens.analysisForecast,
-          ),
-        ],
-        if (result['target'] != null) ...[
-          const Divider(),
-          _series(result['target'] as Json, '목표 성적', AppTokens.analysisGoal),
-        ],
-        const SizedBox(height: 8),
-        if (result['rule']['mode'] != 'minimum')
-          Text(
-            result['actual']['score'] == null
-                ? '표시한 항목만 계산했어요. 전형 총점은 제공되지 않아요.'
-                : '막대는 만점 대비 반영점수예요. 길수록 점수가 높아요. 표시한 항목만 계산하며 합격을 예측하지 않아요.',
-            style: AppTokens.caption,
-          ),
-      ]),
-      card([
-        _details('공식 입결 · ${comparable ? '비교 가능' : '비교 불가'}', [
-          if (comparable) ...[
-            _amount(
-              comparison['label'] as String? ?? '공식 입결',
-              comparison['value'] as num,
-              result['actual']['maximum'] as num?,
-              AppTokens.analysisOfficial,
+      if (result['rule']['mode'] != 'indicator')
+        card([
+          _series(result['actual'] as Json, '현재 성적', AppTokens.analysisActual),
+          if (result['scenario'] != null) ...[
+            const Divider(),
+            _series(
+              result['scenario'] as Json,
+              '가정 성적',
+              AppTokens.analysisForecast,
             ),
-            if (comparison['delta'] != null)
-              Text('현재 성적과 공식 입결의 차이 ${_delta(comparison['delta'] as num)}'),
           ],
-          if (comparison['reason'] != null)
-            Text(comparison['reason'] as String),
-        ], event: AnalyticsEvents.admissionCompare),
+          if (result['target'] != null) ...[
+            const Divider(),
+            _series(result['target'] as Json, '목표 성적', AppTokens.analysisGoal),
+          ],
+          const SizedBox(height: 8),
+          if (!const {
+            'minimum',
+            'x28minimum',
+            'indicator',
+            'information',
+          }.contains(result['rule']['mode']))
+            Text(
+              result['actual']['score'] == null
+                  ? '표시한 항목만 계산했어요. 전형 총점은 제공되지 않아요.'
+                  : '막대는 만점 대비 반영점수예요. 길수록 점수가 높아요. 표시한 항목만 계산하며 합격을 예측하지 않아요.',
+              style: AppTokens.caption,
+            ),
+        ]),
+      card([
+        if (refs.isNotEmpty) ...[
+          const Text('공식 입결과 내 성적', style: AppTokens.cardTitle),
+          Text(refs.first['basis'] as String),
+          for (final r in refs) ...[
+            const Divider(),
+            Text(r['label'] as String, style: AppTokens.cardTitle),
+            for (final k in ['mine', 'value']) ...[
+              Text('${k == "mine" ? "내 성적" : "공식 입결"} ${r[k]}${r["unit"]}'),
+              if (r['lower'] != true)
+                LinearProgressIndicator(
+                  value: ((r[k] as num) / (r['unit'] == '점' ? 700 : 100))
+                      .clamp(0.0, 1.0)
+                      .toDouble(),
+                  color: k == 'mine'
+                      ? AppTokens.analysisActual
+                      : AppTokens.analysisOfficial,
+                ),
+            ],
+            Text(
+              '차이 ${_signed(r["delta"] as num)}${r["unit"]}${r["lower"] == true ? " · 등급은 숫자가 작을수록 좋아요" : ""}',
+            ),
+          ],
+          link(refs.first['source'], '공식 통계 ${refs.first["page"]}쪽'),
+        ] else if (result['rule']['mode'] == 'indicator')
+          const Text('2026학년도 수능 성적표와 같은 모집단위를 선택해 주세요.')
+        else if (!const {
+          'information',
+          'minimum',
+          'x28minimum',
+        }.contains(result['rule']['mode']))
+          _details('공식 입결 · ${comparable ? '비교 가능' : '비교 불가'}', [
+            if (comparable) ...[
+              _amount(
+                comparison['label'] as String? ?? '공식 입결',
+                comparison['value'] as num,
+                result['actual']['maximum'] as num?,
+                AppTokens.analysisOfficial,
+              ),
+              if (comparison['delta'] != null)
+                Text('현재 성적과 공식 입결의 차이 ${_delta(comparison['delta'] as num)}'),
+            ],
+            if (comparison['reason'] != null)
+              Text(comparison['reason'] as String),
+          ], event: AnalyticsEvents.admissionCompare),
         if (effects.isNotEmpty)
           _details('과목별 개선 효과', [
             const Text(

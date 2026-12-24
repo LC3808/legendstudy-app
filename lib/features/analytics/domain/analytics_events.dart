@@ -55,6 +55,8 @@ abstract final class AnalyticsEvents {
   static const admissionEffect = 'admission_effect';
   static const admissionGradeLab = 'admission_grade_lab';
   static const admissionExamLab = 'admission_exam_lab';
+  static const admissionRefresh = 'admission_refresh';
+  static const admissionHome = 'admission_home';
   static const admissionPractice = 'admission_practice';
   static const admissionHistoryView = 'admission_history_view';
   static const scenarioResult = 'scenario_result';

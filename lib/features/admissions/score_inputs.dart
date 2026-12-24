@@ -3,8 +3,10 @@ part of 'admissions.dart';
 // No school identifiers, transcript source images, raw answers or inferred grades.
 ({List<Json> courses, int incomplete}) admissionCourses(
   List<GradeCourse> records,
-  int scale,
-) {
+  int scale, {
+  bool allSubjects = false,
+  bool achievementOnly = false,
+}) {
   final courses = <Json>[];
   var incomplete = 0;
   for (final row in records) {
@@ -13,7 +15,8 @@ part of 'admissions.dart';
       '도덕' => '사회',
       final other => other,
     };
-    if (!const {'국어', '영어', '수학', '과학', '사회', '한국사'}.contains(subject) ||
+    if (!allSubjects &&
+            !const {'국어', '영어', '수학', '과학', '사회', '한국사'}.contains(subject) ||
         const {'not_taken', 'not_completed'}.contains(v['completion_status']) ||
         v['scheme'] == 'pass') {
       continue;
@@ -25,7 +28,10 @@ part of 'admissions.dart';
                 .contains(RegExp('과학탐구실험|융합선택')))) {
       continue;
     }
-    final career = v['scheme'] == 'achievement';
+    final career =
+        achievementOnly ||
+        v['scheme'] == 'achievement' ||
+        v['category'] == 'career';
     final credits = v['credits'] ?? v['units'];
     final rank = switch (v['scheme']) {
       'rank9' => 9,
@@ -195,7 +201,29 @@ class _ScoreField extends StatelessWidget {
             '현재 ${options.isEmpty ? current : options[current!.toInt()]}',
             style: AppTokens.secondary,
           ),
-        if (options.isNotEmpty)
+        if (options.length > 10)
+          DropdownButtonFormField<int>(
+            initialValue: value?.toInt() ?? options.length,
+            isExpanded: true,
+            itemHeight: null,
+            items: [
+              DropdownMenuItem(
+                value: options.length,
+                child: Text(current == null ? '미입력' : '현재 유지'),
+              ),
+              for (final (index, label) in options.indexed)
+                DropdownMenuItem(
+                  value: index,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(label),
+                  ),
+                ),
+            ],
+            onChanged: (choice) =>
+                onChanged(choice == options.length ? null : choice, true),
+          )
+        else if (options.isNotEmpty)
           choices(
             [...options, current == null ? '미입력' : '현재 유지'],
             value?.toInt() ?? options.length,
@@ -239,9 +267,10 @@ class _ScoreField extends StatelessWidget {
 }
 
 class _CoursePicker extends StatefulWidget {
-  const _CoursePicker(this.records, this.scale, this.apply);
+  const _CoursePicker(this.records, this.scale, this.rule, this.apply);
   final List<GradeCourse> records;
   final int scale;
+  final Json rule;
   final ValueChanged<List<Json>> apply;
   @override
   State<_CoursePicker> createState() => _CoursePickerState();
@@ -275,6 +304,10 @@ class _CoursePickerState extends State<_CoursePicker> {
     final data = admissionCourses(
       widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
       widget.scale,
+      allSubjects: widget.rule['all_subjects'] == true,
+      achievementOnly:
+          widget.rule['achievement_only'] == true ||
+          widget.rule['formula'] == 'gc-ach',
     );
     final courses = data.courses;
     final included = [
@@ -285,7 +318,11 @@ class _CoursePickerState extends State<_CoursePicker> {
         widget.scale == 5 &&
         included.any(
           (c) =>
-              c['grade'] == null ||
+              (c['grade'] == null &&
+                  !(c['kind'] == 'career' &&
+                      (widget.rule['achievement_only'] == true ||
+                          widget.rule['formula'] == 'gc-ach' ||
+                          widget.rule['formula'] == 'weighted'))) ||
               !const {'A', 'B', 'C', 'D', 'E'}.contains(c['achievement']),
         );
     return stack([
@@ -353,7 +390,7 @@ class _CoursePickerState extends State<_CoursePicker> {
         ),
         Text(
           widget.scale == 5
-              ? '도덕은 사회에 포함해요. 공통·일반·진로만 선택하고 등급과 성취도를 모두 확인하세요.'
+              ? '도덕은 사회에 포함해요. 반영 과목과 필요한 등급·성취도를 확인하세요.'
               : '도덕은 사회, 성취도만 있는 과목은 진로선택으로 반영해요.',
           style: AppTokens.secondary,
         ),

@@ -1,0 +1,55 @@
+[
+  {
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "university": "대구경북과학기술원(DGIST)",
+    "campus": "대구",
+    "year": 2027,
+    "stage": "guide",
+    "notice": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000057/list.do",
+    "published": "2026-04-30",
+    "notice_number": 4,
+    "index": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do",
+    "status": "evidence_required",
+    "reason": "공식 모집요강 공지 및 전형별 안내 링크 확인. 이미지형 PDF 본문 추출 불가, 원문 다운로드 HTTP 403. 자격·인원·일정·환산 근거를 검증하기 전까지 계산 및 판정 제외.",
+    "tracks": [
+      {
+        "track": "일반전형",
+        "url": "https://www.dgist.ac.kr/adm/sub02_01.do",
+        "pdf": "https://www.dgist.ac.kr/thumbnail/fileInfo/FI_20260430145727328Ex30.pdf"
+      },
+      {
+        "track": "학교장추천전형",
+        "url": "https://www.dgist.ac.kr/adm/sub02_02.do",
+        "pdf": "https://www.dgist.ac.kr/thumbnail/fileInfo/FI_20260430145737931Kc50.pdf"
+      },
+      {
+        "track": "고른기회전형",
+        "url": "https://www.dgist.ac.kr/adm/sub02_03.do",
+        "pdf": "https://www.dgist.ac.kr/thumbnail/fileInfo/FI_20260430145747322Ia10.pdf"
+      },
+      {
+        "track": "과학인재전형",
+        "url": "https://www.dgist.ac.kr/adm/sub02_04.do",
+        "pdf": "https://www.dgist.ac.kr/thumbnail/fileInfo/FI_20260430145758258Bw00.pdf"
+      },
+      {
+        "track": "수능우수자전형",
+        "url": "https://www.dgist.ac.kr/adm/sub02_05.do",
+        "pdf": "https://www.dgist.ac.kr/thumbnail/fileInfo/FI_20260430145911275Og60.pdf"
+      }
+    ]
+  },
+  {
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "university": "대구경북과학기술원(DGIST)",
+    "campus": "대구",
+    "year": 2028,
+    "stage": "plan",
+    "notice": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000057/list.do",
+    "published": "2026-04-29",
+    "notice_number": 3,
+    "pdf": "https://www.dgist.ac.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000162410Lg8&fileSn=0",
+    "status": "evidence_required",
+    "reason": "공식 시행계획 공지 확인. 첨부 파일이 오류 페이지 또는 HTTP 403을 반환하여 산식·모집단위·정시 존폐 판단 보류."
+  }
+]

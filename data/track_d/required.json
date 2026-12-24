@@ -1,0 +1,496 @@
+[
+  {
+    "group": "A",
+    "name": "서울대학교",
+    "id": "b5ac5045-b2eb-4c20-a1f0-c36f04e4fab6",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "연세대학교",
+    "id": "9076637b-d827-5bb6-8e4e-954bd2a05805",
+    "active": true,
+    "campus": null,
+    "known_campuses": [
+      {
+        "id": "658fdc61-27a3-5231-a979-1f10241ab2d2",
+        "name": "미래"
+      },
+      {
+        "id": "509b0ff1-42e8-5aeb-a3f5-ac2e9c5cfa47",
+        "name": "서울"
+      }
+    ]
+  },
+  {
+    "group": "A",
+    "name": "고려대학교",
+    "id": "a93ec9df-2096-4550-801f-07a25b9a437b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "서강대학교",
+    "id": "816c1cb8-b54d-4f05-ae64-e82abfec0ada",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "성균관대학교",
+    "id": "4acee829-94d4-5f8a-b440-a72e423d439f",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "한양대학교",
+    "id": "1090e1be-174e-5042-abd3-ca929c6e26f8",
+    "active": true,
+    "campus": "서울"
+  },
+  {
+    "group": "A",
+    "name": "중앙대학교",
+    "id": "ffad67a6-107f-47b7-a1cb-ab61687ffb9f",
+    "active": true,
+    "campus": null,
+    "known_campuses": [
+      {
+        "id": "a77fef46-16e0-59e2-8b14-2f293e24c3b1",
+        "name": "서울"
+      }
+    ]
+  },
+  {
+    "group": "A",
+    "name": "경희대학교",
+    "id": "b401cc24-dd17-575e-8ac6-0fd8c9c8405d",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "한국외국어대학교",
+    "id": "1fd29b0d-1141-4ff0-b1b3-c4f201854476",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "서울시립대학교",
+    "id": "0598e08a-20d6-4814-9511-6abe22814355",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "건국대학교",
+    "id": "77fe30b2-f693-4612-a6d3-50e8be5c8f6c",
+    "active": true,
+    "campus": null,
+    "known_campuses": [
+      {
+        "id": "ab8f10b6-a8b8-5432-94fc-9be10e3c4874",
+        "name": "GLOCAL"
+      }
+    ]
+  },
+  {
+    "group": "A",
+    "name": "동국대학교",
+    "id": "cd1ba908-2b5f-4063-a111-2da53d7d358b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "홍익대학교",
+    "id": "15f50d54-001d-49b9-836b-a5d9c76b9c0a",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "국민대학교",
+    "id": "88aa2231-6a1c-47ee-a063-b168cdaf85ad",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "숭실대학교",
+    "id": "6ae1fd3f-22da-43f4-a796-1cfe960c5fcb",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "세종대학교",
+    "id": "447d2f79-fb0a-4a02-bce6-d214244b683d",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "광운대학교",
+    "id": "3d35489f-2e90-47b8-af1b-48928ee2269a",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "명지대학교",
+    "id": "274c35c9-7135-40e9-97f5-19ce3f572c8b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "상명대학교",
+    "id": "d45dbe0e-984c-574d-8a3f-f92956fff5ff",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "서울과학기술대학교",
+    "id": "52ec1dd2-b27b-4a5e-9ebb-a85cb8079ff2",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "한성대학교",
+    "id": "12169561-75a1-5ae1-9c69-d905695ddf8b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "서경대학교",
+    "id": "62171755-3e5c-406d-9f87-4ee0df4c70de",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "A",
+    "name": "삼육대학교",
+    "id": "eeed8e73-3d9a-5b57-b7c9-77a574ed0713",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "B",
+    "name": "이화여자대학교",
+    "id": "fdc7e693-15a2-47fc-b080-4f14e9274d95",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "B",
+    "name": "숙명여자대학교",
+    "id": "c4fa65ac-bbc6-5897-b4d8-f12f5a8f222b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "B",
+    "name": "성신여자대학교",
+    "id": "666c6c34-b181-5b8e-8c74-b64d6373a1d7",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "B",
+    "name": "서울여자대학교",
+    "id": "eba1d65c-5bb6-5454-afd4-82a18c57262a",
+    "active": false,
+    "campus": null
+  },
+  {
+    "group": "B",
+    "name": "동덕여자대학교",
+    "id": "550973d4-e672-4a5a-90f0-8f2ba5a95d55",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "B",
+    "name": "덕성여자대학교",
+    "id": "07a2b00d-dd61-5fd9-9ccc-2b9b22c3b5ef",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "아주대학교",
+    "id": "25f8c2a3-7a6c-445a-80c5-f62f7b1ca4c6",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "인하대학교",
+    "id": "e40f4b8f-8949-4726-a774-2b6f0e6d8939",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "가천대학교",
+    "id": "a9e38cdc-9593-4c60-b8a6-698133f48518",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "경기대학교",
+    "id": "295f71b3-12da-4122-b743-f0c2c8bebe44",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "단국대학교",
+    "id": "bdae801b-e46e-449f-9211-0a440f8eb78d",
+    "active": true,
+    "campus": null,
+    "known_campuses": [
+      {
+        "id": "f3aadf6c-f20b-54f8-8144-a7b57cfa8be7",
+        "name": "죽전"
+      },
+      {
+        "id": "f83b1e5d-4437-516f-8fc7-1a1b639d15ec",
+        "name": "천안"
+      }
+    ]
+  },
+  {
+    "group": "C",
+    "name": "가톨릭대학교",
+    "id": "c5850ef5-616e-4ebb-aeac-3f6a3e7c4d0a",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "한국항공대학교",
+    "id": "881976e7-8e3d-53e3-8bd8-4ebe5d3a0445",
+    "active": false,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "인천대학교",
+    "id": "3d5d162d-5736-4930-91bc-1cfe26876b60",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "한국공학대학교",
+    "id": "d25c9a74-4969-4143-872c-1c850338dd0b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "C",
+    "name": "한양대학교",
+    "id": "1090e1be-174e-5042-abd3-ca929c6e26f8",
+    "active": true,
+    "campus": "ERICA"
+  },
+  {
+    "group": "D",
+    "name": "부산대학교",
+    "id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "경북대학교",
+    "id": "72bc4be0-6e72-4c72-adc5-8ee54279f3bd",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "충남대학교",
+    "id": "8dc048bb-c1cb-4520-80c5-95fdaf216866",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "충북대학교",
+    "id": "6ccec6b3-d2bf-4926-bb46-398211aa6991",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "전남대학교",
+    "id": "f6396984-c0a3-4000-ad01-838bb1ae2ca1",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "전북대학교",
+    "id": "a43bc36c-65ea-4f87-943c-c897c1e15857",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "강원대학교",
+    "id": "d3375d8b-2ce3-4ff8-a95c-6d8127b149a7",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "경상국립대학교",
+    "id": "0397d2cf-0de1-40f0-8952-31d884065264",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "D",
+    "name": "제주대학교",
+    "id": "c53426e9-fd95-455f-8719-65949acfc3a6",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "E",
+    "name": "한국과학기술원(KAIST)",
+    "id": "ee6a98b1-cc25-4d0f-bb8e-810c5f1838f1",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "E",
+    "name": "광주과학기술원(GIST)",
+    "id": "0551756e-a642-4a55-860a-305adc898cc5",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "E",
+    "name": "대구경북과학기술원(DGIST)",
+    "id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "E",
+    "name": "울산과학기술원(UNIST)",
+    "id": "0961d2d2-1f56-4d73-a748-99ffb315091e",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "F",
+    "name": "포항공과대학교(POSTECH)",
+    "id": "3da83c80-2703-4b08-90bc-4c81c3a86c47",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "F",
+    "name": "한국에너지공과대학교",
+    "id": "4ad2cdb0-3c87-5dab-a6b1-68896caf1aba",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "F",
+    "name": "한국기술교육대학교",
+    "id": "9edd981f-362b-55b1-bedf-912197cd19d4",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "한국교원대학교",
+    "id": "d8c6085f-eb45-5d6e-82f9-e5033d82963e",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "서울교육대학교",
+    "id": "3aa0057c-6cb3-52ba-992a-b6cad357f6ca",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "경인교육대학교",
+    "id": "30861c68-2a45-57cd-8ee7-249f6336a429",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "춘천교육대학교",
+    "id": "d0e5f7b0-afff-598a-8ba4-fe50554276a0",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "청주교육대학교",
+    "id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "공주교육대학교",
+    "id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "전주교육대학교",
+    "id": "ec2b8034-2936-5403-8297-11cdcd79908b",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "광주교육대학교",
+    "id": "ce9b01dd-6959-5973-a045-5fae80177f8a",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "대구교육대학교",
+    "id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "active": true,
+    "campus": null
+  },
+  {
+    "group": "G",
+    "name": "부산교육대학교",
+    "id": "69c0bf0d-c416-5257-8f72-e5062007acba",
+    "active": true,
+    "campus": "2027 부산대 연제"
+  },
+  {
+    "group": "G",
+    "name": "진주교육대학교",
+    "id": "e4eba5ae-bd18-585a-a8f2-dac786aff1d0",
+    "active": true,
+    "campus": null
+  }
+]

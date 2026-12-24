@@ -41,6 +41,7 @@ final _rules = FutureProvider.autoDispose.family<List<Json>, (String, String?)>(
 );
 
 String _stage(Json rule) => switch (rule['stage']) {
+  'statistics' => '공식 입시 통계',
   'plan' => '시행계획 · 변경될 수 있어요',
   'guide' => '확정 모집요강',
   _ => '대입정보포털 공개 전형 기준 · 확정 모집요강 확인',
@@ -57,6 +58,7 @@ Widget _heading(Json rule) => stack([
     style: AppTokens.sectionTitle,
   ),
   Text(join([rule['track'], rule['scope']]), style: AppTokens.cardTitle),
+  if (rule['inactive'] == true) const Text('자료 확인용 · 목표 등록 대기'),
 ]);
 
 class _Rules extends ConsumerStatefulWidget {
@@ -68,6 +70,7 @@ class _Rules extends ConsumerStatefulWidget {
 }
 
 class _RulesState extends ConsumerState<_Rules> {
+  int limit = 12;
   bool all = false;
   String query = '';
   @override
@@ -101,6 +104,7 @@ class _RulesState extends ConsumerState<_Rules> {
               (i) => setState(() => all = i == 1),
             ),
           ],
+          _OfficialBrowser(widget.owner),
           const Text('모집단위와 캠퍼스가 해당하는 전형을 직접 선택하세요. 목표 정보는 바뀌지 않아요.'),
           const SizedBox(height: 12),
           TextField(
@@ -108,7 +112,10 @@ class _RulesState extends ConsumerState<_Rules> {
               hintText: '대학·전형·학년도',
               prefixIcon: Icon(Icons.search),
             ),
-            onChanged: (v) => setState(() => query = v.trim()),
+            onChanged: (v) => setState(() {
+              query = v.trim();
+              limit = 12;
+            }),
           ),
           const SizedBox(height: 12),
           ref
@@ -137,7 +144,7 @@ class _RulesState extends ConsumerState<_Rules> {
                     );
                   }
                   return stack([
-                    for (final rule in matches)
+                    for (final rule in matches.take(limit))
                       card([
                         _heading(rule),
                         OutlinedButton(
@@ -145,7 +152,13 @@ class _RulesState extends ConsumerState<_Rules> {
                             context,
                             MaterialPageRoute<void>(
                               builder: (_) => NestedPage(
-                                title: rule['mode'] == 'minimum'
+                                title: rule['mode'] == 'information'
+                                    ? '전형과 자격 확인'
+                                    : rule['mode'] == 'indicator'
+                                    ? '공식 입결 비교'
+                                    : rule['mode'].toString().endsWith(
+                                        'minimum',
+                                      )
                                     ? '수능 최저 확인'
                                     : '나의 환산점수',
                                 child: _Calculator(
@@ -162,7 +175,11 @@ class _RulesState extends ConsumerState<_Rules> {
                             ),
                           ),
                           child: Text(
-                            rule['mode'] == 'minimum'
+                            rule['mode'] == 'information'
+                                ? '전형과 자격 확인'
+                                : rule['mode'] == 'indicator'
+                                ? '공식 입결 비교'
+                                : rule['mode'].toString().endsWith('minimum')
                                 ? '수능 최저 확인'
                                 : rule['school'] == true
                                 ? '학생부교과 환산'
@@ -170,6 +187,11 @@ class _RulesState extends ConsumerState<_Rules> {
                           ),
                         ),
                       ]),
+                    if (matches.length > limit)
+                      TextButton(
+                        onPressed: () => setState(() => limit += 12),
+                        child: const Text('전형 더 보기'),
+                      ),
                   ]);
                 },
               ),
@@ -296,6 +318,9 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       setState(() {
         busy = false;
       });
+      if (rows(response['benchmarks']).isNotEmpty) {
+        logOnce(AnalyticsEvents.admissionCompare);
+      }
       if (response['actual']['score'] != null) {
         logOnce(AnalyticsEvents.admissionScore);
       }
@@ -306,7 +331,13 @@ class _CalculatorState extends ConsumerState<_Calculator> {
         context,
         MaterialPageRoute<void>(
           builder: (context) => NestedPage(
-            title: rule['mode'] == 'minimum' ? '수능 최저 확인' : '나의 환산점수',
+            title: rule['mode'] == 'information'
+                ? '전형과 자격 확인'
+                : rule['mode'] == 'indicator'
+                ? '공식 입결 비교'
+                : rule['mode'].toString().endsWith('minimum')
+                ? '수능 최저 확인'
+                : '나의 환산점수',
             child: Consumer(
               builder: (context, ref, _) {
                 if (ended || ref.watch(ownerProvider) != owner) {
@@ -337,6 +368,8 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                       ),
                       const SizedBox(height: 12),
                       AdmissionScoreResult(response, onView: logOnce),
+                      if (widget.scope != null)
+                        _FollowGoal(widget.scope!, rule, values, owner),
                       OutlinedButton(
                         onPressed: () => Navigator.pop(context),
                         child: const Text('성적 시뮬레이션으로 돌아가기'),
@@ -403,6 +436,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       );
     }
     if (!mounted || ended || ref.read(ownerProvider) != owner) return;
+    ref.invalidate(_admissionRecent(owner));
     ref.invalidate(_exams(owner));
     if (school) ref.invalidate(_courses(owner));
     if (!checkExam && !checkSchool) return;
@@ -456,6 +490,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
             data: (records) => _CoursePicker(
               records,
               scale,
+              rule,
               (courses) => edit(() {
                 clearSim();
                 values.remove('confirmed');
@@ -584,11 +619,31 @@ class _CalculatorState extends ConsumerState<_Calculator> {
               style: AppTokens.secondary,
             ),
           const SizedBox(height: 12),
+          if (rule['note'] != null) Text(rule['note'] as String),
           _basis(rule),
-          const SectionHeader('성적 시뮬레이션'),
+          SectionHeader(
+            rule['mode'] == 'information'
+                ? '지원 조건'
+                : rule['mode'] == 'indicator'
+                ? '입결 비교'
+                : '성적 시뮬레이션',
+          ),
           card([
             if (school) _schoolInputs(),
-            if (fields.isNotEmpty) _examInputs(),
+            if (fields.any(
+              (f) => const {
+                'ko',
+                'math',
+                'history',
+                'english',
+                'g_ko',
+                'g_math',
+                'g_en',
+                'g_inq1',
+                'g_inq2',
+              }.contains(f['key']),
+            ))
+              _examInputs(),
             const Text(
               '이 화면의 입력은 저장되지 않아요. 가정과 목표는 현재 성적에서 바꿀 항목만 지정하세요.',
               style: AppTokens.secondary,
@@ -598,25 +653,26 @@ class _CalculatorState extends ConsumerState<_Calculator> {
             }),
             if (values['courses'] != null) _courseList(),
             for (final field in fields)
-              _ScoreField(
-                field,
-                selected[field['key']] as num?,
-                key: ValueKey((version, mode, field['key'])),
-                current: mode == 0 ? null : values[field['key']] as num?,
-                (value, valid) => edit(() {
-                  final key = field['key'] as String;
-                  if (valid) {
-                    invalid.remove(key);
-                  } else {
-                    invalid.add(key);
-                  }
-                  if (value == null) {
-                    selected.remove(key);
-                  } else {
-                    selected[key] = value;
-                  }
-                }),
-              ),
+              if (mode == 0 || field['key'] != 'department')
+                _ScoreField(
+                  field,
+                  selected[field['key']] as num?,
+                  key: ValueKey((version, mode, field['key'])),
+                  current: mode == 0 ? null : values[field['key']] as num?,
+                  (value, valid) => edit(() {
+                    final key = field['key'] as String;
+                    if (valid) {
+                      invalid.remove(key);
+                    } else {
+                      invalid.add(key);
+                    }
+                    if (value == null) {
+                      selected.remove(key);
+                    } else {
+                      selected[key] = value;
+                    }
+                  }),
+                ),
             if (invalid.isNotEmpty) const Text('표시된 항목을 확인한 뒤 계속하세요.'),
             if (stale) const Text('공식 산출 기준이 달라졌어요. 목록으로 돌아가 전형을 다시 선택해 주세요.'),
             if (failed) const Text('계산하지 못했어요. 입력 항목과 연결을 확인해 주세요.'),
@@ -627,7 +683,11 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                     ? '계산 중…'
                     : failed
                     ? '다시 시도'
-                    : rule['mode'] == 'minimum'
+                    : rule['mode'] == 'information'
+                    ? '전형과 자격 확인'
+                    : rule['mode'] == 'indicator'
+                    ? '공식 입결 비교'
+                    : rule['mode'].toString().endsWith('minimum')
                     ? '수능 최저 충족 여부'
                     : '환산점수 확인',
               ),

@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import '../../analytics/usage_actions.dart';
+import '../../analytics/domain/analytics_events.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +18,7 @@ import '../../admissions/admissions.dart'
         unitLabel,
         deadline,
         admissionsScoreEnabled,
+        AdmissionRecent,
         AdmissionScoreButton;
 import '../../applications/applications_page.dart';
 import '../../personal/personal_providers.dart';
@@ -105,6 +109,8 @@ class _NewsBodyState extends ConsumerState<_NewsBody>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (goals.isNotEmpty) ...[
+                          if (widget.home && admissionsScoreEnabled)
+                            const AdmissionRecent(home: true),
                           Text(
                             '${goals.first['name']} · ${unitLabel(goals.first)}',
                           ),
@@ -133,7 +139,12 @@ class _NewsBodyState extends ConsumerState<_NewsBody>
                   orElse: () => const SizedBox.shrink(),
                 ),
           TextButton(
-            onPressed: () => context.push('/lab/admissions'),
+            onPressed: () {
+              if (widget.home && admissionsScoreEnabled) {
+                UsageActions.record(context, AnalyticsEvents.admissionHome);
+              }
+              context.push('/lab/admissions');
+            },
             child: const Text('입시 LAB 열기'),
           ),
         ],
