@@ -913,19 +913,19 @@ d32f88cbc4124c731d427ad42e6102547e20f82f6f98d35f60a8588092ba94c8  03_postflight.
 
 ## APP96 Track D6 20261224
 
-2026-12-24 · PARTIAL · IMPLEMENTED / TESTED 격리 범위 · DEPLOYMENT_PENDING. APP96 1.0.14(96) [APP·Backend 28c896b8](https://github.com/LC3808/legendstudy-app/commit/28c896b8673f05c4ec0d8c271c3eb31b11e7b0e9) / [WEB 2c73578](https://github.com/LC3808/legendstudy-lab/commit/2c7357877b868bd4e918655504ffb3b2ad1ec296). [D6 범위·테스트·보류](internal-lab-phase0-20261212.md#track-d6-필수-대학-20261224). 서명 빌드·공개·실계정·스토어 HOLD. APP95와 D5의 비공개 플래그 및 서버 허용 목록, 기존 M9.4를 유지한다.
+2026-12-24 · PARTIAL · IMPLEMENTED / TESTED 격리 범위 · DEPLOYMENT_PENDING. APP96 1.0.14(96) [APP·Backend 8f3552b5](https://github.com/LC3808/legendstudy-app/commit/8f3552b50f51ce42cfc095fbab3174c180ca4498) / [WEB e91d591](https://github.com/LC3808/legendstudy-lab/commit/e91d5912c18212a69269e48b4591c908e2925e23). [D6 범위·테스트·보류](internal-lab-phase0-20261212.md#track-d6-필수-대학-20261224). 서명 빌드·공개·실계정·스토어 HOLD. APP95와 D5의 비공개 플래그 및 서버 허용 목록, 기존 M9.4를 유지한다.
 
-1. 최종 비공개 후보는 `~/LegendStudy_Private/TrackD_20261224/app96_d6_final`. 같은 경로의 형제 폴더 `app96_d6`는 아주대 보강 전 중간본이므로 실행 대상에서 제외한다. [생성기](https://github.com/LC3808/legendstudy-app/blob/28c896b8673f05c4ec0d8c271c3eb31b11e7b0e9/tool/track_d/d6.py)는 [D5](#app96-track-d5-20261224)의 설치 SQL과 매니페스트 SHA256을 대조한다. Git에는 원문과 생성 패키지를 넣지 않는다.
+1. 최종 비공개 후보는 `~/LegendStudy_Private/TrackD_20261224/app96_d6_r2`. 같은 경로의 형제 폴더 `app96_d6`와 `app96_d6_final`은 R2 이전 중간본이므로 실행 대상에서 제외한다. [생성기](https://github.com/LC3808/legendstudy-app/blob/8f3552b50f51ce42cfc095fbab3174c180ca4498/tool/track_d/d6.py)는 [D5](#app96-track-d5-20261224)의 설치 SQL과 매니페스트 SHA256을 대조한다. Git에는 원문과 생성 패키지를 넣지 않는다.
 2. 별도 운영 승인 후 기존 Track A·B·C 선행 계약, 내신 v5, APP95 원장·권한·탈퇴와 실시간 설치 여부를 먼저 확인한다. 미적용 APP96 통합, M9.4, D1~4를 기존 순서로 적용한다. D4 상태에서 **D6 00_before_d5.sql → 보존 D5 01·02·03 → 최종 D6 01·02·03** 순서다. 각 매니페스트와 사전·사후 검사 필수. D5 기설치, 기존 캠퍼스 불일치, 공개 함수 계약 변경, 권한 충돌 시 중단한다. 기설치본을 재실행하지 않는다. 일반 공개 전환은 제외한다.
-3. 소켓 전용 PostgreSQL 17에서 D4 복제본과 합성 권한·카탈로그를 사용했다. 00은 검색 목록·상세·목표 저장 함수에서 기존 호출 부위를 확인하고 새 캠퍼스만 QA에 제한한다. D5 대상 34개 중 기존 6개를 확인하고 추가 28개를 구분했다. 기존 경희대 2개 포함 총 36개다. [카탈로그 시험](https://github.com/LC3808/legendstudy-app/blob/28c896b8673f05c4ec0d8c271c3eb31b11e7b0e9/tool/track_d/d6_catalog.sql)에서 비허용·잠금 시 새 항목 숨김, 기존 검색·상세 유지와 허용 QA 신규 목표 저장을 확인했다. 익명 실행 권한과 다른 QA 이력 접근 차단을 검사했다. APP95 실제 설치 기기·운영 DB 상태는 NOT_TESTED.
-4. D6 설치 전후 검사, 104개 추가·교체와 5,316개 내부 연결, 중복 설치 거부 확인. 인증 목표 저장·재조회 515건과 기존 C0 경로 631건을 확인했다. 변경분 시험은 교과 43, 수능 97, 비교 241 사례 및 [학기·성취도·동점·출결 경계](https://github.com/LC3808/legendstudy-app/blob/28c896b8673f05c4ec0d8c271c3eb31b11e7b0e9/tool/track_d/d6_focus.sql)를 포함한다. 숭실대 공개 예시에서 2023 자연 96.469, 2024·25 인문 95.899점을 재현했다. 전체 수치가 대학 공식 계산기와 대조된 범위는 아니다.
-5. 별도 복제본에서 최종 D6 04_withdraw.sql로 D5에 복귀해 허용 QA의 캠퍼스 노출을 유지했다. D5까지 철회할 때만 이어서 D5 04_withdraw.sql을 사용한다. 이때 28개 캠퍼스 신규 선택은 모두 거부되고 기존 36행과 목표는 유지된다. 00 보호는 남긴다. 이력이 있는 복제본에서도 각 철회 직후 목표 1건, 환산 이력 2건, 내신 이력 6행의 원본 일치와 추적 1건의 갱신 대기, D6 실행 권한 해제를 확인했다. 자동 재설치나 파괴적 원복은 하지 않는다.
+3. 소켓 전용 PostgreSQL 17에서 D4 복제본과 합성 권한·카탈로그를 사용했다. 00은 검색 목록·상세·목표 저장 함수에서 기존 호출 부위를 확인하고 새 캠퍼스만 QA에 제한한다. D5 대상 34개 중 기존 6개를 확인하고 추가 28개를 구분했다. 기존 경희대 2개 포함 총 36개다. [카탈로그 시험](https://github.com/LC3808/legendstudy-app/blob/8f3552b50f51ce42cfc095fbab3174c180ca4498/tool/track_d/d6_catalog.sql)에서 비허용·잠금 시 새 항목 숨김, 기존 검색·상세 유지와 허용 QA 신규 목표 저장을 확인했다. 익명 실행 권한과 다른 QA 이력 접근 차단을 검사했다. APP95 실제 설치 기기·운영 DB 상태는 NOT_TESTED.
+4. D6 설치 전후 검사, 110개 추가·교체와 5,316개 내부 연결, 중복 설치 거부 확인. 인증 목표 저장·재조회 515건과 기존 C0 경로 631건을 확인했다. 변경분 시험은 교과 43, 수능 97, 비교 241 사례 및 [학기·성취도·동점·출결 경계](https://github.com/LC3808/legendstudy-app/blob/8f3552b50f51ce42cfc095fbab3174c180ca4498/tool/track_d/d6_focus.sql)를 포함한다. 숭실대 공개 예시에서 2023 자연 96.469, 2024·25 인문 95.899점을 재현했다. 전체 수치가 대학 공식 계산기와 대조된 범위는 아니다.
+5. 별도 복제본에서 최종 D6 04_withdraw.sql로 D5에 복귀해 허용 QA의 캠퍼스 노출을 유지했다. D5까지 철회할 때만 이어서 D5 04_withdraw.sql을 사용한다. 이때 28개 캠퍼스 신규 선택은 모두 거부되고 기존 36행과 목표는 유지된다. 00 보호는 남긴다. 동일한 04 파일로 시험한 R2 직전 이력 복제본에서도 각 철회 직후 목표 1건, 환산 이력 2건, 내신 이력 6행의 원본 일치와 추적 1건의 갱신 대기, D6 실행 권한 해제를 확인했다. 자동 재설치나 파괴적 원복은 하지 않는다.
 
 ```text
-ff51579a19a203ee37e506529f454d413792820182412afee185bfba5b198025  SHA256SUMS
+5130044f4062d2feb3cf56d063ffcbc3d947bd393206efbe23ad978d5572034f  SHA256SUMS
 1e6e47ed81ef07250a0d0f4b52a5ce41002e6c5eb0e59ef6b6a4696e9180d116  00_before_d5.sql
 1119b3cdb7f0d7bf93c63510874a32dcb040e0ec9ccaa6a4fc4b4d4229bcad1c  01_preflight.sql
-853e7fad064c518eb41e6339bde1106ece0eb711fc95d642a8d2565ced4bf965  02_install.sql
-963cd71fcb099ff20634fec1d43a811494d9e34b9074aff98b2d49d0bb3ed50c  03_postflight.sql
+61086fcf1cbf39969ffb352fe8321efab9351934608c07ba07660d9193b3289e  02_install.sql
+9c470df71000fbb6e045ccd35cdb3ead32dce7065ea7654e4307a0f438258abb  03_postflight.sql
 cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sql
 ```
