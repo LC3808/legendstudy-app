@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [APP96 D6 R4](internal-lab-phase0-20261212.md#track-d6-r4-20261224) · 내신 저장·정량 산식·공식 입결 확대 · [설치 후보와 운영 상태](app-release-89-preparation-20261125.md#app96-track-d6-r4-20261224)
+
 12/24 [APP96 D6 R3](internal-lab-phase0-20261212.md#track-d6-r3-20261224) · 목표·공식 입결·실제 채점과 PDF 연습 · [설치·철회와 급식](app-release-89-preparation-20261125.md#app96-track-d6-r3-20261224)
 
 12/24 [APP96 대학 심볼·급식 입력](app-release-89-preparation-20261125.md#app96-대학-심볼과-급식-입력-20261224) · 서버 적용 보류

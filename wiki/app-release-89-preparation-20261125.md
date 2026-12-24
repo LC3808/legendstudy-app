@@ -968,3 +968,31 @@ cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sq
 5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407  05_meal_apply.sql
 c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6  06_meal_withdraw.sql
 ```
+
+## APP96 Track D6 R4 20261224
+
+2026-12-24 KST · PARTIAL · APP96 1.0.14(96) · M9 m9-20261223.4 · IMPLEMENTED / TESTED 격리 범위 · DEPLOYMENT_PENDING. [APP·Backend 6d3dc493](https://github.com/LC3808/legendstudy-app/commit/6d3dc49354569c42a901f91de69c4d57ff2f0685) · [WEB fea8147](https://github.com/LC3808/legendstudy-lab/commit/fea8147a618d1882f1e5234c981f32500e45c4ee) · [정량 산식·비교·저장 여정과 잔여 과제](internal-lab-phase0-20261212.md#track-d6-r4-20261224). 제품은 양쪽 codex/app96-admissions-d에만 반영했다. APP c60b5047과 WEB 084ccd6의 후속이다. 공식 main은 Wiki만 갱신했다.
+
+운영 Supabase에 대해 카탈로그 객체 존재 여부만 읽었다. 기존 public의 internal_grade_save, admissions_goal_save, save_own_manual_scores, submit_mock_attempt는 존재했다. app96_private 스키마와 qa, m9_tags, d2_follow, d5_rules, d6_rules 및 public의 app96_m9, app96_m9_session, app96_m9_pdf_allowed, admissions_score, admissions_progress는 없었다. 현재 후보의 APP96 통합·M9.4·D 계열은 미설치 상태다. 이 확인은 실제 설치 직전 사용자 기록·권한·함수 본문 사전 검사를 대신하지 않는다. 운영 원장 조회·변경, 운영 급식 패치, 실계정 로그인, 일반 공개, Worker, 스토어 빌드·제출은 실행하지 않았다.
+
+### 설치 후보 보존 및 순서
+
+비공개 경로 `~/LegendStudy_Private/TrackD_20261224/app96_d6_r4`. R2와 R3의 [고정 해시](#app96-track-d6-r3-20261224)와 전체 파일을 다시 대조했다. R4는 R3 대비 02·03만 변경됐다. D5의 1,222개 규칙과 접근 보호가 선행되어야 하며 D6 객체가 있으면 중단한다. R2·R3·R4는 동일 선행 상태의 대체 후보로 하나만 적용한다. R4의 200개 추가·대체 규칙을 합한 유효 규칙 1,248개, 경로 5,795개를 확인했다.
+
+1. 별도 승인 후 [선행 계약](#app96-track-d6-20261224)과 [출시 설정](#클라이언트와-서버-권한-분리)에 따라 APP95 원장·탈퇴·권한, Track A 자동채점·B 자료 보호·C 비공개 조회·내신 v5 및 APP96 통합과 M9.4 최초 설치 여부를 실시간 대조한다. 중복 설치를 피하고 누락된 계약만 적용한다. D1→D2→D3→D4 후 공개 전환은 계속 보류한다.
+2. D4 상태에서 R4 00 → 보존 D5 01·02·03 → R4 01·02·03. D5가 이미 있거나 계약·해시·권한이 맞지 않으면 중단한다. R4 04는 D6 접근을 끊고 D5로 복귀하는 비파괴 철회 전용이다. 기존 기록을 지우지 않는다.
+3. [APP92 급식 보호 조건](#app96-대학-심볼과-급식-입력-20261224)을 확인하고 별도 승인 후에만 05를 적용한다. 06은 급식 철회 전용이다. R3와 같은 해시이며 기존 여러 줄 본문과 첨부 사진 보존 시험을 재사용한다.
+4. PostgreSQL 17 격리 D4·00·D5 기반에서 01~03, 재설치 거부, 별도 복제본의 QA·비허용·타인 캠퍼스 차단과 04·D5 철회를 확인했다. 설치 전후 13개 합성 테이블을 건수 및 행 내용으로 대조했다. 내신 5과목·이력 5, M9 태그 17,081 및 방향별 링크 401,828, 결제 주문·연산·이벤트 각 1건을 포함한다. 운영 데이터 검증은 NOT_TESTED다.
+5. 단계별 변경 검증은 정시 241건, 비교 495건, 교과 경계·예시, 추가 교과 20개 범위 및 경북대 정시 결합 산식, Flutter 10개와 별도 실제 저장 시험, WEB 15개, 고정 SDK Dart 분석·TypeScript·ESLint·공백 검사를 포함했다. 실계정·실기기·스토어는 HOLD 또는 NOT_TESTED다. 후보 변경분의 독립 리뷰에서 5·9등급 과목 선택과 시험 수정, 비교 조건, 결합 산식 및 QA 차단을 우선한다.
+
+SHA256SUMS 파일 SHA256은 `059bc659881f65bbb70a64cbc079c1101b66792abf7c9ef7c81a7edb4e77446f`이다. 7개 파일 대조 통과.
+
+```text
+1e6e47ed81ef07250a0d0f4b52a5ce41002e6c5eb0e59ef6b6a4696e9180d116  00_before_d5.sql
+1119b3cdb7f0d7bf93c63510874a32dcb040e0ec9ccaa6a4fc4b4d4229bcad1c  01_preflight.sql
+ef63b303b5ac3ca198fc1c8c7339525a2f3daf450f11c09db62720a23ba879c9  02_install.sql
+e12b35e7d095841004f832b39ac581d738aaa3e817fca68e2af8ea369a5450f4  03_postflight.sql
+cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sql
+5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407  05_meal_apply.sql
+c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6  06_meal_withdraw.sql
+```

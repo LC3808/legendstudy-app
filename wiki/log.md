@@ -1,3 +1,7 @@
+## 12/24 [APP96 D6 R4](internal-lab-phase0-20261212.md#track-d6-r4-20261224) · PARTIAL
+
+후보 6d3dc493 / fea8147. 기존 완전 195→208/273, 추가 전형 1개 별도. 입결 16→21개교, 내신 3,883→4,615지표. 격리 내신 편집·저장·조회, 시험 수정과 최저 갱신, M9과 원성적 분리, APP·WEB 동일 점수 확인. [설치 후보·미설치 확인](app-release-89-preparation-20261125.md#app96-track-d6-r4-20261224). 운영·실계정 HOLD.
+
 ## 12/24 [APP96 D6 R3](internal-lab-phase0-20261212.md#track-d6-r3-20261224) · PARTIAL
 
 후보 c60b5047 / 084ccd6. 목표 944/944, 완전 195/273, 내신 연동 3,883지표. 격리 저장 RPC → WEB 원문 연습·복귀 → 새 채점과 홈 갱신을 확인했다. [설치·철회와 급식](app-release-89-preparation-20261125.md#app96-track-d6-r3-20261224) 후보 보존. 운영·실계정 HOLD, 실기기 미검증.
