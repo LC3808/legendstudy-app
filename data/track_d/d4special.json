@@ -1,0 +1,3181 @@
+[
+  {
+    "id": "d4special-cj28-talent",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(배움나눔인재전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "42명 계획이에요. 수능 최저는 없어요. 면접 없이 서류 정성평가 100%로 선발해요. 학교폭력 조치 1~7호는 감점, 8~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 42
+  },
+  {
+    "id": "d4special-cj28-region",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "134명 계획이에요. 수능 최저는 없어요. 서류 정성평가로 2배수를 뽑고 1단계 60%와 면접 40%를 반영해요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "region": "충북·세종·대전의 고교에서 입학부터 졸업(예정)까지 전 교육과정을 이수했나요?",
+      "record": "해당 고교 재학 기간 전체의 학교생활기록부를 제출할 수 있나요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "충북·세종·대전의 고교에서 입학부터 졸업(예정)까지 전 교육과정을 이수했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "record",
+        "label": "해당 고교 재학 기간 전체의 학교생활기록부를 제출할 수 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 134
+  },
+  {
+    "id": "d4special-cj28-merit",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(국가보훈대상자전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "3명 계획이에요. 수능 최저는 없어요. 서류 정성평가로 3배수를 뽑고 1단계 60%와 면접 40%를 반영해요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "보훈 관련 법령상 교육지원 대상이고 대학입학특별전형대상자증명서를 제출할 수 있나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "보훈 관련 법령상 교육지원 대상이고 대학입학특별전형대상자증명서를 제출할 수 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 3
+  },
+  {
+    "id": "d4special-cj28-family",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(다문화가족자녀전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "5명 계획이에요. 수능 최저는 없어요. 서류 정성평가로 3배수를 뽑고 1단계 60%와 면접 40%를 반영해요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "다문화가족지원법 제2조에 해당하는 가족의 자녀인가요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "다문화가족지원법 제2조에 해당하는 가족의 자녀인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 5
+  },
+  {
+    "id": "d4special-cj28-rural",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(농어촌학생전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "7명 계획이에요. 수능 최저는 없어요. 서류 정성평가로 3배수를 뽑고 1단계 60%와 면접 40%를 반영해요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "rural": "읍·면 또는 도서·벽지 중고교 전 과정을 연속 이수하고 졸업했거나 졸업 예정인가요?",
+      "residence": "중학교 입학부터 고교 졸업까지 본인과 부모 모두 해당 지역에 계속 거주했나요? 예외 사유는 대학에 확인하세요.",
+      "school_type": "특수목적 중고교나 검정고시 출신에 해당하지 않나요?"
+    },
+    "fields": [
+      {
+        "key": "rural",
+        "label": "읍·면 또는 도서·벽지 중고교 전 과정을 연속 이수하고 졸업했거나 졸업 예정인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "residence",
+        "label": "중학교 입학부터 고교 졸업까지 본인과 부모 모두 해당 지역에 계속 거주했나요? 예외 사유는 대학에 확인하세요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "school_type",
+        "label": "특수목적 중고교나 검정고시 출신에 해당하지 않나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 7
+  },
+  {
+    "id": "d4special-cj28-access",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(장애인학생전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "10명 계획이에요. 수능 최저는 없어요. 서류 정성평가로 3배수를 뽑고 1단계 60%와 면접 40%를 반영해요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "장애인복지법상 장애인 등록 또는 보훈 상이등급 등록 요건을 충족하나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "장애인복지법상 장애인 등록 또는 보훈 상이등급 등록 요건을 충족하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 10
+  },
+  {
+    "id": "d4special-cj28-support",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(기회균형선발제전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "8명 계획이에요. 수능 최저는 없어요. 서류 정성평가로 3배수를 뽑고 1단계 60%와 면접 40%를 반영해요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 8
+  },
+  {
+    "id": "d4special-cj28-sat-general",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능(일반전형)",
+    "scope": "나군 초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "component",
+    "note": "68명 계획이에요. 면접 없이 수능 1,000점이에요. 학교폭력 조치 1~7호는 감점, 8~9호는 결격이에요. 국어·수학·영어·탐구 각 25%예요. 한국사는 응시 필수, 최저는 없어요. 표준점수 최종 산식은 확정 요강에서 확인하고 지금은 영어 배점만 보여드려요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 68,
+    "precision": 2,
+    "english": [
+      250,
+      240,
+      223,
+      193,
+      150,
+      100,
+      58,
+      28,
+      0
+    ]
+  },
+  {
+    "id": "d4special-cj28-sat-rural",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능(농어촌학생전형)",
+    "scope": "나군 초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "component",
+    "note": "수시 정원외 미충원 인원이 있을 때만 선발해요. 수능 800점과 면접 200점이에요. 학교폭력 조치 1~9호는 결격이에요. 국어·수학·영어·탐구 각 25%예요. 한국사는 응시 필수, 최저는 없어요. 표준점수 최종 산식은 확정 요강에서 확인하고 지금은 영어 배점만 보여드려요.",
+    "checks": {
+      "rural": "읍·면 또는 도서·벽지 중고교 전 과정을 연속 이수하고 졸업했거나 졸업 예정인가요?",
+      "residence": "중학교 입학부터 고교 졸업까지 본인과 부모 모두 해당 지역에 계속 거주했나요? 예외 사유는 대학에 확인하세요.",
+      "school_type": "특수목적 중고교나 검정고시 출신에 해당하지 않나요?",
+      "exam": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "rural",
+        "label": "읍·면 또는 도서·벽지 중고교 전 과정을 연속 이수하고 졸업했거나 졸업 예정인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "residence",
+        "label": "중학교 입학부터 고교 졸업까지 본인과 부모 모두 해당 지역에 계속 거주했나요? 예외 사유는 대학에 확인하세요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "school_type",
+        "label": "특수목적 중고교나 검정고시 출신에 해당하지 않나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": null,
+    "precision": 2,
+    "english": [
+      200,
+      192,
+      178,
+      154,
+      120,
+      80,
+      46,
+      22,
+      0
+    ]
+  },
+  {
+    "id": "d4special-cj28-sat-access",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능(장애인학생전형)",
+    "scope": "나군 초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "component",
+    "note": "수시 정원외 미충원 인원이 있을 때만 선발해요. 수능 800점과 면접 200점이에요. 학교폭력 조치 1~9호는 결격이에요. 국어·수학·영어·탐구 각 25%예요. 한국사는 응시 필수, 최저는 없어요. 표준점수 최종 산식은 확정 요강에서 확인하고 지금은 영어 배점만 보여드려요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "장애인복지법상 장애인 등록 또는 보훈 상이등급 등록 요건을 충족하나요?",
+      "exam": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "장애인복지법상 장애인 등록 또는 보훈 상이등급 등록 요건을 충족하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": null,
+    "precision": 2,
+    "english": [
+      200,
+      192,
+      178,
+      154,
+      120,
+      80,
+      46,
+      22,
+      0
+    ]
+  },
+  {
+    "id": "d4special-cj28-sat-support",
+    "university": "청주교육대학교",
+    "university_id": "6a6737d0-a39b-5517-acca-6dab29b463f1",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능(기회균형선발제전형)",
+    "scope": "나군 초등교육과",
+    "school": false,
+    "source": {
+      "title": "청주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "url": "https://www.cje.ac.kr/attach/cms/board/2026/04/3280594FDCE244B6A92286D7D757CE42.pdf",
+      "sha256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+      "published": "2026-04-29",
+      "revised": null,
+      "notice": "https://www.cje.ac.kr/ipsi/web/board/brdDetail.do?menu_cd=000007&num=92340"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "component",
+    "note": "수시 정원외 미충원 인원이 있을 때만 선발해요. 수능 800점과 면접 200점이에요. 학교폭력 조치 1~9호는 결격이에요. 국어·수학·영어·탐구 각 25%예요. 한국사는 응시 필수, 최저는 없어요. 표준점수 최종 산식은 확정 요강에서 확인하고 지금은 영어 배점만 보여드려요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+      "exam": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 국어·수학·영어·한국사·탐구 두 과목(통합사회·통합과학)을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": null,
+    "precision": 2,
+    "english": [
+      200,
+      192,
+      178,
+      154,
+      120,
+      80,
+      46,
+      22,
+      0
+    ]
+  },
+  {
+    "id": "d4special-bn28-talent",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "수시",
+    "track": "학생부종합(초등교직적성자전형)",
+    "scope": "교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "65명 계획이에요. 수능 최저는 없어요. 학생부 정성평가로 3배수를 뽑아요. 2단계는 1단계 60%와 면접 40%이며 실질 비율은 70%와 30%예요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 65
+  },
+  {
+    "id": "d4special-bn28-region",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "수시",
+    "track": "학생부종합(지역인재전형)",
+    "scope": "교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "125명 계획이에요. 수능 최저는 없어요. 학생부 정성평가로 3배수를 뽑아요. 2단계는 1단계 60%와 면접 40%이며 실질 비율은 70%와 30%예요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "region": "부산·울산·경남의 정규 고교 3년 전 과정을 이수하고 졸업했거나 졸업 예정인가요?",
+      "record": "해당 고교 재학 기간 전체의 학교생활기록부를 제출할 수 있나요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "부산·울산·경남의 정규 고교 3년 전 과정을 이수하고 졸업했거나 졸업 예정인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "record",
+        "label": "해당 고교 재학 기간 전체의 학교생활기록부를 제출할 수 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 125
+  },
+  {
+    "id": "d4special-bn28-merit",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "수시",
+    "track": "학생부종합(국가보훈대상자전형)",
+    "scope": "교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "3명 계획이에요. 수능 최저는 없어요. 학생부 정성평가로 3배수를 뽑아요. 2단계는 1단계 60%와 면접 40%이며 실질 비율은 70%와 30%예요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "국내 정규 고교 3년 전 과정을 마치고 졸업했거나 졸업 예정이며 학교생활기록부가 있나요?",
+      "category": "보훈 관련 법령상 교육지원 대상이고 대학입학특별전형대상자증명서를 제출할 수 있나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "국내 정규 고교 3년 전 과정을 마치고 졸업했거나 졸업 예정이며 학교생활기록부가 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "보훈 관련 법령상 교육지원 대상이고 대학입학특별전형대상자증명서를 제출할 수 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 3
+  },
+  {
+    "id": "d4special-bn28-rural",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "수시",
+    "track": "학생부종합(농어촌학생전형)",
+    "scope": "교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "12명 계획이에요. 수능 최저는 없어요. 학생부 정성평가로 3배수를 뽑아요. 2단계는 1단계 60%와 면접 40%이며 실질 비율은 70%와 30%예요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "regular": "국내 정규 고교 3년 전 과정을 마치고 졸업했거나 졸업 예정이며 학교생활기록부가 있나요?",
+      "school_type": "특수목적고 출신이 아닌가요?",
+      "rural": "지정 농어촌·도서벽지 중고교 6년과 부모·본인 거주, 또는 초중고 12년과 본인 거주 중 한 유형을 모두 충족하나요?"
+    },
+    "fields": [
+      {
+        "key": "regular",
+        "label": "국내 정규 고교 3년 전 과정을 마치고 졸업했거나 졸업 예정이며 학교생활기록부가 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "school_type",
+        "label": "특수목적고 출신이 아닌가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "rural",
+        "label": "지정 농어촌·도서벽지 중고교 6년과 부모·본인 거주, 또는 초중고 12년과 본인 거주 중 한 유형을 모두 충족하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 12
+  },
+  {
+    "id": "d4special-bn28-access",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "수시",
+    "track": "학생부종합(장애인등대상자전형)",
+    "scope": "교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "12명 계획이에요. 수능 최저는 없어요. 학생부 정성평가로 3배수를 뽑아요. 2단계는 1단계 60%와 면접 40%이며 실질 비율은 70%와 30%예요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "등록 장애인으로 특수교육법의 대상이거나 모집계획에 명시된 보훈 상이등급 등록자인가요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "등록 장애인으로 특수교육법의 대상이거나 모집계획에 명시된 보훈 상이등급 등록자인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 12
+  },
+  {
+    "id": "d4special-bn28-support",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "수시",
+    "track": "학생부종합(저소득층학생전형)",
+    "scope": "교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "5명 계획이에요. 수능 최저는 없어요. 학생부 정성평가로 3배수를 뽑아요. 2단계는 1단계 60%와 면접 40%이며 실질 비율은 70%와 30%예요. 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "places": 5
+  },
+  {
+    "id": "d4special-bn28-sat-general",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "정시",
+    "track": "수능(일반전형)",
+    "scope": "나군 교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        7,
+        8
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "capped",
+    "note": "120명 계획이에요. 국어·수학과 통합사회·통합과학 합에 각각 1.25를 곱해 각 200점까지 반영하고 영어를 더해요. 수능 800점과 면접 200점은 별도예요. 최저는 없고 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "통합사회 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "통합과학 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "places": 120,
+    "maximum": 800,
+    "precision": 2,
+    "english": [
+      200,
+      190,
+      176,
+      152,
+      118,
+      78,
+      44,
+      20,
+      0
+    ]
+  },
+  {
+    "id": "d4special-bn28-sat-rural",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "정시",
+    "track": "수능(농어촌학생전형)",
+    "scope": "나군 교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        7,
+        8
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "capped",
+    "note": "수시 정원외 미충원 인원이 있을 때만 선발해요. 국어·수학과 통합사회·통합과학 합에 각각 1.25를 곱해 각 200점까지 반영하고 영어를 더해요. 수능 800점과 면접 200점은 별도예요. 최저는 없고 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "regular": "국내 정규 고교 3년 전 과정을 마치고 졸업했거나 졸업 예정이며 학교생활기록부가 있나요?",
+      "school_type": "특수목적고 출신이 아닌가요?",
+      "rural": "지정 농어촌·도서벽지 중고교 6년과 부모·본인 거주, 또는 초중고 12년과 본인 거주 중 한 유형을 모두 충족하나요?",
+      "exam": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "통합사회 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "통합과학 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "regular",
+        "label": "국내 정규 고교 3년 전 과정을 마치고 졸업했거나 졸업 예정이며 학교생활기록부가 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "school_type",
+        "label": "특수목적고 출신이 아닌가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "rural",
+        "label": "지정 농어촌·도서벽지 중고교 6년과 부모·본인 거주, 또는 초중고 12년과 본인 거주 중 한 유형을 모두 충족하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "places": null,
+    "maximum": 800,
+    "precision": 2,
+    "english": [
+      200,
+      190,
+      176,
+      152,
+      118,
+      78,
+      44,
+      20,
+      0
+    ]
+  },
+  {
+    "id": "d4special-bn28-sat-access",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "정시",
+    "track": "수능(장애인등대상자전형)",
+    "scope": "나군 교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        7,
+        8
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "capped",
+    "note": "수시 정원외 미충원 인원이 있을 때만 선발해요. 국어·수학과 통합사회·통합과학 합에 각각 1.25를 곱해 각 200점까지 반영하고 영어를 더해요. 수능 800점과 면접 200점은 별도예요. 최저는 없고 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "등록 장애인으로 특수교육법의 대상이거나 모집계획에 명시된 보훈 상이등급 등록자인가요?",
+      "exam": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "통합사회 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "통합과학 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "등록 장애인으로 특수교육법의 대상이거나 모집계획에 명시된 보훈 상이등급 등록자인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "places": null,
+    "maximum": 800,
+    "precision": 2,
+    "english": [
+      200,
+      190,
+      176,
+      152,
+      118,
+      78,
+      44,
+      20,
+      0
+    ]
+  },
+  {
+    "id": "d4special-bn28-sat-support",
+    "university": "부산대학교",
+    "university_id": "08303fd3-ec87-4976-a9a9-547a1d52f996",
+    "year": 2028,
+    "campus": "연제",
+    "phase": "정시",
+    "track": "수능(저소득층학생전형)",
+    "scope": "나군 교육대학 초등교육학부",
+    "school": false,
+    "source": {
+      "title": "2028학년도 부산대학교 대학입학전형 기본계획 · 연제캠퍼스 통합 반영",
+      "pages": [
+        3,
+        7,
+        8
+      ],
+      "url": "https://enter.bnue.ac.kr/file/download?fileKey=20260907135339-d2890068af2b454fbe32da4a9ef35b5a",
+      "sha256": "7d876f0779d27f11f701f3499e6231eb2768a597e3e09c811639c59fce16694b",
+      "published": "2026-04-29",
+      "revised": "2026-08-31",
+      "notice": "https://enter.bnue.ac.kr/board/detail/helper01/44432?pageIndex=1&searchCategory=title"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "capped",
+    "note": "수시 정원외 미충원 인원이 있을 때만 선발해요. 국어·수학과 통합사회·통합과학 합에 각각 1.25를 곱해 각 200점까지 반영하고 영어를 더해요. 수능 800점과 면접 200점은 별도예요. 최저는 없고 학교폭력 조치 1~9호는 결격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+      "exam": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "통합사회 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "통합과학 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 수능 국어·수학·영어·통합사회·통합과학을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "places": null,
+    "maximum": 800,
+    "precision": 2,
+    "english": [
+      200,
+      190,
+      176,
+      152,
+      118,
+      78,
+      44,
+      20,
+      0
+    ]
+  },
+  {
+    "id": "d4special-dg27-general",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "수시",
+    "track": "일반전형",
+    "scope": "기초학부",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        181
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 100명 내외예요. 수시 6회에 포함되지 않고 수능 성적은 반영하지 않아요. 학업·탐구와 사회적 역량을 서류 정성평가 100%로 종합해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "one_track": "DGIST 수시에서는 한 전형만 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "one_track",
+        "label": "DGIST 수시에서는 한 전형만 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_01.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 100,
+    "supersedes": "d3special-dgist27-01"
+  },
+  {
+    "id": "d4special-dg27-general-chip",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "수시",
+    "track": "일반전형",
+    "scope": "반도체공학과 정원외",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        181
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 15명 내외예요. 수시 6회에 포함되지 않고 수능 성적은 반영하지 않아요. 학업·탐구와 사회적 역량을 서류 정성평가 100%로 종합해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "one_track": "DGIST 수시에서는 한 전형만 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "one_track",
+        "label": "DGIST 수시에서는 한 전형만 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_01.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 15
+  },
+  {
+    "id": "d4special-dg27-recommend",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "수시",
+    "track": "학교장추천전형",
+    "scope": "기초학부",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        181
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 65명 내외예요. 수시 6회에 포함되지 않고 수능 성적은 반영하지 않아요. 학업·탐구와 사회적 역량을 서류 정성평가 100%로 종합해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "one_track": "DGIST 수시에서는 한 전형만 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "one_track",
+        "label": "DGIST 수시에서는 한 전형만 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_02.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 65,
+    "supersedes": "d3special-dgist27-02"
+  },
+  {
+    "id": "d4special-dg27-recommend-chip",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "수시",
+    "track": "학교장추천전형",
+    "scope": "반도체공학과 정원외",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        181
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 12명 내외예요. 수시 6회에 포함되지 않고 수능 성적은 반영하지 않아요. 학업·탐구와 사회적 역량을 서류 정성평가 100%로 종합해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "one_track": "DGIST 수시에서는 한 전형만 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "one_track",
+        "label": "DGIST 수시에서는 한 전형만 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_02.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 12
+  },
+  {
+    "id": "d4special-dg27-equity",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "수시",
+    "track": "고른기회전형",
+    "scope": "기초학부",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        181
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 20명 내외예요. 수시 6회에 포함되지 않고 수능 성적은 반영하지 않아요. 학업·탐구와 사회적 역량을 서류 정성평가 100%로 종합해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "one_track": "DGIST 수시에서는 한 전형만 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "one_track",
+        "label": "DGIST 수시에서는 한 전형만 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_03.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 20,
+    "supersedes": "d3special-dgist27-03"
+  },
+  {
+    "id": "d4special-dg27-talent",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "수시",
+    "track": "과학인재전형",
+    "scope": "기초학부",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        181
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 10명 내외예요. 수시 6회에 포함되지 않고 수능 성적은 반영하지 않아요. 수학·과학 성과를 보여 주는 증빙은 이 전형만 받아요. 서류 정성평가로 약 5배수를 뽑고 1단계와 면접을 절반씩 반영해요. 탐구 활동과 진로 계획을 살펴봐요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "one_track": "DGIST 수시에서는 한 전형만 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "one_track",
+        "label": "DGIST 수시에서는 한 전형만 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_04.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 10,
+    "supersedes": "d3special-dgist27-04"
+  },
+  {
+    "id": "d4special-dg27-sat",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "정시",
+    "track": "수능우수자전형",
+    "scope": "기초학부",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        184
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "d4special",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 5명 내외예요. 군별 횟수 제한 밖이며 다른 대학 수시 합격·등록 후에도 지원할 수 있어요. 과탐 Ⅱ는 대학 변환점수에 5%를 더해요. 공식 변환표가 없어 총점은 보류해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "sat": "국어·수학·영어·한국사와 과학탐구 두 과목을 응시했나요?",
+      "subjects_ok": "수학은 미적분이나 기하를 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "history",
+        "label": "한국사 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "absences",
+        "label": "미인정 결석 일수",
+        "min": 0,
+        "max": 1096,
+        "step": 1
+      },
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "sat",
+        "label": "국어·수학·영어·한국사와 과학탐구 두 과목을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "subjects_ok",
+        "label": "수학은 미적분이나 기하를 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_05.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 5,
+    "supersedes": "d3special-dgist27-05",
+    "formula": "standard",
+    "weights": [
+      1,
+      1
+    ],
+    "english": [
+      100,
+      98,
+      93,
+      88,
+      83,
+      78,
+      73,
+      68,
+      63
+    ],
+    "history": [
+      5,
+      5,
+      4.5,
+      4,
+      3.5,
+      3,
+      2.5,
+      2,
+      1.5
+    ]
+  },
+  {
+    "id": "d4special-dg27-sat-chip",
+    "university": "대구경북과학기술원(DGIST)",
+    "university_id": "5b1686f3-1e1f-47d4-8bf8-bdbf94d66b01",
+    "year": 2027,
+    "campus": "대구",
+    "phase": "정시",
+    "track": "반도체공학전형",
+    "scope": "반도체공학과 정원외",
+    "school": false,
+    "source": {
+      "title": "경남교육청 2027학년도 대학입학전형계획 분석 · DGIST 시행계획안 기준",
+      "pages": [
+        2,
+        184
+      ],
+      "url": "https://jinhak.gne.go.kr/fileupload/univ2027.pdf",
+      "sha256": "1614fc9da16f7f8a3879c78952fb827c05a7f28958d128af12268877d99750f0",
+      "published": null,
+      "revised": null,
+      "notice": "https://jinhak.gne.go.kr/univ_2027_view.do",
+      "pdf_created": "2026-04-20",
+      "evidence": "education_office_plan_analysis"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "d4special",
+    "note": "경남교육청의 시행계획안 분석 기준이에요. 최종 요강에서 인원·조건을 확인하세요. 3명 내외예요. 군별 횟수 제한 밖이며 다른 대학 수시 합격·등록 후에도 지원할 수 있어요. 과탐 Ⅱ는 대학 변환점수에 5%를 더해요. 공식 변환표가 없어 총점은 보류해요. 학교폭력 4~9호가 학생부에 기재된 경우 지원할 수 없어요.",
+    "checks": {
+      "single": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+      "sat": "국어·수학·영어·한국사와 과학탐구 두 과목을 응시했나요?",
+      "subjects_ok": "수학은 미적분이나 기하를 선택했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "history",
+        "label": "한국사 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "absences",
+        "label": "미인정 결석 일수",
+        "min": 0,
+        "max": 1096,
+        "step": 1
+      },
+      {
+        "key": "single",
+        "label": "기초학부와 반도체공학과 중 한 과정에만 지원하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "sat",
+        "label": "국어·수학·영어·한국사와 과학탐구 두 과목을 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "subjects_ok",
+        "label": "수학은 미적분이나 기하를 선택했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "basis": [
+      {
+        "title": "DGIST 입학처 FAQ · 복수 지원과 제출 자료",
+        "pages": [],
+        "url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000060/list.do",
+        "sha256": "4809a6bfbf79fd4dc4d7e15c1c1872e057202d8ac361f158a16a7f66b0b344e2",
+        "published": null,
+        "revised": null,
+        "hash_scope": "official_html_text_extract",
+        "as_of": "2026-12-24",
+        "track_url": "https://www.dgist.ac.kr/adm/sub02_05.do",
+        "index_url": "https://www.dgist.ac.kr/prog/mtcltnData/adm/sub04_05/list.do"
+      }
+    ],
+    "places_approximate": 3,
+    "formula": "standard",
+    "weights": [
+      1,
+      1
+    ],
+    "english": [
+      100,
+      98,
+      93,
+      88,
+      83,
+      78,
+      73,
+      68,
+      63
+    ],
+    "history": [
+      5,
+      5,
+      4.5,
+      4,
+      3.5,
+      3,
+      2.5,
+      2,
+      1.5
+    ]
+  },
+  {
+    "id": "d4special-dn28-teacher",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(참스승전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 5배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-daegu",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(대구지역인재 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 2배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "region": "대구광역시 소재 초·중등교육법 제2조의 고교에서 입학부터 졸업(예정)까지 모든 과정을 이수했나요? 같은 지역 내 전학도 인정해요."
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "대구광역시 소재 초·중등교육법 제2조의 고교에서 입학부터 졸업(예정)까지 모든 과정을 이수했나요? 같은 지역 내 전학도 인정해요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-gb",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(경북지역인재 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 2배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "region": "경상북도 소재 초·중등교육법 제2조의 고교에서 입학부터 졸업(예정)까지 모든 과정을 이수했나요? 같은 지역 내 전학도 인정해요."
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "경상북도 소재 초·중등교육법 제2조의 고교에서 입학부터 졸업(예정)까지 모든 과정을 이수했나요? 같은 지역 내 전학도 인정해요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-family",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(다문화가족 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 2배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "한국 국적 친부모 한 명과 혼인 전 외국 국적이던 다른 친부모 사이에서 태어난 한국 국적 자녀인가요? 외국 국적 부모의 한국 국적 포기 이력이 있으면 제외해요."
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "한국 국적 친부모 한 명과 혼인 전 외국 국적이던 다른 친부모 사이에서 태어난 한국 국적 자녀인가요? 외국 국적 부모의 한국 국적 포기 이력이 있으면 제외해요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-merit",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(국가보훈대상자 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 2배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "계획서의 보훈 교육지원 대상 7개 유형 중 하나로 대학입학특별전형대상자증명서를 제출할 수 있나요? 참전유공자는 제외해요."
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "계획서의 보훈 교육지원 대상 7개 유형 중 하나로 대학입학특별전형대상자증명서를 제출할 수 있나요? 참전유공자는 제외해요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-rural",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(농어촌학생 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 3배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "rural": "지정 농어촌·도서벽지 중고교 6년과 부모·본인 거주, 또는 초중고 12년과 본인 거주를 충족했나요?",
+      "continuity": "재학과 거주가 연속적이고 주민등록과 일치하며 특목고 졸업(예정)자가 아닌가요?"
+    },
+    "fields": [
+      {
+        "key": "rural",
+        "label": "지정 농어촌·도서벽지 중고교 6년과 부모·본인 거주, 또는 초중고 12년과 본인 거주를 충족했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "continuity",
+        "label": "재학과 거주가 연속적이고 주민등록과 일치하며 특목고 졸업(예정)자가 아닌가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-access",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(장애인 등 대상자 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 2배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "category": "장애인복지법 제32조 등록 장애인이거나 보훈법상 상이·장애등급이 있나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "장애인복지법 제32조 등록 장애인이거나 보훈법상 상이·장애등급이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-overseas",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "수시",
+    "track": "기타(재외국민 특별전형)",
+    "scope": "초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "information",
+    "note": "서류 정성평가로 2배수를 뽑고 1단계 70%와 면접 30%를 반영해요. 수능 최저는 없어요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 동등 학력인가요? 검정고시·홈스쿨링·사이버학습은 제외해요.",
+      "employed": "부모 중 한 명이 국외에서 1,095일 이상 근무·사업·영업했나요?",
+      "education": "그 기간에 해당 국가에서 고교 1개 학년 이상을 포함해 중고교 3개 학년 이상을 수료했나요?",
+      "residence": "학기 개시일 기준 각 1년마다 부모는 3분의 2 이상, 학생은 4분의 3 이상 체류했나요?"
+    },
+    "fields": [
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 동등 학력인가요? 검정고시·홈스쿨링·사이버학습은 제외해요.",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "employed",
+        "label": "부모 중 한 명이 국외에서 1,095일 이상 근무·사업·영업했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "education",
+        "label": "그 기간에 해당 국가에서 고교 1개 학년 이상을 포함해 중고교 3개 학년 이상을 수료했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "residence",
+        "label": "학기 개시일 기준 각 1년마다 부모는 3분의 2 이상, 학생은 4분의 3 이상 체류했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false
+  },
+  {
+    "id": "d4special-dn28-sat-general",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능위주(일반전형)",
+    "scope": "나군 초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        7,
+        8
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "d4special",
+    "note": "수능 80%와 면접 20%로 선발해요. 최저는 없고 면접 미응시·부적합은 불합격이에요. 국어·수학·영어·탐구는 30·30·15·25%예요. 표준점수 최종 산식은 요강 확인이 필요해요. 미인정 결석 하루당 1점 감점하며 미인정 지각·조퇴·결과 3회는 하루로 봐요. 학교폭력 1호는 150점, 2호는 200점 감점하고 3~9호는 부적격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "2028학년도 국어·수학·영어·탐구(사회·과학)에 모두 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "attendance",
+        "label": "국내 고교 전 과정 이수(예정)자이며 미인정 출결 확인이 가능한가요?",
+        "min": 0,
+        "max": 2,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요"
+        ]
+      },
+      {
+        "key": "absences",
+        "label": "미인정 결석 일수",
+        "min": 0,
+        "max": 1096,
+        "step": 1
+      },
+      {
+        "key": "late",
+        "label": "미인정 지각·조퇴·결과 합계",
+        "min": 0,
+        "max": 4000,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 국어·수학·영어·탐구(사회·과학)에 모두 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "english": [
+      150,
+      147,
+      142,
+      134,
+      124,
+      110,
+      90,
+      65,
+      0
+    ],
+    "supersedes": "d3edu-d28-general"
+  },
+  {
+    "id": "d4special-dn28-sat-support",
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "year": 2028,
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능위주(사회배려자 특별전형)",
+    "scope": "나군 초등교육과",
+    "school": false,
+    "source": {
+      "title": "대구교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        7,
+        8
+      ],
+      "url": "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
+      "sha256": "d0e9243b6bd0355c90f3d8c8591d68a05ae67f2839ab9b1cbccf8eab972bc6f6",
+      "published": "2026-07-09",
+      "revised": null,
+      "hash_scope": "official_webbook_rendered_spreads_dn2_dn3_dn4_dn5_concatenated",
+      "notice": "https://www.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN026"
+    },
+    "revision": "d-20261224.4",
+    "stage": "plan",
+    "mode": "d4special",
+    "note": "수능 80%와 면접 20%로 선발해요. 최저는 없고 면접 미응시·부적합은 불합격이에요. 국어·수학·영어·탐구는 30·30·15·25%예요. 표준점수 최종 산식은 요강 확인이 필요해요. 미인정 결석 하루당 1점 감점하며 미인정 지각·조퇴·결과 3회는 하루로 봐요. 학교폭력 1호는 150점, 2호는 200점 감점하고 3~9호는 부적격이에요.",
+    "checks": {
+      "graduate": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "2028학년도 국어·수학·영어·탐구(사회·과학)에 모두 응시했나요?",
+      "category": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "attendance",
+        "label": "국내 고교 전 과정 이수(예정)자이며 미인정 출결 확인이 가능한가요?",
+        "min": 0,
+        "max": 2,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요"
+        ]
+      },
+      {
+        "key": "absences",
+        "label": "미인정 결석 일수",
+        "min": 0,
+        "max": 1096,
+        "step": 1
+      },
+      {
+        "key": "late",
+        "label": "미인정 지각·조퇴·결과 합계",
+        "min": 0,
+        "max": 4000,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2028학년도 국어·수학·영어·탐구(사회·과학)에 모두 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "category",
+        "label": "해당 전형에서 인정하는 수급자·수급권자·차상위계층·한부모가족 지원 대상 중 하나에 해당하나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "english": [
+      150,
+      147,
+      142,
+      134,
+      124,
+      110,
+      90,
+      65,
+      0
+    ]
+  }
+]

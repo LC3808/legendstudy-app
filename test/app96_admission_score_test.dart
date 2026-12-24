@@ -337,6 +337,27 @@ void main() {
     expect(checked.incomplete, 1);
     expect(checked.courses.last['achievement'], 'B');
     expect(checked.courses.last['grade'], 2);
+    final regional = admissionCourses(
+      [_grade(category: 'career')],
+      9,
+      distributionRule: true,
+    );
+    expect(regional.courses.single['grade'], 2);
+    expect(regional.courses.single['kind'], 'career');
+    final five = _grade(scale: 5, category: 'convergence');
+    final noRank = GradeCourse(
+      id: five.id,
+      revision: 1,
+      context: five.context,
+      values: {...five.values}..remove('rank_grade'),
+    );
+    final row = admissionCourses(
+      [noRank],
+      5,
+      distributionRule: true,
+    ).courses.single;
+    expect(row['grade'], isNull);
+    expect(row['kind'], 'career');
   });
   if (admissionsScoreEnabled) {
     testWidgets('combined LAB category must be split before import', (t) async {
@@ -437,7 +458,7 @@ void main() {
         await _tap(t, '내신 1과목 불러오기');
         await _tap(t, '성적 선택');
         await _tap(t, '자동채점 · 9월 모의평가 · 모의 성적 기준');
-        expect(find.text('2'), findsOneWidget);
+        expect(find.text('2 · 수능 LAB 성적'), findsOneWidget);
         await _tap(t, '성적 선택');
         await t.enterText(find.byType(TextFormField).last, '9.5');
         await t.pumpAndSettle();
@@ -481,7 +502,14 @@ void main() {
         await _tap(t, '환산점수 확인');
         expect(
           sent.last.keys,
-          unorderedEquals(['university_id', 'rule_id', 'unit_id', 'values']),
+          unorderedEquals([
+            'university_id',
+            'rule_id',
+            'year',
+            'unit_id',
+            'track_ids',
+            'values',
+          ]),
         );
         expect(sent.last['values'], sent.first['values']);
       },

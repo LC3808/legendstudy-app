@@ -5,6 +5,7 @@ part of 'admissions.dart';
   List<GradeCourse> records,
   int scale, {
   bool allSubjects = false,
+  bool distributionRule = false,
   bool achievementOnly = false,
 }) {
   final courses = <Json>[];
@@ -21,7 +22,9 @@ part of 'admissions.dart';
         v['scheme'] == 'pass') {
       continue;
     }
+    final useBand = distributionRule && scale == 5;
     if (scale == 5 &&
+        !useBand &&
         (v['category'] == 'convergence' ||
             '${v["subject_name"]}'
                 .replaceAll(' ', '')
@@ -31,6 +34,7 @@ part of 'admissions.dart';
     final career =
         achievementOnly ||
         v['scheme'] == 'achievement' ||
+        (useBand && v['rank_grade'] == null) ||
         v['category'] == 'career';
     final credits = v['credits'] ?? v['units'];
     final rank = switch (v['scheme']) {
@@ -51,7 +55,7 @@ part of 'admissions.dart';
         c['semester'] == null ||
         const {'retaken', 'substituted'}.contains(v['completion_status']) ||
         (scale == 9 &&
-            (career
+            (career && !(distributionRule && v['rank_grade'] != null)
                 ? !const {'A', 'B', 'C'}.contains(v['achievement'])
                 : v['rank_grade'] == null))) {
       incomplete++;
@@ -64,10 +68,15 @@ part of 'admissions.dart';
       'year': c['grade'],
       'term': c['semester'],
       'credits': credits,
+      if (v['achievement_distribution'] is Map)
+        'distribution': v['achievement_distribution'],
       if (v['category'] != null) 'category': v['category'],
       'kind': career ? 'career' : 'rank',
       if (career || scale == 5) 'achievement': v['achievement'],
-      if (!career || scale == 5) 'grade': v['rank_grade'],
+      if (!career ||
+          scale == 5 ||
+          (distributionRule && v['rank_grade'] != null))
+        'grade': v['rank_grade'],
     });
   }
   return (courses: courses, incomplete: incomplete);
@@ -184,8 +193,10 @@ class _ScoreField extends StatelessWidget {
     this.onChanged, {
     super.key,
     this.current,
+    this.locked = false,
   });
   final Json field;
+  final bool locked;
   final num? value, current;
   final void Function(num?, bool) onChanged;
   @override
@@ -203,7 +214,9 @@ class _ScoreField extends StatelessWidget {
             '현재 ${options.isEmpty ? current : options[current!.toInt()]}',
             style: AppTokens.secondary,
           ),
-        if (options.length > 10)
+        if (locked)
+          Text('$value · 수능 LAB 성적')
+        else if (options.length > 10)
           DropdownButtonFormField<int>(
             initialValue: value?.toInt() ?? options.length,
             isExpanded: true,
@@ -312,6 +325,7 @@ class _CoursePickerState extends State<_CoursePicker> {
     final data = admissionCourses(
       widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
       widget.scale,
+      distributionRule: widget.rule['mode'] == 'd4region-school',
       allSubjects: widget.rule['all_subjects'] == true,
       achievementOnly:
           widget.rule['achievement_only'] == true ||
@@ -403,11 +417,13 @@ class _CoursePickerState extends State<_CoursePicker> {
                         }),
                       ),
                     if (c != null && widget.scale == 5) ...[
-                      choices(
-                        [for (int j = 1; j <= 5; j++) '$j등급'],
-                        (c['grade'] as int? ?? 0) - 1,
-                        (j) => change(i, {...c, 'grade': j + 1}),
-                      ),
+                      if (!(widget.rule['mode'] == 'd4region-school' &&
+                          row['grade'] == null))
+                        choices(
+                          [for (int j = 1; j <= 5; j++) '$j등급'],
+                          (c['grade'] as int? ?? 0) - 1,
+                          (j) => change(i, {...c, 'grade': j + 1}),
+                        ),
                       const Text('성취도'),
                       choices(
                         'ABCDE'.split(''),

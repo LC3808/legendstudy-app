@@ -209,9 +209,19 @@ class AdmissionScoreResult extends StatelessWidget {
               Text('${k == "mine" ? "내 성적" : "공식 입결"} ${r[k]}${r["unit"]}'),
               if (r['lower'] != true)
                 LinearProgressIndicator(
-                  value: ((r[k] as num) / (r['unit'] == '점' ? 700 : 100))
-                      .clamp(0.0, 1.0)
-                      .toDouble(),
+                  value:
+                      ((r[k] as num) /
+                              (r['unit'] == '점'
+                                  ? (rows(result['rule']['fields'])
+                                                .where(
+                                                  (f) => f['key'] == 'mean',
+                                                )
+                                                .firstOrNull?['max']
+                                            as num? ??
+                                        700)
+                                  : 100))
+                          .clamp(0.0, 1.0)
+                          .toDouble(),
                   color: k == 'mine'
                       ? AppTokens.analysisActual
                       : AppTokens.analysisOfficial,

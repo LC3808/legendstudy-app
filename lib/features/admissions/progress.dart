@@ -43,6 +43,10 @@ class AdmissionRecent extends ConsumerWidget {
     return ref
         .watch(provider)
         .maybeWhen(
+          error: (_, _) => TextButton(
+            onPressed: () => ref.invalidate(provider),
+            child: const Text('최근 환산 결과 다시 불러오기'),
+          ),
           data: (items) {
             if (items.isEmpty) return const SizedBox.shrink();
             final ordered = [...items]
@@ -171,9 +175,10 @@ class _FollowGoal extends ConsumerStatefulWidget {
     this.owner,
     this.exam,
     this.sitting,
+    this.shared,
   );
   final _ExamSource? exam;
-  final Json? sitting;
+  final Json? sitting, shared;
   final Json goal, rule, values;
   final String owner;
   @override
@@ -181,7 +186,7 @@ class _FollowGoal extends ConsumerStatefulWidget {
 }
 
 class _FollowState extends ConsumerState<_FollowGoal> {
-  bool verified = false;
+  bool verified = false, share = false;
   String? status;
   bool busy = false;
   @override
@@ -212,6 +217,14 @@ class _FollowState extends ConsumerState<_FollowGoal> {
               .split(' '))
         if (widget.values[k] != null) k: widget.values[k],
     };
+    final canShare =
+        widget.shared != null &&
+        rows(r['fields']).any(
+          (f) =>
+              marks.containsKey(f['key']) &&
+              RegExp(r'^(국어|수학|탐구 [12]|통합사회|통합과학) (표준점수|백분위)$')
+                  .hasMatch(f['label'] as String),
+        );
     final canAdd =
         widget.exam != null &&
         marks.isNotEmpty &&
@@ -233,6 +246,16 @@ class _FollowState extends ConsumerState<_FollowGoal> {
         )
       else if (r['phase'] == '정시' && marks.isNotEmpty)
         const Text('보충 점수를 저장하려면 수능 LAB의 가장 최근 시험을 선택하세요.'),
+      if (canAdd && verified && canShare)
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          value: share,
+          onChanged: busy ? null : (v) => setState(() => share = v == true),
+          title: const Text('같은 시험의 공통 성적을 다른 대학에도 사용'),
+          subtitle: const Text(
+            '같은 학년도와 점수 기준만 함께 갱신해요. 이 대학의 가산점과 선택 조건은 제외해요.',
+          ),
+        ),
       if (status != null) Text(status!),
       OutlinedButton(
         onPressed: busy
@@ -257,6 +280,10 @@ class _FollowState extends ConsumerState<_FollowGoal> {
                             'verified': true,
                             'sitting': widget.sitting,
                             'marks': marks,
+                            if (share && canShare) ...{
+                              'share': true,
+                              'prior': widget.shared,
+                            },
                           },
                       },
                     },
@@ -269,7 +296,7 @@ class _FollowState extends ConsumerState<_FollowGoal> {
                       ? '연결했어요. LAB 성적을 확인해 주세요.'
                       : '나의 입시에 연결했어요.';
                 } catch (_) {
-                  status = '저장된 성적과 목표, 반영 과목 확인 여부를 확인하세요.';
+                  status = '시험이나 목표가 변경됐을 수 있어요. 성적을 다시 선택하고 적용 조건을 확인하세요.';
                 } finally {
                   if (mounted) setState(() => busy = false);
                 }

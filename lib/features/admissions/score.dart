@@ -26,19 +26,29 @@ class AdmissionScoreButton extends ConsumerWidget {
   }
 }
 
-final _rules = FutureProvider.autoDispose.family<List<Json>, (String, String?)>(
-  (ref, key) async {
-    final (owner, uid) = key;
-    if (!admissionsScoreEnabled || ref.watch(ownerProvider) != owner) {
-      throw const SignedOutException();
-    }
-    final response = await ref.watch(admissionsRpcProvider)('score', {
-      'p_request': <String, dynamic>{if (uid != null) 'university_id': uid},
-    });
-    return rows((response as Json)['rules']);
-  },
-  retry: (_, _) => null,
-);
+Json _ruleScope(Json? row) => {
+  for (final key in [
+    'university_id',
+    'year',
+    'campus_id',
+    'unit_id',
+    'track_ids',
+  ])
+    if (row?[key] != null) key: row![key],
+};
+final _rules = FutureProvider.autoDispose.family<List<Json>, (String, String)>((
+  ref,
+  key,
+) async {
+  final (owner, scope) = key;
+  if (!admissionsScoreEnabled || ref.watch(ownerProvider) != owner) {
+    throw const SignedOutException();
+  }
+  final response = await ref.watch(admissionsRpcProvider)('score', {
+    'p_request': jsonDecode(scope),
+  });
+  return rows((response as Json)['rules']);
+}, retry: (_, _) => null);
 
 String _stage(Json rule) => switch (rule['stage']) {
   'faq' => '입학처 자주 묻는 질문',
@@ -83,7 +93,7 @@ class _RulesState extends ConsumerState<_Rules> {
     final scope = widget.scope;
     final provider = _rules((
       widget.owner,
-      all ? null : scope?['university_id'] as String?,
+      jsonEncode(_ruleScope(all ? null : scope)),
     ));
     return SafeArea(
       child: SingleChildScrollView(
@@ -131,18 +141,24 @@ class _RulesState extends ConsumerState<_Rules> {
                         (all ||
                             scope?['year'] == null ||
                             scope?['year'] == r['year']) &&
-                        join([
-                          r['year'],
-                          r['university'],
-                          r['scope'],
-                          r['track'],
-                          r['phase'],
-                          r['campus'],
-                        ]).contains(query),
+                        query
+                            .split(RegExp(r'\s+'))
+                            .every(
+                              (word) => join([
+                                r['year'],
+                                r['university'],
+                                r['scope'],
+                                r['track'],
+                                r['phase'],
+                                r['campus'],
+                              ]).contains(word),
+                            ),
                   );
                   if (matches.isEmpty) {
-                    return const EmptyState(
-                      '일치하는 전형이 없어요. 다른 대학이나 학년도를 확인하세요.',
+                    return EmptyState(
+                      scope != null && !all
+                          ? '이 목표와 일치하는 전형을 확인할 수 없어요. 전체 대학에서 캠퍼스와 모집단위를 확인하고 직접 계산할 수 있어요.'
+                          : '일치하는 전형이 없어요. 다른 대학이나 학년도를 확인하세요.',
                     );
                   }
                   return stack([
@@ -224,6 +240,54 @@ class _CalculatorState extends ConsumerState<_Calculator> {
   final invalid = <String>{}, events = <String>{};
   Json get selected => [values, scenario, target][mode];
   _ExamSource? selectedExam;
+  Json? shared, sittingAtImport;
+  bool loadingExam = false;
+  String? examHint;
+
+  Future<void> importExam(_ExamSource source) async {
+    exam(source, 'mock');
+    if (rule['phase'] != '정시' ||
+        rule['mode'] == 'indicator' ||
+        rule['mode'] == 'information') {
+      return;
+    }
+    final serial = generation;
+    setState(() => loadingExam = true);
+    try {
+      final data = await ref.read(admissionsRpcProvider)('progress', {
+        'p_request': {
+          'action': 'reuse',
+          'rule_id': rule['id'],
+          'revision': rule['revision'],
+          'exam_id': source.id,
+          'origin': source.origin,
+        },
+      }) as Json;
+      if (!mounted ||
+          serial != generation ||
+          ref.read(ownerProvider) != owner) {
+        return;
+      }
+      final marks = data['marks'] as Json?;
+      if (marks != null && data['sitting'] is Map) {
+        setState(() {
+          sittingAtImport = data['sitting'] as Json;
+          shared = marks;
+          values.addAll(marks);
+          version++;
+          if (marks.isNotEmpty) {
+            examHint = '이 시험에서 확인한 공통 성적 ${marks.length}개를 불러왔어요. 바뀐 값만 수정하세요.';
+          }
+        });
+      }
+    } catch (_) {
+      if (mounted && serial == generation) {
+        setState(() => examHint = '공통 성적을 불러오지 못했어요. 시험을 다시 선택하거나 직접 입력하세요.');
+      }
+    } finally {
+      if (mounted && serial == generation) setState(() => loadingExam = false);
+    }
+  }
 
   bool busy = false, failed = false, ended = false, stale = false;
 
@@ -231,7 +295,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
     generation++;
     setState(() {
       change();
-      busy = failed = false;
+      loadingExam = busy = failed = false;
     });
   }
 
@@ -247,6 +311,9 @@ class _CalculatorState extends ConsumerState<_Calculator> {
     edit(() {
       clearSim();
       selectedExam = source;
+      shared = null;
+      sittingAtImport = null;
+      examHint = null;
       values.removeWhere(
         (k, _) => RegExp(
           r'^(g_.*|ko|math|inq[12]|type[12]|english|history|required|exam_year|converted[12]|table_ok|math_kind|inq[12]_kind|subjects_ok|sat|science|calculus|(?:ko|math|inq[12])_max|mean|same_basis)$',
@@ -285,8 +352,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       final response = await ref.read(admissionsRpcProvider)('score', {
         'p_request': {
           'rule_id': rule['id'],
-          if (widget.scope?['unit_id'] != null)
-            'unit_id': widget.scope?['unit_id'],
+          ..._ruleScope(widget.scope),
           'university_id': rule['university_id'],
           'values': {...values},
           if (scenario.isNotEmpty) 'scenario': {...scenario},
@@ -379,6 +445,12 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                           owner,
                           selectedExam,
                           response['sitting'] as Json?,
+                          mapEquals(
+                                sittingAtImport,
+                                response['sitting'] as Json?,
+                              )
+                              ? shared
+                              : null,
                         ),
                       OutlinedButton(
                         onPressed: () => Navigator.pop(context),
@@ -525,6 +597,8 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                 : '직접 입력'),
         style: AppTokens.cardTitle,
       ),
+      if (loadingExam) const LinearProgressIndicator(),
+      if (examHint != null) Text(examHint!, style: AppTokens.secondary),
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
         title: const Text('성적 선택'),
@@ -549,7 +623,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                   if (exams.isEmpty) const Text('모의고사 성적을 수능 LAB에서 입력할 수 있어요.'),
                   for (final e in exams)
                     OutlinedButton(
-                      onPressed: () => exam(e, 'mock'),
+                      onPressed: () => importExam(e),
                       child: Text('${e.name} · 모의 성적 기준'),
                     ),
                 ]),
@@ -672,8 +746,15 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                   field,
                   selected[field['key']] as num?,
                   key: ValueKey((version, mode, field['key'])),
+                  locked:
+                      mode == 0 &&
+                      (selectedExam?.grades.containsKey(field['key']) ?? false),
                   current: mode == 0 ? null : values[field['key']] as num?,
                   (value, valid) => edit(() {
+                    if (mode == 0) {
+                      scenario.clear();
+                      target.clear();
+                    }
                     final key = field['key'] as String;
                     if (key == 'mean' || key == 'department') {
                       selected.remove('same_basis');
