@@ -55,11 +55,11 @@ def main():
         except (ValueError, TypeError, KeyError, OSError):
             parser.error('Invalid Firebase config for target platform. Check --analytics-config.')
     config.update(REQUIRED)  # Preserve every other existing production define.
-    gates = ('APP96_QA', 'APP96_GOALS', 'APP96_M9', 'INTERNAL_LAB_ENABLED', 'WRONG_NOTE_ENABLED')
-    enabled = [str(config.get(k, False)).lower() == 'true' for k in gates]
+    gates = ('APP96_QA', 'APP96_GOALS', 'APP96_M9', 'APP96_ADMISSIONS', 'INTERNAL_LAB_ENABLED', 'WRONG_NOTE_ENABLED')
+    enabled = [config.get(k) is True or config.get(k) == 'true' for k in gates]
     if args.app96 and not all(enabled):
         parser.error('Incomplete APP96 client flags. Required: ' + ', '.join(gates))
-    if not args.app96 and (not args.check or any(enabled[:3])):
+    if not args.app96 and (not args.check or any(enabled[:4])):
         parser.error('Use --app96 to validate the release feature set before building APP96.')
     if args.check:
         print('APP96_CLIENT_ONLY: server access requires independent verification.' if args.app96

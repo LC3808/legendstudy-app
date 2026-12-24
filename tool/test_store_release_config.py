@@ -20,11 +20,14 @@ class ReleaseConfigTests(unittest.TestCase):
                     KAKAO_OAUTH_ENABLED=True, GOOGLE_SERVER_CLIENT_ID='synthetic-server', GOOGLE_IOS_CLIENT_ID='synthetic-ios')
 
     def test_app96_client_requires_every_gate(self):
-        gates = ('APP96_QA', 'APP96_GOALS', 'APP96_M9', 'INTERNAL_LAB_ENABLED', 'WRONG_NOTE_ENABLED')
+        gates = ('APP96_QA', 'APP96_GOALS', 'APP96_M9', 'APP96_ADMISSIONS', 'INTERNAL_LAB_ENABLED', 'WRONG_NOTE_ENABLED')
         config = dict(self.fixture(), **dict.fromkeys(gates, True))
         self.assertNotEqual(self.check(config).returncode, 0)
+        self.assertNotEqual(self.check(dict(self.fixture(), APP96_ADMISSIONS=True)).returncode, 0)
         for platform in ('android', 'ios'):
             self.assertEqual(self.check(config, platform, '--app96').returncode, 0)
+            for key in (None, 'TRUE', 1):
+                self.assertNotEqual(self.check(dict(config, APP96_ADMISSIONS=key), platform, '--app96').returncode, 0)
             for gate in gates:
                 self.assertNotEqual(self.check(dict(config, **{gate: False}), platform, '--app96').returncode, 0)
 
