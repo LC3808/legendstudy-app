@@ -996,3 +996,27 @@ cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sq
 5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407  05_meal_apply.sql
 c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6  06_meal_withdraw.sql
 ```
+
+## APP96 Track D6 R5 20261224
+
+2026-12-24 KST · PARTIAL · APP96 1.0.14(96) · M9 m9-20261223.4 · IMPLEMENTED / TESTED 격리 범위 · DEPLOYMENT_PENDING. [APP·Backend 271ca156](https://github.com/LC3808/legendstudy-app/commit/271ca1560cf148e38e6ee604db931c66958631ce)와 [WEB 00d729b](https://github.com/LC3808/legendstudy-lab/commit/00d729b581213f56f6bd914f633fd49797ad79f4)는 양쪽 codex/app96-admissions-d 후보로만 푸시했다. 공식 main에는 Wiki만 반영한다. [정량 213/274, 입결 23개교, 검증과 차단 사유](internal-lab-phase0-20261212.md#track-d6-r5-20261224).
+
+비공개 폴더 `~/LegendStudy_Private/TrackD_20261224/app96_d6_r5`의 7개 파일 검증 통과. SHA256SUMS 파일 SHA256은 `9882fe343a75daf9407342279fe710eb21b6204ec7d42da38aa37e497f317536`이다. [R4 원본 및 해시](#app96-track-d6-r4-20261224) 대조 통과. R5는 02·03 변경, 추가·대체 243규칙, 유효 1,263규칙과 5,873경로다. R2·R3·R4는 보존하며 R5와 중복 실행하지 않는다.
+
+|파일|SHA256|
+|---|---|
+|00_before_d5.sql|`1e6e47ed81ef07250a0d0f4b52a5ce41002e6c5eb0e59ef6b6a4696e9180d116`|
+|01_preflight.sql|`1119b3cdb7f0d7bf93c63510874a32dcb040e0ec9ccaa6a4fc4b4d4229bcad1c`|
+|02_install.sql|`3ce13adf2ac87e59109aa5e95dbce1777829f6065072e0c5c0ddc6401c121903`|
+|03_postflight.sql|`f060d0a295840992ab0c3df7b52ed972804de26d3252b32f77bcddff8532ef88`|
+|04_withdraw.sql|`cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475`|
+|05_meal_apply.sql|`5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407`|
+|06_meal_withdraw.sql|`c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6`|
+
+[R4 읽기 전용 확인](#app96-track-d6-r4-20261224) 당시 내신·모의고사·목표 저장 RPC는 존재하고 APP96 통합 스키마·M9.4 객체·D6 환산·진척 RPC는 미설치였다. R5에서 운영 상태를 다시 조회하거나 변경하지 않았다. 다음 순서는 별도 승인 이후에만 적용한다.
+
+1. 실제 적용 직전 APP95 기록·결제·탈퇴·권한과 Track A·B·C 및 내신 v5, [통합 선행 조건](#app96-track-d6-20261224)을 대조한다. 기존 설치는 건너뛰고 누락된 계약만 순서대로 적용한다. APP96 통합에 포함된 M9.4는 한 번만 설치한다. D1→D2→D3→D4의 선행 상태를 확인한다.
+2. D4에서 R5 00으로 신규 캠퍼스 28곳을 보호하고 보존 D5 01→02→03, R5 01→02→03을 적용한다. D5 또는 D6가 이미 존재하거나 해시·권한·계약이 다르면 중단하고 재대조한다. 철회 시 04로 D6 접근을 닫고 D5로 복귀한다. 기록은 삭제하지 않는다.
+3. 급식은 별도 승인과 [APP92 보호 조건](#app96-대학-심볼과-급식-입력-20261224) 충족 후 05로 적용한다. 06은 철회 전용이다. 여러 줄 본문과 사진 보존 검사는 동일한 기존 파일의 검증을 재사용한다.
+4. 격리 PostgreSQL 17의 D4·00·D5 복제본에서 01~03 적용, 중복 설치 거부, 별도 복제본에서 계정별 캠퍼스 보호와 D6·D5 비파괴 철회 통과. 설치 전후 13개 합성 테이블의 건수와 내용이 일치했다. 내신 원장·이력 각 5, M9 태그 17,081 및 방향별 링크 401,828, 결제 주문·연산·이벤트 각 1건을 포함한다.
+5. 운영 DB·급식 SQL·실계정·WEB 일반 공개·스토어 제출 HOLD. 실기기 NOT_TESTED. 신규 Worker·합격 예측 OFF. APP95와 기존 Track A~D, 내신 v5·M9.4·논술·결제·심볼 42종·급식 키보드는 보존한다. 출시 전 실제 권한과 두 QA 계정의 APP·WEB 교차 검증, 실기기 확인이 남았다.

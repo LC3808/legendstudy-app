@@ -6,7 +6,7 @@
 
 [M9 17,081](app67-learning-integration-20261111.md#m9-연습-20261224) PARTIAL · 실계정·운영 보류 · [최종리뷰](app96-final-review-claude-20261224.md) P0 0·P1 8.
 
-12/24 [D6 R4](internal-lab-phase0-20261212.md#track-d6-r4-20261224) [설치](app-release-89-preparation-20261125.md#app96-track-d6-r4-20261224) PARTIAL · 완전 208/273 · 목표 944/944 · 운영·실계정 HOLD.
+12/24 [D6 R5](internal-lab-phase0-20261212.md#track-d6-r5-20261224) [설치](app-release-89-preparation-20261125.md#app96-track-d6-r5-20261224) PARTIAL · 완전 213/274 · 목표 944/944 · 운영·실계정 HOLD.
 
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 
