@@ -280,7 +280,7 @@ class _GoalState extends ConsumerState<_Goal> {
                   controller: manual,
                   maxLength: 120,
                   decoration: const InputDecoration(
-                    labelText: '모집단위 직접 입력 (미확인)',
+                    labelText: '모집단위 이름 입력 (선택)',
                     hintText: '비워 두면 학과 미정',
                   ),
                 ),
@@ -405,7 +405,7 @@ class _PlanUnits extends ConsumerWidget {
         return stack([
           Text(year == 2028 ? '시행계획 기준 · 변경될 수 있어요.' : '학과명을 선택한 뒤 전형을 확인하세요.'),
           if (titles.contains(text))
-            const Text('분석할 수 있는 모집단위예요. 캠퍼스와 전형은 따로 확인하세요.')
+            const Text('분석 자료와 이름이 일치해요. 캠퍼스와 전형은 대학 공지에서 확인하세요.')
           else if (options.isEmpty)
             const Text('일치하는 분석 자료가 없어요. 입력한 이름은 그대로 저장할 수 있어요.')
           else ...[

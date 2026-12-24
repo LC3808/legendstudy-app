@@ -190,7 +190,7 @@ String deadline(Object? date) {
 String unitLabel(Json row) =>
     row['unit'] as String? ??
     (row['manual_unit'] != null
-        ? '${row['manual_unit']} (미확인)'
+        ? '${row['manual_unit']} · 이름으로 등록'
         : row['intended_division'] as String? ?? '학과 미정');
 
 class AdmissionsPage extends ConsumerWidget {

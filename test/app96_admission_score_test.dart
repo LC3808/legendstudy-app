@@ -315,6 +315,52 @@ void main() {
       }
     }
   }
+  testWidgets('a suggested name keeps the campus without inventing IDs', (t) async {
+    if (!admissionsScoreEnabled) return;
+    Json? saved;
+    Future<Object?> rpc(String name, Json args) async {
+      if (name == 'my_overview') return {'goals': <Json>[]};
+      if (name == 'university_detail') {
+        return {
+          'campuses': [
+            {'campus_id': 'site', 'campus': '춘천'},
+          ],
+        };
+      }
+      if (name == 'score') {
+        final req = args['p_request'] as Json;
+        expect(req['action'], 'units');
+        return {'units': req['campus_id'] == 'site' ? ['간호학과'] : <String>[]};
+      }
+      if (name == 'goal_save') {
+        saved = args;
+        return {'revision': 1};
+      }
+      throw StateError(name);
+    }
+
+    await _start(t, 390, rpc, _Events(), child: Consumer(
+      builder: (context, ref, _) => TextButton(
+        onPressed: () => editGoal(context, ref, {
+          'university_id': 'uni',
+          'name': '강원대학교',
+        }, 2028),
+        child: Text(ref.watch(ownerProvider) == null ? '대기' : '시작'),
+      ),
+    ));
+    await _tap(t, '시작');
+    await _tap(t, '춘천');
+    await t.enterText(find.byType(TextField).last, '간호');
+    await t.pumpAndSettle();
+    await _tap(t, '간호학과');
+    expect(find.textContaining('분석 자료와 이름이 일치'), findsOneWidget);
+    await _tap(t, '목표 저장');
+    expect(saved?['p_campus_id'], 'site');
+    expect(saved?['p_manual_unit'], '간호학과');
+    expect(saved?['p_unit_id'], isNull);
+    expect(saved?['p_track_ids'], isEmpty);
+    expect(unitLabel({'manual_unit': '간호학과'}), '간호학과 · 이름으로 등록');
+  });
   test('historical comparisons use the replacement and omit raw scores', () {
     final old = _grade(category: 'career');
     final current = GradeCourse(
