@@ -12,7 +12,7 @@ from coverage import flags, required, targets, write, match, slot, status
 PLANS = {
     '건국대학교':'17·46쪽 기준점수표 및 상위 20과목 동점 처리 근거 필요',
     '경인교육대학교':'기존 HWP 본문의 배점표 추출 필요 · 미리보기로 확정 불가',
-    '서울교육대학교':'영역별 266.7점 × 3과 총 800점 차이 · 소수 처리 근거 필요',
+    '서울교육대학교':'5쪽 영역별 소수 넷째 자리 반올림 확인 · 국수탐 분모와 266.7점 × 3의 800점 경계 근거 필요',
     '서울시립대학교':'10·21쪽 고교추천·지역균형선발 명칭과 석차점수표 확인 필요',
     '세종대학교':'26쪽 전형 배점과 개별 등급 점수표 추가 대조 필요',
     '숭실대학교':'39쪽 교과 점수표 적용 범위와 합산 확인 필요',
@@ -89,17 +89,24 @@ def summary(dest,prior,paths):
         old=level(b[key]) if key in b else '추가'
         assert old!=FULL or level(l)==FULL
         entry=prior_groups.get(tuple(map(str,key)),{})
-        code='유지' if old==FULL else entry['주원인']
+        code='추가' if key not in b else '유지' if old==FULL else entry['주원인']
         note=' / '.join(dict.fromkeys(r['note'] for r in l if r['revision']==d6.REV))
-        if any(r['id'] in d6.ALIASES for r in b[key]):
+        if any(r['id'] in d6.d6focus.JEJU_EXAMPLES for r in b.get(key,())):
+            note='동일 공식 원문의 5등급제 단일 항목을 학과별 통합 계산으로 연결 · 모집단위별 최저 분리'
+        elif any(r['id'] in d6.ALIASES for r in b.get(key,())):
             note='같은 출처·전형·최저의 중복 항목을 기존 교과 계산 화면으로 통합'
         if not note and level(l)==NONE and code=='B' and str(key[3])=='2028':
             note=PLANS.get(key[0],note)
+        if level(l)!=FULL and key[0]=='연세대학교' and str(key[3])=='2028':
+            note=('추천형 A군 학점 가중 반영 · 융합·체육·예술·과학탐구실험 B군 감점(최대 10점)과 서류 제외'
+                  if key[4]=='수시' else '유형별 국수탐 표준점수 가중·영어·한국사 반영 · 최종 소수 처리와 교과 합산 미확정')
+        if key[0]=='숭실대학교' and key[4]=='정시' and str(key[3])=='2028':
+            note='40쪽 계열별 영어·한국사만 반영 · 국수탐 표준점수 배점 환산 및 계열별 최종 가중 산식 대조 필요'
         out.append([*key,old,code,note or entry.get('근거 및 남은 조건',''),level(l),sum(r['complete'] for r in l),len(l),
                     sum(bool(link(r['id'])) for r in l),' / '.join(r['id'] for r in l),
                     ' / '.join(dict.fromkeys(r['source']['url'] for r in l))])
     write(dest,'quantitative','학교|UUID|원래 캠퍼스 구분|학년도|시기|전형|D5|주원인|근거 및 남은 조건|D6|완전 규칙|규칙수|목표 조회 규칙|규칙 ID|출처',out)
-    print('quantitative',Counter(level(l) for l in n.values()))
+    print('fixed',Counter(level(n[k]) for k in b), 'new',Counter(level(n[k]) for k in n.keys()-b.keys()))
     for k in 'ABCDEF':
         print(k,Counter(r[9] for r in out if r[7]==k))
     matrix=[]

@@ -41,7 +41,7 @@ class _History extends Fake implements MockResultHistoryRepository {
       'attempt_id': 'not sent',
       'exam_id': 'same',
       'exam_title': '9월 모의평가',
-      'subject_label': '수학',
+      'subject_label': '수학 · 미적분',
       'exam_subject_id': 'private',
       'answer_key_version_id': 'private',
       'paper_variant': 'A',
@@ -187,8 +187,9 @@ Future<void> _start(
             : AppTheme.light,
         debugShowCheckedModeBanner: false,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(width == 360 ? 2 : 1)),
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(width == 360 ? 2 : 1)),
           child: child!,
         ),
         home: Scaffold(
@@ -237,9 +238,9 @@ void main() {
     )..addFont(rootBundle.load('fonts/Pretendard-SemiBold.otf'))).load();
     for (final family in ['Roboto', 'Ahem']) {
       await (FontLoader(family)..addFont(
-            File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
-                .readAsBytes()
-                .then(ByteData.sublistView),
+            File(
+              '/System/Library/Fonts/AppleSDGothicNeo.ttc',
+            ).readAsBytes().then(ByteData.sublistView),
           ))
           .load();
     }
@@ -411,73 +412,142 @@ void main() {
       expect(c['enrollment'], career ? null : 8);
     }
   });
-  test('only eligible courses leave the grade repository, with no raw scores or identifiers', () {
-    expect(admissionCourses([_grade()], 9).courses.single, {
-      'name': '독서',
-      'subject': '국어',
-      'year': 2,
-      'term': 1,
-      'scale': 9,
-      'kind': 'rank',
-      'category': 'general',
-      'credits': 3,
-      'grade': 2,
-    });
-    final checked = admissionCourses([
-      _grade(),
-      _grade(scale: 5, category: 'convergence'),
-      _grade(scale: 5, achievement: null),
-      _grade(scale: 5, name: '과학탐구실험1'),
-      _grade(scale: 5, category: 'career'),
-    ], 5);
-    expect(checked.incomplete, 1);
-    expect(checked.courses.last['achievement'], 'B');
-    expect(checked.courses.last['grade'], 2);
-    final regional = admissionCourses(
-      [_grade(category: 'career')],
-      9,
-      distributionRule: true,
-    );
-    expect(regional.courses.single['grade'], 2);
-    expect(regional.courses.single['kind'], 'career');
-    final five = _grade(scale: 5, category: 'convergence');
-    final counted = GradeCourse(
-      id: five.id,
-      revision: 1,
-      context: five.context,
-      values: {...five.values, 'enrollment_count': 1},
-    );
-    expect(
-      admissionCourses(
-        [counted],
-        5,
+  test('GINUE uses the recorded rank first and accepts D/E without a rank', () {
+    for (final scale in [5, 9]) {
+      final original = _grade(
+        scale: scale,
+        category: 'career',
+        achievement: 'A',
+      );
+      GradeCourse record(String? letter, {int? grade, bool unranked = false}) =>
+          GradeCourse(
+            id: 'local',
+            revision: 1,
+            context: original.context,
+            values: {
+              ...original.values,
+              'subject_group': '예술',
+              'subject_name': '음악',
+              'scheme': unranked ? 'achievement' : 'rank$scale',
+              'rank_grade': grade,
+              'achievement': letter,
+            },
+          );
+      final d = record('D', unranked: true);
+      final e = record('E');
+      final batch = admissionCourses(
+        [
+          record('A', grade: 4),
+          record(null, grade: 3),
+          d,
+          e,
+          record('F'),
+          record('A', grade: 10),
+        ],
+        scale,
+        allSubjects: true,
         distributionRule: true,
-      ).courses.single.containsKey('enrollment'),
-      isFalse,
-    );
-    expect(
-      admissionCourses(
-        [counted],
-        5,
-        distributionRule: true,
-        enrollment: true,
-      ).courses.single['enrollment'],
-      1,
-    );
-    final noRank = GradeCourse(
-      id: five.id,
-      revision: 1,
-      context: five.context,
-      values: {...five.values}..remove('rank_grade'),
-    );
-    final row = admissionCourses(
-      [noRank],
-      5,
-      distributionRule: true,
-    ).courses.single;
-    expect(row['grade'], isNull);
-    expect(row['kind'], 'career');
+        rankFirst: true,
+      );
+      expect(batch.incomplete, 2);
+      expect(batch.courses.map((c) => c['kind']), [
+        'rank',
+        'rank',
+        'career',
+        'career',
+      ]);
+      expect(batch.courses.map((c) => c['grade']), [4, 3, null, null]);
+      expect(batch.courses.map((c) => c['achievement']), [
+        null,
+        null,
+        'D',
+        'E',
+      ]);
+      expect(batch.courses.first.containsKey('achievement'), isFalse);
+      expect(batch.courses.last.containsKey('grade'), isFalse);
+      if (scale == 9) {
+        expect(
+          admissionCourses(
+            [d, e],
+            9,
+            allSubjects: true,
+            distributionRule: true,
+          ).incomplete,
+          2,
+        );
+      }
+    }
   });
+  test(
+    'only eligible courses leave the grade repository, with no raw scores or identifiers',
+    () {
+      expect(admissionCourses([_grade()], 9).courses.single, {
+        'name': '독서',
+        'subject': '국어',
+        'year': 2,
+        'term': 1,
+        'scale': 9,
+        'kind': 'rank',
+        'category': 'general',
+        'credits': 3,
+        'grade': 2,
+      });
+      final checked = admissionCourses([
+        _grade(),
+        _grade(scale: 5, category: 'convergence'),
+        _grade(scale: 5, achievement: null),
+        _grade(scale: 5, name: '과학탐구실험1'),
+        _grade(scale: 5, category: 'career'),
+      ], 5);
+      expect(checked.incomplete, 1);
+      expect(checked.courses.last['achievement'], 'B');
+      expect(checked.courses.last['grade'], 2);
+      final regional = admissionCourses(
+        [_grade(category: 'career')],
+        9,
+        distributionRule: true,
+      );
+      expect(regional.courses.single['grade'], 2);
+      expect(regional.courses.single['kind'], 'career');
+      final five = _grade(scale: 5, category: 'convergence');
+      final counted = GradeCourse(
+        id: five.id,
+        revision: 1,
+        context: five.context,
+        values: {...five.values, 'enrollment_count': 1},
+      );
+      expect(
+        admissionCourses(
+          [counted],
+          5,
+          distributionRule: true,
+        ).courses.single.containsKey('enrollment'),
+        isFalse,
+      );
+      expect(
+        admissionCourses(
+          [counted],
+          5,
+          distributionRule: true,
+          enrollment: true,
+        ).courses.single['enrollment'],
+        1,
+      );
+      final noRank = GradeCourse(
+        id: five.id,
+        revision: 1,
+        context: five.context,
+        values: {...five.values}..remove('rank_grade'),
+      );
+      final row = admissionCourses(
+        [noRank],
+        5,
+        distributionRule: true,
+      ).courses.single;
+      expect(row['grade'], isNull);
+      expect(row['kind'], 'career');
+    },
+  );
   if (admissionsScoreEnabled) {
     testWidgets('combined LAB category must be split before import', (t) async {
       await _start(
@@ -612,7 +682,7 @@ void main() {
         await _tap(t, '공식 입결 · 비교 가능');
         await _tap(t, '공식 입결 · 비교 가능');
         expect(events.events.where((e) => e == 'admission_compare').length, 1);
-        final practice = find.text('수학 · 오답과 맞춤 학습');
+        final practice = find.text('수학 · 미적분 · 오답과 맞춤 학습');
         expect(practice, findsOneWidget);
         await _reveal(t, practice);
         await _shot(t, 'synthetic-study-$width');

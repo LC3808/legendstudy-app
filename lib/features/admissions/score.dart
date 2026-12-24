@@ -320,7 +320,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       examHint = null;
       values.removeWhere(
         (k, _) => RegExp(
-          r'^(g_.*|ko|math|inq[12]|type[12]|english|history|required|exam_year|converted[12]|table_ok|math_kind|inq[12]_kind|subjects_ok|sat|science|calculus|(?:ko|math|inq[12])_max|mean|same_basis)$',
+          r'^(g_.*|ko|math|inq[12]|type[12]|english|history|attended|kind[12]|sitting|max_ko|max_math|stream|required|exam_year|converted[12]|table_ok|math_kind|inq[12]_kind|subjects_ok|sat|science|calculus|(?:ko|math|inq[12])_max|mean|same_basis)$',
         ).hasMatch(k),
       );
       values['exam_kind'] = kind;
@@ -329,6 +329,11 @@ class _CalculatorState extends ConsumerState<_Calculator> {
         if (source.year != null) values['exam_year'] = source.year;
         for (final field in rows(rule['fields'])) {
           final key = field['key'] as String;
+          if (key == 'attended' &&
+              field['label'] == '한국사에 응시했나요?' &&
+              source.grades.containsKey('history')) {
+            values[key] = 1;
+          }
           if (source.grades.containsKey(key)) values[key] = source.grades[key];
         }
       }
@@ -693,7 +698,12 @@ class _CalculatorState extends ConsumerState<_Calculator> {
               mode == 0
                   ? Text('성취도 ${c['achievement']}')
                   : choices(
-                      (scale == 5 ? 'ABCDE' : 'ABC').split(''),
+                      (scale == 5 ||
+                                  rule['formula'] ==
+                                      'rank_or_achievement_attendance'
+                              ? 'ABCDE'
+                              : 'ABC')
+                          .split(''),
                       'ABCDE'.indexOf(c['achievement'] as String),
                       (index) => adjust(i, 'achievement', 'ABCDE'[index]),
                     ),

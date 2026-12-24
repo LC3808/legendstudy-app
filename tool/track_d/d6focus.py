@@ -123,14 +123,23 @@ def additions(base):
 
 # Same published table and track. Preserve both D5 identifiers in the history
 # view, but never offer students a second, minimum-only version of the rule.
-ALIASES={'adiga-2027-78-recommended':'x27-78-hum','adiga-2027-203-recommended':'x27-203-school'}
+# Both old 5-band coefficient examples are now covered by the full Jeju
+# course calculation. A minimum belongs to the destination cohort only.
+JEJU_EXAMPLES={'p28-jj-relative','p28-jj-fusion'}
+ALIASES={**dict.fromkeys(sorted(JEJU_EXAMPLES),'d5region-p28-617-3-5'),'adiga-2027-78-recommended':'x27-78-hum','adiga-2027-203-recommended':'x27-203-school'}
 
 
 def school27(base):
     for old,canonical in ALIASES.items():
         a,b=base[old],base[canonical]
         assert a['source']['sha256']==b['source']['sha256'] and b['complete']
-        assert all(a[k]==b[k] for k in ('minimum','campus','year','phase','track','university_id'))
+        assert all(a[k]==b[k] for k in ('campus','year','phase','track','university_id'))
+        if old in JEJU_EXAMPLES:
+            assert a['scale']==b['scale']==5 and not a.get('minimum')
+            assert set('국어국문학과 영어영문학과 사학과 철학과 경제학과'.split()) <= set(
+                b['scope'].split(':')[1].split(' · ')[0].split(', '))
+        else:
+            assert a['minimum']==b['minimum']
     # The portal combines both streams. The guide has different exam checks,
     # but the same grade weights. Do not substitute one stream's eligibility.
     a,b=base['x27-ewha-hum'],base['x27-ewha-nat']

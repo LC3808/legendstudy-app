@@ -1,3 +1,142 @@
+-- Shared 2027 inquiry conversion. Official tables are private, keyed by
+-- percentile and (where relevant) inquiry domain or admission group.
+create function app96_private.d6exam_table27(r jsonb,v jsonb) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare
+ family text:=r->>'table_id'; program text:=r->>'program';
+ a numeric:=(v->>'ko')::numeric; b numeric:=(v->>'math')::numeric;
+ en numeric:=(r->'english'->>((v->>'english')::int-1))::numeric;
+ hist numeric:=(r->'history'->>((v->>'history')::int-1))::numeric;
+ ca int:=coalesce((v->>'stream')::int,0); sitting int:=coalesce((v->>'sitting')::int,0);
+ art boolean:=family='ewha' and program='art';
+ use_k boolean:=not art or sitting<>4; use_m boolean:=not art or sitting<>3;
+ use_q boolean:=not art or sitting<>2;
+ q numeric:=0; boosted numeric:=0; mark numeric; amount numeric; factor numeric;
+ h1 numeric; h2 numeric; va numeric; vb numeric; vq numeric; best numeric; other numeric;
+ i int; group_id int; domain_id int; pct int;
+ parts jsonb:='{}'; missing text[]:='{}'; score numeric;
+begin
+ if art then
+   if v->>'english'='10' then en:=0; end if;
+   if sitting=0 then missing:=array_append(missing,'응시한 영역'); end if;
+ end if;
+ if use_k and a is null then missing:=array_append(missing,'국어 표준점수'); end if;
+ if use_m and b is null then missing:=array_append(missing,'수학 표준점수'); end if;
+ if en is null then missing:=array_append(missing,'영어 등급');
+ else parts:=parts||jsonb_build_object(case when family='ewha' and not art then '영어 환산(100점 기준)' else '영어' end,en); end if;
+ if not art then
+   if hist is null then missing:=array_append(missing,'한국사 등급');
+   else parts:=parts||jsonb_build_object(case when family='hufs' then '한국사 감점' else '한국사' end,hist); end if;
+ end if;
+ if (family in ('cau','hy') or (family='knu' and program='general') or (family='hufs' and program='b')) and ca=0 then
+   missing:=array_append(missing,'모집단위 구분');
+ end if;
+ if family='cau' and program='general' and coalesce((v->>'group27')::int,0)=0 then
+   missing:=array_append(missing,'모집군');
+ end if;
+ if use_q then
+   for i in 1..2 loop
+     pct:=(v->>('inq'||i))::int;
+     domain_id:=coalesce((v->>('kind'||i))::int,0);
+     if pct is null or (family<>'hufs' and domain_id=0) then
+       missing:=array_append(missing,'탐구 '||i||' 영역·백분위');
+       continue;
+     end if;
+     group_id:=case when family='ewha' then domain_id-1
+                    when family='hy' and ca in (2,4) then 2
+                    when family='hy' and ca=5 then 3
+                    when family='hy' and program='hum' then 1
+                    when family='cau' and v->>'group27'='2' then 1 else 0 end;
+     mark:=(r->'lookup27'->group_id->>pct)::numeric;
+     if mark is null then raise exception 'D6_INQUIRY_TABLE'; end if;
+     if family='knu' and program='mobile' and domain_id<>2 then
+       missing:=array_append(missing,'모바일AI공학전공 과탐 2과목 필수');
+     end if;
+     if family='ewha' then
+       mark:=mark/(r->'lookup27'->group_id->>100)::numeric;
+     end if;
+     factor:=case
+       when family='ewha' and program in ('nat','nursing') and domain_id=2 then 1.06
+       when family='hy' and program='nat' and ca=1 and domain_id=2 then 1.01
+       when family='hy' and program='nat' and ca=2 and domain_id=2 then 1.03
+       when family='knu' and ca in (2,4) and domain_id=2 then 1.05
+       when family='cau' and ((ca=1 and domain_id=1) or (ca=3 and domain_id=2)) then 1.05
+       else 1 end;
+     q:=q+mark;
+     boosted:=boosted+mark*factor;
+     if i=1 then h1:=mark*factor; else h2:=mark*factor; end if;
+   end loop;
+ end if;
+ if cardinality(missing)>0 then
+   return jsonb_build_object('score',null,'parts',parts,'missing',missing);
+ end if;
+ if family='ewha' then
+   if (use_k and a>139) or (use_m and b>139) then
+     missing:=array_append(missing,'2027학년도 국어·수학 최고점 139점 확인');
+   elsif art then
+     -- No phantom zero for a missing sitting. Only explicitly sat pairs compete.
+     best:=greatest(case when sitting in (1,2) then (a+b)/139 end,
+                    case when sitting in (1,3) then a/139+q/2 end,
+                    case when sitting in (1,4) then b/139+q/2 end);
+     score:=round(best*300+en,5);
+     parts:=parts||jsonb_build_object('상위 두 영역',round(best*300,5));
+   else
+     best:=((a+b)*300/139)+q*100+en*2+
+        coalesce((r->'human_history'->>((v->>'history')::int-1))::numeric,hist);
+     other:=(a*250+b*300)/139+boosted*125+en*2+hist;
+     if program in ('pharmacy','nursing') then
+       parts:=(parts-'한국사')||jsonb_build_object('인문 기준',round(best,5),'자연 기준',round(other,5));
+       score:=round(greatest(best,other),5);
+     else
+       score:=round(case when program='hum' then best else other end,5);
+       parts:=parts||jsonb_build_object('탐구',round(case when program='hum' then q*100 else boosted*125 end,5));
+     end if;
+   end if;
+ elsif family='hy' then
+   if a>139 or b>139 then
+     missing:=array_append(missing,'2027학년도 국어·수학 최고점 139점 확인');
+   else
+     va:=a*(case when program='nat' then 225 else 315 end)/139;
+     vb:=b*(case when program='nat' then 360 when ca>2 then 315 else 270 end)/139;
+     vq:=(greatest(h1,h2)*1.2+least(h1,h2)*0.8)
+         *(case when program='hum' and ca>2 then 180 else 225 end)
+         /(2*(r->'lookup27'->group_id->>100)::numeric);
+     score:=round(va+vb+vq+en+hist,6);
+     va:=round(va,6); vb:=round(vb,6); vq:=round(vq,6);
+   end if;
+ elsif family='hufs' then
+   if v->>'max_ko' is null or v->>'max_math' is null or
+      (v->>'max_ko')::numeric<a or (v->>'max_math')::numeric<b then
+     missing:=array_append(missing,'국어·수학 최고 표준점수 확인');
+   else
+     va:=trunc(trunc(a/(v->>'max_ko')::numeric,6)*(case when ca=2 then 200 else 300 end),6);
+     vb:=trunc(trunc(b/(v->>'max_math')::numeric,6)*(case when program='a' then 300 else 350 end),6);
+     vq:=trunc(trunc(q/(2*(r#>>'{lookup27,0,100}')::numeric),6)*(case when ca=2 then 300 else 200 end),6);
+     score:=va+vb+vq+en+hist;
+   end if;
+ elsif family='cau' then
+   va:=round(a*(case when program='art' or ca=1 then 1.75 else 1.5 end),3);
+   vb:=round(b*(case when program='art' or ca=1 then 1.5 when ca=2 then 2 else 1.75 end),3);
+   vq:=round(boosted*(case when program='general' and ca=2 then 1.5 else 1.75 end),3);
+   score:=round((va+vb+vq+en+hist)*(case when program='art' and ca=1 then .8 else .9 end),3);
+   if not (program='art' and ca=1) and v->>'attendance27'='1' and v?'absences' then
+     amount:=case when (v->>'absences')::int<=4 then 100 when (v->>'absences')::int<=9 then 99.5 else 99 end;
+     parts:=parts||jsonb_build_object('출결(수능과 별도)',amount,'수능과 출결 합계',score+amount);
+   end if;
+ elsif family='knu' then
+   va:=a*(case ca when 1 then 1.5 when 2 then 1 when 0 then 1 else 1.25 end);
+   vb:=b*(case ca when 1 then 1 when 2 then 1.5 when 0 then 1.5 else 1.25 end);
+   vq:=boosted;
+   score:=round((va+vb+en+vq)*1000/800+hist,3);
+ else raise exception 'D6_UNKNOWN_INQUIRY';
+ end if;
+ if va is not null then
+   parts:=parts||jsonb_build_object('국어',va,'수학',vb,'탐구',vq);
+ end if;
+ return jsonb_build_object('score',score,'parts',parts,'missing',missing);
+end $$;
+revoke all on function app96_private.d6exam_table27(jsonb,jsonb) from public,anon,authenticated;
+
 -- D6 CSAT score only. Never combine assessment/interview scores or estimate
 -- unavailable maxima. Field domains and score year are enforced in d6_result.
 create function app96_private.d6exam(r jsonb,v jsonb) returns jsonb
@@ -15,6 +154,7 @@ declare
  sci int:=coalesce((v->>'science_count')::int,0); is_natural boolean:=coalesce(idx>=3,false);
  kind int; grade int; raw_score int; penalty int; science_sum numeric:=0;
 begin
+ if mode='table27' then return app96_private.d6exam_table27(r,v); end if;
  if hi is not null then
    parts:=parts||jsonb_build_object(case when r#>>'{history,8}' like '-%' then '한국사 감점' else '한국사 가산점' end,hi);
    total:=hi;
@@ -165,6 +305,23 @@ begin
      total:=total+bonus;
    end if;
  end if;
+ if mode='ginue' then
+   -- The history penalty is against 1,000, never the 900-point CSAT component.
+   hi:=0;
+   if r?'history_total' then
+     hi:=(r->'history_total'->>((v->>'history')::int-1))::numeric;
+     if hi is null then missing:=array_append(missing,'한국사 등급');
+     else parts:=parts||jsonb_build_object('한국사 감점(총점 기준)',hi); end if;
+   end if;
+   if v?'absences' and v?'late_count' then
+     grade:=(v->>'absences')::int+(v->>'late_count')::int/3;
+     points:=(array[100,99,98,97,96,95,94,92,90])[least(9,1+(grade+1)/3)];
+     parts:=parts||jsonb_build_object('출결(수능과 별도)',points);
+     if cardinality(missing)=0 then
+       parts:=parts||jsonb_build_object('출결 반영 총점(1,000점 만점)',total+points+hi);
+     end if;
+   end if;
+ end if;
  if cardinality(missing)=0 then
    if mode='pnu27' then total:=least(1000,trunc(total,4)); end if;
    if mode='snu' then
@@ -188,3 +345,13 @@ language sql immutable set search_path='' as $$
  end
 $$;
 revoke all on function app96_private.d6exam_minimum(jsonb,jsonb) from public,anon,authenticated;
+
+-- The 2028 general program has independent school and CSAT components.
+-- Keep available components visible when either side is incomplete.
+create function app96_private.d6_combined(r jsonb,v jsonb) returns jsonb
+language sql immutable set search_path='' as $$
+ select jsonb_build_object('score',(school->>'score')::numeric+(exam->>'score')::numeric,
+     'parts',(school->'parts')||(exam->'parts'),'missing',(school->'missing')||(exam->'missing'))
+ from (select app96_private.d6_checked_terms(r,v) school, app96_private.d6exam(r->'exam_part',v) exam) x
+$$;
+revoke all on function app96_private.d6_combined(jsonb,jsonb) from public,anon,authenticated;

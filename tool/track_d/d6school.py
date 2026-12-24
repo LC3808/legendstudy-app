@@ -29,6 +29,7 @@ PLANS = {
     '가천': ('[경기][본교]', [6,9], 'medical_credit', 100, (5,9)),
     '홍익': ('[서울][본교]', [9], 'achievement_ten', None, (5,)),
     '숭실': ('[서울][본교]', [19,38,39], 'career_three', None, (5,)),
+    '경인교육': ('[인천][본교]', [2,3,4], 'rank_or_achievement_attendance', 1000, (5,9)),
 }
 IDS = {
     '부산': '550-3 550-4 550-5 550-6 550-7 551-3 551-4 551-5 551-6 551-7 551-8 551-9 552-3 552-4 552-5 552-6',
@@ -41,12 +42,14 @@ IDS = {
     '성균관': '567-4 567-5',
     '덕성여자': '538-5 538-6 538-7',
     '명지': '549-3 549-5',
-    '가천': '463-5 463-6 463-7 gc-ach',
+    '가천': '463-3 463-4 463-5 463-6 463-7 gc-ach',
     '홍익': '660-6 661-6',
     '숭실': '577-5',
+    '경인교육': '495-11',
 }
 
 HWP_LOCATOR = {
+    '경인교육': '인쇄면 2~4쪽 수시 학교장추천전형 지원 자격·수능 최저·교과성적 및 출결 반영표',
     '성균관': '추천인재 전형 3. 나. 학생부 정량평가 평가 방법 · 공통·선택',
     '명지': '학교장추천전형 · 학생부 교과 반영방법 나~마 · 출결 반영방법',
     '인천': '학생부교과(교과성적우수자전형) · 학교생활기록부 교과성적 산출방법 및 환산점수표',
@@ -114,6 +117,7 @@ def archive_members():
                     sha256=sha256(bundle.read(member)).hexdigest(), published='2026-05-15', revised=None,
                     url=f'https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId={file_id:020d}&fileSn={sn}')
     assert wanted == set(members)
+    assert members['경인교육대학교[인천][본교]']['sha256']=='73662d09584ebe11f0095fe14d58046489900f5396472002b9ec332cc9d847bf'
     assert members['명지대학교[서울][제2캠퍼스]']['sha256']==members['명지대학교[경기][본교]']['sha256']
     return members
 
@@ -123,14 +127,28 @@ def policy(name, r):
     key = r['supersedes']
     old = r['scale']==9
     checks = r['checks']
+    if name=='경인교육':
+        attendance(r)
+        r.update(all_subjects=True, semesters=6 if old else 5,
+                 rank=[8,7,6,5,4,3,2,1,0] if old else [8,7,6,5,4],
+                 attendance_points=[100,99,98,97,96,95,94,92,90])
+        checks['principal']='출신 또는 소속 고등학교장의 추천을 받았나요?'
+        checks['cohort']=('국내 고교 2015 개정 교육과정 전 6학기를 이수한 2021년 이후 졸업자인가요? 2020년에 고3 전 과정을 이수하고 그해 졸업한 경우도 포함해요.'
+            if old else '국내 고교 2022 개정 교육과정 전 5학기를 이수하는 졸업예정자인가요?')
+        checks['school_record']='학생부를 제출하고 5학기 이상 반영 교과 점수를 산출할 수 있나요?'
+        checks['eligible']='지원 불가 학교·과정 재학 이력과 학교폭력 조치사항(1~9호) 등 부적격 사유가 없나요?'
+        return f'전 교과 {r["semesters"]}학기를 반영해요. 석차등급을 우선하고 없으면 성취도를 써요. 교과는 500점에 학점 가중평균의 50배를 더해요. 미인정 지각·조퇴·결과 합계 3회는 결석 1일이에요. 교과 900점과 출결 100점을 합산해요.'
     if name=='가천':
         if key=='p28-gc-ach':
             assert r['career']==[100,100,99.5,70,70] and r['subjects']==['사회','과학']
             r.update(formula='gc-ach',achievement_only=True)
             checks['cohort']='2028년 2월 국내 고교 졸업예정자인가요?'
             return '1단계는 사회·과학 성취도 상위 10과목의 학점 가중평균이에요. 2단계는 1단계 50%와 면접 50%이며 면접은 계산하지 않아요. 수능 최저는 없어요.'
-        assert r['subjects']==['국어','수학','영어','과학']
         r['rank']=[100,99.4,99,98.3,98,97.2,85,60.1,30] if old else [100,99,98,80,30]
+        if key in ('p28-463-3','p28-463-4'):
+            r.update(formula='excluded_groups',complete=False)
+            return '3학년 1학기까지 석차가 있는 국수영과 사회·과학에서 각각 5과목을 빼고 학점으로 가중해요. 어느 과목을 제외해도 값이 같은 경우에만 교과점수를 표시해요.'
+        assert r['subjects']==['국어','수학','영어','과학']
         return '의예·한의예·약학은 국어·수학·영어·과학의 석차등급이 있는 전 과목을 3학년 1학기까지 학점으로 가중해요. 일반 모집단위의 각 5과목 제외 규정을 적용하지 않아요.'
     if name=='홍익':
         choose(r,'인문·예술학과·자율전공(인문·예능)' if key=='p28-660-6' else '인문·자율전공(인문·예능)',
@@ -216,6 +234,38 @@ def policy(name, r):
     raise ValueError(name)
 
 
+def refine(rows):
+    """Preserve R3 keys, courses, semesters, minimums and verified plan references."""
+    notes={
+        'career_four':'자유전공은 사회와 과학을 나눠 상위 4개를 확인해요. 같은 등급의 학점이 다르면 임의로 고르지 않아요.',
+        'achievement_three':'석차등급 반영 과목이 10개 이하인 경우의 0점은 5학기 반영 성적을 모두 확인한 경우에만 계산해요.',
+        'attendance_credit':'미인정 결석만으로도 감점이 출결 10점 이상인 경우 출결은 0점이에요.',
+        'area_bonus':'과목마다 학점이 같은 교과는 국어·영어·수학·탐구의 반영비율을 적용해 가산 전 성적을 확인해요.',
+        'area_five':'교과별 학점이 같고 상위 5과목씩 갖춘 경우에 국어·영어·수학·탐구의 반영비율을 적용해 가산 전 성적을 확인해요.',
+    }
+    updated=set()
+    for r in rows:
+        formula=r.get('formula')
+        if r['mode']!='d6focus' or formula not in notes:
+            continue
+        assert not r['complete'] and r['year']==2028
+        r.update(mode='d6school',note=r['note']+' '+notes[formula])
+        if formula=='achievement_three':
+            next(x for x in r['fields'] if x['key']=='confirmed')['label']=(
+                '3학년 1학기까지 5학기 반영 과목을 모두 확인했나요? 빠진 석차등급이 있으면 0점으로 잘못 계산될 수 있어요.')
+        if formula in ('area_bonus','area_five'):
+            r['area_percent']=[[20,20,30,30],[20,30,30,20]]
+            r['checks']['rank_count']='반영 교과별로 석차등급이 있는 과목이 각각 3개 이상인가요?'
+            r['checks']['partial_record']='국내고 일부 이수자라면 교과별 이수 과목 수가 이수학기 수 이상인가요? 해당하지 않으면 예를 선택하세요.'
+            if formula=='area_five':
+                r['checks']['partial_record']=r['checks']['partial_record'].replace('일부 이수자라면','일부 이수자 또는 조기졸업자라면')
+                r['checks']['graduated']='2005년 2월 이후 졸업했고 대학의 지원 제한 대상에 해당하지 않나요?'
+            r['fields'] += [field(k,q,options=CHECK) for k,q in r['checks'].items()
+                            if k not in {f['key'] for f in r['fields']}]
+        updated.add(formula)
+    assert updated==notes.keys()
+
+
 def additions(base):
     members = archive_members()
     for name,key,pages,suffixes,checks,note in CHECKS_ONLY:
@@ -236,7 +286,7 @@ def additions(base):
         for suffix in IDS[name].split():
             row=base['p28-'+suffix]
             assert row['university']==name+'대학교' and row['year']==2028
-            assert row['mode']==('x28school' if name=='가천' else 'x28minimum')
+            assert row['mode']==('x28school' if name=='가천' and suffix not in ('463-3','463-4') else 'x28minimum')
             for scale in scales:
                 if suffix=='gc-ach' and scale==9:
                     continue  # Graduates require raw scores, never use achievement ratings.
@@ -258,9 +308,43 @@ def additions(base):
                     prompt='5학기 중 원점수·평균이 있는 반영 대상 과목만 빠짐없이 선택했나요?'
                 if name=='명지':
                     prompt='등급과 성취도가 모두 없는 가산 전용 과목이 없고 이수학점을 모두 확인했나요?'
+                if r['formula']=='excluded_groups':
+                    prompt='국어·수학·영어·사회·과학의 석차등급 과목을 제외하기 전 상태로 모두 선택했나요?'
                 if not any(f['key']=='confirmed' for f in r['fields']):
                     r['fields'].append(field('confirmed',prompt,options=['확인 전','확인했어요']))
                 existing={f['key'] for f in r['fields']}
                 r['fields'] += [field(k,q,options=CHECK) for k,q in r['checks'].items() if k not in existing]
-                r['note']=note+' 학교폭력 감점 전 시행계획 기준이에요. '+row['note'].split('시행계획')[0]
+                phase_note=' 시행계획 기준이며 지원 자격은 별도예요. ' if name=='경인교육' else ' 학교폭력 감점 전 시행계획 기준이에요. '
+                r['note']=note+phase_note+row['note'].split('시행계획')[0]
                 yield r
+
+
+def verified_tables(base):
+    """Reuse D2 conversion tables within the exact cohort covered by the plan."""
+    tech='796848a4d1eba2c6ee79f750a9d1c985476f9034c04a605f9f1d2493846fb5b5'
+    aat='b3de91d77dc7dbfaf56a4e883177d2e96e60cbef17bdd6339d073f227aa28b6b'
+    assert sha256((PRIVATE/'special/tech28.pdf').read_bytes()).hexdigest()==tech
+    assert sha256((PRIVATE/'expand28/knu.pdf').read_bytes()).hexdigest()==aat
+    seen=[]
+    for key,row in base.items():
+        if row['year']!=2028 or row['phase']!='수시':
+            continue
+        src=row['source']['sha256']
+        if src==tech and row.get('formula')=='weighted':
+            graduate=row.get('graduate',False)
+            assert row['scale']==(9 if graduate else 5)
+            assert row['rank']==([100,99,95,85,80,55,50,40,20] if graduate else [100,95,80,50,20])
+            assert row['career']==([92,75,30] if graduate else [100,92,80,50,20])
+            note=' 교과 100점 기준으로 이수단위를 반영해요. 학폭 감점 전이며 소수 둘째 자리 표시는 참고용이에요.'
+            if graduate and row['achievement_only']:
+                note+=' 졸업생 성취수준 D·E는 점수표가 없어 계산하지 않아요.'
+        elif src==aat and row['track']=='논술(AAT전형)':
+            assert row['formula']=='knu' and row['rank']==[150,140,130,100,0] and row['scale']==5
+            assert not any(n in row['scope'] for n in ('생태환경대학','과학기술대학','자율미래인재학부'))
+            note=' 교과 150점만 계산해요. 논술 350점은 별도이며 전형 총점은 500점이에요.'
+        else:
+            continue
+        seen.append(src)
+        yield dict(row,id='d6t-'+key,supersedes=key,revision='d-20261224.6',
+                   complete=True,checked_terms=6 if row.get('graduate') else 5,note=row['note']+note)
+    assert seen.count(tech)==12 and seen.count(aat)==8

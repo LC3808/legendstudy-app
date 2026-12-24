@@ -11,7 +11,7 @@ def check(r, v, expected=None):
     global count
     count += 1
     small = {k: r[k] for k in ('mode', 'scale', 'formula', 'fields', 'year')}
-    small['fields'] = [r['fields'][0]]
+    small['fields'] = r['fields'][:2] if r['formula'] in ('d5cmp_seoultech25','d5cmp_kmu23','d5cmp_inu25') else r['fields'][:1]
     print(f"""do $$declare n numeric;
       begin
       n:=app96_private.d6compare({sql(small)}, {sql(v)});
@@ -29,7 +29,12 @@ def sample(r):
                     achievement='B', distribution={'A': 20, 'B': 40, 'C': 40})
     del elective['grade']
     extras = [dict(elective, name='기하'+str(i)) for i in range(3)]
-    if f == 'pnu23':
+    if f == 'seoultech25':
+        for rank in ranks:
+            rank['credits'] = 18
+    elif f == 'ajou25':
+        ranks += [dict(t,name=a,subject=a,year=1,term=2) for a in ('국어','영어','사회','과학')]
+    elif f == 'pnu23':
         for name in ('국어', '수학', '영어', '통합사회', '통합과학', '한국사'):
             ranks.append(dict(t, name=name, subject=name.replace('통합', ''), year=1, term=2))
         ranks += [dict(t, name='국어선택'+str(i), subject='국어', year=2, term=2) for i in range(5)]
@@ -44,7 +49,7 @@ def sample(r):
         for course in extras:
             course['achievement'] = 'A'
     v = dict(exam_kind='manual', same_basis=1, department=0, courses=ranks+extras)
-    if f in ('uos23', 'pnu23', 'ssu', 'inha', 'hongik24'):
+    if f in ('uos23', 'pnu23', 'ssu', 'inha', 'hongik24', 'seoultech25', 'inu25', 'kmu23'):
         v['series'] = 1
     return v
 
@@ -101,6 +106,7 @@ if __name__ == '__main__':
         v = sample(r)
         cs = v['courses']
         expected = dict(ssu=95, uos23=979, inha=998, korea=78.88, korea25=79, hongik24=95.4, ew23=760,
+                        kmu23=990, inu25=2, cnu25=86.25, smwu25=862.5, ajou25=98.925, seoultech25=989.38,
                         pnu23=99, sg23=760, hy23=971.25, all=2)[f]
         check(r, v, expected)
         check(r, dict(v, courses=[], mean=2), 2)
@@ -118,6 +124,35 @@ if __name__ == '__main__':
             check(r, ssu(r), 96.469 if year==2023 else 95.899)
             check(r, dict(v, series=3), 95)
             check(r, dict(v, series=4), 95)
+        if f=='kmu23':
+            check(r, dict(v, courses=[dict(c,grade=6) for c in cs[:5]]), 700)
+            check(r, dict(v, courses=[dict(c,subject='과학') for c in cs[:5]]))
+            natural = [dict(c,subject='과학') for c in cs[:5]]
+            idx = r['fields'][1]['options'].index('AI빅데이터융합경영학과[자연]')
+            check(r, dict(v, series=2, courses=natural))
+            check(r, dict(v, series=2, department=idx, courses=natural), 990)
+        if f=='seoultech25':
+            idx = r['fields'][1]['options'].index('건축학부건축학전공')
+            check(r, dict(v, department=idx))
+            check(r, dict(v, department=idx, series=3), 989.38)
+            check(r, dict(v, courses=cs[:5]), 990)
+            check(r, dict(v, courses=[dict(cs[0],credits=17)]+cs[1:5]))
+        if f=='smwu25':
+            check(r, dict(v, courses=cs[:-1]))
+            check(r, dict(v, courses=cs+[dict(cs[-1],name='진로 추가',credits=6)]), 850)
+        if f=='ajou25':
+            check(r, dict(v, courses=cs[:8]+cs[9:]))
+            check(r, dict(v, courses=cs+[dict(cs[-1],name='진로 동점',credits=4)]))
+        if f=='cnu25':
+            check(r, dict(v, courses=[dict(cs[0],subject='기타')]+cs[1:]))
+            check(r, dict(v, courses=cs[:-1]+[dict(cs[-1],distribution=None)]))
+            for ratio, result in [(96,90),(96.1,100),(4,20),(4.1,30)]:
+                dist={'A':100-ratio, 'B':ratio, 'C':0}
+                check(r, dict(v, courses=cs[:5]+[dict(cs[-1],credits=10,distribution=dist)]), (90+result)/2)
+        if f=='inu25':
+            idx = r['fields'][1]['options'].index('패션산업학과')
+            check(r, dict(v, department=idx, series=2))
+            check(r, dict(v, courses=[dict(cs[0],grade=3,credits=8)]+cs[1:]), 2.2)
         if f=='korea25':
             for n, grade, result in [
                 (1, 5, 80), (2, 4, 80), (2, 6, 75.2), (3, 5, 75.2), (4, 7, 56),
@@ -148,5 +183,5 @@ if __name__ == '__main__':
             check(r, dict(v, courses=cs[:-3]), 79.2)
         if f=='hy23':
             check(r, dict(v, courses=cs+[dict(cs[-1],credits=3,name='동점')]))
-    assert stats == {True:1218,False:160}
+    assert stats == {True:1302,False:808}
     print(f"select 'D6_COMPARE {count} cases checked'; rollback;")

@@ -13,7 +13,7 @@ count = 0
 def check(key, marks, points=None, **extra):
     global count
     count += 1
-    rid = 'd6e-' + (key if key.startswith(('adiga','d4special','guide-','d3special')) else 'p28-'+key)
+    rid = 'd6e-' + (key if key.startswith(('adiga','d4special','guide-','d3special','ewha-','knu-mobile')) else 'p28-'+key)
     if points is not None:
         extra['state'] = 'full'
     print(f"""do $$declare r jsonb; actual jsonb;
@@ -32,6 +32,19 @@ def omit(v, key):
 
 std = dict(ko=120, math=130, inq1=60, inq2=70, english=2, history=1)
 pct = dict(std, ko=90, math=80)
+check('495-12',omit(pct,'history'),742.5,minimum={'status':'unknown'})
+check('495-12',dict(pct,history=4),742.5,minimum={'status':'met'})
+check('495-12',dict(pct,history=5),742.5,minimum={'status':'unmet'})
+check('495-12',omit(pct,'inq2'))
+check('ginue-low',omit(pct,'history'))
+perfect=dict(ko=100,math=100,inq1=100,inq2=100,english=1,history=1)
+for i,(start,points) in enumerate([(0,100),(2,99),(5,98),(8,97),(11,96),(14,95),(17,94),(20,92),(23,90)]):
+    check('ginue-low',dict(perfect,history=i+1,absences=start,late_count=2),900,
+          minimum={'status':'none'},parts=[dict(label='출결 반영 총점(1,000점 만점)',
+                                               value=900+points-[0,0,0,0,2,4,6,8,10][i])])
+check('495-12',dict(perfect,absences=1,late_count=3),900,
+      parts=[dict(label='출결 반영 총점(1,000점 만점)',value=999)])
+
 for campus, scores in [('seoul',[131.75,132.75]), ('sejong',[129,133,132.75])]:
     rid = 'adiga-2027-212-'+campus
     check(rid, std)
@@ -160,4 +173,65 @@ for bad in [dict(subject1=0),dict(subject1=2),dict(science1=69),dict(science2=74
     check(gist,dict(v,**bad))
 for k in v:
     check(gist,omit(v,k))
+
+# Ewha, official worked examples pages 2–6. Table entries are from the
+# December 14 notice, including separate social and science denominators.
+v=dict(ko=119,math=129,inq1=86,inq2=92,kind1=1,kind2=2,english=2,history=2)
+for key,scores in [('hum',[831.4901,821.283605,830.20503,822.039834,822.993591]),
+                   ('nat',[844.765245,833.499838,843.441957])]:
+    rid='adiga-2027-203-'+key
+    check(rid,v)
+    for stream,score in enumerate(scores,1):
+        check(rid,dict(v,stream=stream),score)
+        check(rid,dict(v,stream=stream,inq1=92,inq2=86,kind1=2,kind2=1),score)
+ew='adiga-2027-163-'
+check(ew+'hum',v,924.03742)
+check(ew+'nat',dict(v,kind1=2),939.92848)
+check('ewha-nursing',v,933.88721)
+check('ewha-pharmacy',v,926.92807)
+art=dict(omit(v,'history'),sitting=1)
+check(ew+'art',art,557.59570)
+check(ew+'art',dict(omit(art,'ko'),sitting=4,english=10),552.59570)
+check(ew+'art',dict(art,sitting=0))
+check(ew+'art',omit(art,'english'))
+check(ew+'hum',dict(v,ko=140))
+check(ew+'nat',dict(v,kind2=0))
+check(ew+'hum',omit(v,'inq2'))
+
+w=dict(omit(omit(v,'kind1'),'kind2'),max_ko=139,max_math=139)
+check('adiga-2027-192-a',w,920.831)
+check('adiga-2027-192-b',dict(w,stream=1),917.73385)
+check('adiga-2027-192-b',dict(w,stream=2),925.91205)
+check('adiga-2027-192-b',w)
+check('adiga-2027-192-a',dict(w,max_math=127))
+
+for i,score in enumerate([673.725,683.997,676.85,680.872],1):
+    check('adiga-2027-5-general',dict(v,stream=i),score)
+check('knu-mobile',v)
+check('knu-mobile',dict(v,kind1=2,g_math=1,g_inq1=2,g_inq2=3),679.975,minimum={'status':'met'})
+check('knu-mobile',dict(v,kind1=2,g_math=1,g_inq1=3,g_inq2=3),679.975,minimum={'status':'unmet'})
+for group,scores in enumerate([[669.331,666.198,671.756],[676.121,671.855,678.496]],1):
+    for i,score in enumerate(scores,1):
+        check('guide-2027-cau-general',dict(v,stream=i,group27=group),score)
+check('guide-2027-cau-art',dict(v,stream=1),594.961)
+check('guide-2027-cau-art',dict(v,stream=2),664.281)
+check('guide-2027-cau-general',dict(v,stream=2))
+check('guide-2027-cau-general',dict(v,group27=1))
+for days,mark in [(4,100),(5,99.5),(9,99.5),(10,99)]:
+    check('guide-2027-cau-general',dict(v,stream=2,group27=2,attendance27=1,absences=days),671.855,
+          parts=[dict(label='출결(수능과 별도)',value=mark)])
+
+# CAU PDF p56 examples are explicitly illustrative. Isolate mock conversion values.
+for stream,group,score in [(3,1,711.194),(2,2,701.523)]:
+    count+=1
+    marks=dict(ko=134,math=136,english=2,history=5,inq1=96,inq2=99,kind1=2,kind2=2,stream=stream,group27=group)
+    print(f"""do $$declare r jsonb; actual jsonb;
+    begin
+      select rule into strict r from app96_private.d6_rules where id='d6e-guide-2027-cau-general';
+      r:=jsonb_set(jsonb_set(r,array['lookup27','{group-1}','96'],'65.34'),array['lookup27','{group-1}','99'],'67.24');
+      actual:=app96_private.d6_result(r,{sql(marks)},null,null);
+      if (actual->>'score')::numeric is distinct from {score} then
+        raise exception 'CAU guide {score} %', actual;
+      end if;
+    end$$;""")
 print(f"select 'D6_EXAM {count} cases checked'; rollback;")

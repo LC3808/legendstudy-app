@@ -10,6 +10,7 @@ part of 'admissions.dart';
   bool historical = false,
   bool relative = false,
   bool achievementOnly = false,
+  bool rankFirst = false,
 }) {
   final courses = <Json>[];
   var incomplete = 0;
@@ -39,11 +40,13 @@ part of 'admissions.dart';
                 .contains(RegExp('과학탐구실험|융합선택')))) {
       continue;
     }
-    final career =
-        achievementOnly ||
-        v['scheme'] == 'achievement' ||
-        (useBand && v['rank_grade'] == null) ||
-        v['category'] == 'career';
+    final grade = v['rank_grade'];
+    final career = rankFirst
+        ? grade == null
+        : achievementOnly ||
+              v['scheme'] == 'achievement' ||
+              (useBand && grade == null) ||
+              v['category'] == 'career';
     final credits = v['credits'] ?? v['units'];
     final rank = switch (v['scheme']) {
       'rank9' => 9,
@@ -62,10 +65,14 @@ part of 'admissions.dart';
         c['grade'] == null ||
         c['semester'] == null ||
         const {'retaken', 'substituted'}.contains(v['completion_status']) ||
-        (scale == 9 &&
-            (career && !(distributionRule && v['rank_grade'] != null)
-                ? !const {'A', 'B', 'C'}.contains(v['achievement'])
-                : v['rank_grade'] == null))) {
+        (rankFirst
+            ? grade == null
+                  ? !const {'A', 'B', 'C', 'D', 'E'}.contains(v['achievement'])
+                  : grade is! int || grade < 1 || grade > scale
+            : scale == 9 &&
+                  (career && !(distributionRule && grade != null)
+                      ? !const {'A', 'B', 'C'}.contains(v['achievement'])
+                      : grade == null))) {
       incomplete++;
       continue;
     }
@@ -87,11 +94,10 @@ part of 'admissions.dart';
         'distribution': v['achievement_distribution'],
       if (v['category'] != null) 'category': v['category'],
       'kind': career ? 'career' : 'rank',
-      if (career || scale == 5) 'achievement': v['achievement'],
+      if (career || (!rankFirst && scale == 5)) 'achievement': v['achievement'],
       if (!career ||
-          scale == 5 ||
-          (distributionRule && v['rank_grade'] != null))
-        'grade': v['rank_grade'],
+          (!rankFirst && (scale == 5 || (distributionRule && grade != null))))
+        'grade': grade,
     });
   }
   return (courses: courses, incomplete: incomplete);
@@ -123,6 +129,16 @@ class _ExamSource {
   final subjects = <String>{};
   final records = <MockResultRecord>[];
   void add(String? subject, int? grade) {
+    if (subject != null &&
+        const {
+          '국어 · 화법과 작문',
+          '국어 · 언어와 매체',
+          '수학 · 미적분',
+          '수학 · 기하',
+          '수학 · 확률과 통계',
+        }.contains(subject)) {
+      subject = subject.split(' · ').first;
+    }
     if (!subjects.add(subject ?? '')) {
       for (final key in switch (subject) {
         '국어' => ['g_ko'],
@@ -365,15 +381,20 @@ class _CoursePickerState extends State<_CoursePicker> {
         historical &&
         (chosen != null || years.length == 1) &&
         (chosen == null || chosen < firstEntry || chosen > lastEntry);
+    final rankFirst =
+        widget.rule['formula'] == 'rank_or_achievement_attendance';
     final data = admissionCourses(
       widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
       widget.scale,
-      distributionRule: const {
-        'd4region-school',
-        'd5region-school',
-        'd6school',
-        'd6focus',
-      }.contains(widget.rule['mode']),
+      rankFirst: rankFirst,
+      distributionRule:
+          widget.rule['formula'] == 'knu' ||
+          const {
+            'd4region-school',
+            'd5region-school',
+            'd6school',
+            'd6focus',
+          }.contains(widget.rule['mode']),
       enrollment: const {
         'choice_matrix',
         'career_four',
@@ -405,6 +426,7 @@ class _CoursePickerState extends State<_CoursePicker> {
     final rankOnly =
         widget.scale == 5 &&
         const {
+          'knu',
           'credit_trunc',
           'equal_groups',
           'rank_absence',
@@ -415,6 +437,11 @@ class _CoursePickerState extends State<_CoursePicker> {
           'rank_85',
           'attendance_50',
         }.contains(widget.rule['formula']);
+    final weighted = widget.rule['formula'] == 'weighted';
+    bool usesAchievement(Json course) =>
+        weighted &&
+        (widget.rule['achievement_only'] == true ||
+            course['category'] == 'career');
     final missingEnrollment =
         widget.rule['formula'] == 'd5cmp_korea25' &&
         included.any(
@@ -429,6 +456,7 @@ class _CoursePickerState extends State<_CoursePicker> {
         widget.scale == 5 &&
             included.any(
               (c) =>
+                  (weighted && !usesAchievement(c) && c['grade'] == null) ||
                   (c['grade'] == null &&
                       !(c['kind'] == 'career' &&
                           (widget.rule['achievement_only'] == true ||
@@ -437,9 +465,12 @@ class _CoursePickerState extends State<_CoursePicker> {
                                 'd6school',
                                 'd6focus',
                               }.contains(widget.rule['mode']) ||
+                              widget.rule['formula'] == 'knu' ||
                               widget.rule['formula'] == 'gc-ach' ||
                               widget.rule['formula'] == 'weighted'))) ||
                   !rankOnly &&
+                      (!weighted || usesAchievement(c)) &&
+                      !(rankFirst && c['grade'] != null) &&
                       !const {
                         'A',
                         'B',
@@ -500,7 +531,7 @@ class _CoursePickerState extends State<_CoursePicker> {
                           '${row['credits']}학점',
                           if (widget.scale == 9)
                             row['grade'] == null
-                                ? '진로 ${row['achievement']}'
+                                ? '${rankFirst ? '성취도' : '진로'} ${row['achievement']}'
                                 : '${row['grade']}등급',
                         ]),
                       ),
@@ -521,19 +552,24 @@ class _CoursePickerState extends State<_CoursePicker> {
                         }),
                       ),
                     if (c != null && widget.scale == 5) ...[
-                      if (!(const {
-                            'd4region-school',
-                            'd5region-school',
-                            'd6school',
-                            'd6focus',
-                          }.contains(widget.rule['mode']) &&
-                          row['grade'] == null))
+                      if (!usesAchievement(c) &&
+                          !(widget.rule['formula'] == 'knu' &&
+                              row['grade'] == null) &&
+                          !(const {
+                                'd4region-school',
+                                'd5region-school',
+                                'd6school',
+                                'd6focus',
+                              }.contains(widget.rule['mode']) &&
+                              row['grade'] == null))
                         choices(
                           [for (int j = 1; j <= 5; j++) '$j등급'],
                           (c['grade'] as int? ?? 0) - 1,
                           (j) => change(i, {...c, 'grade': j + 1}),
                         ),
-                      if (!rankOnly) ...[
+                      if (!rankOnly &&
+                          (!weighted || usesAchievement(c)) &&
+                          !(rankFirst && c['grade'] != null)) ...[
                         const Text('성취도'),
                         choices(
                           'ABCDE'.split(''),
@@ -548,7 +584,9 @@ class _CoursePickerState extends State<_CoursePicker> {
           ],
         ),
         Text(
-          rankOnly
+          rankFirst
+              ? '전 교과의 석차등급을 먼저 반영하고, 등급이 없을 때만 성취도를 써요.'
+              : rankOnly
               ? '석차등급이 있는 과목만 반영해요. 반영 학기와 등급을 확인하세요.'
               : widget.scale == 5
               ? '도덕은 사회에 포함해요. 반영 과목과 필요한 등급·성취도를 확인하세요.'

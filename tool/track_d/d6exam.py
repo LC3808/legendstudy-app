@@ -15,6 +15,7 @@ ARCHIVE = {
     3: ('256178', 1, SHA),
 }
 SOURCES = {
+    '경인교육대학교': (1, '73662d09584ebe11f0095fe14d58046489900f5396472002b9ec332cc9d847bf', [1,5,6,7]),
     '서울대학교': (3, '8a59cc93fb77484064326e6c49826b333d9381dedfbdec21f7d615c3bb10a46e', [26,27,28,30]),
     '고려대학교': (1, '4ed751ac92c41ba021f7ce9aa333d075f655100a9ee73555df89467c74c08b6f', [24,25]),
     '부산대학교': (3, '26f818da23a00591c29ceeabf854fc5a0c1984545572de73583b70520ab09464', [20,31,32]),
@@ -100,6 +101,33 @@ def candidate(base, rid, formula, note, grade, history, *, variants=None, pct=Fa
 
 
 def additions(base):
+    # HWP printed pages. The in-quota route retains D2's independent minimum.
+    for special in (False, True):
+        rid = 'p28-495-12'
+        seed = deepcopy(base[rid])
+        checks = {'graduate':'고교 졸업(예정)자 또는 동등 이상 학력이 있나요?',
+                  'exam':'2028학년도 수능의 반영 영역에 모두 응시했나요?'}
+        if special:
+            del seed['minimum']
+            seed['track'] = '수능(저소득층학생전형)'
+            checks['basis']='시행계획 5쪽의 수급자·차상위·한부모가족 지원 조건 중 하나를 충족하나요?'
+        row = candidate({rid:seed},rid,'ginue',
+            ('나군 정원 외 7명. 최저는 없고 한국사 5~9등급은 총점에서 2~10점을 빼요.' if special
+             else '나군 정원 내 171명(수시 이월 전).')+
+            ' 수능 900점 기준이에요. 학생부 출결을 입력하면 출결(100점 만점)을 반영한 총점도 보여 드려요.'
+            ' 졸업예정자는 5학기, 졸업자는 6학기 기준이며 미인정 지각·조퇴·결과 3회는 결석 1일이에요.'
+            ' 학교폭력 조치 1~9호는 부적격이에요.',
+            [100,95,90,85,80,75,70,65,60],None,pct=True,maximum=900,checks=checks)
+        row['source']['section']='정시 나군 모집인원·지원 자격·수능·출결·부적격 기준 (한글 문서 인쇄 쪽)'
+        row['factors']=[2.25,2.25,1.125,1.125,2.25]
+        row['fields'].extend([field('history','한국사 등급'),
+                              field('absences','학생부 미인정 결석 일수',0,1000),
+                              field('late_count','미인정 지각·조퇴·결과 합계(회)',0,3000)])
+        if special:
+            row.pop('supersedes')
+            row.update(id='d6e-p28-ginue-low',history_total=[0,0,0,0,-2,-4,-6,-8,-10])
+        yield row
+
     # Hongik merged cells span Korean and mathematics only. Sejong applicants
     # choose one; do not silently optimize across subjects or select art weights.
     for site in ('seoul','sejong'):
@@ -219,6 +247,8 @@ def additions(base):
 
     yield from tables27(base)
     yield gist27(base)
+    from d6exam_r4 import upgrades
+    yield from upgrades(base,candidate)
 
 
 def tables27(base):

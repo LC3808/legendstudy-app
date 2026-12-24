@@ -23,6 +23,19 @@ def merge(base,extra):
 def additions(base):
     rows=[r for m in (d6focus,d6school,d6exam,d6compare) for r in m.additions(base)]
     rows.extend(d6focus.school27(base))
+    rows.extend(d6school.verified_tables(base))
+    # Both fixed cohorts stay visible. The regular school path also supports
+    # a combined result, using the exact same 900-point general exam rule.
+    exam,=[r for r in rows if r['id']=='d6e-p28-knu-exam-1']
+    old=base['p28-knu-sch']
+    assert old['source']['sha256']==exam['source']['sha256'] and old['rank']==[100,99,97,94,0]
+    assert old['semesters']==6 and old['scale']==5 and exam['maximum']==910
+    rows.append(dict(old,id='d6t-p28-knu-sch',revision=REV,supersedes=old['id'],complete=True,
+        scope=old['scope']+' 및 수능 합산(예체능 제외)',maximum=1010,checked_terms=6,
+        source=dict(old['source'],pages=[44,45,48]),exam_part=exam,
+        fields=old['fields']+exam['fields'],
+        note=old['note']+' 일반학과는 교과 100점과 수능 900점을 더한 뒤 한국사 가산점 최대 10점을 반영해요. 예체능은 제외해요.'))
+    d6school.refine(rows)
     assert all(r['revision']==REV and len(r['source']['sha256'])==64 for r in rows)
     assert len({r['id'] for r in rows})==len(rows)
     return rows
@@ -40,6 +53,25 @@ def shift(code):
 def functions():
     code=re.sub(r'\bd5_(?!weighted|added)', 'd6_',d5.functions())
     pts="when r->>'mode' like 'd5region%' then app96_private.d5region(r,v)"
+    # Manual edits append revisions. Resolve each record first, then reject
+    # duplicate subjects after folding only known national exam variants.
+    code=once(code,"identity from public.manual_mock_scores where user_id=u",
+              """identity from (select distinct on (id) * from public.manual_mock_scores
+                 where user_id=u order by id,revision desc) latest""")
+    code=once(code,"with exams as (","with raw_exams as (")
+    code=once(code,"), recent as (select e,kind from exams", """), exams as (
+      select e,case when s in ('국어 · 화법과 작문','국어 · 언어와 매체','수학 · 미적분','수학 · 기하','수학 · 확률과 통계')
+        then split_part(s,' · ',1) else s end s,atime,kind,grade,identity from raw_exams
+    ), recent as (select e,kind from exams""")
+    code=once(code,"if not (v ?| array['g_ko'", """if r->>'attendance'='한국사에 응시했나요?' and g?'한국사' then
+    v:=v||'{"attended":1}'::jsonb;
+ end if;
+ if not (v ?| array['attended','g_ko'""")
+    code=once(code,"when r->>'mode' like 'x27%' then app96_private.x27(r,v)",
+        "when r?'checked_terms' then app96_private.d6_checked_terms(r,v) when r->>'mode' like 'x27%' then app96_private.x27(r,v)")
+    code=once(code,"when r?'checked_terms' then", "when r?'exam_part' then app96_private.d6_combined(r,v) when r?'checked_terms' then")
+    code=once(code,"r->>'mode' not in ('d4region-school'",
+              "r->>'formula' is distinct from 'knu' and r->>'mode' not in ('d4region-school'")
     code=once(code,pts,''.join(f"when r->>'mode'='{f}' then app96_private.{f}(r,v)\n "
             for f in ('d6focus','d6school','d6exam'))+pts)
     code=once(code,"r->>'mode'='d5gn' then app96_private.x28_minimum",
@@ -140,4 +172,4 @@ grant execute on function app96_private.d6_score(jsonb),app96_private.d6_progres
 
 
 if __name__=='__main__':
-    build(Path(sys.argv[1]) if len(sys.argv)>1 else OUT.parent/'app96_d6_r3')
+    build(Path(sys.argv[1]) if len(sys.argv)>1 else OUT.parent/'app96_d6_r4')

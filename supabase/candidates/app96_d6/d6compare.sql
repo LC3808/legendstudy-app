@@ -1,3 +1,126 @@
+-- 2025 admissions from the 2025 criterion and the following results edition.
+-- Kookmin 2023 uses the older rank-only policy. Read-only, with no fallback.
+create function app96_private.d6compare_r4(r jsonb, v jsonb) returns numeric
+language plpgsql immutable set search_path='' as $$
+declare
+ f text:=substr(r->>'formula',7);
+ yr int:=(r->>'year')::int;
+ series text:=coalesce(v->>'series','');
+ cs jsonb:=v->'courses';
+ unit_name text;
+ graduated boolean:=f in ('cnu25','smwu25');
+ c jsonb; term int; last_term int; mask int:=0;
+ subj text; idx int; i int; u numeric; p numeric; g int; a int;
+ sums numeric[]:=array[0,0,0,0,0]; credits numeric[]:=array[0,0,0,0,0];
+ d jsonb; pa numeric; pb numeric; pc numeric; pct numeric;
+ careers jsonb:='[]'; total numeric:=0; course record;
+begin
+ if (f='kmu23' and yr<>2023) or (f<>'kmu23' and yr<>2025)
+   or (f in ('inu25','kmu23') and series not in ('1','2'))
+   or (f='seoultech25' and series not in ('1','2','3')) then return null; end if;
+ -- Refuse a selection that conflicts with an explicit track label.
+ if f in ('inu25','seoultech25','kmu23') then
+  if coalesce(v->>'department','') !~ '^[0-9]{1,4}$' then return null; end if;
+  unit_name:=r#>'{fields,1,options}'->>((v->>'department')::int);
+  if unit_name is null
+   or (f='seoultech25' and ((unit_name='건축학부건축학전공')<>(series='3')))
+   or (f='seoultech25' and unit_name='자유전공학부(창의융합대학)' and series<>'2')
+   or (f='inu25' and unit_name in ('패션산업학과','디자인학부') and series<>'1')
+   or (unit_name ~ '(인문[)\]]?|_인문)$' and series<>'1')
+   or (unit_name ~ '(자연[)\]]?|_자연)$' and series<>'2') then return null; end if;
+ end if;
+ -- D5 enforces 9-grade transcripts, term coverage, consistent cohorts,
+ -- unique courses, credit bounds and explicit same-basis confirmation.
+ if app96_private.d5compare(r||jsonb_build_object('formula',
+    case when graduated then 'd5cmp_all' else 'd5cmp_hy25' end),v) is null then return null; end if;
+ last_term:=case when graduated and (cs#>>'{0,entry_year}')::int<yr-3 then 6 else 5 end;
+ for c in select * from jsonb_array_elements(cs) loop
+  term:=2*((c->>'year')::int-1)+(c->>'term')::int;
+  if term>last_term then continue; end if;
+  subj:=c->>'subject';
+  u:=(c->>'credits')::numeric;
+  if f='cnu25' then
+   if subj in ('체육','예술','음악','미술','교양') then continue; end if;
+   if subj not in ('국어','수학','영어','한국사','사회','과학','기술·가정','기술가정','제2외국어','한문') then return null; end if;
+  elsif subj not in ('국어','영어','수학','과학','사회','한국사') then continue;
+  end if;
+  if subj='한국사' and f in ('inu25','seoultech25') then subj:='사회'; end if;
+  if f in ('kmu23','inu25','seoultech25') and series<>'3'
+     and subj not in ('국어','영어','수학',case when series='1' then '사회' else '과학' end) then continue; end if;
+  if f='ajou25' and subj='한국사' then continue; end if;
+  idx:=case when f='ajou25' then array_position(array['국어','수학','영어','사회','과학'],subj) else 1 end;
+  if c->>'kind'='rank' then
+   g:=(c->>'grade')::int;
+   mask:=mask|(1<<(term-1));
+   p:=case f
+    when 'kmu23' then (array[100,99,98,95,90,70,50,30,0])[g]
+    when 'seoultech25' then (array[1000,990,980,970,960,800,500,250,0])[g]
+    when 'cnu25' then 110-10*g
+    when 'ajou25' then (array[100,99,98,95,90,85,75,65,0])[g]
+    else g end;
+   if f='inu25' then u:=1; end if;
+  else
+   if f in ('kmu23','inu25') then continue; end if;
+   if c->>'category' is null then return null; end if;
+   if c->>'category'<>'career' then continue; end if;
+   if coalesce(c->>'achievement','') not in ('A','B','C') then return null; end if;
+   a:=strpos('ABC',c->>'achievement');
+   if f='cnu25' then
+    if a=1 then p:=100;
+    else
+     d:=c->'distribution';
+     if jsonb_typeof(d) is distinct from 'object' or d-array['A','B','C']<>'{}'
+        or jsonb_typeof(d->'A') is distinct from 'number'
+        or jsonb_typeof(d->'B') is distinct from 'number'
+        or jsonb_typeof(d->'C') is distinct from 'number' then return null; end if;
+     pa:=(d->>'A')::numeric; pb:=(d->>'B')::numeric; pc:=(d->>'C')::numeric;
+     pct:=case a when 2 then pb+pc else pc end;
+     if least(pa,pb,pc)<0 or greatest(pa,pb,pc,pct)>100 or pa+pb+pc not between 99.9 and 100.1
+         or pct<>round(pct,1) or (array[pa,pb,pc])[a]=0 then return null; end if;
+     p:=100-10*(select count(*) from unnest(array[96,89,77,60,40,23,11,4]) n where pct<=n);
+    end if;
+   elsif f='seoultech25' then p:=(array[1000,980,960])[a];
+   else
+    careers:=careers||jsonb_build_object('area',idx,'lvl',a,'units',u);
+    continue;
+   end if;
+  end if;
+  credits[idx]:=credits[idx]+u;
+  sums[idx]:=sums[idx]+u*p;
+ end loop;
+ if mask<>(1<<last_term)-1 then return null; end if;
+ if f='smwu25' and jsonb_array_length(careers)<3 then return null; end if;
+ -- Sookmyung explicitly ranks ties by units. Ajou does not specify a
+ -- tie-break for unequal credits, so reject that particular boundary.
+ for course in
+  select *,row_number() over(partition by area order by lvl,units desc) pos,
+      min(units) over(partition by area,lvl) lo,max(units) over(partition by area,lvl) hi
+  from jsonb_to_recordset(careers) t(area int,lvl int,units numeric)
+ loop
+  if course.pos<=3 then
+   idx:=course.area;
+   if f='ajou25' and course.pos=3 and course.lo<>course.hi and
+      (select count(*) from jsonb_array_elements(careers) j
+       where (j->>'area')::int=idx and (j->>'lvl')::int<=course.lvl)>3 then return null; end if;
+   p:=case when f='ajou25' then (array[100,98,90])[course.lvl] else (array[1,3,5])[course.lvl] end;
+   credits[idx]:=credits[idx]+course.units;
+   sums[idx]:=sums[idx]+course.units*p;
+  end if;
+ end loop;
+ if f='ajou25' then
+  for i in 1..5 loop
+   if credits[i]=0 then return null; end if;
+   total:=total+sums[i]/credits[i];
+  end loop;
+  return total/5;
+ end if;
+ if credits[1]=0 or (f='seoultech25' and credits[1]<90) then return null; end if;
+ p:=sums[1]/credits[1];
+ return case f when 'smwu25' then (11-p)*100 when 'seoultech25' then round(p,2)
+  when 'kmu23' then p*10 when 'inu25' then p when 'cnu25' then p end;
+end $$;
+revoke all on function app96_private.d6compare_r4(jsonb,jsonb) from public,anon,authenticated;
+
 -- Keep the D5 input contract. Do not substitute a typed score for incomplete courses.
 create function app96_private.d6compare(r jsonb, v jsonb) returns numeric
 language plpgsql immutable set search_path='' as $$
@@ -11,6 +134,10 @@ declare
  d jsonb; pct numeric; pa numeric; pb numeric; pc numeric; converted numeric;
  scale numeric[]:=array[100,98,94,86,70,55,40,20,0];
 begin
+ if f in ('kmu23','inu25','ajou25','seoultech25','cnu25','smwu25') then
+  if cs is null or cs='[]' then return app96_private.d5compare(r,v); end if;
+  return app96_private.d6compare_r4(r,v);
+ end if;
  if f is null or f not in ('pnu23','uos23','hy23','sg23','ssu','korea','korea25','hongik24','ew23','inha')
     or cs is null or cs='[]' then return app96_private.d5compare(r,v); end if;
  if jsonb_typeof(cs)<>'array' or jsonb_array_length(cs)>256 then return null; end if;

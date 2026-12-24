@@ -11,6 +11,7 @@ from audit import PREVIOUS, rows
 from build import OUT, digest
 from d4_compare import SCOPE, compact, table_cells
 from rules import field
+from d6compare_r4 import comparisons as additional_comparisons
 
 REV = 'd-20261224.6'
 SRC = OUT / 'd6compare'
@@ -51,6 +52,8 @@ RULES = {
                  '반영점수100989586715030150', '반영점수1009790', '교과의과목70%+그외교과의과목30%'),
     # Konkuk 2023 and 2024 have a 1,000-point table with cuts around 697.
     # Do not reconstruct the 70% transcript component on an ambiguous scale.
+    (78, 2023): ('kmu23', 1000, '3학년 1학기까지 계열별 4개 교과의 석차등급을 반영해요. 전문교과와 성취도만 있는 과목은 제외해요.',
+                 '졸업자도3학년1학기까지만반영', '반영교과목이수단위×반영교과목석차등급별배점', '인문계열:국어/영어/수학/사회'),
     (120, 2023): ('sg23', 900, '졸업예정자 기준이에요. 한국사를 포함한 6교과의 석차등급과 성취도 분포를 이수단위로 가중해요.',
                   '최고점900점', '(9-등급평균)*100', '취득성취비율/2+성취도하단성취비율합계', '성취비율*단위수'),
     (203, 2023): ('hy23', 1000, '한국사 포함 6교과와 진로선택 상위 3과목을 반영해요. 동점으로 환산값이 달라지면 보류해요.',
@@ -93,7 +96,13 @@ def evidence(code, year):
                    url='https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000'
                        f'&searchSyr={year}&unvCd={code:07d}', sha256=expected, pages=[],
                    section='학생부교과 전형별 주요사항')]
-    if code == 163 and year == 2023:
+    if code == 78 and year == 2023:
+        key = '2ce40602c9d8bdbf7656a2e3df694a4566fac5c1dbd520104605c01fb1ef025d'
+        assert digest(SRC/'r4'/'km23.pdf') == key
+        result.append(dict(title='국민대학교 2023학년도 수시모집요강', sha256=key, pages=[75],
+                           url='https://admission.kookmin.ac.kr/datafiles/contents/2023_%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90_%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_220531.pdf',
+                           section='인쇄 67쪽 · 계열별 반영 교과와 석차등급별 배점'))
+    elif code == 163 and year == 2023:
         key = '057843cb84ab73c31834e1d32adc5c46643dd52d7f53b03da00c29c2ac69099f'
         assert digest(SRC/'ew23.pdf') == key
         result.append(dict(title='이화여자대학교 2023학년도 수시모집요강', sha256=key, pages=[46, 47],
@@ -184,7 +193,7 @@ def additions(base):
         r.update(id='d6-ref-'+sha256(prev['id'].encode()).hexdigest()[:16],
                  supersedes=prev['id'], revision=REV, school=True, all_subjects=policy in ('korea', 'korea25', 'uos23'),
                  scale=9, formula='d5cmp_'+policy)
-        if policy in ('pnu23', 'uos23', 'inha', 'ssu'):
+        if policy in ('pnu23', 'uos23', 'inha', 'ssu', 'kmu23'):
             opts = ['확인 필요', '인문', '자연']
             if policy == 'pnu23':
                 opts[1] = '인문·사회·체육'
@@ -198,6 +207,7 @@ def additions(base):
         yield r
     yield dongguk()
     yield from hongik()
+    yield from additional_comparisons(REV)
 
 
 def hongik():

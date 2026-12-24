@@ -14,6 +14,10 @@ def sites(base):
 def verified(r):
     rid=r.get('supersedes') if r['revision']=='d-20261224.6' else r['id']
     rid=rid or r['id']
+    if rid in ('d6e-ewha-nursing','d6e-ewha-pharmacy','d6e-knu-mobile'):
+        yield r['scope']
+    if rid=='d6e-p28-ginue-low':
+        yield '초등교육과'
     # Adiga 2027 recruit detail, positive seats only. No inferred Sogang quota.
     yield from {
         # sogang-na-A 29fee9e0dbfc7d27ff14f7aa4a483725806ec94708e986c600f02b258311f9bd
@@ -144,8 +148,7 @@ SCOPES={
     'p28-ssu-exam-2':('수능(일반전형)','경제학과 경영학부 수학과 물리학과 화학과 기계공학부 컴퓨터학부'),
     'p28-656-10':(None,'AI패션학부[야] 크리에이티브인문학부[야] 미래융합사회과학대학[야]'),
     'p28-gc-ach':(None,'유아교육학과 간호학과 치위생학과 물리치료학과 방사선학과 자유전공학부(자유전공)'),
-    'p28-jj-relative':(None,'국어국문학과 영어영문학과 사학과 철학과 경제학과'),
-    'p28-jj-fusion':(None,'국어국문학과 영어영문학과 사학과 철학과 경제학과'),
+    'd5region-p28-617-3-5':(None,'국어국문학과 영어영문학과 사학과 철학과 경제학과'),
 }
 
 
