@@ -315,6 +315,27 @@ void main() {
       }
     }
   }
+  test('historical comparisons use the replacement and omit raw scores', () {
+    final old = _grade(category: 'career');
+    final current = GradeCourse(
+      id: 'next',
+      revision: 1,
+      context: {...old.context, 'entry_year': 2022},
+      values: {...old.values, 'replaces_course_key': old.id, 'mean': 74},
+    );
+    final course = admissionCourses(
+      [old, current],
+      9,
+      historical: true,
+    ).courses.single;
+    expect(course['kind'], 'career');
+    expect(course['entry_year'], 2022);
+    expect(course['achievement'], 'B');
+    for (final key in ['grade', 'raw', 'mean', 'replaces_course_key', 'id']) {
+      expect(course.containsKey(key), isFalse);
+    }
+    expect(admissionCourses([current], 5, historical: true).incomplete, 1);
+  });
   test('only eligible courses leave the grade repository, with no raw scores or identifiers', () {
     expect(admissionCourses([_grade()], 9).courses.single, {
       'name': '독서',

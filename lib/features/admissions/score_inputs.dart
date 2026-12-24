@@ -12,7 +12,12 @@ part of 'admissions.dart';
 }) {
   final courses = <Json>[];
   var incomplete = 0;
+  final replaced = records
+      .map((r) => r.values['replaces_course_key'])
+      .whereType<String>()
+      .toSet();
   for (final row in records) {
+    if (replaced.contains(row.id)) continue;
     final v = row.values, c = row.context;
     final subject = switch ((v['subject_group'] as String?)?.trim()) {
       '도덕' => '사회',
@@ -328,6 +333,12 @@ class _CoursePickerState extends State<_CoursePicker> {
         .toList();
     final chosen = years.length == 1 ? years.single : year;
     final historical = '${widget.rule['formula']}'.startsWith('d5cmp_');
+    final lastEntry = historical ? (widget.rule['year'] as int) - 3 : 0;
+    final firstEntry = widget.rule['formula'] == 'd5cmp_sg' ? lastEntry : 2019;
+    final wrongYear =
+        historical &&
+        (chosen != null || years.length == 1) &&
+        (chosen == null || chosen < firstEntry || chosen > lastEntry);
     final data = admissionCourses(
       widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
       widget.scale,
@@ -380,7 +391,11 @@ class _CoursePickerState extends State<_CoursePicker> {
           }),
         ),
       ],
-      if (data.incomplete != 0)
+      if (wrongYear)
+        Text(
+          '이 입결은 ${firstEntry == lastEntry ? "$lastEntry년" : "$firstEntry~$lastEntry년"} 고교 입학생의 9등급제 내신만 비교할 수 있어요.',
+        )
+      else if (data.incomplete != 0)
         Text('등급·이수단위 확인이 필요한 ${data.incomplete}과목을 내신 LAB에서 확인하세요.')
       else if (courses.isEmpty && (years.length < 2 || year != null))
         const Text('반영할 성적을 내신 LAB에서 입력해 주세요.')
