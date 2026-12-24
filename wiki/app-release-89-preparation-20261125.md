@@ -827,3 +827,21 @@ fa792d71a65867c8722d6e2e9234371171df61c0a412a669a01ead72adb30617  01_preflight.s
 de9dd2177e131cec015e7acaa1940491319949f67ad5d394c924d1cbab36ff12  03_postflight.sql
 ed1b50351a7e8c85de21a8d713559d7a8c8e3c4d1b1d05f6632b823def00c1ab  04_withdraw.sql
 ```
+
+## APP96 Track D3 20261224
+
+2026-12-24 KST · 1.0.14(96) · m9-20261223.4 · [구현 범위·후보 소스·격리 화면](internal-lab-phase0-20261212.md#track-d3-필수-대학-20261224). APP·Backend 12133f78 / WEB bf549ab, codex/app96-admissions-d. IMPLEMENTED, 변경 범위 격리 TESTED, 운영 DEPLOYMENT_PENDING, 실계정 HOLD. 신규 서명·업로드·제출·일반 공개 없음. APP95와 기존 APP96·M9·A/B/C·내신 v5·논술·결제·홈 계약 유지. 예측·Worker·학교별 기출 및 AI 공개 OFF.
+
+1. 승인 이후 운영 실상과 기존 기록·권한을 먼저 대조한다. 충돌 시 중단한다. [APP96 통합](#app96-출시-준비-20261224) → [D1](#app96-track-d-20261224) → [D2](#app96-track-d2-20261224) → D3 순이다. 이미 적용된 설치본은 건너뛴다. 이전 M9·입결 원자료 재반입이나 대학 활성화는 포함하지 않는다. D2 SHA256SUMS `7aca313848a93841f3cf27cfa37418917e1f74cf5319e2dab4cf4006c8f19055` 및 02 `306144077f4f6235386cfafd1b3c83cc3e94c59dd2efd878ec508dbc70b918f8` 일치.
+2. [생성기](https://github.com/LC3808/legendstudy-app/blob/12133f78c8acc2a7cc002021ab8a4d42169a74d3/tool/track_d/d3.py)와 [SQL](https://github.com/LC3808/legendstudy-app/tree/12133f78c8acc2a7cc002021ab8a4d42169a74d3/supabase/candidates/app96_d3). Git 외부 TrackD_20261224/app96_d3. SHA256SUMS 파일 SHA256 `8270b7c800dc62e14561af8ef844b78e2a2a2edff32c37afdebfc3bca83a8a42`. 파일 검사 후 01 선행 계약·권한·충돌 → 02 단일 트랜잭션 및 재검사 → 03 개수·권한과 보존 대조. 04는 철회 시에만 사용한다.
+
+```text
+9a4f900fecb6189ff52756c13dae7e2b0c38a9aac9ac3e0d5edb5af6fdebbcb2  01_preflight.sql
+fdb462127fdc5b949c978b07246e330545c584e8162d62aa7afa8d16fdc49974  02_install.sql
+c70028e229d64ea4a727fe591c5addd3275a512560a2ab5d69aacca92b7754da  03_postflight.sql
+373cd26225ebbf0605107ba32c977d595f945cf26c8051e8e139bc4d8e10407d  04_withdraw.sql
+```
+
+3. PG17 로컬 소켓과 합성 기존 계약으로 전체 설치 순서를 한 차례 통과했다. 최초 합성 환경의 service_role 누락은 격리 역할을 보완했다. 제주대 자동 계산 보호 추가 후에는 동일한 선행 상태를 복원해 최종 D3 단계만 다시 확인했다. M9 17,081문항·방향 포함 401,828관계, Track C 검토 48,401행, D2 880개, 입결 이력 201행, 합성 계정 2개와 홈·결제 각 1행 보존. 중복 설치 차단, anon 차단 및 인증 사용자 QA·소유권 검사. APP96_QA와 APP96_ADMISSIONS 및 WEB의 NEXT_PUBLIC_ 대응 설정은 화면 진입 조건이다. 서버 허용 목록을 대체하지 않는다.
+4. 격리 복제본에서 04로 D3 호출 차단과 D2 880개 조회 복구를 확인했다. D3 규칙·목표·기존 기록 보존. 별도 이력 복제본에서는 보충값 1건·파생 이력 3건 보존과 D2 최신값 분리, 이후 합성 QA 삭제 정리를 확인했다. 후속 버전이 있으면 역순으로 철회한다. 파괴적 원복 금지.
+5. [서울여대](https://admission.swu.ac.kr/bbs/board.php?bo_table=notice&sfl=wr_subject%7C%7Cwr_content&stx=2027&wr_id=29265)와 [한국항공대](https://ibhak.kau.ac.kr/admission/html/guide/noticeView.asp?p_board_idx=6125) 모집 근거와 운영 메타데이터를 읽기 전용으로 확인했다. 각각 기존 swu `eba1d65c-5bb6-5454-afd4-82a18c57262a`, kau `881976e7-8e3d-53e3-8bd8-4ebe5d3a0445` 비활성이다. 두 행의 생성·변경일은 2026-10-21로 같고 논술 11·15건은 모두 비활성이다. 조회한 캠퍼스·입시 정보·모집단위·목표·관심·일정·지원·규칙 연결은 0건이다. 과거 비활성 사유는 확정할 수 없다. 별도 승인용 [기존 활성화 후보](https://github.com/LC3808/legendstudy-app/blob/12133f78c8acc2a7cc002021ab8a4d42169a74d3/supabase/candidates/track_c/activation_pending.sql)와 [검사](https://github.com/LC3808/legendstudy-app/blob/12133f78c8acc2a7cc002021ab8a4d42169a74d3/supabase/candidates/app96_d3/verify_activation.sql)로 격리 환경에서만 두 행의 false→true 전후를 대조했다. 운영 적용 전 검색·온보딩·논술 범위를 재확인한다.
