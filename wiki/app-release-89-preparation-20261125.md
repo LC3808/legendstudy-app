@@ -940,3 +940,31 @@ cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sq
 - 운영 승인 후 APP 배포 전에 APP92 이미지 보호·신고 표시 패치 적용 여부와 함수 본문을 대조한다. apply.sql은 meal_community 본문 md5 af0693b597cb9472fddca96c7ffc454f 및 text_ok 4842a09277c508739c746a1c769e2e7b 불일치 시 중단한다. 적용 후 bc9342d69aecc3e03c87b1041a4b28ed, 소유자·실행 권한·설정·security definer 보존을 확인한다. 승인된 QA로 작성·수정·조회 확인 후 출시한다. 철회 시 rollback.sql로 기존 검사를 복원하고 저장된 글은 유지한다.
 - test_isolated.sql은 빈 로컬 DB 전용이다. 격리 PostgreSQL 17에서 이전 거부 재현, 빈 줄 포함 작성·조회, 200자 수정, 201자·줄로 나눈 금칙어·전화번호·URL·탭·CR 거부, 댓글·닉네임 제한과 철회 후 데이터 보존을 확인했다. 운영 상태는 미확인이다.
 - SHA256 apply.sql `5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407`, rollback.sql `c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6`.
+
+## APP96 Track D6 R3 20261224
+
+2026-12-24 KST · PARTIAL · 1.0.14(96) · IMPLEMENTED / TESTED 격리 범위 · DEPLOYMENT_PENDING. [APP·Backend c60b5047](https://github.com/LC3808/legendstudy-app/commit/c60b504759f4830d7e8d7dcfb51691b619cc0a64) · [WEB 084ccd6](https://github.com/LC3808/legendstudy-lab/commit/084ccd6de0623e95c3f556ed0de74f9c0fa93019) · [전형별 결과·실행 근거·잔여 P1](internal-lab-phase0-20261212.md#track-d6-r3-20261224). 두 저장소의 codex/app96-admissions-d에만 제품을 반영했다. APP 8f3552b5 → 6646d840 → c60b5047은 직접 선후 관계다. 첫 차이 42파일(이미지 25 포함), 후속 27파일. WEB e91d591 → 084ccd6은 4파일이다. Wiki f2915aed는 417a6eee를 포함한다.
+
+- [42개 실제 심볼](assets/app96-d6-20261224/app-r3-symbols.png)은 Flutter 780×784dp 검수용 배치다. 42개 원본 디코딩·표시와 서울과기대 하단 영문 제거를 확인했다. 관심·지원·MY·입시에서 UUID 기준 심볼과 이름을 사용한다. 미보유·디코딩 오류에는 32dp 공통 대학 아이콘을 사용하고 이름을 한 번만 읽는다. 긴 캠퍼스명과 글자 200% 검사. 논술 배너 원본은 보존했다.
+- [급식 작성](assets/app96-d6-20261224/app-r3-meal.png)은 합성 자료 390×844dp, 가상 키보드 여백 320dp다. Enter 줄바꿈과 우측 상단 키보드 내리기, 게시·닫기·화면 이동 시 포커스 해제, 실패 후 본문·사진 보존을 확인했다. 360dp 글자 200%·하단 340dp에서 세 줄 수정·실패 후 재시도와 나가기를 검사했다. 편집 중 초기 로그인 응답으로 닫히는 문제를 수정했다. 실기기 한글 조합과 다른 탭으로 이동 후 OS 키보드 잔류 여부는 NOT_TESTED다.
+- 변경 대상 Flutter 11개, 42종 디코딩 및 격리 점수 화면, WEB 점수 패널 12개, Dart 분석·TypeScript·ESLint 및 Git 공백 검사 통과. 전체 회귀나 스토어 빌드는 실행하지 않았다. APP95 1.0.13(95) 351d08d1의 본문 표시 방식과 기존 단일 행 요청 계약을 확인했다. 급식 격리 시험은 이전 형식 사진 게시·수정, 빈 본문과 사진 동시 누락 거부, 다중 행·200자, 타인 수정 및 금칙어·제어문자 우회 차단, 철회 뒤 본문·이미지 보존을 포함한다. 기존 앱 설치본과 운영 서비스의 호환성은 NOT_TESTED다.
+
+### 승인 후 설치 경로
+
+비공개 보관 위치는 `~/LegendStudy_Private/TrackD_20261224/app96_d6_r3`이다. R2 해시 5130044f4062d2feb3cf56d063ffcbc3d947bd393206efbe23ad978d5572034f 보존. R3가 R2를 대체하며 두 설치본을 중복 적용하지 않는다. [생성기](https://github.com/LC3808/legendstudy-app/blob/c60b504759f4830d7e8d7dcfb51691b619cc0a64/tool/track_d/d6.py)는 D5와 급식 해시를 고정하며 기존 폴더 덮어쓰기를 거부한다. 원문과 생성 SQL은 Git 밖에 보관한다.
+
+1. 별도 승인 후 현재 운영 계약·권한·실시간 원장과 기설치 여부부터 확인한다. [선행 계약](#app96-track-d6-20261224)에 따라 Track A·B·C, 내신 v5, APP96 통합, M9.4 최초 설치 및 D1~D4를 확인한다. 이미 적용된 항목은 건너뛴다. D4 상태 → R3 00 → 보존 D5 01·02·03 → R3 01·02·03 순이다. D5 기설치·버전 충돌·권한 이상은 중단한다. 04는 철회 전용이다.
+2. [급식 APP92 기준](#app96-대학-심볼과-급식-입력-20261224) 이미지 보호·신고 표시와 함수 본문 해시를 확인한 후 05를 독립 적용한다. APP 배포 전에 실제 여러 줄 저장·재조회 확인이 필요하다. 06은 급식 철회 전용이며 기존 다중 행과 사진을 유지한다. 파일 전체를 순차 실행하면 안 된다.
+3. 소켓 전용 PostgreSQL 17에서 D4·00·D5 격리 기준 재사용, R3 01~03, 재설치 거부, QA 허용·비허용·잠금·타인 차단을 확인했다. 별도 복제본에서 04로 D5에 복귀하고 D5 철회 시 새 캠퍼스 28개 선택 차단, 36개 기존 행과 새 시험 목표 포함 2개 보존을 확인했다. 기존 목표, 환산 이력 2, 내신 5개·이력 6, 수기 1, 답안 45·시험 1·스냅샷 1, M9 태그·관계, 합성 결제 주문·연산·이벤트 테이블의 철회 전후 내용을 대조했다. 급식 05·06은 APP92 별도 복제본에서 같은 원본 해시로 검증했고 중복 적용을 거부했다. 전체 운영 DB나 실제 논술·결제 원장 검사 결과는 아니다.
+4. [플래그 계약](#클라이언트와-서버-권한-분리)을 유지한다. APP96_QA·APP96_GOALS·APP96_M9·APP96_ADMISSIONS와 WEB 대응 플래그는 서버 허용 목록을 대체하지 않는다. 자동채점·LAB, PDF 인증·해시·출처 제한, 계정 잠금·탈퇴를 유지한다. 일반 권한 전환, 실계정, 운영 SQL, WEB 배포, Worker, 유료 AI, 서명·스토어 제출은 실행하지 않았다. 다음 단계는 미해결 산식과 독립 리뷰, 별도 승인 후 실제 사전·사후 검사, 두 QA 계정과 양 OS 실기기·PDF·급식·GA 검증이다.
+
+```text
+fa61a52c983330a8b7ed1012e3a362b479c73f57c9925ce9ac83bf05c46b2ac4  SHA256SUMS
+1e6e47ed81ef07250a0d0f4b52a5ce41002e6c5eb0e59ef6b6a4696e9180d116  00_before_d5.sql
+1119b3cdb7f0d7bf93c63510874a32dcb040e0ec9ccaa6a4fc4b4d4229bcad1c  01_preflight.sql
+d30d6a6f54db70b9b2d185e323f5d086f3db95db4b42b7b294e342d2a3fa513d  02_install.sql
+de4c577aca5a7e466e37f2d75c5406b2d32657dcd47567775f95f6b53ed5f6e5  03_postflight.sql
+cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sql
+5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407  05_meal_apply.sql
+c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6  06_meal_withdraw.sql
+```
