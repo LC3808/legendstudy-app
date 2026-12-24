@@ -30,6 +30,7 @@ PLANS = {
     '홍익': ('[서울][본교]', [9], 'achievement_ten', None, (5,)),
     '숭실': ('[서울][본교]', [19,38,39], 'career_three', None, (5,)),
     '경인교육': ('[인천][본교]', [2,3,4], 'rank_or_achievement_attendance', 1000, (5,9)),
+    '한국공학': ('[경기][본교]', [6,14], 'top_four', None, (5,)),
 }
 IDS = {
     '부산': '550-3 550-4 550-5 550-6 550-7 551-3 551-4 551-5 551-6 551-7 551-8 551-9 552-3 552-4 552-5 552-6',
@@ -46,6 +47,7 @@ IDS = {
     '홍익': '660-6 661-6',
     '숭실': '577-5',
     '경인교육': '495-11',
+    '한국공학': '648-3',
 }
 
 HWP_LOCATOR = {
@@ -55,8 +57,8 @@ HWP_LOCATOR = {
     '인천': '학생부교과(교과성적우수자전형) · 학교생활기록부 교과성적 산출방법 및 환산점수표',
 }
 
-# Eligibility is separate from conversion. A plan without a conversion table
-# must stay in x28minimum even when its other published conditions are known.
+# Preserve independent eligibility and minimum checks even where only the
+# grade/credit inputs of a future point table are known.
 CHECKS_ONLY = [
     ('건국', '[서울][본교]', [17,46], '477-3 477-4',
      dict(principal='소속 고교장의 추천을 받았나요?',
@@ -127,6 +129,13 @@ def policy(name, r):
     key = r['supersedes']
     old = r['scale']==9
     checks = r['checks']
+    if name=='한국공학':
+        assert track=='학생부교과(교과우수자)' and not old
+        choose(r,'공학계열','경영학부')
+        checks['school_record']='지원 가능한 국내 고교에 2025년 3월 이후 입학해 3학기 이상 성적이 있는 2028년 2월 이전 졸업(예정)자이거나 검정고시 합격자인가요?'
+        r.update(rank=[100,96,92,85,20])
+        return ('졸업예정자의 국어·수학·영어와 탐구 각 상위 4과목 점수를 확인해요. 공학은 과학, 경영은 사회·과학 중 이수단위가 많은 교과에 한국사를 더해요. '
+                '사회·과학 융합선택은 제외해요. 자유전공학부·단과대학 통합선발은 해당하지 않아요. 500점 합산 방식은 추가 확인이 필요해요.')
     if name=='경인교육':
         attendance(r)
         r.update(all_subjects=True, semesters=6 if old else 5,
@@ -268,6 +277,17 @@ def refine(rows):
 
 def additions(base):
     members = archive_members()
+    # CAU already has an official, revised campus plan. Preserve it and the
+    # original minimum source instead of replacing them with the earlier bundle.
+    for suffix in ('622-10','623-3','623-4'):
+        r=deepcopy(base['p28-'+suffix])
+        assert r['track']=='학생부교과(지역균형)' and r['mode']=='x28minimum' and r['scale']==5
+        assert r['source']['sha256']=='35c125a6889ae50b1a9f87cef50b7e08b3618f2e7e4457fa41e2e58d934bc452'
+        r.update(id=f'd6s-{suffix}-5',supersedes=r['id'],revision='d-20261224.6',mode='d6school',
+                 school=True,formula='rank_units',unit_profile='all',semesters=5,complete=False,maximum=None,
+                 note='지역균형은 교과 90%와 출결 10%예요. 3학년 1학기까지 전 교과의 석차등급별 이수단위를 확인해요. 교과·출결 점수표와 최소 이수과목 수는 모집요강에 공지돼요. '+r['note'])
+        r['fields'].append(field('confirmed','5학기 동안 석차등급이 있는 모든 과목을 선택했나요?',options=['확인 전','확인했어요']))
+        yield r
     for name,key,pages,suffixes,checks,note in CHECKS_ONLY:
         for suffix in suffixes.split():
             row=base['p28-'+suffix]
@@ -280,6 +300,29 @@ def additions(base):
             assert not checks.keys() & {f['key'] for f in r['fields']}
             r['checks'].update(checks)
             r['fields'] += [field(k,q,options=CHECK) for k,q in checks.items()]
+            if name in ('건국','한국외국어') or (name=='한양' and r['campus']=='서울'):
+                assert r['scale']==5 and not r['school']
+                profile={'건국':'top20','한국외국어':'five','한양':'six'}[name]
+                r.update(mode='d6school',school=True,formula='rank_units',unit_profile=profile,
+                         semesters=5,maximum=None)
+                prompt='2028년 졸업예정자로 5학기 동안 반영 교과의 석차등급 과목을 모두 확인했나요?'
+                if profile=='top20':
+                    prompt='2022 개정 교육과정 졸업예정자로 공통·일반·진로의 석차등급 과목을 모두 확인했나요?'
+                    r['note']='2028년 졸업예정자 기준으로 3학년 1학기까지 석차등급 상위 20개를 확인해요. '+r['note']
+                r['fields'].append(field('confirmed',prompt,options=['확인 전','확인했어요']))
+            elif name in ('광운','세종','한양'):
+                assert not r['school'] and r['scale']==5 and '예체능계열' not in r['scope']
+                assert '스포츠융합과학과' not in r['scope']
+                profile={'광운':'career','세종':'split' if suffix=='572-3' else 'science',
+                         '한양':'fusion'}[name]
+                r.update(mode='d6school',school=True,formula='plan_units',unit_profile=profile,
+                         semesters=5,maximum=None)
+                if profile=='split':
+                    r['fields'].append(field('department','모집단위의 반영 계열',
+                        options=['선택해 주세요','인문','자연','자유전공학부']))
+                    r['note']+=' 국어·수학·영어·탐구 순서로 인문은 35·15·35·15%, 자연은 15·35·25·25%, 자유전공은 20·30·30·20%예요.'
+                r['fields'].append(field('confirmed','5등급제에서 3학년 1학기까지 반영 교과와 과목 구분을 모두 확인했나요?',
+                                         options=['확인 전','확인했어요']))
             assert not r['complete'] and r['minimum']==row['minimum']
             yield r
     for name, (label,pages,formula,maximum,scales) in PLANS.items():
@@ -310,6 +353,8 @@ def additions(base):
                     prompt='등급과 성취도가 모두 없는 가산 전용 과목이 없고 이수학점을 모두 확인했나요?'
                 if r['formula']=='excluded_groups':
                     prompt='국어·수학·영어·사회·과학의 석차등급 과목을 제외하기 전 상태로 모두 선택했나요?'
+                if r['formula']=='top_four':
+                    prompt='2028년 졸업예정자로 한국사를 포함한 반영 교과와 융합선택 구분을 모두 확인했나요?'
                 if not any(f['key']=='confirmed' for f in r['fields']):
                     r['fields'].append(field('confirmed',prompt,options=['확인 전','확인했어요']))
                 existing={f['key'] for f in r['fields']}

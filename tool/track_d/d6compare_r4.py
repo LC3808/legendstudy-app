@@ -15,6 +15,14 @@ PINS = {
         '8fadfb00ca3205e7820e37caa69e31efa1bebc63869f21026967cc1177e02ebd',
         '5770fed4dcb98d5481a5f7abc54b81689a8cdbe19a04ebfb4401356b7a4511c1',
     ),
+    30: (
+        '8b59dca8d3d281421788d31d3d471e8179dae03b047b6212accdcc0bd5f91b34',
+        '5ebc3297d1e39cdc5b3ef2dc2b1eb463a69df0d18765ceda0c192c4561f1426f',
+    ),
+    138: (
+        'd587645f8cc202d14617370340011ebdf4e4d9deb8280756da9251f6b90103da',
+        'be502c2f7295d7a1be8fab33fe59db4f8f0e7134f7dd54e0dc80d0b88c3f364b',
+    ),
     36: (
         'd91a4fd1cc652bb428d5448327cee66403eb24fd3ecd5dfbacc34086309d1081',
         'd3146e149895f6dfaf36163860284d80619d983d2d2239aefc99f1d72fc2f881',
@@ -38,6 +46,16 @@ POLICY = {
     29: ('충남대학교', '대전광역시유성구', 'cnu25', 100, {1:'일반전형', 2:'지역인재전형'},
          '기술·가정, 제2외국어, 한문까지 확인해요. 진로선택은 성취도 분포가 필요해요. 전문교과는 제외한 일반계 기준이에요.',
          '1009080706050403020', '성취도B의학생비율+성취도C의학생비율', '100.0~96.196.0~89.1', '졸업자:3학년2학기까지계산'),
+    30: ('충북대학교', '충청북도청주시서원구', 'cbnu25', 80,
+         {0:'학생부교과(학생부교과전형)',1:'학생부교과(지역인재전형)'},
+         '모집요강에 지정된 과목인지 확인해요. 같은 학년 두 학기에 걸친 과목의 등급점수를 평균해요. 진로선택 B·C는 성취도 분포가 필요해요.',
+         '졸업자:3학년2학기까지계산', '×4.0+40', '109.598.587.5740', '학기별과목석차등급점수를산술평균하여반영',
+         '사회(한국사포함)', '성취도B의학생비율+성취도C의학생비율', '100.0~96.196.0~89.1'),
+    138: ('세종대학교', '서울특별시광진구', 'sejong25', 1000, {0:'지역균형전형',1:'항공시스템공학특별전형'},
+          '3학년 1학기까지 인문은 국어·수학·영어·사회, 자연은 국어·수학·영어·과학을 반영해요. 자유전공은 국어·수학·영어 50단위 초과 시 공통·일반 80%, 진로 20%로 계산해요.',
+          '자유전공학부80%20%', '반영교과(국어,수학,영어)교과목총이수단위가50단위이하',
+          '100099098095090080070050001000980900', '인문,자연,예체능계열반영비율가중치미적용',
+          '점수산출활용지표:석차등급및이수단위', '소수점아홉째자리에서절사하여여덟째자리까지사용함', '졸업자:3학년1학기까지계산'),
     36: ('서울과학기술대학교', '서울특별시노원구', 'seoultech25', 1000, {0:'학생부교과(고교추천전형)'},
          '3학년 1학기까지 반영 과목 90단위 이상이 필요해요. 창의융합대학 자유전공은 자연계열을 선택하세요.',
          '90단위이상', '1,00099098097096080050025001,000980960', '소수셋째자리에서반올림', '건축학부건축학전공'),
@@ -84,13 +102,22 @@ def observations(code, table, text, track, maximum):
     assert [re.sub('[^0-9]', '', v) for v in cells[start-1]] == ['50','70','50','70']
     if code==36:
         assert cells[3][6]=='1,000점' and re.search(r'rowspan="28"',body[:22000])
+    if code==138:
+        assert '최종등록자1인의성적을기입함' in compact(text)
+        if table==0:
+            assert cells[4][0]=='자유전공학부' and cells[4][6]=='1000' and len(cells)==38
+            assert re.search(r'rowspan="34"',body[:22000])
     for i,row in enumerate(cells[start:],start):
-        assert len(row)==(8 if code==36 and i>3 else 9)
-        if code!=36 and not grade:
+        inherited = (code==36 or (code==138 and table==0)) and i>start
+        assert len(row)==(8 if inherited else 9)
+        if code!=36 and not inherited and not grade:
             assert float(row[6])==maximum
         if not all(re.fullmatch(r'[0-9]+(?:[.][0-9]+)?',x) for x in row[col:col+2]):
             continue
         a,b = map(float,row[col:col+2])
+        if code==138 and a==b:
+            # Both published cells could refer to the same lone enrollee.
+            continue
         if not (0<a<=maximum and 0<b<=maximum) or (a>b if grade else a<b):
             continue
         label = '교과 평균 등급' if grade else '학생부 환산점수'
@@ -120,10 +147,12 @@ def comparisons(revision):
             assert len(refs)==len({ref['name'] for ref in refs}) and refs
             fields = [dict(field('mean',scope,1 if code==2660 else 0,maximum),step=0.01),
                       field('department','같은 모집단위',options=[ref['name'] for ref in refs])]
-            if code in (36,2660):
+            if code in (36,138,2660):
                 options = ['확인 필요','인문','자연']
                 if code==36:
                     options.append('건축학부 건축학전공')
+                if code==138 and table==0:
+                    options.append('자유전공학부')
                 fields.append(field('series','해당 모집단위의 반영 계열',options=options))
             fields.append(field('same_basis','2025학년도 반영 교과와 학기, 모집단위가 모두 일치하나요?',options=['확인 필요','일치해요']))
             yield dict(id=f'd6-ref-25-{code}-{table}',university=school,university_id=uid,campus='본교',

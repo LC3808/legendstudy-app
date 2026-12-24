@@ -9,8 +9,10 @@ declare
  hist numeric:=(r->'history'->>((v->>'history')::int-1))::numeric;
  ca int:=coalesce((v->>'stream')::int,0); sitting int:=coalesce((v->>'sitting')::int,0);
  art boolean:=family='ewha' and program='art';
- use_k boolean:=not art or sitting<>4; use_m boolean:=not art or sitting<>3;
- use_q boolean:=not art or sitting<>2;
+ use_k boolean:=not art or sitting<>4;
+ use_m boolean:=(not art or sitting<>3) and not (family='ku' and ca=6);
+ use_q boolean:=(not art or sitting<>2) and not (family='ku' and ca=5)
+                and not (family='uos' and program='sport');
  q numeric:=0; boosted numeric:=0; mark numeric; amount numeric; factor numeric;
  h1 numeric; h2 numeric; va numeric; vb numeric; vq numeric; best numeric; other numeric;
  i int; group_id int; domain_id int; pct int;
@@ -28,7 +30,7 @@ begin
    if hist is null then missing:=array_append(missing,'한국사 등급');
    else parts:=parts||jsonb_build_object(case when family='hufs' then '한국사 감점' else '한국사' end,hist); end if;
  end if;
- if (family in ('cau','hy') or (family='knu' and program='general') or (family='hufs' and program='b')) and ca=0 then
+ if (family in ('cau','hy','sg','ku') or (family='knu' and program='general') or (family='hufs' and program='b')) and ca=0 then
    missing:=array_append(missing,'모집단위 구분');
  end if;
  if family='cau' and program='general' and coalesce((v->>'group27')::int,0)=0 then
@@ -38,11 +40,12 @@ begin
    for i in 1..2 loop
      pct:=(v->>('inq'||i))::int;
      domain_id:=coalesce((v->>('kind'||i))::int,0);
-     if pct is null or (family<>'hufs' and domain_id=0) then
+     if pct is null or (family not in ('hufs','sg','ku') and domain_id=0) then
        missing:=array_append(missing,'탐구 '||i||' 영역·백분위');
        continue;
      end if;
-     group_id:=case when family='ewha' then domain_id-1
+     group_id:=case when family in ('ewha','uos') then domain_id-1
+                    when family='sg' then greatest(0,ca-1)
                     when family='hy' and ca in (2,4) then 2
                     when family='hy' and ca=5 then 3
                     when family='hy' and program='hum' then 1
@@ -52,10 +55,12 @@ begin
      if family='knu' and program='mobile' and domain_id<>2 then
        missing:=array_append(missing,'모바일AI공학전공 과탐 2과목 필수');
      end if;
-     if family='ewha' then
+     if family in ('ewha','uos') then
        mark:=mark/(r->'lookup27'->group_id->>100)::numeric;
      end if;
      factor:=case
+       when family='uos' and ((program in ('hum1','hum2') and v->>'kind1'='1' and v->>'kind2'='1')
+                          or (program='nat' and v->>'kind1'='2' and v->>'kind2'='2')) then 1.03
        when family='ewha' and program in ('nat','nursing') and domain_id=2 then 1.06
        when family='hy' and program='nat' and ca=1 and domain_id=2 then 1.01
        when family='hy' and program='nat' and ca=2 and domain_id=2 then 1.03
@@ -91,6 +96,30 @@ begin
        score:=round(case when program='hum' then best else other end,5);
        parts:=parts||jsonb_build_object('탐구',round(case when program='hum' then q*100 else boosted*125 end,5));
      end if;
+   end if;
+ elsif family='sg' then
+   best:=round(a*1.1+b*1.3+q*.6+en+hist,2);
+   other:=round(a*1.3+b*1.1+q*.6+en+hist,2);
+   score:=greatest(best,other);
+   parts:=parts||jsonb_build_object('A형',best,'B형',other);
+ elsif family='uos' then
+   va:=a*(case program when 'nat' then 300 when 'sport' then 200 else 350 end)/139;
+   vb:=b*(case program when 'nat' then 400 when 'hum1' then 350 when 'hum2' then 250 else 175 end)/139;
+   vq:=boosted*(case program when 'hum1' then 75 when 'sport' then 0 else 100 end);
+   score:=round(va+vb+vq+en+hist,6);
+   parts:=parts||jsonb_build_object('국어',round(va,6),'수학',round(vb,6));
+   if use_q then parts:=parts||jsonb_build_object('탐구',round(vq,6)); end if;
+   va:=null;
+ elsif family='ku' then
+   if ca in (4,5,6) then
+     best:=greatest(case when use_m then b end,case when use_q then q end);
+     score:=round((a*.45+best*.30+en*.25)*600/200+hist,3);
+     parts:=parts||jsonb_build_object('수학·탐구 반영점수',best*.30*3);
+   else
+     best:=round((a*.40+b*.30+q*.20+en*.10)*1000/200+hist,3);
+     other:=round((a*.30+b*.40+q*.20+en*.10)*1000/200+hist,3);
+     score:=case ca when 1 then best when 2 then other when 3 then greatest(best,other) end;
+     if ca=3 then parts:=parts||jsonb_build_object('언어중심',best,'수리중심',other); end if;
    end if;
  elsif family='hy' then
    if a>139 or b>139 then

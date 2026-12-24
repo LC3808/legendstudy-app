@@ -14,6 +14,7 @@ declare
  career_credits numeric[]:=array[0,0,0]; career_units numeric:=0;
  selected jsonb:='[]'; result jsonb;
  n int; cr numeric; tied boolean; track int; retained numeric:=0; retained_units numeric:=0;
+ profile text:=r->>'unit_profile';
 begin
  if f in ('area_bonus','area_five') then
   result:=app96_private.d6focus(r,v);
@@ -121,7 +122,7 @@ begin
   end if;
   return jsonb_set(result,'{parts}',parts);
  end if;
- if f not in ('credit_trunc','credit_convergence','equal_groups','rank_absence','credit_minimum',
+ if f not in ('top_four','rank_units','credit_trunc','credit_convergence','equal_groups','rank_absence','credit_minimum',
               'medical_credit','gc-ach','achievement_ten','career_three','excluded_groups','rank_or_achievement_attendance',
               'rank_intervals','grade_or_achievement','category_split5','better_achievement','credit_bonus')
  then raise exception 'D6_SCHOOL_FORMULA'; end if;
@@ -159,10 +160,29 @@ begin
   term_no:=((c->>'year')::int-1)*2+(c->>'term')::int;
   if term_no>(r->>'semesters')::int then continue; end if;
   credits:=(c->>'credits')::numeric;
-  if s in ('도덕','역사') or (s='한국사' and f in
+  if s in ('도덕','역사') or (s='한국사' and profile in ('top20','five','six')) or (s='한국사' and f in
     ('credit_convergence','equal_groups','credit_minimum','rank_intervals','better_achievement','career_three')) then s:='사회'; end if;
   idx:=array_position(labels,s);
-  if idx is null and f not in ('rank_absence','category_split5','grade_or_achievement','rank_or_achievement_attendance') then continue; end if;
+  if f='rank_units' then
+   if profile not in ('top20','five','six','all') or profile is null then raise exception 'D6_UNIT_PROFILE'; end if;
+   if idx is null and profile<>'all' then continue; end if;
+   if profile='top20' then
+    if cat='convergence' then continue; end if;
+    if cat not in ('common','general','common_general','career') then
+     msg:=array['상위 20과목을 가리기 전에 공통·일반·진로 구분을 확인하세요.']; exit;
+    end if;
+   end if;
+  end if;
+  if f='top_four' then
+   if s='한국사' then idx:=6; end if;
+   if idx in (4,5) then
+    if dept=1 and idx=4 or cat='convergence' then continue; end if;
+    if cat not in ('common','general','common_general','career') then
+     msg:=array['사회·과학의 융합선택 여부를 확인하세요.']; exit;
+    end if;
+   end if;
+  end if;
+  if idx is null and f not in ('rank_units','rank_absence','category_split5','grade_or_achievement','rank_or_achievement_attendance') then continue; end if;
   if f='credit_minimum' and ((dept=1 and s='사회') or (dept=2 and s='과학')) then continue; end if;
   if f='medical_credit' and s='사회' then continue; end if;
   if f='gc-ach' and idx<4 then continue; end if;
@@ -205,6 +225,9 @@ begin
   end if;
   if g is null and c->>'kind'='rank' and f<>'rank_or_achievement_attendance' then
    msg:=array['석차등급이 빠진 과목을 확인하세요.']; exit; end if;
+  if g is null and f='top_four' then
+   msg:=array['융합선택 제외 후 석차등급이 없는 과목의 처리 방법을 확인하세요.']; exit;
+  end if;
   if f in ('grade_or_achievement','rank_or_achievement_attendance') then g:=coalesce(g,a);
   elsif f='credit_convergence' then
    if cat='convergence' then g:=a; end if;
@@ -225,6 +248,16 @@ begin
   end if;
   if g is null then msg:=array['반영 대상 과목의 등급 또는 성취도를 확인하세요.']; exit; end if;
   if not term_no=any(terms) then terms:=array_append(terms,term_no); end if;
+  if f='rank_units' then
+   if profile='top20' then
+    selected:=selected||jsonb_build_array(jsonb_build_object('g',g,'cr',credits));
+   else
+    weights[g]:=weights[g]+credits;
+    if idx is not null then points[idx]:=points[idx]+credits; end if;
+   end if;
+   units:=units+credits;
+   continue;
+  end if;
   point:=(r->'rank'->>(g-1))::numeric;
   if f='achievement_ten' then point:=(r->'achievement_table'->>(a-1))::numeric;
   elsif f='category_split5' then
@@ -236,7 +269,10 @@ begin
   elsif f='equal_groups' then credits:=1;
   end if;
   if point is null then msg:=array['반영 과목별 점수를 확인하세요.']; exit; end if;
-  if f='excluded_groups' then
+  if f='top_four' then
+   selected:=selected||jsonb_build_array(jsonb_build_object('sub',idx,'p',point,'cr',credits));
+   if idx in (4,5) then weights[idx]:=weights[idx]+credits; end if;
+  elsif f='excluded_groups' then
    selected:=selected||jsonb_build_array(jsonb_build_object('pool',case when idx<=3 then 1 else 2 end,
       'p',point,'cr',credits));
   end if;
@@ -256,12 +292,85 @@ begin
  end if;
  if cardinality(msg)=0 and units=0 then msg:=array['반영할 성적을 확인하세요.']; end if;
  if cardinality(msg)=0 and cardinality(terms)<(case
-   when f in ('grade_or_achievement','category_split5','better_achievement','rank_or_achievement_attendance') then 5
+   when f in ('rank_units','grade_or_achievement','category_split5','better_achievement','rank_or_achievement_attendance') then 5
    when f='rank_absence' then case when scale=5 then 4 else 5 end
-   when f in ('credit_convergence','credit_minimum','credit_bonus','rank_intervals','achievement_ten','career_three') then 3 else 1 end)
+   when f in ('top_four','credit_convergence','credit_minimum','credit_bonus','rank_intervals','achievement_ten','career_three') then 3 else 1 end)
  then msg:=array['반영 학기 수를 확인하세요.']; end if;
  if cardinality(msg)>0 then return jsonb_build_object('score',null,'parts',parts,'missing',msg); end if;
- if f='credit_trunc' then score:=trunc(trunc(total/units,4)*.8,4);
+ if f='rank_units' then
+  -- Only pre-conversion credit weights, never substitute grades for points.
+  if profile='top20' then
+   -- Konkuk p.46. Ties wholly inside the cutoff cannot change the weights.
+   n:=jsonb_array_length(selected);
+   parts:=jsonb_build_object('반영 후보 과목 수',n);
+   if n<20 then
+    msg:=array['20과목 미만일 때의 반영 방법은 대학에 확인하세요.'];
+   else
+    units:=0;
+    for i,n,cr,tied in
+     with ranked as (
+      select t.g,t.cr,row_number() over(order by t.g) rn
+      from jsonb_to_recordset(selected)t(g int,cr numeric)
+     )
+     select x.g,count(*) filter(where x.rn<=20),sum(x.cr) filter(where x.rn<=20),
+       max(x.rn)>20 and max(x.cr)<>min(x.cr)
+      from ranked x group by x.g having min(x.rn)<=20
+    loop
+     parts:=parts||jsonb_build_object('상위 20개 중 '||i||'등급 과목 수',n);
+     if tied then
+      msg:=array['20위 동점 과목의 학점이 달라 해당 등급과 전체 학점은 표시하지 않아요.'];
+     else
+      parts:=parts||jsonb_build_object(i||'등급 학점',cr);
+      units:=units+cr;
+     end if;
+    end loop;
+    if cardinality(msg)=0 then parts:=parts||jsonb_build_object('상위 20과목 학점',units); end if;
+   end if;
+  elsif profile='five' and 0=any(points) then
+   msg:=array['국어·수학·영어·사회·과학 각 교과의 석차등급 과목을 확인하세요.'];
+  else
+   parts:=jsonb_build_object('반영 학점',units);
+   for i in 1..5 loop
+    parts:=parts||jsonb_build_object(i||'등급 학점',weights[i]);
+   end loop;
+  end if;
+  msg:=array_append(msg,case when profile='all' then '교과·출결 환산점수표와 최소 이수과목 수는 모집요강에 공지돼요.'
+                    else '등급별 기준점수표가 확인되면 교과점수를 계산할 수 있어요.' end);
+ elsif f='top_four' then
+  -- TU Korea pp.6,14. Choose the management stream before assigning Korean history.
+  track:=5;
+  if dept=2 then
+   parts:=jsonb_build_object('사회 학점(한국사 제외)',weights[4],'과학 학점(한국사 제외)',weights[5]);
+   if weights[4]=weights[5] then
+    track:=null;
+    msg:=array['사회와 과학의 학점이 같아 경영학부 반영 교과를 대학에 확인해야 해요.'];
+   elsif weights[4]>weights[5] then track:=4; end if;
+  end if;
+  for i in 1..5 loop
+   if i>3 and i is distinct from track then continue; end if;
+   s:=labels[i]||case when i>3 then '(한국사 포함)' else '' end;
+   with ranked as (
+    select t.p,t.cr,row_number() over(order by t.p desc) rn
+    from jsonb_to_recordset(selected)t(sub int,p numeric,cr numeric)
+    where t.sub=i or (i>3 and t.sub=6)
+   )
+   select count(*),avg(x.p),sum(x.cr),exists(select from ranked u join ranked w using(p)
+     where u.rn<=4 and w.rn>4 and u.cr<>w.cr)
+     into n,point,cr,tied from ranked x where x.rn<=4;
+   if n<4 then
+    msg:=array_append(msg,s||' 석차등급 과목이 4개 미만이에요.');
+   else
+    -- The unweighted point average is invariant across fourth-place ties.
+    parts:=parts||jsonb_build_object(s||' 상위 4과목 단순평균',point);
+    if tied then
+     msg:=array_append(msg,s||' 4위 동점 과목의 학점이 달라 반영 학점은 표시하지 않아요.');
+    else
+     parts:=parts||jsonb_build_object(s||' 상위 4과목 학점',cr);
+    end if;
+   end if;
+  end loop;
+  msg:=array_append(msg,'과목별 환산점수는 100점 기준이에요. 학점 반영과 500점 합산 방법은 추가 확인이 필요해요.');
+ elsif f='credit_trunc' then score:=trunc(trunc(total/units,4)*.8,4);
  elsif f='excluded_groups' then
   -- Gachon p.6: remove five per pool, without assuming which five. Show a score only
   -- if varying any exclusion cannot change it. No estimates or ranges are returned.

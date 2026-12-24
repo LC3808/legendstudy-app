@@ -2,6 +2,7 @@
 import re
 import sys
 from pathlib import Path
+import d6_plans
 import d5, d6_scope, d6focus, d6school, d6exam, d6compare
 from d5 import once, digest, encode
 from d6focus import ALIASES
@@ -23,6 +24,7 @@ def merge(base,extra):
 def additions(base):
     rows=[r for m in (d6focus,d6school,d6exam,d6compare) for r in m.additions(base)]
     rows.extend(d6focus.school27(base))
+    rows.extend(d6_plans.additions(base))
     rows.extend(d6school.verified_tables(base))
     # Both fixed cohorts stay visible. The regular school path also supports
     # a combined result, using the exact same 900-point general exam rule.
@@ -67,11 +69,21 @@ def functions():
     v:=v||'{"attended":1}'::jsonb;
  end if;
  if not (v ?| array['attended','g_ko'""")
+    code=once(code,"when r->>'mode' like 'x28%' then app96_private.x28(r,v)",
+              "when r->>'formula' in ('standard_plan','plan_ab','plan_top3','plan_units') then app96_private.d6plan(r,v) when r->>'mode' like 'x28%' then app96_private.x28(r,v)")
+    code=once(code,"select jsonb_agg(jsonb_build_object('scale',scale,'year',t->'grade'",
+              """select jsonb_agg(case when r->>'formula'='plan_ab' then
+     jsonb_strip_nulls(jsonb_build_object('band',case b->>'course_profile'
+      when 'achievement_ac' then 3 when 'achievement_ae' then 5 when 'standard' then 5 end))
+     else '{}'::jsonb end || jsonb_build_object('scale',scale,'year',t->'grade'""")
+    code=once(code,"'kind',case when (r->>'mode' in ('d4region-school'",
+              """'kind',case when r->>'formula' in ('plan_ab','plan_top3') and b->>'rank_grade' is null then 'career'
+       when (r->>'mode' in ('d4region-school'""")
     code=once(code,"when r->>'mode' like 'x27%' then app96_private.x27(r,v)",
         "when r?'checked_terms' then app96_private.d6_checked_terms(r,v) when r->>'mode' like 'x27%' then app96_private.x27(r,v)")
     code=once(code,"when r?'checked_terms' then", "when r?'exam_part' then app96_private.d6_combined(r,v) when r?'checked_terms' then")
     code=once(code,"r->>'mode' not in ('d4region-school'",
-              "r->>'formula' is distinct from 'knu' and r->>'mode' not in ('d4region-school'")
+              "coalesce(r->>'formula','') not in ('knu','plan_ab','plan_top3') and r->>'mode' not in ('d4region-school'")
     code=once(code,pts,''.join(f"when r->>'mode'='{f}' then app96_private.{f}(r,v)\n "
             for f in ('d6focus','d6school','d6exam'))+pts)
     code=once(code,"r->>'mode'='d5gn' then app96_private.x28_minimum",
@@ -151,7 +163,7 @@ revoke execute on function app96_private.d5_score(jsonb),app96_private.d5_progre
 grant execute on function app96_private.d6_score(jsonb),app96_private.d6_progress(jsonb) to authenticated;
 """
     install='\n'.join(["begin;\nset local lock_timeout='3s';",pre,ddl,scope,sql('focus'),
-        sql('d6school'),sql('d6exam'),sql('d6compare'),sql('d6_selected'),functions(),acl,post,'commit;\n'])
+        sql('d6plan'),sql('d6school'),sql('d6exam'),sql('d6compare'),sql('d6_selected'),functions(),acl,post,'commit;\n'])
     withdraw=shift((OUT/'04_withdraw.sql').read_text())
     files={'00_before_d5':guard,'01_preflight':pre,'02_install':install,'03_postflight':post,'04_withdraw':withdraw}
     # The APP92 contract is independent of Track D. Keep its atomic guard,
@@ -172,4 +184,4 @@ grant execute on function app96_private.d6_score(jsonb),app96_private.d6_progres
 
 
 if __name__=='__main__':
-    build(Path(sys.argv[1]) if len(sys.argv)>1 else OUT.parent/'app96_d6_r4')
+    build(Path(sys.argv[1]) if len(sys.argv)>1 else OUT.parent/'app96_d6_r5')

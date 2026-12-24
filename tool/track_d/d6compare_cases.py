@@ -1,4 +1,5 @@
 """Local-only cases for D6 direct-to-transcript conversions and Dongguk."""
+import sys
 from collections import Counter
 from copy import deepcopy
 
@@ -11,7 +12,7 @@ def check(r, v, expected=None):
     global count
     count += 1
     small = {k: r[k] for k in ('mode', 'scale', 'formula', 'fields', 'year')}
-    small['fields'] = r['fields'][:2] if r['formula'] in ('d5cmp_seoultech25','d5cmp_kmu23','d5cmp_inu25') else r['fields'][:1]
+    small['fields'] = r['fields'][:2] if r['formula'] in ('d5cmp_seoultech25','d5cmp_kmu23','d5cmp_inu25','d5cmp_sejong25') else r['fields'][:1]
     print(f"""do $$declare n numeric;
       begin
       n:=app96_private.d6compare({sql(small)}, {sql(v)});
@@ -51,6 +52,8 @@ def sample(r):
     v = dict(exam_kind='manual', same_basis=1, department=0, courses=ranks+extras)
     if f in ('uos23', 'pnu23', 'ssu', 'inha', 'hongik24', 'seoultech25', 'inu25', 'kmu23'):
         v['series'] = 1
+    if f == 'sejong25':
+        v['series'] = 2
     return v
 
 
@@ -85,9 +88,14 @@ if __name__ == '__main__':
       raise exception 'local only';
      end if;
     end$$;""")
-    before = d5.previous()
-    base = d5.merge(before, d5.additions(before))
-    rules = list(additions(base))
+    delta = '--r5' in sys.argv
+    if delta:
+        from d6compare_r4 import comparisons
+        rules = [r for r in comparisons('r5') if r['formula'] in ('d5cmp_cbnu25','d5cmp_sejong25','d5cmp_cnu25')]
+    else:
+        before = d5.previous()
+        base = d5.merge(before, d5.additions(before))
+        rules = list(additions(base))
     count = 0
     stats = Counter()
     routes = set()
@@ -106,7 +114,7 @@ if __name__ == '__main__':
         v = sample(r)
         cs = v['courses']
         expected = dict(ssu=95, uos23=979, inha=998, korea=78.88, korea25=79, hongik24=95.4, ew23=760,
-                        kmu23=990, inu25=2, cnu25=86.25, smwu25=862.5, ajou25=98.925, seoultech25=989.38,
+                        cbnu25=77.25, sejong25=986.25, kmu23=990, inu25=2, cnu25=86.25, smwu25=862.5, ajou25=98.925, seoultech25=989.38,
                         pnu23=99, sg23=760, hy23=971.25, all=2)[f]
         check(r, v, expected)
         check(r, dict(v, courses=[], mean=2), 2)
@@ -149,6 +157,37 @@ if __name__ == '__main__':
             for ratio, result in [(96,90),(96.1,100),(4,20),(4.1,30)]:
                 dist={'A':100-ratio, 'B':ratio, 'C':0}
                 check(r, dict(v, courses=cs[:5]+[dict(cs[-1],credits=10,distribution=dist)]), (90+result)/2)
+        if f=='cbnu25':
+            assert len(r['benchmarks']) == (80 if r['id'].endswith('-0') else 54)
+            check(r, dict(v, courses=cs[:5]), 78)
+            both = [dict(cs[0], credits=4, grade=1), dict(cs[1], name=cs[0]['name'], grade=9)]+cs[2:5]
+            check(r, dict(v, courses=both), 69)
+            check(r, dict(v, courses=both[::-1]), 69)
+            graduate = [dict(c,entry_year=2021) for c in cs[:5]]
+            check(r, dict(v, courses=graduate))
+            check(r, dict(v, courses=graduate+[dict(graduate[0],year=3,term=2)]), 78)
+            check(r, dict(v, courses=cs[:-1]+[dict(cs[-1],distribution=None)]))
+            for ratio, result in [(96,9.5),(96.1,10),(4,0),(4.1,4),(11,4),(11.1,7)]:
+                dist={'A':100-ratio, 'B':ratio, 'C':0}
+                check(r, dict(v, courses=cs[:5]+[dict(cs[-1],credits=10,distribution=dist)]), 59+2*result)
+        if f=='sejong25':
+            assert len(r['benchmarks']) == (8 if r['id'].endswith('-0') else 1)
+            assert all(x['metrics'][0]['value']>x['metrics'][1]['value'] for x in r['benchmarks'])
+            check(r, dict(v, courses=cs[:5]), 990)
+            extra = dict(cs[0],name='화학',subject='과학',grade=3)
+            check(r, dict(v, courses=cs[:5]+[extra]), 988.33333333)
+            check(r, dict(v, series=1))
+            if r['id'].endswith('-0'):
+                idx = r['fields'][1]['options'].index('경영학부')
+                check(r, dict(v, department=idx,series=1,courses=cs[:5]+[extra]), 990)
+                check(r, dict(v, department=idx,series=2))
+                idx = r['fields'][1]['options'].index('자유전공학부')
+                free = dict(v, department=idx,series=3)
+                ranks = [dict(c,credits=9) for c in cs[:5]]
+                check(r, dict(free, courses=ranks+cs[5:]), 988)
+                check(r, dict(free, courses=ranks+cs[5:7]+[dict(cs[7],credits=1)]))
+                check(r, dict(free, courses=[dict(c,credits=11) for c in ranks]))
+                check(r, dict(free, series=2, courses=ranks+cs[5:]))
         if f=='inu25':
             idx = r['fields'][1]['options'].index('패션산업학과')
             check(r, dict(v, department=idx, series=2))
@@ -183,5 +222,5 @@ if __name__ == '__main__':
             check(r, dict(v, courses=cs[:-3]), 79.2)
         if f=='hy23':
             check(r, dict(v, courses=cs+[dict(cs[-1],credits=3,name='동점')]))
-    assert stats == {True:1302,False:808}
+    assert stats == ({False:572} if delta else {True:1302,False:1094})
     print(f"select 'D6_COMPARE {count} cases checked'; rollback;")

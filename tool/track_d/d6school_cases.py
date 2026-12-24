@@ -6,7 +6,8 @@ declare
  n int:=0; maximum_case numeric; lower_grade_case numeric;
 begin
  for r in select rule from app96_private.d6_rules where rule->>'mode'='d6school'
-    and rule->>'formula' not in ('career_four','achievement_three','attendance_credit','excluded_groups','area_bonus','area_five') loop
+    and rule->>'formula' not in ('career_four','achievement_three','attendance_credit','excluded_groups','area_bonus','area_five',
+                                'rank_units','top_four','plan_units') loop
   n:=n+1;
   f:=r->>'formula'; old:=r->>'scale'='9';
   select jsonb_agg(jsonb_build_object('subject',s,'name',s,'year',1+i/2,'term',1+i%2,
@@ -120,8 +121,9 @@ begin
  for r in select rule from app96_private.d6_rules where rule->>'id' like 'd6q-%' loop
   n:=n+1;
   select jsonb_object_agg(k,1) into v from jsonb_object_keys(r->'checks') k;
-  if r->>'mode'<>'x28minimum' or r->>'complete'<>'false' or
-     app96_private.x28(r,v)->>'score' is not null or
+  if r->>'mode' not in ('x28minimum','d6school') or r->>'complete'<>'false' or
+     (case when r->>'mode'='d6school' then app96_private.d6school(r,v)
+           else app96_private.x28(r,v) end)->>'score' is not null or
      app96_private.d_check(r,'{}')->>'status' is distinct from 'unknown' or
      app96_private.d_check(r,v)->>'status' is distinct from 'met'
    then raise exception 'D6 qualification %',r->>'id'; end if;

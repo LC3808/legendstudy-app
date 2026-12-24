@@ -10,20 +10,62 @@ from coverage import flags, required, targets, write, match, slot, status
 
 # Unresolved extraction and interpretation are not evidence of non-publication.
 PLANS = {
-    '건국대학교':'17·46쪽 기준점수표 및 상위 20과목 동점 처리 근거 필요',
-    '경인교육대학교':'기존 HWP 본문의 배점표 추출 필요 · 미리보기로 확정 불가',
     '서울교육대학교':'5쪽 영역별 소수 넷째 자리 반올림 확인 · 국수탐 분모와 266.7점 × 3의 800점 경계 근거 필요',
     '서울시립대학교':'10·21쪽 고교추천·지역균형선발 명칭과 석차점수표 확인 필요',
-    '세종대학교':'26쪽 전형 배점과 개별 등급 점수표 추가 대조 필요',
-    '숭실대학교':'39쪽 교과 점수표 적용 범위와 합산 확인 필요',
-    '중앙대학교':'15·48쪽 최소 이수 과목수와 교과·출결 상세 배점 근거 필요',
-    '한국외국어대학교':'21쪽 교과별 점수표와 산출 단위 확인 필요',
-    '한양대학교':'34–35쪽 출결과 학년별 반영표 추가 확인 필요',
-    '홍익대학교':'36쪽 교과 반영과 최종 등급별 배점 대조 필요',
 }
 
 
-def summary(dest,prior,paths):
+def remaining(key,state):
+    u,_,site,year,phase,_=key
+    if state==FULL:
+        return '정량 환산','등록된 계열·지원자 범위에 한함'
+    if phase=='정시':
+        if u.startswith('대구경북과학기술원') or u=='인하대학교':
+            return '접근 실패','입학처 원문 연결 실패 · 2027 탐구 변환표와 확정 세칙 대조 필요'
+        if u.startswith(('한국과학기술원','울산과학기술원')):
+            return '공지 확인 필요','2027 대학별 변환표 추후 공지 예고 · 확인한 공지에서 표 미확보'
+        if u=='서강대학교' and year==2028:
+            return '공식 공지 대기','32쪽 수능 성적 발표 후 탐구 변환표 공지 예정'
+        if u=='서울대학교':
+            return '모집단 자료 필요','단계별 모집단위 지원자 최고·최저점 필요'
+        return '산출 근거 필요',{
+            '단국대학교':'의치약 국어·수학 표준점수 환산 분모 미기재 · 나머지 3개 규칙은 유지',
+            '서울교육대학교':PLANS['서울교육대학교'],
+            '숭실대학교':'40쪽 국어·수학·탐구 표준점수 환산 분모 미기재',
+            '중앙대학교':'수능 67% 등급별 환산표 추후 안내 · 서류 33% 제외',
+            '충남대학교':'해양안보학 국어·수학·사회·과학 영역 배점별 표준점수 환산 기준 필요',
+        }.get(u,'국어·수학·탐구 합산과 최종 소수 처리 기준 확인 필요')
+    if u=='전북대학교':
+        return '확정본·모집단 필요','8월 수정안 53쪽 · 적격자 평균 이수단위 50% 미만 구분에 필요한 평균 및 확정판 미확인'
+    if u=='서울시립대학교':
+        return '전형명 대조 필요',PLANS[u]
+    if u=='한양대학교':
+        return '산출 근거 필요',('사회·과학 융합 성취도표와 나머지 석차 점수표 추후 공지' if site=='ERICA' else '서울 교과 60% 등급별 환산표 필요')
+    return '산출 근거 필요',{
+        '가천대학교':'의약학 등 6규칙 유지 · 국수영·사과 각 5과목 제외 순서와 동점 기준 불명확',
+        '건국대학교':'교과 700점 등급표 및 20위 학점이 다른 동점 처리 기준 필요',
+        '경희대학교':'등급별 배점과 출결 감점표 대조 필요',
+        '광운대학교':'교과 석차·진로 성취도표 및 출결 10% 환산표 필요',
+        '단국대학교':'교과 합산 방법 및 출결 5% 차등표 필요 · 체육교육과 실기 별도',
+        '서경대학교':'영역별 가중평균 이후 최종 배점 근거 필요',
+        '서울여자대학교':'미인정 결석 2회 초과 구간의 감점 기준 확인 필요',
+        '성신여자대학교':'졸업자 9등급별 환산표 필요',
+        '세종대학교':'17쪽 환산표 추후 공지 · 진로 성취도와 석차 중 유리한 점수 판단 불가',
+        '숙명여자대학교':'공통·일반 및 진로 성취도 환산표 필요',
+        '숭실대학교':'공통·일반 80% 및 진로 20% 최종 등급별 환산표 필요',
+        '연세대학교':'B군 감점 대상 학점당 단가 미기재 · 최대 10점 일괄 차감 금지',
+        '이화여자대학교':'10점 학점 가중평균에서 교과 800점으로 환산하는 세칙 필요',
+        '인하대학교':'석차·성취도 등급 환산표 추후 안내',
+        '중앙대학교':'최소 이수과목 수와 교과·출결 점수표 추후 안내',
+        '한국공학대학교':'상위 4과목 동점 학점 및 500점 기준 변환 근거 필요',
+        '한국외국어대학교':'교과 700점 산출용 등급별 기준점수표 필요',
+        '한국항공대학교':'교과 내 학점 가중과 융합선택 최대 3과목 가산 기준 필요',
+        '한성대학교':'과목별 점수의 학점 합산과 감점 적용 기준 필요',
+        '홍익대학교':'교과 95%와 출결 5% 합산·석차 배점표 필요',
+    }[u]
+
+
+def summary(dest,prior,paths,r4=None):
     dest.mkdir(exist_ok=True,parents=True)
     base=d6.previous()
     now=d6.merge(base,d6.additions(base))
@@ -84,6 +126,10 @@ def summary(dest,prior,paths):
     assert set(b)<=set(n) and len(b)==273
     assert Counter(map(level,b.values()))=={NONE:60,PART:56,FULL:151,MIX:6}
     prior_groups={tuple(row.values())[:6]:row for row in read(prior/'quantitative.csv')}
+    history={tuple(row.values())[:6]:row for row in read(r4/'quantitative.csv')} if r4 else {}
+    if r4:
+        assert set(history)=={tuple(map(str,k)) for k in n} and len(n)==274
+        assert sum(row['D6']==FULL for row in history.values())==209
     out=[]
     for key,l in sorted(n.items()):
         old=level(b[key]) if key in b else '추가'
@@ -97,15 +143,20 @@ def summary(dest,prior,paths):
             note='같은 출처·전형·최저의 중복 항목을 기존 교과 계산 화면으로 통합'
         if not note and level(l)==NONE and code=='B' and str(key[3])=='2028':
             note=PLANS.get(key[0],note)
-        if level(l)!=FULL and key[0]=='연세대학교' and str(key[3])=='2028':
-            note=('추천형 A군 학점 가중 반영 · 융합·체육·예술·과학탐구실험 B군 감점(최대 10점)과 서류 제외'
-                  if key[4]=='수시' else '유형별 국수탐 표준점수 가중·영어·한국사 반영 · 최종 소수 처리와 교과 합산 미확정')
         if key[0]=='숭실대학교' and key[4]=='정시' and str(key[3])=='2028':
-            note='40쪽 계열별 영어·한국사만 반영 · 국수탐 표준점수 배점 환산 및 계열별 최종 가중 산식 대조 필요'
+            note='40쪽 계열별 영어·한국사만 반영 · 국수탐 표준점수 환산 분모 미기재 · 2027 기준 이월 금지'
         out.append([*key,old,code,note or entry.get('근거 및 남은 조건',''),level(l),sum(r['complete'] for r in l),len(l),
                     sum(bool(link(r['id'])) for r in l),' / '.join(r['id'] for r in l),
                     ' / '.join(dict.fromkeys(r['source']['url'] for r in l))])
-    write(dest,'quantitative','학교|UUID|원래 캠퍼스 구분|학년도|시기|전형|D5|주원인|근거 및 남은 조건|D6|완전 규칙|규칙수|목표 조회 규칙|규칙 ID|출처',out)
+        prior_state=history[tuple(map(str,key))]['D6'] if r4 else ''
+        assert prior_state!=FULL or level(l)==FULL
+        work=('' if not r4 else '기존 완전' if prior_state==FULL else
+              {'D':'추가 근거','F':'공지 대기'}.get(code,'내부 개발'))
+        out[-1].extend([prior_state,work,*remaining(key,level(l))])
+    if r4:
+        assert Counter(row[-3] for row in out)=={'기존 완전':209,'내부 개발':33,'추가 근거':31,'공지 대기':1}
+        print('R4 to R5',Counter((row[-3],row[9]) for row in out))
+    write(dest,'quantitative','학교|UUID|원래 캠퍼스 구분|학년도|시기|전형|D5|주원인|근거 및 남은 조건|D6|완전 규칙|규칙수|목표 조회 규칙|규칙 ID|출처|R4 상태|R4 잔여 구분|R5 판정|R5 범위·차단 사유',out)
     print('fixed',Counter(level(n[k]) for k in b), 'new',Counter(level(n[k]) for k in n.keys()-b.keys()))
     for k in 'ABCDEF':
         print(k,Counter(r[9] for r in out if r[7]==k))

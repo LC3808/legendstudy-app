@@ -8,7 +8,8 @@ declare
  series text:=coalesce(v->>'series','');
  cs jsonb:=v->'courses';
  unit_name text;
- graduated boolean:=f in ('cnu25','smwu25');
+ graduated boolean:=f in ('cnu25','smwu25','cbnu25');
+ annual jsonb:='[]'; cbnu_points numeric[]:=array[10,9.5,9,8.5,8,7.5,7,4,0];
  c jsonb; term int; last_term int; mask int:=0;
  subj text; idx int; i int; u numeric; p numeric; g int; a int;
  sums numeric[]:=array[0,0,0,0,0]; credits numeric[]:=array[0,0,0,0,0];
@@ -17,12 +18,13 @@ declare
 begin
  if (f='kmu23' and yr<>2023) or (f<>'kmu23' and yr<>2025)
    or (f in ('inu25','kmu23') and series not in ('1','2'))
-   or (f='seoultech25' and series not in ('1','2','3')) then return null; end if;
+   or (f in ('seoultech25','sejong25') and series not in ('1','2','3')) then return null; end if;
  -- Refuse a selection that conflicts with an explicit track label.
- if f in ('inu25','seoultech25','kmu23') then
+ if f in ('inu25','seoultech25','kmu23','sejong25') then
   if coalesce(v->>'department','') !~ '^[0-9]{1,4}$' then return null; end if;
   unit_name:=r#>'{fields,1,options}'->>((v->>'department')::int);
   if unit_name is null
+   or (f='sejong25' and (case unit_name when '자유전공학부' then '3' when '경영학부' then '1' else '2' end)<>series)
    or (f='seoultech25' and ((unit_name='건축학부건축학전공')<>(series='3')))
    or (f='seoultech25' and unit_name='자유전공학부(창의융합대학)' and series<>'2')
    or (f='inu25' and unit_name in ('패션산업학과','디자인학부') and series<>'1')
@@ -45,8 +47,9 @@ begin
   elsif subj not in ('국어','영어','수학','과학','사회','한국사') then continue;
   end if;
   if subj='한국사' and f in ('inu25','seoultech25') then subj:='사회'; end if;
-  if f in ('kmu23','inu25','seoultech25') and series<>'3'
+  if f in ('kmu23','inu25','seoultech25','sejong25') and series<>'3'
      and subj not in ('국어','영어','수학',case when series='1' then '사회' else '과학' end) then continue; end if;
+  if f='sejong25' and series='3' and subj not in ('국어','영어','수학') then continue; end if;
   if f='ajou25' and subj='한국사' then continue; end if;
   idx:=case when f='ajou25' then array_position(array['국어','수학','영어','사회','과학'],subj) else 1 end;
   if c->>'kind'='rank' then
@@ -56,6 +59,8 @@ begin
     when 'kmu23' then (array[100,99,98,95,90,70,50,30,0])[g]
     when 'seoultech25' then (array[1000,990,980,970,960,800,500,250,0])[g]
     when 'cnu25' then 110-10*g
+    when 'cbnu25' then cbnu_points[g]
+    when 'sejong25' then (array[1000,990,980,950,900,800,700,500,0])[g]
     when 'ajou25' then (array[100,99,98,95,90,85,75,65,0])[g]
     else g end;
    if f='inu25' then u:=1; end if;
@@ -65,8 +70,8 @@ begin
    if c->>'category'<>'career' then continue; end if;
    if coalesce(c->>'achievement','') not in ('A','B','C') then return null; end if;
    a:=strpos('ABC',c->>'achievement');
-   if f='cnu25' then
-    if a=1 then p:=100;
+   if f in ('cnu25','cbnu25') then
+    if a=1 then g:=1;
     else
      d:=c->'distribution';
      if jsonb_typeof(d) is distinct from 'object' or d-array['A','B','C']<>'{}'
@@ -77,18 +82,38 @@ begin
      pct:=case a when 2 then pb+pc else pc end;
      if least(pa,pb,pc)<0 or greatest(pa,pb,pc,pct)>100 or pa+pb+pc not between 99.9 and 100.1
          or pct<>round(pct,1) or (array[pa,pb,pc])[a]=0 then return null; end if;
-     p:=100-10*(select count(*) from unnest(array[96,89,77,60,40,23,11,4]) n where pct<=n);
+     g:=1+(select count(*) from unnest(array[96,89,77,60,40,23,11,4]) n where pct<=n);
     end if;
+    p:=case when f='cbnu25' then cbnu_points[g] else 110-10*g end;
+   elsif f='sejong25' then
+    if series='3' then idx:=2; end if;
+    p:=(array[1000,980,900])[a];
    elsif f='seoultech25' then p:=(array[1000,980,960])[a];
    else
     careers:=careers||jsonb_build_object('area',idx,'lvl',a,'units',u);
     continue;
    end if;
   end if;
-  credits[idx]:=credits[idx]+u;
-  sums[idx]:=sums[idx]+u*p;
+  if f='cbnu25' then
+   if regexp_replace(c->>'name','[[:space:]]','','g')='' then return null; end if;
+   annual:=annual||jsonb_build_object('school_year',c->>'year','area',subj,'units',u,
+         'subject_name',regexp_replace(c->>'name','[[:space:]]','','g'),'points',p);
+  else
+   credits[idx]:=credits[idx]+u;
+   sums[idx]:=sums[idx]+u*p;
+  end if;
  end loop;
  if mask<>(1<<last_term)-1 then return null; end if;
+ if f='cbnu25' then
+  -- Average the semester points for the same course *within* one grade,
+  -- then apply that year's combined course credits.
+  select sum(m.score*m.units)*4/sum(m.units)+40 into total from (
+    select avg(t.points) score,sum(t.units) units
+    from jsonb_to_recordset(annual) t(school_year int,area text,subject_name text,units numeric,points numeric)
+    group by t.school_year,t.area,t.subject_name
+  ) m;
+  return total;
+ end if;
  if f='smwu25' and jsonb_array_length(careers)<3 then return null; end if;
  -- Sookmyung explicitly ranks ties by units. Ajou does not specify a
  -- tie-break for unequal credits, so reject that particular boundary.
@@ -116,8 +141,13 @@ begin
  end if;
  if credits[1]=0 or (f='seoultech25' and credits[1]<90) then return null; end if;
  p:=sums[1]/credits[1];
+ if f='sejong25' and series='3' then
+  -- 2025 세종대 시행계획 VIII p.22 and the confirmed portal criterion.
+  if credits[1]+credits[2]<=50 or credits[2]=0 then return null; end if;
+  return trunc(p*0.8+sums[2]*0.2/credits[2],8);
+ end if;
  return case f when 'smwu25' then (11-p)*100 when 'seoultech25' then round(p,2)
-  when 'kmu23' then p*10 when 'inu25' then p when 'cnu25' then p end;
+  when 'kmu23' then p*10 when 'inu25' then p when 'cnu25' then p when 'sejong25' then trunc(p,8) end;
 end $$;
 revoke all on function app96_private.d6compare_r4(jsonb,jsonb) from public,anon,authenticated;
 
@@ -134,7 +164,7 @@ declare
  d jsonb; pct numeric; pa numeric; pb numeric; pc numeric; converted numeric;
  scale numeric[]:=array[100,98,94,86,70,55,40,20,0];
 begin
- if f in ('kmu23','inu25','ajou25','seoultech25','cnu25','smwu25') then
+ if f in ('kmu23','inu25','ajou25','seoultech25','cnu25','smwu25','cbnu25','sejong25') then
   if cs is null or cs='[]' then return app96_private.d5compare(r,v); end if;
   return app96_private.d6compare_r4(r,v);
  end if;

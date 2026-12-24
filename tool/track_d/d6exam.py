@@ -249,6 +249,8 @@ def additions(base):
     yield gist27(base)
     from d6exam_r4 import upgrades
     yield from upgrades(base,candidate)
+    from d6exam_r5 import upgrades as r5_upgrades
+    yield from r5_upgrades(base,candidate)
 
 
 def tables27(base):

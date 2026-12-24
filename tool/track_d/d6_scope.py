@@ -194,9 +194,11 @@ def paths(base,rules):
     previous={}
     for i,r in rules.items():
         orig=base.get(r.get('supersedes')) if i not in base else None
+        if i.startswith('d6p-p28-'):
+            orig=base[i[4:].removesuffix('-pe').removesuffix('-sports').removesuffix('-graduate')]
         if i.startswith(('d6s-557-9-', 'd6s-558-3-')):
             orig=base['p28-'+i[4:-2]]
-        if orig and all(orig[k]==r[k] for k in ('university_id','year','phase','track','campus')) and r['scope'].startswith(orig['scope']):
+        if orig and all(orig[k]==r[k] for k in ('university_id','year','phase','track','campus')) and (r['scope'].startswith(orig['scope']) or i.startswith(('d6p-p28-526-3','d6p-p28-526-6'))):
             previous.setdefault(orig['id'],[]).append(i)
         ns=campus_names(orig or r)
         if ns:labels[i]='·'.join(ns)
@@ -215,4 +217,11 @@ def paths(base,rules):
     for row in old:
         for key in previous.get(row[0],[]):
             routes.append([key]+row[1:])
-    return [list(a) for a in sorted(set(map(tuple,routes)),key=str)],labels
+    def applies(row):
+        if row[0].startswith('d6p-p28-526-3'):
+            return (clean(row[5])==clean('체육교육과'))==row[0].endswith('-pe')
+        if not row[0].startswith('d6p-p28-526-6'):
+            return True
+        sport=clean(row[5]) in {clean('스포츠경영학과'),clean('국제스포츠학부운동처방재활전공')}
+        return sport==row[0].endswith('-sports')
+    return [list(a) for a in sorted(set(map(tuple,routes)),key=str) if applies(a)],labels

@@ -412,6 +412,50 @@ void main() {
       expect(c['enrollment'], career ? null : 8);
     }
   });
+  test(
+    '2028 plans preserve the reported achievement band only when requested',
+    () {
+      final base = _grade(scale: 5, category: 'convergence', achievement: 'C');
+      for (final profile in ['achievement_ac', 'achievement_ae', 'unknown']) {
+        final row = GradeCourse(
+          id: 'test',
+          revision: 1,
+          context: base.context,
+          values: {
+            ...base.values,
+            'course_profile': profile,
+            'subject_group': '사회',
+            'scheme': 'achievement',
+            'rank_grade': null,
+          },
+        );
+        final c = admissionCourses(
+          [row],
+          5,
+          distributionRule: true,
+          includeBand: true,
+        ).courses.single;
+        expect(c['band'], {'achievement_ac': 3, 'achievement_ae': 5}[profile]);
+        expect(c['achievement'], 'C');
+        expect(
+          admissionCourses(
+            [row],
+            5,
+            distributionRule: true,
+          ).courses.single.containsKey('band'),
+          false,
+        );
+      }
+      final dk = admissionCourses(
+        [base],
+        5,
+        distributionRule: true,
+        rankFirst: true,
+      ).courses.single;
+      expect(dk['grade'], 2);
+      expect(dk.containsKey('achievement'), false);
+    },
+  );
   test('GINUE uses the recorded rank first and accepts D/E without a rank', () {
     for (final scale in [5, 9]) {
       final original = _grade(

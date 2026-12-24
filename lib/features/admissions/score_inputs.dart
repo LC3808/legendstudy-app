@@ -11,6 +11,7 @@ part of 'admissions.dart';
   bool relative = false,
   bool achievementOnly = false,
   bool rankFirst = false,
+  bool includeBand = false,
 }) {
   final courses = <Json>[];
   var incomplete = 0;
@@ -80,6 +81,13 @@ part of 'admissions.dart';
       'subject': subject,
       'name': v['subject_name'] ?? subject,
       'scale': rank,
+      if (includeBand &&
+          const {
+            'achievement_ac',
+            'achievement_ae',
+            'standard',
+          }.contains(v['course_profile']))
+        'band': v['course_profile'] == 'achievement_ac' ? 3 : 5,
       'year': c['grade'],
       'term': c['semester'],
       if (enrollment &&
@@ -319,10 +327,13 @@ class _ScoreField extends StatelessWidget {
 }
 
 String? _importConfirmation(Json rule) {
-  if (rule['mode'] != 'd6school' && rule['mode'] != 'd6focus') return null;
+  final plan = const {'plan_ab', 'plan_top3'}.contains(rule['formula']);
+  if (!plan && rule['mode'] != 'd6school' && rule['mode'] != 'd6focus') {
+    return null;
+  }
   for (final f in rows(rule['fields'])) {
     if (f['key'] == 'confirmed' &&
-        names(f['options']).elementAtOrNull(1) == '확인했어요') {
+        (plan || names(f['options']).elementAtOrNull(1) == '확인했어요')) {
       return f['label'] as String?;
     }
   }
@@ -381,13 +392,18 @@ class _CoursePickerState extends State<_CoursePicker> {
         historical &&
         (chosen != null || years.length == 1) &&
         (chosen == null || chosen < firstEntry || chosen > lastEntry);
+    final planAB = widget.rule['formula'] == 'plan_ab';
+    final topThree = widget.rule['formula'] == 'plan_top3';
     final rankFirst =
-        widget.rule['formula'] == 'rank_or_achievement_attendance';
+        topThree || widget.rule['formula'] == 'rank_or_achievement_attendance';
     final data = admissionCourses(
       widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
       widget.scale,
       rankFirst: rankFirst,
+      includeBand: planAB,
       distributionRule:
+          planAB ||
+          topThree ||
           widget.rule['formula'] == 'knu' ||
           const {
             'd4region-school',
@@ -465,6 +481,8 @@ class _CoursePickerState extends State<_CoursePicker> {
                                 'd6school',
                                 'd6focus',
                               }.contains(widget.rule['mode']) ||
+                              planAB ||
+                              topThree ||
                               widget.rule['formula'] == 'knu' ||
                               widget.rule['formula'] == 'gc-ach' ||
                               widget.rule['formula'] == 'weighted'))) ||
@@ -584,7 +602,11 @@ class _CoursePickerState extends State<_CoursePicker> {
           ],
         ),
         Text(
-          rankFirst
+          topThree
+              ? '보통교과는 석차등급을 먼저 사용해요. 사회·과학 융합선택은 상위 3과목을 반영해요.'
+              : planAB
+              ? '융합선택·체육·예술·과학탐구실험도 포함하고 성취도 평가 단계를 확인하세요.'
+              : rankFirst
               ? '전 교과의 석차등급을 먼저 반영하고, 등급이 없을 때만 성취도를 써요.'
               : rankOnly
               ? '석차등급이 있는 과목만 반영해요. 반영 학기와 등급을 확인하세요.'
