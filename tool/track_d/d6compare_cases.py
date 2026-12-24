@@ -1,0 +1,126 @@
+"""Local-only cases for D6 direct-to-transcript conversions and Dongguk."""
+from collections import Counter
+from copy import deepcopy
+
+import d5
+from d5_compare_cases import sql
+from d6compare import additions
+
+
+def check(r, v, expected=None):
+    global count
+    count += 1
+    small = {k: r[k] for k in ('mode', 'scale', 'formula', 'fields', 'year')}
+    small['fields'] = [r['fields'][0]]
+    print(f"""do $$declare n numeric;
+      begin
+      n:=app96_private.d6compare({sql(small)}, {sql(v)});
+      if n is distinct from {expected if expected is not None else 'null'} then
+        raise exception 'D6 compare {r["year"]} {r["formula"]} case {count} got %',n;
+      end if; end$$;""")
+
+
+def sample(r):
+    # Uniform two-credit rank 2 and career B. Preserve each term, name and area.
+    f = r['formula'][6:]
+    t = dict(entry_year=r['year']-3, scale=9, subject='수학', credits=2, kind='rank', grade=2)
+    ranks = [dict(t, name='수학선택'+str(i), year=i//2+1, term=i%2+1) for i in range(5)]
+    elective = dict(t, year=2, term=1, category='career', kind='career',
+                    achievement='B', distribution={'A': 20, 'B': 40, 'C': 40})
+    del elective['grade']
+    extras = [dict(elective, name='기하'+str(i)) for i in range(3)]
+    if f == 'pnu23':
+        for name in ('국어', '수학', '영어', '통합사회', '통합과학', '한국사'):
+            ranks.append(dict(t, name=name, subject=name.replace('통합', ''), year=1, term=2))
+        ranks += [dict(t, name='국어선택'+str(i), subject='국어', year=2, term=2) for i in range(5)]
+    elif f == 'ssu':
+        ranks += [dict(t, name=a, subject=a, year=1, term=2) for a in ('국어', '영어', '사회', '과학')]
+    elif f == 'uos23':
+        ranks.append(dict(t, name='독일어', subject='외국어', year=1, term=2))
+    elif f == 'korea':
+        for course in extras:
+            course['achievement'] = 'A'
+    v = dict(exam_kind='manual', same_basis=1, department=0, courses=ranks+extras)
+    if f in ('uos23', 'pnu23', 'ssu', 'inha'):
+        v['series'] = 1
+    return v
+
+
+def ssu(r):
+    # Portal examples. Actual credits and grades by term. For the natural stream
+    # include all subjects from the published 2023 science selection.
+    science = r['year'] == 2023
+    courses = []
+    for subject, grades in [
+        ('국어', [[(4,3)],[(4,3)],[(4,2)],[(4,2)],[(4,2)]]),
+        ('수학', [[(4,2)],[(4,2)],[(4,2)],[(4,1)],[(4,1),(3,1)]]),
+        ('영어', [[(4,2)],[(4,2)],[(4,1)],[(4,1)],[(4,1)]]),
+        ('사회', [[(3,2),(4,2)],[(3,1),(3,1)],[],[],[(3,3),(3,3)]]),
+        ('과학', [[(4,2)],[(3,2)],[(3,3),(3,1),(3,1)],[(3,2),(3,1),(3,3)],[(3,2)]])
+    ]:
+        for i, group in enumerate(grades):
+            for j, (credits, grade) in enumerate(group):
+                courses.append(dict(subject='한국사' if subject=='사회' and i==0 and j==1 else subject,
+                                    name=subject+str(j), year=i//2+1, term=i%2+1, grade=grade,
+                                    kind='rank', scale=9, entry_year=r['year']-3, credits=credits))
+    for i, (subj,a) in enumerate([('수학','B'),('수학','B'),('사회','A'),('과학','A')]):
+        courses.append(dict(subject=subj, name='진로'+str(i), year=2+i//2, term=2 if i==1 else 1,
+                            category='career', kind='career', achievement=a, scale=9,
+                            entry_year=r['year']-3, credits=2))
+    return dict(exam_kind='manual', same_basis=1, department=0, series=2 if science else 1, courses=courses)
+
+
+if __name__ == '__main__':
+    print("""begin;
+    do $$begin
+     if session_user<>'localqa' or inet_server_addr() is not null or current_setting('listen_addresses')<>'' then
+      raise exception 'local only';
+     end if;
+    end$$;""")
+    before = d5.previous()
+    base = d5.merge(before, d5.additions(before))
+    rules = list(additions(base))
+    count = 0
+    stats = Counter()
+    routes = set()
+    for r in rules:
+        f, year = r['formula'][6:], r['year']
+        for ref in r['benchmarks']:
+            assert ref['revision'] == r['revision'] and ref['sha256'] == r['source']['sha256']
+            assert ref['route_id'] not in routes
+            routes.add(ref['route_id'])
+            stats['supersedes' in r] += len(ref['metrics'])
+        if 'supersedes' in r:
+            old = deepcopy(base[r['supersedes']]['benchmarks'])
+            for item in old:
+                item['revision'] = r['revision']
+            assert old == r['benchmarks']
+        v = sample(r)
+        cs = v['courses']
+        expected = dict(ssu=95, uos23=979, inha=998, korea=78.88 if year==2023 else 79,
+                        pnu23=99, sg23=760, hy23=971.25, all=2)[f]
+        check(r, v, expected)
+        check(r, dict(v, courses=[], mean=2), 2)
+        check(r, dict(v, courses=cs[1:]))
+        check(r, dict(v, courses=cs+[cs[0]]))
+        check(r, dict(v, same_basis=0))
+        check(r, dict(v, exam_year=year))
+        check(r, dict(v, exam_kind='mock'))
+        check(r, dict(v, mean=3))
+        for wrong in [dict(scale=5), dict(grade=0), dict(entry_year=year-4), dict(credits=0)]:
+            check(r, dict(v, courses=[dict(cs[0], **wrong)]+cs[1:]))
+        if 'series' in v:
+            check(r, dict(v, series=0))
+        if f=='ssu':
+            check(r, ssu(r), 96.469 if year==2023 else 95.899)
+            check(r, dict(v, series=3), 95)
+            check(r, dict(v, series=4), 95)
+        if f=='korea' or f=='sg23':
+            check(r, dict(v, courses=cs[:-1]+[dict(cs[-1], distribution=None)]))
+        if f=='pnu23':
+            check(r, dict(v, courses=cs[:5]+cs[6:]))
+            check(r, dict(v, courses=cs[:-3]), 79.2)
+        if f=='hy23':
+            check(r, dict(v, courses=cs+[dict(cs[-1],credits=3,name='동점')]))
+    assert stats == {True:1030,False:48}
+    print(f"select 'D6_COMPARE {count} cases checked'; rollback;")

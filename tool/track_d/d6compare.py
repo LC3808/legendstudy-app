@@ -1,0 +1,176 @@
+"""Bind historical comparisons to exact portal editions, preserving route IDs.
+Reads immutable private snapshots only. Run from the APP repository root.
+"""
+from copy import deepcopy
+from functools import lru_cache
+from hashlib import sha256
+import re
+
+from audit import PREVIOUS, rows
+from build import OUT, digest
+from d4_compare import SCOPE, compact, table_cells
+from rules import field
+
+REV = 'd-20261224.6'
+SRC = OUT / 'd6compare'
+# The 2023 portal is the criterion for 2023 applicants; outcomes are in 2024.
+PINS = {
+    '0000014-2023.html': 'c5ca546e792db421de8553dd2ac182c28e4364350f0d58bdc4340795d8877ad1',
+    '0000040-2023.html': 'ad754c3d9dd14fe823f42dc96a0ed2c157eab75d1825c5358eff88656966b4df',
+    '0000052-2023.html': '8055ec7366dbd57dec55f4dffd2bfbcfb037303c8e1f1174973cb6b0e35f49e5',
+    '0000069-2023-4.gif': 'aa3808d397b29e5ada44f1c61d219e1cbd3d0332276449ba2782401ca8523f42',
+    '0000069-2023.html': '764b9b20328620346ec0b951585bb74455ab257dc18044dccee0159bccec2e4c',
+    '0000069-2024-4.gif': 'fa9576ce11edd430ec784fbb0e9de608a8d14aff8053d62175cd37b5468db51e',
+    '0000069-2025-0.png': 'c283bc498f95ea4d967d8d8cac52497339aac1961098eb00c192f21632bdf1bd',
+    '0000078-2023.html': 'f2d52f0a7dac3893ecc6fe6c6740b2d720e09a222ee6d477a6b63b23374ae093',
+    '0000120-2023.html': '2f8d1abc53adf9ed28cff4e9a862be97d9f3022e4c5d31bc5d9eeaf2ade662c7',
+    '0000143-2023.html': 'e9d4fa0d5ec2cff8441b955dd1681721d0779ad810ad9792916900e0339122ba',
+    '0000163-2023.html': 'b14b276816a3705ffcb4c00bf29fe38aaa48e484153f20db778d3192813585f4',
+    '0000169-2023-1.gif': '908c2ee5c22efc3a2e2b47c98921b776e50cadd4b0c381f763def0a5ec7a74cd',
+    '0000169-2023.html': 'b1319d5a2cb65601cc27d6c1067dfd0de02de13a3b99b83e9dc602660737af49',
+    '0000169-2024-1.gif': '908c2ee5c22efc3a2e2b47c98921b776e50cadd4b0c381f763def0a5ec7a74cd',
+    '0000203-2023.html': '9f4b682142a2fae22b1282c79fb0ee6e4143a57cff9078aa3b5beff2723907c7',
+}
+
+# Portal code, edition -> historical policy, transcript component maximum,
+# hints to the applicant and machine-checked source anchors.
+SSU = ('ssu', 100, '해당 계열의 교과 가중치와 진로선택 성취도를 적용해요.',
+       '35%15%35%15%', '15%35%35%15%', '15%35%25%-25%',
+       '10.09.59.08.58.07.05.03.00', '여섯째자리절사')
+INHA = ('inha', 1000, '계열별 4교과와 진로선택 상위 3과목을 반영해요. 성취도가 같으면 이수단위가 높은 순이에요.',
+        '상위3개과목반영(A=1등급,B=2등급,C=4등급)', '109.89.69.49.08.04.02.00.0',
+        '기본점수900', '소수3째자리에서반올림')
+KOREA = ('korea', 80, '전 교과 석차등급과 진로선택 성취도별 분포가 필요해요. 당시 학교추천 전형의 반영 과목을 확인하세요.',
+         '100989486705540200', '4.1~11.011.1~23.023.1~40.0', '교과평균등급점수')
+RULES = {
+    (14, 2023): ('pnu23', 100, '공통과목은 국어·수학·영어·통합사회·통합과학·한국사 이름으로 구분해요. 일반선택은 계열별 10과목 이상 필요해요.',
+                 '100999897969590600', '공통과목30%6개과목', '일반선택과목50%10개과목이상',
+                 '진로선택과목20%3개과목', '성취도점수1009998', '다섯째자리에서버림'),
+    (40, 2023): ('uos23', 1000, '석차등급이 있는 전 교과와 계열별 진로선택 상위 3과목을 반영해요.',
+                 '반영점수100989586715030150', '반영점수1009790', '교과의과목70%+그외교과의과목30%'),
+    # Konkuk 2023 and 2024 have a 1,000-point table with cuts around 697.
+    # Do not reconstruct the 70% transcript component on an ambiguous scale.
+    (120, 2023): ('sg23', 900, '졸업예정자 기준이에요. 한국사를 포함한 6교과의 석차등급과 성취도 분포를 이수단위로 가중해요.',
+                  '최고점900점', '(9-등급평균)*100', '취득성취비율/2+성취도하단성취비율합계', '성취비율*단위수'),
+    (203, 2023): ('hy23', 1000, '한국사 포함 6교과와 진로선택 상위 3과목을 반영해요. 동점으로 환산값이 달라지면 보류해요.',
+                  '1009689776040231101009998', '총이수단위}×10', '상위3개과목'),
+    (69, 2023): KOREA + ('변환석차등급산출식A1+성취도A의학생비율100', '점수×0.8'),
+    (69, 2024): KOREA + ('변환석차등급A1B', '점수X0.8'),
+    (143, 2023): SSU + ('최종점수(96.469)',),
+    (143, 2024): SSU + ('76.56619.33395.899',),
+    (143, 2025): SSU + ('76.56619.33395.899', '30%20%30%20%'),
+    (169, 2023): INHA,
+    (169, 2024): INHA,
+}
+
+
+@lru_cache(None)
+def evidence(code, year):
+    file = f'{code:07d}-{year}.html'
+    if year == 2023:
+        path = SRC / file
+        expected = PINS[file]
+    else:
+        path = PREVIOUS.parent.parent / file
+        expected, = {row['payload']['revision'] for row in rows('data.sql') if row['kind'] == 'history'
+                     and row['payload']['source'].get('id') == f'adiga-{code:07d}-{year}'}
+    assert digest(path) == expected
+    text = path.read_text()
+    intro, section = text.split('id="con_31"')
+    assert '주소'+SCOPE[code][1] in compact(intro)
+    assert f'{year}학년도' in compact(intro) and SCOPE[code][0] in compact(intro)
+    section = section.split('id="con_32"')[0]
+    _, _, _, *anchors = RULES[code, year]
+    body = compact(section)
+    assert all(a in body for a in anchors), (code, year, [a for a in anchors if a not in body])
+    result = [dict(title=f'{SCOPE[code][0]} {year}학년도 학생부교과 산출 기준',
+                   url='https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000'
+                       f'&searchSyr={year}&unvCd={code:07d}', sha256=expected, pages=[],
+                   section='학생부교과 전형별 주요사항')]
+    if code in (69, 169):
+        idx = 4 if code == 69 else 1
+        link = re.findall(r'<img[^>]*?src="([^"]+)', section, re.I)[idx]
+        assert link.startswith('https://adiga.kr/cmm/com/file/astFileHandler.do?')
+        image = f'{code:07d}-{year}-{idx}.gif'
+        assert digest(SRC/image) == PINS[image]
+        result.append(dict(title=f'{year}학년도 교과점수 산출식', url=link, sha256=PINS[image],
+                           pages=[], section='교과 반영점수 수식'))
+    return result
+
+
+def dongguk():
+    # Old two-level header produced "department / places" in Track C. Require
+    # an exact cell match and retain both the route and its original locator.
+    refs = []
+    for item in rows('data.sql'):
+        p = item['payload']
+        if item['kind'] != 'history' or p['source'].get('id') != 'adiga-0000100-2024':
+            continue
+        m = p['metrics'][0]
+        section, table, line, col = m['locator']
+        if (section, table) != ('con_22', 10):
+            continue
+        src, rt, checksum = p['source'], p['route'], p['revision']
+        assert src['source_sha256'] == checksum and src['portal_year'] == 2024
+        assert rt['admission_year'] == 2023 and rt['university_name'] == '동국대학교'
+        assert src['university_id'] == p['university_id'] == rt['university_id']
+        cells = table_cells(100, 2023, checksum, section, table)
+        assert cells[0] == ['모집단위', compact(rt['track'])]
+        assert cells[1][3] == '최종등록자학생부교과성적' and cells[2][0] == '평균'
+        assert cells[3][6] == '전과목산술평균등급'
+        row = cells[line]
+        assert compact(rt['unit']) == '/'.join(row[:2]) and col == 2 and m['definition'][0] == 'competition_ratio'
+        assert row[col] == m['value'] and re.fullmatch(r'[1-9][.][0-9]+', row[4])
+        assert 1 <= float(row[4]) <= 9
+        scope = '전 과목 단순평균 등급'
+        name, track, uid = rt['unit'].rsplit(' / ', 1)[0], rt['track'], p['university_id']
+        refs.append(dict(name=name, route_id=p['route_id'], university_id=uid, source=src['url'],
+                         sha256=checksum, page=None, revision=REV,
+                         basis=f'2023학년도 서울 {track} · {name} · 최종등록자 · {scope}',
+                         metrics=[dict(key='mean', source_metric='school_grade_mean',
+                                       locator=[section, table, line, 4], unit='등급',
+                                       label='교과 등급 평균', value=float(row[4]))]))
+    refs.sort(key=lambda x: x['name'])
+    assert len(refs) == len({x['name'] for x in refs}) == 48
+    return dict(id='d6-ref-dgu23', university='동국대학교', university_id=uid, year=2023,
+                campus='서울', phase='수시', track=track, scope=scope, stage='statistics',
+                mode='indicator', school=True, all_subjects=True, scale=9, basis_kind='manual',
+                complete=False, checks={}, revision=REV, formula='d5cmp_all', benchmarks=refs,
+                note='2023학년도 전 과목 석차등급의 산술평균이에요. 전형 평가점수가 아니에요.',
+                source=dict(title='동국대 2023학년도 전형 결과', url=src['url'], sha256=checksum,
+                            pages=[], section='학생부종합 전형 결과'),
+                fields=[dict(field('mean', scope, 1, 9), step=0.01),
+                        field('department', '같은 모집단위', options=[x['name'] for x in refs]),
+                        field('same_basis', '2023학년도 반영 기준이 일치하나요?', options=['확인 필요', '일치해요'])])
+
+
+def additions(base):
+    for prev in base.values():
+        if (prev['mode'] != 'indicator' or prev.get('basis_kind') != 'manual'
+                or prev.get('school') or prev['phase'] != '수시'):
+            continue
+        code, year = int(prev['source']['url'].split('unvCd=')[-1]), prev['year']
+        if (code, year) not in RULES:
+            continue
+        policy, maximum, hint, *_ = RULES[code, year]
+        r = deepcopy(prev)
+        assert r['university'] == SCOPE[code][0] and r['fields'][0]['max'] == maximum
+        r.setdefault('basis', []).extend(evidence(code, year))
+        for ref in r['benchmarks']:
+            ref['revision'] = REV
+        r.update(id='d6-ref-'+sha256(prev['id'].encode()).hexdigest()[:16],
+                 supersedes=prev['id'], revision=REV, school=True, all_subjects=policy in ('korea', 'uos23'),
+                 scale=9, formula='d5cmp_'+policy)
+        if policy in ('pnu23', 'uos23', 'inha', 'ssu'):
+            opts = ['확인 필요', '인문', '자연']
+            if policy == 'pnu23':
+                opts[1] = '인문·사회·체육'
+            if policy == 'ssu':
+                opts.extend(['경상', '자유전공학부(인문)' if year == 2025 else '융합특성화자유전공학부'])
+            r['fields'].insert(-1, field('series', '당시 모집요강의 모집단위 계열', options=opts))
+        r['fields'][-1] = field('same_basis', f'{year}학년도 지원 당시의 과목·학기와 산출 기준이 모두 일치하나요?',
+                                options=['확인 필요', '일치해요'])
+        r['note'] = (f'{year}학년도 9등급제 내신 기준이에요. {hint} 계산에 필요한 성적을 확인하고, '
+                     '직접 입력할 때는 해당 학년도·전형의 공식 환산점수만 사용하세요.')
+        yield r
+    yield dongguk()

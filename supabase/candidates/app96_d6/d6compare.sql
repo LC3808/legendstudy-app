@@ -1,0 +1,155 @@
+-- Keep the D5 input contract. Do not substitute a typed score for incomplete courses.
+create function app96_private.d6compare(r jsonb, v jsonb) returns numeric
+language plpgsql immutable set search_path='' as $$
+declare
+ f text:=substr(r->>'formula',7); yr int:=(r->>'year')::int; cs jsonb:=v->'courses';
+ cohort int; last_term int; term int; mask int:=0; c jsonb; subj text; name text;
+ series text:=coalesce(v->>'series',''); general boolean; idx int; u numeric;
+ credits numeric[]:=array[0,0,0,0]; sums numeric[]:=array[0,0,0,0];
+ weights numeric[]; i int; g int; a int; p numeric; mean numeric; best numeric; w numeric;
+ careers jsonb:='[]'; other jsonb:='{}'; choices jsonb:='{}'; common jsonb:='{}';
+ d jsonb; pct numeric; pa numeric; pb numeric; pc numeric; converted numeric;
+ scale numeric[]:=array[100,98,94,86,70,55,40,20,0];
+begin
+ if f is null or f not in ('pnu23','uos23','hy23','sg23','ssu','korea','inha')
+    or cs is null or cs='[]' then return app96_private.d5compare(r,v); end if;
+ if jsonb_typeof(cs)<>'array' or jsonb_array_length(cs)>256 then return null; end if;
+ -- Validate subject identity, credit bounds, academic years, coverage, grade
+ -- scale and duplicates with the existing engine, before applying exclusions.
+ if app96_private.d5compare(r||'{"formula":"d5cmp_all"}',v) is null then return null; end if;
+ cohort:=(cs#>>'{0,entry_year}')::int;
+ if (f in ('korea','inha') and yr not in (2023,2024))
+   or (f='ssu' and yr not in (2023,2024,2025))
+   or (f not in ('korea','inha','ssu') and yr<>2023)
+   or (f in ('sg23','hy23') and cohort<>yr-3)
+   or (f in ('pnu23','uos23','inha') and series not in ('1','2'))
+   or (f='ssu' and series not in ('1','2','3','4')) then return null; end if;
+ last_term:=case when cohort=yr-3 or (f='korea' and yr=2024) then 5 else 6 end;
+ if f='korea' and yr=2024 and cohort<>yr-3 then return null; end if;
+ if f='ssu' then
+  weights:=case series when '1' then array[35,15,35,15] when '2' then array[15,35,25,25]
+    when '3' then array[15,35,35,15] when '4' then case when yr=2025 then array[30,20,30,20]
+    else array[15,35,25,25] end end;
+ end if;
+ for c in select * from jsonb_array_elements(cs) loop
+  term:=2*((c->>'year')::int-1)+(c->>'term')::int;
+  if term>last_term then continue; end if;
+  subj:=c->>'subject';
+  name:=regexp_replace(c->>'name','[[:space:]]','','g');
+  u:=(c->>'credits')::numeric;
+  general:=c->>'kind'='rank';
+  if name='' or (not general and c->>'grade' is not null) then return null; end if;
+  if f not in ('korea','uos23') and subj not in ('국어','수학','영어','사회','한국사','과학') then continue; end if;
+  if f='ssu' and subj='한국사' then subj:='사회'; end if;
+  if f='ssu' and not (yr<2025 and series='4') and subj in ('사회','과학')
+     and (subj='과학')<>(series='2') then continue; end if;
+  if (f='inha' or (f='uos23' and not general)) and subj not in ('국어','수학','영어',
+     case when series='1' then '사회' else '과학' end) then continue; end if;
+  idx:=1;
+  if general then
+   g:=(c->>'grade')::int;
+   case f
+    when 'ssu' then
+     idx:=case subj when '국어' then 1 when '수학' then 2 when '영어' then 3 else 4 end;
+     p:=(array[10,9.5,9,8.5,8,7,5,3,0])[g];
+    when 'inha' then p:=(array[10,9.8,9.6,9.4,9,8,4,2,0])[g];
+    when 'hy23' then p:=(array[100,96,89,77,60,40,23,11,0])[g];
+    when 'uos23' then
+     p:=(array[100,98,95,86,71,50,30,15,0])[g];
+     if not (subj in ('국어','영어','수학') or (series='1' and subj in ('사회','한국사'))
+             or (series='2' and subj='과학')) then idx:=2; end if;
+    when 'pnu23' then
+     p:=(array[100,99,98,97,96,95,90,60,0])[g];
+     if name in ('국어','수학','영어','통합사회','통합과학','한국사') then
+      if subj<>replace(name,'통합','') and not (name='한국사' and subj='사회') then return null; end if;
+      common:=common||jsonb_build_object(name,true);
+     else
+      if c->>'category'='common' then return null; end if;
+      if subj not in ('국어','수학','영어',case when series='1' then '사회' else '과학' end) then continue; end if;
+      choices:=choices||jsonb_build_object(name,true);
+      idx:=2;
+     end if;
+    else p:=g;
+   end case;
+   mask:=mask|(1<<(term-1));
+  else
+   if c->>'category' is null then return null; end if;
+   if c->>'category'<>'career' then continue; end if;
+   if coalesce(c->>'achievement','') not in ('A','B','C') then return null; end if;
+   a:=strpos('ABC',c->>'achievement');
+   if f in ('sg23','korea') then
+    d:=c->'distribution';
+    if jsonb_typeof(d) is distinct from 'object' or d-array['A','B','C']<>'{}'
+      or jsonb_typeof(d->'A') is distinct from 'number' or jsonb_typeof(d->'B') is distinct from 'number'
+      or jsonb_typeof(d->'C') is distinct from 'number' then return null; end if;
+    pa:=(d->>'A')::numeric; pb:=(d->>'B')::numeric; pc:=(d->>'C')::numeric;
+    if least(pa,pb,pc)<0 or greatest(pa,pb,pc)>100 or pa+pb+pc not between 99.9 and 100.1
+      or (array[pa,pb,pc])[a]=0 then return null; end if;
+    if f='sg23' then
+     idx:=2;
+     p:=round(case a when 1 then pa/2+pb+pc when 2 then pb/2+pc else pc/2 end,2);
+    else
+     pct:=case a when 1 then 0 when 2 then pa else pa+pb end;
+     if pct<>round(pct,1) or pct>100 then return null; end if;
+     converted:=1+(select count(*) from unnest(array[4,11,23,40,60,77,89,96]) n where n<pct);
+     p:=case a when 1 then 1+case when yr=2023 then pa/100 else 0 end
+       when 2 then converted+(pa+pb)/100 else converted+(pa+pb+pc)/100 end;
+    end if;
+   elsif f='ssu' then
+    p:=(array[10,9.5,9])[a];
+    careers:=careers||jsonb_build_object('p',p,'w',u);
+    continue;
+   elsif f='pnu23' then
+    if subj<>'한국사' then other:=other||jsonb_build_object(name,greatest(101-a,(other->>name)::int)); end if;
+    continue;
+   else
+    p:=case f when 'uos23' then (array[100,97,90])[a] when 'inha' then (array[10,9.8,9.4])[a]
+       else (array[100,99,98])[a] end;
+    careers:=careers||jsonb_build_object('p',p,'w',u);
+    continue;
+   end if;
+  end if;
+  sums[idx]:=sums[idx]+u*p;
+  credits[idx]:=credits[idx]+u;
+ end loop;
+ if mask<>(1<<last_term)-1 or credits[1]=0 then return null; end if;
+ mean:=sums[1]/credits[1];
+ if f='korea' then
+  if mean>=9 then return 0; end if;
+  g:=floor(mean);
+  return 0.8*((scale[g]-scale[g+1])*(g+1-mean)+scale[g+1]);
+ elsif f='sg23' then
+  if credits[2]=0 then return null; end if;
+  return (9-round(mean,2))*100+round(sums[2]/credits[2],2);
+ elsif f='pnu23' then
+  -- Only named common courses can be separated from the combined LAB category.
+  if (select count(*) from jsonb_object_keys(common))<>6
+     or (select count(*) from jsonb_object_keys(choices))<10 then return null; end if;
+  select avg(score) into best from (
+    select value::numeric score from jsonb_each_text(other) order by score desc limit 3) e;
+  return trunc(trunc(mean,4)*0.3+trunc(sums[2]/credits[2],4)*0.5+trunc(coalesce(best,0),4)*0.2,4);
+ end if;
+ if f in ('hy23','inha') and jsonb_array_length(careers)<3 then return null; end if;
+ if f='hy23' and exists(
+   select from (select p0,w0,row_number() over(order by p0 desc,w0 desc) n
+       from jsonb_to_recordset(careers) as t(p numeric,w numeric),
+       lateral (select t.p as p0,t.w as w0) v0) ranks
+   group by p0 having min(n)<=3 and max(n)>3 and min(w0)<>max(w0)) then return null; end if;
+ select sum(x.p*x.w),sum(x.w) into best,w from (
+  select t.p,t.w from jsonb_to_recordset(careers) t(p numeric,w numeric)
+  order by t.p desc,t.w desc limit case when f<>'ssu' then 3 end) x;
+ if coalesce(w,0)=0 then return null; end if;
+ if f='ssu' then
+  mean:=0;
+  for i in 1..4 loop
+   if credits[i]=0 then return null; end if;
+   mean:=mean+trunc(sums[i]*weights[i]/(credits[i]*100),5);
+  end loop;
+  return trunc(mean*8,3)+trunc(trunc(best/w,5)*2,3);
+ elsif f='uos23' then
+  if credits[2]=0 then return null; end if;
+  return 9*(mean*0.7+sums[2]/credits[2]*0.3)+best/w;
+ elsif f='inha' then return 900+round((sums[1]+best)*10/(credits[1]+w),2);
+ else return (sums[1]+best)*10/(credits[1]+w); end if;
+end $$;
+revoke all on function app96_private.d6compare(jsonb,jsonb) from public,anon,authenticated;

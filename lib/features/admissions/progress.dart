@@ -210,7 +210,14 @@ class _FollowState extends ConsumerState<_FollowGoal> {
         'late',
         'service',
         'standard_units',
-        if (r['mode'] == 'd5region-school') 'department',
+        'early',
+        'missed',
+        if (const {
+          'd5region-school',
+          'd6school',
+          'd6focus',
+        }.contains(r['mode']))
+          'department',
       ])
         if (r['school'] == true && widget.values[k] != null)
           k: widget.values[k],

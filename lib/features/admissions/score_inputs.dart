@@ -5,6 +5,7 @@ part of 'admissions.dart';
   List<GradeCourse> records,
   int scale, {
   bool allSubjects = false,
+  bool enrollment = false,
   bool distributionRule = false,
   bool historical = false,
   bool relative = false,
@@ -74,6 +75,7 @@ part of 'admissions.dart';
       'scale': rank,
       'year': c['grade'],
       'term': c['semester'],
+      if (enrollment) 'enrollment': v['enrollment_count'],
       if (historical) 'entry_year': c['entry_year'],
       if (relative && v['raw_score'] != null) 'raw': v['raw_score'],
       if (relative && v['mean'] != null) 'mean': v['mean'],
@@ -297,6 +299,17 @@ class _ScoreField extends StatelessWidget {
   }
 }
 
+String? _importConfirmation(Json rule) {
+  if (rule['mode'] != 'd6school' && rule['mode'] != 'd6focus') return null;
+  for (final f in rows(rule['fields'])) {
+    if (f['key'] == 'confirmed' &&
+        names(f['options']).elementAtOrNull(1) == '확인했어요') {
+      return f['label'] as String?;
+    }
+  }
+  return null;
+}
+
 class _CoursePicker extends StatefulWidget {
   const _CoursePicker(this.records, this.scale, this.rule, this.apply);
   final List<GradeCourse> records;
@@ -334,7 +347,16 @@ class _CoursePickerState extends State<_CoursePicker> {
     final chosen = years.length == 1 ? years.single : year;
     final historical = '${widget.rule['formula']}'.startsWith('d5cmp_');
     final lastEntry = historical ? (widget.rule['year'] as int) - 3 : 0;
-    final firstEntry = widget.rule['formula'] == 'd5cmp_sg' ? lastEntry : 2019;
+    final firstEntry =
+        const {
+              'd5cmp_sg',
+              'd5cmp_sg23',
+              'd5cmp_hy23',
+            }.contains(widget.rule['formula']) ||
+            (widget.rule['formula'] == 'd5cmp_korea' &&
+                widget.rule['year'] == 2024)
+        ? lastEntry
+        : 2019;
     final wrongYear =
         historical &&
         (chosen != null || years.length == 1) &&
@@ -345,7 +367,13 @@ class _CoursePickerState extends State<_CoursePicker> {
       distributionRule: const {
         'd4region-school',
         'd5region-school',
+        'd6school',
+        'd6focus',
       }.contains(widget.rule['mode']),
+      enrollment: const {
+        'choice_matrix',
+        'career_four',
+      }.contains(widget.rule['formula']),
       historical: historical,
       relative: widget.rule['formula'] == 'relative_mean' && widget.scale == 5,
       allSubjects: widget.rule['all_subjects'] == true,
@@ -353,10 +381,14 @@ class _CoursePickerState extends State<_CoursePicker> {
           widget.rule['achievement_only'] == true ||
           widget.rule['formula'] == 'gc-ach',
     );
-    final split = widget.rule['formula'] == 'common_split';
+    final split = const {
+      'common_split',
+      'choice_matrix',
+      'category_split5',
+    }.contains(widget.rule['formula']);
     final courses = [
       for (final c in data.courses)
-        if (split)
+        if (split && c['category'] != 'convergence')
           {...c, 'category': c['kind'] == 'career' ? 'career' : null}
         else
           c,
@@ -365,6 +397,17 @@ class _CoursePickerState extends State<_CoursePicker> {
       for (final (i, row) in courses.indexed)
         if (edits.containsKey(i)) edits[i] else row,
     ].whereType<Json>().toList();
+    final rankOnly =
+        widget.scale == 5 &&
+        const {
+          'credit_trunc',
+          'equal_groups',
+          'rank_absence',
+          'credit_minimum',
+          'rank_intervals',
+          'category_split5',
+          'attendance_credit',
+        }.contains(widget.rule['formula']);
     final more =
         (split && included.any((c) => c['category'] == null)) ||
         widget.scale == 5 &&
@@ -373,10 +416,21 @@ class _CoursePickerState extends State<_CoursePicker> {
                   (c['grade'] == null &&
                       !(c['kind'] == 'career' &&
                           (widget.rule['achievement_only'] == true ||
-                              widget.rule['mode'] == 'd5region-school' ||
+                              const {
+                                'd5region-school',
+                                'd6school',
+                                'd6focus',
+                              }.contains(widget.rule['mode']) ||
                               widget.rule['formula'] == 'gc-ach' ||
                               widget.rule['formula'] == 'weighted'))) ||
-                  !const {'A', 'B', 'C', 'D', 'E'}.contains(c['achievement']),
+                  !rankOnly &&
+                      !const {
+                        'A',
+                        'B',
+                        'C',
+                        'D',
+                        'E',
+                      }.contains(c['achievement']),
             );
     return stack([
       if (years.length > 1) ...[
@@ -433,7 +487,10 @@ class _CoursePickerState extends State<_CoursePicker> {
                         ]),
                       ),
                     ),
-                    if (split && c != null && c['kind'] == 'rank')
+                    if (split &&
+                        c != null &&
+                        c['kind'] == 'rank' &&
+                        c['category'] != 'convergence')
                       choices(
                         ['공통과목', '일반선택'],
                         [
@@ -449,6 +506,8 @@ class _CoursePickerState extends State<_CoursePicker> {
                       if (!(const {
                             'd4region-school',
                             'd5region-school',
+                            'd6school',
+                            'd6focus',
                           }.contains(widget.rule['mode']) &&
                           row['grade'] == null))
                         choices(
@@ -456,12 +515,14 @@ class _CoursePickerState extends State<_CoursePicker> {
                           (c['grade'] as int? ?? 0) - 1,
                           (j) => change(i, {...c, 'grade': j + 1}),
                         ),
-                      const Text('성취도'),
-                      choices(
-                        'ABCDE'.split(''),
-                        'ABCDE'.indexOf(c['achievement'] as String? ?? '?'),
-                        (j) => change(i, {...c, 'achievement': 'ABCDE'[j]}),
-                      ),
+                      if (!rankOnly) ...[
+                        const Text('성취도'),
+                        choices(
+                          'ABCDE'.split(''),
+                          'ABCDE'.indexOf(c['achievement'] as String? ?? '?'),
+                          (j) => change(i, {...c, 'achievement': 'ABCDE'[j]}),
+                        ),
+                      ],
                     ],
                   ]);
                 },
@@ -469,7 +530,9 @@ class _CoursePickerState extends State<_CoursePicker> {
           ],
         ),
         Text(
-          widget.scale == 5
+          rankOnly
+              ? '석차등급이 있는 과목만 반영해요. 반영 학기와 등급을 확인하세요.'
+              : widget.scale == 5
               ? '도덕은 사회에 포함해요. 반영 과목과 필요한 등급·성취도를 확인하세요.'
               : '도덕은 사회, 성취도만 있는 과목은 진로선택으로 반영해요.',
           style: AppTokens.secondary,
@@ -477,7 +540,7 @@ class _CoursePickerState extends State<_CoursePicker> {
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-          title: const Text('학기와 반영 과목을 확인했어요'),
+          title: Text(_importConfirmation(widget.rule) ?? '학기와 반영 과목을 확인했어요'),
           value: confirmed,
           onChanged: (v) => setState(() => confirmed = v == true),
         ),

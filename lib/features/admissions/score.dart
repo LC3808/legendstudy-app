@@ -443,7 +443,11 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                       const SizedBox(height: 12),
                       AdmissionScoreResult(response, onView: logOnce),
                       if (widget.scope != null &&
-                          rule['formula'] != 'common_split')
+                          !const {
+                            'common_split',
+                            'choice_matrix',
+                            'category_split5',
+                          }.contains(rule['formula']))
                         _FollowGoal(
                           widget.scope!,
                           rule,
@@ -583,6 +587,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
               (courses) => edit(() {
                 clearSim();
                 values.remove('confirmed');
+                if (_importConfirmation(rule) != null) values['confirmed'] = 1;
                 if (historical) {
                   values.remove('mean');
                   values.remove('same_basis');

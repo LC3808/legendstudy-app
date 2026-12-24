@@ -412,6 +412,29 @@ void main() {
     expect(regional.courses.single['grade'], 2);
     expect(regional.courses.single['kind'], 'career');
     final five = _grade(scale: 5, category: 'convergence');
+    final counted = GradeCourse(
+      id: five.id,
+      revision: 1,
+      context: five.context,
+      values: {...five.values, 'enrollment_count': 1},
+    );
+    expect(
+      admissionCourses(
+        [counted],
+        5,
+        distributionRule: true,
+      ).courses.single.containsKey('enrollment'),
+      isFalse,
+    );
+    expect(
+      admissionCourses(
+        [counted],
+        5,
+        distributionRule: true,
+        enrollment: true,
+      ).courses.single['enrollment'],
+      1,
+    );
     final noRank = GradeCourse(
       id: five.id,
       revision: 1,
