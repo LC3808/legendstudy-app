@@ -33,6 +33,7 @@ Json _ruleScope(Json? row) => {
     'campus_id',
     'unit_id',
     'track_ids',
+    'manual_unit',
   ])
     if (row?[key] != null) key: row![key],
 };
@@ -103,7 +104,7 @@ class _RulesState extends ConsumerState<_Rules> {
             Text(
               join([
                 scope['name'],
-                scope['unit'],
+                scope['unit'] ?? scope['manual_unit'],
                 scope['campus'],
                 if (scope['year'] != null) '${scope['year']}학년도',
                 ...(scope['tracks'] as List? ?? []).whereType<String>(),
@@ -231,6 +232,7 @@ class _Calculator extends ConsumerStatefulWidget {
 class _CalculatorState extends ConsumerState<_Calculator> {
   Json get rule => widget.rule;
   String get owner => widget.owner;
+  bool get historical => '${rule['formula']}'.startsWith('d5cmp_');
   bool get school => rule['school'] == true;
   int get scale => rule['scale'] as int? ?? (rule['year'] == 2028 ? 5 : 9);
 
@@ -254,15 +256,17 @@ class _CalculatorState extends ConsumerState<_Calculator> {
     final serial = generation;
     setState(() => loadingExam = true);
     try {
-      final data = await ref.read(admissionsRpcProvider)('progress', {
-        'p_request': {
-          'action': 'reuse',
-          'rule_id': rule['id'],
-          'revision': rule['revision'],
-          'exam_id': source.id,
-          'origin': source.origin,
-        },
-      }) as Json;
+      final data =
+          await ref.read(admissionsRpcProvider)('progress', {
+                'p_request': {
+                  'action': 'reuse',
+                  'rule_id': rule['id'],
+                  'revision': rule['revision'],
+                  'exam_id': source.id,
+                  'origin': source.origin,
+                },
+              })
+              as Json;
       if (!mounted ||
           serial != generation ||
           ref.read(ownerProvider) != owner) {
@@ -349,16 +353,18 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       failed = false;
     });
     try {
-      final response = await ref.read(admissionsRpcProvider)('score', {
-        'p_request': {
-          'rule_id': rule['id'],
-          ..._ruleScope(widget.scope),
-          'university_id': rule['university_id'],
-          'values': {...values},
-          if (scenario.isNotEmpty) 'scenario': {...scenario},
-          if (target.isNotEmpty) 'target': {...target},
-        },
-      }) as Json;
+      final response =
+          await ref.read(admissionsRpcProvider)('score', {
+                'p_request': {
+                  'rule_id': rule['id'],
+                  ..._ruleScope(widget.scope),
+                  'university_id': rule['university_id'],
+                  'values': {...values},
+                  if (scenario.isNotEmpty) 'scenario': {...scenario},
+                  if (target.isNotEmpty) 'target': {...target},
+                },
+              })
+              as Json;
       if (!mounted ||
           serial != generation ||
           ended ||
@@ -547,6 +553,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
         clearSim();
         values.remove('confirmed');
         values.remove('courses');
+        if (historical) values.remove('same_basis');
       });
     }
     ScaffoldMessenger.of(context).showSnackBar(
@@ -576,6 +583,12 @@ class _CalculatorState extends ConsumerState<_Calculator> {
               (courses) => edit(() {
                 clearSim();
                 values.remove('confirmed');
+                if (historical) {
+                  values.remove('mean');
+                  values.remove('same_basis');
+                  invalid.remove('mean');
+                  version++;
+                }
                 values['courses'] = courses;
               }),
             ),
@@ -739,9 +752,28 @@ class _CalculatorState extends ConsumerState<_Calculator> {
               choices(['현재 성적', '가정 성적', '목표 성적'], mode, (i) {
                 if (invalid.isEmpty) setState(() => mode = i);
               }),
-            if (values['courses'] != null) _courseList(),
+            if (historical) ...[
+              Text(
+                values['courses'] == null
+                    ? '지원 당시 9등급제 내신을 불러오거나 공식 산출값을 직접 입력하세요.'
+                    : '내신으로 자동 계산해요. 같은 학년도 성적과 반영 학기가 모두 필요해요.',
+              ),
+              if (values['courses'] != null)
+                TextButton(
+                  onPressed: () => edit(() {
+                    values.remove('courses');
+                    values.remove('same_basis');
+                    version++;
+                  }),
+                  child: const Text('공식 산출값 직접 입력으로 변경'),
+                ),
+            ],
+            if (values['courses'] != null && !historical) _courseList(),
             for (final field in fields)
-              if (mode == 0 || field['key'] != 'department')
+              if ((mode == 0 || field['key'] != 'department') &&
+                  !(historical &&
+                      field['key'] == 'mean' &&
+                      values['courses'] != null))
                 _ScoreField(
                   field,
                   selected[field['key']] as num?,
@@ -756,7 +788,9 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                       target.clear();
                     }
                     final key = field['key'] as String;
-                    if (key == 'mean' || key == 'department') {
+                    if (key == 'mean' ||
+                        key == 'department' ||
+                        key == 'series') {
                       selected.remove('same_basis');
                     }
                     if (valid) {

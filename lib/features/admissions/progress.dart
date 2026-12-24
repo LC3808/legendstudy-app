@@ -8,9 +8,11 @@ final _admissionRecent = FutureProvider.autoDispose.family<List<Json>, String>((
     throw const SignedOutException();
   }
   ref.watch(admissionsOverviewProvider.select((v) => v.asData?.value));
-  final result = await ref.watch(admissionsRpcProvider)('progress', {
-    'p_request': {'action': 'recent'},
-  }) as Json;
+  final result =
+      await ref.watch(admissionsRpcProvider)('progress', {
+            'p_request': {'action': 'recent'},
+          })
+          as Json;
   return rows(result['items']);
 }, retry: (_, _) => null);
 
@@ -156,8 +158,9 @@ class _RecentPoint extends ConsumerWidget {
               if (context.mounted) ref.invalidate(_admissionRecent(owner));
             } catch (_) {
               if (context.mounted) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(const SnackBar(content: Text('다시 시도해 주세요.')));
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(const SnackBar(content: Text('다시 시도해 주세요.')));
               }
             }
           },
@@ -207,6 +210,7 @@ class _FollowState extends ConsumerState<_FollowGoal> {
         'late',
         'service',
         'standard_units',
+        if (r['mode'] == 'd5region-school') 'department',
       ])
         if (r['school'] == true && widget.values[k] != null)
           k: widget.values[k],
@@ -222,8 +226,9 @@ class _FollowState extends ConsumerState<_FollowGoal> {
         rows(r['fields']).any(
           (f) =>
               marks.containsKey(f['key']) &&
-              RegExp(r'^(국어|수학|탐구 [12]|통합사회|통합과학) (표준점수|백분위)$')
-                  .hasMatch(f['label'] as String),
+              RegExp(
+                r'^(국어|수학|탐구 [12]|통합사회|통합과학) (표준점수|백분위)$',
+              ).hasMatch(f['label'] as String),
         );
     final canAdd =
         widget.exam != null &&
@@ -264,30 +269,29 @@ class _FollowState extends ConsumerState<_FollowGoal> {
                 if (ref.read(ownerProvider) != widget.owner) return;
                 setState(() => busy = true);
                 try {
-                  final result = await ref.read(admissionsRpcProvider)(
-                    'progress',
-                    {
-                      'p_request': {
-                        'action': 'follow',
-                        'goal_id': g['id'],
-                        'goal_revision': g['revision'],
-                        'rule_id': r['id'],
-                        'revision': r['revision'],
-                        'confirmed': true,
-                        'inputs': inputs,
-                        if (canAdd && verified)
-                          'supplement': {
-                            'verified': true,
-                            'sitting': widget.sitting,
-                            'marks': marks,
-                            if (share && canShare) ...{
-                              'share': true,
-                              'prior': widget.shared,
+                  final result =
+                      await ref.read(admissionsRpcProvider)('progress', {
+                            'p_request': {
+                              'action': 'follow',
+                              'goal_id': g['id'],
+                              'goal_revision': g['revision'],
+                              'rule_id': r['id'],
+                              'revision': r['revision'],
+                              'confirmed': true,
+                              'inputs': inputs,
+                              if (canAdd && verified)
+                                'supplement': {
+                                  'verified': true,
+                                  'sitting': widget.sitting,
+                                  'marks': marks,
+                                  if (share && canShare) ...{
+                                    'share': true,
+                                    'prior': widget.shared,
+                                  },
+                                },
                             },
-                          },
-                      },
-                    },
-                  ) as Json;
+                          })
+                          as Json;
                   if (!mounted || ref.read(ownerProvider) != widget.owner) {
                     return;
                   }
@@ -328,15 +332,17 @@ class _OfficialState extends ConsumerState<_OfficialBrowser> {
       items = [];
     });
     try {
-      final data = await ref.read(admissionsRpcProvider)('progress', {
-        'p_request': {
-          'action': 'catalog',
-          if (university != null) 'university_id': university!['id'],
-          'part': ['plan', 'ratios', 'history'][tab],
-          'query': query,
-          'skip': skip,
-        },
-      }) as Json;
+      final data =
+          await ref.read(admissionsRpcProvider)('progress', {
+                'p_request': {
+                  'action': 'catalog',
+                  if (university != null) 'university_id': university!['id'],
+                  'part': ['plan', 'ratios', 'history'][tab],
+                  'query': query,
+                  'skip': skip,
+                },
+              })
+              as Json;
       if (!mounted ||
           serial != ticket ||
           ref.read(ownerProvider) != widget.owner) {

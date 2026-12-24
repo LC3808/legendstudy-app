@@ -80,7 +80,11 @@ class _GoalState extends ConsumerState<_Goal> {
   );
   late final selected = names(widget.row['track_ids']).toSet();
   // Keep each academic year's draft separate. Never carry a track ID into a new cohort.
-  final drafts = <int, ({String? campus, Json? unit, Set<String> tracks})>{};
+  final drafts =
+      <
+        int,
+        ({String? campus, Json? unit, Set<String> tracks, String manual})
+      >{};
   bool busy = false, picking = false;
   String? message;
   Json? duplicate;
@@ -218,13 +222,15 @@ class _GoalState extends ConsumerState<_Goal> {
                     campus: campus,
                     unit: unit,
                     tracks: Set.of(selected),
+                    manual: manual.text,
                   );
                   year = y;
                   final prior = drafts[y];
                   message = prior == null && unit != null
                       ? '학년도가 달라졌어요. 모집단위와 전형을 다시 선택하거나 학과 미정으로 저장하세요.'
                       : null;
-                  if (prior != null) campus = prior.campus;
+                  campus = prior?.campus;
+                  manual.text = prior?.manual ?? '';
                   unit = prior?.unit;
                   selected
                     ..clear()
@@ -277,6 +283,14 @@ class _GoalState extends ConsumerState<_Goal> {
                     labelText: '모집단위 직접 입력 (미확인)',
                     hintText: '비워 두면 학과 미정',
                   ),
+                ),
+              if (unit == null && admissionsScoreEnabled)
+                _PlanUnits(
+                  owner: widget.owner,
+                  year: year,
+                  university: university,
+                  campus: campus,
+                  manual: manual,
                 ),
               if (unit != null)
                 readPublic(
@@ -342,6 +356,76 @@ class _GoalState extends ConsumerState<_Goal> {
           ),
         ),
       ),
+    );
+  }
+}
+
+final _planNames = FutureProvider.autoDispose
+    .family<List<String>, (String, String, int, String?)>((ref, key) async {
+      final (owner, university, year, campus) = key;
+      if (!admissionsScoreEnabled || ref.watch(ownerProvider) != owner) {
+        return [];
+      }
+      final response = await ref.watch(admissionsRpcProvider)('score', {
+        'p_request': {
+          'action': 'units',
+          'university_id': university,
+          'year': year,
+          if (campus != null) 'campus_id': campus,
+        },
+      });
+      return names((response as Json)['units']);
+    }, retry: (_, _) => null);
+
+class _PlanUnits extends ConsumerWidget {
+  const _PlanUnits({
+    required this.owner,
+    required this.year,
+    required this.university,
+    required this.campus,
+    required this.manual,
+  });
+  final String owner, university;
+  final int year;
+  final String? campus;
+  final TextEditingController manual;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final titles = ref
+        .watch(_planNames((owner, university, year, campus)))
+        .asData
+        ?.value;
+    if (titles == null || titles.isEmpty) return const SizedBox.shrink();
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: manual,
+      builder: (context, value, child) {
+        final text = value.text.trim();
+        final options = titles.where((n) => n.contains(text)).toList();
+        return stack([
+          Text(year == 2028 ? '시행계획 기준 · 변경될 수 있어요.' : '학과명을 선택한 뒤 전형을 확인하세요.'),
+          if (titles.contains(text))
+            const Text('분석할 수 있는 모집단위예요. 캠퍼스와 전형은 따로 확인하세요.')
+          else if (options.isEmpty)
+            const Text('일치하는 분석 자료가 없어요. 입력한 이름은 그대로 저장할 수 있어요.')
+          else ...[
+            if (options.length > 6)
+              Text('분석 가능한 모집단위 ${options.length}개 · 이름을 입력하면 좁혀져요.'),
+            Wrap(
+              children: [
+                for (final name in options.take(6))
+                  TextButton(
+                    onPressed: () => manual.value = TextEditingValue(
+                      text: name,
+                      selection: TextSelection.collapsed(offset: name.length),
+                    ),
+                    child: Text(name),
+                  ),
+              ],
+            ),
+          ],
+        ]);
+      },
     );
   }
 }

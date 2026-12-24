@@ -6,6 +6,8 @@ part of 'admissions.dart';
   int scale, {
   bool allSubjects = false,
   bool distributionRule = false,
+  bool historical = false,
+  bool relative = false,
   bool achievementOnly = false,
 }) {
   final courses = <Json>[];
@@ -67,6 +69,9 @@ part of 'admissions.dart';
       'scale': rank,
       'year': c['grade'],
       'term': c['semester'],
+      if (historical) 'entry_year': c['entry_year'],
+      if (relative && v['raw_score'] != null) 'raw': v['raw_score'],
+      if (relative && v['mean'] != null) 'mean': v['mean'],
       'credits': credits,
       if (v['achievement_distribution'] is Map)
         'distribution': v['achievement_distribution'],
@@ -322,10 +327,16 @@ class _CoursePickerState extends State<_CoursePicker> {
         .toSet()
         .toList();
     final chosen = years.length == 1 ? years.single : year;
+    final historical = '${widget.rule['formula']}'.startsWith('d5cmp_');
     final data = admissionCourses(
       widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
       widget.scale,
-      distributionRule: widget.rule['mode'] == 'd4region-school',
+      distributionRule: const {
+        'd4region-school',
+        'd5region-school',
+      }.contains(widget.rule['mode']),
+      historical: historical,
+      relative: widget.rule['formula'] == 'relative_mean' && widget.scale == 5,
       allSubjects: widget.rule['all_subjects'] == true,
       achievementOnly:
           widget.rule['achievement_only'] == true ||
@@ -351,6 +362,7 @@ class _CoursePickerState extends State<_CoursePicker> {
                   (c['grade'] == null &&
                       !(c['kind'] == 'career' &&
                           (widget.rule['achievement_only'] == true ||
+                              widget.rule['mode'] == 'd5region-school' ||
                               widget.rule['formula'] == 'gc-ach' ||
                               widget.rule['formula'] == 'weighted'))) ||
                   !const {'A', 'B', 'C', 'D', 'E'}.contains(c['achievement']),
@@ -391,7 +403,9 @@ class _CoursePickerState extends State<_CoursePicker> {
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
                       value: c != null,
-                      onChanged: (v) => change(i, v == true ? row : null),
+                      onChanged: historical
+                          ? null
+                          : (v) => change(i, v == true ? row : null),
                       title: Text(
                         join([
                           '고${row['year']} ${row['term']}학기',
@@ -417,7 +431,10 @@ class _CoursePickerState extends State<_CoursePicker> {
                         }),
                       ),
                     if (c != null && widget.scale == 5) ...[
-                      if (!(widget.rule['mode'] == 'd4region-school' &&
+                      if (!(const {
+                            'd4region-school',
+                            'd5region-school',
+                          }.contains(widget.rule['mode']) &&
                           row['grade'] == null))
                         choices(
                           [for (int j = 1; j <= 5; j++) '$j등급'],
