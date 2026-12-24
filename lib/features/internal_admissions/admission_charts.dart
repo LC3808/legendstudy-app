@@ -99,7 +99,9 @@ class AdmissionImprovementBar extends StatelessWidget {
     super.key,
     required this.value,
     required this.maximum,
+    this.color = AppTokens.primaryInk,
   });
+  final Color color;
   final double? value;
   final double maximum;
   @override
@@ -118,7 +120,7 @@ class AdmissionImprovementBar extends StatelessWidget {
           value: value! / maximum,
           minHeight: AppTokens.space8,
           borderRadius: BorderRadius.circular(AppTokens.space8),
-          color: AppTokens.primaryInk,
+          color: color,
           backgroundColor: AppTokens.divider.withValues(alpha: 0.5),
         ),
       ),

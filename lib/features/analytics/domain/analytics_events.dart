@@ -46,6 +46,16 @@ abstract final class AnalyticsEvents {
   static const internalLabView = 'internal_lab_view';
   static const gradeBatchSave = 'grade_batch_save';
   static const transcriptOcrResult = 'transcript_ocr_result';
+  static const admissionSearch = 'admission_search';
+  static const admissionGoalSave = 'admission_goal_save';
+  static const admissionScore = 'admission_score';
+  static const admissionCompare = 'admission_compare';
+  static const admissionMinimum = 'admission_minimum';
+  static const admissionSimulate = 'admission_simulate';
+  static const admissionEffect = 'admission_effect';
+  static const admissionGradeLab = 'admission_grade_lab';
+  static const admissionExamLab = 'admission_exam_lab';
+  static const admissionPractice = 'admission_practice';
   static const admissionHistoryView = 'admission_history_view';
   static const scenarioResult = 'scenario_result';
   static const schoolExamOpen = 'school_exam_open';

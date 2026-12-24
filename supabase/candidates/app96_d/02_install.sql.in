@@ -1,0 +1,359 @@
+-- A versioned reference catalog only. No table accepts student values.
+-- Original grades/timestamps stay in LAB, subject ownership and erasure remain
+-- there. Derived decision aids are session-only, never outcomes or telemetry.
+-- Rules identify scope, source, year and revision. Never update past versions.
+create table app96_private.admission_d (
+ id text primary key, rule jsonb not null, lookup jsonb,
+ check (id=rule->>'id' and rule ? 'revision' and rule ? 'source')
+);
+alter table app96_private.admission_d enable row level security;
+revoke all on app96_private.admission_d from public, anon, authenticated;
+-- @CATALOG@
+
+create function app96_private.d_minimum(r jsonb,v jsonb) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare
+ g jsonb; combo jsonb; k text; grade numeric; total numeric; allowed boolean;
+ a numeric:=(v->>'g_inq1')::numeric; b numeric:=(v->>'g_inq2')::numeric;
+ h int:=(v->>'history')::int; e int:=(v->>'g_en')::int;
+ label text; suffix text; lines text[]:='{}'; pass boolean:=false; uncertain boolean:=false;
+ names jsonb:='{"ko":"국어","math":"수학","en":"영어","inq":"탐구","inq1":"통합사회","inq2":"통합과학"}';
+begin
+ if not r?'minimum' then
+  return jsonb_build_object('status','none','message','이 범위에 등록된 최저 기준이 없어요.','combinations',lines);
+ end if;
+ for g in select * from jsonb_array_elements(r->'minimum') loop
+  allowed:=true; suffix:='';
+  if g?'history' and g->>'history' is not null then
+   allowed:=h<=(g->>'history')::int; suffix:=' · 한국사 '||(g->>'history')||' 이내';
+  end if;
+  if g?'english' then
+   allowed:=allowed and e<=(g->>'english')::int; suffix:=suffix||' · 영어 '||(g->>'english')||' 이내';
+  end if;
+  for combo in select * from jsonb_array_elements(g->'sets') loop
+   label:=''; total:=0;
+   for k in select * from jsonb_array_elements_text(combo) loop
+    grade:=case when k='inq' and r?'inquiry_confirmation' and v->>'required' is distinct from '1' then null
+      when k<>'inq' then (v->>('g_'||k))::numeric
+      when a is null or b is null then null
+      when g->>'inquiry'='best' then least(a,b)
+      when g->>'inquiry'='floor' then floor((a+b)/2) else (a+b)/2 end;
+    label:=concat_ws(' + ',nullif(label,''),names->>k);
+    total:=total+grade;
+   end loop;
+   if allowed and total<=(g->>'limit')::int then
+    if not pass then lines:='{}'; end if;
+    pass:=true;
+   elsif (allowed and total<=(g->>'limit')::int) is null then uncertain:=true;
+   elsif total is null then continue; end if;
+   if pass and (allowed and total<=(g->>'limit')::int) is not true then continue; end if;
+   lines:=array_append(lines,label||' '||coalesce(trim_scale(total)::text,'?')||' / '||(g->>'limit')||suffix);
+  end loop;
+ end loop;
+ return jsonb_build_object('status',case when pass then 'met' when uncertain then 'unknown' else 'unmet' end,
+ 'message',case when pass then '입력한 등급으로 최저 기준을 충족해요.'
+ when uncertain then '필요한 영역의 등급을 확인해 주세요.' else '입력한 등급으로는 기준에 맞는 조합이 없어요.' end,
+ 'combinations',lines);
+end $$;
+
+create function app96_private.d_check(r jsonb,v jsonb) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare
+ k text; state text:='met'; reason text:='입력한 기본 조건을 충족해요. 최종 자격은 대학에서 확인하세요.';
+ term int:=(v->>'semester')::int;
+begin
+ if r->'checks'='{}' or r->>'mode'='minimum' then state:='university'; reason:='모집요강에서 지원 자격을 확인해 주세요.';
+ elsif r->>'scale'='9' then
+  if term is null then state:='unknown'; reason:='졸업 시기를 확인해 주세요.';
+  elsif term=3 or (term=1 and r->>'year'='2025') then state:='unmet'; reason:='지원 가능한 졸업 시기에 해당하지 않아요.';
+  end if;
+ end if;
+ for k in select jsonb_object_keys(r->'checks') where r->>'mode'<>'minimum' loop
+  exit when state='unmet';
+  case coalesce((v->>k)::int,0)
+   when 2 then state:='unmet'; reason:='충족하지 않은 조건이 있어요. '||(r->'checks'->>k);
+   when 3 then state:='university'; reason:='대학에 확인해 주세요. '||(r->'checks'->>k);
+   when 0 then if state='met' then state:='unknown'; reason:=r->'checks'->>k; end if;
+   else null;
+  end case;
+ end loop;
+ return jsonb_build_object('status',state,'message',reason);
+end $$;
+
+create function app96_private.d_school(r jsonb,v jsonb) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare
+ five boolean:=r->>'scale'='5'; c jsonb; units numeric; pts numeric; idx int;
+ regular numeric:=0; credits numeric:=0; careers jsonb:='[]'; extra numeric; ties boolean;
+ grouped jsonb:='{}'; subject text; academic numeric; att numeric; hours numeric;
+ semester int:=(v->>'semester')::int; days int:=(v->>'absences')::int;
+ missing text[]:='{}'; parts jsonb:='{}'; invalid boolean:=false; score numeric;
+begin
+ if jsonb_typeof(v->'courses')<>'array' or jsonb_array_length(v->'courses')>180 then
+  raise exception 'D_COURSES'; end if;
+ for c in select * from jsonb_array_elements(v->'courses') loop
+  subject:=c->>'subject';
+  if (c->>'scale'=r->>'scale' and c->>'kind' in ('rank','career')
+      and c->>'year' in ('1','2','3') and c->>'term' in ('1','2')
+      and jsonb_typeof(c->'credits')='number' and (c->>'credits')::numeric between 0.01 and 100
+      and length(subject) between 1 and 30) is not true then invalid:=true; continue; end if;
+  if not five and (not (r->'subjects' ? subject) or (subject='한국사' and c->>'kind'='career')
+     or (semester in (0,2) and (c->>'year')::int*2+(c->>'term')::int>case semester when 0 then 7 else 5 end)) then continue; end if;
+  units:=(c->>'credits')::numeric;
+  idx:=strpos('ABCDE',coalesce(c->>'achievement',''))-1;
+  if five or c->>'kind'='career' then
+   if coalesce(c->>'achievement','')!~'^[A-E]$' or idx>=jsonb_array_length(r->'career') then
+    invalid:=true; continue; end if;
+   if not five then
+    careers:=careers||jsonb_build_object('p',(r->'career'->>idx)::numeric,'u',units);
+    continue;
+   end if;
+  end if;
+  if coalesce(c->>'grade','')!~'^[1-9]$' or (c->>'grade')::int>(r->>'scale')::int then invalid:=true; continue; end if;
+  pts:=(r->'rank'->>((c->>'grade')::int-1))::numeric+case when five then (r->'career'->>idx)::numeric else 0 end;
+  credits:=credits+units; regular:=regular+pts*units;
+  grouped:=grouped||jsonb_build_object(subject,coalesce((grouped->>subject)::numeric,0)+pts*units);
+ end loop;
+ if invalid then missing:=array_append(missing,'등급제·성적·학점이 맞는지 확인해 주세요.'); end if;
+ if credits=0 then missing:=array_append(missing,'반영할 교과 성적'); end if;
+ if v->>'confirmed' is distinct from '1' then missing:=array_append(missing,'반영 대상 과목 확인'); end if;
+ if not five and (semester is null or semester=3 or (semester=1 and r->>'year'='2025')) then
+  missing:=array_append(missing,'지원 가능한 졸업 시기'); end if;
+ if careers<>'[]' then
+  with ranked as (select p,u,row_number() over(order by p desc,u desc) as n
+    from jsonb_to_recordset(careers) as z(p numeric,u numeric))
+  select round(sum(p*u)/sum(u)*0.2,5),
+    exists(select from ranked x,ranked y where x.n<=3 and y.n>3 and x.p=y.p and x.u<>y.u)
+    and min(p)<>max(p)
+  into extra,ties from ranked where n<=3;
+  if ties then missing:=array_append(missing,'진로 상위 3과목 동점 처리 기준을 대학에 확인해 주세요.'); end if;
+ end if;
+ if cardinality(missing)=0 then
+  academic:=round(regular/credits*case when extra is null then 1 else 0.8 end,5);
+  for subject in select jsonb_object_keys(grouped) loop
+   parts:=parts||jsonb_build_object(subject||case when five then ' A군' else ' 공통·일반' end,
+    round((grouped->>subject)::numeric/credits*case when extra is null then 1 else 0.8 end,5));
+  end loop;
+  if extra is not null then parts:=parts||jsonb_build_object('진로선택',extra); end if;
+  academic:=academic+coalesce(extra,0);
+ end if;
+ if five then score:=academic; missing:=array_append(missing,'B군 감점 세부 기준 미확정');
+ else
+  if r->>'year'='2027' then days:=days+(v->>'late')::int/2; end if;
+  if days is null then missing:=array_append(missing,'출결 기록');
+  else
+   select (r->'attendance'->>count(*)::int)::numeric into att from jsonb_array_elements_text(r->'absence') x where x::int<=days;
+   parts:=parts||jsonb_build_object('출결 반영점수',att*1.4);
+  end if;
+  if v->>'service' is null then missing:=array_append(missing,'봉사 시간');
+  else
+   select (r->'service'->>count(*)::int)::numeric into hours from jsonb_array_elements_text(r->'hours') x where x::int<=(v->>'service')::int;
+   parts:=parts||jsonb_build_object('봉사 반영점수',hours*1.4);
+  end if;
+  if academic is not null then parts:=parts||jsonb_build_object('교과 합계 × 5.6',academic*5.6); end if;
+  score:=round(academic*5.6+(att+hours)*1.4,5);
+ end if;
+ return jsonb_build_object('score',score,'parts',parts,'missing',missing);
+end $$;
+
+create function app96_private.d_exam(r jsonb,v jsonb,lookup jsonb) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare
+ m text:=r->>'mode'; missing text[]:='{}'; f jsonb; parts jsonb:='{}';
+ ko numeric:=(v->>'ko')::numeric; math numeric:=(v->>'math')::numeric;
+ en numeric:=(r->'english'->>((v->>'english')::int-1))::numeric;
+ h numeric:=(r->'history'->>((v->>'history')::int-1))::numeric;
+ a numeric:=(v->>'inq1')::numeric; b numeric:=(v->>'inq2')::numeric;
+ w jsonb:=r->'weights'; x numeric; y numeric; z numeric; score numeric; total numeric;
+begin
+ for f in select * from jsonb_array_elements(r->'fields') loop
+  if not v?(f->>'key') and not (f->>'key'='inq2' and m in ('best','top3','smu','smu_hum')) and not (r->'checks' ? (f->>'key')) and (f->>'key') not like 'g\_%' then
+   missing:=array_append(missing,f->>'label');
+  end if;
+ end loop;
+ if m='minimum' then
+  missing:=array_append(missing,'수능 최저 기준만 확인할 수 있어요.');
+ elsif m='component' then
+  missing:=array_append(missing,'전체 산식은 확인 중이에요. 표시된 요소만 반영해요.');
+ elsif m='capped' then
+  x:=least(200,ko*1.25); y:=least(200,math*1.25); z:=least(200,(a+b)*1.25);
+  if ko is null then x:=null; end if;
+  if math is null then y:=null; end if;
+  if a is null or b is null then z:=null; end if;
+  score:=x+y+z+en;
+ elsif m='top3' then
+  x:=ko; y:=math; z:=greatest(a,b);
+  total:=x+y+z+en-least(x,y,z,en);
+  parts:=jsonb_build_object('상위 세 영역 합',total,'기본점수',(r->>'base')::numeric);
+  score:=(r->>'base')::numeric+total*((r->>'maximum')::numeric-(r->>'base')::numeric)/300;
+ elsif m='smu' then
+  x:=ko*2.5;
+  y:=math*3.5*(1+0.1*(v->>'calculus')::int);
+  en:=en*2;
+  if v->>'science'='2' then missing:=array_append(missing,'혼합 탐구 가산점 적용 순서 확인 필요');
+  else z:=greatest(a,b)*2*(1+0.05*(v->>'science')::int); end if;
+  score:=x+y+en+z+h;
+ elsif m='smu_hum' then
+  x:=ko; y:=math; z:=greatest(a,b)*2;
+  total:=(x+y+en-least(x,y,en))*4;
+  parts:=jsonb_build_object('국수영 상위 두 영역 반영점수',total);
+  score:=total+z+h;
+ elsif m='best' then
+  x:=ko*(w->>0)::numeric*(r->>'factor')::numeric;
+  y:=math*(w->>1)::numeric*(r->>'factor')::numeric;
+  en:=en*(w->>2)::numeric*(r->>'factor')::numeric;
+  h:=h*(w->>3)::numeric*(r->>'factor')::numeric;
+  if a is not null then z:=greatest(a,b)*(w->>4)::numeric*(r->>'factor')::numeric; end if;
+  score:=(r->>'base')::numeric+x+y+z+en+h;
+  parts:=jsonb_build_object('기본점수',(r->>'base')::numeric);
+ elsif m in ('standard','percentile') then
+  x:=ko*(w->>0)::numeric; y:=math*(w->>1)::numeric;
+  if m='percentile' then
+   a:=(lookup->>(v->>'inq1'))::numeric;
+   b:=(lookup->>(v->>'inq2'))::numeric;
+   parts:=jsonb_build_object('탐구 1 변환점수',a,'탐구 2 변환점수',b);
+   if not v?'type1' then a:=null; elsif v->>'type1'=r->>'bonus' then
+    parts:=parts||jsonb_build_object('탐구 1 가산점',a*0.03); a:=a*1.03; end if;
+   if not v?'type2' then b:=null; elsif v->>'type2'=r->>'bonus' then
+    parts:=parts||jsonb_build_object('탐구 2 가산점',b*0.03); b:=b*1.03; end if;
+  end if;
+  z:=a*(w->>2)::numeric+b*(w->>3)::numeric;
+  total:=(x+y+z+en)*(r->>'maximum')::numeric/(r->>'denominator')::numeric;
+  parts:=parts||jsonb_build_object('한국사 반영 전',round(total,4));
+  score:=total+h;
+  if m='standard' then missing:=array_append(missing,'시행계획 기준 · 최종 요강 확인 필요'); end if;
+ else raise exception 'D_MODE'; end if;
+ if cardinality(missing)>0 and m<>'standard' then score:=null; end if;
+ parts:=parts||jsonb_build_object('국어',x,'수학',y,'탐구 반영',z,'영어',en,'한국사',h);
+ return jsonb_build_object('score',round(score,(r->>'precision')::int),'parts',jsonb_strip_nulls(parts),'missing',missing);
+end $$;
+
+create function app96_private.d_result(r jsonb,v jsonb,lookup jsonb,base numeric) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare
+ f jsonb; k text; val numeric; outp jsonb; pts numeric; parts jsonb;
+begin
+ if (v?'exam_year' and (jsonb_typeof(v->'exam_year')<>'number' or v->>'exam_year' !~ '^[12][0-9]{3}$'))
+    or jsonb_typeof(v)<>'object' or (v->>'exam_kind') not in ('mock','csat','manual')
+  or (v->>'exam_kind'='csat' and (v->>'exam_year') is distinct from ((r->>'year')::int-1)::text)
+  or exists (select from jsonb_object_keys(v) s where s not in ('exam_year','exam_kind')
+    and not (s='courses' and (r->>'school')::boolean)
+    and not exists(select from jsonb_array_elements(r->'fields') d where d->>'key'=s))
+ then raise exception 'D_INPUT'; end if;
+ for f in select * from jsonb_array_elements(r->'fields') loop
+  k:=f->>'key';
+  if v?k then
+   if jsonb_typeof(v->k)<>'number' then raise exception 'D_NUMBER'; end if;
+   val:=(v->>k)::numeric;
+   if val<>trunc(val) or val<(f->>'min')::numeric or val>(f->>'max')::numeric then raise exception 'D_RANGE'; end if;
+   v:=v||jsonb_build_object(k,val::int);
+  end if;
+ end loop;
+ outp:=case when (r->>'school')::boolean then app96_private.d_school(r,v)
+  else app96_private.d_exam(r,v,lookup) end;
+ pts:=(outp->>'score')::numeric;
+ select coalesce(jsonb_agg(jsonb_build_object('label',key,'value',value) order by key),'[]') into parts
+ from jsonb_each(outp->'parts');
+ return outp||jsonb_build_object('parts',parts,'maximum',r->'maximum','delta',pts-base,
+  'minimum',app96_private.d_minimum(r,v),'eligibility',app96_private.d_check(r,v),
+  'state',case when pts is not null and (r->>'complete')::boolean and outp->'missing'='[]' then 'full'
+    when parts='[]' then 'missing' else 'partial' end);
+end $$;
+
+-- Private, audited references only. Scope labels and university averages
+-- cannot substitute for an exact historical unit and metric.
+create function app96_private.d_compare(r jsonb,unit_id text,actual jsonb) returns jsonb
+language plpgsql immutable set search_path='' as $$
+declare ref jsonb:=r->'reference'; key text;
+begin
+ if ref->>'verified'='true' and actual->>'state'='full'
+   and unit_id=ref->>'unit_id' and ref->>'metric' in ('mean','p50','p70','min')
+   and ref->>'population' in ('registered','accepted') and ref->>'basis'='converted'
+   and ref->>'formula_revision'=r->>'revision' and ref->>'rule_id'=r->>'id'
+   and ref->>'source_hash' ~ '^[a-f0-9]{64}$' and jsonb_typeof(ref->'value')='number' then
+  foreach key in array array['university_id','campus','year','phase','scope','track','maximum','scale'] loop
+   if ref->key is distinct from r->key then ref:=null; exit; end if;
+  end loop;
+  if ref is not null then
+   return jsonb_build_object('available',true,'label',ref->>'label','value',ref->'value',
+     'delta',(actual->>'score')::numeric-(ref->>'value')::numeric,'reason','같은 기준의 공개 성적과 차이예요.');
+  end if;
+ end if;
+ return jsonb_build_object('available',false,'reason','같은 학년도·모집단위·전형의 환산 방식과 공개 성적 기준이 모두 확인돼야 차이를 계산할 수 있어요.');
+end $$;
+
+create function app96_private.score_d(p_request jsonb) returns jsonb
+language plpgsql stable security definer set search_path='' as $$
+declare
+ u uuid:=auth.uid(); uid text:=p_request->>'university_id'; rid text:=p_request->>'rule_id';
+ r jsonb; lookup jsonb; v jsonb:=coalesce(p_request->'values','{}'); a jsonb; res jsonb;
+ k text; f jsonb; alt jsonb; pts numeric; diff numeric; step int; label text; effects jsonb:='[]';
+begin
+ if u is null or public.account_service_allowed() is not true or not exists(
+    select from app96_private.qa q join auth.users z on q.owner_id=z.id where q.owner_id=u and z.deleted_at is null)
+ then raise exception 'D_DENIED' using errcode='42501'; end if;
+ if jsonb_typeof(p_request) is distinct from 'object' or octet_length(p_request::text)>131072 then raise exception 'D_REQUEST'; end if;
+ if rid is null then
+  return jsonb_build_object('rules',coalesce((select jsonb_agg(rule-'reference' order by rule->>'university',rule->>'year' desc,id)
+   from app96_private.admission_d where uid is null or rule->>'university_id'=uid),'[]'));
+ end if;
+ select d.rule,d.lookup into strict r,lookup from app96_private.admission_d d
+  where d.id=rid and d.rule->>'university_id'=uid;
+ a:=app96_private.d_result(r,v,lookup,null);
+ pts:=(a->>'score')::numeric;
+ res:=jsonb_build_object('rule',r-'reference','actual',a,'scenario',null,'target',null,
+   'comparison',app96_private.d_compare(r,case when v->>'exam_kind'='mock' then null else p_request->>'unit_id' end,a));
+ foreach k in array array['scenario','target'] loop
+  if p_request->k is not null and p_request->k not in ('null','{}') then
+   if jsonb_typeof(p_request->k)<>'object' or p_request->k ?| array['exam_year','exam_kind'] then raise exception 'D_OVERRIDE'; end if;
+   res:=res||jsonb_build_object(k,app96_private.d_result(r,v||(p_request->k),lookup,pts));
+  end if;
+ end loop;
+ for f in select * from jsonb_array_elements(r->'fields') loop
+  k:=f->>'key';
+  if not v?k or f?'options' or k in ('service','late','absences') then continue; end if;
+  step:=case when k in ('ko','math','inq1','inq2') then 5 else -1 end;
+  if (v->>k)::numeric+step not between (f->>'min')::int and (f->>'max')::int then continue; end if;
+  label:=(f->>'label')||case when step=5 then ' +5' else ' 한 등급 개선' end;
+  alt:=v||jsonb_build_object(k,(v->>k)::numeric+step);
+  if k like 'g\_%' or (k='history' and r?'minimum') then
+   if a#>>'{minimum,status}'='unmet' and app96_private.d_minimum(r,alt)->>'status'='met' then
+    a:=jsonb_set(a,'{minimum,combinations}',jsonb_build_array(label||' 시 충족')||(a#>'{minimum,combinations}'));
+   end if;
+   continue;
+  end if;
+  alt:=app96_private.d_exam(r,alt,lookup);
+  diff:=(alt->>'score')::numeric-pts;
+  if diff is null and r->>'mode'='component' then
+   select (alt->'parts'->>(x->>'label'))::numeric-(x->>'value')::numeric into diff
+    from jsonb_array_elements(a->'parts') x where x->>'label'=split_part(label,' ',1);
+   label:=label||' (해당 요소)';
+  end if;
+  if diff is not null then effects:=effects||jsonb_build_object('label',label,'delta',diff); end if;
+ end loop;
+ if r->>'school'='true' and pts is not null then
+  for k in select distinct x->>'subject' from jsonb_array_elements(v->'courses') x
+    where (x->>'grade')::int>1 order by 1 limit 12 loop
+   select jsonb_agg(case when x->>'subject'=k and (x->>'grade')::int>1
+    then x||jsonb_build_object('grade',(x->>'grade')::int-1) else x end order by n) into alt
+    from jsonb_array_elements(v->'courses') with ordinality t(x,n);
+   diff:=(app96_private.d_school(r,v||jsonb_build_object('courses',alt))->>'score')::numeric-pts;
+   if diff>0 then effects:=effects||jsonb_build_object('label',k||' 반영 과목 각 한 등급 개선(1등급 유지)','delta',diff); end if;
+  end loop;
+ end if;
+ if r?'minimum' then
+  a:=jsonb_set(a,'{minimum,combinations}',coalesce((select jsonb_agg(x order by n) from
+   jsonb_array_elements(a#>'{minimum,combinations}') with ordinality t(x,n) where n<=6),'[]'));
+ end if;
+ return res||jsonb_build_object('actual',a,'effects',effects);
+end $$;
+
+create function public.admissions_score(p_request jsonb) returns jsonb
+language sql stable security invoker set search_path='' as $$
+ select app96_private.score_d(p_request)
+$$;
+revoke all on function app96_private.d_check(jsonb,jsonb),app96_private.d_minimum(jsonb,jsonb),
+ app96_private.d_school(jsonb,jsonb),app96_private.d_exam(jsonb,jsonb,jsonb),
+ app96_private.d_result(jsonb,jsonb,jsonb,numeric),app96_private.d_compare(jsonb,text,jsonb),
+ app96_private.score_d(jsonb),public.admissions_score(jsonb) from public,anon,authenticated;
+grant execute on function app96_private.score_d(jsonb),public.admissions_score(jsonb) to authenticated;

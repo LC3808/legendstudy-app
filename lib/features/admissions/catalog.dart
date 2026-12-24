@@ -133,6 +133,7 @@ class _Search extends ConsumerStatefulWidget {
 }
 
 class _SearchState extends ConsumerState<_Search> {
+  bool _searched = false;
   String q = '';
   int offset = 0, kind = 0;
   Timer? timer;
@@ -164,6 +165,10 @@ class _SearchState extends ConsumerState<_Search> {
             const Duration(milliseconds: 300),
             () => setState(() {
               q = v.trim();
+              if (admissionsScoreEnabled && q.isNotEmpty && !_searched) {
+                _searched = true;
+                UsageActions.record(context, AnalyticsEvents.admissionSearch);
+              }
               offset = 0;
             }),
           );
@@ -295,6 +300,8 @@ class _DetailState extends ConsumerState<_Detail> {
               join([r['campus'] ?? '캠퍼스 미확인', r['unit'], '$year학년도']),
               style: AppTokens.sectionTitle,
             ),
+            if (admissionsScoreEnabled)
+              AdmissionScoreButton(scope: {...r, 'year': year}),
             choices(['수시', '정시', '입결'], tab, (v) => setState(() => tab = v)),
             if (tab == 2)
               readPublic(ref, 'public_outcomes', {'p_unit_id': r['unit_id']}, (
@@ -381,6 +388,14 @@ class _DetailState extends ConsumerState<_Detail> {
                                   ]),
                                 ),
                                 if (t['url'] != null) link(t['url'], '공식 출처'),
+                                if (admissionsScoreEnabled)
+                                  AdmissionScoreButton(
+                                    scope: {
+                                      ...r,
+                                      'year': year,
+                                      'tracks': [t['name']],
+                                    },
+                                  ),
                               ]),
                             ],
                           ),
@@ -397,6 +412,8 @@ class _DetailState extends ConsumerState<_Detail> {
             ),
           ] else ...[
             yearPicker(year, (v) => setState(() => year = v)),
+            if (admissionsScoreEnabled)
+              AdmissionScoreButton(scope: {...r, 'year': year}),
             readPublic(
               ref,
               'university_detail',

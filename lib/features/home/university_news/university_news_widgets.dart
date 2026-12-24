@@ -9,7 +9,13 @@ import '../../../core/supabase/supabase_providers.dart';
 import '../../../shared/widgets/shell_widgets.dart';
 import '../../applications/application_repository.dart';
 import '../../admissions/admissions.dart'
-    show admissionsOverviewProvider, rows, unitLabel, deadline;
+    show
+        admissionsOverviewProvider,
+        rows,
+        unitLabel,
+        deadline,
+        admissionsScoreEnabled,
+        AdmissionScoreButton;
 import '../../applications/applications_page.dart';
 import '../../personal/personal_providers.dart';
 import 'university_news.dart';
@@ -107,6 +113,9 @@ class _NewsBodyState extends ConsumerState<_NewsBody>
                                 ? '준비할 일 · 공식 모집단위 선택'
                                 : '준비할 일 · 관심 전형의 수능최저와 반영 교과 확인',
                           ),
+                          if (admissionsScoreEnabled &&
+                              goals.first['university_id'] != null)
+                            AdmissionScoreButton(scope: goals.first),
                           if (goals.length > 1)
                             Text('외 목표 ${goals.length - 1}건'),
                           if (goals.first['next_date'] != null)

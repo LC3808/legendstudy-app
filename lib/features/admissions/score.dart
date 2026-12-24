@@ -1,0 +1,672 @@
+part of 'admissions.dart';
+
+const admissionsScoreEnabled =
+    bool.fromEnvironment('APP96_QA') &&
+    bool.fromEnvironment('APP96_ADMISSIONS');
+
+class AdmissionScoreButton extends ConsumerWidget {
+  const AdmissionScoreButton({this.scope, super.key});
+  final Json? scope;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!admissionsScoreEnabled) return const SizedBox.shrink();
+    final owner = ref.watch(ownerProvider);
+    if (owner == null) return const SizedBox.shrink();
+    return TextButton.icon(
+      icon: const Icon(Icons.calculate_outlined),
+      label: Text(scope == null ? '대학별 반영점수' : '나의 환산점수'),
+      onPressed: () => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              NestedPage(title: '대학별 반영점수', child: _Rules(owner, scope)),
+        ),
+      ),
+    );
+  }
+}
+
+final _rules = FutureProvider.autoDispose.family<List<Json>, (String, String?)>(
+  (ref, key) async {
+    final (owner, uid) = key;
+    if (!admissionsScoreEnabled || ref.watch(ownerProvider) != owner) {
+      throw const SignedOutException();
+    }
+    final response = await ref.watch(admissionsRpcProvider)('score', {
+      'p_request': <String, dynamic>{if (uid != null) 'university_id': uid},
+    });
+    return rows((response as Json)['rules']);
+  },
+  retry: (_, _) => null,
+);
+
+String _stage(Json rule) => switch (rule['stage']) {
+  'plan' => '시행계획 · 변경될 수 있어요',
+  'guide' => '확정 모집요강',
+  _ => '대입정보포털 공개 전형 기준 · 확정 모집요강 확인',
+};
+
+Widget _heading(Json rule) => stack([
+  Text(
+    join(['${rule['year']}학년도', rule['phase'], _stage(rule)]),
+    style: AppTokens.secondary.copyWith(color: AppTokens.primaryInk),
+  ),
+  const SizedBox(height: 6),
+  Text(
+    join([rule['university'], rule['campus']]),
+    style: AppTokens.sectionTitle,
+  ),
+  Text(join([rule['track'], rule['scope']]), style: AppTokens.cardTitle),
+]);
+
+class _Rules extends ConsumerStatefulWidget {
+  const _Rules(this.owner, this.scope);
+  final String owner;
+  final Json? scope;
+  @override
+  ConsumerState<_Rules> createState() => _RulesState();
+}
+
+class _RulesState extends ConsumerState<_Rules> {
+  bool all = false;
+  String query = '';
+  @override
+  Widget build(BuildContext context) {
+    if (ref.watch(ownerProvider) != widget.owner) {
+      return const EmptyState('계정이 바뀌었어요. 다시 열어 주세요.');
+    }
+    final scope = widget.scope;
+    final provider = _rules((
+      widget.owner,
+      all ? null : scope?['university_id'] as String?,
+    ));
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: stack([
+          if (scope != null) ...[
+            Text(
+              join([
+                scope['name'],
+                scope['unit'],
+                scope['campus'],
+                if (scope['year'] != null) '${scope['year']}학년도',
+                ...(scope['tracks'] as List? ?? []).whereType<String>(),
+              ]),
+              style: AppTokens.cardTitle,
+            ),
+            choices(
+              ['선택한 대학·학년도', '전체 대학'],
+              all ? 1 : 0,
+              (i) => setState(() => all = i == 1),
+            ),
+          ],
+          const Text('모집단위와 캠퍼스가 해당하는 전형을 직접 선택하세요. 목표 정보는 바뀌지 않아요.'),
+          const SizedBox(height: 12),
+          TextField(
+            decoration: const InputDecoration(
+              hintText: '대학·전형·학년도',
+              prefixIcon: Icon(Icons.search),
+            ),
+            onChanged: (v) => setState(() => query = v.trim()),
+          ),
+          const SizedBox(height: 12),
+          ref
+              .watch(provider)
+              .when(
+                loading: () => const LinearProgressIndicator(),
+                error: (_, _) => retry(() => ref.invalidate(provider)),
+                data: (rules) {
+                  final matches = rules.where(
+                    (r) =>
+                        (all ||
+                            scope?['year'] == null ||
+                            scope?['year'] == r['year']) &&
+                        join([
+                          r['year'],
+                          r['university'],
+                          r['scope'],
+                          r['track'],
+                          r['phase'],
+                          r['campus'],
+                        ]).contains(query),
+                  );
+                  if (matches.isEmpty) {
+                    return const EmptyState(
+                      '일치하는 전형이 없어요. 다른 대학이나 학년도를 확인하세요.',
+                    );
+                  }
+                  return stack([
+                    for (final rule in matches)
+                      card([
+                        _heading(rule),
+                        OutlinedButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => NestedPage(
+                                title: rule['mode'] == 'minimum'
+                                    ? '수능 최저 확인'
+                                    : '나의 환산점수',
+                                child: _Calculator(
+                                  widget.owner,
+                                  rule,
+                                  !all &&
+                                          scope?['university_id'] ==
+                                              rule['university_id'] &&
+                                          scope?['year'] == rule['year']
+                                      ? scope
+                                      : null,
+                                ),
+                              ),
+                            ),
+                          ),
+                          child: Text(
+                            rule['mode'] == 'minimum'
+                                ? '수능 최저 확인'
+                                : rule['school'] == true
+                                ? '학생부교과 환산'
+                                : '수능 환산',
+                          ),
+                        ),
+                      ]),
+                  ]);
+                },
+              ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Calculator extends ConsumerStatefulWidget {
+  const _Calculator(this.owner, this.rule, this.scope);
+  final Json? scope;
+  final String owner;
+  final Json rule;
+  @override
+  ConsumerState<_Calculator> createState() => _CalculatorState();
+}
+
+class _CalculatorState extends ConsumerState<_Calculator> {
+  Json get rule => widget.rule;
+  String get owner => widget.owner;
+  bool get school => rule['school'] == true;
+  int get scale => rule['scale'] as int? ?? (rule['year'] == 2028 ? 5 : 9);
+
+  final values = <String, dynamic>{'exam_kind': 'manual'};
+  final scenario = <String, dynamic>{}, target = <String, dynamic>{};
+  int mode = 0, version = 0, generation = 0;
+  final invalid = <String>{}, events = <String>{};
+  Json get selected => [values, scenario, target][mode];
+  _ExamSource? selectedExam;
+
+  bool busy = false, failed = false, ended = false, stale = false;
+
+  void edit(VoidCallback change) {
+    generation++;
+    setState(() {
+      change();
+      busy = failed = false;
+    });
+  }
+
+  void clearSim() {
+    mode = 0;
+    version++;
+    invalid.clear();
+    scenario.clear();
+    target.clear();
+  }
+
+  void exam(_ExamSource? source, String kind) {
+    edit(() {
+      clearSim();
+      selectedExam = source;
+      values.removeWhere(
+        (k, _) => RegExp(
+          r'^(g_.*|ko|math|inq[12]|type[12]|english|history|required|exam_year)$',
+        ).hasMatch(k),
+      );
+      values['exam_kind'] = kind;
+      if (kind == 'csat') values['exam_year'] = (rule['year'] as int) - 1;
+      if (source != null) {
+        if (source.year != null) values['exam_year'] = source.year;
+        for (final field in rows(rule['fields'])) {
+          final key = field['key'] as String;
+          if (source.grades.containsKey(key)) values[key] = source.grades[key];
+        }
+      }
+    });
+  }
+
+  void logOnce(String event) {
+    if (events.add(event)) UsageActions.record(context, event);
+  }
+
+  Future<void> submit() async {
+    if (busy ||
+        ended ||
+        invalid.isNotEmpty ||
+        ref.read(ownerProvider) != owner) {
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+    final serial = ++generation;
+    setState(() {
+      busy = true;
+      failed = false;
+    });
+    try {
+      final response = await ref.read(admissionsRpcProvider)('score', {
+        'p_request': {
+          'rule_id': rule['id'],
+          if (widget.scope?['unit_id'] != null)
+            'unit_id': widget.scope?['unit_id'],
+          'university_id': rule['university_id'],
+          'values': {...values},
+          if (scenario.isNotEmpty) 'scenario': {...scenario},
+          if (target.isNotEmpty) 'target': {...target},
+        },
+      }) as Json;
+      if (!mounted ||
+          serial != generation ||
+          ended ||
+          ref.read(ownerProvider) != owner) {
+        return;
+      }
+      final used = response['rule'] as Json?;
+      if (used == null || response['actual'] is! Json) {
+        throw const FormatException();
+      }
+      if (rule['revision'] == null ||
+          [
+            'id',
+            'revision',
+            'university_id',
+            'year',
+          ].any((key) => used[key] != rule[key])) {
+        ref.invalidate(_rules);
+        setState(() {
+          busy = false;
+          stale = true;
+        });
+        return;
+      }
+      setState(() {
+        busy = false;
+      });
+      if (response['actual']['score'] != null) {
+        logOnce(AnalyticsEvents.admissionScore);
+      }
+      if (response['scenario'] != null || response['target'] != null) {
+        logOnce(AnalyticsEvents.admissionSimulate);
+      }
+      await Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => NestedPage(
+            title: rule['mode'] == 'minimum' ? '수능 최저 확인' : '나의 환산점수',
+            child: Consumer(
+              builder: (context, ref, _) {
+                if (ended || ref.watch(ownerProvider) != owner) {
+                  return const EmptyState('계정이 바뀌었어요. 다시 열어 주세요.');
+                }
+                return SafeArea(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: stack([
+                      _heading(rule),
+                      if (widget.scope?['unit'] != null)
+                        Text(
+                          '선택한 모집단위 · ${widget.scope?['unit']}',
+                          style: AppTokens.secondary,
+                        ),
+                      Text(
+                        join([
+                          if (selectedExam != null)
+                            '모의 성적 · ${selectedExam!.name}'
+                          else if (values['exam_kind'] == 'csat')
+                            '수능 성적표'
+                          else
+                            '현재 입력 기준',
+                          if (values['courses'] != null)
+                            '내신 ${rows(values['courses']).length}과목',
+                        ]),
+                        style: AppTokens.secondary,
+                      ),
+                      const SizedBox(height: 12),
+                      AdmissionScoreResult(response, onView: logOnce),
+                      OutlinedButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('성적 시뮬레이션으로 돌아가기'),
+                      ),
+                      _studyLinks(context),
+                    ]),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+    } catch (_) {
+      if (mounted && serial == generation) {
+        setState(() {
+          busy = false;
+          failed = true;
+        });
+      }
+    }
+  }
+
+  Future<void> study(
+    String event, {
+    MockResultRecord? record,
+    BuildContext? result,
+  }) async {
+    UsageActions.record(context, event);
+    final checkSchool = school && values.containsKey('courses');
+    final checkExam = selectedExam != null;
+    Map<String, int>? revisions() => ref
+        .read(_courses(owner))
+        .asData
+        ?.value
+        .fold<Map<String, int>>(
+          <String, int>{},
+          (map, course) => map..[course.id] = course.revision,
+        );
+    String? history() => ref
+        .read(_exams(owner))
+        .asData
+        ?.value
+        .map((e) => jsonEncode([e.name, e.year, e.grades]))
+        .join();
+    final before = checkSchool ? revisions() : null;
+    final previous = checkExam ? history() : null;
+    if (record != null) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => MockResultDetailPage(
+            owner: owner,
+            record: record,
+            history: selectedExam!.records,
+          ),
+        ),
+      );
+    } else {
+      await context.push(
+        event == AnalyticsEvents.admissionGradeLab
+            ? '/lab/school-record'
+            : '/lab/csat-mock',
+      );
+    }
+    if (!mounted || ended || ref.read(ownerProvider) != owner) return;
+    ref.invalidate(_exams(owner));
+    if (school) ref.invalidate(_courses(owner));
+    if (!checkExam && !checkSchool) return;
+    try {
+      await Future.wait<Object?>([
+        if (checkExam) ref.read(_exams(owner).future),
+        if (checkSchool) ref.read(_courses(owner).future),
+      ]);
+    } catch (_) {
+      // A snapshot from before a LAB visit must not be presented as current when reloading fails.
+    }
+    if (!mounted || ended || ref.read(ownerProvider) != owner) return;
+    final schoolChanged =
+        checkSchool && (before == null || !mapEquals(before, revisions()));
+    final examChanged =
+        checkExam && (previous == null || previous != history());
+    if (!schoolChanged && !examChanged) return;
+    if (result != null &&
+        result.mounted &&
+        ModalRoute.of(result)?.isCurrent == true) {
+      Navigator.of(result).pop();
+    }
+    if (examChanged) exam(null, 'manual');
+    if (schoolChanged) {
+      edit(() {
+        clearSim();
+        values.remove('confirmed');
+        values.remove('courses');
+      });
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('성적 기록을 다시 확인해 주세요. 최신 성적을 선택하면 다시 환산할 수 있어요.'),
+      ),
+    );
+  }
+
+  Widget _schoolInputs() {
+    final provider = _courses(owner);
+    return stack([
+      const Text('내신 LAB', style: AppTokens.cardTitle),
+      Text(
+        '$scale등급제 · 반영 과목과 이수 학기, 학점을 확인하세요. 불러오면 이전 가정과 목표가 초기화돼요.',
+        style: AppTokens.secondary,
+      ),
+      ref
+          .watch(provider)
+          .when(
+            loading: () => const LinearProgressIndicator(),
+            error: (_, _) => retry(() => ref.invalidate(provider), '내신'),
+            data: (records) => _CoursePicker(
+              records,
+              scale,
+              (courses) => edit(() {
+                clearSim();
+                values.remove('confirmed');
+                values['courses'] = courses;
+              }),
+            ),
+          ),
+      TextButton(
+        onPressed: () => study(AnalyticsEvents.admissionGradeLab),
+        child: const Text('내신 LAB · 성적과 목표 관리'),
+      ),
+    ]);
+  }
+
+  Widget _examInputs() {
+    final provider = _exams(owner);
+    return stack([
+      Text(
+        selectedExam?.name ??
+            (values['exam_kind'] == 'csat'
+                ? '${rule['year']}학년도 수능 성적표'
+                : '직접 입력'),
+        style: AppTokens.cardTitle,
+      ),
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: const Text('성적 선택'),
+        children: [
+          const Text('같은 시험에서 확인된 등급만 불러와요. 시험을 바꾸면 이전 시험 입력과 가정이 초기화돼요.'),
+          group([
+            TextButton(
+              onPressed: () => exam(null, 'manual'),
+              child: const Text('직접 입력'),
+            ),
+            TextButton(
+              onPressed: () => exam(null, 'csat'),
+              child: Text('${rule['year']}학년도 수능 성적표'),
+            ),
+          ]),
+          ref
+              .watch(provider)
+              .when(
+                loading: () => const LinearProgressIndicator(),
+                error: (_, _) => retry(() => ref.invalidate(provider), '모의고사'),
+                data: (exams) => stack([
+                  if (exams.isEmpty) const Text('모의고사 성적을 수능 LAB에서 입력할 수 있어요.'),
+                  for (final e in exams)
+                    OutlinedButton(
+                      onPressed: () => exam(e, 'mock'),
+                      child: Text('${e.name} · 모의 성적 기준'),
+                    ),
+                ]),
+              ),
+          TextButton(
+            onPressed: () => study(AnalyticsEvents.admissionExamLab),
+            child: const Text('수능 LAB · 성적 관리'),
+          ),
+        ],
+      ),
+    ]);
+  }
+
+  Widget _courseList() {
+    final original = rows(values['courses']);
+    final courses = rows(selected['courses'] ?? original);
+    void adjust(int i, String key, dynamic value) {
+      edit(() {
+        selected['courses'] = [
+          for (final (j, c) in courses.indexed)
+            if (j == i) {...c, key: value} else c,
+        ];
+      });
+    }
+
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: Text('학생부 ${courses.length}과목 · ${mode == 0 ? '성적 확인' : '성적 조정'}'),
+      children: [
+        for (final (i, c) in courses.indexed)
+          stack([
+            Text(
+              join([
+                '${c['year']}학년 ${c['term']}학기',
+                c['name'],
+                '${c['credits']}학점',
+              ]),
+              style: AppTokens.cardTitle,
+            ),
+            if (c['grade'] != null)
+              mode == 0
+                  ? Text('${c['grade']}등급')
+                  : choices(
+                      [for (int j = 1; j <= scale; j++) '$j등급'],
+                      (c['grade'] as int) - 1,
+                      (index) => adjust(i, 'grade', index + 1),
+                    ),
+            if (c['achievement'] != null)
+              mode == 0
+                  ? Text('성취도 ${c['achievement']}')
+                  : choices(
+                      (scale == 5 ? 'ABCDE' : 'ABC').split(''),
+                      'ABCDE'.indexOf(c['achievement'] as String),
+                      (index) => adjust(i, 'achievement', 'ABCDE'[index]),
+                    ),
+            const Divider(),
+          ]),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (ended || ref.watch(ownerProvider) != owner) {
+      ended = true;
+      return const EmptyState('계정이 바뀌었어요. 다시 열어 주세요.');
+    }
+    final fields = rows(rule['fields']);
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: stack([
+          _heading(rule),
+          if (widget.scope?['unit'] != null)
+            Text(
+              '선택한 모집단위 · ${widget.scope?['unit']}',
+              style: AppTokens.secondary,
+            ),
+          const SizedBox(height: 12),
+          _basis(rule),
+          const SectionHeader('성적 시뮬레이션'),
+          card([
+            if (school) _schoolInputs(),
+            if (fields.isNotEmpty) _examInputs(),
+            const Text(
+              '이 화면의 입력은 저장되지 않아요. 가정과 목표는 현재 성적에서 바꿀 항목만 지정하세요.',
+              style: AppTokens.secondary,
+            ),
+            choices(['현재 성적', '가정 성적', '목표 성적'], mode, (i) {
+              if (invalid.isEmpty) setState(() => mode = i);
+            }),
+            if (values['courses'] != null) _courseList(),
+            for (final field in fields)
+              _ScoreField(
+                field,
+                selected[field['key']] as num?,
+                key: ValueKey((version, mode, field['key'])),
+                current: mode == 0 ? null : values[field['key']] as num?,
+                (value, valid) => edit(() {
+                  final key = field['key'] as String;
+                  if (valid) {
+                    invalid.remove(key);
+                  } else {
+                    invalid.add(key);
+                  }
+                  if (value == null) {
+                    selected.remove(key);
+                  } else {
+                    selected[key] = value;
+                  }
+                }),
+              ),
+            if (invalid.isNotEmpty) const Text('표시된 항목을 확인한 뒤 계속하세요.'),
+            if (stale) const Text('공식 산출 기준이 달라졌어요. 목록으로 돌아가 전형을 다시 선택해 주세요.'),
+            if (failed) const Text('계산하지 못했어요. 입력 항목과 연결을 확인해 주세요.'),
+            FilledButton(
+              onPressed: busy || invalid.isNotEmpty || stale ? null : submit,
+              child: Text(
+                busy
+                    ? '계산 중…'
+                    : failed
+                    ? '다시 시도'
+                    : rule['mode'] == 'minimum'
+                    ? '수능 최저 충족 여부'
+                    : '환산점수 확인',
+              ),
+            ),
+            if (mode != 0 || target.isNotEmpty || scenario.isNotEmpty)
+              TextButton(
+                onPressed: () => edit(clearSim),
+                child: const Text('가정·목표 초기화 후 현재 성적으로'),
+              ),
+          ]),
+          _studyLinks(),
+        ]),
+      ),
+    );
+  }
+
+  Widget _studyLinks([BuildContext? result]) => card([
+    const Text('관련 학습', style: AppTokens.sectionTitle),
+    const Text(
+      '반영점수 변화와 실제 약점은 달라요. 학습 기록에서 보완할 부분을 확인하세요.',
+      style: AppTokens.secondary,
+    ),
+    TextButton(
+      onPressed: () => study(AnalyticsEvents.admissionGradeLab, result: result),
+      child: const Text('내신 LAB · 분석과 시뮬레이터'),
+    ),
+    TextButton(
+      onPressed: () => study(AnalyticsEvents.admissionExamLab, result: result),
+      child: const Text('수능 LAB · 과목별 분석과 기출'),
+    ),
+    if (const bool.fromEnvironment('APP96_M9'))
+      for (final r in selectedExam?.records ?? <MockResultRecord>[])
+        OutlinedButton(
+          onPressed: () => study(
+            AnalyticsEvents.admissionPractice,
+            record: r,
+            result: result,
+          ),
+          child: Text('${r.subject ?? r.title} · 오답과 맞춤 학습'),
+        ),
+  ]);
+}

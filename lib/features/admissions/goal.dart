@@ -166,6 +166,9 @@ class _GoalState extends ConsumerState<_Goal> {
         },
       );
       if (!mounted || widget.owner != ref.read(ownerProvider)) return;
+      if (admissionsScoreEnabled && !delete && !widget.editing) {
+        UsageActions.record(context, AnalyticsEvents.admissionGoalSave);
+      }
       ref.invalidate(admissionsOverviewProvider);
       Navigator.pop(context);
     } catch (e) {

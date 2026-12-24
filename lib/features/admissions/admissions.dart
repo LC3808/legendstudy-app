@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,12 +27,25 @@ import '../universities/application/university_providers.dart';
 import '../universities/domain/university_models.dart';
 import '../home/customization/home_grades.dart';
 import '../internal_grades/analysis_evidence.dart';
-import '../internal_grades/grade_pages.dart' show internalCapabilitiesProvider;
-import '../lab/mock_results_panel.dart' show mockResultRepositoryProvider;
+import '../analytics/usage_actions.dart';
+import '../analytics/domain/analytics_events.dart';
+import '../internal_admissions/admission_charts.dart'
+    show AdmissionImprovementBar;
+import '../internal_grades/grade_pages.dart'
+    show internalCapabilitiesProvider, internalGradeRepositoryProvider;
+import '../internal_grades/internal_grades.dart' show GradeCourse;
+import '../lab/manual_score/manual_score_models.dart';
+import '../lab/manual_score/manual_score_controller.dart'
+    show manualScoreControllerProvider;
+import '../lab/mock_results_panel.dart'
+    show mockResultRepositoryProvider, MockResultDetailPage;
 import '../study/scoring/mock_result_history.dart';
 part 'preparation.dart';
 part 'catalog.dart';
 part 'goal.dart';
+part 'score.dart';
+part 'score_result.dart';
+part 'score_inputs.dart';
 
 typedef Json = Map<String, dynamic>;
 typedef AdmissionsRpc = Future<Object?> Function(String name, Json args);
@@ -48,7 +62,8 @@ final admissionsRpcProvider = Provider<AdmissionsRpc>((ref) {
   final owner = ref.watch(ownerProvider);
   return (name, args) async {
     if (client == null) throw const BackendUnavailable('admissions');
-    final personal = name == 'my_overview' || name.startsWith('goal_');
+    final personal =
+        name == 'score' || name == 'my_overview' || name.startsWith('goal_');
     void check() {
       if (personal && (owner == null || owner != client.auth.currentUser?.id)) {
         throw const SignedOutException();
@@ -343,6 +358,7 @@ class _DashboardState extends ConsumerState<_Dashboard> {
         subtitle: '가까운 일정순 · 전체 보기',
         onTap: () => showList(0),
       ),
+      if (admissionsScoreEnabled) const AdmissionScoreButton(),
       if (goals.isEmpty) const EmptyState('대학만 먼저 등록하고 학과는 나중에 정해도 돼요.'),
       if (const bool.fromEnvironment('APP96_QA') && goals.isNotEmpty)
         _GoalComparison(goals, key: ValueKey(ref.watch(ownerProvider))),
@@ -419,6 +435,8 @@ class _Entry extends ConsumerWidget {
             onPressed: () => openDetails(context, ref, r, y),
             child: const Text('입시 정보'),
           ),
+        if (goal && admissionsScoreEnabled && r['university_id'] != null)
+          AdmissionScoreButton(scope: r),
         if (goal)
           TextButton(
             onPressed: () => editGoal(context, ref, r, y, editing: true),

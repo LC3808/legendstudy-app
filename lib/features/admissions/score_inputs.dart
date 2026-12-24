@@ -1,0 +1,379 @@
+part of 'admissions.dart';
+
+// No school identifiers, transcript source images, raw answers or inferred grades.
+({List<Json> courses, int incomplete}) admissionCourses(
+  List<GradeCourse> records,
+  int scale,
+) {
+  final courses = <Json>[];
+  var incomplete = 0;
+  for (final row in records) {
+    final v = row.values, c = row.context;
+    final subject = switch ((v['subject_group'] as String?)?.trim()) {
+      '도덕' => '사회',
+      final other => other,
+    };
+    if (!const {'국어', '영어', '수학', '과학', '사회', '한국사'}.contains(subject) ||
+        const {'not_taken', 'not_completed'}.contains(v['completion_status']) ||
+        v['scheme'] == 'pass') {
+      continue;
+    }
+    if (scale == 5 &&
+        (v['category'] == 'convergence' ||
+            '${v["subject_name"]}'
+                .replaceAll(' ', '')
+                .contains(RegExp('과학탐구실험|융합선택')))) {
+      continue;
+    }
+    final career = v['scheme'] == 'achievement';
+    final credits = v['credits'] ?? v['units'];
+    final rank = switch (v['scheme']) {
+      'rank9' => 9,
+      'rank5' => 5,
+      'achievement' when career && c['curriculum'] == '2015' => 9,
+      'achievement' when career && c['curriculum'] == '2022' => 5,
+      _ => null,
+    };
+    if (rank != null && rank != scale) {
+      incomplete++;
+      continue;
+    }
+    if (credits is! num ||
+        credits <= 0 ||
+        rank == null ||
+        c['grade'] == null ||
+        c['semester'] == null ||
+        const {'retaken', 'substituted'}.contains(v['completion_status']) ||
+        (scale == 9 &&
+            (career
+                ? !const {'A', 'B', 'C'}.contains(v['achievement'])
+                : v['rank_grade'] == null))) {
+      incomplete++;
+      continue;
+    }
+    courses.add({
+      'subject': subject,
+      'name': v['subject_name'] ?? subject,
+      'scale': rank,
+      'year': c['grade'],
+      'term': c['semester'],
+      'credits': credits,
+      'kind': career ? 'career' : 'rank',
+      if (career || scale == 5) 'achievement': v['achievement'],
+      if (!career || scale == 5) 'grade': v['rank_grade'],
+    });
+  }
+  return (courses: courses, incomplete: incomplete);
+}
+
+final _courses = FutureProvider.autoDispose.family<List<GradeCourse>, String>((
+  ref,
+  key,
+) async {
+  final owner = key;
+  if ((await ref.watch(internalCapabilitiesProvider.future))['grades'] !=
+          true ||
+      !ref.mounted) {
+    throw const BackendUnavailable('grades');
+  }
+  final source = ref.watch(internalGradeRepositoryProvider);
+  if (source.owner != owner) throw const SignedOutException();
+  final records = await source.list();
+  if (source.owner != owner) throw const SignedOutException();
+  return records;
+}, retry: (_, _) => null);
+
+class _ExamSource {
+  _ExamSource(this.name, this.year);
+  final String name;
+  final int? year;
+  final grades = <String, int>{};
+  final subjects = <String>{};
+  final records = <MockResultRecord>[];
+  void add(String? subject, int? grade) {
+    if (!subjects.add(subject ?? '')) {
+      for (final key in switch (subject) {
+        '국어' => ['g_ko'],
+        '수학' => ['g_math'],
+        '영어' => ['g_en', 'english'],
+        '한국사' => ['history'],
+        _ => const <String>[],
+      }) {
+        grades.remove(key);
+      }
+      return;
+    }
+    if (grade == null || grade < 1 || grade > 9) return;
+    switch (subject) {
+      case '국어':
+        grades['g_ko'] = grade;
+      case '수학':
+        grades['g_math'] = grade;
+      case '영어':
+        grades['g_en'] = grade;
+        grades['english'] = grade;
+      case '한국사':
+        grades['history'] = grade;
+    }
+  }
+}
+
+final _exams = FutureProvider.autoDispose.family<List<_ExamSource>, String>((
+  ref,
+  owner,
+) async {
+  final getResults = ref.watch(mockResultRepositoryProvider);
+  final manual = ref.watch(manualScoreControllerProvider);
+  final all = <_ExamSource>[];
+  var errors = 0;
+  try {
+    final source = getResults();
+    if (source.owner != owner) throw const SignedOutException();
+    final records = await source.results(const MockResultQuery());
+    if (source.owner != owner) throw const SignedOutException();
+    final groups = <String, _ExamSource>{};
+    for (final r in records) {
+      final exam = groups.putIfAbsent(
+        r.examId,
+        () => _ExamSource('자동채점 · ${r.title}', r.year),
+      );
+      exam.records.add(r);
+      exam.add(
+        r.subject,
+        r.actualGrade ??
+            (r.gradeKind == 'confirmed' && r.best == r.worst ? r.best : null),
+      );
+    }
+    all.addAll(groups.values);
+  } catch (_) {
+    errors++;
+  }
+  try {
+    final groups = <String, _ExamSource>{};
+    for (final r in await manual.list()) {
+      final exam = groups.putIfAbsent(
+        r.examId,
+        () => _ExamSource('직접 입력 · ${r.title}', r.year),
+      );
+      final verified =
+          r.grade.source == ManualGradeSource.student ||
+          (r.grade.source == ManualGradeSource.officialConfirmed &&
+              (r.grade.worst == null || r.grade.worst == r.grade.grade));
+      exam.add(r.input.subjectLabel, verified ? r.grade.grade : null);
+    }
+    all.addAll(groups.values);
+  } catch (_) {
+    errors++;
+  }
+  if (errors == 2) throw const BackendUnavailable('scores');
+  return all;
+}, retry: (_, _) => null);
+
+class _ScoreField extends StatelessWidget {
+  const _ScoreField(
+    this.field,
+    this.value,
+    this.onChanged, {
+    super.key,
+    this.current,
+  });
+  final Json field;
+  final num? value, current;
+  final void Function(num?, bool) onChanged;
+  @override
+  Widget build(BuildContext context) {
+    final label = field['label'] as String;
+    final options = names(field['options']);
+    final min = field['min'] as num?, max = field['max'] as num?;
+    final whole = (field['step'] ?? 1) == 1;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: stack([
+        Text(label, style: AppTokens.cardTitle),
+        if (current != null)
+          Text(
+            '현재 ${options.isEmpty ? current : options[current!.toInt()]}',
+            style: AppTokens.secondary,
+          ),
+        if (options.isNotEmpty)
+          choices(
+            [...options, current == null ? '미입력' : '현재 유지'],
+            value?.toInt() ?? options.length,
+            (choice) =>
+                onChanged(choice == options.length ? null : choice, true),
+          )
+        else
+          TextFormField(
+            initialValue: value?.toString(),
+            keyboardType: TextInputType.numberWithOptions(decimal: !whole),
+            decoration: InputDecoration(
+              hintText: min != null && max != null ? '$min ~ $max' : '입력',
+              errorMaxLines: 3,
+            ),
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (v) =>
+                v == null || v.trim().isEmpty || _valid(v, whole, min, max)
+                ? null
+                : '입력 범위${min != null && max != null ? ' $min~$max' : ''}${whole ? '와 정수 여부' : ''}를 확인하세요.',
+            onChanged: (raw) {
+              final text = raw.trim();
+              onChanged(
+                num.tryParse(text),
+                text.isEmpty || _valid(text, whole, min, max),
+              );
+            },
+          ),
+      ]),
+    );
+  }
+
+  bool _valid(String text, bool whole, num? min, num? max) {
+    final n = num.tryParse(text.trim());
+    return RegExp(r'^\d+(?:\.\d+)?$').hasMatch(text.trim()) &&
+        n != null &&
+        n.isFinite &&
+        (min == null || n >= min) &&
+        (max == null || n <= max) &&
+        (!whole || n % 1 == 0);
+  }
+}
+
+class _CoursePicker extends StatefulWidget {
+  const _CoursePicker(this.records, this.scale, this.apply);
+  final List<GradeCourse> records;
+  final int scale;
+  final ValueChanged<List<Json>> apply;
+  @override
+  State<_CoursePicker> createState() => _CoursePickerState();
+}
+
+class _CoursePickerState extends State<_CoursePicker> {
+  int? year;
+  bool confirmed = false;
+  final edits = <int, Json?>{};
+  void change(int i, Json? row) => setState(() {
+    edits[i] = row;
+    confirmed = false;
+  });
+  @override
+  void didUpdateWidget(_CoursePicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.records != oldWidget.records) {
+      year = null;
+      edits.clear();
+      confirmed = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final years = widget.records
+        .map((e) => e.context['entry_year'] as int?)
+        .toSet()
+        .toList();
+    final chosen = years.length == 1 ? years.single : year;
+    final data = admissionCourses(
+      widget.records.where((e) => e.context['entry_year'] == chosen).toList(),
+      widget.scale,
+    );
+    final courses = data.courses;
+    final included = [
+      for (final (i, row) in courses.indexed)
+        if (edits.containsKey(i)) edits[i] else row,
+    ].whereType<Json>().toList();
+    final more =
+        widget.scale == 5 &&
+        included.any(
+          (c) =>
+              c['grade'] == null ||
+              !const {'A', 'B', 'C', 'D', 'E'}.contains(c['achievement']),
+        );
+    return stack([
+      if (years.length > 1) ...[
+        const Text('입학 연도'),
+        choices(
+          [for (final y in years) '$y년'],
+          years.indexOf(chosen),
+          (i) => setState(() {
+            year = years[i];
+            edits.clear();
+            confirmed = false;
+          }),
+        ),
+      ],
+      if (data.incomplete != 0)
+        Text('등급·이수단위 확인이 필요한 ${data.incomplete}과목을 내신 LAB에서 확인하세요.')
+      else if (courses.isEmpty && (years.length < 2 || year != null))
+        const Text('반영할 성적을 내신 LAB에서 입력해 주세요.')
+      else if (courses.isNotEmpty) ...[
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text('반영 후보 ${courses.length}과목 확인'),
+          initiallyExpanded: more,
+          children: [
+            for (final (i, row) in courses.indexed)
+              Builder(
+                builder: (_) {
+                  final c = edits.containsKey(i) ? edits[i] : row;
+                  return stack([
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: c != null,
+                      onChanged: (v) => change(i, v == true ? row : null),
+                      title: Text(
+                        join([
+                          '고${row['year']} ${row['term']}학기',
+                          row['name'],
+                          '${row['credits']}학점',
+                          if (widget.scale == 9)
+                            row['grade'] == null
+                                ? '진로 ${row['achievement']}'
+                                : '${row['grade']}등급',
+                        ]),
+                      ),
+                    ),
+                    if (c != null && widget.scale == 5) ...[
+                      choices(
+                        [for (int j = 1; j <= 5; j++) '$j등급'],
+                        (c['grade'] as int? ?? 0) - 1,
+                        (j) => change(i, {...c, 'grade': j + 1}),
+                      ),
+                      const Text('성취도'),
+                      choices(
+                        'ABCDE'.split(''),
+                        'ABCDE'.indexOf(c['achievement'] as String? ?? '?'),
+                        (j) => change(i, {...c, 'achievement': 'ABCDE'[j]}),
+                      ),
+                    ],
+                  ]);
+                },
+              ),
+          ],
+        ),
+        Text(
+          widget.scale == 5
+              ? '도덕은 사회에 포함해요. 공통·일반·진로만 선택하고 등급과 성취도를 모두 확인하세요.'
+              : '도덕은 사회, 성취도만 있는 과목은 진로선택으로 반영해요.',
+          style: AppTokens.secondary,
+        ),
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: const Text('학기와 반영 과목을 확인했어요'),
+          value: confirmed,
+          onChanged: (v) => setState(() => confirmed = v == true),
+        ),
+        OutlinedButton(
+          onPressed: !confirmed || more || included.isEmpty
+              ? null
+              : () {
+                  widget.apply(included);
+                  setState(() => confirmed = false);
+                },
+          child: Text('내신 ${included.length}과목 불러오기'),
+        ),
+      ],
+    ]);
+  }
+}

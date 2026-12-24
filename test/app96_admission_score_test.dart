@@ -1,0 +1,581 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:legendstudy_app/core/supabase/supabase_providers.dart';
+import 'package:legendstudy_app/core/theme/app_theme.dart';
+import 'package:legendstudy_app/features/admissions/admissions.dart';
+import 'package:legendstudy_app/features/analytics/domain/analytics_service.dart';
+import 'package:legendstudy_app/features/analytics/usage_actions.dart';
+import 'package:legendstudy_app/features/applications/application_repository.dart';
+import 'package:legendstudy_app/features/internal_grades/grade_pages.dart';
+import 'package:legendstudy_app/features/internal_grades/internal_grades.dart';
+import 'package:legendstudy_app/features/lab/mock_results_panel.dart';
+import 'package:legendstudy_app/features/study/scoring/mock_result_history.dart';
+
+class _Events implements AnalyticsService {
+  final events = <String>[];
+  @override
+  void logEvent(String name, [Map<String, Object?>? params]) {
+    expect(params?.values.toList(), [2]);
+    events.add(name);
+  }
+
+  @override
+  void setScreen(String name) {}
+  @override
+  void setUserId(String? id) {}
+}
+
+class _History extends Fake implements MockResultHistoryRepository {
+  @override
+  String get owner => 'qa';
+  @override
+  Future<List<MockResultRecord>> results(MockResultQuery query) async => [
+    MockResultRecord.fromJson({
+      'attempt_id': 'not sent',
+      'exam_id': 'same',
+      'exam_title': '9월 모의평가',
+      'subject_label': '수학',
+      'exam_subject_id': 'private',
+      'answer_key_version_id': 'private',
+      'paper_variant': 'A',
+      'year': 2026,
+      'max_score': 100,
+      'raw_score': 75,
+      'actual_grade': 2,
+      'grade_kind': 'unavailable',
+      'submitted_at': '2026-09-02T04:00Z',
+      'attempt_number': 1,
+    }),
+  ];
+}
+
+GradeCourse _grade({
+  int scale = 9,
+  String? achievement = 'B',
+  String category = 'general',
+  String name = '독서',
+}) => GradeCourse(
+  id: 'private',
+  revision: 1,
+  context: {
+    'grade': 2,
+    'semester': 1,
+    'curriculum': scale == 9 ? '2015' : '2022',
+  },
+  values: {
+    'category': category,
+    'subject_group': '국어',
+    'subject_name': name,
+    'scheme': 'rank$scale',
+    'rank_grade': 2,
+    'credits': 3,
+    'achievement': achievement,
+    'raw_score': 88,
+  },
+);
+
+class _Grades extends MemoryGradeRepository {
+  _Grades(this.grades) : super('qa');
+  final List<GradeCourse>? grades;
+  @override
+  Future<List<GradeCourse>> list() async => grades ?? [_grade()];
+}
+
+const _rule = <String, dynamic>{
+  'id': 'test-rule',
+  'revision': 'test-version',
+  'university_id': 'university',
+  'university': '예시대학교',
+  'campus': '제1캠퍼스',
+  'year': 2027,
+  'track': '지역균형전형',
+  'phase': '수시',
+  'scope': '인문계열 학생부교과전형 모집단위 (특별전형 제외)',
+  'note': '공식 모집요강에서 지원 가능 여부를 확인하세요.',
+  'school': true,
+  'stage': 'guide',
+  'source': {
+    'title': '예시 모집요강',
+    'pages': [7, 15],
+  },
+  'fields': [
+    {'key': 'g_math', 'label': '수학 등급', 'step': 1, 'min': 1, 'max': 9},
+    {'key': 'test', 'label': '소수점 입력', 'min': 0, 'max': 9, 'step': 0.1},
+  ],
+};
+const _actual = <String, dynamic>{
+  'state': 'full',
+  'score': 816,
+  'maximum': 900,
+  'parts': [
+    {'label': '국어', 'value': 200},
+  ],
+  'minimum': {
+    'status': 'met',
+    'message': '기준 충족',
+    'combinations': ['수학과 국어'],
+  },
+  'eligibility': {'status': 'university', 'message': '추천 대상 여부를 확인하세요.'},
+};
+final _answer = <String, dynamic>{
+  'rule': _rule,
+  'actual': _actual,
+  'scenario': {..._actual, 'score': 822, 'delta': 6},
+  'target': {..._actual, 'score': 829, 'delta': 13},
+  'effects': [
+    {'label': '국어 한 등급 올리면', 'delta': 2.5},
+  ],
+  'comparison': {
+    'available': true,
+    'label': '최종 등록자 평균',
+    'value': 810,
+    'delta': 6,
+  },
+};
+
+const _render = bool.fromEnvironment('ADMISSION_CHIPS_RENDER');
+const _shots = String.fromEnvironment('SCORE_SHOTS');
+const _cases = String.fromEnvironment('SCORE_CASES');
+
+Future<void> _start(
+  WidgetTester t,
+  double width,
+  AdmissionsRpc rpc,
+  _Events events, {
+  bool dashboard = false,
+  List<GradeCourse>? grades,
+}) async {
+  t.view.physicalSize = Size(width, 844);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.resetPhysicalSize);
+  addTearDown(t.view.resetDevicePixelRatio);
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: [
+        authStateProvider.overrideWith(
+          (ref) => Stream.value(const AuthStatus('qa')),
+        ),
+        applicationsProvider.overrideWith((ref) async => []),
+        admissionsRpcProvider.overrideWithValue(rpc),
+        internalCapabilitiesProvider.overrideWith(
+          (ref) async => {'grades': true},
+        ),
+        internalGradeRepositoryProvider.overrideWithValue(_Grades(grades)),
+        mockResultRepositoryProvider.overrideWithValue(() => _History()),
+        usageActionsProvider.overrideWithValue(UsageActions(events)),
+      ],
+      child: MaterialApp(
+        theme: _render
+            ? AppTheme.light.copyWith(
+                appBarTheme: AppTheme.light.appBarTheme.copyWith(
+                  titleTextStyle: AppTheme.light.appBarTheme.titleTextStyle
+                      ?.copyWith(fontFamily: 'Roboto'),
+                ),
+              )
+            : AppTheme.light,
+        debugShowCheckedModeBanner: false,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(width == 360 ? 2 : 1)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: dashboard
+              ? const AdmissionsPage()
+              : const Center(child: AdmissionScoreButton()),
+        ),
+      ),
+    ),
+  );
+  await t.pumpAndSettle();
+}
+
+Future<void> _reveal(WidgetTester t, Finder f) async {
+  await Scrollable.ensureVisible(t.element(f), alignment: 0.25);
+  await t.pumpAndSettle();
+}
+
+Future<void> _tap(WidgetTester t, String name) async {
+  final f = find.text(name).first;
+  await _reveal(t, f);
+  await t.tap(f);
+  await t.pumpAndSettle();
+}
+
+Future<void> _shot(WidgetTester t, String name) async {
+  expect(t.takeException(), isNull);
+  if (_render && _shots.isNotEmpty) {
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$_shots/$name.png'),
+    );
+  }
+}
+
+void main() {
+  setUpAll(() async {
+    if (!_render) return;
+    await (FontLoader(
+      'Pretendard',
+    )..addFont(rootBundle.load('fonts/Pretendard-SemiBold.otf'))).load();
+    for (final family in ['Roboto', 'Ahem']) {
+      await (FontLoader(family)..addFont(
+            File('/System/Library/Fonts/AppleSDGothicNeo.ttc')
+                .readAsBytes()
+                .then(ByteData.sublistView),
+          ))
+          .load();
+    }
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+  });
+  test('only eligible courses leave the grade repository, with no raw scores or identifiers', () {
+    expect(admissionCourses([_grade()], 9).courses.single, {
+      'name': '독서',
+      'subject': '국어',
+      'year': 2,
+      'term': 1,
+      'scale': 9,
+      'kind': 'rank',
+      'credits': 3,
+      'grade': 2,
+    });
+    final checked = admissionCourses([
+      _grade(),
+      _grade(scale: 5, category: 'convergence'),
+      _grade(scale: 5, achievement: null),
+      _grade(scale: 5, name: '과학탐구실험1'),
+      _grade(scale: 5, category: 'career'),
+    ], 5);
+    expect(checked.incomplete, 1);
+    expect(checked.courses.last['achievement'], 'B');
+    expect(checked.courses.last['grade'], 2);
+  });
+  testWidgets('client gate and signed out prevent requests', (t) async {
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ownerProvider.overrideWithValue(null),
+          admissionsRpcProvider.overrideWithValue(
+            (_, _) async => fail('must not load'),
+          ),
+        ],
+        child: const MaterialApp(home: Scaffold(body: AdmissionScoreButton())),
+      ),
+    );
+    expect(find.byType(TextButton), findsNothing);
+  });
+  for (final width in [360.0, 390.0]) {
+    testWidgets(
+      'goal and school calculator at $width, separated inputs, retry and telemetry',
+      (t) async {
+        final sent = <Json>[];
+        final events = _Events();
+        await _start(
+          t,
+          width,
+          (name, args) async {
+            if (name == 'my_overview') {
+              return {
+                'goals': [
+                  {
+                    'id': 'goal',
+                    'year': 2027,
+                    'name': '예시대학교',
+                    'unit': '글로벌도시공간인공지능융합학부',
+                    'campus': '제1캠퍼스',
+                    'university_id': 'university',
+                    'unit_id': 'unit',
+                    'tracks': ['지역균형전형'],
+                    'track_ids': ['track'],
+                  },
+                ],
+              };
+            }
+            if (name == 'calendar') return [];
+            if (name != 'score') throw StateError(name);
+            final request = args['p_request'] as Json;
+            if (request['rule_id'] == null) {
+              return {
+                'rules': [_rule],
+              };
+            }
+            sent.add(request);
+            if (sent.length == 1) throw StateError('offline');
+            return _answer;
+          },
+          events,
+          dashboard: true,
+        );
+        if (!admissionsScoreEnabled) {
+          expect(find.text('대학별 반영점수'), findsNothing);
+          return;
+        }
+        await _shot(t, 'synthetic-home-$width');
+        await _tap(t, '나의 환산점수');
+        await _shot(t, 'synthetic-goal-$width');
+        await _tap(t, '학생부교과 환산');
+        await _tap(t, '학기와 반영 과목을 확인했어요');
+        await _tap(t, '내신 1과목 불러오기');
+        await _tap(t, '성적 선택');
+        await _tap(t, '자동채점 · 9월 모의평가 · 모의 성적 기준');
+        expect(find.text('2'), findsOneWidget);
+        await _tap(t, '성적 선택');
+        await t.enterText(find.byType(TextFormField).last, '9.5');
+        await t.pumpAndSettle();
+        expect(find.textContaining('입력 범위'), findsOneWidget);
+        await t.enterText(find.byType(TextFormField).last, '7.5');
+        await t.pumpAndSettle();
+        await _tap(t, '가정 성적');
+        await _tap(t, '학생부 1과목 · 성적 조정');
+        await _tap(t, '1등급');
+        await t.enterText(find.byType(TextFormField).first, '1');
+        await t.pumpAndSettle();
+        await _shot(t, 'synthetic-input-$width');
+        await _tap(t, '목표 성적');
+        await t.enterText(find.byType(TextFormField).last, '8.5');
+        await t.pumpAndSettle();
+        await _tap(t, '환산점수 확인');
+        await _tap(t, '다시 시도');
+        expect(sent.first, sent.last);
+        expect(sent.last['unit_id'], 'unit');
+        expect(sent.last['values']['g_math'], 2);
+        expect(sent.last['values']['test'], 7.5);
+        expect(sent.last['values']['courses'][0]['grade'], 2);
+        expect(sent.last['scenario']['courses'][0]['grade'], 1);
+        expect(sent.last['scenario']['g_math'], 1);
+        expect(sent.last['target'], {'test': 8.5});
+        expect(jsonEncode(sent.last), isNot(contains('private')));
+        expect(find.textContaining('현재 대비 +6점'), findsOneWidget);
+        await _tap(t, '공식 입결 · 비교 가능');
+        await _tap(t, '과목별 개선 효과');
+        await _reveal(t, find.text('공식 입결 · 비교 가능'));
+        await _shot(t, 'synthetic-comparison-$width');
+        await _tap(t, '공식 입결 · 비교 가능');
+        await _tap(t, '공식 입결 · 비교 가능');
+        expect(events.events.where((e) => e == 'admission_compare').length, 1);
+        final practice = find.text('수학 · 오답과 맞춤 학습');
+        expect(practice, findsOneWidget);
+        await _reveal(t, practice);
+        await _shot(t, 'synthetic-study-$width');
+        await _tap(t, '성적 시뮬레이션으로 돌아가기');
+        await _tap(t, '가정·목표 초기화 후 현재 성적으로');
+        await _tap(t, '환산점수 확인');
+        expect(
+          sent.last.keys,
+          unorderedEquals(['university_id', 'rule_id', 'unit_id', 'values']),
+        );
+        expect(sent.last['values'], sent.first['values']);
+      },
+      skip: admissionsScoreEnabled && !const bool.fromEnvironment('APP96_M9'),
+    );
+  }
+
+  testWidgets(
+    'minimum-only form loads no scores by default and rejects stale criteria',
+    (t) async {
+      final criterion = <String, dynamic>{
+        ..._rule,
+        'school': false,
+        'mode': 'minimum',
+      };
+      Json? request;
+      await _start(t, 390, (name, args) async {
+        request = args['p_request'] as Json;
+        if (request!['rule_id'] == null) {
+          return {
+            'rules': [criterion],
+          };
+        }
+        return {
+          ..._answer,
+          'rule': {...criterion, 'revision': 'updated'},
+        };
+      }, _Events());
+      await _tap(t, '대학별 반영점수');
+      await _tap(t, '수능 최저 확인');
+      await _tap(t, '공식 반영 방식과 출처');
+      expect(find.textContaining('산출 기준 버전 test-version'), findsOneWidget);
+      await _tap(t, '수능 최저 충족 여부');
+      expect(request!['values'], {'exam_kind': 'manual'});
+      expect(find.byType(AdmissionScoreResult), findsNothing);
+      expect(find.textContaining('산출 기준이 달라졌어요'), findsOneWidget);
+    },
+    skip: !admissionsScoreEnabled,
+  );
+  if (_cases.isNotEmpty && admissionsScoreEnabled) {
+    final cases = rows(
+      (jsonDecode(File(_cases).readAsStringSync()) as Json)['cases'],
+    );
+    for (final (i, item) in cases.indexed) {
+      final expected = item['request'] as Json,
+          answer = item['response'] as Json;
+      final rule = answer['rule'] as Json, actual = answer['actual'] as Json;
+      final values = expected['values'] as Json;
+      final courses = rows(values['courses']);
+      testWidgets('isolated PostgreSQL replay $i ${rule['id']}', (t) async {
+        Json? sent;
+        final width = i == 5 ? 360.0 : 390.0;
+        await _start(
+          t,
+          width,
+          (name, args) async {
+            final request = args['p_request'] as Json;
+            if (request['rule_id'] == null) {
+              return {
+                'rules': [rule],
+              };
+            }
+            sent = request;
+            return answer;
+          },
+          _Events(),
+          grades: [
+            for (final (j, c) in courses.indexed)
+              GradeCourse(
+                id: 'fixture-$j',
+                revision: 1,
+                context: {
+                  'entry_year': 2024,
+                  'grade': c['year'],
+                  'semester': c['term'],
+                  'curriculum': c['scale'] == 5 ? '2022' : '2015',
+                },
+                values: {
+                  'subject_group': c['subject'],
+                  'subject_name': c['name'],
+                  'rank_grade': c['grade'],
+                  'credits': c['credits'],
+                  'scheme': c['kind'] == 'career'
+                      ? 'achievement'
+                      : 'rank${c['scale']}',
+                  'achievement': c['achievement'],
+                },
+              ),
+          ],
+        );
+        await _tap(t, '대학별 반영점수');
+        await _tap(t, rule['school'] == true ? '학생부교과 환산' : '수능 환산');
+        final prefix = 'pg-$i-${rule['id']}';
+        int version = 0;
+        if (courses.isNotEmpty) {
+          await _tap(t, '학기와 반영 과목을 확인했어요');
+          await _tap(t, '내신 ${courses.length}과목 불러오기');
+          version++;
+        }
+        if (values['exam_kind'] == 'csat') {
+          await _tap(t, '성적 선택');
+          await _tap(t, '${rule['year']}학년도 수능 성적표');
+          await _tap(t, '성적 선택');
+          version++;
+        }
+        for (final (mode, k) in ['values', 'scenario', 'target'].indexed) {
+          final data = expected[k] as Json?;
+          if (data == null) continue;
+          if (mode != 0) await _tap(t, mode == 1 ? '가정 성적' : '목표 성적');
+          if (mode != 0 && data['courses'] != null) {
+            final panel = '학생부 ${courses.length}과목 · 성적 조정';
+            await _tap(t, panel);
+            int idx = 0;
+            for (final (j, c) in rows(data['courses']).indexed) {
+              if (c['grade'] == null) continue;
+              if (c['grade'] != courses[j]['grade']) {
+                final button = find.ancestor(
+                  of: find.text('${c['grade']}등급').at(idx),
+                  matching: find.byType(ChoiceChip),
+                );
+                t.widget<ChoiceChip>(button).onSelected!(true);
+                await t.pump();
+              }
+              idx++;
+            }
+            await _tap(t, panel);
+          }
+          for (final field in rows(rule['fields'])) {
+            final key = field['key'];
+            if (data[key] == null) continue;
+            final control = find.byKey(
+              ValueKey<(int, int, dynamic)>((version, mode, key)),
+            );
+            if (field['options'] != null) {
+              final chip = find
+                  .descendant(of: control, matching: find.byType(ChoiceChip))
+                  .at(data[key] as int);
+              t.widget<ChoiceChip>(chip).onSelected!(true);
+            } else {
+              await t.enterText(
+                find.descendant(
+                  of: control,
+                  matching: find.byType(TextFormField),
+                ),
+                '${data[key]}',
+              );
+            }
+            await t.pump();
+          }
+        }
+        await _tap(t, '환산점수 확인');
+        // The HTTP payload omits null grade attributes and defaults to manual.
+        Json normalize(Json input) => {
+          for (final entry in input.entries)
+            entry.key: entry.value is Json
+                ? normalize(entry.value as Json)
+                : entry.key == 'courses'
+                ? [
+                    for (final c in rows(entry.value))
+                      {...c}..removeWhere((_, v) => v == null),
+                  ]
+                : entry.value,
+        };
+        expect(
+          sent,
+          normalize({
+            ...expected,
+            'values': {'exam_kind': 'manual', ...values},
+          }),
+        );
+        final view = t.widget<AdmissionScoreResult>(
+          find.byType(AdmissionScoreResult),
+        );
+        expect(view.result, answer);
+        for (final key in ['actual', 'scenario', 'target']) {
+          final row = answer[key] as Json?;
+          if (row?['score'] != null) {
+            expect(find.textContaining('${row!['score']}점'), findsWidgets);
+          }
+        }
+        await _shot(t, '$prefix-summary');
+        if (rows(actual['parts']).isNotEmpty) {
+          await _tap(t, '현재 성적 · 반영점수');
+          for (final p in rows(actual['parts'])) {
+            expect(find.text('${p['label']} · ${p['value']}점'), findsOneWidget);
+          }
+          await _shot(t, '$prefix-parts');
+          await _tap(t, '현재 성적 · 반영점수');
+        }
+        if (i == 0) {
+          await _tap(t, '수능 최저 · 미충족');
+          await _tap(t, '지원 자격 · 충족');
+          await _tap(t, '수능 최저 · 충족');
+          await _reveal(t, find.text('수능 최저 · 미충족').first);
+          await _shot(t, '$prefix-checks');
+        }
+        await _tap(t, '공식 입결 · 비교 불가');
+        if (rows(answer['effects']).isNotEmpty) {
+          await _tap(t, '과목별 개선 효과');
+          for (final row in rows(answer['effects'])) {
+            expect(find.textContaining(row['label'] as String), findsWidgets);
+          }
+        }
+        await _reveal(t, find.text('공식 입결 · 비교 불가'));
+        if (i == 0 || i == 3 || i == 6) await _shot(t, '$prefix-effects');
+      });
+    }
+  }
+}
