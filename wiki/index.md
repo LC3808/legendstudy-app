@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [APP96 대학 심볼·급식 입력](app-release-89-preparation-20261125.md#app96-대학-심볼과-급식-입력-20261224) · 서버 적용 보류
+
 12/24 [Track D6 전형별 계산·목표·자동 비교·실행 화면](internal-lab-phase0-20261212.md#track-d6-필수-대학-20261224) · [설치·캠퍼스 보호](app-release-89-preparation-20261125.md#app96-track-d6-20261224)
 
 12/24 [Track D5 필수 대학별 목표·산식·입결 비교·실행 화면](internal-lab-phase0-20261212.md#track-d5-필수-대학-20261224) · [격리 설치와 철회](app-release-89-preparation-20261125.md#app96-track-d5-20261224)

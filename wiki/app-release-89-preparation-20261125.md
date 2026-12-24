@@ -929,3 +929,14 @@ d32f88cbc4124c731d427ad42e6102547e20f82f6f98d35f60a8588092ba94c8  03_postflight.
 9c470df71000fbb6e045ccd35cdb3ead32dce7065ea7654e4307a0f438258abb  03_postflight.sql
 cf41734fa6c46ca7878a44e2a7493b03892cb546567cadc9e2529e1b19294475  04_withdraw.sql
 ```
+
+## APP96 대학 심볼과 급식 입력 20261224
+
+12/24 · 1.0.14(96) · PARTIAL · APP [6646d840](https://github.com/LC3808/legendstudy-app/commit/6646d8408a62a2cd761d9571309b9d6b244437f7) (8f3552b5 후속, codex/app96-admissions-d) IMPLEMENTED. Flutter 및 격리 DB TESTED. 운영 DEPLOYMENT_PENDING. Android·iOS 실기기 NOT_TESTED. 실계정 HOLD. 빌드·스토어·WEB·운영 변경 없음.
+
+- [42개 대학 심볼 검수표](assets/app96-small-20261224/university-symbols.png)에서 실제 Flutter 대학명 위젯을 확인했다. 관심·지원 대학, MY 요약, 입시 목록에서 UUID로 32dp 심볼과 학교명을 한 번씩 표시한다. 논술 배너와 같은 방식으로 WEB e91d591의 대학 로고 자산 25개를 SHA256 대조 후 재사용하고 기존 APP 자산 17개를 유지했다. 가로형은 심볼 영역만 표시한다. 미매핑 대학은 이름을 유지하고 입시 목록은 기본 아이콘을 쓴다.
+- [급식 작성 화면](assets/app96-small-20261224/meal-newline.png)은 Flutter 합성 자료, 390×844dp, 키보드 영역 320dp 모사다. 하단 빈 영역에 OS 키보드는 렌더링하지 않았다. 작성·수정은 Enter로 줄바꿈하며 입력 중 우측 상단에 키보드 내리기를 표시한다. 게시·저장 전, 작성 화면 이탈 및 홈 등 탭 전환 때 포커스를 해제하고 키보드 숨김을 요청한다. 두 줄 입력 후 별도 스크롤 없이 버튼 전체 노출, 게시 성공·실패, 초안 유지와 홈 이동을 확인했다. Dart 분석 이상 없음. 대학 관련 25건과 급식·탭 8건 통과, 검수표 별도 렌더링. 실제 iPhone 한글 키와 게시 후 홈 이동은 기기 QA 필요.
+- APP92 기존 서버 후보는 본문 LF를 제어문자로 거부한다. [SQL 후보](https://github.com/LC3808/legendstudy-app/tree/6646d8408a62a2cd761d9571309b9d6b244437f7/supabase/candidates/meal_post_newlines_20261224)는 create·edit 본문만 LF를 허용한다. 줄 경계 공백 치환과 연결 양쪽으로 기존 검사를 수행하고 저장 시 줄바꿈을 유지한다. 댓글·닉네임 및 사진·신고 정책은 그대로다.
+- 운영 승인 후 APP 배포 전에 APP92 이미지 보호·신고 표시 패치 적용 여부와 함수 본문을 대조한다. apply.sql은 meal_community 본문 md5 af0693b597cb9472fddca96c7ffc454f 및 text_ok 4842a09277c508739c746a1c769e2e7b 불일치 시 중단한다. 적용 후 bc9342d69aecc3e03c87b1041a4b28ed, 소유자·실행 권한·설정·security definer 보존을 확인한다. 승인된 QA로 작성·수정·조회 확인 후 출시한다. 철회 시 rollback.sql로 기존 검사를 복원하고 저장된 글은 유지한다.
+- test_isolated.sql은 빈 로컬 DB 전용이다. 격리 PostgreSQL 17에서 이전 거부 재현, 빈 줄 포함 작성·조회, 200자 수정, 201자·줄로 나눈 금칙어·전화번호·URL·탭·CR 거부, 댓글·닉네임 제한과 철회 후 데이터 보존을 확인했다. 운영 상태는 미확인이다.
+- SHA256 apply.sql `5afe7f0195f7113b1a66dab621de3c15b6861283e4c62fb43060b39155c53407`, rollback.sql `c12891006ec25c94519da1a7f7a913397adcca5be74f9e670bf0f4ab6afbe1a6`.

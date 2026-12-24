@@ -18,7 +18,7 @@
 
 **자료 찾기** [시험명 수정](ingestion.md#자료-찾기-시험명-20261216) 2c2b1d28 APP93 포함.
 
-[급식](app-release-89-preparation-20261125.md#app92-급식-최종-20261215) ON, 알림 OFF.
+[급식](app-release-89-preparation-20261125.md#app92-급식-최종-20261215) ON, 알림 OFF. APP96 심볼 후보·줄바꿈 DB HOLD.
 
 [앱 KPI](app-usage-analytics-implementation-20261115.md) 회원RPC·WEB 운영. GA4 기기검수 대기.
 
