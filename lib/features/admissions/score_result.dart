@@ -1,5 +1,7 @@
 part of 'admissions.dart';
 
+String _partUnit(Object? label) => '$label'.endsWith('학점') ? '학점' : '점';
+
 Widget _basis(Json rule) {
   final source = rule['source'] as Json? ?? {};
   final pages = source['pages'] as List? ?? [];
@@ -123,7 +125,11 @@ class AdmissionScoreResult extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                join([p['label'], if (p['value'] != null) '${p['value']}점']),
+                join([
+                  p['label'],
+                  if (p['value'] != null)
+                    '${p['value']}${_partUnit(p['label'])}',
+                ]),
               ),
             ),
         ]),
@@ -215,9 +221,18 @@ class AdmissionScoreResult extends StatelessWidget {
               '차이 ${_signed(r["delta"] as num)}${r["unit"]}${r["lower"] == true ? " · 등급은 숫자가 작을수록 좋아요" : ""}',
             ),
           ],
-          link(refs.first['source'], '공식 통계 ${refs.first["page"]}쪽'),
+          link(
+            refs.first['source'],
+            refs.first['page'] == null
+                ? '공식 통계 확인'
+                : '공식 통계 ${refs.first["page"]}쪽',
+          ),
         ] else if (result['rule']['mode'] == 'indicator')
-          const Text('2026학년도 수능 성적표와 같은 모집단위를 선택해 주세요.')
+          Text(
+            result['rule']['basis_kind'] != null
+                ? '성적 기준과 모집단위를 확인하고 일치 여부를 선택하세요.'
+                : '2026학년도 수능 성적표와 같은 모집단위를 선택해 주세요.',
+          )
         else if (!const {
           'information',
           'minimum',

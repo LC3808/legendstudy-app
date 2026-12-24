@@ -89,7 +89,7 @@ class _RecentPoint extends ConsumerWidget {
         ),
         if (a['score'] == null)
           for (final p in rows(a['parts']).take(2))
-            Text('${p['label']} ${p['value']}점'),
+            Text('${p['label']} ${p['value']}${_partUnit(p['label'])}'),
         Text(
           join([a['period'], (a['time'] as String).split('T').first]),
           style: AppTokens.secondary,
@@ -164,7 +164,16 @@ class _RecentPoint extends ConsumerWidget {
 }
 
 class _FollowGoal extends ConsumerStatefulWidget {
-  const _FollowGoal(this.goal, this.rule, this.values, this.owner);
+  const _FollowGoal(
+    this.goal,
+    this.rule,
+    this.values,
+    this.owner,
+    this.exam,
+    this.sitting,
+  );
+  final _ExamSource? exam;
+  final Json? sitting;
   final Json goal, rule, values;
   final String owner;
   @override
@@ -172,6 +181,7 @@ class _FollowGoal extends ConsumerStatefulWidget {
 }
 
 class _FollowState extends ConsumerState<_FollowGoal> {
+  bool verified = false;
   String? status;
   bool busy = false;
   @override
@@ -185,14 +195,44 @@ class _FollowState extends ConsumerState<_FollowGoal> {
       return const SizedBox.shrink();
     }
     final inputs = {
-      for (final k in ['confirmed', 'semester', 'absences', 'late', 'service'])
+      for (final k in [
+        'confirmed',
+        'semester',
+        'absences',
+        'late',
+        'service',
+        'standard_units',
+      ])
+        if (r['school'] == true && widget.values[k] != null)
+          k: widget.values[k],
+    };
+    final marks = {
+      for (final k
+          in 'ko math inq1 inq2 ko_max math_max inq1_max inq2_max math_kind inq1_kind inq2_kind type1 type2'
+              .split(' '))
         if (widget.values[k] != null) k: widget.values[k],
     };
+    final canAdd =
+        widget.exam != null &&
+        marks.isNotEmpty &&
+        widget.sitting?['id'] == widget.exam!.id &&
+        widget.sitting?['origin'] == widget.exam!.origin;
     return card([
       const Text('이 목표의 변화 기록', style: AppTokens.cardTitle),
       const Text(
         '전형과 적용 조건을 확인하세요. 저장된 LAB 성적과 출결·봉사 등 확인한 조건으로 다시 계산해요. 가정값과 임시 성적은 제외돼요.',
       ),
+      if (canAdd)
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          value: verified,
+          onChanged: busy ? null : (v) => setState(() => verified = v == true),
+          title: Text(
+            '${widget.exam!.name} 성적표와 일치해요. 직접 보충한 점수와 과목 조건을 이 목표에 저장해요.',
+          ),
+        )
+      else if (r['phase'] == '정시' && marks.isNotEmpty)
+        const Text('보충 점수를 저장하려면 수능 LAB의 가장 최근 시험을 선택하세요.'),
       if (status != null) Text(status!),
       OutlinedButton(
         onPressed: busy
@@ -212,6 +252,12 @@ class _FollowState extends ConsumerState<_FollowGoal> {
                         'revision': r['revision'],
                         'confirmed': true,
                         'inputs': inputs,
+                        if (canAdd && verified)
+                          'supplement': {
+                            'verified': true,
+                            'sitting': widget.sitting,
+                            'marks': marks,
+                          },
                       },
                     },
                   ) as Json;
@@ -228,7 +274,7 @@ class _FollowState extends ConsumerState<_FollowGoal> {
                   if (mounted) setState(() => busy = false);
                 }
               },
-        child: const Text('조건 확인 후 나의 입시에 연결'),
+        child: Text(verified ? '보충 성적 저장 후 연결' : '조건 확인 후 나의 입시에 연결'),
       ),
     ]);
   }

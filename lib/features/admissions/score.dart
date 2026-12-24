@@ -41,6 +41,8 @@ final _rules = FutureProvider.autoDispose.family<List<Json>, (String, String?)>(
 );
 
 String _stage(Json rule) => switch (rule['stage']) {
+  'faq' => '입학처 자주 묻는 질문',
+  'draft' => '모집요강(안) · 확정 전',
   'statistics' => '공식 입시 통계',
   'plan' => '시행계획 · 변경될 수 있어요',
   'guide' => '확정 모집요강',
@@ -247,7 +249,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       selectedExam = source;
       values.removeWhere(
         (k, _) => RegExp(
-          r'^(g_.*|ko|math|inq[12]|type[12]|english|history|required|exam_year)$',
+          r'^(g_.*|ko|math|inq[12]|type[12]|english|history|required|exam_year|converted[12]|table_ok|math_kind|inq[12]_kind|subjects_ok|sat|science|calculus|(?:ko|math|inq[12])_max|mean|same_basis)$',
         ).hasMatch(k),
       );
       values['exam_kind'] = kind;
@@ -368,8 +370,16 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                       ),
                       const SizedBox(height: 12),
                       AdmissionScoreResult(response, onView: logOnce),
-                      if (widget.scope != null)
-                        _FollowGoal(widget.scope!, rule, values, owner),
+                      if (widget.scope != null &&
+                          rule['formula'] != 'common_split')
+                        _FollowGoal(
+                          widget.scope!,
+                          rule,
+                          values,
+                          owner,
+                          selectedExam,
+                          response['sitting'] as Json?,
+                        ),
                       OutlinedButton(
                         onPressed: () => Navigator.pop(context),
                         child: const Text('성적 시뮬레이션으로 돌아가기'),
@@ -413,7 +423,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
         .read(_exams(owner))
         .asData
         ?.value
-        .map((e) => jsonEncode([e.name, e.year, e.grades]))
+        .map((e) => jsonEncode([e.id, e.origin, e.name, e.year, e.grades]))
         .join();
     final before = checkSchool ? revisions() : null;
     final previous = checkExam ? history() : null;
@@ -630,27 +640,31 @@ class _CalculatorState extends ConsumerState<_Calculator> {
           ),
           card([
             if (school) _schoolInputs(),
-            if (fields.any(
-              (f) => const {
-                'ko',
-                'math',
-                'history',
-                'english',
-                'g_ko',
-                'g_math',
-                'g_en',
-                'g_inq1',
-                'g_inq2',
-              }.contains(f['key']),
-            ))
+            if (rule['basis_kind'] == 'csat' ||
+                fields.any(
+                  (f) => const {
+                    'ko',
+                    'math',
+                    'history',
+                    'english',
+                    'g_ko',
+                    'g_math',
+                    'g_en',
+                    'g_inq1',
+                    'g_inq2',
+                  }.contains(f['key']),
+                ))
               _examInputs(),
-            const Text(
-              '이 화면의 입력은 저장되지 않아요. 가정과 목표는 현재 성적에서 바꿀 항목만 지정하세요.',
+            Text(
+              rule['basis_kind'] != null
+                  ? '같은 기준의 성적만 비교해요. 입력한 값은 저장되지 않아요.'
+                  : '나의 입시에 연결할 때 확인한 조건만 저장해요. 가정과 목표는 저장되지 않아요.',
               style: AppTokens.secondary,
             ),
-            choices(['현재 성적', '가정 성적', '목표 성적'], mode, (i) {
-              if (invalid.isEmpty) setState(() => mode = i);
-            }),
+            if (rule['basis_kind'] == null)
+              choices(['현재 성적', '가정 성적', '목표 성적'], mode, (i) {
+                if (invalid.isEmpty) setState(() => mode = i);
+              }),
             if (values['courses'] != null) _courseList(),
             for (final field in fields)
               if (mode == 0 || field['key'] != 'department')
@@ -661,6 +675,9 @@ class _CalculatorState extends ConsumerState<_Calculator> {
                   current: mode == 0 ? null : values[field['key']] as num?,
                   (value, valid) => edit(() {
                     final key = field['key'] as String;
+                    if (key == 'mean' || key == 'department') {
+                      selected.remove('same_basis');
+                    }
                     if (valid) {
                       invalid.remove(key);
                     } else {

@@ -1,0 +1,1303 @@
+[
+  {
+    "id": "d3edu-c27-general",
+    "year": 2027,
+    "university": "진주교육대학교",
+    "university_id": "e4eba5ae-bd18-585a-a8f2-dac786aff1d0",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능(일반학생)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "진주교육대학교 2027학년도 정시 모집요강",
+      "pages": [
+        9,
+        18
+      ],
+      "url": "https://www.cue.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/9/18UJLSOGqeSFB8kp.PDF",
+      "sha256": "232adc144dfed41b9b6372f8bfe6ff149c15bd0d3de3b6522070a7133d681430",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학 백분위에 각각 2를 곱한 뒤 영어 환산점수와 사회·과학탐구 두 과목 백분위 합을 더해요. 한국사는 동점자 처리에만 써요. 면접과 수능 최저는 없어요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·한국사·사회·과학탐구 중 두 과목에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "탐구 1 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "탐구 2 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·한국사·사회·과학탐구 중 두 과목에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "percentile",
+    "english": [
+      200,
+      194,
+      188,
+      160,
+      140,
+      100,
+      60,
+      20,
+      0
+    ],
+    "precision": 2,
+    "maximum": 800,
+    "factor": 2
+  },
+  {
+    "id": "d3edu-j27-general",
+    "year": 2027,
+    "university": "전주교육대학교",
+    "university_id": "ec2b8034-2936-5403-8297-11cdcd79908b",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "일반전형(일반학생)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "전주교육대학교 2027학년도 정시 모집요강",
+      "pages": [
+        2,
+        8,
+        9,
+        10
+      ],
+      "url": "https://portal.jnue.kr/ext/html5fileupload/fileDownload.do?fileId=1a05f62763875&fileSeq=1&fileStoreDir=bbs",
+      "sha256": "ce12a2e57fdfd8ef434a56bb5bfef9d02c3ebe6b8b1a355981b61887ccfc3d4a",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학과 사회·과학탐구 두 과목 평균 백분위를 각 225점으로 환산해 영어 등급 점수와 더해요. 한국사는 배점이 없고 수능 최저는 없어요. 2단계 면접 100점은 별도예요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "2027학년도 수능에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "탐구 1 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "탐구 2 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "2027학년도 수능에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "percentile",
+    "english": [
+      225,
+      202.5,
+      180,
+      157.5,
+      112.5,
+      90,
+      67.5,
+      45,
+      0
+    ],
+    "precision": 2,
+    "maximum": 900,
+    "factor": 2.25
+  },
+  {
+    "id": "d3edu-g27-general",
+    "year": 2027,
+    "university": "공주교육대학교",
+    "university_id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "일반학생",
+    "scope": "초등교육과",
+    "source": {
+      "title": "공주교육대학교 2027학년도 정시 모집요강",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "url": "https://www.gjue.ac.kr/attach/image/2ef909adae81d56b0207d636d2b37957/c26df36c4f964b1523b31be51e734922",
+      "sha256": "e8baeebb8a789de4d9358fb8bebe633062b4dc47da8128839bd361ed6a7c7f3c",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학·탐구 두 과목 표준점수와 영어 환산점수 합을 800점에서 500점으로 바꾸고 소수 둘째 자리로 반올림한 뒤 한국사를 최대 2점 더해요. 면접 100점은 별도예요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·한국사·사회·과학탐구 중 두 과목에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "탐구 1 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "탐구 2 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "history",
+        "label": "한국사 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·한국사·사회·과학탐구 중 두 과목에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "standard",
+    "english": [
+      200,
+      190,
+      180,
+      170,
+      160,
+      140,
+      120,
+      100,
+      80
+    ],
+    "precision": 2,
+    "maximum": 500,
+    "factor": 0.625,
+    "history": [
+      2,
+      2,
+      1.75,
+      1.75,
+      1.5,
+      1.5,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "d3edu-c28-general",
+    "year": 2028,
+    "university": "진주교육대학교",
+    "university_id": "e4eba5ae-bd18-585a-a8f2-dac786aff1d0",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능(일반학생)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "진주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        8,
+        9,
+        10
+      ],
+      "url": "https://www.cue.ac.kr/enter/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsNDAyOTMsWSw3MDRhYjRlOWVlMThkYmZh",
+      "sha256": "3c5db15b5ab728c53d48d326ce8cf8cff79a983bcb96453f6d159e80f008c45c",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학 백분위에 각각 2를 곱한 뒤 영어 환산점수와 통합사회·통합과학 백분위 합을 더해요. 한국사는 동점자 처리에만 써요. 면접과 수능 최저는 없어요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·한국사·통합사회·통합과학에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "통합사회 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "통합과학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·한국사·통합사회·통합과학에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "percentile",
+    "english": [
+      200,
+      194,
+      188,
+      160,
+      140,
+      100,
+      60,
+      20,
+      0
+    ],
+    "precision": 2,
+    "maximum": 800,
+    "factor": 2
+  },
+  {
+    "id": "d3edu-j28-general",
+    "year": 2028,
+    "university": "전주교육대학교",
+    "university_id": "ec2b8034-2936-5403-8297-11cdcd79908b",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "일반학생",
+    "scope": "초등교육과",
+    "source": {
+      "title": "전주교육대학교 2028학년도 대학입학전형 시행계획 Ⅲ 정시모집",
+      "pages": [
+        5,
+        6
+      ],
+      "url": "https://portal.jnue.kr/ext/html5fileupload/fileDownload.do?fileId=19df1d5d56221&fileSeq=1&fileStoreDir=bbs",
+      "sha256": "1dcc4ad693a0462a40cdd288eff9de276123f9f24107f055b708983cea2e0b15",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학과 통합사회·통합과학 평균 백분위를 각 225점으로 환산해 영어 등급 점수와 더해요. 시행계획에 반올림 기준이 없어 소수 셋째 자리까지 표시해요. 한국사는 배점이 없고 수능 최저는 없어요. 2단계 면접 100점은 별도예요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·통합사회·통합과학에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "통합사회 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "통합과학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·통합사회·통합과학에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "percentile",
+    "english": [
+      225,
+      202.5,
+      180,
+      157.5,
+      112.5,
+      90,
+      67.5,
+      45,
+      0
+    ],
+    "precision": 3,
+    "maximum": 900,
+    "factor": 2.25
+  },
+  {
+    "id": "d3edu-g28-general",
+    "year": 2028,
+    "university": "공주교육대학교",
+    "university_id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "일반학생",
+    "scope": "초등교육과",
+    "source": {
+      "title": "공주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        4,
+        5
+      ],
+      "url": "https://www.gjue.ac.kr/attach/image/25e9614f9b94ead3c17d6446e7bc1398/9a9db098b587ee18b321c826f3707a49",
+      "sha256": "5ba7ebc758465e2aa2f2e410075ba6d1bd5664fb9ce5e418f790729abc62f036",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학·영어·탐구 각 25%예요. 수능 최저는 없어요. 영어 등급 환산과 한국사 가산만 확인해요. 면접 100점은 별도예요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·한국사·통합사회·통합과학에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "history",
+        "label": "한국사 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·한국사·통합사회·통합과학에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "d3edu",
+    "method": "tables",
+    "english": [
+      200,
+      190,
+      180,
+      170,
+      160,
+      140,
+      120,
+      100,
+      80
+    ],
+    "precision": 2,
+    "maximum": 500,
+    "factor": 1,
+    "history": [
+      2,
+      2,
+      1.75,
+      1.75,
+      1.5,
+      1.5,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "d3edu-x27-general",
+    "year": 2027,
+    "university": "광주교육대학교",
+    "university_id": "ce9b01dd-6959-5973-a045-5fae80177f8a",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능위주(일반전형)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "광주교육대학교 2027학년도 정시 모집요강 (12월 변경)",
+      "pages": [
+        10,
+        11,
+        14,
+        20,
+        21
+      ],
+      "url": "https://portal.gnue.ac.kr/jfile/readDownloadFile.do?fileId=1a2818583e992&fileSeq=1",
+      "sha256": "7daed490b50dfd8d8d893d9f155183f5248904e54b09f83551715b0aee97b75e",
+      "published": null,
+      "revised": "2026-12-14"
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학 백분위와 사회·과학·직업탐구 두 과목 평균 백분위를 합해 2.5배로 환산하고 영어 점수를 더해요. 수능 100%이며 한국사 가산으로 최대 1,002점까지 가능해요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·한국사·사회·과학·직업탐구 중 두 과목에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "탐구 1 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "탐구 2 백분위",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "history",
+        "label": "한국사 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·한국사·사회·과학·직업탐구 중 두 과목에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "percentile",
+    "english": [
+      250,
+      240,
+      230,
+      220,
+      210,
+      200,
+      190,
+      180,
+      170
+    ],
+    "precision": 2,
+    "maximum": 1000,
+    "factor": 2.5,
+    "history": [
+      2,
+      2,
+      1.5,
+      1.5,
+      1,
+      1,
+      0.5,
+      0.5,
+      0
+    ]
+  },
+  {
+    "id": "d3edu-d27-general",
+    "year": 2027,
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능위주(일반전형)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "대구교육대학교 2027학년도 정시 모집요강",
+      "pages": [
+        5,
+        11,
+        12
+      ],
+      "url": "https://www.dnue.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=VXBsb2FkTWdyLDIzMTkzLFk=",
+      "sha256": "b7387d9ea373b7476b2052f6fe6427e1184aa12231f409d20e9c07670936c1bd",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "과목별 표준점수를 같은 시험·과목의 전국 최고점으로 나눠 국어·수학은 각 300점, 탐구는 각 100점으로 계산해요. 영어 200점, 한국사 응시 필수, 수능 최저 없음. 고교 전 학기 미인정 결석 하루당 1점 감점하고 지각·조퇴·결과는 합계 3회당 하루로 봐요. 면접 300점은 별도예요. 학교폭력 관련 감점·결격은 별도로 확인해 주세요.",
+    "checks": {
+      "graduate": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+      "exam": "국어·수학·영어·한국사·사회·과학탐구 중 두 과목에 응시했나요?"
+    },
+    "fields": [
+      {
+        "key": "ko",
+        "label": "국어 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "ko_max",
+        "label": "국어 전국 최고 표준점수",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math",
+        "label": "수학 표준점수",
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "math_max",
+        "label": "수학 전국 최고 표준점수",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "key": "english",
+        "label": "영어 등급",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "key": "inq1",
+        "label": "탐구 1 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq1_max",
+        "label": "탐구 1 전국 최고 표준점수",
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2",
+        "label": "탐구 2 표준점수",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "inq2_max",
+        "label": "탐구 2 전국 최고 표준점수",
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "attendance",
+        "label": "모집요강의 학생부 출결 반영 대상인가요?",
+        "min": 0,
+        "max": 2,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "국내 고교 전 과정 이수·출결 확인 가능",
+          "학생부 없음 또는 검정고시 등 미반영 대상"
+        ]
+      },
+      {
+        "key": "absences",
+        "label": "미인정 결석 일수",
+        "min": 0,
+        "max": 1096,
+        "step": 1
+      },
+      {
+        "key": "late",
+        "label": "미인정 지각·조퇴·결과 합계",
+        "min": 0,
+        "max": 4000,
+        "step": 1
+      },
+      {
+        "key": "graduate",
+        "label": "고등학교 졸업(예정) 또는 법령상 동등 이상의 학력이 있나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "exam",
+        "label": "국어·수학·영어·한국사·사회·과학탐구 중 두 과목에 응시했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": true,
+    "mode": "d3edu",
+    "method": "national",
+    "english": [
+      200,
+      195,
+      190,
+      185,
+      180,
+      175,
+      170,
+      165,
+      0
+    ],
+    "precision": 2,
+    "maximum": 1000,
+    "factor": 1
+  },
+  {
+    "id": "d3edu-g28-region",
+    "year": 2028,
+    "university": "공주교육대학교",
+    "university_id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재선발)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "공주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "url": "https://www.gjue.ac.kr/attach/image/25e9614f9b94ead3c17d6446e7bc1398/9a9db098b587ee18b321c826f3707a49",
+      "sha256": "5ba7ebc758465e2aa2f2e410075ba6d1bd5664fb9ce5e418f790729abc62f036",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "수능 최저는 없어요. 1단계 서류평가 후 2단계에서 서류 70%, 면접 30%를 반영해요. 학생부종합전형으로 서류와 면접 점수는 예측하지 않아요.",
+    "checks": {
+      "region": "충남·세종·대전 소재 고등학교에서 입학부터 졸업까지 모든 교육과정을 이수하고 졸업했거나 졸업 예정인가요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "충남·세종·대전 소재 고등학교에서 입학부터 졸업까지 모든 교육과정을 이수하고 졸업했거나 졸업 예정인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-c28-region",
+    "year": 2028,
+    "university": "진주교육대학교",
+    "university_id": "e4eba5ae-bd18-585a-a8f2-dac786aff1d0",
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "진주교육대학교 2028학년도 대학입학전형 시행계획",
+      "pages": [
+        3,
+        5,
+        7
+      ],
+      "url": "https://www.cue.ac.kr/enter/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsNDAyOTMsWSw3MDRhYjRlOWVlMThkYmZh",
+      "sha256": "3c5db15b5ab728c53d48d326ce8cf8cff79a983bcb96453f6d159e80f008c45c",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "수능 최저는 없어요. 검정고시로 지원할 수 없어요. 2단계 서류 700점, 심층면접 300점이에요. 학생부종합전형으로 서류와 면접 점수는 예측하지 않아요.",
+    "checks": {
+      "region": "경남·부산·울산 소재 고등학교에서 입학부터 졸업까지 모든 교육과정을 이수하고 졸업했거나 졸업 예정인가요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "경남·부산·울산 소재 고등학교에서 입학부터 졸업까지 모든 교육과정을 이수하고 졸업했거나 졸업 예정인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-j28-region",
+    "year": 2028,
+    "university": "전주교육대학교",
+    "university_id": "ec2b8034-2936-5403-8297-11cdcd79908b",
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재선발)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "전주교육대학교 2028학년도 대학입학전형 시행계획 Ⅱ 수시모집",
+      "pages": [
+        3,
+        4
+      ],
+      "url": "https://portal.jnue.kr/ext/html5fileupload/fileDownload.do?fileId=19df1d5d56221&fileSeq=1&fileStoreDir=bbs",
+      "sha256": "1dcc4ad693a0462a40cdd288eff9de276123f9f24107f055b708983cea2e0b15",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "수능 최저는 없어요. 서류·면접 평가예요. 반영표에 다른 학년도가 적혀 있어 배점은 대학 확인이 필요해요. 학생부종합전형으로 서류와 면접 점수는 예측하지 않아요.",
+    "checks": {
+      "region": "전북특별자치도 소재 정규 고등학교에서 입학부터 졸업까지 모든 교육과정을 이수하고 졸업했거나 졸업 예정인가요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "전북특별자치도 소재 정규 고등학교에서 입학부터 졸업까지 모든 교육과정을 이수하고 졸업했거나 졸업 예정인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-x28-general",
+    "year": 2028,
+    "university": "광주교육대학교",
+    "university_id": "ce9b01dd-6959-5973-a045-5fae80177f8a",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능위주(일반전형)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "대입정보포털 어디가 2028학년도 시행계획 수능 반영비율",
+      "pages": [
+        76
+      ],
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=4",
+      "sha256": "1652f182636ba39a9ab2ccb39da16ba383486fcfca68ea14298e27f5b1536a19",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학·영어·탐구 순으로 25%·25%·25%·25%를 반영해요. 영어·한국사 등급표와 세부 산식을 확인한 뒤 총점을 제공해요.",
+    "checks": {},
+    "fields": [],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-d28-general",
+    "year": 2028,
+    "university": "대구교육대학교",
+    "university_id": "991fd37c-cabf-58ec-ab4d-a154d3e5fe3f",
+    "campus": "본교",
+    "phase": "정시",
+    "track": "수능위주(일반전형)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "대입정보포털 어디가 2028학년도 시행계획 수능 반영비율",
+      "pages": [
+        123
+      ],
+      "url": "https://m.adiga.kr/mob/cmm/com/file/fileDown.do?fileId=00000000000000272120&fileSn=4",
+      "sha256": "1652f182636ba39a9ab2ccb39da16ba383486fcfca68ea14298e27f5b1536a19",
+      "published": null,
+      "revised": null
+    },
+    "stage": "plan",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "국어·수학·영어·탐구 순으로 30%·30%·15%·25%를 반영해요. 영어·한국사 등급표와 세부 산식을 확인한 뒤 총점을 제공해요.",
+    "checks": {},
+    "fields": [],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-g27-region",
+    "year": 2027,
+    "university": "공주교육대학교",
+    "university_id": "c1e82a8d-642c-5e9d-b0c0-eb6134ebb71b",
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재선발)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "공주교육대학교 2027학년도 수시 모집요강",
+      "pages": [
+        5
+      ],
+      "url": "https://www.gjue.ac.kr/attach/image/5e71f4afee0548f3702e6acd40270b82/debc2e19d8870bf491bf5e73464259e8",
+      "sha256": "2d765adb185281313c402c06f6dfd8f88c426308738b4ec0798115dc22a17d7d",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "수능 최저는 없어요. 검정고시 출신은 지원할 수 없어요. 서류 정성평가 100%이고 면접은 없어요. 정성평가 점수는 예측하지 않아요.",
+    "checks": {
+      "region": "충남·세종·대전 고교에서 입학부터 졸업까지 3년 전 과정을 이수한 졸업(예정)자인가요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "충남·세종·대전 고교에서 입학부터 졸업까지 3년 전 과정을 이수한 졸업(예정)자인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-j27-region",
+    "year": 2027,
+    "university": "전주교육대학교",
+    "university_id": "ec2b8034-2936-5403-8297-11cdcd79908b",
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재선발)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "전주교육대학교 2027학년도 수시 모집요강",
+      "pages": [
+        2,
+        9
+      ],
+      "url": "https://portal.jnue.kr/ext/html5fileupload/fileDownload.do?fileId=19e7cd4142396&fileSeq=2&fileStoreDir=bbs",
+      "sha256": "1939684f897602b5b5375201a9ef9b43d3218984a764929960acfe04429ce1d5",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "수능 최저는 없어요. 2단계에서 서류 700점과 심층면접 300점을 반영해요. 조기졸업과 검정고시는 제외돼요. 정성평가 점수는 예측하지 않아요.",
+    "checks": {
+      "region": "전북특별자치도 정규 고교에 입학해 3년 전 과정을 이수했나요?",
+      "graduate": "조기졸업 또는 검정고시에 해당하지 않는 고교 졸업자나 2027년 2월 졸업 예정자인가요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "전북특별자치도 정규 고교에 입학해 3년 전 과정을 이수했나요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      },
+      {
+        "key": "graduate",
+        "label": "조기졸업 또는 검정고시에 해당하지 않는 고교 졸업자나 2027년 2월 졸업 예정자인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "information"
+  },
+  {
+    "id": "d3edu-c27-region",
+    "year": 2027,
+    "university": "진주교육대학교",
+    "university_id": "e4eba5ae-bd18-585a-a8f2-dac786aff1d0",
+    "campus": "본교",
+    "phase": "수시",
+    "track": "학생부종합(지역인재)",
+    "scope": "초등교육과",
+    "source": {
+      "title": "진주교육대학교 2027학년도 수시 모집요강",
+      "pages": [
+        17
+      ],
+      "url": "https://www.cue.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/5/D8U5SCbxuLpSO5e0.PDF",
+      "sha256": "aec74e5ebed355d9a31982d8a07035def350bd574dceea9e0f00eef65e3782bf",
+      "published": null,
+      "revised": null
+    },
+    "stage": "guide",
+    "revision": "d-20261224.3",
+    "school": false,
+    "note": "수능 최저는 없어요. 검정고시 출신은 지원할 수 없어요. 수능과 별개로 서류 500점과 심층면접 175점의 기준이 있어요. 정성평가 점수는 예측하지 않아요.",
+    "checks": {
+      "region": "경남·부산·울산 고교에 입학부터 졸업까지 재학하며 전 과정을 이수한 졸업(예정)자인가요?"
+    },
+    "fields": [
+      {
+        "key": "region",
+        "label": "경남·부산·울산 고교에 입학부터 졸업까지 재학하며 전 과정을 이수한 졸업(예정)자인가요?",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "options": [
+          "아직 모름",
+          "예",
+          "아니요",
+          "대학에 확인 필요"
+        ]
+      }
+    ],
+    "complete": false,
+    "mode": "information"
+  }
+]

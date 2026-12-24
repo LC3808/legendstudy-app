@@ -323,6 +323,7 @@ void main() {
       'term': 1,
       'scale': 9,
       'kind': 'rank',
+      'category': 'general',
       'credits': 3,
       'grade': 2,
     });
@@ -337,6 +338,30 @@ void main() {
     expect(checked.courses.last['achievement'], 'B');
     expect(checked.courses.last['grade'], 2);
   });
+  if (admissionsScoreEnabled) {
+    testWidgets('combined LAB category must be split before import', (t) async {
+      await _start(
+        t,
+        390,
+        (_, _) async => {
+          'rules': [
+            {..._rule, 'formula': 'common_split'},
+          ],
+        },
+        _Events(),
+      );
+      await _tap(t, '대학별 반영점수');
+      await _tap(t, '학생부교과 환산');
+      await _tap(t, '학기와 반영 과목을 확인했어요');
+      final button = find.widgetWithText(OutlinedButton, '내신 1과목 불러오기');
+      expect(t.widget<OutlinedButton>(button).onPressed, isNull);
+      await _tap(t, '공통과목');
+      await _tap(t, '학기와 반영 과목을 확인했어요');
+      expect(t.widget<OutlinedButton>(button).onPressed, isNotNull);
+      await _tap(t, '내신 1과목 불러오기');
+      expect(find.text('학생부 1과목 · 성적 확인'), findsOneWidget);
+    });
+  }
   testWidgets('client gate and signed out prevent requests', (t) async {
     await t.pumpWidget(
       ProviderScope(
@@ -398,6 +423,13 @@ void main() {
           return;
         }
         await _shot(t, 'synthetic-home-$width');
+        if (find.text('나의 환산점수').evaluate().isEmpty) {
+          await t.scrollUntilVisible(
+            find.text('나의 환산점수'),
+            250,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
         await _tap(t, '나의 환산점수');
         await _shot(t, 'synthetic-goal-$width');
         await _tap(t, '학생부교과 환산');

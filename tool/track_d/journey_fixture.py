@@ -16,8 +16,9 @@ def items():
             if line.startswith("select 'm9-20261223.4',(q->>'question_id')")
             for q in json.loads(line.split("jsonb_array_elements('",1)[1].rsplit("'::jsonb)",1)[0].replace("''","'"))]
 
-print(r"\set ON_ERROR_STOP on")
-for step in setup(items,lambda:[package]):
-    print(step.replace('create role authenticated;','').replace('create role anon;',''))
-print("alter table auth.users add column deleted_at timestamptz;")
-print((ROOT/'TrackD_20261224/app96_d/02_install.sql').read_text())
+if __name__ == '__main__':
+    print(r"\set ON_ERROR_STOP on")
+    for step in setup(items,lambda:[package]):
+        print(step.replace('create role authenticated;','').replace('create role anon;',''))
+    print("alter table auth.users add column deleted_at timestamptz;")
+    print((ROOT/'TrackD_20261224/app96_d/02_install.sql').read_text())

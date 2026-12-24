@@ -23,7 +23,36 @@ def flags(r):
         minimum=bool(r.get('minimum')),eligible=bool(r['checks']) and (r['mode']!='minimum' or r['id'].startswith('x27-')),
         simulation=score or bool(r.get('minimum')),ref=bool(r.get('benchmarks')))
 
+def quantitative(r):
+    # Track-only rows with an explicit grade or CSAT selection still belong in
+    # the denominator even if we have only encoded the minimum requirements.
+    f=flags(r)
+    if f['school'] or f['exam']:return True
+    if r['mode']=='indicator':return False
+    return ('교과' in r['track'] or '수능' in r['track'] or r['mode']=='minimum')
+
+
+def ratio(items):
+    buckets=defaultdict(list)
+    for r in items:
+        if quantitative(r):
+            buckets[tuple(r[k] for k in ('university_id','campus','year','phase','track'))].append(r['complete'])
+    return sum(all(v) for v in buckets.values()),len(buckets)
+
+
+def status(r):
+    if r['complete']:return '완전 환산'
+    if r['mode']=='indicator':return '공식 지표 비교 전용'
+    if r['stage']=='faq':return '근거 확보 필요 · FAQ만 확인'
+    if flags(r)['partial']:return '부분 환산'
+    if quantitative(r):return '정량 근거 추가 확인 · 산식 개발 미완료'
+    if r['id'].startswith('d3edu-') and r['phase']=='수시':return '정성평가 · 정량 환산 해당 없음'
+    if r['mode']=='information' and '정성' in r.get('note',''):return '정성평가 · 정량 환산 해당 없음'
+    return '정량 적용 여부 추가 근거 필요'
+
+
 def summary(items):
+    print('quantitative',ratio(items))
     for key in ['all','full','partial','minimum','eligible','simulation','ref']:
         sub=[r for r in items if key=='all' or flags(r)[key]]
         print(key,totals(sub),[totals([r for r in sub if r['year']==y]) for y in [2027,2028]])
@@ -46,7 +75,12 @@ def write(dest,name,header,body):
             assert len(row)==len(header.split('|')),row
             writer.writerow([str(v).replace('\n',' ').strip() if v is not None else '' for v in row])
 
-def build(dest):
+def build(dest,d3=False):
+    global all_rules
+    if d3:
+        from d3 import additions,merge
+        all_rules=list(merge({r['id']:r for r in all_rules},additions()).values())
+        stages.update(faq='입학처 FAQ',draft='모집요강(안)')
     dest.mkdir(parents=True,exist_ok=True)
     summary(all_rules)
     print('new',len({r['university_id'] for r in all_rules}-{r['university_id'] for r in baseline.values()}))
@@ -61,6 +95,16 @@ def build(dest):
     cells=Counter()
     reported=Counter()
     history=defaultdict(set)
+    refs={b['route_id']:b for r in all_rules for b in r.get('benchmarks',[])}
+    compared=Counter()
+    for b in refs.values():
+        for m in b['metrics']:
+            label=m['label']
+            if m['key']=='mean':
+                key=label if m['unit']=='백분위' else 'school_grade_cut_'+label.split('%')[0][-2:]
+            elif m['key']=='score':key='환산점수'+label.replace(' ','')
+            else:key=label.replace(' ','')
+            compared[key]+=1
     for x in rows('data.sql'):
         p=x['payload']
         uid=p['university_id']
@@ -84,6 +128,9 @@ def build(dest):
         s=(uid,campus,p.get('campus_id') or '',year,phase,track,kind,p['source'].get('url',''))
         group=counts[s]
         group['count']+=1
+        if kind=='history' and p['route_id'] in refs:
+            group['linked']+=1
+            group['linked_cells']+=len(refs[p['route_id']]['metrics'])
         for m in p.get('metrics',[]):
             tag=m.get('metric') or m['definition'][0]
             if m['value'] is None:continue
@@ -98,10 +145,13 @@ def build(dest):
     print('linked D or C',len(set(c)|{r['university_id'] for r in all_rules if r['university_id'] in required}))
     for k in ('plan','ratios','history','competition','result'):
         print(k,sum(1 for x in c.values() if x[k]),sum(x[k] for x in c.values()))
-    write(dest,'metrics','공식 지표 키|전체|수치|미공개 등',[[k,n,reported[k],n-reported[k]] for k,n in cells.most_common()])
-    write(dest,'catalog','대학|UUID|원자료 캠퍼스|캠퍼스 ID|학년도|시기|전형|자료|행 또는 경로|경쟁률 수치|성적 지표 수치|원자료',
+    if d3:
+        print('compared',compared,sum(n['linked'] for n in counts.values()),sum(n['linked_cells'] for n in counts.values()))
+        assert not (compared-reported)
+    write(dest,'metrics','공식 지표 키|전체|수치|미공개 등'+('|동일 기준 비교' if d3 else ''),[[k,n,reported[k],n-reported[k]]+([compared[k]] if d3 else []) for k,n in cells.most_common()])
+    write(dest,'catalog','대학|UUID|원자료 캠퍼스|캠퍼스 ID|학년도|시기|전형|자료|행 또는 경로|경쟁률 수치|성적 지표 수치|원자료'+('|개인 비교 경로|비교 지표' if d3 else ''),
           [[names[u],u,b,i,y,p,t,{'plan':'시행계획 모집','ratios':'시행계획 비율','history':'공식 입결'}[k],
-            n['count'],n['competition'],n['result'],url] for (u,b,i,y,p,t,k,url),n in counts.items()])
+            n['count'],n['competition'],n['result'],url]+([n['linked'],n['linked_cells']] if d3 else []) for (u,b,i,y,p,t,k,url),n in counts.items()])
     ids={(t['id'],c['name']):c['id'] for t in targets for c in t.get('known_campuses',[])}
     for unit in rows('projection.sql'):
         ids[unit['university_id'],unit['campus']]=unit['campus_id']
@@ -134,10 +184,26 @@ def build(dest):
         if not t['active']:gap='비활성 UUID · 활성화 전 목표 연동 보류'
         if uid==pending[0]['university_id']:gap='27·28 공지 확인 · 원문 접근 오류'
         if t['name']=='강원대학교':gap='27 춘천·삼척 기준 · 강릉·원주 별도 검증'
+        if d3:
+            gap={
+             '대구경북과학기술원(DGIST)':'27 FAQ 확인 · 27 PDF 표·28 첨부 근거 확보 필요',
+             '강원대학교':'춘천·삼척 및 강릉·원주 구분 · 추가 전형 근거 필요',
+             '전남대학교':'27 요강 원문 오류 · 확보 근거 추가 필요',
+             '전북대학교':'27 모집요강(안) · 지원자 평균 이수단위와 확정본 필요',
+             '공주교육대학교':'28 정시 최종 산식·반올림 필요',
+             '대구교육대학교':'27 과목별 전국 최고점 입력 · 28 세부 산식 필요',
+             '광주교육대학교':'28 등급별 배점과 최종 산출 기준 필요',
+             '전주교육대학교':'28 수시 배점 학년도 혼재 · 자격만 사용',
+             '제주대학교':'27 수시 확정 기준 적용 · 28 별도 시행계획',
+            }.get(t['name'],gap)
+            if any(r['mode']=='d3special' for r in rr):gap='27 과탐 공식 변환표 미확보 · 총점 보류'
         vals=[t['group'],label,f"{n27['guide']}/{n27['plan']}/{n27['portal']}",n28,
             *[sum(flags(r)[key] and flags(r)[level] for r in rr) for key in ('school','exam') for level in ('full','partial')],
             tally('minimum'),tally('eligible'),sum(len(r.get('benchmarks',[])) for r in rr),
             cc['plan'],cc['ratios'],cc['history'],cc['competition'],cc['result'],gap]
+        if d3:
+            vals.extend([uid,*ratio(rr),n27['draft'],n27['faq'],
+                '기존 UUID 활성화 대기' if not t['active'] else '부산대 연제 참조' if old else 'QA 후보'])
         matrix.append(vals)
         output.append('|'+ '|'.join(map(str,[*vals[:4],f'{vals[4]}/{vals[5]}',f'{vals[6]}/{vals[7]}',
            f'{vals[8]}/{vals[9]}',vals[10],f'{vals[11]}/{vals[12]}',vals[13],gap]))+'|')
@@ -149,6 +215,7 @@ def build(dest):
                 for route in source.get('tracks',[{}]):
                     details.append([label,uid,t['campus'],'',y,'',route.get('track'),'','공지' if source else '근거 필요',
                        '',*['확인 필요']*6,'','자료 조회만' if y==2028 and cc['plan'] else '미연결',gap,'',route.get('url',source.get('notice')),'','',''])
+                    if d3:details[-1].extend(['추가 공식 근거 필요','','',''])
             for r in yr:
                 f=flags(r)
                 src=r['source']
@@ -159,9 +226,11 @@ def build(dest):
                   len(r.get('benchmarks',[])),'입력별' if f['simulation'] else '미연결',r['id'],
                   'QA 규칙 · 목표 비활성' if not t['active'] else 'APP·WEB QA 공통',r.get('note',''),r['revision'],
                   src['url'],','.join(map(str,src.get('pages',[]))),src['sha256'],(r.get('minimum_source') or {}).get('url')])
-    write(dest,'required','군|대학|27요강/계획/어디가|28계획|교과완전|교과부분|수능완전|수능부분|최저|기본자격|개인비교경로|28모집행|28비율행|과거입결경로|경쟁률수치|성적지표수치|추가근거',matrix)
-    write(dest,'rules','대학|적용 UUID|캠퍼스|기존·C후보 캠퍼스 ID|학년도|시기|전형|모집단위·적용범위|근거|등급제|교과|수능|최저|자격|비교경로|시뮬레이션|규칙 ID|제품 연결|근거·주의|revision|공식 URL|쪽|출처 SHA256|별도 최저표',details)
-    write(dest,'regional','대학|구분|전형|모집단위|명칭상 분야|지역인재 명시',regional)
+                if d3:details[-1].extend([status(r),int(quantitative(r)),r.get('supersedes',''),
+                    sum(len(b['metrics']) for b in r.get('benchmarks',[]))])
+    write(dest,'required','군|대학|27요강/계획/어디가|28계획|교과완전|교과부분|수능완전|수능부분|최저|기본자격|개인비교경로|28모집행|28비율행|과거입결경로|경쟁률수치|성적지표수치|추가근거'+('|추적 UUID|정량 완전 전형|정량 대상 전형|27안|27FAQ|연결 상태' if d3 else ''),matrix)
+    write(dest,'rules','대학|적용 UUID|캠퍼스|기존·C후보 캠퍼스 ID|학년도|시기|전형|모집단위·적용범위|근거|등급제|교과|수능|최저|자격|비교경로|시뮬레이션|규칙 ID|제품 연결|근거·주의|revision|공식 URL|쪽|출처 SHA256|별도 최저표'+('|정량 상태|분모 포함|이전 규칙 ID|비교 지표 수' if d3 else ''),details)
+    write(dest,'regional','대학|구분|전형|모집단위|명칭상 분야|지역인재 명시'+('|학년도|기준' if d3 else ''),[r+[2028,'시행계획 · 명칭 분류, 개인 자격 별도'] for r in regional] if d3 else regional)
     print('rows',len(matrix),len(details),len(counts),len(regional))
     print('slot levels',sum(bool(v[10]) for v in matrix),sum(bool(v[3]) for v in matrix),sum(bool(v[4]+v[6]) for v in matrix))
     print('no rules',[slot(t) for t in targets if not any(match(t,r) for r in all_rules)])
@@ -169,4 +238,4 @@ def build(dest):
     print('\n'.join(output))
 
 if __name__=='__main__':
-    build(Path(sys.argv[1]))
+    build(Path(sys.argv[1]),'--d3' in sys.argv)

@@ -64,6 +64,7 @@ part of 'admissions.dart';
       'year': c['grade'],
       'term': c['semester'],
       'credits': credits,
+      if (v['category'] != null) 'category': v['category'],
       'kind': career ? 'career' : 'rank',
       if (career || scale == 5) 'achievement': v['achievement'],
       if (!career || scale == 5) 'grade': v['rank_grade'],
@@ -90,7 +91,8 @@ final _courses = FutureProvider.autoDispose.family<List<GradeCourse>, String>((
 }, retry: (_, _) => null);
 
 class _ExamSource {
-  _ExamSource(this.name, this.year);
+  _ExamSource(this.name, this.year, this.id, this.origin);
+  final String id, origin;
   final String name;
   final int? year;
   final grades = <String, int>{};
@@ -141,7 +143,7 @@ final _exams = FutureProvider.autoDispose.family<List<_ExamSource>, String>((
     for (final r in records) {
       final exam = groups.putIfAbsent(
         r.examId,
-        () => _ExamSource('자동채점 · ${r.title}', r.year),
+        () => _ExamSource('자동채점 · ${r.title}', r.year, r.examId, '자동채점'),
       );
       exam.records.add(r);
       exam.add(
@@ -159,7 +161,7 @@ final _exams = FutureProvider.autoDispose.family<List<_ExamSource>, String>((
     for (final r in await manual.list()) {
       final exam = groups.putIfAbsent(
         r.examId,
-        () => _ExamSource('직접 입력 · ${r.title}', r.year),
+        () => _ExamSource('직접 입력 · ${r.title}', r.year, r.examId, '직접 기록'),
       );
       final verified =
           r.grade.source == ManualGradeSource.student ||
@@ -262,7 +264,13 @@ class _ScoreField extends StatelessWidget {
         n.isFinite &&
         (min == null || n >= min) &&
         (max == null || n <= max) &&
-        (!whole || n % 1 == 0);
+        (!whole || n % 1 == 0) &&
+        _onStep(n, min ?? 0);
+  }
+
+  bool _onStep(num value, num min) {
+    final steps = (value - min) / ((field['step'] as num?) ?? 1);
+    return (steps - steps.round()).abs() < 1e-7;
   }
 }
 
@@ -309,22 +317,30 @@ class _CoursePickerState extends State<_CoursePicker> {
           widget.rule['achievement_only'] == true ||
           widget.rule['formula'] == 'gc-ach',
     );
-    final courses = data.courses;
+    final split = widget.rule['formula'] == 'common_split';
+    final courses = [
+      for (final c in data.courses)
+        if (split)
+          {...c, 'category': c['kind'] == 'career' ? 'career' : null}
+        else
+          c,
+    ];
     final included = [
       for (final (i, row) in courses.indexed)
         if (edits.containsKey(i)) edits[i] else row,
     ].whereType<Json>().toList();
     final more =
+        (split && included.any((c) => c['category'] == null)) ||
         widget.scale == 5 &&
-        included.any(
-          (c) =>
-              (c['grade'] == null &&
-                  !(c['kind'] == 'career' &&
-                      (widget.rule['achievement_only'] == true ||
-                          widget.rule['formula'] == 'gc-ach' ||
-                          widget.rule['formula'] == 'weighted'))) ||
-              !const {'A', 'B', 'C', 'D', 'E'}.contains(c['achievement']),
-        );
+            included.any(
+              (c) =>
+                  (c['grade'] == null &&
+                      !(c['kind'] == 'career' &&
+                          (widget.rule['achievement_only'] == true ||
+                              widget.rule['formula'] == 'gc-ach' ||
+                              widget.rule['formula'] == 'weighted'))) ||
+                  !const {'A', 'B', 'C', 'D', 'E'}.contains(c['achievement']),
+            );
     return stack([
       if (years.length > 1) ...[
         const Text('입학 연도'),
@@ -343,6 +359,10 @@ class _CoursePickerState extends State<_CoursePicker> {
       else if (courses.isEmpty && (years.length < 2 || year != null))
         const Text('반영할 성적을 내신 LAB에서 입력해 주세요.')
       else if (courses.isNotEmpty) ...[
+        if (split)
+          const Text(
+            '학생부를 보고 공통과목과 일반선택을 구분해 주세요. 이 구분은 이번 계산에만 반영되며 홈에서 자동으로 갱신되지 않아요.',
+          ),
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
           title: Text('반영 후보 ${courses.length}과목 확인'),
@@ -370,6 +390,18 @@ class _CoursePickerState extends State<_CoursePicker> {
                         ]),
                       ),
                     ),
+                    if (split && c != null && c['kind'] == 'rank')
+                      choices(
+                        ['공통과목', '일반선택'],
+                        [
+                          'common',
+                          'general',
+                        ].indexOf(c['category'] as String? ?? ''),
+                        (j) => change(i, {
+                          ...c,
+                          'category': ['common', 'general'][j],
+                        }),
+                      ),
                     if (c != null && widget.scale == 5) ...[
                       choices(
                         [for (int j = 1; j <= 5; j++) '$j등급'],
