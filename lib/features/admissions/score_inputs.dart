@@ -407,6 +407,8 @@ class _CoursePickerState extends State<_CoursePicker> {
           'rank_intervals',
           'category_split5',
           'attendance_credit',
+          'rank_85',
+          'attendance_50',
         }.contains(widget.rule['formula']);
     final more =
         (split && included.any((c) => c['category'] == null)) ||

@@ -33,7 +33,35 @@ begin
   a:=app96_private.d6_result(r,jsonb_set(v,'{courses}',c||t),null,null);
   assert (a->>'score')::numeric=.9*(7500+96*20)/95+10,a::text;
  end loop;
- for r in select rule from app96_private.d6_rules where rule->>'mode'='d6focus' and rule->>'formula' not in ('choice_matrix','career_rank3','fusion_five') loop
+ select rule into strict r from app96_private.d6_rules where id='d6-p28-524-6';
+ v:=jsonb_build_object('courses',c,'confirmed',1,'department',1);
+ assert app96_private.d6_result(r,v,null,null) @> '{"score":1000,"state":"full"}';
+ assert app96_private.d6_result(r,v-'department',null,null) @> '{"score":null}';
+ t:=(c->0)||'{"category":"career","grade":4,"name":"진로1"}';
+ assert app96_private.d6_result(r,jsonb_set(v,'{courses}',c||t),null,null) @> '{"score":955}';
+ select rule into strict r from app96_private.d6_rules where id='d6-p28-525-3';
+ select jsonb_agg(x||'{"scale":9}') into m from jsonb_array_elements(c)x;
+ select jsonb_agg(((m->0)-'grade')||jsonb_build_object('name','진로'||i,'category','career','credits',i,
+    'achievement',case when i=1 then 'A' else 'B' end)) into t from generate_series(1,4)i;
+ v:=jsonb_build_object('courses',m||t,'confirmed',1,'department',2,'diploma',1);
+ assert app96_private.d6_result(r,v,null,null) @> '{"score":997.375,"state":"full"}';
+ assert app96_private.d6_result(r,v||'{"diploma":2}',null,null) @> '{"score":1000}';
+ assert app96_private.d6_result(r,v-'diploma',null,null) @> '{"score":null}';
+ select rule into strict r from app96_private.d6_rules where id='d6-p28-601-5';
+ v:=jsonb_build_object('courses',c,'confirmed',1,'absences',9);
+ a:=app96_private.d6_result(r,v,null,null);
+ assert a @> '{"score":null,"state":"partial","parts":[{"label":"출결 (50점 기준)","value":10}]}',a::text;
+ assert app96_private.d6_result(r,v||'{"absences":10}',null,null) @> '{"parts":[{"label":"출결 (50점 기준)","value":0}]}';
+ for r in select rule from app96_private.d6_rules where rule->>'formula'='career_preferred' loop
+  t:=(c->3)||'{"category":"career","grade":4,"name":"사회 진로"}';
+  v:=jsonb_build_object('courses',c||t||((c->0)||'{"name":"국어3","year":2}'),'confirmed',1,
+        'absences',1,'late',3,'service_hours',12,'early_entry',1);
+  if not (r->>'arts')::boolean then v:=v||'{"department":1}';end if;
+  a:=app96_private.d6_result(r,v,null,null);
+  assert a @> '{"score":null,"state":"partial","parts":[{"label":"미인정 결석 환산 일수","value":2},{"label":"봉사 만점까지 남은 시간","value":3}]}',a::text;
+  if not (r->>'arts')::boolean then assert a @> '{"parts":[{"label":"성취도가 유리한 과목 수","value":1}]}';end if;
+ end loop;
+ for r in select rule from app96_private.d6_rules where rule->>'mode'='d6focus' and rule->>'formula' not in ('choice_matrix','career_rank3','fusion_five','career_preferred','rank_85','career_85','attendance_50') loop
   select jsonb_agg(x||jsonb_build_object('scale',r->'scale','category',case when r->>'formula' in ('achievement_three','career_four') then 'career' else 'general' end)) into m from jsonb_array_elements(c)x;
   if r->>'formula'='area_five' then
     select m||jsonb_agg((m->0)||jsonb_build_object('name','국어'||i)) into m from generate_series(1,4)i;

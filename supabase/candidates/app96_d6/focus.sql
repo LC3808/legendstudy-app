@@ -3,6 +3,8 @@ create function app96_private.d6focus(r jsonb,v jsonb) returns jsonb
 language plpgsql immutable set search_path='' as $$
 declare
  f text:=r->>'formula'; s int:=(r->>'scale')::int; dep int:=coalesce((v->>'department')::int,0);
+ split85 boolean:=f in ('rank_85','career_85'); preferred boolean:=f='career_preferred';
+ arts boolean:=coalesce((r->>'arts')::boolean,false); base_terms int[]:='{}'; is_history boolean;
  ss boolean:=f in ('choice_matrix','career_four'); kau boolean:=f in ('area_five','area_bonus');
  c jsonb; courses jsonb:=v->'courses'; course_cat text; course_sub int; ach int; g int; term int; course_cr numeric;
  key text; seen text[]:='{}'; terms int[]:='{}'; invalid text; list jsonb:='[]';
@@ -18,6 +20,13 @@ begin
     or (r->>'stream'<>'med' and dep not in (1,2))) then
     return '{"score":null,"parts":{},"missing":["졸업 여부와 모집단위를 확인하세요."]}';
  end if;
+ if split85 and (dep not in (1,2) or (s=9 and coalesce(v->>'diploma','') not in ('1','2'))) then
+    return '{"score":null,"parts":{},"missing":["지원 계열과 졸업 시기를 확인하세요."]}';
+ end if;
+ if preferred and (coalesce(v->>'early_entry','') not in ('1','2') or
+    (not arts and dep not between 1 and jsonb_array_length((select x->'options' from jsonb_array_elements(r->'fields') x where x->>'key'='department'))-1)) then
+    return '{"score":null,"parts":{},"missing":["계열과 조기 입학 여부를 확인하세요."]}';
+ end if;
  if f='career_table' and dep not in (1,2,3) then
     return '{"score":null,"parts":{},"missing":["모집단위의 반영 교과를 선택하세요."]}';
  end if;
@@ -30,6 +39,9 @@ begin
   if f='career_rank3' and (dep<>2 or r->>'stream'='med') and
     (case when r->>'stream'='hum' then course_sub=5 else course_sub>=4 and course_sub<>5 end)
     then continue;end if;
+  is_history:=course_sub=6;
+  if split85 and course_sub>3 and course_sub<>dep+3 then continue;end if;
+  if preferred and ((arts and course_sub>2) or (dep=1 and course_sub=5) or (dep=2 and course_sub=4)) then continue;end if;
   if course_sub=6 then course_sub:=4; end if;
   if (c->>'year' in ('1','2','3') and c->>'term' in ('1','2') and c->>'scale'=r->>'scale'
      and length(trim(c->>'name'))>0 and jsonb_typeof(c->'credits')='number'
@@ -38,6 +50,7 @@ begin
   term:=2*((c->>'year')::int-1)+(c->>'term')::int;
   if term>(r->>'semesters')::int then continue; end if;
   if f='career_rank3' and v->>'semester'='0' and term=6 then continue;end if;
+  if preferred and v->>'early_entry'='2' and term>3 then continue;end if;
   if ss and c->>'enrollment'='1' then continue; end if;
   if ss and dep<(case when s=5 then 3 else 2 end) and course_sub>3 and
     course_sub<>(case when s=5 and dep=1 then 4 else 5 end) then continue; end if;
@@ -50,10 +63,32 @@ begin
   g:=case when c->>'grade' ~ '^[1-9]$' then (c->>'grade')::int end;
   if g>s or (c->>'grade' is not null and g is null) then invalid:='등급을 확인하세요.';exit;end if;
   if ss and coalesce(c->>'enrollment','') !~ '^[1-9][0-9]{0,5}$' then invalid:='내신 LAB에서 수강자 수를 확인하세요.';exit;end if;
-  if f<>'attendance_credit' and coalesce(course_cat,'') not in ('common','general','career','convergence') then
+  if f not in ('attendance_credit','attendance_50') and coalesce(course_cat,'') not in ('common','general','career','convergence') then
     invalid:='공통·선택 과목 구분을 확인하세요.';exit;end if;
   mark:=null;
-  if f='fusion_five' then
+  if split85 then
+    if course_cat='convergence' then continue;end if;
+    if course_cat='career' and s=9 then
+      if v->>'diploma'='2' then continue;end if;
+      if ach is null or ach>3 then invalid:='진로선택의 성취도 A~C를 확인하세요.';exit;end if;
+      mark:=(array[100,98,90])[ach];
+    else
+      if g is null then invalid:='반영 과목의 석차등급을 확인하세요.';exit;end if;
+      mark:=case when s=5 then (array[100,97,90,70,0])[g] else (array[100,99,98,95,90,70,50,30,0])[g] end;
+      if not term=any(base_terms) then base_terms:=array_append(base_terms,term);end if;
+    end if;
+  elsif f='attendance_50' then
+    mark:=(array[10,9.2,7.8,5.5,0])[g];
+  elsif preferred then
+    if course_cat='convergence' and course_sub>=4 and g is null then continue;end if;
+    if g is null then invalid:='반영 과목의 석차등급을 확인하세요.';exit;end if;
+    if not is_history and course_sub>=4 and course_cat='career' then
+      if ach is null then invalid:='사회·과학 진로선택의 성취도를 확인하세요.';exit;end if;
+      if ach<g then count_basis:=count_basis+1;end if;
+      g:=least(g,ach);
+    end if;
+    mark:=g;
+  elsif f='fusion_five' then
     if course_cat='convergence' and course_sub>=4 then
       if ach is null then invalid:='사회·과학 융합선택의 성취도를 확인하세요.';exit;end if;
       mark:=(array[100,96,90,80,0])[ach];course_sub:=0;
@@ -116,7 +151,37 @@ begin
  end loop;
  if invalid is not null or cardinality(terms)<3 then
    return jsonb_build_object('score',null,'parts','{}'::jsonb,'missing',array[coalesce(invalid,'3개 학기 이상의 반영 성적을 확인하세요.')]);end if;
- if f='fusion_five' then
+ if split85 then
+   if cardinality(base_terms)<3 then
+     return '{"score":null,"parts":{},"missing":["지정 교과의 석차 성적이 3개 학기 이상 필요해요."]}';end if;
+   select sum(m*cr),sum(cr) into num,units from jsonb_to_recordset(list)t(m numeric,cr numeric,cat text) where cat<>'career';
+   if units is null then return '{"score":null,"parts":{},"missing":["공통·일반선택을 확인하세요."]}';end if;
+   select sum(m*cr),sum(cr),count(*) into a,best,n from (
+     select m,cr from jsonb_to_recordset(list)t(m numeric,cr numeric,cat text) where cat='career'
+     order by m desc,cr desc limit case when s=5 then 200 else 3 end) ranked;
+   parts:=jsonb_build_object('공통·일반선택 평균',num/units,'진로선택 반영 수',n);
+   if n=0 then score:=10*num/units;
+   else
+     score:=8.5*num/units+1.5*a/best;
+     parts:=parts||jsonb_build_object('진로선택 평균',a/best);
+   end if;
+ elsif f='attendance_50' then
+   select sum(m*cr),sum(cr) into num,units from jsonb_to_recordset(list)t(m numeric,cr numeric);
+   parts:=jsonb_build_object('학점 가중평균 (10점 기준)',num/units);
+   if absent is not null then parts:=parts||jsonb_build_object('출결 (50점 기준)',greatest(0,50-10*(absent/2)));
+   else msg:=array['미인정 결석 일수를 입력하세요.'];end if;
+   msg:=array_append(msg,'800점 환산과 서류평가는 합산하지 않아요.');
+ elsif preferred then
+   select sum(cr) into units from jsonb_to_recordset(list)t(cr numeric);
+   parts:=jsonb_build_object('반영 학점',units,'성취도가 유리한 과목 수',count_basis);
+   for idx in 1..5 loop
+     select sum(cr) into a from jsonb_to_recordset(list)t(cr numeric,m numeric) where m=idx;
+     if a is not null then parts:=parts||jsonb_build_object(idx||'등급 학점',a);end if;
+   end loop;
+   if absent is not null and late is not null then parts:=parts||jsonb_build_object('미인정 결석 환산 일수',absent+late/2);end if;
+   if v?'service_hours' then parts:=parts||jsonb_build_object('봉사 만점까지 남은 시간',greatest(0,15-(v->>'service_hours')::int));end if;
+   msg:=array['등급별 배점과 출결 세부 점수표 확인이 필요해요.'];
+ elsif f='fusion_five' then
    if cardinality(terms)<>5 then
      return '{"score":null,"parts":{},"missing":["졸업예정자의 5학기 성적을 확인하세요."]}';
    end if;

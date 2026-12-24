@@ -1,11 +1,13 @@
 """Pin first-edition plans, preserving existing IDs, minimum criteria and source history."""
 from zipfile import ZipFile
-from d5region import PRIVATE, ARCHIVES, sha256, source_plan, attendance, choose
-from d5_weighted import SHA
+from d5region import PRIVATE, sha256, source_plan, attendance, choose
 from rules import CHECK, field
 
 REV = 'd-20261224.6'
 SOURCES = {
+    '경희대학교[서울][본교]': (1,'7eeecb3015dee43d9827a3d17a78c5a0670b8acb0c423a41fd44c4aea525d7dc',[22,23,57,58,60]),
+    '국민대학교[서울][본교]': (2,'01d0c5af2bd86c608b4510337757915abd29efeab51b4a124a8fe1a8565378f6',[15,16,51,52,53,54]),
+    '이화여자대학교[서울][본교]': (4,'c89a3d384370b66ccc5e388dbf5c684331504dd36cf1d548f51c7adc195876de',[10]),
     '아주대학교[경기][본교]': (3,'2d76d33b7f5e86f50a94390b9c27053903293fb4e19a5075ca48d2219ee8edcb',[1,3,6,7,11]),
     '한성대학교[서울][본교]': (4,'3aebeda8ba720a99e31de5ea232fd77cc14072fc486b9e2ce2d35bd0666fb828',[5,10,11,13]),
     '숙명여자대학교[서울][본교]': (3,'7a33e0cc4acb6141ddd27239d7bc143505863e3c6c67e19fe9cda6a5accc05b3',[11]),
@@ -18,7 +20,8 @@ SOURCES = {
 
 def plans():
     result={}
-    for part,(fid,sn,digest) in [(3,('256178',1,SHA)),(4,ARCHIVES[4])]:
+    from d6exam import ARCHIVE
+    for part,(fid,sn,digest) in ARCHIVE.items():
         path=PRIVATE/f'd5special/ad{part}.zip'
         assert sha256(path.read_bytes()).hexdigest()==digest
         with ZipFile(path) as z:
@@ -35,6 +38,9 @@ def plans():
 def additions(base):
     archive=plans()
     for rid,formula,scale,complete in [
+        ('p28-524-6','rank_85',5,True),('p28-525-3','career_85',9,True),
+        ('p28-601-5','attendance_50',5,False),('p28-496-6','career_preferred',5,False),
+        ('p28-497-3','career_preferred',5,False),('p28-497-4','career_preferred',5,False),
         ('p28-578-3','fusion_five',5,True),('p28-578-4','fusion_five',5,True),
         ('p28-574-3','credit_bands',5,False),('p28-656-9','career_table',5,False),
         ('p28-656-10','career_night',5,False),
@@ -47,7 +53,32 @@ def additions(base):
                fields=list(old['fields']),maximum=100 if complete or formula=='attendance_credit' else None)
         key,=[k for k in archive if k.startswith(old['university']+'[')]
         source_plan(r,archive,key[len(old['university']):],SOURCES[key][2])
-        if formula=='fusion_five':
+        if formula in ('rank_85','career_85'):
+            r['maximum']=1000
+            choose(r,'인문계 · 자유전공(A) · 미래융합전공(A)' if scale==5 else '자유전공(A) · 미래융합전공(A)',
+                     '자연계 · 자유전공(B) · 미래융합전공(B)' if scale==5 else '자유전공(B) · 미래융합전공(B)')
+            if scale==9:
+                r['fields'].append(field('diploma','고교 졸업 시기',options=['선택 전','2022년 2월~2027년 2월','2021년 2월 이전(포함)']))
+            r['checks']=dict(recommend='학교장 추천을 받았고 3학년 1학기까지 지정 교과 석차 성적이 3학기 이상 있나요?',
+                eligible='지원 가능한 국내 고등학교의 '+('2028년 2월 졸업예정자인가요?' if scale==5 else '2027년 2월까지 졸업한 학생인가요?'))
+            r['note']=('5등급제 · 융합선택을 제외하고 진로선택의 석차등급을 반영해요.' if scale==5 else
+                '9등급제 · 2022년 2월 이후 졸업자의 진로선택은 성취도 상위 3과목을 반영해요. 동점이면 이수단위가 큰 과목을 우선해요.')+' 국어·영어·수학과 A는 사회, B는 과학을 반영해요. 공통·일반 85%, 진로 15%이며 반영할 진로 과목이 없으면 공통·일반만 사용해요. '+old['note']
+        elif formula=='attendance_50':
+            r['fields'].append(field('absences','미인정 결석 일수',0,1100))
+            r['checks']=dict(recommend='학교장 추천(고교당 최대 20명)을 받았나요?',
+                eligible='2028년 2월 졸업예정자로 지원 가능 고교에서 2022 개정 교육과정 5학기 성적을 취득했고 학교폭력 기재가 없나요?')
+            r['note']='석차등급이 있는 전 과목의 10점 기준 학점 가중평균과 출결 50점을 구분해요. 교과 800점의 최종 산출 세칙은 추가 확인이 필요해요. 서류 150점은 정성평가예요. '+old['note']
+        elif formula=='career_preferred':
+            r['arts']=rid=='p28-497-3'
+            if not r['arts']:
+                choose(r,'인문','자연',*(['자율·자유전공'] if rid=='p28-496-6' else []))
+            attendance(r)
+            r['fields']+=[field('service_hours','3년간 봉사 시간',0,10000),
+                          field('early_entry','조기졸업·상급학교 조기입학',options=['선택 전','해당 없음','해당'])]
+            r['checks']=dict(recommend='대학 핵심역량 기준에 따라 학교장이 추천했고 학교폭력 처분이 없나요?',
+                eligible='지원 가능 국내 고교 졸업예정자로 교과 성적이 3학기 이상 있나요?')
+            r['note']='사회·과학 진로선택은 석차와 성취도 중 유리한 등급을 써요. 미인정 지각·조퇴·결과 2회는 결석 하루예요. 봉사 15시간부터 만점이에요. 등급별 배점과 출결표 확인 전에는 총점을 표시하지 않아요. '+old['note']
+        elif formula=='fusion_five':
             attendance(r)
             r['checks']=dict(recommend='학교장 추천을 받은 2027년 12월 이후 졸업예정자이며 조기졸업에 해당하지 않나요?',
                 eligible='인정 고교에서 5학기를 이수했고 전형의 지원 제외 대상에 해당하지 않나요?')
