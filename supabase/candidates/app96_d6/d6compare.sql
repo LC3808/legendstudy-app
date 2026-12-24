@@ -4,28 +4,31 @@ language plpgsql immutable set search_path='' as $$
 declare
  f text:=substr(r->>'formula',7); yr int:=(r->>'year')::int; cs jsonb:=v->'courses';
  cohort int; last_term int; term int; mask int:=0; c jsonb; subj text; name text;
- series text:=coalesce(v->>'series',''); general boolean; idx int; u numeric;
+ enrolled int; series text:=coalesce(v->>'series',''); general boolean; idx int; u numeric;
  credits numeric[]:=array[0,0,0,0]; sums numeric[]:=array[0,0,0,0];
  weights numeric[]; i int; g int; a int; p numeric; mean numeric; best numeric; w numeric;
  careers jsonb:='[]'; other jsonb:='{}'; choices jsonb:='{}'; common jsonb:='{}';
  d jsonb; pct numeric; pa numeric; pb numeric; pc numeric; converted numeric;
  scale numeric[]:=array[100,98,94,86,70,55,40,20,0];
 begin
- if f is null or f not in ('pnu23','uos23','hy23','sg23','ssu','korea','inha')
+ if f is null or f not in ('pnu23','uos23','hy23','sg23','ssu','korea','korea25','hongik24','ew23','inha')
     or cs is null or cs='[]' then return app96_private.d5compare(r,v); end if;
  if jsonb_typeof(cs)<>'array' or jsonb_array_length(cs)>256 then return null; end if;
  -- Validate subject identity, credit bounds, academic years, coverage, grade
  -- scale and duplicates with the existing engine, before applying exclusions.
- if app96_private.d5compare(r||'{"formula":"d5cmp_all"}',v) is null then return null; end if;
+ -- The existing five-term validator is used for graduates of Hongik and Ewha.
+ if app96_private.d5compare(r||jsonb_build_object('formula',
+     case when f in ('hongik24','ew23') then 'd5cmp_hy25' else 'd5cmp_all' end),v) is null then return null; end if;
  cohort:=(cs#>>'{0,entry_year}')::int;
- if (f in ('korea','inha') and yr not in (2023,2024))
+ if (f='korea' and yr<>2023) or (f='inha' and yr not in (2023,2024))
+   or (f='korea25' and (yr not in (2024,2025) or cohort<>yr-3))
+   or (f='hongik24' and yr<>2024)
    or (f='ssu' and yr not in (2023,2024,2025))
-   or (f not in ('korea','inha','ssu') and yr<>2023)
+   or (f not in ('korea','korea25','inha','ssu','hongik24') and yr<>2023)
    or (f in ('sg23','hy23') and cohort<>yr-3)
-   or (f in ('pnu23','uos23','inha') and series not in ('1','2'))
+   or (f in ('pnu23','uos23','inha','hongik24') and series not in ('1','2'))
    or (f='ssu' and series not in ('1','2','3','4')) then return null; end if;
- last_term:=case when cohort=yr-3 or (f='korea' and yr=2024) then 5 else 6 end;
- if f='korea' and yr=2024 and cohort<>yr-3 then return null; end if;
+ last_term:=case when cohort=yr-3 or f in ('hongik24','ew23') then 5 else 6 end;
  if f='ssu' then
   weights:=case series when '1' then array[35,15,35,15] when '2' then array[15,35,25,25]
     when '3' then array[15,35,35,15] when '4' then case when yr=2025 then array[30,20,30,20]
@@ -39,11 +42,11 @@ begin
   u:=(c->>'credits')::numeric;
   general:=c->>'kind'='rank';
   if name='' or (not general and c->>'grade' is not null) then return null; end if;
-  if f not in ('korea','uos23') and subj not in ('국어','수학','영어','사회','한국사','과학') then continue; end if;
-  if f='ssu' and subj='한국사' then subj:='사회'; end if;
+  if f not in ('korea','korea25','uos23') and subj not in ('국어','수학','영어','사회','한국사','과학') then continue; end if;
+  if f in ('ssu','hongik24') and subj='한국사' then subj:='사회'; end if;
   if f='ssu' and not (yr<2025 and series='4') and subj in ('사회','과학')
      and (subj='과학')<>(series='2') then continue; end if;
-  if (f='inha' or (f='uos23' and not general)) and subj not in ('국어','수학','영어',
+  if (f in ('inha','hongik24') or (f='uos23' and not general)) and subj not in ('국어','수학','영어',
      case when series='1' then '사회' else '과학' end) then continue; end if;
   idx:=1;
   if general then
@@ -52,8 +55,20 @@ begin
     when 'ssu' then
      idx:=case subj when '국어' then 1 when '수학' then 2 when '영어' then 3 else 4 end;
      p:=(array[10,9.5,9,8.5,8,7,5,3,0])[g];
+    when 'ew23' then p:=(array[10,9.6,9.2,8.6,7.8,7,5,2,0])[g];
     when 'inha' then p:=(array[10,9.8,9.6,9.4,9,8,4,2,0])[g];
-    when 'hy23' then p:=(array[100,96,89,77,60,40,23,11,0])[g];
+    when 'korea25' then
+     if jsonb_typeof(c->'enrollment') is distinct from 'number'
+       or (c->>'enrollment') !~ '^[1-9][0-9]{0,5}$' then return null; end if;
+     enrolled:=(c->>'enrollment')::int;
+     -- Only the non-blank cells in the official small-class adjustment table.
+     p:=case when enrolled>12 then g
+             when enrolled=1 and g=5 then g-4
+             when enrolled=2 and g in (4,6) then g-3
+             when enrolled between 3 and 4 and g between 3 and 7 then g-2
+             when enrolled between 5 and 12 and g between 2 and 8 then g-1 end;
+     if p is null then return null; end if;
+    when 'hy23','hongik24' then p:=(array[100,96,89,77,60,40,23,11,0])[g];
     when 'uos23' then
      p:=(array[100,98,95,86,71,50,30,15,0])[g];
      if not (subj in ('국어','영어','수학') or (series='1' and subj in ('사회','한국사'))
@@ -77,7 +92,13 @@ begin
    if c->>'category'<>'career' then continue; end if;
    if coalesce(c->>'achievement','') not in ('A','B','C') then return null; end if;
    a:=strpos('ABC',c->>'achievement');
-   if f in ('sg23','korea') then
+   if f='ew23' then
+     idx:=2;
+     p:=(array[10,8.6,5])[a];
+   elsif f='hongik24' then
+     idx:=2;
+     p:=(array[10,9,7])[a];
+    elsif f in ('sg23','korea','korea25') then
     d:=c->'distribution';
     if jsonb_typeof(d) is distinct from 'object' or d-array['A','B','C']<>'{}'
       or jsonb_typeof(d->'A') is distinct from 'number' or jsonb_typeof(d->'B') is distinct from 'number'
@@ -114,7 +135,13 @@ begin
  end loop;
  if mask<>(1<<last_term)-1 or credits[1]=0 then return null; end if;
  mean:=sums[1]/credits[1];
- if f='korea' then
+ if f='ew23' then
+  if credits[2]=0 then return null; end if;
+  return (round(mean,5)*0.9+round(sums[2]/credits[2],5)*0.1)*80;
+ elsif f='hongik24' then
+  if credits[2]=0 then return null; end if;
+  return mean*0.9+sums[2]/credits[2];
+ elsif f in ('korea','korea25') then
   if mean>=9 then return 0; end if;
   g:=floor(mean);
   return 0.8*((scale[g]-scale[g+1])*(g+1-mean)+scale[g+1]);

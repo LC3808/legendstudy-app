@@ -75,7 +75,10 @@ part of 'admissions.dart';
       'scale': rank,
       'year': c['grade'],
       'term': c['semester'],
-      if (enrollment) 'enrollment': v['enrollment_count'],
+      if (enrollment &&
+          (!historical || !career) &&
+          v['enrollment_count'] != null)
+        'enrollment': v['enrollment_count'],
       if (historical) 'entry_year': c['entry_year'],
       if (relative && v['raw_score'] != null) 'raw': v['raw_score'],
       if (relative && v['mean'] != null) 'mean': v['mean'],
@@ -352,6 +355,7 @@ class _CoursePickerState extends State<_CoursePicker> {
               'd5cmp_sg',
               'd5cmp_sg23',
               'd5cmp_hy23',
+              'd5cmp_korea25',
             }.contains(widget.rule['formula']) ||
             (widget.rule['formula'] == 'd5cmp_korea' &&
                 widget.rule['year'] == 2024)
@@ -373,6 +377,7 @@ class _CoursePickerState extends State<_CoursePicker> {
       enrollment: const {
         'choice_matrix',
         'career_four',
+        'd5cmp_korea25',
       }.contains(widget.rule['formula']),
       historical: historical,
       relative: widget.rule['formula'] == 'relative_mean' && widget.scale == 5,
@@ -410,7 +415,16 @@ class _CoursePickerState extends State<_CoursePicker> {
           'rank_85',
           'attendance_50',
         }.contains(widget.rule['formula']);
+    final missingEnrollment =
+        widget.rule['formula'] == 'd5cmp_korea25' &&
+        included.any(
+          (c) =>
+              c['kind'] == 'rank' &&
+              !(c['year'] == 3 && c['term'] == 2) &&
+              (c['enrollment'] is! int || (c['enrollment'] as int) < 1),
+        );
     final more =
+        missingEnrollment ||
         (split && included.any((c) => c['category'] == null)) ||
         widget.scale == 5 &&
             included.any(
@@ -456,6 +470,8 @@ class _CoursePickerState extends State<_CoursePicker> {
       else if (courses.isEmpty && (years.length < 2 || year != null))
         const Text('반영할 성적을 내신 LAB에서 입력해 주세요.')
       else if (courses.isNotEmpty) ...[
+        if (missingEnrollment)
+          const Text('소인수 과목 보정을 위해 내신 LAB에서 석차등급 과목의 수강자 수를 입력해 주세요.'),
         if (split)
           const Text(
             '학생부를 보고 공통과목과 일반선택을 구분해 주세요. 이 구분은 이번 계산에만 반영되며 홈에서 자동으로 갱신되지 않아요.',

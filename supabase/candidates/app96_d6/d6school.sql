@@ -11,8 +11,11 @@ declare
  labels text[]:=array['국어','수학','영어','사회','과학'];
  points numeric[]:=array[0,0,0,0,0]; weights numeric[]:=array[0,0,0,0,0];
  pct numeric[]; group_scores numeric[]:=array[0,0,0,0,0];
+ career_credits numeric[]:=array[0,0,0]; career_units numeric:=0;
+ selected jsonb:='[]'; result jsonb;
 begin
  if f not in ('credit_trunc','credit_convergence','equal_groups','rank_absence','credit_minimum',
+              'medical_credit','gc-ach','achievement_ten','career_three',
               'rank_intervals','grade_or_achievement','category_split5','better_achievement','credit_bonus')
  then raise exception 'D6_SCHOOL_FORMULA'; end if;
  if (case when jsonb_typeof(v->'courses')='array' then jsonb_array_length(v->'courses') not between 1 and 180 else true end)
@@ -27,6 +30,9 @@ begin
  end if;
  if f='rank_intervals' then
   pct:=case when dept in (1,3) then array[30,20,30,20,0] else array[20,30,30,0,20] end;
+ elsif f='career_three' then
+  select array_agg(x.val::numeric order by x.n) into pct
+  from jsonb_array_elements_text(r->'common_weights'->(dept-1)) with ordinality x(val,n);
  end if;
  if f in ('rank_absence','better_achievement','credit_bonus') then
   if (case when coalesce(v->>'absences','') !~ '^[0-9]{1,4}$' or coalesce(v->>'late','') !~ '^[0-9]{1,4}$'
@@ -47,10 +53,15 @@ begin
   if term_no>(r->>'semesters')::int then continue; end if;
   credits:=(c->>'credits')::numeric;
   if s in ('도덕','역사') or (s='한국사' and f in
-    ('credit_convergence','equal_groups','credit_minimum','rank_intervals','better_achievement')) then s:='사회'; end if;
+    ('credit_convergence','equal_groups','credit_minimum','rank_intervals','better_achievement','career_three')) then s:='사회'; end if;
   idx:=array_position(labels,s);
   if idx is null and f not in ('rank_absence','category_split5','grade_or_achievement') then continue; end if;
   if f='credit_minimum' and ((dept=1 and s='사회') or (dept=2 and s='과학')) then continue; end if;
+  if f='medical_credit' and s='사회' then continue; end if;
+  if f='gc-ach' and idx<4 then continue; end if;
+  if f='career_three' and (pct[idx]=0 or cat='convergence') then continue; end if;
+  if f='achievement_ten' and ((dept=1 and idx=5) or (dept=2 and idx=4) or
+    (cat='convergence' and idx in (4,5))) then continue; end if;
   if f='credit_bonus' and ((dept=1 and s='과학') or (dept=2 and s='사회')) then continue; end if;
   if f='rank_intervals' and pct[idx]=0 then continue; end if;
   if f='better_achievement' and cat='convergence' then continue; end if;
@@ -65,6 +76,26 @@ begin
    g:=(c->>'grade')::int;
   end if;
   if c->>'achievement' ~ '^[ABCDE]$' then a:=strpos('ABCDE',c->>'achievement'); end if;
+  if f='gc-ach' then
+   selected:=selected||jsonb_build_array(c||jsonb_build_object('subject',s));
+   continue;
+  end if;
+  if f in ('career_three','achievement_ten') then
+   if cat not in ('common','general','common_general','career','convergence') then
+    msg:=array['반영 대상 과목의 선택 구분을 확인하세요.']; exit;
+   end if;
+   if f='career_three' and cat='career' then
+    if a is null then msg:=array['진로선택 성취도를 확인하세요.']; exit; end if;
+    i:=(r->'achievement_table'->>(a-1))::int;
+    career_credits[i]:=career_credits[i]+credits;
+    career_units:=career_units+credits;
+    if not term_no=any(terms) then terms:=array_append(terms,term_no); end if;
+    continue;
+   end if;
+   if g is null or (f='achievement_ten' and a is null) then
+    msg:=array['반영 교과의 석차등급과 필요한 성취도를 확인하세요.']; exit;
+   end if;
+  end if;
   if g is null and c->>'kind'='rank' then msg:=array['석차등급이 빠진 과목을 확인하세요.']; exit; end if;
   if f='grade_or_achievement' then g:=coalesce(g,a);
   elsif f='credit_convergence' then
@@ -87,28 +118,56 @@ begin
   if g is null then msg:=array['반영 대상 과목의 등급 또는 성취도를 확인하세요.']; exit; end if;
   if not term_no=any(terms) then terms:=array_append(terms,term_no); end if;
   point:=(r->'rank'->>(g-1))::numeric;
-  if f='category_split5' then
+  if f='achievement_ten' then point:=(r->'achievement_table'->>(a-1))::numeric;
+  elsif f='category_split5' then
    if cat not in ('common','general','career','convergence') then
     msg:=array['공통과목과 선택과목을 구분하세요.']; exit; end if;
    idx:=case when cat='common' then 1 else 2 end;
    if idx=2 then point:=(r->'elective'->>(g-1))::numeric; end if;
-  elsif f='rank_intervals' then point:=g;
+  elsif f in ('rank_intervals','career_three') then point:=g;
   elsif f='equal_groups' then credits:=1;
   end if;
   if point is null then msg:=array['반영 과목별 점수를 확인하세요.']; exit; end if;
-  if f in ('equal_groups','category_split5','rank_intervals') then
+  if f in ('equal_groups','category_split5','rank_intervals','career_three') then
    weights[idx]:=weights[idx]+credits; points[idx]:=points[idx]+point*credits;
   end if;
   total:=total+point*credits; units:=units+credits;
  end loop;
+ if f='gc-ach' and cardinality(msg)=0 then
+  -- Keep the original top-ten tie guard. No guessed credit ordering.
+  result:=app96_private.x28(r||'{"mode":"x28school"}',v||jsonb_build_object('courses',selected));
+  if result->>'score' is not null then
+   result:=jsonb_set(result,'{parts}',jsonb_build_object('1단계 교과',(result->>'score')::numeric,
+     '2단계 교과 기여분(50%)',(result->>'score')::numeric*.5));
+  end if;
+  return result;
+ end if;
  if cardinality(msg)=0 and units=0 then msg:=array['반영할 성적을 확인하세요.']; end if;
  if cardinality(msg)=0 and cardinality(terms)<(case
    when f in ('grade_or_achievement','category_split5','better_achievement') then 5
    when f='rank_absence' then case when scale=5 then 4 else 5 end
-   when f in ('credit_convergence','credit_minimum','credit_bonus','rank_intervals') then 3 else 1 end)
+   when f in ('credit_convergence','credit_minimum','credit_bonus','rank_intervals','achievement_ten','career_three') then 3 else 1 end)
  then msg:=array['반영 학기 수를 확인하세요.']; end if;
  if cardinality(msg)>0 then return jsonb_build_object('score',null,'parts',parts,'missing',msg); end if;
  if f='credit_trunc' then score:=trunc(trunc(total/units,4)*.8,4);
+ elsif f='medical_credit' then score:=total/units;
+ elsif f='achievement_ten' then
+  parts:=jsonb_build_object('성취도 학점 가중평균(10점 기준)',round(total/units,4),'반영 학점',units);
+  msg:=array['석차등급 합산 방법과 출결 배점은 수시 모집요강에서 확인해 주세요.'];
+ elsif f='career_three' then
+  for i in 1..5 loop
+   if pct[i]>0 and weights[i]>0 then
+    parts:=parts||jsonb_build_object(labels[i]||' 공통·일반 학점 가중등급('||pct[i]||'%)',round(points[i]/weights[i],4));
+   end if;
+  end loop;
+  for i in 1..3 loop
+   parts:=parts||jsonb_build_object('진로선택 환산 '||i||'등급 학점',career_credits[i]);
+  end loop;
+  if career_units>0 then
+   parts:=parts||jsonb_build_object('진로선택 학점 가중등급',round(
+     (career_credits[1]+2*career_credits[2]+3*career_credits[3])/career_units,4));
+  end if;
+  msg:=array['교과별 등급은 확인용이에요. 대학의 환산점수표가 필요해요.'];
  elsif f='credit_convergence' then
   parts:=jsonb_build_object('교과(100점 기준)',total/units);
   score:=total*10/units;

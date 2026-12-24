@@ -26,6 +26,9 @@ PLANS = {
     '성균관': ('[서울][본교]', [], 'category_split5', 700, (5,)),
     '덕성여자': ('[서울][본교]', [6,7,8,9], 'better_achievement', 1000, (5,)),
     '명지': ('[경기][본교]', [], 'credit_bonus', 1000, (5,9)),
+    '가천': ('[경기][본교]', [6,9], 'medical_credit', 100, (5,9)),
+    '홍익': ('[서울][본교]', [9], 'achievement_ten', None, (5,)),
+    '숭실': ('[서울][본교]', [19,38,39], 'career_three', None, (5,)),
 }
 IDS = {
     '부산': '550-3 550-4 550-5 550-6 550-7 551-3 551-4 551-5 551-6 551-7 551-8 551-9 552-3 552-4 552-5 552-6',
@@ -38,6 +41,9 @@ IDS = {
     '성균관': '567-4 567-5',
     '덕성여자': '538-5 538-6 538-7',
     '명지': '549-3 549-5',
+    '가천': '463-5 463-6 463-7 gc-ach',
+    '홍익': '660-6 661-6',
+    '숭실': '577-5',
 }
 
 HWP_LOCATOR = {
@@ -46,10 +52,54 @@ HWP_LOCATOR = {
     '인천': '학생부교과(교과성적우수자전형) · 학교생활기록부 교과성적 산출방법 및 환산점수표',
 }
 
+# Eligibility is separate from conversion. A plan without a conversion table
+# must stay in x28minimum even when its other published conditions are known.
+CHECKS_ONLY = [
+    ('건국', '[서울][본교]', [17,46], '477-3 477-4',
+     dict(principal='소속 고교장의 추천을 받았나요?',
+          school_record='지원 가능한 국내 고교에서 3학년 1학기까지 5학기 이상의 성적을 취득했나요?',
+          calc='학생부 교과 정량 성적을 산출할 수 있나요?',
+          exam_all='한국사·국어·수학·영어·탐구 반영 영역에 모두 응시했나요?'),
+     '교과 정량 700점과 정성 300점이에요. 2022 교육과정은 국수영·과학·사회·한국사 공통·일반·진로 중 상위 20과목이에요. 2015 교육과정은 진로를 제외해요. 등급 기준점수와 경계 동점 처리 방법은 추가 확인이 필요해요.'),
+    ('한국외국어', '[서울][본교]', [8,9,21], '650-3 650-4',
+     dict(principal='소속 고교장의 추천을 받았나요?',
+          cohort='지원 제한 대상에 해당하지 않는 국내 고교 2028년 1월 이후 졸업예정자인가요?',
+          school_record='성적이 5학기 이상이고 해당 학기마다 과목별 학점과 석차등급이 기재됐나요?',
+          subjects_met='국어·수학·영어·사회(역사·도덕 포함)·과학에 각각 한 과목 이상 성적이 있나요?'),
+     '교과 700점과 서류 300점이에요. 3학년 1학기까지 다섯 교과의 등급 환산점수를 학점으로 가중해요. 등급별 점수표는 추가 확인이 필요해요.'),
+    ('광운', '[서울][본교]', [10,17], '509-6',
+     dict(principal='학교장 추천 명단에 등록됐나요?',
+          cohort='지원 가능한 국내 고교 2026년 1월 이후 졸업(예정)자인가요?',
+          school_record='국내 고교에서 5학기 이상 이수하고 석차등급을 산출할 수 있나요?'),
+     '3학년 1학기까지 교과 90%와 출결 10%예요. 졸업자는 출결만 3학년 2학기까지 반영해요. 공통·일반은 석차, 진로는 성취도로 반영해요. 융합은 제외하며 교과·출결 점수표는 추가 확인이 필요해요.'),
+    ('세종', '[서울][본교]', [8,11,17], '572-3',
+     dict(principal='소속 학교의 추천 대상자로 등록됐나요?',
+          school_record='지원 가능한 국내 정규 고교에서 3학년 1학기까지 5학기 이상 성적을 취득했나요?',
+          subjects_met='계열별 반영 교과마다 한 과목 이상 이수하고 반영교과 석차등급이 있나요?',
+          course='대학의 최소 이수과목 수를 충족하나요? 모집요강 발표 전에는 아직 모름을 선택하세요.'),
+     '공통·일반 80%, 진로 20%예요. 진로 학점이 없으면 공통·일반만 반영해요. 최소 이수과목 수와 환산점수표는 수시 모집요강에 공지돼요.'),
+    ('세종', '[서울][본교]', [8,11,17], '572-5',
+     dict(school_record='지원 제한 대상이 아닌 국내 정규 고교 졸업(예정)자로 반영교과 석차등급 산출이 가능한가요?',
+          cohort='첫 학기 등록과 수강이 가능하고 공군 임관 자격과 연령 기준을 충족하나요?',
+          support='동의·보증보험 및 타군 지원금 관련 요건을 모두 충족하나요?'),
+     '국어·수학·영어·과학을 반영해요. 1단계 교과 100%에 2단계 공군 합격 여부를 적용해요. 교과 환산점수표는 수시 모집요강에 공지돼요.'),
+    ('한양', '[서울][본교]', [13,34], '657-3 657-4 658-5',
+     dict(principal='소속 학교장의 추천을 받았나요?',
+          cohort='지원 가능한 국내 정규 고교의 2028년 2월 이후 졸업예정자인가요?',
+          school_record='국내 고교 성적이 5학기 이상 있고 학생부를 제출할 수 있나요?'),
+     '서울캠퍼스는 교과 60%와 학생부종합평가 40%예요. 국수영·사회·과학·한국사 중 석차등급이 있는 과목만 반영해요. 등급별 환산점수표는 추가 확인이 필요해요.'),
+    ('한양', '(ERICA)[경기][분교]', [18,32], '658-8 659-3',
+     dict(principal='지원·추천 제한에 해당하지 않고 학교장 추천을 받았나요?',
+          cohort='2028년 1월 이후 국내 정규 고교 졸업예정자로 국내 고교 성적이 3학기 이상 있나요?'),
+     'ERICA는 교과 1,000점이에요. 국수영·사회·과학·한국사 중 사회·과학 융합선택은 성취도, 나머지는 석차등급을 학점으로 가중해요. 환산점수표는 수시 모집요강에 공지돼요.'),
+]
+
 
 def archive_members():
     members = {}
-    wanted = {u+'대학교'+v[0] for u,v in PLANS.items()} | {'명지대학교[서울][제2캠퍼스]'}
+    wanted = {u+'대학교'+v[0] for u,v in PLANS.items()} | {
+        '명지대학교[서울][제2캠퍼스]', '홍익대학교[세종][제2캠퍼스]'}
+    wanted.update(u+'대학교'+key for u,key,*_ in CHECKS_ONLY)
     for part,(file_id,sn,expected) in ARCHIVES.items():
         filename = PRIVATE / f'd5special/ad{part}.zip'
         if sha256(filename.read_bytes()).hexdigest() != expected:
@@ -73,6 +123,29 @@ def policy(name, r):
     key = r['supersedes']
     old = r['scale']==9
     checks = r['checks']
+    if name=='가천':
+        if key=='p28-gc-ach':
+            assert r['career']==[100,100,99.5,70,70] and r['subjects']==['사회','과학']
+            r.update(formula='gc-ach',achievement_only=True)
+            checks['cohort']='2028년 2월 국내 고교 졸업예정자인가요?'
+            return '1단계는 사회·과학 성취도 상위 10과목의 학점 가중평균이에요. 2단계는 1단계 50%와 면접 50%이며 면접은 계산하지 않아요. 수능 최저는 없어요.'
+        assert r['subjects']==['국어','수학','영어','과학']
+        r['rank']=[100,99.4,99,98.3,98,97.2,85,60.1,30] if old else [100,99,98,80,30]
+        return '의예·한의예·약학은 국어·수학·영어·과학의 석차등급이 있는 전 과목을 3학년 1학기까지 학점으로 가중해요. 일반 모집단위의 각 5과목 제외 규정을 적용하지 않아요.'
+    if name=='홍익':
+        choose(r,'인문·예술학과·자율전공(인문·예능)' if key=='p28-660-6' else '인문·자율전공(인문·예능)',
+               '자연·자율전공(자연·예능)')
+        checks['cohort']='지원 가능한 국내 고교에서 3학기 이상 이수한 2028년 2월 이후 졸업예정자인가요?'
+        if key=='p28-660-6':
+            checks['principal']='소속 고등학교장의 추천을 받았나요?'
+        r['achievement_table']=[10,9,7,4,0]
+        return '국어·수학·영어에 인문은 사회, 자연은 과학을 더해요. 석차와 성취도가 모두 있는 과목 중 융합선택은 국수영만 반영해요. 성취도 10점표의 학점 가중평균만 보여 드려요. 교과 95%와 출결 5%의 합산 점수는 모집요강 확인이 필요해요.'
+    if name=='숭실':
+        choose(r,'인문','경상','자유전공학부(인문)','자연·자유전공학부(자연)')
+        r.update(achievement_table=[1,1,2,2,3],
+                 common_weights=[[35,15,35,15,0],[20,30,35,15,0],[30,20,30,20,0],[15,35,25,0,25]])
+        checks['cohort']='2028년 2월 국내 고교 졸업예정자인가요?'
+        return '공통·일반 80%와 진로 20%를 구분해요. 진로선택 성취도 A·B는 1등급, C·D는 2등급, E는 3등급이에요. 융합선택은 정성평가로 제외해요. 환산점수는 수시 모집요강 발표 후 확인할 수 있어요.'
     if name=='부산':
         r.update(rank=[100,98,95,90,0], precision=4)
         checks['school_record']='국내 정규고 2028년 졸업예정자로 해당 전형의 국내 성적 요건을 갖췄나요?'
@@ -145,17 +218,34 @@ def policy(name, r):
 
 def additions(base):
     members = archive_members()
+    for name,key,pages,suffixes,checks,note in CHECKS_ONLY:
+        for suffix in suffixes.split():
+            row=base['p28-'+suffix]
+            assert row['university']==name+'대학교' and row['year']==2028 and row['mode']=='x28minimum'
+            if name=='한양':
+                assert row['campus']==('ERICA' if 'ERICA' in key else '서울')
+            r=deepcopy(row)
+            r.update(id='d6q-'+suffix,revision='d-20261224.6',supersedes=row['id'],note=note+' '+row['note'])
+            source_plan(r,members,key,pages)
+            assert not checks.keys() & {f['key'] for f in r['fields']}
+            r['checks'].update(checks)
+            r['fields'] += [field(k,q,options=CHECK) for k,q in checks.items()]
+            assert not r['complete'] and r['minimum']==row['minimum']
+            yield r
     for name, (label,pages,formula,maximum,scales) in PLANS.items():
         for suffix in IDS[name].split():
             row=base['p28-'+suffix]
-            assert row['university']==name+'대학교' and row['year']==2028 and row['mode']=='x28minimum'
+            assert row['university']==name+'대학교' and row['year']==2028
+            assert row['mode']==('x28school' if name=='가천' else 'x28minimum')
             for scale in scales:
+                if suffix=='gc-ach' and scale==9:
+                    continue  # Graduates require raw scores, never use achievement ratings.
                 r=deepcopy(row)
                 r.update(id=f"d6s-{suffix}-{scale}",revision='d-20261224.6',mode='d6school',scale=scale,
-                    formula=formula,school=True,semesters=5,precision=4,maximum=maximum,complete=True,
+                    formula=formula,school=True,semesters=5,precision=4,maximum=maximum,complete=maximum is not None,
                     supersedes=row['id'],scope=row['scope']+f' · {scale}등급제')
-                key='[서울][제2캠퍼스]' if suffix=='549-5' else label
-                source_plan(r,members,key,pages)
+                key={'549-5':'[서울][제2캠퍼스]', '661-6':'[세종][제2캠퍼스]'}.get(suffix,label)
+                source_plan(r,members,key,{'gc-ach':[7,10], '661-6':[36]}.get(suffix,pages))
                 if name in HWP_LOCATOR:
                     r['source']['section']=HWP_LOCATOR[name]
                 note=policy(name,r)
@@ -168,7 +258,8 @@ def additions(base):
                     prompt='5학기 중 원점수·평균이 있는 반영 대상 과목만 빠짐없이 선택했나요?'
                 if name=='명지':
                     prompt='등급과 성취도가 모두 없는 가산 전용 과목이 없고 이수학점을 모두 확인했나요?'
-                r['fields'].append(field('confirmed',prompt,options=['확인 전','확인했어요']))
+                if not any(f['key']=='confirmed' for f in r['fields']):
+                    r['fields'].append(field('confirmed',prompt,options=['확인 전','확인했어요']))
                 existing={f['key'] for f in r['fields']}
                 r['fields'] += [field(k,q,options=CHECK) for k,q in r['checks'].items() if k not in existing]
                 r['note']=note+' 학교폭력 감점 전 시행계획 기준이에요. '+row['note'].split('시행계획')[0]

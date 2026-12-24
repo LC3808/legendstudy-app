@@ -11,6 +11,12 @@ insert into app96_private.qa(owner_id) values(auth.uid());
 create temp table input as select (x->>'id')::uuid id,x->'context' ctx,x->'values' v from jsonb_array_elements(:'five'::jsonb)x;
 insert into public.internal_grade_records select auth.uid(),id,1,false from input;
 insert into public.internal_grade_revisions(user_id,id,revision,context,"values") select auth.uid(),id,1,ctx,v from input;
+\if :{?scored}
+do $$begin
+ assert exists(select from public.manual_mock_scores where user_id=auth.uid() and student_grade=3);
+ assert exists(select from public.mock_exam_result_snapshots where user_id=auth.uid() and raw_score=2);
+end $$;
+\else
 insert into public.manual_mock_scores(user_id,id,revision,exam_id,subject_label,student_grade,submitted_at,year)
  select auth.uid(),gen_random_uuid(),1,gen_random_uuid(),'영어',(x->>'student_grade')::int,'2026-09-01',2026
  from jsonb_array_elements(:'manual'::jsonb)x where x->>'exam_subject_id'='e';
@@ -20,6 +26,7 @@ do $$declare r jsonb;begin
 end $$;
 insert into public.mock_exam_result_snapshots(user_id,attempt_id,exam_id,subject_label,submitted_at,actual_grade)
  select auth.uid(),gen_random_uuid(),gen_random_uuid(),'국어','2026-12-01',(:'auto'::jsonb->>'grade')::int;
+\endif
 do $$declare r jsonb;begin
  select rule into strict r from app96_private.d6_rules where id='d6s-550-3-5';
  assert not ((app96_private.d6_inputs(auth.uid(),r,'{"confirmed":1}')->'values') ?| array['g_en','g_ko']);

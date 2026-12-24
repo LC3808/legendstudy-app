@@ -1120,7 +1120,10 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
   @override
   void initState() {
     super.initState();
-    owner = ref.read(authStateProvider).value?.userId;
+    // A restored edit can mount before the auth stream emits its first value.
+    owner =
+        (widget.post?['author_id'] as String?) ??
+        ref.read(authStateProvider).value?.userId;
     Future.microtask(() async {
       try {
         final p = await ref.read(mealCommunityApiProvider).call('policy');
@@ -1218,9 +1221,8 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
         if (widget.post == null) {
           UsageActions.record(context, AnalyticsEvents.mealPostCreate);
         }
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('등록했어요.')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('등록했어요.')));
         Navigator.pop(context, true);
       }
     } catch (e) {
@@ -1337,7 +1339,12 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                 textInputAction: TextInputAction.newline,
                 onTapUpOutside: (_) => FocusScope.of(context).unfocus(),
                 // Keep the remaining lines, counter and post button above the IME.
-                scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 164),
+                scrollPadding: EdgeInsets.fromLTRB(
+                  20,
+                  20,
+                  20,
+                  100 + MediaQuery.textScalerOf(context).scale(64),
+                ),
                 enabled: !busy,
                 maxLength: 200,
                 minLines: 3,
@@ -1371,7 +1378,9 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                           ? '사진을 올리는 중…'
                           : needsRules
                           ? '동의하고 게시하기'
-                          : '게시하기',
+                          : widget.post == null
+                          ? '게시하기'
+                          : '수정 저장',
                     ),
                   ],
                 ),
@@ -1420,9 +1429,8 @@ Future<void> mealReport(
     {'id': id, 'reason': reason},
   );
   if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('신고가 접수됐어요. 관리자가 확인할게요.')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('신고가 접수됐어요. 관리자가 확인할게요.')));
   }
 }
 

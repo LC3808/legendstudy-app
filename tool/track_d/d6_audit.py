@@ -10,13 +10,13 @@ from coverage import flags, required, targets, write, match, slot, status
 
 # Unresolved extraction and interpretation are not evidence of non-publication.
 PLANS = {
-    '건국대학교':'서울 46쪽 상위 20과목의 동점 처리 및 학점 합산 대조',
+    '건국대학교':'17·46쪽 기준점수표 및 상위 20과목 동점 처리 근거 필요',
     '경인교육대학교':'기존 HWP 본문의 배점표 추출 필요 · 미리보기로 확정 불가',
     '서울교육대학교':'영역별 266.7점 × 3과 총 800점 차이 · 소수 처리 근거 필요',
-    '서울시립대학교':'21쪽 등급·출결 반영표 구조화 필요',
+    '서울시립대학교':'10·21쪽 고교추천·지역균형선발 명칭과 석차점수표 확인 필요',
     '세종대학교':'26쪽 전형 배점과 개별 등급 점수표 추가 대조 필요',
     '숭실대학교':'39쪽 교과 점수표 적용 범위와 합산 확인 필요',
-    '중앙대학교':'48쪽 반영 요소와 등급별 상세 배점 대조 필요',
+    '중앙대학교':'15·48쪽 최소 이수 과목수와 교과·출결 상세 배점 근거 필요',
     '한국외국어대학교':'21쪽 교과별 점수표와 산출 단위 확인 필요',
     '한양대학교':'34–35쪽 출결과 학년별 반영표 추가 확인 필요',
     '홍익대학교':'36쪽 교과 반영과 최종 등급별 배점 대조 필요',
@@ -42,7 +42,7 @@ def summary(dest,prior,paths):
     def why(i):
         r=data[i]
         if r.get('inactive'):return '기존 비활성 UUID'
-        if r['mode']=='indicator':return '공식 입결 기준 직접 선택'
+        if r['mode']=='indicator':return '공시 학과명 고정 · 해당 연도 입결 비교만' if i in d6.d6_scope.HISTORICAL and 'manual' in linked[i] else '공식 입결 기준 직접 선택'
         if r['stage']=='draft':return '확정본 근거 필요'
         if 'site' in linked[i]:return '공식 명칭·소속 기준 캠퍼스'
         if 'route' in linked[i]:return '공식 전형·모집단위 동일 ID와 출처 · 물리 캠퍼스 미지정'
@@ -93,7 +93,7 @@ def summary(dest,prior,paths):
         note=' / '.join(dict.fromkeys(r['note'] for r in l if r['revision']==d6.REV))
         if any(r['id'] in d6.ALIASES for r in b[key]):
             note='같은 출처·전형·최저의 중복 항목을 기존 교과 계산 화면으로 통합'
-        if level(l)==NONE and code=='B' and str(key[3])=='2028':
+        if not note and level(l)==NONE and code=='B' and str(key[3])=='2028':
             note=PLANS.get(key[0],note)
         out.append([*key,old,code,note or entry.get('근거 및 남은 조건',''),level(l),sum(r['complete'] for r in l),len(l),
                     sum(bool(link(r['id'])) for r in l),' / '.join(r['id'] for r in l),

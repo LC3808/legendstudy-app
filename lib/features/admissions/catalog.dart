@@ -10,17 +10,12 @@ class _Heading extends StatelessWidget {
   final bool unitFirst;
   @override
   Widget build(BuildContext context) {
-    const icon = Icon(
-      Icons.account_balance_outlined,
-      color: AppTokens.primaryInk,
-      size: 28,
-    );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          universitySymbol(row['university_id'] as String?) ?? icon,
-          const SizedBox(width: 12),
+          universitySymbol(row['university_id'] as String?),
+          const SizedBox(width: 8),
           Expanded(
             child: Semantics(
               header: true,

@@ -315,7 +315,9 @@ void main() {
       }
     }
   }
-  testWidgets('a suggested name keeps the campus without inventing IDs', (t) async {
+  testWidgets('a suggested name keeps the campus without inventing IDs', (
+    t,
+  ) async {
     if (!admissionsScoreEnabled) return;
     Json? saved;
     Future<Object?> rpc(String name, Json args) async {
@@ -330,7 +332,9 @@ void main() {
       if (name == 'score') {
         final req = args['p_request'] as Json;
         expect(req['action'], 'units');
-        return {'units': req['campus_id'] == 'site' ? ['간호학과'] : <String>[]};
+        return {
+          'units': req['campus_id'] == 'site' ? ['간호학과'] : <String>[],
+        };
       }
       if (name == 'goal_save') {
         saved = args;
@@ -339,15 +343,21 @@ void main() {
       throw StateError(name);
     }
 
-    await _start(t, 390, rpc, _Events(), child: Consumer(
-      builder: (context, ref, _) => TextButton(
-        onPressed: () => editGoal(context, ref, {
-          'university_id': 'uni',
-          'name': '강원대학교',
-        }, 2028),
-        child: Text(ref.watch(ownerProvider) == null ? '대기' : '시작'),
+    await _start(
+      t,
+      390,
+      rpc,
+      _Events(),
+      child: Consumer(
+        builder: (context, ref, _) => TextButton(
+          onPressed: () => editGoal(context, ref, {
+            'university_id': 'uni',
+            'name': '강원대학교',
+          }, 2028),
+          child: Text(ref.watch(ownerProvider) == null ? '대기' : '시작'),
+        ),
       ),
-    ));
+    );
     await _tap(t, '시작');
     await _tap(t, '춘천');
     await t.enterText(find.byType(TextField).last, '간호');
@@ -381,6 +391,25 @@ void main() {
       expect(course.containsKey(key), isFalse);
     }
     expect(admissionCourses([current], 5, historical: true).incomplete, 1);
+  });
+  test('historical enrollment stays with ranked courses', () {
+    for (final career in [false, true]) {
+      final course = _grade(category: career ? 'career' : 'general');
+      final row = GradeCourse(
+        id: 'one',
+        revision: 1,
+        context: {...course.context, 'entry_year': 2022},
+        values: {...course.values, 'enrollment_count': 8},
+      );
+      final c = admissionCourses(
+        [row],
+        9,
+        historical: true,
+        enrollment: true,
+      ).courses.single;
+      expect(c['entry_year'], 2022);
+      expect(c['enrollment'], career ? null : 8);
+    }
   });
   test('only eligible courses leave the grade repository, with no raw scores or identifiers', () {
     expect(admissionCourses([_grade()], 9).courses.single, {

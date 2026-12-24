@@ -1,6 +1,7 @@
 """Bind historical comparisons to exact portal editions, preserving route IDs.
 Reads immutable private snapshots only. Run from the APP repository root.
 """
+from collections import defaultdict
 from copy import deepcopy
 from functools import lru_cache
 from hashlib import sha256
@@ -55,10 +56,15 @@ RULES = {
     (203, 2023): ('hy23', 1000, '한국사 포함 6교과와 진로선택 상위 3과목을 반영해요. 동점으로 환산값이 달라지면 보류해요.',
                   '1009689776040231101009998', '총이수단위}×10', '상위3개과목'),
     (69, 2023): KOREA + ('변환석차등급산출식A1+성취도A의학생비율100', '점수×0.8'),
-    (69, 2024): KOREA + ('변환석차등급A1B', '점수X0.8'),
+    (69, 2024): ('korea25', 80, '석차등급 과목은 수강자 수, 진로선택은 성취도 분포가 필요해요. 12명 이하 과목의 등급을 보정해요.',
+                 *KOREA[3:], '변환석차등급A1B', '점수X0.8'),
+    (69, 2025): ('korea25', 80, '석차등급 과목은 수강자 수, 진로선택은 성취도 분포가 필요해요. 12명 이하 과목의 등급을 보정해요.',
+                 *KOREA[3:], '변환석차등급A1B', '학교추천전형일괄합산:학생부(교과)80+서류20', '12명이하소인수과목'),
     (143, 2023): SSU + ('최종점수(96.469)',),
     (143, 2024): SSU + ('76.56619.33395.899',),
     (143, 2025): SSU + ('76.56619.33395.899', '30%20%30%20%'),
+    (163, 2023): ('ew23', 800, '3학년 1학기까지 한국사를 포함한 6교과예요. 석차등급과 진로선택 성취도를 90 대 10으로 반영해요.',
+                  '90%10%', '졸업생동일', '평균성취도점수', '진로선택과목'),
     (169, 2023): INHA,
     (169, 2024): INHA,
 }
@@ -87,7 +93,24 @@ def evidence(code, year):
                    url='https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000'
                        f'&searchSyr={year}&unvCd={code:07d}', sha256=expected, pages=[],
                    section='학생부교과 전형별 주요사항')]
-    if code in (69, 169):
+    if code == 163 and year == 2023:
+        key = '057843cb84ab73c31834e1d32adc5c46643dd52d7f53b03da00c29c2ac69099f'
+        assert digest(SRC/'ew23.pdf') == key
+        result.append(dict(title='이화여자대학교 2023학년도 수시모집요강', sha256=key, pages=[46, 47],
+                           url='https://admission.ewha.ac.kr/upload/GUIDES/2022081015361185M3JR.pdf',
+                           section='인쇄 47~48쪽 · 고교추천전형 교과 반영방법 및 배점'))
+    elif code == 69 and year in (2024, 2025):
+        # The 2025 formula yields 100 before the 80% component weight.
+        # Compare the weighted result with the portal's 80-point column only.
+        doc, key, pages = {
+            2024: ('202306/1688015004296_0', 'fecd79c481a89f08fa11144a603cd544af1e040e2e86a01502db85ccf0110976', [17, 18]),
+            2025: ('202408/1724218250755_0', 'f624dd6acc4ba204f178c3f98467578bdd1d9d2643b0d2e546d2e05376757710', [18, 19]),
+        }[year]
+        assert digest(SRC/f'ko{year % 100}.pdf') == key
+        result.append(dict(title=f'고려대학교 {year}학년도 수시모집요강', sha256=key, pages=pages,
+                           url=f'https://oku.korea.ac.kr/attach/{doc}.pdf',
+                           section='학교추천전형 전형요소·학생부 산출식·수강자 수에 따른 조정등급'))
+    elif code in (69, 169):
         idx = 4 if code == 69 else 1
         link = re.findall(r'<img[^>]*?src="([^"]+)', section, re.I)[idx]
         assert link.startswith('https://adiga.kr/cmm/com/file/astFileHandler.do?')
@@ -159,7 +182,7 @@ def additions(base):
         for ref in r['benchmarks']:
             ref['revision'] = REV
         r.update(id='d6-ref-'+sha256(prev['id'].encode()).hexdigest()[:16],
-                 supersedes=prev['id'], revision=REV, school=True, all_subjects=policy in ('korea', 'uos23'),
+                 supersedes=prev['id'], revision=REV, school=True, all_subjects=policy in ('korea', 'korea25', 'uos23'),
                  scale=9, formula='d5cmp_'+policy)
         if policy in ('pnu23', 'uos23', 'inha', 'ssu'):
             opts = ['확인 필요', '인문', '자연']
@@ -174,3 +197,104 @@ def additions(base):
                      '직접 입력할 때는 해당 학년도·전형의 공식 환산점수만 사용하세요.')
         yield r
     yield dongguk()
+    yield from hongik()
+
+
+def hongik():
+    # Edition 2024 for the formula, 2025 for outcomes, 2026 solely for
+    # campus labels of identically named departments (matched one by one).
+    docs = {}
+    sources = {}
+    for y, h, label in [
+        (2024, '0281fe0857422b9680c2c15b314bdeec26cacaab9bed380e7a63123f0dc57912', '교과 성적 산출 방법'),
+        (2025, '01eb77b13e4ba172411753db63be1ebf009e50d1715cb9af78f97a0814f5249d', '2024학년도 학생부교과 최종등록자'),
+        (2026, '9469d0e8c14eb7c754a92a1ac95cd8f51575c70d1644ef06a4d51e84f3caa523', '명칭 일치 모집단위의 캠퍼스만 대조'),
+    ]:
+        path = PREVIOUS.parent.parent / f'0000212-{y}.html'
+        assert digest(path) == h
+        docs[y] = path.read_text()
+        sources[y] = dict(title=f'홍익대학교 {y}학년도 어디가 공개 자료', pages=[], sha256=h, section=label,
+                          url=f'https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr={y}&unvCd=0000212')
+    intro, section = docs[2024].split('id="con_31"')
+    assert '주소서울특별시마포구' in compact(intro)
+    body = compact(section.split('id="con_32"')[0])
+    assert all(x in body for x in ('3학년1학기까지계산', '90%(90점만점)10%(10점만점)', '1009689776040231101097',
+                                   '‘사회’는한국사,역사/도덕을포함함', '과목별이수단위', '교과우수자전형'))
+    result = compact(docs[2025].split('id="con_32"')[1])
+    assert result.count('*50%cut은평균값임') == 2 and '나노신소재학과등록자0명' in result
+
+    def cells(year, table):
+        html = docs[year]
+        start = list(re.finditer(r'<table\b', html, re.I))[table].start()
+        assert start > html.index('id="con_32"')
+        table_html = re.split('</table', html[start:], maxsplit=1, flags=re.I)[0]
+        return [[compact(c) for c in re.findall(r'<t[hd]\b.*?>(.*?)</t[hd]>', row, re.I | re.S)]
+                for row in re.findall(r'<tr\b.*?>(.*?)</tr>', table_html, re.I | re.S)]
+
+    grouped = defaultdict(list)
+    campus_of = {}
+    tables = {}
+    for idx in (24, 25):
+        tables[idx] = cells(2025, idx)
+        assert tables[idx][2] == ['최종등록자환산점수', '총점(학생부)']
+        assert tables[idx][3][:2] == ['50%cut*', '70%cut']
+        campus = None
+        for row in cells(2026, idx - 3)[4:]:
+            if row[0] in ('서울', '세종'):
+                campus = row[0]
+            for name in row:
+                if name and name not in ('서울', '세종') and re.search('[가-힣]', name):
+                    assert campus and campus_of.setdefault(name.rstrip('*'), campus) == campus
+    scope = '2024학년도 학생부 환산점수 (100점 만점)'
+    for item in rows('data.sql'):
+        p = item['payload']
+        if item['kind'] != 'history' or p['source'].get('id') != 'adiga-0000212-2025':
+            continue
+        section, idx, line, _ = p['metrics'][0]['locator']
+        if section != 'con_32' or idx not in tables:
+            continue
+        rt, src = p['route'], p['source']
+        assert rt['admission_year'] == 2024 and rt['university_name'] == '홍익대학교'
+        uid = p['university_id']
+        assert src['university_id'] == uid == rt['university_id']
+        assert p['revision'] == src['source_sha256'] == sources[2025]['sha256'] and src['url'] == sources[2025]['url']
+        assert tables[idx][0] == ['모집단위', compact(rt['track'])]
+        row = tables[idx][line]
+        name = rt['unit'].split(' / ')[-1]
+        if '*' in name:  # single enrollee or a different population
+            continue
+        assert row[-9] == compact(name) and row[-3] == '100'
+        campus = campus_of[compact(name)]
+        track = ('농어촌학생전형' if idx == 25 else '학교장추천자전형' if campus == '서울' else '교과우수자전형')
+        metrics = []
+        for m in p['metrics']:
+            key, unit, pop, _ = m['definition']
+            if key not in ('converted_score_cut_50', 'converted_score_cut_70') or m['status'] != 'reported':
+                continue
+            avg = key.endswith('50')
+            col = len(row) - (5 if avg else 4)
+            assert (unit, pop) == ('점', 'final_enrolled') and m['locator'] == [section, idx, line, 5 if avg else 6]
+            assert float(row[col]) == float(m['value'])
+            if 0 < float(m['value']) <= 100:
+                metrics.append(dict(key='mean', source_metric='converted_score_mean' if avg else key,
+                                    locator=m['locator'], label='학생부 환산점수 '+('평균' if avg else '70% 컷'),
+                                    unit='점', value=float(m['value'])))
+        if metrics:
+            grouped[campus, track].append(dict(name=name, university_id=uid, route_id=p['route_id'], revision=REV,
+                  basis=f'2024학년도 {campus} {track} · {name} · 최종등록자 · {scope}', page=None,
+                  source=src['url'], sha256=p['revision'], metrics=metrics))
+    assert len(grouped) == 4
+    for (campus, track), refs in sorted(grouped.items()):
+        refs.sort(key=lambda x: x['name'])
+        assert len({compact(x['name']) for x in refs}) == len(refs)
+        yield dict(id='d6-ref-hi24-'+sha256((campus+track).encode()).hexdigest()[:12], university='홍익대학교',
+                   university_id=uid, campus=campus, year=2024, phase='수시', track=track, scope=scope,
+                   stage='statistics', mode='indicator', school=True, scale=9, basis_kind='manual',
+                   complete=False, checks={}, revision=REV, formula='d5cmp_hongik24', benchmarks=refs,
+                   note='3학년 1학기까지 계열별 4교과와 진로선택을 반영해요. 인문은 한국사를 포함해요. '
+                        '최종등록자 평균은 대학 각주를 따랐어요. 직접 입력 시 당시 공식 환산점수만 사용하세요.',
+                   source=sources[2025], basis=[sources[2024], sources[2026]],
+                   fields=[dict(field('mean', scope, 0, 100), step=0.01),
+                           field('department', '같은 모집단위', options=[x['name'] for x in refs]),
+                           field('series', '해당 학과의 반영 교과', options=['확인 필요', '인문·사회', '자연']),
+                           field('same_basis', '2024학년도 과목·학기·계열이 모두 일치하나요?', options=['확인 필요', '일치해요'])])

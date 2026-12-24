@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../essay/university_catalog.dart';
 
 // Use only the catalogue UUID. Never match a similar university label.
@@ -59,6 +60,7 @@ const _left = {
   'tukorea': 38 / 195,
 };
 const _top = {
+  'seoultech': 71 / 90,
   'kyunghee': 101 / 130,
   'seokyeong': 109 / 180,
   'soongsil': 65 / 121,
@@ -73,35 +75,47 @@ const _center = {
   'uos': .64,
 };
 
-Widget? universitySymbol(String? id) {
+const _defaultMark = SizedBox.square(
+  dimension: 32,
+  child: Icon(
+    Icons.account_balance_outlined,
+    size: 28,
+    color: AppTokens.primaryInk,
+  ),
+);
+
+Widget universitySymbol(String? id) {
   final key = _sourceIds[id];
-  if (key == null) return null;
+  if (key == null) return _defaultMark;
   final file =
       _marks[key] ??
       (_left.containsKey(key) || _top.containsKey(key) ? '$key.png' : null);
-  if (file == null) return null;
+  if (file == null) return _defaultMark;
   final right = key == 'dongguk';
   final center = _center[key];
   return SizedBox.square(
     dimension: 32,
-    child: FittedBox(
-      child: ClipRect(
-        child: Align(
-          alignment: center != null
-              ? Alignment.center
-              : right
-              ? Alignment.topRight
-              : Alignment.topLeft,
-          widthFactor: right ? 51 / 150 : center ?? _left[key] ?? 1,
-          heightFactor: center ?? _top[key] ?? 1,
-          child: Image.asset(
-            'assets/university-logos/$file',
-            cacheWidth: _left.containsKey(key) || right ? null : 128,
-            excludeFromSemantics: true,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-          ),
-        ),
-      ),
+    child: Image.asset(
+      'assets/university-logos/$file',
+      cacheWidth: _left.containsKey(key) || right ? null : 128,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => _defaultMark,
+      frameBuilder: (_, image, frame, _) => frame == null
+          ? _defaultMark
+          : FittedBox(
+              child: ClipRect(
+                child: Align(
+                  alignment: center != null
+                      ? Alignment.center
+                      : right
+                      ? Alignment.topRight
+                      : Alignment.topLeft,
+                  widthFactor: right ? 51 / 150 : center ?? _left[key] ?? 1,
+                  heightFactor: center ?? _top[key] ?? 1,
+                  child: image,
+                ),
+              ),
+            ),
     ),
   );
 }
@@ -113,7 +127,6 @@ Widget universityLabel(
   bool selected = true,
 }) {
   final mark = universitySymbol(id);
-  if (mark == null) return label;
   final duration = MediaQuery.disableAnimationsOf(context)
       ? Duration.zero
       : const Duration(milliseconds: 260);

@@ -37,11 +37,14 @@ def sample(r):
         ranks += [dict(t, name=a, subject=a, year=1, term=2) for a in ('국어', '영어', '사회', '과학')]
     elif f == 'uos23':
         ranks.append(dict(t, name='독일어', subject='외국어', year=1, term=2))
-    elif f == 'korea':
+    elif f in ('korea', 'korea25'):
+        if f == 'korea25':
+            for course in ranks:
+                course['enrollment'] = 30
         for course in extras:
             course['achievement'] = 'A'
     v = dict(exam_kind='manual', same_basis=1, department=0, courses=ranks+extras)
-    if f in ('uos23', 'pnu23', 'ssu', 'inha'):
+    if f in ('uos23', 'pnu23', 'ssu', 'inha', 'hongik24'):
         v['series'] = 1
     return v
 
@@ -97,7 +100,7 @@ if __name__ == '__main__':
             assert old == r['benchmarks']
         v = sample(r)
         cs = v['courses']
-        expected = dict(ssu=95, uos23=979, inha=998, korea=78.88 if year==2023 else 79,
+        expected = dict(ssu=95, uos23=979, inha=998, korea=78.88, korea25=79, hongik24=95.4, ew23=760,
                         pnu23=99, sg23=760, hy23=971.25, all=2)[f]
         check(r, v, expected)
         check(r, dict(v, courses=[], mean=2), 2)
@@ -115,12 +118,35 @@ if __name__ == '__main__':
             check(r, ssu(r), 96.469 if year==2023 else 95.899)
             check(r, dict(v, series=3), 95)
             check(r, dict(v, series=4), 95)
-        if f=='korea' or f=='sg23':
+        if f=='korea25':
+            for n, grade, result in [
+                (1, 5, 80), (2, 4, 80), (2, 6, 75.2), (3, 5, 75.2), (4, 7, 56),
+                (5, 2, 80), (12, 8, 32), (13, 2, 78.4), (0, 2, None),
+                (None, 2, None), (1, 1, None), (2, 5, None), (3, 8, None),
+                (12, 9, None), ('20', 2, None)
+            ]:
+                check(r, dict(v, courses=[dict(c, enrollment=n, grade=grade) for c in cs[:5]]), result)
+        if f=='ew23':
+            check(r, dict(v, courses=cs[:5]))
+            check(r, dict(v, courses=[dict(c, entry_year=year-4) for c in cs]), 760)
+            # Published rounding of each component before the 90/10 blend.
+            check(r, dict(v, courses=cs[:-1]+[dict(cs[-1], achievement='A')]), 763.73336)
+        if f=='hongik24':
+            for ref in r['benchmarks']:
+                assert ref['metrics'][0]['source_metric']=='converted_score_mean'
+                assert all(m['value']>0 and '50%' not in m['label'] for m in ref['metrics'])
+            check(r, dict(v, courses=cs[:5]))
+            check(r, dict(v, courses=[dict(c, entry_year=year-4) for c in cs]), 95.4)
+            # 한국사 포함 계열과 미포함 계열, 학기별 이수단위 가중.
+            extra = dict(cs[0], name='한국사', subject='한국사', credits=10, grade=1)
+            check(r, dict(v, courses=cs+[extra]), 97.2)
+            check(r, dict(v, courses=cs+[extra], series=2), 95.4)
+        if f in ('korea', 'korea25', 'sg23'):
             check(r, dict(v, courses=cs[:-1]+[dict(cs[-1], distribution=None)]))
         if f=='pnu23':
             check(r, dict(v, courses=cs[:5]+cs[6:]))
             check(r, dict(v, courses=cs[:-3]), 79.2)
         if f=='hy23':
             check(r, dict(v, courses=cs+[dict(cs[-1],credits=3,name='동점')]))
-    assert stats == {True:1030,False:48}
+    assert stats == {True:1218,False:160}
     print(f"select 'D6_COMPARE {count} cases checked'; rollback;")

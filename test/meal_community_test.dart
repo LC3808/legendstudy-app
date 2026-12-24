@@ -62,7 +62,9 @@ class FakeMeals implements MealCommunityApi {
     if (a == 'accept') accepted = true;
     calls.add(a);
     requests.add(d);
-    if (fail && ['like', 'create'].contains(a)) throw Exception('offline');
+    if (fail && ['like', 'create', 'edit'].contains(a)) {
+      throw Exception('offline');
+    }
     return switch (a) {
       'policy' => {'max_images': 3, 'max_bytes': 5242880, 'accepted': accepted},
       'feed' => [post(mine: d['scope'] == 'mine')],
@@ -567,6 +569,74 @@ void main() {
     expect(api.calls, contains('moderate'));
     expect(api.requests[api.calls.indexOf('moderate')]['decision'], 'restore');
   });
+  testWidgets(
+    'edit retry preserves lines and photo at 360dp and enlarged text',
+    (t) async {
+      final api = FakeMeals()..fail = true;
+      await mount(
+        t,
+        Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<bool>(
+                  builder: (_) => MealComposePage(post: post(mine: true)),
+                ),
+              ),
+              child: const Text('수정하기'),
+            ),
+          ),
+        ),
+        api,
+        width: 360,
+        scale: 2,
+      );
+      Future<void> open() async {
+        t.view.resetViewInsets();
+        await t.pumpAndSettle();
+        await t.tap(find.text('수정하기'));
+        await t.pumpAndSettle();
+        await t.enterText(find.byType(TextField), '급식\n사진\n편집');
+        t.view.viewInsets = const FakeViewPadding(bottom: 340);
+        await t.pumpAndSettle();
+        await t.testTextInput.receiveAction(TextInputAction.newline);
+        await t.pumpAndSettle();
+      }
+
+      addTearDown(t.view.resetViewInsets);
+      await open();
+      final submit = find.widgetWithText(FilledButton, '수정 저장');
+      expect(api.calls, isNot(contains('edit')));
+      expect(t.getBottomLeft(submit).dy, lessThanOrEqualTo(504));
+      await t.tap(submit);
+      await t.pumpAndSettle();
+      expect(t.testTextInput.isVisible, isFalse);
+      expect(find.text('급식\n사진\n편집'), findsOneWidget);
+      t.view.resetViewInsets();
+      await t.pumpAndSettle();
+      expect(find.byTooltip('사진 관리'), findsOneWidget);
+      api.fail = false;
+      await t.ensureVisible(submit);
+      await t.pumpAndSettle();
+      await t.tap(submit);
+      await t.pumpAndSettle();
+      final edits = [
+        for (var i = 0; i < api.calls.length; i++)
+          if (api.calls[i] == 'edit') api.requests[i],
+      ];
+      expect(edits, hasLength(2));
+      expect(edits.first, edits.last);
+      expect(edits.first['images'], ['i1']);
+      expect(edits.first['body'], '급식\n사진\n편집');
+      expect(find.text('수정하기'), findsOneWidget);
+      await open();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(t.testTextInput.isVisible, isFalse);
+      expect(api.calls.where((a) => a == 'edit'), hasLength(2));
+    },
+  );
   testWidgets('own posts, editing and blocks', (t) async {
     final api = FakeMeals();
     await mount(t, const MealFeedPage(initialScope: 'mine'), api);
