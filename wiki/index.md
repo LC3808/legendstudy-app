@@ -1,5 +1,7 @@
 # LegendStudy Wiki Index
 
+12/24 [Track D](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224) · [비공개 설치 후보](app-release-89-preparation-20261125.md#app96-track-d-20261224) · [실행 화면](internal-lab-phase0-20261212.md#track-d-검증-화면)
+
 12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) · [검증 화면과 리뷰 대응](app67-learning-integration-20261111.md#app96-최종-검증-20261224)
 
 12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) BUILT · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.

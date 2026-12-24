@@ -1,12 +1,12 @@
 # Current Status
 
-12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) Android 출시·iOS 심사 대기 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
+12/23 [APP95 최종](app-release-89-preparation-20261125.md#app95-v4-20261223) Android 출시·iOS 심사 대기 기록, 12/24 등록 보고·재확인 대기 · [v4·WEB](task03-result-ux-20261111.md#카탈로그-v4-20261223) · [PDF](operations-commercial-20261113.md#pdf-1425-20261223) 운영 반영 완료.
 
-12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 후보 53,357항목·208시리즈. 공개·환산 OFF.
+12/23 [입시 C0](internal-lab-phase0-20261212.md#입시-c0-20261223) DONE · [V2](internal-lab-phase0-20261212.md#track-c-v2-20261223) PARTIAL. 운영 DB QA 전용·사후검사·APP SDK↔WEB PASS. 실기기 NOT_TESTED. 후보 53,357항목·208시리즈. 공개 OFF.
 
 [M9 17,081](app67-learning-integration-20261111.md#m9-연습-20261224) PARTIAL · 실계정·운영 보류 · [최종리뷰](app96-final-review-claude-20261224.md) P0 0·P1 8.
 
-12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) PARTIAL · 83735d29/815ff24 · iPhone 17 일부 확인, Android·스토어 96 미확인. 설치·실계정·공개 HOLD.
+12/24 [APP96](app-release-89-preparation-20261125.md#app96-track-d-20261224) [Track D](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224) PARTIAL · c8688023/ef4f70d · 23개교 격리. 운영·실계정·출시 HOLD.
 
 [index](index.md) · [정상화 절차/검사 한계](project-cross-review-20261125.md).
 

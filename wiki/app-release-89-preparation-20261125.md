@@ -791,3 +791,23 @@ app96-qa.legendstudy.com은 **후보 주소**다. DNS·인증 리디렉션·접�
 - **운영 승인 후에만** 해당 폴더에서 매니페스트 해시와 `shasum -a 256 -c SHA256SUMS`를 확인한다. 승인된 대상에 새 세션으로 `psql -X -v ON_ERROR_STOP=1 -f 파일명`을 쓴다. ① 01_preflight.sql은 충돌·권한·선행 계약과 현재 기록을 확인하고 rollback한다. ② 02_install.sql은 사전 검사를 반복해 한 repeatable read 트랜잭션에서 통합 입시 조회와 목표 계약, M9.4 최초 설치 및 사후 보존 검사를 수행한다. M9.1~3 또는 기존 02를 따로 실행하지 않는다. ③ 03_postflight.sql은 QA 허용 목록이 빈 상태에서 실행한다. 실패·중복·권한 부족 시 진입을 중단하고 기존 행을 수정하지 않는다. ④ 04_withdraw.sql은 비상 철회 전용이다. M9 실행을 회수하고 태그를 끄며 일치하는 201개 이력을 비활성화하고 목표 실행권을 회수한다. 사용자 기록과 탈퇴 트리거 유지. 재설치로 복구하지 않는다.
 - [보존 검사](https://github.com/LC3808/legendstudy-app/blob/83735d296958700d1dee79f4abbb6df268a622ef/tool/track_c/preserve96.sql)는 설치 직전 같은 스냅샷에서 계정·탈퇴, 성적·모의고사·오답, 공부시간, 논술·첨삭권·결제, 홈 revision, 대학·관심·목표·일정·기존 입결과 자료 권한을 집계하고 기존 함수·테이블 접근권과 RLS를 대조한다. 과거 운영 행 수를 기준으로 쓰지 않는다. 격리 사본의 누락 테이블은 모형으로 보완했고 변경 감지와 비허용 접근 차단을 확인했다. 실제 운영 권한·부하·전체 설치는 미검증이다.
 - 실계정 HOLD 해제 후 분리된 두 계정으로 본인 동기화, 타인·비허용·비로그인 거부를 확인한다. 내신 입력→강약점·시뮬레이터→목표, 모의고사→오답→실제 PDF→채점·해설→재개→분석 갱신, 저장 논술 평가→재작성, 입시 목표→공식 전형·입결·준비·일정, 홈·과목 분석→공부시간 목표·학습→갱신을 양방향으로 검증한다. 새 유료 호출 없이 QA 생성분만 정리한다. APP95 로그인·성적·채점·오답·공부·논술·결제·자료와 95→96 설정 보존 검증을 남긴다. 실계정·운영 설치·비공개 배포·일반 공개·스토어 제출은 각각 해당 승인까지 보류한다.
+
+## APP96 Track D 20261224
+
+**PARTIAL · IMPLEMENTED · 격리 TESTED · DEPLOYMENT_PENDING**. APP96 1.0.14(96)·M9 m9-20261223.4 유지. [APP·Backend c8688023](https://github.com/LC3808/legendstudy-app/commit/c8688023a36cab23818b3d3b1acad2a9ff976b15) 및 [WEB ef4f70d](https://github.com/LC3808/legendstudy-lab/commit/ef4f70d530c88fe7ddc3f864118627ec8814f456)는 기존 [출시 준비 후보](#app96-출시-준비-20261224)를 보존한 별도 개발 브랜치 `codex/app96-admissions-d`다. [산식·시험 근거](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224). 12/24 APP95 스토어 등록은 Owner 보고이며 플랫폼별 신규 확인을 수행하지 않았다. 기존 증거와 95 심사 이력은 보존한다.
+
+**격리 QA 설정**. 기존 비공개 APP96 명령과 동일한 QA 전용 앱 ID·로컬 설정에서만 아래 값을 추가한다. 기존 APP95와 일반 환경에서 신규 값은 생략 또는 false. 일반 출시 플래그 전환은 승인 대기다.
+
+```sh
+./tool/flutterw run --dart-define-from-file="$APP96_QA_CONFIG" --dart-define=APP96_QA=true --dart-define=APP96_M9=true --dart-define=APP96_GOALS=true --dart-define=WRONG_NOTE_ENABLED=true --dart-define=INTERNAL_LAB_ENABLED=true --dart-define=MOCK_DECIMAL_SCORING=true --dart-define=APP96_ADMISSIONS=true
+# 위 기존 WEB 비공개 환경의 공통값과 QA origin 설정을 그대로 사용
+NEXT_PUBLIC_APP96_ADMISSIONS=true APP96_BUILD_MODE=private-qa corepack pnpm run build:app96
+```
+
+클라이언트에서 APP96_QA와 APP96_ADMISSIONS가 모두 true인 경우에만 진입한다. WEB은 NEXT_PUBLIC_ 접두사 적용. 서버의 기존 QA 허용 목록·계정 보호와 별개다. 비공개 호스트 배포, M9 PDF 출처·이용권한 변경, 일반 빌드 및 스토어 제출은 하지 않았다.
+
+**이후 Owner 승인 시** 현재 상태 사전 검사 → A·B·C 선행 계약 확인 → 아직 설치하지 않은 기존 app96_final_20261224 한 번(정시 53경로와 M9.4 최초 설치 포함, SHA256SUMS `29614254c6899113e2688b3ff04609f9b5d4894efe506fd48b50d886708ae72d`) → 기존 사후 검사 → [Track D 추가 패키지](https://github.com/LC3808/legendstudy-app/blob/c8688023/tool/track_d/build.py) 순이다. 설치된 단계는 재실행하지 않는다. 이전 M9.1~3 또는 M9.4 중복 실행 금지.
+
+- D 비공개 경로 `~/LegendStudy_Private/TrackD_20261224/app96_d`. SHA256SUMS 자체 `9c9377d217a7b0e56ad8e71205f59e176e582238b7abc4a15cacd1825f6d7b41`, 02_install.sql `33a7f382faa69835bc7de2cc08b4ba32a575abf1dc5494c75ef78b6c0f41c9c1`. 4파일 무결성 확인. Git의 .in은 원문 표가 빠진 템플릿이며 실행 대상에서 제외한다.
+- 승인 후 매니페스트 자체 대조 및 `shasum -a 256 -c SHA256SUMS` 확인. QA 추가 전 승인된 대상에서 `psql -X -v ON_ERROR_STOP=1 -f 파일명`으로 01_preflight.sql → 02_install.sql(트랜잭션에서 선행 검사와 사후 검사 포함) → 03_postflight.sql 순서. 충돌·권한 이상 시 중단. 기존 보호와 APP95 사용자 기록 보존을 대조한다. 문제 시 진입 플래그를 끄고 04_withdraw.sql로 두 진입 함수의 실행 권한만 철회한다. 테이블·기록 삭제 없음.
+- 이후 비공개 WEB 배포 승인, 실계정 HOLD 해제와 두 QA 계정 격리·교차 검증, Android·iPhone 확인, GA 수신 확인, QA 생성분만 정리. 일반 권한 전환과 최종 소스 확정, 서명·웹 공개·스토어 제출은 각각 해당 승인과 검증 후에 진행한다. 기존 v5·Track A/B/C·오답·논술·결제·홈·related_allowed 유지. Worker 신규 활성화, v6, 학교별 기출 및 AI 공개, 예측은 보류한다.

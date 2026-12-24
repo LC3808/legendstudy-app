@@ -1,3 +1,7 @@
+## 12/24 APP96 [Track D](internal-lab-phase0-20261212.md#track-d-대학별-환산-20261224) · PARTIAL
+
+공식 산식 89개 범위와 APP·WEB 후보 c8688023/ef4f70d 연동. 격리 SQL 공식 예시 19건, 앱 입력 8건과 웹 2개 사례 확인. 직접 비교 0경로. [후속 승인 및 설치 순서](app-release-89-preparation-20261125.md#app96-track-d-20261224).
+
 ## 12/24 [APP96 출시 준비](app-release-89-preparation-20261125.md#app96-출시-준비-20261224) · PARTIAL
 
 PR #18 Wiki 병합. 후보 83735d29·815ff24에 분석·연습 복구와 빌드 조건 반영. iPhone 17 및 로컬 APP·WEB 확인, 경희대 정시 53경로 격리 조회. 운영·실계정·배포·스토어 보류.
