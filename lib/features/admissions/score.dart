@@ -82,10 +82,54 @@ class _Rules extends ConsumerStatefulWidget {
   ConsumerState<_Rules> createState() => _RulesState();
 }
 
+// Normalize once per fetched list. Include unit names for the university-only
+// comparison view when a rule has no link to the present-day department ID.
+String admissionSearchKey(Json rule) => [
+  rule['year'],
+  rule['university'],
+  rule['scope'],
+  rule['track'],
+  rule['phase'],
+  rule['campus'],
+  for (final f in rows(rule['fields']))
+    if (f['key'] == 'department') ...names(f['options']),
+].join(' ').toLowerCase();
+
 class _RulesState extends ConsumerState<_Rules> {
   int limit = 12;
-  bool all = false;
+  bool all = false, comparison = false;
   String query = '';
+  int? year;
+  List<Json>? source;
+  List<(Json, String)> index = [];
+  void changeMode({bool browse = false, bool history = false}) => setState(() {
+    all = browse;
+    comparison = history;
+    limit = 12;
+    query = '';
+    year = null;
+  });
+
+  void open(Json rule, Json? goal) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => NestedPage(
+          title: rule['mode'] == 'information'
+              ? '전형과 자격 확인'
+              : rule['mode'] == 'indicator'
+              ? '공식 입결 비교'
+              : rule['mode'].toString().endsWith('minimum')
+              ? '수능 최저 확인'
+              : '나의 환산점수',
+          child: rule['fields'] is List
+              ? _Calculator(widget.owner, rule, goal)
+              : _RuleDetail(widget.owner, rule),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (ref.watch(ownerProvider) != widget.owner) {
@@ -94,7 +138,13 @@ class _RulesState extends ConsumerState<_Rules> {
     final scope = widget.scope;
     final provider = _rules((
       widget.owner,
-      jsonEncode(_ruleScope(all ? null : scope)),
+      jsonEncode(
+        comparison
+            ? {'university_id': scope!['university_id']}
+            : all || scope == null
+            ? {'summary': true}
+            : _ruleScope(scope),
+      ),
     ));
     return SafeArea(
       child: SingleChildScrollView(
@@ -112,21 +162,39 @@ class _RulesState extends ConsumerState<_Rules> {
               style: AppTokens.cardTitle,
             ),
             choices(
-              ['선택한 대학·학년도', '전체 대학'],
-              all ? 1 : 0,
-              (i) => setState(() => all = i == 1),
+              [
+                '선택한 대학·학년도',
+                if (scope['university_id'] != null) '이 대학 입결 비교',
+                '전체 대학',
+              ],
+              comparison
+                  ? 1
+                  : all
+                  ? scope['university_id'] != null
+                        ? 2
+                        : 1
+                  : 0,
+              (i) => changeMode(
+                history: i == 1 && scope['university_id'] != null,
+                browse: i > 0 && (i > 1 || scope['university_id'] == null),
+              ),
             ),
           ],
-          _OfficialBrowser(widget.owner),
-          const Text('모집단위와 캠퍼스가 해당하는 전형을 직접 선택하세요. 목표 정보는 바뀌지 않아요.'),
+          if (!comparison) _OfficialBrowser(widget.owner),
+          Text(
+            comparison
+                ? '과거 학년도와 전형을 고른 뒤 당시 모집단위를 직접 선택하세요. 비교 결과는 현재 목표에 저장되지 않아요.'
+                : '모집단위와 캠퍼스가 해당하는 전형을 직접 선택하세요. 목표 정보는 바뀌지 않아요.',
+          ),
           const SizedBox(height: 12),
           TextField(
-            decoration: const InputDecoration(
-              hintText: '대학·전형·학년도',
-              prefixIcon: Icon(Icons.search),
+            key: ValueKey((all, comparison)),
+            decoration: InputDecoration(
+              hintText: comparison ? '학년도·전형·모집단위' : '대학·전형·학년도',
+              prefixIcon: const Icon(Icons.search),
             ),
             onChanged: (v) => setState(() {
-              query = v.trim();
+              query = v.trim().toLowerCase();
               limit = 12;
             }),
           ),
@@ -137,67 +205,75 @@ class _RulesState extends ConsumerState<_Rules> {
                 loading: () => const LinearProgressIndicator(),
                 error: (_, _) => retry(() => ref.invalidate(provider)),
                 data: (rules) {
-                  final matches = rules.where(
-                    (r) =>
-                        (all ||
-                            scope?['year'] == null ||
-                            scope?['year'] == r['year']) &&
-                        query
-                            .split(RegExp(r'\s+'))
-                            .every(
-                              (word) => join([
-                                r['year'],
-                                r['university'],
-                                r['scope'],
-                                r['track'],
-                                r['phase'],
-                                r['campus'],
-                              ]).contains(word),
-                            ),
-                  );
-                  if (matches.isEmpty) {
-                    return EmptyState(
-                      scope != null && !all
-                          ? '이 목표와 일치하는 전형을 확인할 수 없어요. 전체 대학에서 캠퍼스와 모집단위를 확인하고 직접 계산할 수 있어요.'
-                          : '일치하는 전형이 없어요. 다른 대학이나 학년도를 확인하세요.',
-                    );
+                  if (!identical(source, rules)) {
+                    source = rules;
+                    index = [for (final r in rules) (r, admissionSearchKey(r))];
                   }
+                  final eligible = index.where((pair) {
+                    final r = pair.$1;
+                    if (scope == null || all) return true;
+                    if (r['university_id'] != scope['university_id']) {
+                      return false;
+                    }
+                    if (comparison) {
+                      return r['has_benchmarks'] == true ||
+                          r['mode'] == 'indicator';
+                    }
+                    return scope['year'] == null || scope['year'] == r['year'];
+                  }).toList();
+                  final years =
+                      eligible
+                          .map((pair) => pair.$1['year'] as int)
+                          .toSet()
+                          .toList()
+                        ..sort((a, b) => b.compareTo(a));
+                  final words = query.split(RegExp(r'\s+'));
+                  final matches = eligible
+                      .where(
+                        (pair) =>
+                            (!comparison ||
+                                year == null ||
+                                pair.$1['year'] == year) &&
+                            words.every(pair.$2.contains),
+                      )
+                      .take(limit + 1)
+                      .toList();
                   return stack([
-                    for (final rule in matches.take(limit))
+                    if (comparison && years.isNotEmpty)
+                      choices(
+                        ['전체 연도', for (final y in years) '$y학년도'],
+                        year == null ? 0 : years.indexOf(year!) + 1,
+                        (i) => setState(() {
+                          year = i == 0 ? null : years[i - 1];
+                          limit = 12;
+                        }),
+                      ),
+                    if (matches.isEmpty)
+                      if (comparison && eligible.isEmpty)
+                        _OfficialBrowser(
+                          widget.owner,
+                          historyId: scope!['university_id'] as String,
+                        )
+                      else
+                        EmptyState(
+                          scope != null &&
+                                  !all &&
+                                  !comparison &&
+                                  eligible.isEmpty
+                              ? '선택한 학년도와 모집단위에 맞는 환산 기준이 없어요. 이 대학 입결 비교에서 과거 자료를 확인하세요.'
+                              : '일치하는 전형이 없어요. 검색어나 학년도를 확인하세요.',
+                        ),
+                    for (final (rule, _) in matches.take(limit))
                       card([
                         _heading(rule),
                         OutlinedButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (_) => NestedPage(
-                                title: rule['mode'] == 'information'
-                                    ? '전형과 자격 확인'
-                                    : rule['mode'] == 'indicator'
-                                    ? '공식 입결 비교'
-                                    : rule['mode'].toString().endsWith(
-                                        'minimum',
-                                      )
-                                    ? '수능 최저 확인'
-                                    : '나의 환산점수',
-                                child: _Calculator(
-                                  widget.owner,
-                                  rule,
-                                  !all &&
-                                          scope?['university_id'] ==
-                                              rule['university_id'] &&
-                                          scope?['year'] == rule['year']
-                                      ? scope
-                                      : null,
-                                ),
-                              ),
-                            ),
-                          ),
+                          onPressed: () =>
+                              open(rule, all || comparison ? null : scope),
                           child: Text(
-                            rule['mode'] == 'information'
-                                ? '전형과 자격 확인'
-                                : rule['mode'] == 'indicator'
+                            comparison || rule['mode'] == 'indicator'
                                 ? '공식 입결 비교'
+                                : rule['mode'] == 'information'
+                                ? '전형과 자격 확인'
                                 : rule['mode'].toString().endsWith('minimum')
                                 ? '수능 최저 확인'
                                 : rule['school'] == true
@@ -217,6 +293,53 @@ class _RulesState extends ConsumerState<_Rules> {
         ]),
       ),
     );
+  }
+}
+
+class _RuleDetail extends ConsumerWidget {
+  const _RuleDetail(this.owner, this.summary);
+  final String owner;
+  final Json summary;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(ownerProvider) != owner) {
+      return const EmptyState('계정이 바뀌었어요. 다시 열어 주세요.');
+    }
+    final provider = _rules((
+      owner,
+      jsonEncode({
+        'university_id': summary['university_id'],
+        'year': summary['year'],
+      }),
+    ));
+    return ref
+        .watch(provider)
+        .when(
+          loading: () => const LinearProgressIndicator(),
+          error: (_, _) => retry(() => ref.invalidate(provider)),
+          data: (rules) {
+            final detail = rules
+                .where(
+                  (r) =>
+                      r['fields'] is List &&
+                      [
+                        'id',
+                        'university_id',
+                        'year',
+                        'revision',
+                        'campus',
+                        'track',
+                        'scope',
+                      ].every((k) => r[k] == summary[k]),
+                )
+                .firstOrNull;
+            if (detail == null) {
+              return const EmptyState('공식 산출 기준이 달라졌어요. 목록에서 다시 선택해 주세요.');
+            }
+            return _Calculator(owner, detail, null);
+          },
+        );
   }
 }
 
@@ -256,17 +379,15 @@ class _CalculatorState extends ConsumerState<_Calculator> {
     final serial = generation;
     setState(() => loadingExam = true);
     try {
-      final data =
-          await ref.read(admissionsRpcProvider)('progress', {
-                'p_request': {
-                  'action': 'reuse',
-                  'rule_id': rule['id'],
-                  'revision': rule['revision'],
-                  'exam_id': source.id,
-                  'origin': source.origin,
-                },
-              })
-              as Json;
+      final data = await ref.read(admissionsRpcProvider)('progress', {
+        'p_request': {
+          'action': 'reuse',
+          'rule_id': rule['id'],
+          'revision': rule['revision'],
+          'exam_id': source.id,
+          'origin': source.origin,
+        },
+      }) as Json;
       if (!mounted ||
           serial != generation ||
           ref.read(ownerProvider) != owner) {
@@ -320,7 +441,7 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       examHint = null;
       values.removeWhere(
         (k, _) => RegExp(
-          r'^(g_.*|ko|math|inq[12]|type[12]|english|history|attended|kind[12]|sitting|max_ko|max_math|stream|required|exam_year|converted[12]|table_ok|math_kind|inq[12]_kind|subjects_ok|sat|science|calculus|(?:ko|math|inq[12])_max|mean|same_basis)$',
+          r'^(g_.*|ko|math|ko_pct|math_pct|inq[12]|type[12]|english|history|attended|kind[12]|sitting|max_ko|max_math|stream|required|exam_year|converted[12]|table_ok|math_kind|inq[12]_kind|subjects_ok|sat|science|calculus|(?:ko|math|inq[12])_max|mean|same_basis)$',
         ).hasMatch(k),
       );
       values['exam_kind'] = kind;
@@ -358,18 +479,17 @@ class _CalculatorState extends ConsumerState<_Calculator> {
       failed = false;
     });
     try {
-      final response =
-          await ref.read(admissionsRpcProvider)('score', {
-                'p_request': {
-                  'rule_id': rule['id'],
-                  ..._ruleScope(widget.scope),
-                  'university_id': rule['university_id'],
-                  'values': {...values},
-                  if (scenario.isNotEmpty) 'scenario': {...scenario},
-                  if (target.isNotEmpty) 'target': {...target},
-                },
-              })
-              as Json;
+      final response = await ref.read(admissionsRpcProvider)('score', {
+        'p_request': {
+          'rule_id': rule['id'],
+          'year': rule['year'],
+          ..._ruleScope(widget.scope),
+          'university_id': rule['university_id'],
+          'values': {...values},
+          if (scenario.isNotEmpty) 'scenario': {...scenario},
+          if (target.isNotEmpty) 'target': {...target},
+        },
+      }) as Json;
       if (!mounted ||
           serial != generation ||
           ended ||

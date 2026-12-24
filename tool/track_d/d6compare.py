@@ -12,6 +12,7 @@ from build import OUT, digest
 from d4_compare import SCOPE, compact, table_cells
 from rules import field
 from d6compare_r4 import comparisons as additional_comparisons
+from d6compare_r6 import comparisons as profile_comparisons
 
 REV = 'd-20261224.6'
 SRC = OUT / 'd6compare'
@@ -208,6 +209,7 @@ def additions(base):
     yield dongguk()
     yield from hongik()
     yield from additional_comparisons(REV)
+    yield from profile_comparisons(REV)
 
 
 def hongik():

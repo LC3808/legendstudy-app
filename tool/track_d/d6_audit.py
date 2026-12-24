@@ -65,7 +65,32 @@ def remaining(key,state):
     }[u]
 
 
-def summary(dest,prior,paths,r4=None):
+def disposition(row, rules):
+    """Only classify what the archived version establishes, never infer nonpublication."""
+    if row[9]==FULL:
+        return ('', '', '')
+    school,why,detail=row[0],row[17],row[18]
+    if why=='접근 실패':
+        code='E'
+    elif why in ('확정본·모집단 필요','모집단 자료 필요'):
+        code='G'
+    elif why=='공식 공지 대기':
+        code='F'
+        detail+=' · 20·32·33쪽 국수 유리한 배점과 영어·한국사만 산출'
+    else:
+        # An old promise to publish later does not prove today's notice is missing.
+        code='D'
+    evidence=[]
+    for rule in rules:
+        if rule['complete']:
+            continue
+        src=rule['source']
+        pages=','.join(map(str,src.get('pages',[])))
+        evidence.append(' '.join(filter(None,[src.get('title'),pages and pages+'쪽',src.get('section')])))
+    return (code,detail,' / '.join(dict.fromkeys(evidence)))
+
+
+def summary(dest,prior,paths,r4=None,r5=None):
     dest.mkdir(exist_ok=True,parents=True)
     base=d6.previous()
     now=d6.merge(base,d6.additions(base))
@@ -156,7 +181,21 @@ def summary(dest,prior,paths,r4=None):
     if r4:
         assert Counter(row[-3] for row in out)=={'기존 완전':209,'내부 개발':33,'추가 근거':31,'공지 대기':1}
         print('R4 to R5',Counter((row[-3],row[9]) for row in out))
-    write(dest,'quantitative','학교|UUID|원래 캠퍼스 구분|학년도|시기|전형|D5|주원인|근거 및 남은 조건|D6|완전 규칙|규칙수|목표 조회 규칙|규칙 ID|출처|R4 상태|R4 잔여 구분|R5 판정|R5 범위·차단 사유',out)
+    baseline={tuple(row.values())[:6]:row for row in read(r5/'quantitative.csv')} if r5 else {}
+    if r5:
+        assert len(baseline)==len(out)==274 and sum(x['D6']==FULL for x in baseline.values())==213
+    for row in out:
+        old=baseline.get(tuple(map(str,row[:6])),{})
+        if old:
+            assert old['D6']!=FULL or row[9]==FULL
+            assert old['R4 잔여 구분']==row[16]
+        audit=disposition(row,n[tuple(row[:6])])
+        if old:
+            row[17:19]=[old['R5 판정'],old['R5 범위·차단 사유']]
+        row.extend([old.get('D6',''),*audit])
+    for cohort in (None,'내부 개발'):
+        print('R6',cohort,Counter(row[20] for row in out if row[20] and (not cohort or row[16]==cohort)))
+    write(dest,'quantitative','학교|UUID|원래 캠퍼스 구분|학년도|시기|전형|D5|주원인|근거 및 남은 조건|D6|완전 규칙|규칙수|목표 조회 규칙|규칙 ID|출처|R4 상태|R4 잔여 구분|R5 판정|R5 범위·차단 사유|R5 상태|R6 잔여 구분|R6 남은 조건·부분 범위|R6 대조 문서·위치',out)
     print('fixed',Counter(level(n[k]) for k in b), 'new',Counter(level(n[k]) for k in n.keys()-b.keys()))
     for k in 'ABCDEF':
         print(k,Counter(r[9] for r in out if r[7]==k))
@@ -179,7 +218,7 @@ def summary(dest,prior,paths,r4=None):
               flags(r)['simulation'],len(r.get('benchmarks',[])),i,r['revision'],r.get('supersedes'),s['url'],s['sha256'],
               s.get('archive_sha256'),s.get('member'),','.join(map(str,s.get('pages',[]))),r['note'],(r.get('minimum_source') or {}).get('url')])
         for r in refs:
-            mode=('A/B 내신' if str(r.get('formula')).startswith('d5cmp_') else 'C 공식 환산점수' if r.get('basis_kind')=='manual'
+            mode=('수능 성적표 입력·등록자 위치별 성적' if r.get('formula')=='csat_profile' else 'A/B 내신' if str(r.get('formula')).startswith('d5cmp_') else 'C 공식 환산점수' if r.get('basis_kind')=='manual'
                 else '기존 교과 산식' if r['mode']=='school' else '기존 동일기준 성적표·평균 입력')
             compared.append([slot(t),site(r),r['year'],r['phase'],r['track'],r['scope'],mode,len(r['benchmarks']),
                sum(len(m['metrics']) for m in r['benchmarks']),r['id'],r['source']['url'],r['note']])

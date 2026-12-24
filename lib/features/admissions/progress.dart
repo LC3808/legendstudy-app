@@ -8,11 +8,9 @@ final _admissionRecent = FutureProvider.autoDispose.family<List<Json>, String>((
     throw const SignedOutException();
   }
   ref.watch(admissionsOverviewProvider.select((v) => v.asData?.value));
-  final result =
-      await ref.watch(admissionsRpcProvider)('progress', {
-            'p_request': {'action': 'recent'},
-          })
-          as Json;
+  final result = await ref.watch(admissionsRpcProvider)('progress', {
+    'p_request': {'action': 'recent'},
+  }) as Json;
   return rows(result['items']);
 }, retry: (_, _) => null);
 
@@ -22,6 +20,16 @@ String _minimumText(Object? status) => switch (status) {
   'unmet' => '최저 미충족',
   'unknown' => '최저 확인 필요',
   _ => '',
+};
+
+String _pendingMessage(Object? code) => switch (code) {
+  'input' => '부족한 성적이나 반영 조건을 추가해 주세요.',
+  'official' => '공식 산출 기준을 확인하고 있어요.',
+  'grades_changed' => '성적이 변경됐어요. 최신 성적으로 다시 계산해 주세요.',
+  'rule_changed' => '대학의 반영 기준이 변경됐어요. 전형을 다시 선택해 주세요.',
+  'temporary' => '일시적으로 계산하지 못했어요. 다시 시도해 주세요.',
+  'internal' => '계산을 마치지 못했어요. 잠시 후 다시 시도해 주세요.',
+  _ => '재계산 대기 · LAB 성적과 반영 조건을 확인하세요.',
 };
 
 class AdmissionRecent extends ConsumerWidget {
@@ -78,9 +86,18 @@ class _RecentPoint extends ConsumerWidget {
     final points = rows(a?['series']);
     return card([
       Text(item['title'] as String, style: AppTokens.cardTitle),
-      if (a == null)
-        const Text('재계산 대기 · LAB 성적과 반영 조건을 확인하세요.')
-      else ...[
+      if (a == null) ...[
+        Text(_pendingMessage(item['pending_reason'])),
+        if (const {
+          'temporary',
+          'internal',
+          'grades_changed',
+        }.contains(item['pending_reason']))
+          TextButton(
+            onPressed: () => ref.invalidate(_admissionRecent(owner)),
+            child: const Text('다시 계산'),
+          ),
+      ] else ...[
         Text(
           join([
             if (a['score'] != null)
@@ -95,7 +112,9 @@ class _RecentPoint extends ConsumerWidget {
         ),
         if (a['score'] == null)
           for (final p in rows(a['parts']).take(2))
-            Text('${p['label']} ${p['value']}${_partUnit(p['label'])}'),
+            Text('${p['label']} ${_partValue(p)}'),
+        if (a['score'] == null && rows(a['parts']).take(2).any(_gradePart))
+          Text(_lowerGrade, style: AppTokens.secondary),
         Text(
           join([a['period'], (a['time'] as String).split('T').first]),
           style: AppTokens.secondary,
@@ -109,7 +128,7 @@ class _RecentPoint extends ConsumerWidget {
                 Text(
                   '${(point['time'] as String).split('T').first} · ${point['period']} · ${point['score']}점',
                 ),
-                if ((point['maximum'] as num? ?? 0) > 0)
+                if (_showBar(point))
                   LinearProgressIndicator(
                     value: ((point['score'] as num) / (point['maximum'] as num))
                         .clamp(0.0, 1.0)
@@ -158,9 +177,8 @@ class _RecentPoint extends ConsumerWidget {
               if (context.mounted) ref.invalidate(_admissionRecent(owner));
             } catch (_) {
               if (context.mounted) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(const SnackBar(content: Text('다시 시도해 주세요.')));
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(const SnackBar(content: Text('다시 시도해 주세요.')));
               }
             }
           },
@@ -233,9 +251,8 @@ class _FollowState extends ConsumerState<_FollowGoal> {
         rows(r['fields']).any(
           (f) =>
               marks.containsKey(f['key']) &&
-              RegExp(
-                r'^(국어|수학|탐구 [12]|통합사회|통합과학) (표준점수|백분위)$',
-              ).hasMatch(f['label'] as String),
+              RegExp(r'^(국어|수학|탐구 [12]|통합사회|통합과학) (표준점수|백분위)$')
+                  .hasMatch(f['label'] as String),
         );
     final canAdd =
         widget.exam != null &&
@@ -276,35 +293,37 @@ class _FollowState extends ConsumerState<_FollowGoal> {
                 if (ref.read(ownerProvider) != widget.owner) return;
                 setState(() => busy = true);
                 try {
-                  final result =
-                      await ref.read(admissionsRpcProvider)('progress', {
-                            'p_request': {
-                              'action': 'follow',
-                              'goal_id': g['id'],
-                              'goal_revision': g['revision'],
-                              'rule_id': r['id'],
-                              'revision': r['revision'],
-                              'confirmed': true,
-                              'inputs': inputs,
-                              if (canAdd && verified)
-                                'supplement': {
-                                  'verified': true,
-                                  'sitting': widget.sitting,
-                                  'marks': marks,
-                                  if (share && canShare) ...{
-                                    'share': true,
-                                    'prior': widget.shared,
-                                  },
-                                },
+                  final result = await ref.read(admissionsRpcProvider)(
+                    'progress',
+                    {
+                      'p_request': {
+                        'action': 'follow',
+                        'goal_id': g['id'],
+                        'goal_revision': g['revision'],
+                        'rule_id': r['id'],
+                        'revision': r['revision'],
+                        'confirmed': true,
+                        'inputs': inputs,
+                        if (canAdd && verified)
+                          'supplement': {
+                            'verified': true,
+                            'sitting': widget.sitting,
+                            'marks': marks,
+                            if (share && canShare) ...{
+                              'share': true,
+                              'prior': widget.shared,
                             },
-                          })
-                          as Json;
+                          },
+                      },
+                    },
+                  ) as Json;
                   if (!mounted || ref.read(ownerProvider) != widget.owner) {
                     return;
                   }
                   ref.invalidate(_admissionRecent(widget.owner));
-                  status = rows(result['items']).first['pending'] == true
-                      ? '연결했어요. LAB 성적을 확인해 주세요.'
+                  final item = rows(result['items']).first;
+                  status = item['pending'] == true
+                      ? '연결했어요. ${_pendingMessage(item['pending_reason'])}'
                       : '나의 입시에 연결했어요.';
                 } catch (_) {
                   status = '시험이나 목표가 변경됐을 수 있어요. 성적을 다시 선택하고 적용 조건을 확인하세요.';
@@ -319,7 +338,8 @@ class _FollowState extends ConsumerState<_FollowGoal> {
 }
 
 class _OfficialBrowser extends ConsumerStatefulWidget {
-  const _OfficialBrowser(this.owner);
+  const _OfficialBrowser(this.owner, {this.historyId});
+  final String? historyId;
   final String owner;
   @override
   ConsumerState<_OfficialBrowser> createState() => _OfficialState();
@@ -331,6 +351,16 @@ class _OfficialState extends ConsumerState<_OfficialBrowser> {
   Json? university;
   int tab = 0, skip = 0, ticket = 0;
   bool busy = false, error = false;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.historyId != null) {
+      university = {'id': widget.historyId};
+      tab = 2;
+      load();
+    }
+  }
+
   Future<void> load() async {
     final serial = ++ticket;
     setState(() {
@@ -339,17 +369,15 @@ class _OfficialState extends ConsumerState<_OfficialBrowser> {
       items = [];
     });
     try {
-      final data =
-          await ref.read(admissionsRpcProvider)('progress', {
-                'p_request': {
-                  'action': 'catalog',
-                  if (university != null) 'university_id': university!['id'],
-                  'part': ['plan', 'ratios', 'history'][tab],
-                  'query': query,
-                  'skip': skip,
-                },
-              })
-              as Json;
+      final data = await ref.read(admissionsRpcProvider)('progress', {
+        'p_request': {
+          'action': 'catalog',
+          if (university != null) 'university_id': university!['id'],
+          'part': ['plan', 'ratios', 'history'][tab],
+          'query': query,
+          'skip': skip,
+        },
+      }) as Json;
       if (!mounted ||
           serial != ticket ||
           ref.read(ownerProvider) != widget.owner) {
@@ -368,32 +396,38 @@ class _OfficialState extends ConsumerState<_OfficialBrowser> {
   }
 
   @override
-  Widget build(BuildContext context) => ExpansionTile(
-    tilePadding: EdgeInsets.zero,
-    title: const Text('공식 모집인원 · 반영비율 · 입결'),
-    onExpansionChanged: (open) {
-      if (open && schools.isEmpty) load();
-    },
-    children: [
-      if (university == null) ...[
-        TextField(
-          decoration: const InputDecoration(hintText: '대학명 검색'),
-          onChanged: (v) => setState(() => filter = v.trim()),
+  Widget build(BuildContext context) => widget.historyId != null
+      ? stack(_body())
+      : ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: const Text('공식 모집인원 · 반영비율 · 입결'),
+          onExpansionChanged: (open) {
+            if (open && schools.isEmpty) load();
+          },
+          children: _body(),
+        );
+
+  List<Widget> _body() => [
+    if (university == null) ...[
+      TextField(
+        decoration: const InputDecoration(hintText: '대학명 검색'),
+        onChanged: (v) => setState(() => filter = v.trim()),
+      ),
+      for (final u
+          in schools
+              .where((e) => e['name'].toString().contains(filter))
+              .take(12))
+        ListTile(
+          title: Text(u['name'] as String),
+          onTap: () {
+            university = u;
+            skip = 0;
+            query = '';
+            load();
+          },
         ),
-        for (final u
-            in schools
-                .where((e) => e['name'].toString().contains(filter))
-                .take(12))
-          ListTile(
-            title: Text(u['name'] as String),
-            onTap: () {
-              university = u;
-              skip = 0;
-              query = '';
-              load();
-            },
-          ),
-      ] else ...[
+    ] else ...[
+      if (widget.historyId == null) ...[
         TextButton(
           onPressed: () {
             ticket++;
@@ -410,70 +444,76 @@ class _OfficialState extends ConsumerState<_OfficialBrowser> {
           skip = 0;
           load();
         }),
-        Text(
-          tab == 2
-              ? '공식 발표 당시의 모집단위와 전형별 수치예요.'
-              : '2028학년도 시행계획 · 바뀔 수 있어요. 비율만으로 점수를 계산하지 않아요.',
-          style: AppTokens.secondary,
+      ] else if (items.isNotEmpty)
+        const Text('공식 입결 조회만 가능'),
+      Text(
+        tab == 2
+            ? '공식 발표 당시의 모집단위와 전형별 수치예요.'
+            : '2028학년도 시행계획 · 바뀔 수 있어요. 비율만으로 점수를 계산하지 않아요.',
+        style: AppTokens.secondary,
+      ),
+      TextField(
+        decoration: InputDecoration(
+          hintText: '학과 또는 전형',
+          suffixIcon: IconButton(
+            onPressed: () {
+              skip = 0;
+              load();
+            },
+            icon: const Icon(Icons.search),
+            tooltip: '조회',
+          ),
         ),
-        TextField(
-          decoration: InputDecoration(
-            hintText: '학과 또는 전형',
-            suffixIcon: IconButton(
+        onChanged: (v) => query = v,
+        onSubmitted: (_) {
+          skip = 0;
+          load();
+        },
+      ),
+      if (!busy && !error && items.isEmpty)
+        Text(
+          widget.historyId != null && query.isEmpty && skip == 0
+              ? '이 대학의 공식 입결 자료가 없어요.'
+              : '확인된 자료가 없어요.',
+        ),
+      for (final row in items.take(20))
+        card([
+          Text(
+            join([row['year'], row['campus'], row['unit']]),
+            style: AppTokens.cardTitle,
+          ),
+          Text(join([row['phase'], row['track']])),
+          Text(
+            join([
+              if (row['places'] != null) '${row['places']}명',
+              row['basis'],
+              row['summary'],
+            ]),
+          ),
+          if (row['url'] != null) link(row['url'], '공식 자료 확인'),
+        ]),
+      Wrap(
+        children: [
+          if (skip > 0)
+            TextButton(
               onPressed: () {
-                skip = 0;
+                skip -= 20;
                 load();
               },
-              icon: const Icon(Icons.search),
-              tooltip: '조회',
+              child: const Text('이전'),
             ),
-          ),
-          onChanged: (v) => query = v,
-          onSubmitted: (_) {
-            skip = 0;
-            load();
-          },
-        ),
-        if (!busy && !error && items.isEmpty) const Text('확인된 자료가 없어요.'),
-        for (final row in items.take(20))
-          card([
-            Text(
-              join([row['year'], row['campus'], row['unit']]),
-              style: AppTokens.cardTitle,
+          if (items.length > 20)
+            TextButton(
+              onPressed: () {
+                skip += 20;
+                load();
+              },
+              child: const Text('다음'),
             ),
-            Text(join([row['phase'], row['track']])),
-            Text(
-              join([
-                if (row['places'] != null) '${row['places']}명',
-                row['basis'],
-                row['summary'],
-              ]),
-            ),
-            if (row['url'] != null) link(row['url'], '공식 자료 확인'),
-          ]),
-        Wrap(
-          children: [
-            if (skip > 0)
-              TextButton(
-                onPressed: () {
-                  skip -= 20;
-                  load();
-                },
-                child: const Text('이전'),
-              ),
-            if (items.length > 20)
-              TextButton(
-                onPressed: () {
-                  skip += 20;
-                  load();
-                },
-                child: const Text('다음'),
-              ),
-          ],
-        ),
-      ],
-      if (busy) const LinearProgressIndicator(),
-      if (error) TextButton(onPressed: load, child: const Text('다시 시도')),
+        ],
+      ),
     ],
-  );
+    if (busy) const LinearProgressIndicator(),
+    if (error) TextButton(onPressed: load, child: const Text('다시 시도')),
+  ];
 }

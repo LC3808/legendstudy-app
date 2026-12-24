@@ -1346,6 +1346,21 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
                   100 + MediaQuery.textScalerOf(context).scale(64),
                 ),
                 enabled: !busy,
+                buildCounter:
+                    (
+                      context, {
+                      required currentLength,
+                      required isFocused,
+                      required maxLength,
+                    }) {
+                      final hint =
+                          currentLength >= 180 && text.text.contains('\n');
+                      return Text(
+                        '${hint ? "줄바꿈 포함 · " : ""}$currentLength/$maxLength',
+                        textAlign: TextAlign.end,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      );
+                    },
                 maxLength: 200,
                 minLines: 3,
                 maxLines: 5,

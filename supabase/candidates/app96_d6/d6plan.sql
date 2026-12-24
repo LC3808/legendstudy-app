@@ -9,6 +9,19 @@ declare
  has_b boolean:=false; sports boolean:=coalesce(r->>'arts_only'='true',false);
  affected numeric:=0; uncertain boolean:=false; item record; areas text[]:='{}';
 begin
+ if f='plan_pair_pending' then
+  if v?'ko' and v?'math' then
+   parts:=jsonb_build_object('국어·수학 가중합',greatest(
+    (v->>'ko')::numeric*1.2+(v->>'math')::numeric*1.4,
+    (v->>'ko')::numeric*1.4+(v->>'math')::numeric*1.2));
+  else missing:=array_append(missing,'국어·수학 표준점수');end if;
+  if v?'g_en' then parts:=parts||jsonb_build_object('영어 가산점',r->'english'->((v->>'g_en')::int-1));
+  else missing:=array_append(missing,'영어 등급');end if;
+  if v?'history' then parts:=parts||jsonb_build_object('한국사 가산점',r->'history'->((v->>'history')::int-1));
+  else missing:=array_append(missing,'한국사 등급');end if;
+  return jsonb_build_object('score',null,'parts',parts,
+    'missing',array_append(missing,'2028 수능 성적 발표 후 공지될 탐구 변환표가 필요해요.'));
+ end if;
  if f='standard_plan' then
   checked:=app96_private.d_exam(r,v,null);
   -- The guide may change. Its provisional status belongs in the plan label.

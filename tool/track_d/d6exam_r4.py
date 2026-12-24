@@ -10,7 +10,7 @@ DOCS = {
     'hy': ('hyt4.pdf','e3b4d4f40c51f3f1ff67cc0b70518e21d7f9f04c3bbfc15a4ba0f658537b1401',
            'https://go.hanyang.ac.kr/file/download.do?menu=boardfile&file_no=3798','2026-12-24',[1,2,4,5]),
     'hyg': ('hyg4.pdf','b8a6e430e84268a97803a35d4c9769c7464a7f289ff63e3b71e646c433f1ca0c',
-            'https://go.hanyang.ac.kr/file/download.do?menu=boardfile&file_no=3653',None,[44,47,48]),
+            'https://go.hanyang.ac.kr/file/download.do?menu=boardfile&file_no=3653',None,[9,10,26,32,34,44,45,46,47,48,49]),
     'ewha': ('ewha4.pdf','f87a275fe526851a930136ee61efc330797beac26688bd71aaa6b17db9714837',
              'https://admission.ewha.ac.kr/upload/BBS0004/20261214161257P769KT.PDF', '2026-12-14', [1,2,3,4,5,6,8]),
     'knu': ('knu4.xlsx','b79a10d6a6f1de49a7b761bbeb71eb11324658142d7b8f6ed01f61f0f9e56a17',
@@ -158,12 +158,21 @@ def upgrades(base,candidate):
                     row['note']+=' 자연 산식에는 과탐 과목별 6%를 가산해요.'
             elif family=='hy':
                 row['source']=dict(verify('hyg')[1],title='한양대학교 2027학년도 정시 모집요강',
-                                   section='영어·한국사 배점 및 12월 24일 계열별 산출식·탐구표',conversion=conv)
+                                   section='수능 배점(책자 38~39쪽)·영어와 한국사(40쪽)·12월 24일 산출식과 탐구표',conversion=conv)
+                # The English and history tables are on the 1,000-point CSAT
+                # scale. The December coefficients already include the 90% share.
+                row['maximum']=900
+                assert row['english']==([100,96,90,82,72,60,46,30,12] if branch=='hum'
+                                        else [100,98,94,88,80,70,58,44,28])
+                assert row['history']==[min(0,(3 if branch=='hum' else 4)-g)/10 for g in range(1,10)]
+                row['note']+=' 수능 기본 배점은 900점이에요. 선발 총점 1,000점 중 학생부종합평가 100점은 별도예요. 탐구는 가산 후 높은 과목에 1.2배, 낮은 과목에 0.8배를 적용해요.'
                 if branch=='hum':
-                    option('stream','모집단위 구분','인문 가군','인문 나군','상경 가군','상경 나군','상경 다군')
+                    row['scope']='인문·상경계열(영화·의류·실내건축디자인·한양인터칼리지 포함)'
+                    option('stream','모집단위 구분','인문 가군·연극영화학과(영화)','인문 나군',
+                           '상경 가군·의류·실내건축디자인','상경 나군','다군 한양인터칼리지학부')
                 else:
                     option('stream','모집단위 구분','자연 가군(간호 제외)','자연 나군','가군 간호학과')
-                row['note']+=' 가산 후 높은 탐구에 1.2배, 낮은 탐구에 0.8배를 적용해요. 1,000점 기준이며 이후 전형별 반영률 적용 전이에요.'
+                    row['note']+=' 과탐 한 과목마다 가군은 1%, 나군은 3%를 가산해 최대 902.25점과 906.75점까지 가능해요. 간호학과는 가산이 없어요.'
             elif family=='hufs':
                 row['source']=dict(verify('hufsg')[1],title='한국외국어대학교 2027학년도 정시모집요강',
                            section='영역별 반영비율·등급표·6단계 산출',conversion=conv)

@@ -2,7 +2,7 @@
 import re
 import sys
 from pathlib import Path
-import d6_plans
+import d6_plans, d6_display
 import d5, d6_scope, d6focus, d6school, d6exam, d6compare
 from d5 import once, digest, encode
 from d6focus import ALIASES
@@ -70,7 +70,7 @@ def functions():
  end if;
  if not (v ?| array['attended','g_ko'""")
     code=once(code,"when r->>'mode' like 'x28%' then app96_private.x28(r,v)",
-              "when r->>'formula' in ('standard_plan','plan_ab','plan_top3','plan_units') then app96_private.d6plan(r,v) when r->>'mode' like 'x28%' then app96_private.x28(r,v)")
+              "when r->>'formula' in ('standard_plan','plan_ab','plan_top3','plan_units','plan_pair_pending') then app96_private.d6plan(r,v) when r->>'mode' like 'x28%' then app96_private.x28(r,v)")
     code=once(code,"select jsonb_agg(jsonb_build_object('scale',scale,'year',t->'grade'",
               """select jsonb_agg(case when r->>'formula'='plan_ab' then
      jsonb_strip_nulls(jsonb_build_object('band',case b->>'course_profile'
@@ -111,8 +111,11 @@ def functions():
          where m.id=rec.unit_id and m.university_id=rec.university_id and m.year=rec.year),
          rec.rule->>'scope') else rec.rule->>'scope' end""")
     code=once(code,'from app96_private.d5_rules d where exists(', 'from app96_private.d5_rules d where d.id=any(array['+','.join(map(repr,ALIASES))+']) or exists(')
-    return once(code,'then a:=app96_private.d6_refresh',"""and exists(select from app96_private.d6_rules live where live.id=rec.rule_id)
+    code=once(code,'then a:=app96_private.d6_refresh',"""and exists(select from app96_private.d6_rules live where live.id=rec.rule_id)
    then a:=app96_private.d6_refresh""")
+
+
+    return d6_display.integrate(code)
 
 
 def build(dest):
@@ -163,7 +166,7 @@ revoke execute on function app96_private.d5_score(jsonb),app96_private.d5_progre
 grant execute on function app96_private.d6_score(jsonb),app96_private.d6_progress(jsonb) to authenticated;
 """
     install='\n'.join(["begin;\nset local lock_timeout='3s';",pre,ddl,scope,sql('focus'),
-        sql('d6plan'),sql('d6school'),sql('d6exam'),sql('d6compare'),sql('d6_selected'),functions(),acl,post,'commit;\n'])
+        sql('d6_display'),sql('d6plan'),sql('d6school'),sql('d6exam'),sql('d6compare'),sql('d6_selected'),functions(),acl,post,'commit;\n'])
     withdraw=shift((OUT/'04_withdraw.sql').read_text())
     files={'00_before_d5':guard,'01_preflight':pre,'02_install':install,'03_postflight':post,'04_withdraw':withdraw}
     # The APP92 contract is independent of Track D. Keep its atomic guard,
@@ -184,4 +187,4 @@ grant execute on function app96_private.d6_score(jsonb),app96_private.d6_progres
 
 
 if __name__=='__main__':
-    build(Path(sys.argv[1]) if len(sys.argv)>1 else OUT.parent/'app96_d6_r5')
+    build(Path(sys.argv[1]) if len(sys.argv)>1 else OUT.parent/'app96_d6_r6')

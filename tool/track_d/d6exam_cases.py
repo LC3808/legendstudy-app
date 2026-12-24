@@ -174,16 +174,27 @@ for bad in [dict(subject1=0),dict(subject1=2),dict(science1=69),dict(science2=74
 for k in v:
     check(gist,omit(v,k))
 
-# Ewha, official worked examples pages 2–6. Table entries are from the
-# December 14 notice, including separate social and science denominators.
+# Hanyang. Compute each composite independently at 1,000 and apply 90% once.
 v=dict(ko=119,math=129,inq1=86,inq2=92,kind1=1,kind2=2,english=2,history=2)
-for key,scores in [('hum',[831.4901,821.283605,830.20503,822.039834,822.993591]),
-                   ('nat',[844.765245,833.499838,843.441957])]:
+for key,scores in [('hum',[821.8901,811.683605,820.60503,812.439834,813.393591]),
+                   ('nat',[834.965245,823.699838,833.641957])]:
     rid='adiga-2027-203-'+key
     check(rid,v)
     for stream,score in enumerate(scores,1):
         check(rid,dict(v,stream=stream),score)
         check(rid,dict(v,stream=stream,inq1=92,inq2=86,kind1=2,kind2=1),score)
+        top=dict(v,stream=stream,ko=139,math=139,english=1,history=1,inq1=100,inq2=100,kind1=2)
+        ceiling=[902.25,906.75,900][stream-1] if key=='nat' else 900
+        check(rid,top,ceiling,maximum=900,parts=[dict(label='영어',value=90)])
+        check(rid,dict(top,kind1=1,kind2=1),900,maximum=900)
+        first=5 if key=='nat' else 4
+        check(rid,dict(top,history=first),round(ceiling-.09,2),maximum=900,
+              parts=[dict(label='한국사',value=-.09)])
+        check(rid,dict(top,history=first-1),ceiling,maximum=900)
+        check(rid,dict(top,english=2),round(ceiling-(1.8 if key=='nat' else 3.6),2),maximum=900,
+              parts=[dict(label='영어',value=88.2 if key=='nat' else 86.4)])
+# Ewha, official worked examples pages 2–6. Table entries are from the
+# December 14 notice, including separate social and science denominators.
 ew='adiga-2027-163-'
 check(ew+'hum',v,924.03742)
 check(ew+'nat',dict(v,kind1=2),939.92848)

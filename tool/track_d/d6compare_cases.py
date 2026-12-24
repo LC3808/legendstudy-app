@@ -95,7 +95,8 @@ if __name__ == '__main__':
     else:
         before = d5.previous()
         base = d5.merge(before, d5.additions(before))
-        rules = list(additions(base))
+        # R6 ranked profiles and SW grades have separate end-to-end RPC cases.
+        rules = [r for r in additions(base) if r['formula'] != 'csat_profile' and r['id'] != 'd6-ref-hufs25-sw']
     count = 0
     stats = Counter()
     routes = set()

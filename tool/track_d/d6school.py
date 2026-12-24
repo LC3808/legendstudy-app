@@ -104,6 +104,7 @@ def archive_members():
     members = {}
     wanted = {u+'대학교'+v[0] for u,v in PLANS.items()} | {
         '명지대학교[서울][제2캠퍼스]', '홍익대학교[세종][제2캠퍼스]'}
+    wanted.add('서강대학교[서울][본교]')
     wanted.update(u+'대학교'+key for u,key,*_ in CHECKS_ONLY)
     for part,(file_id,sn,expected) in ARCHIVES.items():
         filename = PRIVATE / f'd5special/ad{part}.zip'
@@ -277,6 +278,8 @@ def refine(rows):
 
 def additions(base):
     members = archive_members()
+    from d6_plans import pending_exam
+    yield pending_exam(base,members)
     # CAU already has an official, revised campus plan. Preserve it and the
     # original minimum source instead of replacing them with the earlier bundle.
     for suffix in ('622-10','623-3','623-4'):

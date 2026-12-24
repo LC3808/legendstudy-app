@@ -1,6 +1,32 @@
 part of 'admissions.dart';
 
-String _partUnit(Object? label) => '$label'.endsWith('학점') ? '학점' : '점';
+// Old responses may have no unit. An unlabelled number is safer than a guessed score.
+String _partValue(Json part) {
+  final value = part['value'];
+  if (value == null) return '';
+  final unit = part['unit'] as String? ?? '';
+  final shown = unit == '등급' && value is num && value == value.truncate()
+      ? value.toStringAsFixed(1)
+      : '$value';
+  return '$shown$unit';
+}
+
+bool _gradePart(Json part) =>
+    part['unit'] == '등급' && part['direction'] == 'lower';
+const _lowerGrade = '등급은 숫자가 작을수록 좋아요.';
+
+bool _withinMaximum(Object? score, Object? maximum) =>
+    score is num && maximum is num && maximum > 0 && score >= 0;
+
+bool _showBar(Json row) => _withinMaximum(row['score'], row['maximum']);
+
+bool _benchmarkBar(Json row) =>
+    row['lower'] != true &&
+    row['unit'] != '등급' &&
+    _withinMaximum(row['mine'], row['maximum']) &&
+    _withinMaximum(row['value'], row['maximum']) &&
+    (row['mine'] as num) <= (row['maximum'] as num) &&
+    (row['value'] as num) <= (row['maximum'] as num);
 
 Widget _basis(Json rule) {
   final source = rule['source'] as Json? ?? {};
@@ -63,17 +89,19 @@ class AdmissionScoreResult extends StatelessWidget {
         Text(
           join([
             '$value점',
-            if (maximum != null) '$maximum점 만점',
+            if (maximum != null && maximum > 0) '$maximum점 기준',
             if (delta != null) '현재 대비 ${_delta(delta)}',
           ]),
           style: AppTokens.sectionTitle.copyWith(color: color),
         ),
-        if (maximum != null)
+        if (_withinMaximum(value, maximum))
           AdmissionImprovementBar(
-            value: value.toDouble(),
+            value: value.clamp(0, maximum!).toDouble(),
             maximum: maximum.toDouble(),
             color: color,
           ),
+        if (maximum != null && maximum > 0 && value > maximum)
+          Text('기준점을 넘는 가산점은 숫자에만 반영했어요.', style: AppTokens.caption),
       ]),
     );
   }
@@ -121,15 +149,13 @@ class AdmissionScoreResult extends StatelessWidget {
       ),
       if (parts.isNotEmpty)
         _details('$label · 반영점수', [
+          if (parts.any(_gradePart))
+            Text(_lowerGrade, style: AppTokens.secondary),
           for (final p in parts)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                join([
-                  p['label'],
-                  if (p['value'] != null)
-                    '${p['value']}${_partUnit(p['label'])}',
-                ]),
+                join([p['label'], if (p['value'] != null) _partValue(p)]),
               ),
             ),
         ]),
@@ -194,34 +220,25 @@ class AdmissionScoreResult extends StatelessWidget {
             Text(
               result['actual']['score'] == null
                   ? '표시한 항목만 계산했어요. 전형 총점은 제공되지 않아요.'
-                  : '막대는 만점 대비 반영점수예요. 길수록 점수가 높아요. 표시한 항목만 계산하며 합격을 예측하지 않아요.',
+                  : _showBar(result['actual'] as Json)
+                  ? '막대는 공식 기준점 대비 반영점수예요. 표시한 항목만 계산하며 합격을 예측하지 않아요.'
+                  : '표시된 정량 항목의 점수예요. 반영 범위는 공식 반영 방식에서 확인하세요.',
               style: AppTokens.caption,
             ),
         ]),
       card([
         if (refs.isNotEmpty) ...[
           const Text('공식 입결과 내 성적', style: AppTokens.cardTitle),
+          const Text('공식 입결 비교 가능'),
           Text(refs.first['basis'] as String),
           for (final r in refs) ...[
             const Divider(),
             Text(r['label'] as String, style: AppTokens.cardTitle),
             for (final k in ['mine', 'value']) ...[
               Text('${k == "mine" ? "내 성적" : "공식 입결"} ${r[k]}${r["unit"]}'),
-              if (r['lower'] != true)
+              if (_benchmarkBar(r))
                 LinearProgressIndicator(
-                  value:
-                      ((r[k] as num) /
-                              (r['unit'] == '점'
-                                  ? (rows(result['rule']['fields'])
-                                                .where(
-                                                  (f) => f['key'] == 'mean',
-                                                )
-                                                .firstOrNull?['max']
-                                            as num? ??
-                                        700)
-                                  : 100))
-                          .clamp(0.0, 1.0)
-                          .toDouble(),
+                  value: (r[k] as num) / (r['maximum'] as num),
                   color: k == 'mine'
                       ? AppTokens.analysisActual
                       : AppTokens.analysisOfficial,
@@ -240,8 +257,8 @@ class AdmissionScoreResult extends StatelessWidget {
         ] else if (result['rule']['mode'] == 'indicator')
           Text(
             result['rule']['basis_kind'] != null
-                ? '성적 기준과 모집단위를 확인하고 일치 여부를 선택하세요.'
-                : '2026학년도 수능 성적표와 같은 모집단위를 선택해 주세요.',
+                ? '성적이나 기준 확인이 더 필요해요. 과거 모집단위와 공식 산출 기준을 확인하세요.'
+                : '${result['rule']['year']}학년도 수능 성적표와 같은 모집단위를 선택해 주세요.',
           )
         else if (!const {
           'information',

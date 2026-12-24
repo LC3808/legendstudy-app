@@ -469,6 +469,24 @@ void main() {
     expect(t.testTextInput.isVisible, isFalse);
     expect(find.text('맛있다~\n스파게티!'), findsOneWidget);
   });
+  testWidgets('meal counter explains newlines only near the limit', (t) async {
+    await mount(t, const MealComposePage(), FakeMeals());
+    final field = find.byType(TextField);
+    for (final length in [179, 180, 200, 201]) {
+      await t.enterText(field, '한\n${"가" * (length - 2)}');
+      await t.pumpAndSettle();
+      final n = length.clamp(0, 200);
+      expect(
+        find.text('${length >= 180 ? "줄바꿈 포함 · " : ""}$n/200'),
+        findsOneWidget,
+      );
+    }
+    await t.enterText(field, '가' * 200);
+    await t.pumpAndSettle();
+    expect(find.text('200/200'), findsOneWidget);
+    expect(find.textContaining('줄바꿈 포함'), findsNothing);
+  });
+
   testWidgets('posting closes the keyboard and preserves line breaks', (
     t,
   ) async {

@@ -2,7 +2,8 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
-from d5region import PRIVATE
+from d5region import PRIVATE, source_plan
+from rules import CHECK, field
 
 YS = 'c80faf0d9a54e490b521ce7e15c664790c2c0fdfa79f27a65b506d594ac4b7ca'
 DK = '3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140'
@@ -85,3 +86,24 @@ def additions(base):
                 yield row
             continue
         yield r
+
+
+def pending_exam(base,members):
+    old=base['p28-561-8']
+    assert old['track']=='수능(농어촌학생)' and old['year']==2028 and not old['complete']
+    r=deepcopy(old)
+    source_plan(r,members,'[서울][본교]',[20,32,33])
+    assert r['source']['sha256']=='091d56a3a3828fec0ed38a40aa4ed28dfbb01b95787b11e9b31b3ebb54ec1ea7'
+    r['source']['section']='나군 농어촌학생 · 정시 1유형 A/B · 영어 및 한국사 가산점'
+    r.update(id='d6r-sg-rural',supersedes=old['id'],revision='d-20261224.6',
+             mode='d6exam',formula='plan_pair_pending',maximum=None,
+             english=[50,49.5,48.5,47,45,42.5,39.5,36,32],history=[50,50,50,50,49.5,49,48.5,48,47.5])
+    r['note']=('나군 농어촌학생은 A·B 중 높은 국어·수학 가중합에 영어·한국사 가산점과 탐구 변환점수 합의 40%를 더해요. '
+               '2028 수능 이후 탐구표 발표 전까지 확인된 항목만 보여 드려요. '+old['note'])
+    r['fields']+=[field('ko','국어 표준점수',0,200),field('math','수학 표준점수',0,200)]
+    for key,label in [('rural','농어촌 중·고 6년과 부모 포함 거주 또는 초·중·고 12년과 본인 거주 등 요강의 연속 이수·거주 조건을 충족하나요?'),
+                      ('required','국어·수학·영어·통합사회·통합과학·한국사에 모두 응시했나요?')]:
+        r['fields'].append(field(key,label,options=CHECK))
+        r['checks'][key]=label
+    assert len({x['key'] for x in r['fields']})==len(r['fields'])
+    return r

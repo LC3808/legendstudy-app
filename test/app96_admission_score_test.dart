@@ -115,7 +115,7 @@ const _actual = <String, dynamic>{
   'score': 816,
   'maximum': 900,
   'parts': [
-    {'label': '국어', 'value': 200},
+    {'label': '국어', 'value': 200, 'unit':'점'},
   ],
   'minimum': {
     'status': 'met',
@@ -248,6 +248,222 @@ void main() {
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
+  testWidgets(
+    'R6 typed parts, no fictitious maximum or ambiguous legacy unit',
+    (t) async {
+      const parts = <Json>[
+        {'label': '교과 반영점수', 'value': 87.84, 'unit': '점'},
+        {'label': '석차등급 가중평균', 'value': 2, 'unit': '등급', 'direction': 'lower'},
+        {'label': '반영 과목 수', 'value': 15, 'unit': '과목'},
+        {'label': '미인정 결석 환산 일수', 'value': 0, 'unit': '일'},
+        {'label': '봉사 만점까지 남은 시간', 'value': 15, 'unit': '시간'},
+        {'label': '반영 학점', 'value': 20, 'unit': '학점'},
+        {'label': '이수단위 합계', 'value': 25, 'unit': '이수단위'},
+        {'label': '반영 계수', 'value': 1.2, 'unit': ''},
+        {'label': '배수', 'value': 3, 'unit': '배'},
+        {'label': '반영 비율', 'value': 80, 'unit': '%'},
+        {'label': '이전 자료', 'value': 7},
+      ];
+      await _start(
+        t,
+        390,
+        (_, _) async => {},
+        _Events(),
+        child: AdmissionScoreResult({
+          'rule': _rule,
+          'actual': {
+            ..._actual,
+            'maximum': null,
+            'score': 87.84,
+            'parts': parts,
+          },
+        }, onView: (_) {}),
+      );
+      expect(find.textContaining('막대'), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      await _tap(t, '현재 성적 · 반영점수');
+      for (final (i, value) in [
+        '87.84점',
+        '2.0등급',
+        '15과목',
+        '0일',
+        '15시간',
+        '20학점',
+        '25이수단위',
+        '1.2',
+        '3배',
+        '80%',
+        '7',
+      ].indexed) {
+        expect(find.text('${parts[i]["label"]} · $value'), findsOneWidget);
+      }
+      expect(find.textContaining('숫자가 작을수록'), findsOneWidget);
+      await _shot(t, 'app-r6-units');
+    },
+  );
+  if (admissionsScoreEnabled) {
+    testWidgets(
+      'R6 goal chooses its university history without passing present-day IDs',
+      (t) async {
+        const goal = <String, dynamic>{
+          'id': 'qa',
+          'name': '부산대학교',
+          'university_id': 'u',
+          'year': 2028,
+          'unit_id': 'now',
+          'unit': '기계공학부',
+          'track_ids': ['2028'],
+          'campus_id': 'present',
+        };
+        final old = <String, dynamic>{
+          ..._rule,
+          'mode': 'indicator',
+          'basis_kind': 'manual',
+          'school': false,
+          'university_id': 'u',
+          'university': '부산대학교',
+          'year': 2025,
+          'scope': '공식 입결 비교용 합성 자료',
+          'stage': 'statistics',
+          'has_benchmarks': true,
+          'fields': [
+            {
+              'label': '당시 모집단위',
+              'key': 'department',
+              'min': 0,
+              'max': 1,
+              'step': 1,
+              'options': ['기계공학부', '전기공학과'],
+            },
+            {
+              'label': '공식 환산점수',
+              'key': 'mean',
+              'min': 0,
+              'max': 100,
+              'step': 1,
+            },
+            {
+              'label': '같은 기준인가요?',
+              'key': 'same_basis',
+              'min': 0,
+              'max': 1,
+              'step': 1,
+              'options': ['확인 전', '동일 기준'],
+            },
+          ],
+        };
+        final requests = <Json>[];
+        await _start(
+          t,
+          390,
+          (name, args) async {
+            expect(name, 'score');
+            final r = args['p_request'] as Json;
+            requests.add(r);
+            if (r['rule_id'] != null) {
+              return {
+                'rule': old,
+                'actual': _actual,
+                'benchmarks': [
+                  {
+                    'label': '공식 평균',
+                    'basis': '동일 모집단·9등급제 (합성)',
+                    'value': 78,
+                    'mine': 80,
+                    'unit': '점',
+                    'delta': 2,
+                    'source': 'https://example.org',
+                    'lower': false,
+                  },
+                ],
+              };
+            }
+            return {
+              'rules': r['year'] == 2028
+                  ? <Json>[]
+                  : [
+                      old,
+                      {...old, 'university_id': 'other', 'university': '다른 대학'},
+                    ],
+            };
+          },
+          _Events(),
+          child: const AdmissionScoreButton(scope: goal),
+        );
+        await _tap(t, '나의 환산점수');
+        await _tap(t, '이 대학 입결 비교');
+        expect(requests.last, {'university_id': 'u'});
+        expect(find.textContaining('다른 대학'), findsNothing);
+        await _tap(t, '2025학년도');
+        await _shot(t, 'app-r6-history');
+        await _tap(t, '공식 입결 비교');
+        await _tap(t, '기계공학부');
+        await t.enterText(find.byType(TextFormField).first, '80');
+        await _tap(t, '동일 기준');
+        final confirm = find.widgetWithText(FilledButton, '공식 입결 비교').last;
+        await _reveal(t, confirm);
+        await t.tap(confirm);
+        await t.pumpAndSettle();
+        expect(
+          requests.last.keys,
+          unorderedEquals(['year', 'rule_id', 'university_id', 'values']),
+        );
+        expect(requests.last['year'], 2025);
+        expect(requests.last['values']['department'], 0);
+        expect(requests.last['values']['same_basis'], 1);
+        expect(find.text('공식 입결 비교 가능'), findsOneWidget);
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        expect(find.text('이 목표의 변화 기록'), findsNothing);
+        await _shot(t, 'app-r6-comparison');
+      },
+    );
+    testWidgets('R6 home uses server units and actionable refresh errors', (
+      t,
+    ) async {
+      await _start(
+        t,
+        390,
+        (_, _) async => {
+          'items': [
+            {
+              'title': '목표 1',
+              'latest': {
+                'period': '누적',
+                'time': '2026-12-24T10:00',
+                'parts': [
+                  {'label': '반영 과목 수', 'value': 15, 'unit': '과목'},
+                  {'label': '봉사', 'value': 15, 'unit': '시간'},
+                ],
+              },
+            },
+            for (final code in [
+              'input',
+              'official',
+              'grades_changed',
+              'rule_changed',
+              'temporary',
+              'internal',
+            ])
+              {'title': '계산 대기', 'pending': true, 'pending_reason': code},
+          ],
+        },
+        _Events(),
+        child: const AdmissionRecent(),
+      );
+      expect(find.text('반영 과목 수 15과목'), findsOneWidget);
+      expect(find.text('봉사 15시간'), findsOneWidget);
+      for (final message in [
+        '부족한 성적',
+        '공식 산출 기준',
+        '성적이 변경',
+        '반영 기준이 변경',
+        '일시적으로',
+        '마치지 못했어요',
+      ]) {
+        expect(find.textContaining(message), findsOneWidget);
+      }
+    });
+  }
   const delta = String.fromEnvironment('D2_REPLAY');
   if (delta.isNotEmpty) {
     final input = jsonDecode(File(delta).readAsStringSync()) as Json;
@@ -927,7 +1143,9 @@ void main() {
         if (rows(actual['parts']).isNotEmpty) {
           await _tap(t, '현재 성적 · 반영점수');
           for (final p in rows(actual['parts'])) {
-            expect(find.text('${p['label']} · ${p['value']}점'), findsOneWidget);
+            final n=p['value'] as num;
+            final value=p['unit']=='등급' && n==n.truncate()?n.toStringAsFixed(1):'$n';
+            expect(find.text("${p['label']} · $value${p['unit']??''}"), findsOneWidget);
           }
           await _shot(t, '$prefix-parts');
           await _tap(t, '현재 성적 · 반영점수');

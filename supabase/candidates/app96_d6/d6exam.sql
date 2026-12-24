@@ -18,6 +18,13 @@ declare
  i int; group_id int; domain_id int; pct int;
  parts jsonb:='{}'; missing text[]:='{}'; score numeric;
 begin
+ if family='hy' then
+   -- Hanyang guide pp.38–40. Convert the 1,000-point English and
+   -- Korean history tables once. Korean, math and inquiry in the Dec 24
+   -- notice already use the final 900-point CSAT allocation.
+   en:=en*.9;
+   hist:=hist*.9;
+ end if;
  if art then
    if v->>'english'='10' then en:=0; end if;
    if sitting=0 then missing:=array_append(missing,'응시한 영역'); end if;
