@@ -61,7 +61,7 @@ void main() {
       );
       addTearDown(subscription.close);
       expect(await container.read(applicationLabelsProvider.future), [
-        '한국교원대학교 · 학과',
+        (id: 'university', label: '한국교원대학교 · 학과'),
       ]);
       await repository.delete('application');
       container.invalidate(applicationsProvider);
@@ -139,7 +139,8 @@ void main() {
                 (ref) async => populated ? '공학' : null,
               ),
               applicationLabelsProvider.overrideWith(
-                (ref) async => populated ? ['지원대학 · 수학과'] : [],
+                (ref) async =>
+                    populated ? [(id: 'university', label: '지원대학 · 수학과')] : [],
               ),
             ],
             child: const MaterialApp(home: Scaffold(body: AspirationsCard())),

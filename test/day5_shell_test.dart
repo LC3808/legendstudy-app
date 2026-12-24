@@ -225,6 +225,19 @@ void main() {
       );
     },
   );
+  testWidgets('home tab dismisses keyboard and keeps the other tab draft', (
+    tester,
+  ) async {
+    await mount(tester);
+    await tab(tester, 1);
+    await tester.enterText(find.byType(TextField), '작성 중');
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tab(tester, 0);
+    expect(tester.testTextInput.isVisible, isFalse);
+    await tab(tester, 1);
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(find.text('작성 중'), findsOneWidget);
+  });
   testWidgets('Home search entry submits only on action and clears results', (
     tester,
   ) async {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../universities/data/university_repository.dart';
 import '../universities/domain/university_models.dart';
+import '../universities/presentation/university_mark.dart';
 import 'application_repository.dart';
 
 class ApplicationEditor extends ConsumerStatefulWidget {
@@ -63,10 +64,7 @@ class ApplicationEditorState extends ConsumerState<ApplicationEditor> {
         ? initialStatus
         : 'submitted';
     if (a != null) {
-      university = University(
-        id: a.data['university_id'] as String,
-        name: a.university,
-      );
+      university = University(id: a.universityId, name: a.university);
     }
   }
 
@@ -292,7 +290,7 @@ class ApplicationEditorState extends ConsumerState<ApplicationEditor> {
                 ),
                 for (final u in results)
                   ListTile(
-                    title: Text(u.name),
+                    title: universityLabel(context, u.id, Text(u.name)),
                     onTap: busy
                         ? null
                         : () => setState(() {
@@ -324,9 +322,15 @@ class ApplicationEditorState extends ConsumerState<ApplicationEditor> {
                         ),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: Text(
-                            university!.name,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          child: universityLabel(
+                            context,
+                            university!.id,
+                            Text(
+                              university!.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
                         ),
                       ],

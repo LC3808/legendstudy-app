@@ -11,6 +11,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/supabase/supabase_providers.dart';
+import '../../shared/dismiss_keyboard.dart';
 import '../personal/personal_providers.dart';
 import '../profile/nickname_validation.dart';
 import '../school/school_providers.dart';
@@ -1183,9 +1184,9 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
   }
 
   Future<void> save() async {
-    FocusScope.of(context).unfocus();
     if (busy) return;
     if (existing.isEmpty && photos.isEmpty) return;
+    dismissKeyboard();
     setState(() => busy = true);
     try {
       final api = ref.read(mealCommunityApiProvider);
@@ -1210,7 +1211,7 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
       }
       await api.call(widget.post == null ? 'create' : 'edit', {
         'id': widget.post?['id'] ?? id,
-        'body': text.text.trim(),
+        'body': text.text.replaceAll('\r\n', '\n').trim(),
         'images': [...existing.map((e) => e['id']), ...photos.map((p) => p.id)],
       });
       if (mounted) {
@@ -1241,8 +1242,12 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
       }
       if (b.value?.userId != owner && mounted) Navigator.pop(context);
     });
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return PopScope(
       canPop: !busy,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop && keyboardOpen) dismissKeyboard();
+      },
       child: Scaffold(
         appBar: AppBar(
           titleTextStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
@@ -1251,6 +1256,16 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
             color: AppTokens.textPrimary,
           ),
           title: Text(widget.post == null ? '급식 자랑하기' : '게시글 수정'),
+          actions: [
+            if (keyboardOpen)
+              TextFieldTapRegion(
+                child: IconButton(
+                  tooltip: '키보드 내리기',
+                  onPressed: dismissKeyboard,
+                  icon: const Icon(Icons.keyboard_hide_outlined),
+                ),
+              ),
+          ],
         ),
         body: SafeArea(
           child: ListView(
@@ -1318,10 +1333,11 @@ class _MealComposeState extends ConsumerState<MealComposePage> {
               const SizedBox(height: 32),
               TextField(
                 controller: text,
-                textInputAction: TextInputAction.done,
-                onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                onSubmitted: (_) => FocusScope.of(context).unfocus(),
-                scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 112),
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                onTapUpOutside: (_) => FocusScope.of(context).unfocus(),
+                // Keep the remaining lines, counter and post button above the IME.
+                scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 164),
                 enabled: !busy,
                 maxLength: 200,
                 minLines: 3,

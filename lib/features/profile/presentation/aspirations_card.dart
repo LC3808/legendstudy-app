@@ -7,22 +7,25 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/shell_widgets.dart';
 import '../../universities/application/university_providers.dart';
 import '../../universities/domain/university_models.dart';
+import '../../universities/presentation/university_mark.dart';
 import '../data/intended_major_repository.dart';
 
 /// Existing WEB applications-v1 read contract; no target/application writes.
-final applicationLabelsProvider = FutureProvider.autoDispose<List<String>>((
-  ref,
-) async {
-  final records = await ref.watch(applicationsProvider.future);
-  return records
-      .map(
-        (record) => [
-          record.university,
-          if (record.division.isNotEmpty) record.division,
-        ].join(' · '),
-      )
-      .toList();
-});
+final applicationLabelsProvider =
+    FutureProvider.autoDispose<List<({String id, String label})>>((ref) async {
+      final records = await ref.watch(applicationsProvider.future);
+      return records
+          .map(
+            (record) => (
+              id: record.universityId,
+              label: [
+                record.university,
+                if (record.division.isNotEmpty) record.division,
+              ].join(' · '),
+            ),
+          )
+          .toList();
+    });
 
 class AspirationsCard extends ConsumerWidget {
   const AspirationsCard({super.key});
@@ -57,13 +60,18 @@ class AspirationsCard extends ConsumerWidget {
           if (empty) const Text('희망대학·학과를 설정해 주세요.'),
           for (final target
               in interests.asData?.value ?? <InterestedUniversity>[])
-            Text(target.displayLabel),
+            universityLabel(
+              context,
+              target.universityId,
+              Text(target.displayLabel),
+            ),
           if (major.asData?.value case final String field)
             Text('관심 전공 · $field'),
           if (applications.asData?.value.isNotEmpty == true) ...[
             const Divider(),
             const Text('지원 대학·학과'),
-            for (final label in applications.asData!.value) Text(label),
+            for (final row in applications.asData!.value)
+              universityLabel(context, row.id, Text(row.label)),
           ],
           Align(
             alignment: Alignment.centerRight,

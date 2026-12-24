@@ -10,7 +10,6 @@ class _Heading extends StatelessWidget {
   final bool unitFirst;
   @override
   Widget build(BuildContext context) {
-    final asset = essay(row)?['logoAsset'] as String?;
     const icon = Icon(
       Icons.account_balance_outlined,
       color: AppTokens.primaryInk,
@@ -20,16 +19,7 @@ class _Heading extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          if (asset == null)
-            icon
-          else
-            Image.asset(
-              asset,
-              width: 32,
-              height: 32,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => icon,
-            ),
+          universitySymbol(row['university_id'] as String?) ?? icon,
           const SizedBox(width: 12),
           Expanded(
             child: Semantics(

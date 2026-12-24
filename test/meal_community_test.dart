@@ -422,17 +422,30 @@ void main() {
     expect(find.text('12'), findsOneWidget);
     expect(find.textContaining('완료하지 못했어요'), findsOneWidget);
   });
-  testWidgets('compose keyboard dismisses and button stays reachable', (t) async {
+  testWidgets('compose keyboard dismisses and button stays reachable', (
+    t,
+  ) async {
     final api = FakeMeals()..fail = true;
     await mount(t, const MealComposePage(), api);
     await t.tap(find.text('촬영'));
     await t.pumpAndSettle();
     final field = find.byType(TextField);
     await t.enterText(field, '맛있다~');
+    expect(t.widget<TextField>(field).keyboardType, TextInputType.multiline);
+    expect(t.widget<TextField>(field).textInputAction, TextInputAction.newline);
+    expect(find.byTooltip('키보드 내리기'), findsNothing);
     t.view.viewInsets = const FakeViewPadding(bottom: 320);
     addTearDown(t.view.resetViewInsets);
     await t.pumpAndSettle();
-    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.testTextInput.receiveAction(TextInputAction.newline);
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isTrue);
+    await t.enterText(field, '맛있다~\n스파게티!');
+    await t.pumpAndSettle();
+    final submit = find.widgetWithText(FilledButton, '게시하기');
+    expect(t.getBottomLeft(submit).dy, lessThanOrEqualTo(844 - 320));
+    await capture(t, 'compose-newline');
+    await t.tap(find.byTooltip('키보드 내리기'));
     await t.pumpAndSettle();
     expect(t.testTextInput.isVisible, isFalse);
     await t.tap(field);
@@ -444,7 +457,6 @@ void main() {
     await t.tap(field);
     await t.pumpAndSettle();
     final post = find.text('게시하기');
-    await t.ensureVisible(post);
     expect(t.getSize(find.widgetWithText(FilledButton, '게시하기')).height, 48);
     await t.pumpAndSettle();
     expect(t.getTopLeft(post).dy, greaterThan(t.getBottomLeft(field).dy));
@@ -452,7 +464,45 @@ void main() {
     await t.tap(post);
     await t.pumpAndSettle();
     expect(api.calls.where((a) => a == 'create').length, 1);
-    expect(find.text('맛있다~'), findsOneWidget);
+    expect(t.testTextInput.isVisible, isFalse);
+    expect(find.text('맛있다~\n스파게티!'), findsOneWidget);
+  });
+  testWidgets('posting closes the keyboard and preserves line breaks', (
+    t,
+  ) async {
+    final api = FakeMeals();
+    await mount(
+      t,
+      Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<bool>(builder: (_) => const MealComposePage()),
+            ),
+            child: const Text('글쓰기'),
+          ),
+        ),
+      ),
+      api,
+    );
+    await t.tap(find.text('글쓰기'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('촬영'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), '오늘 급식\r\n스파게티!');
+    t.view.viewInsets = const FakeViewPadding(bottom: 320);
+    addTearDown(t.view.resetViewInsets);
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isTrue);
+    expect(
+      t.getBottomLeft(find.widgetWithText(FilledButton, '게시하기')).dy,
+      lessThanOrEqualTo(844 - 320),
+    );
+    await t.tap(find.text('게시하기'));
+    await t.pumpAndSettle();
+    expect(api.requests[api.calls.indexOf('create')]['body'], '오늘 급식\n스파게티!');
+    expect(find.text('글쓰기'), findsOneWidget);
+    expect(t.testTextInput.isVisible, isFalse);
   });
   testWidgets('compose selection and failed submit preserve draft', (t) async {
     final api = FakeMeals()..fail = true;
@@ -522,6 +572,10 @@ void main() {
     await mount(t, const MealFeedPage(initialScope: 'mine'), api);
     await capture(t, '09-my-posts');
     await mount(t, MealComposePage(post: post(mine: true)), api);
+    expect(
+      t.widget<TextField>(find.byType(TextField)).textInputAction,
+      TextInputAction.newline,
+    );
     await capture(t, '10-edit');
     await t.tap(find.byTooltip('사진 관리').first);
     await t.pumpAndSettle();

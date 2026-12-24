@@ -25,6 +25,7 @@ import '../internal_admissions/admission_history_page.dart';
 import '../personal/personal_providers.dart';
 import '../universities/application/university_providers.dart';
 import '../universities/domain/university_models.dart';
+import '../universities/presentation/university_mark.dart';
 import '../home/customization/home_grades.dart';
 import '../internal_grades/analysis_evidence.dart';
 import '../analytics/usage_actions.dart';

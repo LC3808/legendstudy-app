@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/widgets/shell_widgets.dart';
 import '../personal/personal_providers.dart';
+import '../universities/presentation/university_mark.dart';
 import 'application_editor.dart';
 import 'application_repository.dart';
 
@@ -101,9 +102,13 @@ class _ApplicationList extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          item.university,
-                          style: Theme.of(context).textTheme.titleMedium,
+                        universityLabel(
+                          context,
+                          item.universityId,
+                          Text(
+                            item.university,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                         ),
                         Text(item.division),
                         Text('${item.year}학년도 · ${item.type} · ${item.track}'),
@@ -198,7 +203,13 @@ class _HistoryState extends ConsumerState<_History> {
     return PopScope(
       canPop: !busy,
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.record.university)),
+        appBar: AppBar(
+          title: universityLabel(
+            context,
+            widget.record.universityId,
+            Text(widget.record.university),
+          ),
+        ),
         body: ShellPage(
           children: [
             const Text(

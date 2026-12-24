@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/analytics/usage_actions.dart';
 import '../core/supabase/supabase_providers.dart';
 import '../features/home/guide/home_menu_guide.dart';
+import '../shared/dismiss_keyboard.dart';
 
 class NavigationShell extends ConsumerStatefulWidget {
   const NavigationShell({required this.shell, super.key});
@@ -107,6 +108,7 @@ class _NavigationShellState extends ConsumerState<NavigationShell> {
                 bottomNavigationBar: NavigationBar(
                   selectedIndex: widget.shell.currentIndex,
                   onDestinationSelected: (index) {
+                    dismissKeyboard();
                     ref.read(usageActionsProvider).menuClick(index);
                     widget.shell.goBranch(
                       index,

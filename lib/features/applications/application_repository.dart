@@ -52,6 +52,7 @@ class ApplicationRecord {
   }
   final Map<String, dynamic> data;
   String get id => data['id'] as String;
+  String get universityId => data['university_id'] as String;
   String get university => data['university_name_snapshot'] as String;
   String get division => data['intended_division'] as String;
   String get type => data['admission_type'] as String;

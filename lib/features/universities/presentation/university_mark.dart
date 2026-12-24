@@ -2,12 +2,109 @@ import 'package:flutter/material.dart';
 
 import '../../essay/university_catalog.dart';
 
-// Use only the bundled catalogue. Never infer a mark from a similar name.
-final _assets = {
+// Use only the catalogue UUID. Never match a similar university label.
+final _sourceIds = {
   for (final row in essayUniversityCatalog)
-    if (row['logoAsset'] is String)
-      row['universityId'] as String: row['logoAsset'] as String,
+    row['universityId'] as String: row['sourceUniversityId'] as String,
 };
+
+// Original files from legendstudy-lab e91d591, src/data/university-logos.json.
+// Keep the essay catalogue's own full logos unchanged.
+const _marks = {
+  'cau': 'cau-symbol.png',
+  'dankook': 'dankook-symbol.jpg',
+  'dongduk': 'dongduk-official-v2.png',
+  'dongguk': 'dongguk-symbol.png',
+  'eulji': 'eulji-official-v2.jpg',
+  'ewha': 'ewha-symbol.png',
+  'gachon': 'gachon-official-v2.jpg',
+  'hanyang': 'hanyang-official-v2.png',
+  'hongik': 'hongik-symbol.png',
+  'hufs': 'hufs-official-v2.gif',
+  'inha': 'inha-symbol.png',
+  'kau': 'kau-official-v2.png',
+  'knu': 'knu-symbol.jpg',
+  'konkuk': 'konkuk-official-v2.png',
+  'korea': 'korea-symbol.png',
+  'kwangwoon': 'kwangwoon-symbol.png',
+  'kyunghee': 'kyunghee-symbol.png',
+  'skku': 'skku-official-v2.jpg',
+  'sookmyung': 'sookmyung-official-v2.png',
+  'soongsil': 'soongsil-symbol.png',
+  'sungshin': 'sungshin-official-v2.png',
+  'swu': 'swu-symbol.png',
+  'syu': 'syu-official-v2.png',
+  'uos': 'uos-official-v2.png',
+  'yonsei': 'yonsei-official-v2.png',
+  'sangmyung': 'sangmyung.png',
+  'sogang': 'sogang.png',
+};
+
+// For combined logos, display just the symbol within the original artwork.
+// Ratios are measured at the blank gap before (or after) the wordmark.
+const _left = {
+  'ajou': 57 / 218,
+  'catholic': 67 / 208,
+  'duksung': 52 / 223,
+  'hanshin': 47 / 218,
+  'kangnam': 47 / 166,
+  'kookmin': 49 / 156,
+  'koreatech': 47 / 177,
+  'kyonggi': 81 / 185,
+  'pnu': 51 / 203,
+  'sejong': 95 / 390,
+  'seoultech': 102 / 560,
+  'shinhan': 37 / 148,
+  'suwon': 65 / 184,
+  'tukorea': 38 / 195,
+};
+const _top = {
+  'kyunghee': 101 / 130,
+  'seokyeong': 109 / 180,
+  'soongsil': 65 / 121,
+};
+
+// Leave a small inset around the visible artwork on padded square canvases.
+const _center = {
+  'eulji': .58,
+  'gachon': .72,
+  'kau': .70,
+  'skku': .61,
+  'uos': .64,
+};
+
+Widget? universitySymbol(String? id) {
+  final key = _sourceIds[id];
+  if (key == null) return null;
+  final file =
+      _marks[key] ??
+      (_left.containsKey(key) || _top.containsKey(key) ? '$key.png' : null);
+  if (file == null) return null;
+  final right = key == 'dongguk';
+  final center = _center[key];
+  return SizedBox.square(
+    dimension: 32,
+    child: FittedBox(
+      child: ClipRect(
+        child: Align(
+          alignment: center != null
+              ? Alignment.center
+              : right
+              ? Alignment.topRight
+              : Alignment.topLeft,
+          widthFactor: right ? 51 / 150 : center ?? _left[key] ?? 1,
+          heightFactor: center ?? _top[key] ?? 1,
+          child: Image.asset(
+            'assets/university-logos/$file',
+            cacheWidth: _left.containsKey(key) || right ? null : 128,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
+        ),
+      ),
+    ),
+  );
+}
 
 Widget universityLabel(
   BuildContext context,
@@ -15,8 +112,8 @@ Widget universityLabel(
   Widget label, {
   bool selected = true,
 }) {
-  final path = _assets[id];
-  if (path == null) return label;
+  final mark = universitySymbol(id);
+  if (mark == null) return label;
   final duration = MediaQuery.disableAnimationsOf(context)
       ? Duration.zero
       : const Duration(milliseconds: 260);
@@ -33,13 +130,7 @@ Widget universityLabel(
             opacity: value,
             child: Transform.scale(scale: value, child: child),
           ),
-          child: Image.asset(
-            path,
-            width: 32,
-            height: 32,
-            fit: BoxFit.contain,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-          ),
+          child: mark,
         ),
       ),
       const SizedBox(width: 8),
